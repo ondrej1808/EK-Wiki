@@ -10,6 +10,8 @@
 - **M2M:** rychlá kopie v paměti (na STM32F4 jen `DMA2`).
 - **Cirkulární režim + HT/TC (dvojitý buffer):** CPU je vyrušeno jen 1× na blok.
 
+*Zdroje:* [Prezentace 5, s. 9 & 24](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=9) · [Skripta, kap. 5.2, str. 102–103](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=107)
+
 ---
 
 ## Procvičovací otázky – Lab 07
@@ -17,8 +19,12 @@
 ### 1. (1 b) Normální vs. cirkulární režim DMA a dvojitý buffer (*ping-pong*) s HT a TC
 V normálním režimu DMA přenese `NDTR` prvků a vypne se; v cirkulárním režimu se čítač i adresa v paměti automaticky obnoví a přenos běží nekonečně. Při *Half-Transfer* (HT) zpracovává CPU první polovinu bufferu, zatímco DMA plní druhou; při *Transfer-Complete* (TC) zpracovává CPU druhou polovinu, zatímco DMA přepisuje první – nikdy se tak nepřekrývají (*data race*).
 
+*Zdroje:* [Prezentace 5, s. 24–27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=24) · [Skripta, kap. 5.2 & 5.5, str. 103, 105, 112](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108)
+
 ### 2. (1 b) Co je *bus matrix* a kdy vzniká *bus stall* mezi CPU a DMA?
 *Bus matrix* je křížový přepínač (crossbar) propojující více masterů (CPU, DMA1, DMA2) s více slave bloky (Flash, SRAM1, SRAM2, APB most). Přistupují-li k různým slave, běží souběžně; zacílí-li na týž slave, arbitr jeden přístup pozdrží (*bus stall*).
+
+*Zdroje:* [Prezentace 5, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=28) · [Skripta, kap. 5.2, str. 104](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=109)
 
 ### 3. (3 b – Praktická úloha) Konfigurace `TIM2` $\rightarrow$ `ADC1` $\rightarrow$ `DMA2` (cirkulární ping-pong)
 ```c
@@ -49,3 +55,5 @@ void DMA2_Stream0_IRQHandler(void) {
     }
 }
 ```
+
+*Zdroje:* [Prezentace 5, s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57) · [Skripta, kap. 5.2 & 5.4, str. 105–106, 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116)

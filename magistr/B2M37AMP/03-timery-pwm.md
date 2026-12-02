@@ -6,6 +6,8 @@
 2. **Odporová síť R-2R** (nebo binárně vážený žebřík) na $N$ GPIO pinech (+ sledovač s OZ).
 3. **PDM / Sigma-Delta modulace + RC filtr** (tvarování kvantizačního šumu do vyšších frekvencí).
 
+*Zdroje:* [Prezentace 5, s. 37](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=37) · [Skripta, kap. 5.3, str. 106](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111)
+
 ---
 
 ## [Test 2026 – Var. B] Zapojení LED a tlačítka, PWM 1 kHz / 25 % při 16 MHz (3 b)
@@ -36,6 +38,8 @@ void btn_handler(void) {
 }
 ```
 
+*Zdroje:* [Prezentace 2, s. 54](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=54) · [Skripta, kap. 2.4, str. 52–53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
+
 ---
 
 ## Procvičovací otázky – Lab 03
@@ -43,8 +47,14 @@ void btn_handler(void) {
 ### 1. (1 b) K čemu slouží stínové (preload) registry `ARR` (`ARPE`) a `CCRx` (`OCxPE`)?
 Zajišťují bezzákmitovou (atomickou) změnu periody či střídy za běhu – nová hodnota se zapíše do vyrovnávacího registru a do aktivního registru se překlopí až při události *update* (UEV) na hranici periody.
 
+*Zdroje:* [Prezentace 2, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=49) · [Skripta, kap. 2.4, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
+
 ### 2. (1 b) Rozdíl mezi `SysTick` a `TIMx` a jak se maže příznak `UIF` v `TIMx->SR`?
 `SysTick` je 24bitový sestupný čítač přímo v jádře Cortex-M (nepotřebuje hodiny v RCC, stejný na všech Cortex-M, jen časová základna bez PWM/capture). Příznak `UIF` v `TIMx->SR` se v ISR maže **zápisem 0** (`TIMx->SR &= ~TIM_SR_UIF;`), na rozdíl od `EXTI->PR`, který se maže zápisem 1!
 
+*Zdroje:* [Prezentace 2, s. 44](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=44) · [Skripta, kap. 2.3–2.4, str. 49, 51–52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54)
+
 ### 3. (1 b) Jak funguje *Input Capture* a k čemu slouží vnitřní signál `TRGO`?
 *Input Capture* hardwarově zachytí okamžitou hodnotu `CNT` do `CCRx` na hraně vstupního signálu (přesné měření periody/šířky pulsu bez latence SW). `TRGO` (*Trigger Output*) umožňuje řetězit časovače (master/slave) nebo periodicky spouštět ADC/DAC bez zásahu CPU.
+
+*Zdroje:* [Prezentace 2, s. 58–60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58) · [Skripta, kap. 2.4, str. 54–55](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59)

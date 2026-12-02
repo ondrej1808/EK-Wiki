@@ -8,6 +8,8 @@ Synchronní, poloduplexní, 2vodičová on-board sběrnice (+ `GND`):
 
 Oba vodiče jsou **open-drain** s externími **pull-up** rezistory $\rightarrow$ **wired-AND** (0 dominantní, 1 recesivní) $\rightarrow$ nedestruktivní arbitráž více masterů a *clock stretching*.
 
+*Zdroje:* [Prezentace 6, s. 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=20) · [Skripta, kap. 6.2, str. 121](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126)
+
 ---
 
 ## [Test 2026 – Var. A] Vodiče (dráty) rozhraní UART (1 b)
@@ -15,6 +17,8 @@ Oba vodiče jsou **open-drain** s externími **pull-up** rezistory $\rightarrow$
 Asynchronní rozhraní bod-bod **bez vodiče hodin** (shodný *baud rate*, start/stop bit):
 - **Minimálně 3 vodiče:** `TX` (`TxD`), `RX` (`RxD`) – zapojené **kříženě** ($\texttt{TX}_A \rightarrow \texttt{RX}_B$, $\texttt{RX}_A \leftarrow \texttt{TX}_B$) – a společná zem `GND`.
 - **Volitelně (HW flow control):** `RTS` a `CTS` (rovněž kříženě).
+
+*Zdroje:* [Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) · [Skripta, kap. 6.4, str. 124](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129)
 
 ---
 
@@ -24,8 +28,12 @@ Asynchronní rozhraní bod-bod **bez vodiče hodin** (shodný *baud rate*, start
 - **SPI:** 4 vodiče (`SCK`, `MOSI`, `MISO`, `CS` + další `CS` pro každé zařízení), bez adres v protokolu, *full-duplex*, desítky MHz, bez `ACK`.
 - **$\text{I}^2\text{C}$:** 2 sdílené vodiče (`SDA`, `SCL`), 7/10bitové adresy, *half-duplex*, 100 kHz–3,4 MHz, potvrzení `ACK` po každém bajtu, multi-master.
 
+*Zdroje:* [Prezentace 6, s. 12 & 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=12) · [Skripta, kap. 6.2, str. 120–122](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=125)
+
 ### 2. (1 b) Proč se u RS-485 / CAN používá diferenciální přenos a zakončovací odpory $120\,\Omega$?
 Diferenciální pár (rozdíl napětí dvou vodičů) potlačuje soufázové rušení (*common-mode*) a rozdíly zemních potenciálů. Zakončovací odpory rovné charakteristické impedanci vedení ($Z_0 \approx 120\,\Omega$) na obou koncích pohlcují energii hrany a brání odrazům signálu.
+
+*Zdroje:* [Prezentace 6, s. 43–45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43) · [Skripta, kap. 6.4, str. 124–125](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129)
 
 ### 3. (3 b – Praktická úloha) Výpočet `USART_BRR` a neblokující příjem přes kruhový buffer (FIFO)
 Pro $f_{\text{PCLK}} = 16\text{ MHz}$, oversampling $16\times$ a rychlost $115\,200\text{ Bd}$:
@@ -48,3 +56,5 @@ void USART2_IRQHandler(void) {
     }
 }
 ```
+
+*Zdroje:* [Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) · [Skripta, kap. 5.5 & 6.4, str. 112, 124](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=117)

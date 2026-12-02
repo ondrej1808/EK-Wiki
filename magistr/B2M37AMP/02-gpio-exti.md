@@ -9,6 +9,8 @@
 - **Vstupní cesta:** Schmittův klopný obvod $\rightarrow$ dvoustupňový synchronizér (proti metastabilitě) $\rightarrow$ registr `IDR` (+ odbočka pro vstup `AF`).
 - **Analogová cesta:** Přímé propojení pinu na `ADC`/`DAC` mimo digitální budiče (`MODER = 11`).
 
+*Zdroje:* [Prezentace 2, s. 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=20) · [Skripta, kap. 2.2, str. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=45)
+
 ---
 
 ## [Test 2026 – Var. B] Jaká omezení jsou spojena s periferií EXTI na STM32F4? (1 b)
@@ -16,6 +18,8 @@
 - **Sdílení linek EXTI0–EXTI15 napříč porty:** Multiplexor `SYSCFG_EXTICR` vybere pro linku $n$ vždy jen **jeden port** (nelze mít současně EXTI na `PA0` i `PB0`).
 - **Sdílené vektory v NVIC:** Jen `EXTI0`–`EXTI4` mají vlastní vektor; linky 5–9 sdílejí `EXTI9_5_IRQn` a 10–15 sdílejí `EXTI15_10_IRQn` (v ISR nutno číst a mazat `EXTI->PR` zápisem `1`).
 - **Pouze hranová detekce** (`RTSR`/`FTSR`), nikoli úrovňová; nutnost povolit hodiny `SYSCFG` v `RCC->APB2ENR`.
+
+*Zdroje:* [Prezentace 2, s. 41](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41) · [Skripta, kap. 2.3, str. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53)
 
 ---
 
@@ -26,6 +30,8 @@
 - **Optimalizace latence:** *Tail-chaining* ($\approx 6$ cyklů mezi dvěma ISR) a *late-arrival*.
 - **Psaní ISR:** Krátká, smazat příznak v periferii, sdílené proměnné `volatile`, víceslovní data chránit kritickou sekcí (`PRIMASK`/`BASEPRI`).
 
+*Zdroje:* [Prezentace 2, s. 35](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=35) · [Skripta, kap. 2.3, str. 44–48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=49)
+
 ---
 
 ## Procvičovací otázky – Lab 02
@@ -33,8 +39,12 @@
 ### 1. (1 b) Proč je zápis do `GPIOx->BSRR` bezpečnější než zápis do `GPIOx->ODR`?
 Zápis do `ODR` (`ODR |= mask`) je operace *read-modify-write*, do které může zasáhnout přerušení a vznikne souběh (*race condition*). Registr `BSRR` provede nastavení (bity 0–15) nebo vynulování (bity 16–31) jediným atomickým zápisem bez čtení předchozího stavu.
 
+*Zdroje:* [Prezentace 2, s. 24](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=24) · [Skripta, kap. 2.2, str. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48)
+
 ### 2. (1 b) Rozdíl mezi *push-pull* a *open-drain* a proč potřebuje tlačítko proti `GND` pull-up?
 *Push-pull* aktivně budí log. 1 i log. 0; *open-drain* umí jen stáhnout na 0 (log. 1 zajistí pull-up, nutné pro sdílené sběrnice typu $\text{I}^2\text{C}$). Bez pull-up rezistoru by rozepnuté tlačítko nechalo vstup „plavat“ (vysoká impedance $\rightarrow$ náhodné rušení).
+
+*Zdroje:* [Prezentace 2, s. 22](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=22) · [Skripta, kap. 2.2, str. 41–42](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46)
 
 ### 3. (3 b – Praktická úloha) EXTI přerušení na tlačítku `PC13` + atomické přepnutí LED na `PA5`
 ```c
@@ -61,3 +71,5 @@ void init_gpio_exti(void) {
     NVIC_EnableIRQ(EXTI15_10_IRQn);
 }
 ```
+
+*Zdroje:* [Prezentace 2, s. 41](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41) · [Skripta, kap. 2.3, str. 48–49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53)
