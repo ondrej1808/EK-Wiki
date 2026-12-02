@@ -327,6 +327,7 @@
   const MG_IASA = 'magistr/B2M31IASA/';
   const MG_DPL = 'magistr/DPL/';
   const MG_EPL = 'magistr/B2M34EPL/';
+  const MG_AMP = 'magistr/B2M37AMP/';
   const MAGISTR_SECTIONS = [
     {
       section: 'EK Magistr',
@@ -405,6 +406,14 @@
             { type: 'pdf',   label: 'Doplněk – QuantumWise ATK (EN)', src: MG_EPL + 'pdf/X-QuantumWise-ATK-en.pdf' },
             { type: 'pdf',   label: 'Doplněk – Silvaco TCAD', src: MG_EPL + 'pdf/X-Silvaco-TCAD.pdf' },
             { type: 'pdf',   label: 'Doplněk – Feromagnetické polovodiče DMS (EN)', src: MG_EPL + 'pdf/X-DMS-feromagneticke-polovodice-en.pdf' },
+          ],
+        },
+        {
+          code: 'B2M37AMP', title: 'Aplikace mikroprocesorů',
+          resources: [
+            { type: 'note', label: 'Semestrální test 2026 – vypracované otázky (Var. B + A)', src: MG_AMP + 'semestralni-test.md' },
+            { type: 'pdf',  label: 'Semestrální test 2026 – vypracované otázky (PDF)',       src: MG_AMP + 'pdf/amp_test_otazky.pdf' },
+            { type: 'pdf',  label: 'Skripta – Aplikace mikroprocesorů (Vítek 2026)',        src: MG_AMP + 'pdf/amp-skripta-2026.pdf' },
           ],
         },
       ],
