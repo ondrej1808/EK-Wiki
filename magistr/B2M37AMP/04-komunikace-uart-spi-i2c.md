@@ -24,18 +24,18 @@ Asynchronní rozhraní bod-bod **bez vodiče hodin** (shodný *baud rate*, start
 
 ## Procvičovací otázky – Lab 04
 
-### 1. (1 b) Srovnejte sběrnice SPI a $\text{I}^2\text{C}$
+### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Srovnejte sběrnice SPI a $\text{I}^2\text{C}$
 - **SPI:** 4 vodiče (`SCK`, `MOSI`, `MISO`, `CS` + další `CS` pro každé zařízení), bez adres v protokolu, *full-duplex*, desítky MHz, bez `ACK`.
 - **$\text{I}^2\text{C}$:** 2 sdílené vodiče (`SDA`, `SCL`), 7/10bitové adresy, *half-duplex*, 100 kHz–3,4 MHz, potvrzení `ACK` po každém bajtu, multi-master.
 
 *Zdroje:* [Prezentace 6, s. 12 & 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=12) · [Skripta, kap. 6.2, str. 120–122](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=125)
 
-### 2. (1 b) Proč se u RS-485 / CAN používá diferenciální přenos a zakončovací odpory $120\,\Omega$?
+### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Proč se u RS-485 / CAN používá diferenciální přenos a zakončovací odpory $120\,\Omega$?
 Diferenciální pár (rozdíl napětí dvou vodičů) potlačuje soufázové rušení (*common-mode*) a rozdíly zemních potenciálů. Zakončovací odpory rovné charakteristické impedanci vedení ($Z_0 \approx 120\,\Omega$) na obou koncích pohlcují energii hrany a brání odrazům signálu.
 
 *Zdroje:* [Prezentace 6, s. 43–45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43) · [Skripta, kap. 6.4, str. 124–125](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129)
 
-### 3. (3 b – Praktická úloha) Výpočet `USART_BRR` a neblokující příjem přes kruhový buffer (FIFO)
+### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Výpočet `USART_BRR` a neblokující příjem přes kruhový buffer (FIFO)
 Pro $f_{\text{PCLK}} = 16\text{ MHz}$, oversampling $16\times$ a rychlost $115\,200\text{ Bd}$:
 
 $$\text{USARTDIV} = \frac{16\,000\,000}{16 \cdot 115\,200} = 8{,}6806 \implies \text{Mantisa} = 8,\quad \text{Zlomek} = \text{round}(0{,}6806 \cdot 16) = 11 = \texttt{0xB} \implies \texttt{BRR = 0x008B}$$

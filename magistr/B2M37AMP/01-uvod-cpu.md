@@ -43,17 +43,17 @@ $$162_{10} = \mathbf{\texttt{0xA2}} = \texttt{0b1010\_0010} \qquad (10 \cdot 16 
 
 ## Procvičovací otázky – Lab 01
 
-### 1. (1 b) Co je *memory-mapped I/O* a proč se u periferních registrů v C používá `volatile`?
+### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Co je *memory-mapped I/O* a proč se u periferních registrů v C používá `volatile`?
 Registry periferií leží ve stejném 32bitovém adresním prostoru jako paměť (na STM32 oblast `0x4000_0000`), takže se k nim přistupuje běžnými instrukcemi `LDR`/`STR`. Klíčové slovo `volatile` zakazuje překladači optimalizovat či kešovat přístupy do registru v CPU, protože jeho hodnotu může kdykoli změnit hardware (nebo ISR).
 
 *Zdroje:* [Prezentace 1, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=60) · [Skripta, kap. 1.4, str. 29–30](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=34)
 
-### 2. (1 b) Rozdíl mezi *load-store* (RISC) a CISC a jak funguje plně sestupný zásobník na ARM?
+### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Rozdíl mezi *load-store* (RISC) a CISC a jak funguje plně sestupný zásobník na ARM?
 U load-store (ARM Cortex-M) pracují ALU instrukce výhradně s registry a do paměti sahají jen `LDR`/`STR`; CISC dovoluje operace přímo nad pamětí. Zásobník na ARM je LIFO a roste směrem k nižším adresám: `PUSH` nejprve zmenší `SP` o 4 a zapíše slovo, `POP` přečte slovo a zvětší `SP` o 4.
 
 *Zdroje:* [Prezentace 1, s. 34](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=34) · [Skripta, kap. 1.3–1.4, str. 22–26](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=27)
 
-### 3. (3 b – Praktická úloha) Bitové operace nad 32bitovým registrem
+### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Bitové operace nad 32bitovým registrem
 Napište bezpečné C příkazy (bez ovlivnění ostatních bitů), které v registru `REG`: (a) nastaví bity 5 a 2 na 1, (b) vynulují bit 7, (c) negují bit 3, (d) zapíší 2bitovou hodnotu `0b10` do bitů `[11:10]`.
 
 ```c

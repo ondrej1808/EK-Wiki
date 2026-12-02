@@ -36,17 +36,17 @@
 
 ## Procvičovací otázky – Lab 02
 
-### 1. (1 b) Proč je zápis do `GPIOx->BSRR` bezpečnější než zápis do `GPIOx->ODR`?
+### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Proč je zápis do `GPIOx->BSRR` bezpečnější než zápis do `GPIOx->ODR`?
 Zápis do `ODR` (`ODR |= mask`) je operace *read-modify-write*, do které může zasáhnout přerušení a vznikne souběh (*race condition*). Registr `BSRR` provede nastavení (bity 0–15) nebo vynulování (bity 16–31) jediným atomickým zápisem bez čtení předchozího stavu.
 
 *Zdroje:* [Prezentace 2, s. 24](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=24) · [Skripta, kap. 2.2, str. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48)
 
-### 2. (1 b) Rozdíl mezi *push-pull* a *open-drain* a proč potřebuje tlačítko proti `GND` pull-up?
+### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Rozdíl mezi *push-pull* a *open-drain* a proč potřebuje tlačítko proti `GND` pull-up?
 *Push-pull* aktivně budí log. 1 i log. 0; *open-drain* umí jen stáhnout na 0 (log. 1 zajistí pull-up, nutné pro sdílené sběrnice typu $\text{I}^2\text{C}$). Bez pull-up rezistoru by rozepnuté tlačítko nechalo vstup „plavat“ (vysoká impedance $\rightarrow$ náhodné rušení).
 
 *Zdroje:* [Prezentace 2, s. 22](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=22) · [Skripta, kap. 2.2, str. 41–42](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46)
 
-### 3. (3 b – Praktická úloha) EXTI přerušení na tlačítku `PC13` + atomické přepnutí LED na `PA5`
+### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) EXTI přerušení na tlačítku `PC13` + atomické přepnutí LED na `PA5`
 ```c
 volatile uint8_t btn_flag = 0;
 
