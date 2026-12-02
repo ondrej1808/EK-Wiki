@@ -1,0 +1,51 @@
+# Cvičení 7: DMA (Direct Memory Access) a správa bufferů
+
+## [Test 2026 – Var. B] Co je systém DMA a k čemu jej lze využít? (1 b)
+
+**DMA** je samostatný **sběrnicový master**, který podle deskriptoru (zdroj/cíl, inkrementy, šířka, počet, směr, režim) **autonomně přesouvá bloky dat bez účasti CPU**.
+
+**Využití:**
+- **P2M:** vzorkování ADC, příjem UART/SPI/$\text{I}^2\text{S}$.
+- **M2P:** generování signálu z LUT do DAC/PWM, odesílání po UART/SPI.
+- **M2M:** rychlá kopie v paměti (na STM32F4 jen `DMA2`).
+- **Cirkulární režim + HT/TC (dvojitý buffer):** CPU je vyrušeno jen 1× na blok.
+
+---
+
+## Procvičovací otázky – Lab 07
+
+### 1. (1 b) Normální vs. cirkulární režim DMA a dvojitý buffer (*ping-pong*) s HT a TC
+V normálním režimu DMA přenese `NDTR` prvků a vypne se; v cirkulárním režimu se čítač i adresa v paměti automaticky obnoví a přenos běží nekonečně. Při *Half-Transfer* (HT) zpracovává CPU první polovinu bufferu, zatímco DMA plní druhou; při *Transfer-Complete* (TC) zpracovává CPU druhou polovinu, zatímco DMA přepisuje první – nikdy se tak nepřekrývají (*data race*).
+
+### 2. (1 b) Co je *bus matrix* a kdy vzniká *bus stall* mezi CPU a DMA?
+*Bus matrix* je křížový přepínač (crossbar) propojující více masterů (CPU, DMA1, DMA2) s více slave bloky (Flash, SRAM1, SRAM2, APB most). Přistupují-li k různým slave, běží souběžně; zacílí-li na týž slave, arbitr jeden přístup pozdrží (*bus stall*).
+
+### 3. (3 b – Praktická úloha) Konfigurace `TIM2` $\rightarrow$ `ADC1` $\rightarrow$ `DMA2` (cirkulární ping-pong)
+```c
+uint16_t adc_buf[256];
+
+void dma_adc_init(void) {
+    DMA2_Stream0->CR   = 0;                       // nejprve zakazat stream
+    DMA2_Stream0->PAR  = (uint32_t)&ADC1->DR;     // zdroj: pevny registr ADC
+    DMA2_Stream0->M0AR = (uint32_t)adc_buf;       // cil: pole v SRAM
+    DMA2_Stream0->NDTR = 256;                     // pocet prvku
+    DMA2_Stream0->CR   = (0u << CHSEL_Pos)        // kanal 0 = ADC1
+                       | DMA_PSIZE_16BIT | DMA_MSIZE_16BIT
+                       | DMA_MINC                 // inkrementovat jen pamet!
+                       | DMA_DIR_P2M              // periferie -> pamet
+                       | DMA_CIRC                 // cirkularni rezim
+                       | DMA_HTIE | DMA_TCIE      // preruseni HT a TC
+                       | DMA_EN;                  // spustit stream
+}
+
+void DMA2_Stream0_IRQHandler(void) {
+    if (DMA2->LISR & DMA_LISR_HTIF0) {
+        DMA2->LIFCR = DMA_LIFCR_CHTIF0;
+        process_block(&adc_buf[0], 128);          // zpracuj 1. polovinu
+    }
+    if (DMA2->LISR & DMA_LISR_TCIF0) {
+        DMA2->LIFCR = DMA_LIFCR_CTCIF0;
+        process_block(&adc_buf[128], 128);        // zpracuj 2. polovinu
+    }
+}
+```
