@@ -10,7 +10,27 @@ Převzato z Anki kartiček a ověřeno proti přednáškám. Části **✔ Dle p
 
 ![](magistr/B2M34EPL/img/paste-4f54f414c8aa653c2557660799ab2ea6c0e5df01.jpg)
 
-platí h:k:l = 1/a 1/b 1/c
+### ✔ Roviny ve vektorovém zobrazení
+
+![](magistr/B2M34EPL/img/millerovy-roviny.svg)
+
+### ✔ Dle přednášky (krystaly)
+
+**Millerovy indexy (hkl)** = nejmenší nesoudělná celá čísla v poměru **převrácených hodnot úseků** roviny na osách, měřených v jednotkách mřížkových parametrů: $h:k:l = \frac{1}{p}:\frac{1}{q}:\frac{1}{r}$, kde rovina protíná osy v $pa,\ qb,\ rc$ (pozor: ne $1/a:1/b:1/c$).
+
+**Kreslení:** úseky jsou $a/h,\ b/k,\ c/l$; index 0 ⇒ rovina je s osou rovnoběžná (úsek ∞); záporný index ($\bar{1}$) ⇒ posuň počátek do jiného vrcholu.
+
+- (100): úseky 1, ∞, ∞ – stěna krychle kolmá na x
+- (311): úseky 1/3, 1, 1 – trojúhelník
+- (111): 1, 1, 1 – trojúhelník přes tři vrcholy (v FCC nejhustší)
+- (210): 1/2, 1, ∞ – obdélník ∥ z
+- (221): 1/2, 1/2, 1
+- (110): 1, 1, ∞ – úhlopříčná rovina ∥ z
+- (121): 1, 1/2, 1
+
+(hkl) = rodina rovnoběžných rovin, {hkl} = ekvivalentní roviny dle symetrie. V kubické mřížce je směr [hkl] ⊥ (hkl) a $d_{hkl} = \frac{a}{\sqrt{h^2+k^2+l^2}}$; vektor reciproké mřížky $\vec G_{hkl}\perp(hkl)$, $|\vec G|=2\pi/d$.
+
+**K čemu:** rentgenová difrakce (Braggova podmínka $2d\sin\theta=n\lambda$ → indexování píků), orientace Si waferů ((100) pro CMOS – nejmenší hustota povrchových stavů; (111) pro bipolár), anizotropní leptání KOH (rovina (111) se leptá nejpomaleji → V-drážky 54,7° v MEMS), štípání krystalů (Si podél {111}, GaAs podél {110} → zrcadla laserových diod), skluzové roviny dislokací ({111} v FCC), epitaxe a rekonstrukce povrchu (Si(111) 7×7).
 
 ## Otázka 5: Vyjmenujte a popište operace symetrie v krystalech
 
