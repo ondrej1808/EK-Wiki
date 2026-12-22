@@ -44,7 +44,7 @@
     },
     {
      "title": "✔ Dle přednášky (P01 krystaly; bodové grupy)",
-     "text": "Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **reflexe** (zrcadlová rovina), **inverze** (střed symetrie), **rotační inverze** (rotace + inverze). V krystalu navíc **translace** a jejich kombinace: **šroubová osa** (rotace + posun) a **skluzová rovina** (zrcadlení + posun)."
+     "text": "Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **reflexe** (zrcadlová rovina), **inverze** (střed symetrie), **rotační inverze** (rotace + inverze). V krystalu navíc **translace** a jejich kombinace: **šroubová osa** (rotace + posun) a **skluzová rovina** (zrcadlení + posun).\n\n**Proč jen $n = 1, 2, 3, 4, 6$:** otočení musí převést mřížku samu na sebe → $2\\cos\\varphi$ musí být celé číslo → $\\varphi = 0, 60, 90, 120, 180°$. Pětičetná osa nejde sloučit s translační periodicitou (jen kvazikrystaly).\n\n**Počty:** 7 krystalových soustav, 14 Bravaisových mřížek, 32 bodových grup, 230 prostorových grup. Krystal **se středem symetrie nemůže být piezoelektrický**."
     }
    ]
   },

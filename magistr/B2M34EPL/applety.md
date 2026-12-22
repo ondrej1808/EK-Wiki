@@ -16,6 +16,10 @@ Hysterezní smyčky pro různě velké intenzity elektrického pole:
 
 ![Hystereze feroelektrik](magistr/B2M34EPL/img/hystereze-feroelektrik.jpg)
 
+## Exkurze ÚFE
+
+[Laboratoř optoelektrické charakterizace (PDF)](magistr/B2M34EPL/pdf/X-exkurze-UFE.pdf) – mj. měření Hallova jevu (k otázce 52).
+
 ## Doporučená literatura
 
 - Ch. Kittel: *Introduction to Solid-State Physics*

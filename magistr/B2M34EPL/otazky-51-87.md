@@ -1,6 +1,6 @@
 # B2M34EPL – otázky 51–87
 
-Druhá polovina otázek (za semestrálním testem). Odpovědi sestavené z přednášek P07–P13; u každé je uveden zdroj. Otázky 1–50 jsou v samostatné stránce.
+Druhá polovina otázek (za semestrálním testem). Odpovědi sestavené z přednášek P07–P13; u každé je uveden zdroj. Přednášky P09 (transport) a P11 (dielektrika) jsou ve verzi 2026, čísla stran odpovídají jim. Otázky 1–50 jsou v samostatné stránce.
 
 ## Otázka 51: Kdy vznikají Landauovy hladiny
 
@@ -14,15 +14,17 @@ Ve směru $\vec B$ ($k_z$) zůstává pohyb volný. Důsledky: změna hustoty st
 
 ## Otázka 52: Popište Hallův jev
 
-Vodič/polovodič protékaný proudem $I$ (ve směru $x$) v magnetickém poli $B_z$: na nosiče působí **Lorentzova síla** $\vec F = q\vec v\times\vec B$ → nosiče se hromadí na jedné straně vzorku → vznikne příčné **Hallovo pole** $E_y$, které v rovnováze sílu vyrovná: $qE_y = qv_xB_z$.  
-  
-Hallovo napětí $U_H = \dfrac{IB}{qnt}$ ($t$ = tloušťka), Hallova konstanta $R_H = \dfrac{E_y}{j_xB_z} = \dfrac{1}{qn}$.  
-  
+Vodič/polovodič protékaný proudem $I$ (ve směru $x$) v magnetickém poli $B_z$: na nosiče působí **Lorentzova síla** $\vec F = q\vec v\times\vec B$ → nosiče se hromadí na jedné straně vzorku → vznikne příčné **Hallovo pole** $E_y$, které v rovnováze sílu vyrovná: $qE_y = qv_xB_z$.
+
+Hallovo napětí $U_H = \dfrac{IB}{qnt}$ ($t$ = tloušťka), Hallova konstanta $R_H = \dfrac{E_y}{j_xB_z} = \dfrac{1}{qn}$.
+
 **Využití:** znaménko $U_H$ určí **typ nosičů** (n/p), velikost jejich **koncentraci** $n$, spolu s vodivostí **pohyblivost** $\mu = |R_H|\sigma$; Hallovy sondy pro měření $B$.
+
+**Měření vodivosti a koncentrace v praxi:** měrný odpor $\rho = \dfrac{1}{e(n\mu_n + p\mu_p)}$ se měří **čtyřhrotovou metodou** (plošný odpor $R_s = \rho/t$, jednotka Ω/□), u vzorků libovolného tvaru **metodou van der Pauw**; v kombinaci s Hallovým jevem se určí $n$ i $\mu$.
 
 ![](magistr/B2M34EPL/img/slide-hall.png)
 
-*Zdroj: P12, s. 10*
+*Zdroj: P12, s. 10; P09, s. 58–60*
 
 ## Otázka 53: Nakreslete závislost E(k) pro elektrony a díry v Si
 
@@ -80,14 +82,16 @@ Drift-difúzní aproximace:
 $$\vec j_n = e\,n\,\mu_n\vec E + e\,D_n\,\nabla n$$
 (driftová + difúzní složka), Einsteinův vztah $D_n = \mu_n k_BT/e$. Ekvivalentně pomocí kvazifermiho hladiny: $\vec j_n = n\,\mu_n\nabla E_{Fn}$. Pro díry: $\vec j_p = e\,p\,\mu_p\vec E - e\,D_p\nabla p$.
 
-*Zdroj: P09, s. 34–35*
+Obecně z Boltzmannovy rovnice vychází ještě třetí člen s gradientem teploty elektronů $\nabla T_e$ (Soretův koeficient); v drift-difúzní aproximaci je $T_e = T_L$ = konst., takže **odpadá**.
+
+*Zdroj: P09, s. 37–42*
 
 ## Otázka 60: Napište Poissonovu rovnici, co vyjadřuje
 
 $$\nabla\cdot(\varepsilon\nabla\psi) = -\rho = -e\,(p - n + N_D^+ - N_A^-)$$
 (pro homogenní $\varepsilon$: $\nabla^2\psi = -\rho/\varepsilon$, $\vec E = -\nabla\psi$). Vyplývá z Maxwellovy rovnice $\operatorname{div}\vec D = \rho$. Vyjadřuje vztah mezi **rozložením prostorového náboje** (volné nosiče + ionizované příměsi) a **elektrostatickým potenciálem/polem** v polovodiči – spolu s rovnicemi kontinuity tvoří základ simulace součástek.
 
-*Zdroj: P09, s. 26–29*
+*Zdroj: P09, s. 32–34*
 
 ## Otázka 61: Čím je určena poloha Fermiho hladiny ve vlastním polovodiči
 
@@ -156,9 +160,11 @@ Na povrchu je přerušena periodicita krystalu → **nenasycené (volné) vazby*
 
 Při nízké dotaci (< ~$10^{15}$ cm⁻³) je pohyblivost elektronů v Si konstantní **~1400 cm²/Vs** (omezena rozptylem na fononech). Nad ~$10^{16}$ cm⁻³ začne převládat **rozptyl na ionizovaných příměsích** → pohyblivost klesá (esovitá křivka v log-log) k ~**70–90 cm²/Vs** při $10^{19}$–$10^{20}$ cm⁻³. Díry: ~470 → ~45 cm²/Vs. Empiricky Arorův / Caughey-Thomasův model: $\mu = \mu_{min} + \dfrac{\mu_{max} - \mu_{min}}{1 + (N/N_{ref})^\alpha}$.
 
-![](magistr/B2M34EPL/img/slide-pohyblivost-dotace.png)
+Vlivy se skládají podle **Matthiessenova pravidla** $\dfrac1\mu = \sum_i\dfrac1{\mu_i}$. S teplotou: rozptyl na příměsích $\mu_I \sim T^{3/2}/N_i$ (nízké $T$), na fononech $\mu_L \sim T^{-3/2}$ (vysoké $T$) → pohyblivost má maximum.
 
-*Zdroj: P09, s. 44–46*
+![](magistr/B2M34EPL/img/slide-2026-pohyblivost-dotace.png)
+
+*Zdroj: P09, s. 44–48*
 
 ## Otázka 70: Na čem závisí rychlost fononové rekombinace elektronů v polovodiči typu N
 
@@ -179,57 +185,72 @@ Závisí na **koncentraci center $N_t$**, **záchytném průřezu pro díry $\si
 
 Při malém poli lineární nárůst $v = \mu E$ (velká pohyblivost, ~8500 cm²/Vs). Rychlost dosáhne **maxima ~$2\times10^7$ cm/s** při ~3–4 kV/cm, pak **klesá** (oblast **záporné diferenciální pohyblivosti**) a saturuje na ~$1\times10^7$ cm/s. Důvod: elektrony získají energii a přejdou z úzké doliny $\Gamma$ (malá $m^*$) do bočních dolin $L$ s velkou $m^*$ a malou pohyblivostí (**přenos mezi dolinami**, Gunnův jev). Si pro srovnání roste monotónně do saturace ~$10^7$ cm/s.
 
-![](magistr/B2M34EPL/img/slide-saturace-rychlosti.png)
+![](magistr/B2M34EPL/img/slide-2026-rychlost-GaAs.png)
 
-*Zdroj: P09, s. 49–52*
+*Zdroj: P09, s. 51–52*
 
 ## Otázka 73: Jaké jsou mechanizmy polarizace dielektrika
 
-- **Elektronová** – posun elektronového obalu vůči jádru (všechny látky, nejrychlejší, do ~$10^{15}$ Hz).  
-- **Iontová** – vzájemný posun kationtů a aniontů v mřížce (iontové krystaly, do ~$10^{13}$ Hz, IR).  
-- **Orientační (dipólová)** – natáčení permanentních dipólů do směru pole (polární molekuly, H₂O; do ~$10^{9}$–$10^{11}$ Hz, závisí na teplotě).  
-- **Prostorová (mezivrstvová, Maxwell-Wagnerova)** – hromadění nábojů na rozhraních a poruchách (nejpomalejší, nízké frekvence).
+**1) Posuvná polarizace**
+- **Elektronová (atomová)** – deformace elektronového obalu vůči jádru, v polárních i nepolárních látkách, nejrychlejší (do ~$10^{15}$ Hz, UV). $\alpha_e = 4\pi\varepsilon_0R^3$ – roste s 3. mocninou poloměru atomu.
+- **Iontová** – vzájemný posun kationtů a aniontů (iontové krystaly, do ~$10^{13}$ Hz, IR), na teplotě nezávisí. $\alpha_i = \dfrac{e^2}{\omega_0^2}\left(\dfrac1m + \dfrac1M\right)$.
 
-![](magistr/B2M34EPL/img/slide-iontova-polarizace.png)
+**2) Orientační (dipólová) polarizace** – natáčení permanentních dipólů do směru pole (polární látky, H₂O, HCl), pomalejší než iontová, **silně závislá na teplotě**: $\alpha_o = \dfrac{p_0^2}{3k_BT}$.
 
-*Zdroj: P11, s. 12–20*
+Celkem (Langevinova–Debyeova rovnice): $\alpha = \alpha_e + \alpha_i + \alpha_o$, $P = P_e + P_i + P_o$.
+
+*Nad rámec přednášky:* prostorová (mezivrstvová, Maxwell-Wagnerova) – hromadění náboje na rozhraních a poruchách, jen nízké frekvence.
+
+![](magistr/B2M34EPL/img/slide-2026-mechanizmy-polarizace.png)
+
+*Zdroj: P11, s. 12–19*
 
 ## Otázka 74: Jak závisí polarizace na frekvenci vnějšího elektrického pole
 
-S rostoucí frekvencí jednotlivé mechanismy **přestávají stíhat** sledovat pole a „vypadávají“ → $\varepsilon_r(\omega)$ klesá **schodovitě**: nejprve prostorová (Hz–kHz), pak orientační (relaxační průběh v MHz–GHz, Debyeův model, maximum ztrát $\varepsilon$), pak iontová (rezonance v IR, ~$10^{13}$ Hz), nakonec elektronová (rezonance v UV, ~$10^{15}$ Hz). Nad UV zůstává $arepsilon_r 	o 1$. U relaxačních mechanismů je pokles plynulý s maximem ztrát, u rezonančních (iontová, elektronová) je rezonanční „zákmit“.
+S rostoucí frekvencí jednotlivé mechanismy **přestávají stíhat** sledovat pole a „vypadávají“ → $\varepsilon_r(\omega)$ klesá **schodovitě**: nejprve prostorová (Hz–kHz), pak orientační (relaxační průběh v MHz–GHz, Debyeův model, maximum ztrát $\varepsilon''$), pak iontová (rezonance v IR, ~$10^{13}$ Hz), nakonec elektronová (rezonance v UV, ~$10^{15}$ Hz). Nad UV zůstává $\varepsilon_r \to 1$. U relaxačních mechanismů je pokles plynulý s maximem ztrát, u rezonančních (iontová, elektronová) je rezonanční „zákmit“.
 
-*Zdroj: P11*
+![](magistr/B2M34EPL/img/slide-2026-polarizace-frekvence.png)
+
+*Zdroj: P11, s. 20 (+ doplněno)*
 
 ## Otázka 75: Nakreslete hysterezní křivku feroelektrika, vyznačte významné hodnoty
 
-Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty:  
-- **$P_s$ – spontánní (saturační) polarizace** (extrapolace nasyceného úseku na $E = 0$),  
-- **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci),  
-- **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).  
+Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty:
+- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem; přesně se odečítá extrapolací nasyceného úseku na $E = 0$ = spontánní polarizace),
+- **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci),
+- **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).
 Při prvním zapnutí pole vychází z počátku **panenská křivka**. Plocha smyčky = ztráty na cyklus. Nad $T_C$ zaniká (paraelektrikum). Příklady: BaTiO₃, PZT.
 
 ![](magistr/B2M34EPL/img/hystereze-feroelektrik.jpg)
 
-*Zdroj: P11, s. 31–33; Moodle – hystereze feroelektrik*
+*Zdroj: P11, s. 25–31; Moodle – hystereze feroelektrik*
 
 ## Otázka 76: Popište piezoelektrický jev
 
-**Přímý jev:** mechanické namáhání (tlak, tah) krystalu bez středu symetrie → posun iontů → změna polarizace → na plochách vzniká **elektrický náboj/napětí**: $P = d\cdot\sigma$ ($d$ = piezoelektrický koeficient).  
-**Nepřímý (obrácený) jev:** přiložené elektrické pole → **mechanická deformace** krystalu.  
+**Přímý jev:** mechanické namáhání (tlak, tah) krystalu bez středu symetrie → posun iontů → změna polarizace → na plochách vzniká **elektrický náboj/napětí**: $P = d\cdot\sigma$ ($d$ = piezoelektrický koeficient).
+**Nepřímý (obrácený) jev:** přiložené elektrické pole → **mechanická deformace** krystalu.
 Podmínka: krystal **bez středu souměrnosti** (20 z 32 bodových grup). Materiály: křemen (SiO₂), PZT, BaTiO₃, ZnO, AlN. Každé feroelektrikum je piezoelektrické, ne naopak. Využití: senzory tlaku a zrychlení, krystalové oscilátory, ultrazvuk, aktuátory, SAW filtry.
 
-*Zdroj: P11, s. 31, 38–43*
+Obecně $P_i = \sum_{j=1}^{6} d_{ij}X_j$ ($j$ = 1–3 tah/tlak, 4–6 smyk); u tetragonálních krystalů (4mm) jsou nezávislé jen $d_{31}, d_{33}, d_{15}$. Nezaměňovat s **elektrostrikcí** – ta je ve všech dielektrikách a směr deformace **nezávisí na polaritě** napětí.
+
+*Zdroj: P11, s. 24, 32–37*
 
 ## Otázka 77: Jaké jsou mechanizmy průrazu dielektrika
 
-Při velmi vysoké intenzitě pole se dielektrikum stane vodivým:  
-- **Tepelný** – ztráty zahřívají materiál → roste vodivost (iontová) → ještě víc tepla (kladná zpětná vazba).  
-- **Lavinový (elektrický)** – urychlené elektrony nárazovou ionizací uvolní další elektrony → lavina.  
-- **Výbojový** – částečné výboje v dutinách/pórech postupně erodují materiál („stromečky“).  
-- **Elektrolytický (elektrochemický)** – pohybem iontů a vlivem vlhkosti se postupně tvoří vodivé cesty.  
+Při velmi vysoké intenzitě pole se dielektrikum stane vodivým:
+- **Tepelný** – ztráty zahřívají materiál → roste vodivost (iontová) → ještě víc tepla (kladná zpětná vazba).
+- **Lavinový (elektrický)** – urychlené elektrony nárazovou ionizací uvolní další elektrony → lavina.
+- **Výbojový** – částečné výboje v dutinách/pórech postupně erodují materiál („stromečky“).
+- **Elektrolytický (elektrochemický)** – pohybem iontů a vlivem vlhkosti se postupně tvoří vodivé cesty.
+- **Elektromechanický** – elektrostatická přitažlivá síla mezi elektrodami mechanicky stlačí a ztenčí měkčí izolant.
+
+Podle doby namáhání: lavinový, elektromechanický a tepelný jsou rychlé (ns–ms, vysoká pole), výbojový a elektrolytický pomalé (až roky, nižší pole).
+
 Elektrická pevnost závisí na homogenitě, geometrii, typu namáhání (DC/AC/puls) a okolí (vlhkost, teplota).
 
-*Zdroj: P11, s. 49–52*
+![](magistr/B2M34EPL/img/slide-2026-prurazy.png)
+
+*Zdroj: P11, s. 42–45*
 
 ## Otázka 78: Jaký je vztah mezi elektrickou a tepelnou vodivostí kovů
 
@@ -305,8 +326,8 @@ Po překročení kterékoli z nich přejde materiál do normálního stavu. (Ovl
 
 ## Otázka 86: Porovnejte supravodiče 1. a 2. druhu
 
-- **1. druhu:** čisté kovy (Hg, Pb, Sn, Al, Nb…), nízká $T_c$ a nízké kritické pole $H_c$. **Dokonalý diamagnetismus** až do $H_c$, pak skokem přechod do normálního stavu. Proud teče jen v povrchové vrstvě. Prakticky nevyužitelné.  
-- **2. druhu:** slitiny a sloučeniny (NbTi, Nb₃Sn, YBCO – vysokoteplotní). Dvě kritická pole: pod $H_{c1}$ Meissnerův stav, mezi $H_{c1}$ a $H_{c2}$ **smíšený (vírový) stav** – pole proniká v kvantovaných **vírech** (Abrikosovova mříž, tok $\Phi_0$), nad $H_{c2}$ normální stav. $H_{c2}$ může být velmi vysoké → **supravodivé magnety** (MRI, LHC). Rozlišení podle Ginzburgova-Landauova parametru $\kappa = \lambda/\xi$ ($< 1/\sqrt2$ → 1. druh).
+- **1. druhu:** většina čistých kovů (Hg, Pb, Sn, Al…), nízká $T_c$ a nízké kritické pole $H_c$. **Dokonalý diamagnetismus** až do $H_c$, pak skokem přechod do normálního stavu. Proud teče jen v povrchové vrstvě. Prakticky nevyužitelné.
+- **2. druhu:** slitiny a sloučeniny, z čistých kovů Nb a V (NbTi, Nb₃Sn, YBCO – vysokoteplotní). Dvě kritická pole: pod $H_{c1}$ Meissnerův stav, mezi $H_{c1}$ a $H_{c2}$ **smíšený (vírový) stav** – pole proniká v kvantovaných **vírech** (Abrikosovova mříž, tok $\Phi_0$), nad $H_{c2}$ normální stav. $H_{c2}$ může být velmi vysoké → **supravodivé magnety** (MRI, LHC). Rozlišení podle Ginzburgova-Landauova parametru $\kappa = \lambda/\xi$ ($< 1/\sqrt2$ → 1. druh).
 
 ![](magistr/B2M34EPL/img/slide-supravodice-I-II.png)
 

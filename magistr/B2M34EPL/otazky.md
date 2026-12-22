@@ -44,6 +44,10 @@ rotace: symetrie přes rotační osu
 
 Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **reflexe** (zrcadlová rovina), **inverze** (střed symetrie), **rotační inverze** (rotace + inverze). V krystalu navíc **translace** a jejich kombinace: **šroubová osa** (rotace + posun) a **skluzová rovina** (zrcadlení + posun).
 
+**Proč jen $n = 1, 2, 3, 4, 6$:** otočení musí převést mřížku samu na sebe → $2\cos\varphi$ musí být celé číslo → $\varphi = 0, 60, 90, 120, 180°$. Pětičetná osa nejde sloučit s translační periodicitou (jen kvazikrystaly).
+
+**Počty:** 7 krystalových soustav, 14 Bravaisových mřížek, 32 bodových grup, 230 prostorových grup. Krystal **se středem symetrie nemůže být piezoelektrický**.
+
 ## otázka 6: Vyberte jednu z krystalových soustav a popište její vlastnosti
 
 Pokud máš rád svuj čas a život tak vyber kubickou a věz že je to prostě spíčená kostka.  
