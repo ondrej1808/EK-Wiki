@@ -1,0 +1,148 @@
+# 5 – Dvoustupňový OZ: zisk 60 a 80 dB
+
+*Zdroj: `003_OpAmp_gm_over_id.pdf` s. 5–11; `006_OpAmp_60dB.pdf` s. 13–39; `007_OpAmp_80dB.pdf` s. 5–29; domácí úkoly hw05, hw07. **Přednášky:** `05 OpAmp-pro` s. 2–9, 25–27; `06 OpAmp návrh II` s. 2, 16–17, 30–41. Úplný návrh podle přednášky je v [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+
+## Operační zesilovač jako blok
+
+**Bloky (05 s. 2, 8):** diferenční stupeň → druhý ziskový stupeň → (výstupní buffer), k tomu kompenzace a proudové reference. Pohled převodů: **V→I** (pár M1, M2) → **I→V** (zrcadlo M3, M4 a uzel s velkou impedancí) → **V→I** (M6) → **I→V** (M7 jako zátěž).
+
+| Statické parametry (05 s. 4) | Dynamické (05 s. 5–7) |
+|---|---|
+| zisk $A_v$, vstupní odpor a kapacita, rozsah ICMR | GB, fázová bezpečnost |
+| offset $V_{OS}$, vstupní proudy $I_{B1}$, $I_{B2}$, $I_{OS}=I_{B1}-I_{B2}$ | **SR**: strmost při velkém signálu, omezuje ji proud 1. stupně |
+| CMRR, šum $e_n$, $i_n$ | **doba ustálení** $T_s$: do zadané tolerance, malý signál, určuje ji GB a PM |
+| | $PSRR=\frac{\Delta V_{DD}}{\Delta V_{OUT}}A_v$ |
+
+**MOS proti bipolárnímu OZ (06 s. 2):** plus: nepatrný vstupní proud, velký vstupní odpor, malý proudový šum. Minus: větší rozptyl offsetu a jeho drift 5–50 µV/°C, větší šum 1/f.
+
+**Zapojení (05 s. 3):** invertující $A=-\frac{R_2}{R_1}$, neinvertující $A=1+\frac{R_2}{R_1}$.
+
+## Dvě číslování téhož obvodu
+
+| Funkce | Přednáška (05, 06) | Cvičení (schéma níže) |
+|---|---|---|
+| pár, invertující vstup | **M1** | M4 |
+| pár, neinvertující vstup | **M2** | M5 |
+| zrcadlová zátěž (dioda / výstup) | **M3 / M4** | M9 / M10 |
+| zdroj páru | **M5** | M1 |
+| 2. stupeň, zesilovací | **M6** | M11 |
+| 2. stupeň, zátěž | **M7** | M15 |
+| bias (dioda) | **M8** | M2 |
+
+V písemce používej číslování přednášky a schéma vždy nakresli s popisky.
+
+> [!important] Pozor na znaménko vstupů
+>
+> U samotného OTA z [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md) je neinvertující vstup M1 (strana diody). Druhý stupeň přidá inverzi, takže u celého dvoustupňového OZ je neinvertující **M2**.
+
+![Dvoustupňový operační zesilovač](magistr/B2M34NAIO/img/oz-dvoustupnovy.svg)
+
+## Bloky
+
+| Blok | Tranzistory | Úkol |
+|---|---|---|
+| Bias | M2 + $I_{bias}$ | vytvoří $V_{GS}$ pro NMOS zdroje |
+| 1. stupeň | M4/M5, M9/M10, M1 | diferenční vstup, zisk 40–55 dB |
+| 2. stupeň | M11 (společný zdroj), M15 | zisk a rozkmit výstupu |
+| Kompenzace | $C_C$, $R_Z$ | stabilita, viz [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md) |
+
+**Neinvertující vstup** celého OZ je hradlo **M5** (strana STAGE1): M5 otevřu → STAGE1 klesne → M11 se otevře víc → OUT stoupne.
+
+$$
+A_0=A_{V1}A_{V2}=g_{m4}(r_{o5}\parallel r_{o10})\cdot g_{m11}(r_{o11}\parallel r_{o15}\parallel R_L)
+$$
+
+V decibelech se zisky **sčítají**: 50 dB + 30 dB = 80 dB, tj. 316 · 31,6 = 10⁴.
+
+**Proč dva stupně:** jeden stupeň má strop daný $\frac{g_m}{I_D}V_A$ a při malém napájení se kaskódy nevejdou. Druhý stupeň přidá zisk a rozkmit $V_{DSAT15}$ až $V_{DD}-V_{DSAT11}$. Cenou jsou dva póly s vysokou impedancí, a tedy nutná kompenzace.
+
+**Vzorce přednášky (05 s. 26):**
+
+$$
+A_{v1}=\frac{g_{m1}}{g_{ds2}+g_{ds4}}=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)},\qquad A_{v2}=\frac{g_{m6}}{g_{ds6}+g_{ds7}}=\frac{g_{m6}}{I_6(\lambda_6+\lambda_7)}
+$$
+
+$$
+SR=\frac{I_5}{C_C}\quad(I_7\gg I_5)
+$$
+
+## Specifikace ve cvičení
+
+| | 60 dB (hw06) | 80 dB (hw07) |
+|---|---|---|
+| $A_0$ | ≈ 60 dB | ≥ 80 dB |
+| ICC | ≤ 5 µA | ≤ 5 µA (druhá verze prezentace 007 a 008 uvádí ≤ 3 µA) |
+| VDD | 1,8–2,5 V | 1,8–2,5 V |
+| W zrcadel | ≥ 2,5 µm | ≥ 1,5 µm |
+| Zátěž | báze BJT v bandgapu, 2 pF (v hw05 $R_L$ = 100 kΩ) | 10 MΩ, 2 pF |
+
+Zatížení v bandgapu: vstup dvou bází, celkem řádu 100–900 nA, výstup na 1,18 V.
+
+## Kroky návrhu
+
+1. **Proudový rozpočet:** $I_{CC}=I_{bias}+I_{TAIL}+I_{out}$. Slidy: 0,35 + 2,8 + 1,75 = 4,9 µA.
+2. **Rozdělení zisku:** např. 50 + 30 dB (80 dB) nebo 50 + 10 dB (60 dB).
+3. **nCM, pCM:** IC = 10, dlouhé L.
+4. **Dif. pár:** IC 0,1–0,4, L ≈ 2 µm.
+5. **M11:** IC 1–10, $g_m/I_D$ ≈ 10–15 V⁻¹, proud $I_{M15}$ + proud zátěže.
+6. **M15:** zrcadlo z $I_{bias}$; pro větší $r_{out}$ delší L nebo **dva tranzistory v sérii** (M15 + M16, efektivně 2·L).
+
+> [!important] Nulový systematický offset (05 s. 25)
+>
+> V číslování přednášky: $V_{SG4}=V_{SG6}$ dá $I_6=\frac{S_6}{S_4}I_4$, zrcadlo dá $I_7=\frac{S_7}{S_5}\cdot2I_4$. Z $I_6=I_7$ plyne
+> $$\boxed{\frac{S_6}{S_4}=2\,\frac{S_7}{S_5}}$$
+> M4 je jediný tranzistor, jehož saturace není zapojením vynucená; tahle podmínka ji zajistí.
+>
+> Totéž v číslování cvičení: v klidu má být STAGE1 na stejném napětí jako drain M9, tedy $V_{GS11}=V_{GS9}$. Pak M11 zrcadlí M9 a musí platit
+> $$\frac{(W/L)_{11}}{(W/L)_{9}}=\frac{I_{M15}}{I_{TAIL}/2}$$
+> Jinak se výstup bez zpětné vazby přilepí k napájení.
+
+## Kaskódování a plně diferenční OZ (06 s. 30–41)
+
+**Slabiny jednoduchého OTA:** omezený zisk, stabilita při velké zátěži u dvou stupňů, malý PSRR.
+
+![Kaskódovaný první stupeň](magistr/B2M34NAIO/img/oz-kaskoda.svg)
+
+- **Kaskóda v 1. stupni:** $r_{o1}\approx(g_{mC4}r_{dsC4})r_{ds4}\parallel(g_{mC2}r_{dsC2})r_{ds2}$, zisk vzroste řádově o $g_{mC}r_{dsC}/2$. Potřebuje předpětí $V_{BN}$, $V_{BP}$ a posun úrovně pro M6 ($V_{O1}$ už neleží o $V_{SG}$ pod VDD).
+- Samotný kaskódový stupeň: $p_1\approx-\frac{1}{C_Lr_{o1}}$, $GB\approx\frac{g_{m1}}{C_L}$. Kompenzuje ho **zátěž**, ale má malý rozkmit výstupu, proto se přidává druhý stupeň.
+- **Kaskóda ve 2. stupni** (MC6, MC5): větší $A_{v2}$, menší rozkmit.
+- **Skládaná kaskóda** (folded cascode): signálový proud se „přeloží“ do větve opačného typu, takže větev páru a výstupní větev nesdílejí stejné napětí. Větší ICMR, větší spotřeba (*důvod mimo podklady*).
+
+**Plně diferenční OZ:** dva výstupy, větší dynamický rozsah a odolnost proti rušení. Souhlasnou úroveň výstupů musí držet obvod **CMFB** (Common-Mode Feedback), jinak se výstupy „odplaví“ k napájení.
+
+**Offset plně diferenční skládané kaskody (06 s. 40–41)**, M3/M4 a M9/M10 jsou proudové zdroje:
+
+$$
+v_{os}^2=\sigma_{VT1,2}^2+\left(\frac{I_0}{2g_{m1}}\right)^2\sigma_{\beta1,2}^2+\sum_{k=3,9}\left(\frac{g_{mk}}{g_{m1}}\right)^2\left[\sigma_{VTk}^2+\left(\frac{I_k}{g_{mk}}\right)^2\sigma_{\beta k}^2\right]
+$$
+
+Čtení: vstupní pár jde do offsetu celý, zdroje jen v poměru $g_{mk}/g_{m1}$. Kaskódové tranzistory skoro nepřispívají. Postup: odhad vzorcem, potom Monte Carlo.
+
+## Příklad A: 60 dB s odporovou zátěží 100 kΩ (hw05)
+
+- První stupeň: $g_m/I_D$ = 25,42; $I_D$ = 1 µA; $r_{out}=16{,}89\parallel144=15{,}1$ MΩ → $A_{V1}=384$ (51,7 dB).
+- Druhý stupeň: $g_m/I_D$ = 9,26; $I$ = 2,52 µA; $r_{out}\approx R_L$ = 99 kΩ → $A_{V2}=2{,}31$ (7,3 dB).
+- Celkem 51,7 + 7,3 = **59 dB**.
+
+**Poučení:** malý $R_L$ zničí zisk 2. stupně. Prodloužení L u M11 nepomůže, rozhoduje $g_{m11}R_L$.
+
+## Příklad B: 80 dB s $R_L$ = 10 MΩ (na papír)
+
+**Zadání:** VDD = 2,5 V, ICC ≤ 5 µA, $A_0$ ≥ 80 dB, $R_L$ = 10 MΩ. Použij hodnoty páru z tabulky v [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md) pro L = 1,6 µm.
+
+1. **Proudy:** $I_{bias}$ = 0,35 µA, $I_{TAIL}$ = 2,8 µA (m = 8), $I_{out}$ = 0,35 µA (m = 1) → ICC = 3,5 µA. Pro $R_L$ = 10 MΩ stačí malý výstupní proud: rozkmit ±1 V potřebuje jen 0,1 µA.
+2. **1. stupeň:** $24{,}9\cdot1{,}4\,\mu\cdot9{,}1\,\text{M}=317$ → 50 dB.
+3. **Potřebný 2. stupeň:** 30 dB = 31,6×.
+4. **M11, M15:** L = 17 µm, $V_A$ ≈ 14,4·17 = 245 V (P) a 9·17 = 153 V (N) → $r_{o11}$ = 700 MΩ, $r_{o15}$ = 437 MΩ. Tedy $R_{out}=700\parallel437\parallel10=9{,}64$ MΩ: rozhoduje $R_L$.
+5. **$g_m/I_D$ = 10 V⁻¹** → $g_{m11}$ = 3,5 µS, $A_{V2}=3{,}5\cdot9{,}64=33{,}7$ → 30,6 dB.
+6. **Celkem 80,6 dB.** Splněno s malou rezervou. Rezervu přidá M11 v MI ($g_m/I_D$ ≈ 20 dá +6 dB) nebo větší $I_{out}$.
+7. **W:** nCM $\frac{0{,}35\cdot17}{0{,}3883\cdot10}=1{,}53$ µm (≥ 1,5 µm ✓); M11 podle IC = 10: $\frac{0{,}35\cdot17}{0{,}1058\cdot10}=5{,}6$ µm.
+
+Domácí úkol se stejnou koncepcí (W₁₁ = 5,38 µm, L = 17 µm) dal v simulaci asi 81 dB a ICC 3,15 µA.
+
+## Na co si dát pozor v simulaci
+
+- Při $A_0$ = 80 dB stačí **desítky až stovky µV offsetu** a výstup saturuje. V testbenchi se proto DC pracovní bod nastaví zpětnou vazbou přes obří R (1 GΩ) a obří C (1 F), střídavě je smyčka rozpojená.
+- Zisk $g_mr_o$ **nezávisí na proudu** při pevném IC a L ($r_o\propto1/I_D$), s výjimkou stupně zatíženého $R_L$: tam zisk roste s proudem.
+- Teplota: ve WI $\frac{g_m}{I_D}=\frac{1}{nU_T}$ klesá s T, takže zisk s teplotou mírně klesá. V první verzi hw07 to ukazuje i 2. stupeň při 1,8 V: 36,9 dB při −40 °C, 34,8 dB při 125 °C.
+- **Bez kompenzace** měl hw07 fázovou bezpečnost zápornou. Zadání řešilo jen DC zisk; pro použití ve smyčce je třeba $C_C$.

@@ -60,7 +60,7 @@ Proud hlavního zdroje je **rozdíl dopředného $i_f$ a zpětného $i_r$ proudu
 
 **Co je svodový (leakage) proud:** neideální složka proudu báze, kterou tvoří **rekombinace nosičů v přechodu báze-emitor** (v jeho vyprázdněné oblasti a na povrchu). Tyto nosiče zaniknou dřív, než by prošly bází do kolektoru – proud báze tedy teče, ale kolektorový proud nepřibude. V Gummel–Poonově modelu ho popisují parametry $I_{SE}$ („B–E leakage saturation current“) a $n_E$ („B–E leakage emission coefficient“, výchozí hodnota 1,5).
 
-*Zdroje:* [Wikipedia – Gummel–Poon model](https://en.wikipedia.org/wiki/Gummel%E2%80%93Poon_model) (tabulka parametrů ISE, NE); [H. Spieler (LBNL) – Amplifying Devices, s. 5](https://www-physics.lbl.gov/ spieler/Heidelberg_Notes_2001/pdf/V_Amplifying_Devices_and_Microelectronics.pdf#page=5) (pokles zesílení při malém proudu = rekombinace ve vyprázdněné oblasti přechodu B-E).
+*Zdroje:* [Wikipedia – Gummel–Poon model](https://en.wikipedia.org/wiki/Gummel%E2%80%93Poon_model) (tabulka parametrů ISE, NE); [H. Spieler (LBNL) – Amplifying Devices, s. 5](https://www-physics.lbl.gov/~spieler/Heidelberg_Notes_2001/pdf/V_Amplifying_Devices_and_Microelectronics.pdf#page=5) (pokles zesílení při malém proudu = rekombinace ve vyprázdněné oblasti přechodu B-E).
 
 **Proud báze má dvě složky** (dioda $i_1$ jádra): $i_B = \underbrace{i_f/\beta_F}_{\text{užitečná}} + \underbrace{i_e}_{\text{svodová}}$.
 
@@ -91,7 +91,7 @@ $$
 
 > **Odpověď:** Při velkém proudu kolektoru (nad zlomovým proudem $I_{KF}$) nastává **vysoká injekce** – v bázi je tolik injektovaných nosičů jako příměsí. Kolektorový proud pak roste s napětím $v_{\mathrm{BE}}$ pomaleji: v grafu (obrázek níže) se směrnice $\ln i_C$ zlomí z **1 na $\frac12$**, kdežto bázový proud roste dál se směrnicí 1. Přímky $\ln i_C$ a $\ln i_B$ se sbližují, a protože jejich vzdálenost je $\ln\beta$, **zesílení $\beta = i_C/i_B$ klesá**.
 
-![Závislost logaritmu bázového a kolektorového proudu na $v_{\mathrm{BE}}/v_T$ (BJT6.pdf, s. 10)](magistr/B2M31IASA/img/bjt_lnIB_lnIC.png)
+![Závislost logaritmu bázového a kolektorového proudu na v_BE/v_T (BJT6.pdf, s. 10)](magistr/B2M31IASA/img/bjt_lnIB_lnIC.png)
 *Závislost logaritmu bázového a kolektorového proudu na $v_{\mathrm{BE}}/v_T$ (BJT6.pdf, s. 10)*
 
 Graf ukazuje logaritmus bázového a kolektorového proudu v závislosti na $v_{\mathrm{BE}}/v_T$. Exponenciála $e^{v_{\mathrm{BE}}/(n v_T)}$ je v něm přímka se směrnicí $1/n$ ($n$ = emisní koeficient složky proudu, která právě převládá), a svislá vzdálenost přímek $i_C$ a $i_B$ odpovídá $\ln\beta$.
@@ -181,7 +181,7 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 
 > **Odpověď:** **Průletová doba** $\tau_f$ je průměrná doba, za kterou minoritní nosiče injektované z emitoru **projdou bází do kolektoru**. Určuje, kolik náboje je v bázi uloženo ($q_f = \tau_f\, i_f$, difúzní kapacita), a tím i **rychlost tranzistoru** (mezní kmitočet $f_T \approx 1/(2\pi\tau_f)$). Závislost na přímém proudu (obrázek níže): pro **malé a střední proudy je konstantní** $\tau_f = \tau_F$, pro **velké proudy** (nad $I_{\tau F}$) **prudce roste** – tranzistor je pomalejší.
 
-![Závislost průletové doby $\tau_f$ na přímém proudu $i_f$](magistr/B2M31IASA/img/bjt_tauf_if.png)
+![Závislost průletové doby tau_f na přímém proudu i_f](magistr/B2M31IASA/img/bjt_tauf_if.png)
 *Závislost průletové doby $\tau_f$ na přímém proudu $i_f$*
 
 **Vysvětlení:**
@@ -199,7 +199,7 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 ![Schematický řez planárním NPN tranzistorem – vnitřní a vnější báze, rozdělení kapacity B-C (vlastní kresba)](magistr/B2M31IASA/img/bjt_rez.png)
 *Schematický řez planárním NPN tranzistorem – vnitřní a vnější báze, rozdělení kapacity B-C (vlastní kresba)*
 
-![Výřez náhradního modelu: vnitřní kapacita $i_8$ a vnější kapacita $i_9$ (barvy odpovídají řezu)](magistr/B2M31IASA/img/bjt_kap_bc.png)
+![Výřez náhradního modelu: vnitřní kapacita i_8 a vnější kapacita i_9 (barvy odpovídají řezu)](magistr/B2M31IASA/img/bjt_kap_bc.png)
 *Výřez náhradního modelu: vnitřní kapacita $i_8$ a vnější kapacita $i_9$ (barvy odpovídají řezu)*
 
 *Zdroje:* [Qucs – Technical documentation, Gummel–Poon model](https://qucs.github.io/tech/node70.html) (kapacita B-C rozdělena na vnější a vnitřní část, parametr XCJC); [US5525818A – Reducing extrinsic base-collector capacitance](https://patents.google.com/patent/US5525818) (vnitřní a vnější báze a jejich podíl na kapacitě B-C).
@@ -233,3 +233,13 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 $T$ je jmenovitá teplota, $T'$ nová teplota.
 
 ## <del>Šumový model bipolárního tranzistoru (znát jen typy šumu, ne náhradní obvod)</del>
+
+<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/BJT6.pdf#page=45" target="_blank" rel="noopener">BJT6.pdf, s. 45–48</a></small></p>
+
+> Podle zadavatele v testu nebude; doplněno pro úplnost.
+
+| Zdroj šumu | Typ šumu | Spektrální hustota |
+|---|---|---|
+| kolektorový proud | **výstřelový** | $2qi_C$ |
+| bázový proud | **výstřelový + blikavý + iontový** (iontový, burst, nebývá naprogramován) | $2qi_B + k_F\dfrac{i_B^{a_F}}{f} + k_B\dfrac{i_B^{a_B}}{1+(f/f_B)^2}$ |
+| odpory $r_b$, $r_C$, $r_E$ | **tepelný** | $4kT/r$ |

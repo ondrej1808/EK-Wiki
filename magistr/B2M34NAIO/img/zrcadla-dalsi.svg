@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="140" y="24" font-size="16" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">a) s odpory ve zdrojích</tspan></text>
+<polyline points="122,160 104,160" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="104,145 104,175" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="98,142 98,178" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="98,148 80,148 80,128" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="98,172 80,172 80,192" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="97,172 90,172" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="82.0,172.0 90.0,168.0 90.0,176.0" fill="#111"/>
+<text x="72" y="165" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<polyline points="168,160 186,160" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="186,145 186,175" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="192,142 192,178" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="192,148 210,148 210,128" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="192,172 210,172 210,192" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="193,172 200,172" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="208.0,172.0 200.0,176.0 200.0,168.0" fill="#111"/>
+<text x="218" y="165" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M2</tspan></text>
+<polyline points="122,160 168,160" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="80,128 80,70" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="80,105 140,105 140,160" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="80" cy="105" r="3.6" fill="#111"/>
+<circle cx="140" cy="160" r="3.6" fill="#111"/>
+<polyline points="80,60 80,87" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="80.0,95.0 76.0,87.0 84.0,87.0" fill="#c0392b"/>
+<text x="70" y="80" font-size="15" text-anchor="end" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">IN</tspan></text>
+<polyline points="210,128 210,64" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="210" cy="60" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="210,75 210,102" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="210.0,110.0 206.0,102.0 214.0,102.0" fill="#c0392b"/>
+<text x="220" y="95" font-size="15" text-anchor="start" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">OUT</tspan></text>
+<polyline points="80,192 80,278" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="73" y="217" width="14" height="36" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="67" y="240" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">R</tspan><tspan dy="4" font-size="10.8">S</tspan></text>
+<polyline points="210,192 210,278" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="203" y="217" width="14" height="36" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="223" y="240" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">R</tspan><tspan dy="4" font-size="10.8">S</tspan></text>
+<polyline points="60,278 230,278" fill="none" stroke="#111" stroke-width="3"/>
+<text x="145" y="310" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">R</tspan><tspan dy="4" font-size="10.1">out</tspan><tspan dy="-4"> = r</tspan><tspan dy="4" font-size="10.1">ds2</tspan><tspan dy="-4">[1+R</tspan><tspan dy="4" font-size="10.1">S</tspan><tspan dy="-4">(g</tspan><tspan dy="4" font-size="10.1">m2</tspan><tspan dy="-4">+g</tspan><tspan dy="4" font-size="10.1">s2</tspan><tspan dy="-4">+g</tspan><tspan dy="4" font-size="10.1">ds2</tspan><tspan dy="-4">)]</tspan></text>
+<text x="470" y="24" font-size="16" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">b) Wilsonovo</tspan></text>
+<polyline points="442,230 424,230" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="424,215 424,245" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="418,212 418,248" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="418,218 400,218 400,198" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="418,242 400,242 400,262" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="417,242 410,242" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="402.0,242.0 410.0,238.0 410.0,246.0" fill="#111"/>
+<text x="392" y="235" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<polyline points="508,230 526,230" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="526,215 526,245" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="532,212 532,248" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="532,218 550,218 550,198" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="532,242 550,242 550,262" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="533,242 540,242" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="548.0,242.0 540.0,246.0 540.0,238.0" fill="#111"/>
+<text x="558" y="235" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M2</tspan></text>
+<polyline points="508,130 526,130" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="526,115 526,145" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="532,112 532,148" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="532,118 550,118 550,98" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="532,142 550,142 550,162" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="533,142 540,142" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="548.0,142.0 540.0,146.0 540.0,138.0" fill="#111"/>
+<text x="558" y="135" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M3</tspan></text>
+<polyline points="442,230 508,230" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="550,162 550,198" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="400,198 400,64" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="400" cy="130" r="3.6" fill="#111"/>
+<polyline points="400,130 508,130" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="550,180 475,180 475,230" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="550" cy="180" r="3.6" fill="#111"/>
+<circle cx="475" cy="230" r="3.6" fill="#111"/>
+<polyline points="400,55 400,87" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="400.0,95.0 396.0,87.0 404.0,87.0" fill="#c0392b"/>
+<text x="390" y="80" font-size="15" text-anchor="end" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">IN</tspan></text>
+<polyline points="550,98 550,64" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="550" cy="60" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="550,72 550,87" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="550.0,95.0 546.0,87.0 554.0,87.0" fill="#c0392b"/>
+<text x="560" y="88" font-size="15" text-anchor="start" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">OUT</tspan></text>
+<polyline points="400,262 400,278" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="550,262 550,278" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="380,278 570,278" fill="none" stroke="#111" stroke-width="3"/>
+<text x="470" y="310" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">R</tspan><tspan dy="4" font-size="10.1">out</tspan><tspan dy="-4"> ≈ řádu g</tspan><tspan dy="4" font-size="10.1">m</tspan><tspan dy="-4">r</tspan><tspan dy="4" font-size="10.1">ds</tspan><tspan dy="-10" font-size="10.1">2</tspan><tspan dy="6"> (asi polovina kaskody)</tspan></text>
+<text x="470" y="332" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">zpětná vazba M2 → M1 → hradlo M3</tspan></text></svg>

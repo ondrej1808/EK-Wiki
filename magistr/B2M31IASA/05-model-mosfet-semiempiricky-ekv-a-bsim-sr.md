@@ -42,7 +42,7 @@
 
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=7" target="_blank" rel="noopener">MOSFET6.pdf, s. 7–8</a></small></p>
 
-![Závislost prahového napětí na $v_{\mathrm{DS}}$](magistr/B2M31IASA/img/mosfet_vt_vds.png)
+![Závislost prahového napětí na v_DS](magistr/B2M31IASA/img/mosfet_vt_vds.png)
 *Závislost prahového napětí na $v_{\mathrm{DS}}$*
 
 - Prahové napětí **klesá s rostoucím $v_{\mathrm{DS}}$** (člen $-\sigma v_{\mathrm{DS}}$) – u krátkého kanálu drain snižuje potenciálovou bariéru (DIBL).
@@ -94,7 +94,7 @@
 
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=13" target="_blank" rel="noopener">MOSFET6.pdf, s. 13–14</a></small></p>
 
-![Meyerův model – kapacity $C_{GB}$, $C_{GS}$, $C_{GD}$ (normováno na $C_{\mathrm{ox}}$)](magistr/B2M31IASA/img/mosfet_meyer.png)
+![Meyerův model – kapacity C_GB, C_GS, C_GD (normováno na C_ox)](magistr/B2M31IASA/img/mosfet_meyer.png)
 *Meyerův model – kapacity $C_{GB}$, $C_{GS}$, $C_{GD}$ (normováno na $C_{\mathrm{ox}}$)*
 
 - Gate se chová jako deskový kondenzátor $C_{\mathrm{ox}} = \frac{\varepsilon_{\mathrm{ox}}}{t_{\mathrm{ox}}} L_e W$, kapacity jsou ale vysoce nelineární v závislosti na $v_{\mathrm{GS}}$.
@@ -129,7 +129,7 @@ Novější BSIM (BSIM6, BSIM-CMG) už také přecházejí na nábojový přístu
 
 > **Odpověď:** Pinch-off napětí $V_P$ v EKV **není napětí mezi drainem a sourcem**, ale **potenciál kanálu** (vůči substrátu), při kterém se **hustota inverzního náboje vyrovná hustotě náboje ochuzené oblasti** (obrázek níže). Vyjadřuje, jak moc gate „otevřel“ kanál: $V_P \approx (V_G - V_{T0})/n$. Porovnáním $V_S$ a $V_D$ s $V_P$ model určí režim tranzistoru a díky tomu zůstává **symetrický** vůči source a drainu.
 
-![Pinch-off napětí v EKV (schematicky, vlastní kresba): a) náboje podél kanálu – v bodě $V_P$ se vyrovnají, b) $V_P$ roste s napětím gatu se sklonem $1/n$](magistr/B2M31IASA/img/pinchoff.png)
+![Pinch-off napětí v EKV (schematicky, vlastní kresba): a) náboje podél kanálu – v bodě V_P se vyrovnají, b) V_P roste s napětím gatu se sklonem 1/n](magistr/B2M31IASA/img/pinchoff.png)
 *Pinch-off napětí v EKV (schematicky, vlastní kresba): a) náboje podél kanálu – v bodě $V_P$ se vyrovnají, b) $V_P$ roste s napětím gatu se sklonem $1/n$*
 
 - **Režimy:** $V_S < V_P$ $\Rightarrow$ kanál je u source otevřený, teče dopředný proud $I_F$; $V_D < V_P$ $\Rightarrow$ otevřený i u drainu (teče i $I_R$). Když $V_D$ stoupne nad $V_P$, kanál se u drainu zaškrtí, $I_R$ je zanedbatelný $\Rightarrow$ **saturace**, $V_{D,\mathrm{sat}} = V_P - V_S$.

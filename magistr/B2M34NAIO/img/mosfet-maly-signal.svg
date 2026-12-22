@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><circle cx="40" cy="60" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="28" y="65" font-size="16" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">G</tspan></text>
+<polyline points="44,60 150,60" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="100,60 100,110" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="100,170 100,120" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="86,110 114,110" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="86,120 114,120" fill="none" stroke="#111" stroke-width="3"/>
+<text x="119" y="120" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">C</tspan><tspan dy="4" font-size="10.8">gs</tspan></text>
+<circle cx="100" cy="60" r="3.6" fill="#111"/>
+<polyline points="100,170 100,200" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="150,60 195,60" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="250,60 205,60" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="195,46 195,74" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="205,46 205,74" fill="none" stroke="#111" stroke-width="3"/>
+<text x="200" y="40" font-size="15" text-anchor="middle" fill="#111"><tspan dy="0">C</tspan><tspan dy="4" font-size="10.8">gd</tspan></text>
+<polyline points="250,60 640,60" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="644" cy="60" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="656" y="65" font-size="16" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">D</tspan></text>
+<circle cx="290" cy="60" r="3.6" fill="#111"/>
+<polyline points="290,60 290,85" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="290,85 290,145" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="290,96 307,115 290,134 273,115" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="290,104 290,118" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="290.0,126.0 286.0,118.0 294.0,118.0" fill="#111"/>
+<text x="312" y="120" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">g</tspan><tspan dy="4" font-size="10.8">m</tspan><tspan dy="-4">v</tspan><tspan dy="4" font-size="10.8">gs</tspan></text>
+<polyline points="290,145 290,200" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="410" cy="60" r="3.6" fill="#111"/>
+<polyline points="410,60 410,85" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="410,85 410,145" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="410,96 427,115 410,134 393,115" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="410,104 410,118" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="410.0,126.0 406.0,118.0 414.0,118.0" fill="#111"/>
+<text x="432" y="120" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">g</tspan><tspan dy="4" font-size="10.8">mb</tspan><tspan dy="-4">v</tspan><tspan dy="4" font-size="10.8">bs</tspan></text>
+<polyline points="410,145 410,200" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="520" cy="60" r="3.6" fill="#111"/>
+<polyline points="520,60 520,170" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="513" y="97" width="14" height="36" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="533" y="120" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">r</tspan><tspan dy="4" font-size="10.8">o</tspan><tspan dy="-4"> = 1/g</tspan><tspan dy="4" font-size="10.8">ds</tspan></text>
+<polyline points="520,170 520,200" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="100,200 520,200" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="290" cy="200" r="3.6" fill="#111"/>
+<circle cx="410" cy="200" r="3.6" fill="#111"/>
+<polyline points="350,200 350,225" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="350" cy="200" r="3.6" fill="#111"/>
+<circle cx="350" cy="229" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="365" y="235" font-size="16" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">S</tspan></text>
+<polyline points="60,190 60,80" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<polygon points="60.0,72.0 64.0,80.0 56.0,80.0" fill="#1f5fa8"/>
+<text x="52" y="140" font-size="15" text-anchor="end" fill="#1f5fa8"><tspan dy="0">v</tspan><tspan dy="4" font-size="10.8">gs</tspan></text></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 588 224" width="588" height="224" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><circle cx="40" cy="50" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="31" y="55" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">+IN</tspan></text>
+<polyline points="44.0,50.0 120.0,50.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="95,50 145,50 120,95" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="120" y="68" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">1</tspan></text>
+<polyline points="120.0,95.0 120.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="120" cy="164" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="111" y="169" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">−IN</tspan></text>
+<polyline points="108.0,105.0 108.0,139.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="108.0,145.0 111.9,135.8 104.1,135.8" fill="#1f5fbf"/>
+<text x="102.0" y="129.0" text-anchor="end" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">−</tspan></text>
+<polyline points="140.0,72.0 330.0,72.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="170.0,62.0 209.0,62.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="215.0,62.0 205.8,58.1 205.8,65.9" fill="#1f5fbf"/>
+<text x="192.5" y="55.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">−</tspan></text>
+<polyline points="270.0,72.0 270.0,102.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="270.0,110.0 270.0,140.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="256.0,102.0 284.0,102.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="256.0,110.0 284.0,110.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="289.0" y="111.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">C</tspan><tspan dy="4.2" font-size="11.1">C</tspan></text>
+<polyline points="270.0,140.0 270.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="259.0,148.0 281.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="263.0,153.0 277.0,153.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="267.0,158.0 273.0,158.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="270" cy="72" r="3.4" fill="#1a1a1a"/>
+<text x="270" y="60" text-anchor="middle" fill="#c0392b" font-size="15"><tspan dy="0.0">A</tspan></text>
+<polygon points="330,48 330,96 374,72" fill="#fff" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="344" y="77" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">A</tspan><tspan dy="3.6" font-size="9.6">b</tspan></text>
+<polyline points="374.0,72.0 430.0,72.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="434" cy="72" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="443" y="77" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">OUT</tspan></text>
+<text x="400" y="150" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">du</tspan><tspan dy="4.2" font-size="11.1">A</tspan><tspan dy="-4.2">/dt = I</tspan><tspan dy="4.2" font-size="11.1">−</tspan><tspan dy="-4.2">/C</tspan><tspan dy="4.2" font-size="11.1">C</tspan></text>
+<text x="400" y="172" text-anchor="middle" fill="#1f5fbf" font-size="14"><tspan dy="0.0">I</tspan><tspan dy="3.9" font-size="10.4">−</tspan><tspan dy="-3.9"> není omezen → SR → ∞</tspan></text></svg>

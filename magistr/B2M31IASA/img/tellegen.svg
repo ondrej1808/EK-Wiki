@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 728 349" width="728" height="349" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><text x="175" y="8" text-anchor="middle" fill="#1a1a1a" font-size="14" font-weight="bold"><tspan dy="0.0">síť A (stejná topologie)</tspan></text>
+<polyline points="60.0,60.0 120.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="80.0,60.0 121.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="159.0,60.0 200.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="121.0" y="53.0" width="38" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="140.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(2) 2 kΩ</tspan></text>
+<polyline points="200.0,60.0 310.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="60.0,190.0 310.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="200" cy="60" r="3.4" fill="#1a1a1a"/>
+<circle cx="200" cy="190" r="3.4" fill="#1a1a1a"/>
+<polyline points="200.0,60.0 200.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="200.0,144.0 200.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="193.0" y="106.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="188.0" y="130.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(3) 6 kΩ</tspan></text>
+<polyline points="120.0,190.0 120.0,198.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="109.0,198.0 131.0,198.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="113.0,203.0 127.0,203.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="117.0,208.0 123.0,208.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="535" y="8" text-anchor="middle" fill="#1a1a1a" font-size="14" font-weight="bold"><tspan dy="0.0">síť B (stejná topologie)</tspan></text>
+<polyline points="420.0,60.0 480.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="440.0,60.0 481.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="519.0,60.0 560.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="481.0" y="53.0" width="38" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="500.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(2) 1 kΩ</tspan></text>
+<polyline points="560.0,60.0 670.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="420.0,190.0 670.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="560" cy="60" r="3.4" fill="#1a1a1a"/>
+<circle cx="560" cy="190" r="3.4" fill="#1a1a1a"/>
+<polyline points="560.0,60.0 560.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="560.0,144.0 560.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="553.0" y="106.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="548.0" y="130.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(3) 2 kΩ</tspan></text>
+<polyline points="480.0,190.0 480.0,198.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="469.0,198.0 491.0,198.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="473.0,203.0 487.0,203.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="477.0,208.0 483.0,208.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="60.0,60.0 60.0,108.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="60.0,142.0 60.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="60.0" cy="125.0" r="17" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="60.0" y="123.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">+</tspan></text>
+<text x="60.0" y="137.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">−</tspan></text>
+<text x="38.0" y="130.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(1) 10 V</tspan></text>
+<polyline points="310.0,60.0 310.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="310.0,144.0 310.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="303.0" y="106.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="298.0" y="130.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(4) 6 kΩ</tspan></text>
+<polyline points="420.0,60.0 420.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="420.0,144.0 420.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="413.0" y="106.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="408.0" y="130.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(1) 1 kΩ</tspan></text>
+<polyline points="670.0,190.0 670.0,142.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="670.0,108.0 670.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="670.0" cy="125.0" r="17" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="670.0,136.0 670.0,119.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="670.0,113.0 666.1,122.2 673.9,122.2" fill="#1a1a1a"/>
+<text x="648.0" y="130.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">3 mA (4)</tspan></text>
+<text x="165" y="240" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">u</tspan><tspan dy="-4.9" font-size="9.6">A</tspan><tspan dy="4.9"> = [10; 4; 6; 6] V</tspan></text>
+<text x="165" y="262" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">i</tspan><tspan dy="-4.9" font-size="9.6">A</tspan><tspan dy="4.9"> = [−2; 2; 1; 1] mA</tspan></text>
+<text x="525" y="240" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">u</tspan><tspan dy="-4.9" font-size="9.6">B</tspan><tspan dy="4.9"> = [1,5; −1,5; 3; 3] V</tspan></text>
+<text x="525" y="262" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">i</tspan><tspan dy="-4.9" font-size="9.6">B</tspan><tspan dy="4.9"> = [1,5; −1,5; 1,5; −3] mA</tspan></text>
+<text x="345" y="292" text-anchor="middle" fill="#c0392b" font-size="14"><tspan dy="0.0">Σ u</tspan><tspan dy="-5.3" font-size="10.4">A</tspan><tspan dy="5.3"> i</tspan><tspan dy="-5.3" font-size="10.4">B</tspan><tspan dy="5.3"> = 15 − 6 + 9 − 18 = 0</tspan></text>
+<text x="345" y="314" text-anchor="middle" fill="#c0392b" font-size="14"><tspan dy="0.0">Σ u</tspan><tspan dy="-5.3" font-size="10.4">B</tspan><tspan dy="5.3"> i</tspan><tspan dy="-5.3" font-size="10.4">A</tspan><tspan dy="5.3"> = −3 − 3 + 3 + 3 = 0</tspan></text></svg>

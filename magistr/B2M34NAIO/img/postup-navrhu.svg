@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" width="860" height="260" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="15" y="20" width="180" height="80" fill="#e3f0fb" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="105" y="44" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">1 Specifikace</tspan></text>
+<text x="105" y="65" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">zisk, GB, PM, SR,</tspan></text>
+<text x="105" y="86" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">ICMR, spotřeba</tspan></text>
+<polyline points="195,60 218,60" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="226.0,60.0 218.0,64.0 218.0,56.0" fill="#111"/>
+<rect x="227" y="20" width="180" height="80" fill="#e3f0fb" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="317" y="44" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">2 Zapojení, simulace</tspan></text>
+<text x="317" y="65" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">modely PDK, PVT,</tspan></text>
+<text x="317" y="86" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">Monte Carlo</tspan></text>
+<polyline points="407,60 430,60" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="438.0,60.0 430.0,64.0 430.0,56.0" fill="#111"/>
+<rect x="439" y="20" width="180" height="80" fill="#fdeee0" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="529" y="44" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">3 Layout</tspan></text>
+<text x="529" y="65" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">floorplan, umístění,</tspan></text>
+<text x="529" y="86" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">propojení</tspan></text>
+<polyline points="619,60 642,60" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="650.0,60.0 642.0,64.0 642.0,56.0" fill="#111"/>
+<rect x="651" y="20" width="180" height="80" fill="#fdeee0" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="741" y="44" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">4 Fyzická verifikace</tspan></text>
+<text x="741" y="65" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">DRC, LVS</tspan></text>
+<rect x="15" y="145" width="180" height="80" fill="#fdeee0" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="105" y="169" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">5 Extrakce parazit</tspan></text>
+<text x="105" y="190" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">R, C, (L)</tspan></text>
+<polyline points="195,185 218,185" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="226.0,185.0 218.0,189.0 218.0,181.0" fill="#111"/>
+<rect x="227" y="145" width="180" height="80" fill="#fdeee0" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="317" y="169" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">6 Post-layout</tspan></text>
+<text x="317" y="190" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">simulace</tspan></text>
+<text x="317" y="211" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">s parazity</tspan></text>
+<polyline points="407,185 430,185" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="438.0,185.0 430.0,189.0 430.0,181.0" fill="#111"/>
+<rect x="439" y="145" width="180" height="80" fill="#e6f4ea" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="529" y="169" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">7 GDSII</tspan></text>
+<text x="529" y="190" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">tape-out, výroba</tspan></text>
+<polyline points="619,185 642,185" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="650.0,185.0 642.0,189.0 642.0,181.0" fill="#111"/>
+<rect x="651" y="145" width="180" height="80" fill="#e6f4ea" stroke="#111" stroke-width="1.5" rx="8"/>
+<text x="741" y="169" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">8 Test</tspan></text>
+<text x="741" y="190" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">a charakterizace</tspan></text>
+<text x="741" y="211" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">čipu</tspan></text>
+<polyline points="741,100 741,122 105,122 105,132" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="105,124 105,136" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="105.0,144.0 101.0,136.0 109.0,136.0" fill="#111"/>
+<text x="430" y="250" font-size="13" text-anchor="middle" fill="#c0392b"><tspan dy="0">Nesplní-li simulace nebo verifikace požadavky, vracím se k zapojení nebo layoutu.</tspan></text></svg>

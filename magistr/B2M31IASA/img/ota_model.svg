@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 588 214" width="588" height="214" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><polygon points="90,60 90,120 132,103 132,77" fill="#fff" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="132.0,90.0 146.0,90.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="98" y="80" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">+</tspan></text>
+<text x="98" y="109" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">−</tspan></text>
+<text x="114" y="95" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">g</tspan><tspan dy="3.4" font-size="8.9">m</tspan></text>
+<circle cx="40" cy="76" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="31" y="81" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">+</tspan></text>
+<circle cx="40" cy="104" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="31" y="109" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">−</tspan></text>
+<polyline points="44.0,76.0 90.0,76.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="44.0,104.0 90.0,104.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="146.0,90.0 190.0,90.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="194" cy="90" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="150.0,76.0 179.0,76.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="185.0,76.0 175.8,72.1 175.8,79.9" fill="#1f5fbf"/>
+<text x="167.5" y="69.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
+<text x="110" y="150" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">symbol</tspan></text>
+<circle cx="290" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="281" y="65" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">+</tspan></text>
+<circle cx="290" cy="120" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="281" y="125" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">−</tspan></text>
+<text x="290" y="95" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">d</tspan></text>
+<polyline points="400.0,140.0 400.0,112.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="400.0,78.0 400.0,50.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="400.0,78.0 417.0,95.0 400.0,112.0 383.0,95.0" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="400.0,106.0 400.0,89.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="400.0,83.0 396.1,92.2 403.9,92.2" fill="#1a1a1a"/>
+<text x="378.0" y="100.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2">U</tspan><tspan dy="4.2" font-size="11.1">d</tspan></text>
+<polyline points="400.0,50.0 520.0,50.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="440" cy="50" r="3.4" fill="#1a1a1a"/>
+<circle cx="480" cy="50" r="3.4" fill="#1a1a1a"/>
+<polyline points="440.0,50.0 440.0,76.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="440.0,114.0 440.0,140.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="433.0" y="76.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="452.0" y="100.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">r</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
+<polyline points="480.0,50.0 480.0,91.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="480.0,99.0 480.0,140.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="466.0,91.0 494.0,91.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="466.0,99.0 494.0,99.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="499.0" y="100.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">C</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
+<circle cx="524" cy="50" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="400.0,140.0 400.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="389.0,148.0 411.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="393.0,153.0 407.0,153.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="397.0,158.0 403.0,158.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="440.0,140.0 440.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="429.0,148.0 451.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="433.0,153.0 447.0,153.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="437.0,158.0 443.0,158.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="480.0,140.0 480.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="469.0,148.0 491.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="473.0,153.0 487.0,153.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="477.0,158.0 483.0,158.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="460" y="180" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">malosignálový model</tspan></text></svg>

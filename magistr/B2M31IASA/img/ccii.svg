@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 648 224" width="648" height="224" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><rect x="90" y="40" width="110" height="100" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="145.0" y="95.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">CCII±</tspan></text>
+<circle cx="40" cy="65" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="31" y="70" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">Y</tspan></text>
+<polyline points="44.0,65.0 90.0,65.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="40" cy="115" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="31" y="120" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">X</tspan></text>
+<polyline points="44.0,115.0 90.0,115.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="260" cy="90" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="269" y="95" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">Z</tspan></text>
+<polyline points="256.0,90.0 200.0,90.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="52.0,130.0 78.0,130.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="84.0,130.0 74.8,126.1 74.8,133.9" fill="#1f5fbf"/>
+<text x="68.0" y="148.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">X</tspan></text>
+<polyline points="248.0,104.0 218.0,104.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="212.0,104.0 221.2,107.9 221.2,100.1" fill="#1f5fbf"/>
+<text x="230.0" y="122.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">Z</tspan></text>
+<circle cx="350" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="341" y="65" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">Y</tspan></text>
+<polyline points="354.0,60.0 390.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="390,36 390,84 434,60" fill="#fff" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="404" y="65" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">×1</tspan></text>
+<polyline points="434.0,60.0 434.0,81.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="434.0,119.0 434.0,140.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="427.0" y="81.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="446.0" y="105.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">R</tspan><tspan dy="4.2" font-size="11.1">X</tspan></text>
+<circle cx="434" cy="150" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="443" y="155" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">X</tspan></text>
+<polyline points="434.0,140.0 434.0,146.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="540.0,60.0 540.0,93.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="540.0,127.0 540.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="540.0,93.0 557.0,110.0 540.0,127.0 523.0,110.0" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="540.0,99.0 540.0,116.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="540.0,122.0 543.9,112.8 536.1,112.8" fill="#1a1a1a"/>
+<text x="562.0" y="115.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">±I</tspan><tspan dy="4.2" font-size="11.1">X</tspan></text>
+<polyline points="540.0,60.0 580.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="584" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="593" y="65" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">Z</tspan></text>
+<polyline points="540.0,160.0 540.0,168.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="529.0,168.0 551.0,168.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="533.0,173.0 547.0,173.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="537.0,178.0 543.0,178.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/></svg>

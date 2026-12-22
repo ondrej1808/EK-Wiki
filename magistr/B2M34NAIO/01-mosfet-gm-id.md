@@ -1,0 +1,142 @@
+# 1 – MOSFET a metodika gm/ID
+
+*Zdroj: `003_OpAmp_gm_over_id.pdf` s. 8–24; `004_Current_mirror.pdf` s. 2–7, 13–20; `Kapitola4.MOSFET.pdf` (IASA); značení z přednášek `03` s. 4–7, `04` s. 4–6, `06` s. 5.*
+
+## Pracovní oblasti
+
+![Výstupní charakteristiky NMOS](magistr/B2M34NAIO/img/mosfet-vystupni.svg)
+
+| Oblast | Podmínka | Proud |
+|---|---|---|
+| Podprahová (slabá inverze, WI) | $V_{GS}<V_{TH}$, $V_{DS}\gtrsim 4U_T$ | $I_D\approx I_0\frac{W}{L}e^{(V_{GS}-V_{TH})/(nU_T)}$, difúze |
+| Lineární (triodová) | $V_{OV}>0$, $V_{DS}<V_{OV}$ | $\mu C_{ox}\frac{W}{L}\left(V_{OV}V_{DS}-\frac{V_{DS}^2}{2}\right)$ |
+| Saturace (silná inverze, SI) | $V_{DS}\ge V_{OV}$ | $\frac12\mu C_{ox}\frac{W}{L}V_{OV}^2(1+\lambda V_{DS})$ |
+
+$V_{OV}=V_{GS}-V_{TH}$ je překročení prahu (V), $\mu$ pohyblivost (m²/Vs), $C_{ox}=\varepsilon_{ox}/t_{ox}$ kapacita oxidu na plochu (F/m²), $\lambda$ modulace délky kanálu (1/V). U PMOS platí totéž s absolutními hodnotami.
+
+> [!important] Chyták
+>
+> „Saturace“ a „silná inverze“ jsou dvě různé věci. Saturace se týká $V_{DS}$, inverze se týká proudové hustoty (IC). Tranzistor diferenčního páru pracuje ve slabé inverzi **a zároveň v saturaci**.
+
+## Značení v přednáškách
+
+Přednášky počítají **kvadratickým zákonem** (silná inverze), cvičení metodou gm/ID. U zkoušky čekej spíš první způsob.
+
+| Přednáška | Zápis | Převod |
+|---|---|---|
+| 03, 05, 06 | $I_D=\frac{K'}{2}S(V_{GS}-V_T)^2$, $S=W/L$, $K'=KP=\mu C_{ox}$ | $g_m=\sqrt{2K'SI_D}$ |
+| 04 | $I_D=k_0\frac WL(V_{GS}-V_t)^2$, $k_0=\frac{\mu C_{ox}}{2}$ | $g_m=2\sqrt{k_0\frac WLI_D}$, tedy $k_0=K'/2$ |
+| 05 s. 27 | $\beta=K'S$ | $V_{DS(sat)}=\sqrt{2I_D/\beta}$ |
+| 03, 04 | $r_{ds}=1/g_{ds}=\frac{1}{\lambda I_D}$, $g_s$ místo $g_{mb}$ | $r_{ds}$ = zdejší $r_o$ |
+| 04 / 05, 06 | proud zdroje páru $2I_d$ / $I_5$ | zdejší $I_{TAIL}$ |
+
+**Tři vzorce, které stačí na celý ruční návrh OZ:**
+
+$$
+S=\frac{g_m^2}{2K'I_D},\qquad V_{DS(sat)}=\sqrt{\frac{2I_D}{K'S}},\qquad g_m=\sqrt{2K'SI_D}
+$$
+
+> [!note] Rozdíl v $g_{mb}$
+>
+> Přednáška 03 (s. 35) počítá $g_s$ asi 5–10 % $g_m$. Ze změřeného $n$ = 1,355 vychází $(n-1)g_m$ = 35 %. Zkušební příklad počítej se zadanou hodnotou; kvalitativní závěr je stejný.
+
+## Malosignálový model
+
+![Malosignálový model MOSFET](magistr/B2M34NAIO/img/mosfet-maly-signal.svg)
+
+| Parametr | Definice | Silná inverze | Slabá inverze |
+|---|---|---|---|
+| $g_m$ (S) | $\partial I_D/\partial V_{GS}$ | $\sqrt{2\mu C_{ox}\frac{W}{L}I_D}=\frac{2I_D}{V_{OV}}$ | $\frac{I_D}{nU_T}$ |
+| $g_{ds}=1/r_o$ (S) | $\partial I_D/\partial V_{DS}$ | $\lambda I_D=I_D/V_A$ | $I_D/V_A$ |
+| $g_{mb}$ (S) | $\partial I_D/\partial V_{BS}$ | $(n-1)g_m$ | $(n-1)g_m$ |
+
+Earlyho napětí $V_A=1/\lambda$ (V) je přibližně **úměrné L**, proto $r_o=V_A/I_D$ roste s L a klesá s proudem.
+
+> [!warning] Mimo podklady: kapacity, $f_T$ a vlastní zisk
+>
+> **Kapacity v saturaci:** $C_{gs}\approx\frac23WLC_{ox}+WC_{ov}$, $C_{gd}\approx WC_{ov}$ (jen přesah hradla).
+>
+> **Tranzitní kmitočet** (proudové zesílení nakrátko klesne na 1):
+> $f_T=\dfrac{g_m}{2\pi(C_{gs}+C_{gd})}\approx\dfrac{3\mu V_{OV}}{4\pi L^2}$ v silné inverzi.
+>
+> **Vlastní zisk** $A_i=g_mr_o=\frac{g_m}{I_D}V_A$ je největší zisk jednoho tranzistoru s ideální proudovou zátěží.
+
+| Chci | IC | L | Cena |
+|---|---|---|---|
+| velký zisk | malé (WI) | dlouhé | malé $f_T$, velká plocha |
+| vysokou rychlost | velké (SI) | krátké | malý zisk, velké $V_{DSAT}$ |
+
+## gm/ID a inverzní koeficient
+
+$g_m/I_D$ (1/V) říká, kolik transkonduktance dostanu za 1 A. Zisk stupně se rozpadne na dva nezávislé činitele:
+
+$$
+\lvert A_V\rvert=g_m r_{out}=\left(\frac{g_m}{I_D}\right)\cdot I_D\,r_{out}
+$$
+
+První volí **IC**, druhý (řádu $V_A$) volí **L**.
+
+**Inverzní koeficient** porovnává proud s technologickým proudem $I_{spec}=I_\square\frac{W}{L}$:
+
+$$
+IC=\frac{I_D}{I_\square\,\frac{W}{L}},\qquad I_\square=2n\mu_0C_{ox}U_T^2
+$$
+
+![Závislost gm/ID a VDSAT na IC](magistr/B2M34NAIO/img/gmid-ic.svg)
+
+*Křivky z modelu EKV pro n = 1,355 (vlastní výpočet).*
+
+| Oblast | IC | $g_m/I_D$ | $V_{DSAT}$ | Použití |
+|---|---|---|---|---|
+| WI | < 0,1 | $\frac{1}{nU_T}\approx$ 25–30 V⁻¹ | ≈ 100 mV | diferenční pár (max. $g_m$ na proud) |
+| MI | 0,1–10 | $\approx\frac{1}{nU_T+V_{OV}/2}$, okolo 15–25 | 100–240 mV | kompromis, nízké napájení |
+| SI | > 10 | $\frac{2}{V_{OV}}=\sqrt{\frac{2\mu C_{ox}W/L}{I_D}}$, 6–10 | 200–300 mV | proudová zrcadla |
+
+**Kvadratický zákon selhává ve WI a MI**, proto se návrh nedělá z $V_{OV}$, ale z nasimulované křivky $g_m/I_D$.
+
+**Odvození pro SI:** vydělím $g_m=\mu C_{ox}\frac WLV_{OV}$ proudem $I_D=\frac12\mu C_{ox}\frac WLV_{OV}^2$ a dostanu $\frac{2}{V_{OV}}$. Odtud pomůcka $V_{DSAT}\approx\frac{2}{g_m/I_D}$.
+
+> [!warning] Mimo podklady: spojitý vztah pro ruční výpočet (EKV)
+>
+> $$\frac{g_m}{I_D}=\frac{1}{nU_T}\cdot\frac{2}{1+\sqrt{1+4\,IC}},\qquad V_{DSAT}\approx U_T\left(2\sqrt{IC+0{,}25}+3\right)$$
+> Pro HV NMOS dává 26,2 V⁻¹ při IC = 0,1 a 7,7 V⁻¹ při IC = 10; na slidech je ze simulace 27,6 a zhruba 9–10. Jako odhad to stačí.
+>
+> Pomůcka $V_{DSAT}\approx2/(g_m/I_D)$ ve slabé inverzi podhodnocuje (dá 76 mV), skutečné minimum je asi $4U_T\approx100$ mV.
+
+## Jak se zjistí n a I□
+
+1. Tranzistor W/L = 1/1, rozmítám $I_D$ (cvičení: 100 aA až 1 mA) a vykreslím $g_m/I_D$.
+2. Na plochém vrcholu ve WI: $n=\dfrac{1}{(g_m/I_D)_{max}U_T}$.
+3. Ze simulátoru odečtu $\beta$ a spočítám $I_\square=2n\beta U_T^2$.
+
+| (cvičení 004, s. 4) | HV NMOS | HV PMOS | LV NMOS | LV PMOS |
+|---|---|---|---|---|
+| n (–) | 1,355 | 1,496 | 1,365 | 1,413 |
+| $I_\square$ (nA) | 388,3 | 105,8 | 574,2 | 116,3 |
+| $\beta$ (µA/V²) | 229,2 | 56,6 | 336,5 | 65,9 |
+
+Kontrola: $2\cdot1{,}355\cdot229{,}2\cdot10^{-6}\cdot(0{,}025)^2=388$ nA (slidy počítají s $U_T$ = 25 mV). PMOS má asi 4× menší $I_\square$, protože díry mají menší pohyblivost. Pro stejné IC proto potřebuje asi 4× větší W/L.
+
+Křivky pro W/L = 1, 10, 30 mají stejný tvar, jen jsou posunuté vpravo o W/L. **V závislosti na IC splynou v jednu.**
+
+## Recept na rozměr tranzistoru
+
+1. **ID** z proudového rozpočtu.
+2. **IC** podle funkce.
+3. **L** podle zisku a rychlosti.
+4. Dopočítám $W=\dfrac{I_DL}{I_\square IC}$.
+5. Ověřím simulací a upravím L.
+
+**Příklady ze cvičení** (004 s. 19, 005 s. 15–16):
+
+| Prvek | $I_D$ | IC | L | $W=I_DL/(I_\square IC)$ |
+|---|---|---|---|---|
+| nCM | 350 nA | 10 | 10 µm | $\frac{350\cdot10}{388\cdot10}=0{,}90$ µm |
+| pCM | 1400 nA | 10 | 10 µm | $\frac{1400\cdot10}{105{,}8\cdot10}=13{,}2\to13$ µm |
+| nDP | 1400 nA | 0,1 | 0,4 µm | $\frac{1400\cdot0{,}4}{388\cdot0{,}1}=14{,}4\to14$ µm |
+
+> [!important] Časté chyby
+>
+> - Zapomenuté **L** v čitateli: W se počítá z poměru W/L.
+> - Prodloužení L při stejném W **zvýší IC** a tím sníží $g_m/I_D$. Zisk přesto roste, protože $r_o$ roste rychleji (viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md)).
+> - Moc dlouhé L u páru zvětší kapacity a sníží šířku pásma.

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="20" y="10" width="150" height="430" fill="#f1e6f6" stroke="none" stroke-width="0" rx="0"/>
+<text x="95" y="30" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">bias</tspan></text>
+<rect x="170" y="10" width="400" height="430" fill="#fdeee0" stroke="none" stroke-width="0" rx="0"/>
+<text x="370" y="30" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">1. stupeň</tspan></text>
+<rect x="570" y="10" width="270" height="430" fill="#e6f4ea" stroke="none" stroke-width="0" rx="0"/>
+<text x="705" y="30" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">2. stupeň</tspan></text>
+<polyline points="40,55 820,55" fill="none" stroke="#111" stroke-width="3"/>
+<text x="26" y="45" font-size="14" text-anchor="start" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">DDA</tspan></text>
+<polyline points="40,410 820,410" fill="none" stroke="#111" stroke-width="3"/>
+<text x="24" y="430" font-size="14" text-anchor="start" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">SSA</tspan></text>
+<polyline points="100,120 100,180" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="100" cy="150" r="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="100,139 100,153" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="100.0,161.0 96.0,153.0 104.0,153.0" fill="#111"/>
+<text x="78" y="155" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">bias</tspan></text>
+<polyline points="100,55 100,120" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="100,180 100,328" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="142,360 124,360" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="124,345 124,375" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="118,342 118,378" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="118,348 100,348 100,328" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="118,372 100,372 100,392" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="117,372 110,372" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="102.0,372.0 110.0,368.0 110.0,376.0" fill="#111"/>
+<text x="92" y="365" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M2</tspan></text>
+<text x="92" y="382" font-size="12" text-anchor="end" fill="#1f5fa8"><tspan dy="0">ref</tspan></text>
+<polyline points="100,392 100,410" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="100,310 150,310 150,360" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="100" cy="310" r="3.6" fill="#111"/>
+<circle cx="150" cy="360" r="3.6" fill="#111"/>
+<polyline points="312,105 294,105" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="294,90 294,120" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="288,87 288,123" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="288,93 270,93 270,73" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="288,117 270,117 270,137" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="271,93 278,93" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="286.0,93.0 278.0,97.0 278.0,89.0" fill="#111"/>
+<text x="262" y="110" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M9</tspan></text>
+<polyline points="428,105 446,105" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="446,90 446,120" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="452,87 452,123" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="452,93 470,93 470,73" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="452,117 470,117 470,137" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="469,93 462,93" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="454.0,93.0 462.0,89.0 462.0,97.0" fill="#111"/>
+<text x="478" y="110" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M10</tspan></text>
+<polyline points="270,73 270,55" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="470,73 470,55" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="312,105 428,105" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="270,137 270,208" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="470,137 470,208" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="270,150 340,150 340,105" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="270" cy="150" r="3.6" fill="#111"/>
+<circle cx="340" cy="105" r="3.6" fill="#111"/>
+<polyline points="228,240 246,240" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="246,225 246,255" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="252,222 252,258" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="252,228 270,228 270,208" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="252,252 270,252 270,272" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="253,252 260,252" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="268.0,252.0 260.0,256.0 260.0,248.0" fill="#111"/>
+<text x="276" y="245" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M4</tspan></text>
+<polyline points="512,240 494,240" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="494,225 494,255" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="488,222 488,258" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="488,228 470,228 470,208" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="488,252 470,252 470,272" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="487,252 480,252" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="472.0,252.0 480.0,248.0 480.0,256.0" fill="#111"/>
+<text x="464" y="245" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M5</tspan></text>
+<polyline points="270,272 270,295 470,295 470,272" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="370" cy="295" r="3.6" fill="#111"/>
+<polyline points="328,360 346,360" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="346,345 346,375" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="352,342 352,378" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="352,348 370,348 370,328" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="352,372 370,372 370,392" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="353,372 360,372" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="368.0,372.0 360.0,376.0 360.0,368.0" fill="#111"/>
+<text x="378" y="365" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<text x="378" y="382" font-size="12" text-anchor="start" fill="#1f5fa8"><tspan dy="0">tail</tspan></text>
+<polyline points="370,295 370,328" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="370,392 370,410" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="142,360 328,360" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="228,240 200,240" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="196" cy="240" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="188" y="228" font-size="14" text-anchor="start" fill="#111"><tspan dy="0">VIN</tspan><tspan dy="4" font-size="10.1">A</tspan></text>
+<polyline points="512,240 545,240" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="549" cy="240" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="520" y="228" font-size="14" text-anchor="start" fill="#111"><tspan dy="0">VIN</tspan><tspan dy="4" font-size="10.1">B</tspan></text>
+<circle cx="470" cy="180" r="3.6" fill="#111"/>
+<polyline points="470,180 600,180" fill="none" stroke="#111" stroke-width="2"/>
+<text x="478" y="172" font-size="13" text-anchor="start" fill="#1f5fa8"><tspan dy="0">STAGE1</tspan></text>
+<polyline points="618,120 636,120" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="636,105 636,135" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="642,102 642,138" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="642,108 660,108 660,88" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="642,132 660,132 660,152" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="659,108 652,108" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="644.0,108.0 652.0,104.0 652.0,112.0" fill="#111"/>
+<text x="668" y="125" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M11</tspan></text>
+<polyline points="600,180 600,120 618,120" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="660,88 660,55" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="660,152 660,328" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="618,360 636,360" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="636,345 636,375" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="642,342 642,378" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="642,348 660,348 660,328" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="642,372 660,372 660,392" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="643,372 650,372" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="658.0,372.0 650.0,376.0 650.0,368.0" fill="#111"/>
+<text x="668" y="365" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M15</tspan></text>
+<polyline points="660,392 660,410" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="328,360 328,388 590,388 590,360 618,360" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="328" cy="360" r="3.6" fill="#111"/>
+<circle cx="660" cy="230" r="3.6" fill="#111"/>
+<polyline points="660,230 790,230" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="794" cy="230" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="802" y="235" font-size="14" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">OUT</tspan></text>
+<circle cx="740" cy="230" r="3.6" fill="#111"/>
+<polyline points="740,230 740,285" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="740,350 740,295" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="726,285 754,285" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="726,295 754,295" fill="none" stroke="#111" stroke-width="3"/>
+<text x="759" y="295" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">C</tspan><tspan dy="4" font-size="10.8">L</tspan></text>
+<polyline points="740,350 740,410" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="600" cy="180" r="3.6" fill="#111"/>
+<polyline points="600,180 600,196" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="600,196 600,232" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="593" y="196" width="14" height="36" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="587" y="219" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">R</tspan><tspan dy="4" font-size="10.8">Z</tspan></text>
+<polyline points="600,232 600,250" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="600,272 625,272" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="660,272 635,272" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="625,258 625,286" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="635,258 635,286" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="600,250 600,272" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="660,272 660,272" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="660" cy="272" r="3.6" fill="#111"/>
+<text x="622" y="300" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">C</tspan><tspan dy="4" font-size="10.8">C</tspan></text>
+<text x="430" y="465" font-size="13" text-anchor="middle" fill="#111"><tspan dy="0">Číslování jako v zadání cvičení (M4/M5 = dif. pár, M9/M10 = PMOS zrcadlo). R</tspan><tspan dy="4" font-size="9.4">Z</tspan><tspan dy="-4">, C</tspan><tspan dy="4" font-size="9.4">C</tspan><tspan dy="-4">: doplněná kompenzace.</tspan></text></svg>

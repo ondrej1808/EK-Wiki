@@ -3,7 +3,7 @@
 > [!important] Bude u zkoušky
 > Náhlík říká, že **u zkoušky bude chtít základní model transimpedančního zesilovače** (zesilovač s proudovou zpětnou vazbou, CFA, např. AD844) a **frekvenční vztah** pro mezní kmitočet.
 
-![Základní model transimpedančního zesilovače (tabule)](img/cfa_model_tabule.webp)
+![Základní model transimpedančního zesilovače (tabule)](magistr/B2M31IASA/img/cfa_model_tabule.webp)
 
 ## Model
 

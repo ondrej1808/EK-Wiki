@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 648 284" width="648" height="284" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><circle cx="40" cy="62" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="31" y="67" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">in</tspan></text>
+<rect x="80" y="40" width="70" height="44" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="115.0" y="67.0" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">S&amp;H</tspan></text>
+<polyline points="44.0,62.0 80.0,62.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="150.0,62.0 220.0,62.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="220,46 220,114 284,80" fill="#fff" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="230" y="67" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">+</tspan></text>
+<text x="230" y="103" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">−</tspan></text>
+<polyline points="284.0,80.0 350.0,80.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="350" y="55" width="130" height="50" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="415.0" y="85.0" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">logika SAR</tspan></text>
+<polyline points="480.0,80.0 554.0,80.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="560.0,80.0 550.8,76.1 550.8,83.9" fill="#1a1a1a"/>
+<text x="520.0" y="73.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">výstup</tspan></text>
+<polyline points="415.0,105.0 415.0,180.0 330.0,180.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="200" y="155" width="130" height="50" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="265.0" y="185.0" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">n-bitový DAC</tspan></text>
+<polyline points="200.0,180.0 170.0,180.0 170.0,98.0 220.0,98.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="265" cy="235" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="274" y="240" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">ref</tspan></text>
+<polyline points="265.0,231.0 265.0,205.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="163" y="150" text-anchor="end" fill="#1f5fbf" font-size="13"><tspan dy="0.0">U</tspan><tspan dy="3.6" font-size="9.6">DAC</tspan></text>
+<polyline points="415.0,125.0 415.0,144.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="415.0,150.0 418.9,140.8 411.1,140.8" fill="#1f5fbf"/></svg>

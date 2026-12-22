@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 888 264" width="888" height="264" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><rect x="0" y="70" width="130" height="60" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="65.0" y="97.0" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">generátor</tspan></text>
+<text x="65.0" y="113.0" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">(sinus, trojúhelník)</tspan></text>
+<polyline points="130.0,100.0 159.0,100.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="165.0,100.0 155.8,96.1 155.8,103.9" fill="#1f5fbf"/>
+<rect x="165" y="70" width="90" height="60" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="210.0" y="97.0" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">dolní</tspan></text>
+<text x="210.0" y="113.0" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">propust</tspan></text>
+<polyline points="255.0,100.0 284.0,100.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="290.0,100.0 280.8,96.1 280.8,103.9" fill="#1f5fbf"/>
+<rect x="290" y="70" width="100" height="60" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="340.0" y="96.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">ADC</tspan></text>
+<text x="340.0" y="114.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">(DUT)</tspan></text>
+<polyline points="390.0,100.0 424.0,100.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="430.0,100.0 420.8,96.1 420.8,103.9" fill="#1f5fbf"/>
+<text x="410.0" y="90.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">kód</tspan></text>
+<rect x="430" y="70" width="120" height="60" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="490.0" y="97.0" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">histogram</tspan></text>
+<text x="490.0" y="113.0" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">h(c)</tspan></text>
+<polyline points="550.0,100.0 579.0,100.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="585.0,100.0 575.8,96.1 575.8,103.9" fill="#1f5fbf"/>
+<rect x="585" y="55" width="190" height="90" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="680.0" y="96.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">DNL(c) = h/h</tspan><tspan dy="4.2" font-size="11.1">ref</tspan><tspan dy="-4.2"> − 1</tspan></text>
+<text x="680.0" y="114.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">INL(c) = Σ DNL(k&lt;c)</tspan></text>
+<polyline points="60.0,225.0 209.0,225.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="215.0,225.0 205.8,221.1 205.8,228.9" fill="#1a1a1a"/>
+<polyline points="70.0,207.0 73.0,207.0 76.0,207.0 79.0,207.0 82.0,207.0 85.0,207.0 88.0,207.0 91.0,207.0 94.0,207.0 97.0,207.0 100.0,207.0 103.0,207.0 106.0,207.0 109.0,207.0 112.0,207.0 115.0,207.0 118.0,207.0 121.0,207.0 124.0,207.0 127.0,207.0 130.0,207.0 133.0,207.0 136.0,207.0 139.0,207.0 142.0,207.0 145.0,207.0 148.0,207.0 151.0,207.0 154.0,207.0 157.0,207.0 160.0,207.0 163.0,207.0 166.0,207.0 169.0,207.0 172.0,207.0 175.0,207.0 178.0,207.0 181.0,207.0 184.0,207.0 187.0,207.0 190.0,207.0 193.0,207.0 196.0,207.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="225" y="222" text-anchor="start" fill="#1a1a1a" font-size="13"><tspan dy="0.0">trojúhelník: h</tspan><tspan dy="3.6" font-size="9.6">ref</tspan><tspan dy="-3.6"> konstantní </tspan></text>
+<polyline points="79.0,225.0 79.0,208.6" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="97.0,225.0 97.0,205.4" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="115.0,225.0 115.0,210.2" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="133.0,225.0 133.0,207.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="151.0,225.0 151.0,203.8" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="169.0,225.0 169.0,208.6" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="187.0,225.0 187.0,205.4" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="430.0,225.0 579.0,225.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="585.0,225.0 575.8,221.1 575.8,228.9" fill="#1a1a1a"/>
+<polyline points="440.0,177.0 443.0,186.8 446.0,195.1 449.0,199.4 452.0,202.1 455.0,204.0 458.0,205.5 461.0,206.6 464.0,207.4 467.0,208.1 470.0,208.7 473.0,209.2 476.0,209.6 479.0,209.9 482.0,210.2 485.0,210.4 488.0,210.6 491.0,210.8 494.0,210.9 497.0,210.9 500.0,211.0 503.0,211.0 506.0,211.0 509.0,210.9 512.0,210.9 515.0,210.8 518.0,210.6 521.0,210.4 524.0,210.2 527.0,209.9 530.0,209.6 533.0,209.2 536.0,208.7 539.0,208.1 542.0,207.4 545.0,206.6 548.0,205.5 551.0,204.0 554.0,202.1 557.0,199.4 560.0,195.1 563.0,186.8 566.0,177.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="595" y="222" text-anchor="start" fill="#1a1a1a" font-size="13"><tspan dy="0.0">sinus: vanová křivka </tspan></text>
+<polyline points="449.0,225.0 449.0,201.7" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="467.0,225.0 467.0,206.6" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="485.0,225.0 485.0,213.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="503.0,225.0 503.0,211.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="521.0,225.0 521.0,207.8" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="539.0,225.0 539.0,209.6" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="557.0,225.0 557.0,197.1" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/></svg>

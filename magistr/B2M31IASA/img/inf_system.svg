@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 908 274" width="908" height="274" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><rect x="0" y="105" width="80" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="40.0" y="130.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">měnič</tspan></text>
+<text x="40.0" y="145.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">(senzor)</tspan></text>
+<rect x="112" y="105" width="120" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="172.0" y="130.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">úprava signálu</tspan></text>
+<text x="172.0" y="145.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">zesílení, filtr</tspan></text>
+<rect x="258" y="105" width="66" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="291.0" y="138.0" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">A/D</tspan></text>
+<rect x="356" y="105" width="150" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="431.0" y="130.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">digitální přenos</tspan></text>
+<text x="431.0" y="145.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">a zpracování</tspan></text>
+<rect x="538" y="105" width="66" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="571.0" y="138.0" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">D/A</tspan></text>
+<rect x="636" y="105" width="130" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="701.0" y="130.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">úprava signálu</tspan></text>
+<text x="701.0" y="145.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">rekonstrukce, výkon</tspan></text>
+<rect x="798" y="105" width="82" height="56" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="839.0" y="130.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">měnič</tspan></text>
+<text x="839.0" y="145.5" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">(aktuátor)</tspan></text>
+<polyline points="80.0,133.0 106.0,133.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="112.0,133.0 102.8,129.1 102.8,136.9" fill="#1f5fbf"/>
+<polyline points="232.0,133.0 252.0,133.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="258.0,133.0 248.8,129.1 248.8,136.9" fill="#1f5fbf"/>
+<polyline points="324.0,133.0 350.0,133.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="356.0,133.0 346.8,129.1 346.8,136.9" fill="#1f5fbf"/>
+<polyline points="506.0,133.0 532.0,133.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="538.0,133.0 528.8,129.1 528.8,136.9" fill="#1f5fbf"/>
+<polyline points="604.0,133.0 630.0,133.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="636.0,133.0 626.8,129.1 626.8,136.9" fill="#1f5fbf"/>
+<polyline points="766.0,133.0 792.0,133.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="798.0,133.0 788.8,129.1 788.8,136.9" fill="#1f5fbf"/>
+<polyline points="98.0,85.0 98.0,185.0 338.0,185.0 338.0,85.0" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="218.0" y="205" text-anchor="middle" fill="#b8860b" font-size="14"><tspan dy="0.0">analogové předzpracování</tspan></text>
+<polyline points="346.0,85.0 346.0,185.0 516.0,185.0 516.0,85.0" fill="none" stroke="#1e7d3c" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="431.0" y="205" text-anchor="middle" fill="#1e7d3c" font-size="14"><tspan dy="0.0">digitální trakt</tspan></text>
+<polyline points="526.0,85.0 526.0,185.0 780.0,185.0 780.0,85.0" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="653.0" y="205" text-anchor="middle" fill="#b8860b" font-size="14"><tspan dy="0.0">analogové dokončení</tspan></text>
+<rect x="112" y="20" width="120" height="32" rx="4" fill="#fdf3e7" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="172.0" y="41.0" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">napájecí zdroje</tspan></text>
+<polyline points="172.0,52.0 172.0,97.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="172.0,103.0 175.9,93.8 168.1,93.8" fill="#1a1a1a"/>
+<rect x="371" y="20" width="120" height="32" rx="4" fill="#fdf3e7" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="431.0" y="41.0" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">napájecí zdroje</tspan></text>
+<polyline points="431.0,52.0 431.0,97.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="431.0,103.0 434.9,93.8 427.1,93.8" fill="#1a1a1a"/>
+<rect x="641" y="20" width="120" height="32" rx="4" fill="#fdf3e7" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="701.0" y="41.0" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">napájecí zdroje</tspan></text>
+<polyline points="701.0,52.0 701.0,97.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="701.0,103.0 704.9,93.8 697.1,93.8" fill="#1a1a1a"/>
+<text x="440" y="240" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">mikrofon → … → sluchátko (příklad ze snímků)</tspan></text></svg>

@@ -1,0 +1,2009 @@
+{
+ "title": "EK Magistr – B2M37AMP (Aplikace mikroprocesorů)",
+ "questions": [
+  {
+   "type": "open",
+   "question": "Jaký je rozdíl mezi 74373 a 74374?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**373** je latch: při LE = 1 výstup kopíruje vstup, data podrží při LE 1→0. **374** je registr: data zapíše **náběžná hrana** CP. Oba mají třístavový výstup (/OE aktivní v 0)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se 74273 hodí jako výstupní brána, ale ne jako vstupní?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nemá /OE, jeho výstupy jsou stále aktivní a na společné sběrnici by se praly s MCU. Má naopak reset /MR (aktivní v 0, jinak na VCC)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Příklad 1: jaké je pořadí kroků při čtení ze 74374 na společné sběrnici?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "1. PA[7..0] = **vstup**. 2. pulz CP (zachytí vstupy). 3. /OE = 0. 4. počkej na povolení výstupu a přečti IDR. 5. /OE = 1.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/pr1-casovani.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Příklad 1: jak se zapisuje do 74273?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "/OE 374 = 1, CP = 0, PA[7..0] = výstup, vystav data, CP = 1 (náběžná hrana zapíše).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/pr1-74273-74374.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jakou polaritu mají řídicí vstupy a výstupy 74HC137?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "/LE = 0 průhledný, 0→1 zachytí adresu (opačně než 373). Povolení: /E1 = 0 **a** E2 = 1. Vybraný výstup je v **0**, ostatní v 1."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Příklad 3: napiš kroky funkce zobraz(data, col).",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "/OE 373 = 1 (zhasni) → data na sběrnici → LE 373 0-1-0 → číslo sloupce na sběrnici → /LE 137 1-0-1 → /OE 373 = 0.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/pr3-casovani.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se při přepínání sloupců matice zhasíná?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Jinak by se nová data řádků na chvíli objevila ve starém sloupci (ghosting)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Matice 8×8, každý sloupec svítí 1 ms. Jaká je obnovovací frekvence a jas?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$f = 1/(8 \\cdot 1\\,\\text{ms}) = 125$ Hz. Průměrný jas je 1/8 špičkového."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu je signál ALE na multiplexované sběrnici?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Stejné vodiče nesou nejdřív adresu, pak data. ALE otevře latch (373), který adresu podrží po zbytek cyklu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Příklad 2: jak vznikne LE pro latch displeje 1?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "3vstupové hradlo **NOR** z /CE, /WE a A0. Výstup je 1 jen při zápisu do externí paměti a A0 = 0.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/pr2-fsmc-7segment.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Příklad 2: jaké adresy mají tři displeje (výběr nulou v A0, A1, A2)?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "0x60000006, 0x60000005, 0x60000003. Zápis na 0x60000000 zapíše všechny tři."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak zhasnout všechny statické 7segmenty beze ztráty dat?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "/OE všech latchů 373 na společný pin: 1 = Hi-Z, LED nesvítí, obsah latche zůstává."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kódy číslic 0, 1, 2, 3 pro 7segment se společnou anodou (bit 0 = A)?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "C0, F9, A4, B0. Svítí segment s **nulou**. Pro společnou katodu je to negace: 3F, 06, 5B, 4F."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Statický a dynamický (multiplexovaný) displej?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Statický: každá číslice má vlastní registr, svítí stále, MCU nic nedělá. Dynamický: společné segmenty, číslice se střídají nad 50–100 Hz, méně vývodů, nižší jas, potřebuje časovač."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co musíš mít v pseudokódu u inicializace pinů?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hodiny GPIO, nejdřív klidové úrovně (BSRR), pak směr (MODER), u alternativní funkce nejdřív AFR, pak MODER."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak vyslat bajt do 74164 (MSB první)?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "8×: nastav A = B na bit 7, CLK 0→1→0, posuň hodnotu vlevo. /CLR = 1.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/mam-zapis-164.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak přečíst 74165 včetně vstupu SER?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "LD 1-0-1, pak 9× **nejdřív číst** QH, potom hrana CLK. První vyjde H, poslední SER.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/mam-cteni-165.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké dva registry má 74HC595 a proč?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Posuvný (hodiny SHCP) a výstupní (hodiny STCP). Během posouvání se výstupy nemění, přepíší se naráz hranou STCP.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/cv-spi-595.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč nelze spojit výstupy 1Y–4Y obvodu 74257?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Mají společné povolení /G, jsou aktivní zároveň a zkratovaly by se. U 74253 to jde, každá polovina má vlastní /G."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Časové pořadí signálů při zápisu do SRAM?",
+   "subsetPath": [
+    "AMP",
+    "Praxe – registry a displeje"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Adresa → /CE = 0 → /WE = 0 → data → /WE = 1 (**zápis**) → /CE = 1 → uvolnit adresu a data. /OE = 1 stále.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/mam-zapis-ram.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co určuje maximální frekvenci synchronního obvodu?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Kritická cesta: $f_{max} = 1/(t_{cq} + t_{logika} + t_{su})$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je metastabilita a jak se omezuje?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Porušení setup/hold, výstup klopného obvodu se ustálí později a náhodně. Omezí ji synchronizér ze dvou klopných obvodů D za sebou (pravděpodobnost sníží, neodstraní)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Moore a Mealy: rozdíl?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Moore: výstup závisí jen na stavu. Mealy: na stavu i vstupu, reaguje dřív, propouští zákmity vstupu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Obvodový a mikroprogramový řadič?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Obvodový: hradla a stavový registr, rychlý, těžko měnitelný (RISC). Mikroprogramový: mikroinstrukce v paměti, pomalejší, snadno upravitelný (CISC)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se chová zásobník na ARM Cortex-M?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Plně sestupný: roste k nižším adresám, SP ukazuje na **poslední uloženou** položku. PUSH nejdřív sníží SP o 4."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Které registry má Cortex-M a k čemu jsou MSP a PSP?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "R0–R12, R13 SP, R14 LR, R15 PC, xPSR. MSP pro jádro a přerušení, PSP pro úlohy RTOS."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "ISA a mikroarchitektura?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "ISA = kontrakt (instrukce, registry, paměťový model). Mikroarchitektura = realizace (pipeline, cache). M4 a M7 mají stejnou ISA a zhruba 2× rozdílný výkon."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Hlavní rozdíly RISC a CISC?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "RISC: pevná délka, load-store, hodně registrů, obvodový řadič. CISC: proměnná délka, operace přímo s pamětí, mikrokód, hustší kód."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak lze zrychlit vykonávání instrukcí?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Pipeline, forwarding, predikce skoků, cache a prefetch, superskalární vydávání, běh mimo pořadí, SIMD/DSP/FPU, vyšší takt."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Příznaky C a V: co hlásí?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "C = přenos, chyba součtu čísel **bez znaménka**. V = přetečení ve **dvojkovém doplňku**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak ARM načte 32bitovou konstantu?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "LDR Rx, [PC, #offset] z literal poolu, nebo MOVW + MOVT."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Profily ARM Cortex M, R, A?",
+   "subsetPath": [
+    "AMP",
+    "Procesor a číslicové obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "M: mikrokontroléry, NVIC, Thumb-2. R: bezpečnostní real-time (lockstep, ECC). A: aplikační s MMU a OS."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co znamená 1000 0101b: znaménko+abs. hodnota, posun 128, jednotkový doplněk, dvojkový doplněk, BCD?",
+   "subsetPath": [
+    "AMP",
+    "Číselné soustavy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "−5; +5; −122; −123; 85."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se dekóduje float32?",
+   "subsetPath": [
+    "AMP",
+    "Číselné soustavy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127}$; 1 bit znaménko, 8 exponent, 23 zlomek. Např. $e = 128$, $s = 1$, $f = 0{,}75$ dá −3,5."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Rozsah a krok formátu Q8.2 (znaménko v m)?",
+   "subsetPath": [
+    "AMP",
+    "Číselné soustavy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Krok $2^{-2} = 0{,}25$, rozsah $\\langle -128;\\ 127{,}75 \\rangle$, 10 bitů."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Čemu odpovídá dělení čísla se znaménkem 32?",
+   "subsetPath": [
+    "AMP",
+    "Číselné soustavy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Aritmetickému posunu vpravo o 5 bitů. U záporných zaokrouhluje k $-\\infty$, dělení v C k nule."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak vynásobit 2,125 bez násobičky?",
+   "subsetPath": [
+    "AMP",
+    "Číselné soustavy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$2{,}125 = 2 + 1/8$: (x << 1) + (x >> 3), výsledek do 32 bitů."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč neporovnávat float pomocí ==?",
+   "subsetPath": [
+    "AMP",
+    "Číselné soustavy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Krok je relativní ($2^{-23}$ pro 1,0) a výsledky se zaokrouhlují. Porovnává se s tolerancí."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "HSI, HSE, LSI, LSE: přesnost a použití?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "HSI 16 MHz RC ±1–2 % (start), HSE krystal ±30 ppm (USB, UART), LSI ~32 kHz nepřesný (watchdog), LSE 32 768 Hz ±20 ppm (RTC)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak nastavit PLL z HSI 16 MHz na 84 MHz (F401)?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "M = 8 (2 MHz), N = 168 (336 MHz), P = 4 → **84 MHz**, Q = 7 → 48 MHz. Předtím Flash 2 WS, APB1 /2."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Periferie nereaguje na zápis do registrů. První podezřelý?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nemá povolené hodiny v RCC_…ENR. U EXTI hodiny SYSCFG."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč BSRR místo úpravy ODR?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "BSRR je jediný atomický zápis. Úprava ODR je čtení, úprava a zápis, mezi které může vstoupit přerušení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Push-pull a open-drain?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Push-pull budí 0 i 1. Open-drain jen stahuje k 0, jedničku dá pull-up; umožní wired-AND (I²C) a posun úrovní."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Z čeho se skládá pin GPIO?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Ochranné diody, pull-up/pull-down, výstupní budič (PMOS + NMOS), ODR/BSRR a multiplexer AF, Schmittův obvod se synchronizérem a IDR, analogová cesta."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co se děje při vstupu do přerušení na Cortex-M?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hardware uloží R0–R3, R12, LR, PC, xPSR (~12 taktů), do LR dá EXC_RETURN, přepne do Handler mode (MSP) a skočí podle vektorové tabulky."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Preempční priorita a podpriorita?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Preempční rozhoduje, zda přerušení přeruší jinou ISR. Podpriorita jen pořadí čekajících. Nižší číslo = vyšší priorita."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Tail-chaining a late-arrival?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Tail-chaining: další ISR naváže bez obnovy a uložení registrů (~6 taktů). Late-arrival: důležitější přerušení převezme už probíhající ukládání."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Lze mít současně EXTI na PA0 a PC0?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Ne. Obě patří lince 0 a SYSCFG_EXTICR vybere jediný port."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se maže příznak v EXTI->PR a v TIMx->SR?",
+   "subsetPath": [
+    "AMP",
+    "Hodiny, GPIO, přerušení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "EXTI->PR zápisem **1**, TIMx->SR zápisem **0**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vzorec frekvence časovače a střídy PWM?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$f = \\frac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \\frac{CCR}{ARR+1}$ (mód 1)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "PWM 1 kHz, 25 % z 16 MHz: PSC, ARR, CCR?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$PSC = 15$, $ARR = 999$, $CCR = 250$. (1 MHz / 1000 = 1 kHz.)"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Servo 50 Hz, puls 1,5 ms, $f_{TIM}$ = 84 MHz?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$PSC = 83$ (krok 1 µs), $ARR = 19\\,999$, $CCR = 1500$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kdy běží časovač na dvojnásobku PCLK?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Když je předdělička APB jiná než 1. F401: PCLK1 = 42 MHz, TIM2–5 = 84 MHz."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu jsou stínové registry (ARPE, OCxPE)?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nová hodnota ARR/CCR se použije až při update, nevznikne zákmit ani přeskočení ARR."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Input Capture, Output Compare, TRGO?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "IC uloží CNT na hraně vstupu (měření periody). OC porovná CNT s CCR (PWM, události). TRGO spouští ADC, DAC nebo jiný časovač."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je dead-time?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Prodleva mezi vypnutím jednoho a sepnutím druhého tranzistoru můstku, brání příčnému zkratu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "WS2812 při 16 MHz: ARR a CCR pro 0 a 1?",
+   "subsetPath": [
+    "AMP",
+    "Časovače"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Bit 1,25 µs: $ARR = 19$. CCR = 5 (312,5 ns) pro 0, 14 (875 ns) pro 1. Pořadí GRB, MSB první, hodnoty posílá DMA.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/ws2812-bity.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co zaručuje a nezaručuje volatile?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Každý přístup se opravdu provede a v daném pořadí vůči jiným volatile. **Nezaručuje** atomicitu ani viditelnost v pořadí pro jiné mastery (na to je DMB/DSB)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "AAPCS: které registry smí funkce přepsat?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "R0–R3, R12, LR (a S0–S15). Zachovat musí R4–R11 (S16–S31). Argumenty v R0–R3, výsledek v R0."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se liší .text, .data, .bss?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": ".text kód ve Flash. .data má počáteční hodnoty ve Flash a běží v RAM (startup kopíruje). .bss jen v RAM (startup nuluje)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co udělá startup kód před main?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nastaví SP, zkopíruje .data, vynuluje .bss, zavolá SystemInit a pak main."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kategorie pravidel MISRA-C?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Mandatory (nikdy neporušit), required (odchylka jen s doložením), advisory (doporučení). Kontroluje statická analýza."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč makro obalit do { … } while (0) a závorkovat argumenty?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Aby se chovalo jako jeden příkaz (i v if bez závorek) a aby výraz v argumentu nezměnil prioritu operátorů."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "SWD, breakpoint a watchpoint?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SWD: SWDIO a SWCLK (+ SWO). Breakpoint zastaví na instrukci (FPB), watchpoint na přístupu k datům (DWT)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Fake, stub a mock?",
+   "subsetPath": [
+    "AMP",
+    "C, překlad a ladění"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Fake: zjednodušená funkční náhrada. Stub: prázdná nebo konstantní. Mock: řízená testem, kontroluje i volání."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co jsou wait states a proč vznikají?",
+   "subsetPath": [
+    "AMP",
+    "Paměť a sběrnice jádra"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Čekací takty, protože Flash je pomalejší než jádro (5 WS při 168 MHz). Zakrývá je prefetch a cache; SRAM má 0 WS."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je bus matrix a kdy vzniká bus stall?",
+   "subsetPath": [
+    "AMP",
+    "Paměť a sběrnice jádra"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Křížový přepínač mezi mastery (CPU, DMA) a slave (Flash, SRAM, AHB, APB). Dva mastery na stejném slave → jeden čeká."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "AHB a APB?",
+   "subsetPath": [
+    "AMP",
+    "Paměť a sběrnice jádra"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "AHB rychlá, zřetězená, burst (paměti, DMA, GPIO na F4). APB jednoduchá, úsporná, za mostem (UART, I²C, časovače)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se v embedded vyhýbat malloc?",
+   "subsetPath": [
+    "AMP",
+    "Paměť a sběrnice jádra"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nedeterministický čas, fragmentace, neošetřené vyčerpání. Náhrada: statická alokace, pool, arena."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "SRAM, DRAM, OTP, FRAM: krátce?",
+   "subsetPath": [
+    "AMP",
+    "Paměť a sběrnice jádra"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SRAM 6 tranzistorů, bez obnovy. DRAM tranzistor a kondenzátor, refresh. OTP jeden zápis. FRAM rychlý zápis, trvalá, ideální pro časté ukládání."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Polling, přerušení na vzorek, DMA: kdy co?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Polling: krátce, pomalé periferie. Přerušení: do stovek kHz (režie × frekvence). DMA: trvalé rychlé proudy, jedno přerušení na blok."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je v deskriptoru DMA?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zdroj, cíl, inkrementace, šířka, počet (NDTR), směr (P2M/M2P/M2M), režim (normální/cirkulární), kanál, priorita."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak funguje ping-pong buffer s HT a TC?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Cirkulární DMA: po HT zpracuje CPU 1. polovinu a DMA plní 2., po TC naopak. Zpracování se musí stihnout za $\\frac{N/2}{f_s}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Overrun a underrun?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Overrun: přijatá data přepsána dřív, než je někdo přečetl. Underrun: vysílač nemá další data."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak pracuje SAR ADC?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sample-and-hold podrží napětí, pak se bit po bitu od MSB půlí rozsah (vnitřní DAC + komparátor). $n$ bitů = $n$ kroků."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co omezuje vzorkovací frekvenci ADC?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$T = (n_{SMP} + n)/f_{ADC}$, impedance zdroje (délka SMP), max. takt ADC, počet kanálů, odběr dat (DMA)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč spouštět ADC časovačem a ne programem?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Rovnoměrné okamžiky bez jitteru. Jitter vnáší šum do spektra."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč nelze aliasing odstranit softwarem?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Složka nad $f_s/2$ dá stejné vzorky jako nízká frekvence. Filtr musí být **analogový před** ADC."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "ENOB a převzorkování?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$ENOB = (SNR - 1{,}76)/6{,}02$. Průměr $2^k$ vzorků přidá až $k/2$ bitu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "M7: cache a DMA, co udělat?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Příjem: po DMA **invalidate**. Vysílání: před DMA **clean**. Zarovnat na 32 B, nebo buffer v necacheované oblasti."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak vytvořit analogový signál bez DAC?",
+   "subsetPath": [
+    "AMP",
+    "DMA a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "PWM + RC dolní propust, žebřík R-2R na pinech, PDM/sigma-delta + filtr."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Srovnej SPI a I²C.",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SPI: 4 vodiče + CS na zařízení, full-duplex, desítky MHz, bez ACK. I²C: 2 vodiče open-drain, adresy 7/10 bitů, ACK, 0,1–3,4 MHz, multi-master."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak funguje arbitráž na I²C?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Wired-AND: kdo vyšle 1 a na SDA vidí 0, prohrál a přestane. Vítěz nic neztratí."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je clock stretching?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Pomalé zařízení podrží SCL v 0 a master čeká. Zaseknuté zařízení zablokuje sběrnici, proto timeout."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "UART: rámec a proč 9600 Bd není 9600 bitů dat/s?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Start (0), 8 dat od LSB, parita, stop (1). 8N1: 10 bitů na bajt → 7680 bitů dat/s."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "BRR pro 9600 Bd z 16 MHz?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$16\\,000\\,000/9600 = 1666{,}7$, zaokrouhleno 1667 = 0x683, chyba −0,02 %."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "RS-232 a RS-485?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "RS-232: single-ended ±12 V, bod-bod, metry. RS-485: diferenciální, desítky uzlů, stovky metrů, 120 Ω na obou koncích, řídí se DE."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč na RS-485 čekat před DE = 0 na TC, ne na TXE?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "TXE znamená prázdný datový registr, poslední bajt se ještě vysouvá. TC hlásí odeslání včetně stop bitu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak CAN řeší současné vysílání?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Arbitráž podle ID: dominantní 0 přebije recesivní 1, vyhraje **nižší ID** bez ztráty zprávy."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "EEPROM CAT24C256: adresa, stránka, doba zápisu?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "0x50 (zápis 0xA0), 2 bajty adresy, stránka 64 B, zápis max. 5 ms, konec se zjistí opakováním adresy do ACK.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/cv-i2c-eeprom.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "CRC proti kontrolnímu součtu?",
+   "subsetPath": [
+    "AMP",
+    "Komunikační sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "CRC (zbytek dělení polynomem) zachytí všechny jednobitové chyby a shluky do délky stupně polynomu, i prohozené bajty. Neochrání před úmyslnou změnou."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Hard a soft real-time?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hard: zmeškaný termín = selhání. Soft: jen horší kvalita. Rozhoduje nejhorší případ, ne průměr."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Podmínka plánovatelnosti RMS?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Kratší perioda = vyšší priorita. Postačí $\\sum C_i/T_i \\le n(2^{1/n} - 1)$, pro $n \\to \\infty$ 0,693. Nad mezí rozhodne analýza odezvy."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Úlohy (C, T) = (1, 4), (2, 6), (3, 12): je to RMS plánovatelné?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U = 0{,}833 > 0{,}780$, test nerozhodne. Odezvy: $R_1 = 1$, $R_2 = 3$, $R_3 = 10 \\le 12$ → **ano**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Inverze priority a řešení?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "H čeká na mutex držený L a M předběhne L. Řešení: dědění priority, nebo strop priority."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Mutex, semafor, fronta?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Mutex: vlastník, dědění priority, vzájemné vyloučení. Semafor: signál nebo počet zdrojů, bez vlastníka. Fronta: přenos dat."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Čtyři podmínky uváznutí?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vzájemné vyloučení, držení a čekání, neodnímatelnost, cyklické čekání. Stačí porušit jednu, typicky pevným pořadím zámků."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se kontext přepíná v PendSV?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Má nejnižší prioritu, přepne až po dokončení všech ISR a nezdržuje je. Uloží R4–R11 na PSP, vymění PSP, obnoví."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co smí a nesmí ISR v RTOS?",
+   "subsetPath": [
+    "AMP",
+    "RTOS"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Jen funkce …FromISR, nesmí blokovat. Dá semafor nebo notifikaci a na konci portYIELD_FROM_ISR."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Dynamická a statická spotřeba?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$P_{dyn} \\propto CV^2f$, sníží ji napětí, frekvence, vypnutí hodin. $P_{stat} = I_{leak}V$, roste s teplotou, jen odpojení domény."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Sleep, Stop, Standby na F4?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sleep: stojí jádro, budí každé IRQ. Stop: stojí hodiny, RAM drží, budí EXTI. Standby: RAM ztracena, probuzení = reset (WKUP, RTC, NRST, IWDG)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kdy se vyplatí hlubší režim (break-even)?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Když je spánek delší než $T = \\frac{E_{w,deep} - E_{w,shallow}}{P_{shallow} - P_{deep}}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je race-to-sleep?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Úlohu dokončit na vysokém taktu co nejrychleji a hned spát. Menší plocha pod křivkou proudu = méně energie."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "IWDG a WWDG?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "IWDG: vlastní LSI, běží i ve Stop/Standby, hlídá zaseknutí. WWDG: z PCLK1, obnova jen v okně, odhalí i příliš rychlý běh."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "IWDG 5 s: dělička a RLR, nejhorší případ?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "/64 a $RLR = 2499$ při 32 kHz. LSI kolísá 17–47 kHz, tedy 9,4 až **3,4 s**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč neobnovovat watchdog v přerušení časovače?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Přerušení běží dál, i když se hlavní program zasekl. Watchdog by chybu nikdy neodhalil."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "BOR a PVD?",
+   "subsetPath": [
+    "AMP",
+    "Spotřeba a watchdog"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "PVD při poklesu nad kritickou mez vyvolá přerušení (ulož stav). BOR pod mezí MCU tvrdě resetuje."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "FIR a IIR?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "FIR: vždy stabilní, může mít lineární fázi, hodně násobení. IIR: málo násobení, zpětná vazba, může být nestabilní a citlivý na kvantování."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Rozlišení FFT a k čemu okno?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\Delta f = f_s/N$. Okno (Hann) tlumí prosakování spektra. Doplnění nulami jen interpoluje."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je lazy stacking FPU?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Při vstupu do ISR se pro S0–S15 a FPSCR jen vyhradí místo, uloží se až při první FPU instrukci v ISR."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Anti-windup u PID?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Při nasycení akčního členu se integrál zastaví nebo omezí, jinak způsobí velký překmit."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Amdahlův zákon a strop pro p = 0,9?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$S = \\frac{1}{(1-p) + p/N}$, strop $1/(1-p) = 10$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "SMP a AMP?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SMP: jeden OS nad rovnocennými jádry s koherentní pamětí. AMP: každé jádro má vlastní firmware (STM32H7 M7 + M4)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč kvantovat síť na int8?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "4× menší, 2–5× rychlejší (SIMD), ztráta 1–3 %. $r = S(q - Z)$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je v TinyML ve Flash a co v RAM?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Flash: váhy a runtime. RAM: tensor arena pro aktivace, podle špičky, alokovaná staticky."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak přetečení bufferu převezme program a jak se bránit?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zápis za konec pole přepíše uložené LR. Obrana: kontrola mezí, stack canary, W^X přes MPU (XN)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je ROP?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Řetězení existujících úseků kódu (gadgetů) přes návratové adresy. Obchází W^X, protože nespouští vložený kód."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Secure boot: kde je který klíč?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Privátní u výrobce (podepisuje), veřejný v čipu (OTP/ROM, ověřuje). ROM ověří bootloader, ten aplikaci."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Úrovně RDP na STM32F4?",
+   "subsetPath": [
+    "AMP",
+    "DSP, akcelerátory, TinyML, bezpečnost"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "0: otevřeno. 1: debug nečte Flash, návrat na 0 ji smaže. 2: debug trvale vypnut."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké výhody má bit-banding?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Každý bit má vlastní 32bitovou adresu (alias). Změna jednoho bitu je tedy **jeden zápis**: bez masek, kratší kód a hlavně **atomicky** (přerušení se nevklíní mezi čtení a zápis). $alias = base_{alias} + 32\\cdot byte + 4\\cdot bit$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké výhody to jsou konkrétně pro SRAM a periferie?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **SRAM:** příznaky sdílené mezi `main` a ISR bez zakazování přerušení; 1 bit místo celého bajtu na proměnnou typu ano/ne.\n- **Periferie:** nastavení jednoho bitu registru (např. `ODR`, `CR1`) bez rizika, že přepíšu ostatní.\n\n**Pozor:** sběrnice uvnitř stále udělá čtení–úprava–zápis celého slova. U registrů s příznaky mazanými zápisem 1 (`EXTI->PR`) se tak mohou smazat i cizí příznaky, tam bit-banding nepoužívej."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč musí být v programu nekonečná smyčka? Co by se stalo, kdyby program opustil `main`?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Bez operačního systému se není kam vrátit. Po návratu pokračuje startovací kód: podle jeho podoby zůstane ve smyčce, nebo procesor vykonává náhodný obsah paměti a skončí v **HardFault**. Přerušení mohou běžet dál, hlavní program už ne."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak rychle se musí přepínat mezi číslicemi displeje, aby zdánlivě neblikal?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Celý displej se musí obnovit aspoň **50–60krát za sekundu**, lépe 100krát. Při $n$ číslicích přepínám $n$krát rychleji: $t = \\dfrac{1}{n f}$. Pro 4 číslice a 50 Hz je to **5 ms** na číslici, pro 100 Hz **2,5 ms**. Moc rychle také ne: roste zátěž CPU a číslice prosvítají do sousedních. Jas klesne na $1/n$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký vliv mají PSC a ARR na rozlišení časovače?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **PSC** určuje délku jednoho tiku, tedy **časové rozlišení**: $t_{tik} = (PSC+1)/f_{TIM}$.\n- **ARR** určuje periodu a **počet kroků střídy PWM**: $ARR+1$.\n\nPro stejnou frekvenci volím PSC **co nejmenší** a ARR co největší. Příklad 1 kHz při 16 MHz: PSC = 0, ARR = 15 999 dá 16 000 kroků (asi 14 bitů); PSC = 15, ARR = 999 jen 1 000 kroků (asi 10 bitů). Mezí je šířka čítače: 16 bitů, TIM2 a TIM5 mají 32."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč jsou na alternativní funkci dva registry, `AFRL` a `AFRH`?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Funkcí je 16 (AF0–AF15), tedy **4 bity na pin**. Port má 16 pinů: $16\\cdot 4 = 64$ bitů, což se do jednoho 32bitového registru nevejde. `AFRL` (`AFR[0]`) patří pinům 0–7, `AFRH` (`AFR[1]`) pinům 8–15."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké výhody má `enum` místo číselných literálů?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Čitelnost (`STAV_CEKA` místo `2`), hodnoty na jednom místě a automaticky číslované, debugger ukazuje jména a překladač upozorní na **chybějící větev** ve `switch` (`-Wswitch`). Na rozdíl od `#define` respektuje rozsah platnosti."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč je důležité `volatile`?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Říká překladači, že se hodnota může změnit mimo viditelný kód (periferie, ISR, DMA), proto ji musí **při každém použití znovu číst a zapsat**. Bez něj může `while(!flag);` zůstat navždy na hodnotě v registru.\n\n**Nezaručuje** atomicitu (`x++` jsou tři kroky) ani pořadí vůči ostatním pamětem."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak vylepšit kódování písmen do Morseovy abecedy?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Místo řetězců `\".-\"` uložit znak do **jednoho bajtu**: tečka 0, čárka 1 a před ně **úvodní jednička**, která označí začátek (a tím délku). Např. A (`.-`) = `0b101`, E = `0b10`, T = `0b11`. Tabulka se indexuje `znak - 'A'`. Dekódování: začni s 1, za každý symbol posuň vlevo a přidej bit; výsledek je zároveň pozice v **binárním stromu**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak zbavit hlavičku ovladače GPIO závislosti na `stm32f4xx.h`?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "V hlavičce zavést **vlastní typ** (`typedef enum { PORT_A, PORT_B, … } port_t;`) a teprve v `.c` souboru ho převést na periferii: tabulkou `static GPIO_TypeDef * const P[] = {GPIOA, GPIOB, …}` nebo výpočtem $\\text{GPIOA\\_BASE} + \\text{0x400}\\cdot port$. Aplikace pak nezná konkrétní MCU, ovladač jde vyměnit a při testech na PC nahradit (mock)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je rozdíl mezi bity `TXE` a `TC` v `USARTx->SR`?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **TXE:** datový registr je prázdný (bajt přešel do posuvného registru), **můžu zapsat další**. Předchozí se ale ještě vysílá.\n- **TC:** odešel i poslední rámec **včetně stop bitu**, linka je v klidu.\n\nTC se čeká před přepnutím směru RS-485, vypnutím USART nebo uspáním. Při záměně za TXE se uřízne poslední bajt."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "O kolik se smí lišit rychlosti vysílače a přijímače UART a z čeho to plyne?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Přijímač se synchronizuje jen na **hranu start bitu**, chyba se pak sčítá celý rámec. U 8N1 se střed stop bitu vzorkuje po 9,5 bitu a posun musí být menší než půl bitu: $0{,}5/9{,}5 = $ **5,3 %** celkem teoreticky. Část spotřebuje nejistota vzorkování (1/16 bitu), proto se v praxi počítá asi **±2 % na každou stranu**. Delší rámec = menší tolerance."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co limituje rychlost I²C?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Náběžná hrana.** Výstupy jsou s otevřeným kolektorem, do 1 táhne vodič jen pull-up, který nabíjí kapacitu sběrnice: $t_r = 0{,}8473\\,R_P C_b$. Pro 4,7 kΩ a 100 pF je to 398 ns: na 100 kHz (max. 1000 ns) stačí, na 400 kHz (max. 300 ns) ne. Menší $R_P$ hranu zrychlí, ale omezuje ho proud 3 mA. Dále brzdí **clock stretching** a potvrzování."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jakou hodnotu mají vymazané buňky EEPROM?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Samé jedničky, bajt **`0xFF`** (stejně jako Flash). Hodí se to k rozpoznání neinicializované paměti."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu je zarovnání dat ADC a co se stane při změně rozlišení, když jsou data vlevo?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **Vpravo:** registr obsahuje přímo číslo převodu. Plný rozsah se s rozlišením mění (4095 → 1023 → 255), musí se změnit i přepočet na napětí.\n- **Vlevo:** nejvyšší bit výsledku je vždy na bitu 15. Při snížení rozlišení jen ubudou spodní bity a **měřítko zůstane stejné**, přepočet je pořád $U \\approx U_{ref}\\cdot DR/65536$. Horní bajt je rovnou 8bitový výsledek a číslo se hodí jako zlomkový formát pro DSP.\n\nVýjimka na STM32F4: při 6 bitech se zarovnává jen v rámci **bajtu**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké jsou strategie výběru další úlohy?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **Round robin:** postupně, každá stejné kvantum, bez priorit.\n- **Pevné priority s preempcí:** běží vždy nejdůležitější připravená (FreeRTOS); stejné priority se střídají.\n- **RMS:** kratší perioda = vyšší priorita, $\\sum C_i/T_i \\le n(2^{1/n}-1)$.\n- **EDF:** nejbližší termín první, využití až 100 %.\n- **Kooperativní:** úloha se řízení vzdá sama."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je mutex, semafor a závod vláken (race condition)?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **Mutex:** zámek pro jeden zdroj, má **vlastníka** (odemyká ten, kdo zamkl) a obvykle dědění priority.\n- **Semafor:** čítač bez vlastníka; signalizuje událost (i z ISR) nebo hlídá počet volných zdrojů.\n- **Závod:** výsledek závisí na tom, kdy se úlohy přepnou."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je synchronizace úloh a proč je třeba?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Řízení pořadí a výlučného přístupu mezi úlohami. Je třeba, protože přepnutí může přijít **mezi libovolnými dvěma instrukcemi**: chrání sdílená data a zajistí, že konzument počká na data producenta bez aktivního čekání."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co hrozí, když úlohy sdílí data bez mutexu?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "- **Ztracená aktualizace:** dvě úlohy dělají `x++` (čti, přičti, zapiš), jedna změna zmizí.\n- **Nekonzistentní data:** úloha přečte napůl přepsanou strukturu.\n- Poškozený buffer nebo ukazatele, chyba se objeví náhodně a špatně se ladí.\n\nŘešení: mutex, **fronta**, krátká kritická sekce, atomické operace. Mutex sám přináší riziko uváznutí (deadlock) a inverze priority."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se v RTOS vstupuje do úsporného režimu?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Z **idle úlohy** (idle hook) instrukcí `WFI`: běží, jen když žádná jiná úloha nemá práci. Pro delší spánek **tickless idle**: plánovač vypne SysTick, nastaví buzení na nejbližší událost a po probuzení čas dopočítá. Úlohy musí čekat **blokovaně**, ne ve smyčce."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Zaručí snížení frekvence vždy menší spotřebu? A s úspornými režimy?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Výkon** klesne ($P = CV^2f + I_{leak}V$), **energie** na úlohu ne nutně. Dynamická část je na úlohu stejná ($CV^2\\cdot N$ taktů), ale statická teče déle. S úspornými režimy proto obvykle vyhraje **rychle dopočítat a spát**. Nižší frekvence pomůže, když s ní jde snížit i napětí."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké je CRC bloku, na jehož konci je jeho vlastní CRC?",
+   "subsetPath": [
+    "AMP",
+    "Otázky ze cvičení (cw)"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Nula.** Připojením zbytku je zpráva dělitelná generujícím polynomem beze zbytku. Přijímač tak spočte CRC přes data i CRC a porovná s nulou. Platí při správném pořadí bajtů a bez závěrečné inverze; s ní vyjde jiná, ale vždy **stejná konstanta**."
+    }
+   ]
+  }
+ ]
+}

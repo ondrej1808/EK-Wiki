@@ -1,0 +1,2059 @@
+{
+ "title": "EK Magistr – B2M31IASA (obvodová část)",
+ "questions": [
+  {
+   "type": "open",
+   "question": "Nakreslete základní model transimpedančního zesilovače (CFA) a popište prvky.",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vstupní **sledovač** (+IN → −IN) s výstupním odporem $R_x$, řízený zdroj kopíruje proud $I_x$ do uzlu Z, kde je $R_T\\parallel C_T$, a výstupní sledovač. $U_o = Z_TI_x$, $Z_T = \\frac{R_T}{1+j\\omega R_TC_T}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_model.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je vztah pro mezní kmitočet CFA a co z něj plyne?",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$$f_c = \\frac{1}{2\\pi(R_2+GR_x)C_T}$$ Pro $R_2\\gg GR_x$ pásmo **nezávisí na zisku**, určuje ho $R_2$. Pro $GR_x\\gg R_2$ se CFA chová jako běžný OZ."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte přenos neinvertujícího zapojení s CFA.",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "1. $I_x+\\frac{U_o-U_x}{R_2} = \\frac{U_x}{R_1}$ 2. $U_x = U_{in}-R_xI_x$ 3. $I_x = U_o/Z_T$. Po dosazení $$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}},\\quad G = 1+\\frac{R_2}{R_1}$$",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popište vnitřní strukturu CFA.",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "T1, T2: emitorové sledovače. T3, T4: komplementární sledovač, spojené emitory = vstup −IN. Dvě proudová zrcadla přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu Z ($R_T$, $C_C$). Výstupní sledovač.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_struktura.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnejte CFA a VFA (chybová veličina, vstup −IN, pásmo, rychlost přeběhu, přesnost).",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "VFA: chybou je napětí, −IN vysokoohmový, $f_c = f_T/G$, S pevná (0,1–100 V/µs), malý offset. CFA: chybou je **proud**, −IN nízkoohmový (10–50 Ω), $f_c$ dáno $R_2$, S až tisíce V/µs, horší offset a CMRR.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_sirka.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč nesmí být u CFA kondenzátor nebo zkrat ve zpětné vazbě?",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Smyčkový přenos je $Z_T/(R_2+GR_x)$. Zmenší-li se impedance zpětné vazby, vzroste a uplatní se další póly → kmitání. I sledovač potřebuje $R_2$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "CFA: R₂ = 1 kΩ, Rₓ = 50 Ω, C_T = 5 pF, G = 10. Spočtěte f_c.",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$R_e = 1000+500 = 1500$ Ω, $f_c = \\frac{1}{2\\pi\\cdot1500\\cdot5\\cdot10^{-12}} = 21{,}2$ MHz."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč má CFA velkou rychlost přeběhu?",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Proud nabíjející $C_T$ není omezen klidovým proudem diferenčního páru. Dodává ho vstupní sledovač a je úměrný odchylce, takže strmost roste s velikostí skoku."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč u CFA nefunguje kompenzace klidových proudů odporem R₃?",
+   "subsetPath": [
+    "IASA",
+    "Transimpedanční zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I_{B+}$ a $I_{B-}$ tečou do různých obvodů, nesouvisí spolu velikostí ani znaménkem."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte přenos zpětnovazebního zesilovače.",
+   "subsetPath": [
+    "IASA",
+    "Zpětná vazba"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_o = K(U_{in}-\\beta U_o)$ → $$K' = \\frac{K}{1+\\beta K}\\xrightarrow{\\beta K\\gg1}\\frac1\\beta$$",
+     "image": {
+      "src": "magistr/B2M31IASA/img/fb_blok.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak záporná ZV mění stabilitu zisku, pásmo a zkreslení?",
+   "subsetPath": [
+    "IASA",
+    "Zpětná vazba"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vše se zlepší činitelem $1+\\beta K$: $\\frac{\\Delta K'}{K'} = \\frac{1}{1+\\beta K}\\frac{\\Delta K}{K}$, pásmo se rozšíří $(1+\\beta K)$krát, zkreslení klesne. Cenou je menší zisk."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Uveďte čtyři typy zpětné vazby a jejich vliv na impedance.",
+   "subsetPath": [
+    "IASA",
+    "Zpětná vazba"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Sériová** (vstup) zvyšuje $Z_{in}$, **paralelní** ho snižuje. **Napěťová** (výstup) snižuje $Z_{out}$, **proudová** ho zvyšuje. Vždy činitelem $1+\\beta K$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/fb_typy.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je fázová a amplitudová bezpečnost?",
+   "subsetPath": [
+    "IASA",
+    "Zpětná vazba"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Fázová: $180^\\circ-\\lvert\\varphi\\rvert$ při $\\lvert\\beta K\\rvert = 1$ (cíl ≥ 45°, lépe 60°). Amplitudová: o kolik dB je $\\lvert\\beta K\\rvert$ pod 0 dB při fázi −180°.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/fb_bode.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vyslovte Nyquistovo kritérium pro zpětnovazební zesilovač.",
+   "subsetPath": [
+    "IASA",
+    "Zpětná vazba"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Je-li otevřená smyčka stabilní, je uzavřená stabilní tehdy, když křivka $\\beta K(j\\omega)$ **neobepíná bod** $-1$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/fb_nyquist.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Které reálné parametry OZ způsobují stejnosměrné chyby?",
+   "subsetPath": [
+    "IASA",
+    "Operační zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vstupní napěťová nesymetrie $U_{OS}$ (a její drift), klidové proudy $I_{B\\pm}$, jejich rozdíl $I_{OS}$, konečné $A_0$, CMRR a PSRR.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/oz_model.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je zisk přístrojového zesilovače se třemi OZ a proč má velké CMRR?",
+   "subsetPath": [
+    "IASA",
+    "Operační zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A = 1+\\frac{2R}{R_G}$ (při jednotkovém rozdílovém stupni). První stupeň zesílí rozdílové napětí $A$krát, souhlasné jen jednou, takže CMRR vzroste $A$krát.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ina3.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak pracuje chopper?",
+   "subsetPath": [
+    "IASA",
+    "Operační zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vstupní signál se moduluje na vyšší kmitočet, zesílí a zpět demoduluje. Offset a šum 1/f se modulují jen jednou, přesunou se na $f_{chop}$ a odfiltrují.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/chopper.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je výkonová šířka pásma?",
+   "subsetPath": [
+    "IASA",
+    "Operační zesilovač"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$f_P = \\frac{S}{2\\pi U_m}$: nejvyšší kmitočet, kdy sinus amplitudy $U_m$ není omezen rychlostí přeběhu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte výstupní offset invertujícího zapojení a hodnotu kompenzačního odporu.",
+   "subsetPath": [
+    "IASA",
+    "Operační sítě"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_{OSO} = \\pm U_{OS}\\left(1+\\frac{R_2}{R_1}\\right)\\pm I_{OS}R_2$ při $R_3 = R_1\\parallel R_2$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_offset.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je mezní kmitočet invertujícího zesilovače se ziskem −10 a f_T = 1 MHz?",
+   "subsetPath": [
+    "IASA",
+    "Operační sítě"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Rozhoduje **šumový zisk** $1+R_2/R_1 = 11$: $f_c = f_T/11 = 90{,}9$ kHz.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_inv.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak dlouho se ustaluje obvod 1. řádu na chybu ε? Co když nastane přeběh?",
+   "subsetPath": [
+    "IASA",
+    "Operační sítě"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$t_s = \\tau_c\\ln\\frac1\\varepsilon$ (0,01 % → 9,2 τ). S přeběhem $t_s = \\frac{U_\\infty}{S}-\\tau_c+\\tau_c\\ln\\frac{S\\tau_c}{\\varepsilon U_\\infty}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_ustaleni.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč skutečný integrátor potřebuje odpor paralelně ke kondenzátoru?",
+   "subsetPath": [
+    "IASA",
+    "Operační sítě"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Integrují se i $U_{OS}$ a $I_B$, výstup by dojel do saturace. Odpor omezí stejnosměrný zisk, integruje se pak jen nad kmitočtem $\\frac{1}{2\\pi R_2C}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_int.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Na čem závisí CMRR diferenčního zesilovače s jedním OZ?",
+   "subsetPath": [
+    "IASA",
+    "Operační sítě"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Na **souběhu poměrů odporů**: musí platit $R_2/R_1 = R_4/R_3$, tolerance δ odporů zhorší CMRR přibližně na $\\frac{1+A}{4\\delta}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_diff.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je proudový mód a jaké má výhody?",
+   "subsetPath": [
+    "IASA",
+    "Proudový mód a zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Informaci nese **proud**, uzly mají malou impedanci. Malé změny napětí v uzlech → velká rychlost, nízké napájení, snadné sčítání proudů (uzel)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte chybu základního bipolárního zrcadla od konečného β.",
+   "subsetPath": [
+    "IASA",
+    "Proudový mód a zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I_{in} = I_C+2I_C/\\beta$ → $$\\frac{I_o}{I_{in}} = \\frac{1}{1+2/\\beta}$$ β = 50 → −3,85 %.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_zakladni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jakou chybu a výstupní odpor má Wilsonovo zrcadlo?",
+   "subsetPath": [
+    "IASA",
+    "Proudový mód a zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\frac{I_o}{I_{in}} = 1-\\frac{2}{\\beta^2+2\\beta+2}$ (β = 50 → −0,077 %), $R_{out}\\approx\\frac\\beta2r_{CE}$. Zlepšení dává zpětná vazba.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_wilson.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kaskodové zrcadlo MOS: výhoda a cena.",
+   "subsetPath": [
+    "IASA",
+    "Proudový mód a zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$R_{out}\\approx g_mr_{ds}^2$, malá chyba od $\\lambda$. Cena: větší minimální výstupní napětí $U_T+2U_{ov}$ (řešení: nízkonapěťová kaskoda, $2U_{ov}$).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_kaskoda.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké jsou zdroje chyb proudových zrcadel?",
+   "subsetPath": [
+    "IASA",
+    "Proudový mód a zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Konečné β (BJT), konečný výstupní odpor (Earlyho jev, λ), nesouběh ($I_S$, $U_T$, β), teplotní gradienty."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Widlarův zdroj proudu: rovnice.",
+   "subsetPath": [
+    "IASA",
+    "Proudový mód a zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$$I_oR_E = U_T\\ln\\frac{I_{in}}{I_o}$$ Vytvoří velmi malý proud bez velkých odporů, je však závislý na teplotě.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_widlar.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vyslovte a odvoďte translineární princip.",
+   "subsetPath": [
+    "IASA",
+    "Translineární princip"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "V uzavřené smyčce přechodů se stejným počtem v obou směrech: $\\sum U_{BE,CW} = \\sum U_{BE,CCW}$ → $$\\prod_{CW}\\frac{I}{A} = \\prod_{CCW}\\frac{I}{A}$$ $U_T$ i $J_S$ se vykrátí, vztah nezávisí na teplotě.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tl_smycka.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak translineárně realizovat kvadrátor?",
+   "subsetPath": [
+    "IASA",
+    "Translineární princip"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Dva přechody s $I_x$ proti přechodům s $I_u$ a $I_o$: $I_o = I_x^2/I_u$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tl_kvadrator.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co dělá Gilbertova buňka (translineární násobička)?",
+   "subsetPath": [
+    "IASA",
+    "Translineární princip"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Rozdílový výstupní proud je úměrný součinu dvou rozdílových proudů, dělenému klidovým proudem. Přesný ve čtyřech kvadrantech.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tl_gilbert.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popište implicitní převodník RMS–DC.",
+   "subsetPath": [
+    "IASA",
+    "Translineární princip"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Usměrňovač → jádro $I_x^2/I_w$ → dolní propust, výstup se vrací jako $I_w$. V ustálení $I_w^2 = \\overline{I_x^2}$. Implicitní výpočet zvětšuje dynamický rozsah.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/rms_blok.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Které chyby má translineární obvod?",
+   "subsetPath": [
+    "IASA",
+    "Translineární princip"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nesouběh ploch, konečné β (bázové proudy), sériové odpory $r_b$, $r_e$ při velkých proudech, Earlyho jev, rozdíl teplot."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu slouží přidružená transformace?",
+   "subsetPath": [
+    "IASA",
+    "Přidružená transformace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Převede obvod v napěťovém módu na obvod v proudovém módu se **stejnou přenosovou funkcí**: $\\frac{I_o}{I_{in}} = \\frac{U_o}{U_{in}}$. Plyne z reciprocity (Tellegenův teorém).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adj_rc.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Uveďte pravidla náhrady prvků v přidruženém obvodu.",
+   "subsetPath": [
+    "IASA",
+    "Přidružená transformace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "R, L, C beze změny. Zdroj napětí → zkrat, jehož proud je výstup; napěťový výstup → zdroj proudu. VCVS ↔ CCCS (prohozené brány), VCCS → VCCS a CCVS → CCVS (také s prohozenými branami), nulátor ↔ norátor."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak vypadá přidružený obvod k neinvertujícímu zesilovači?",
+   "subsetPath": [
+    "IASA",
+    "Přidružená transformace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "OZ se nahradí proudovým operačním zesilovačem (COA), odpory zůstanou: $\\frac{I_o}{I_{in}} = 1+\\frac{R_F}{R_G}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adj_neinv.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Definujte OTA a uveďte jeho ideální vlastnosti.",
+   "subsetPath": [
+    "IASA",
+    "OTA a gm-C"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Napětím řízený zdroj proudu: $I_o = g_m(U_+-U_-)$. $Z_{in}\\to\\infty$, $Z_{out}\\to\\infty$, $g_m$ laditelná proudem.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_model.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte g_m bipolárního a unipolárního páru.",
+   "subsetPath": [
+    "IASA",
+    "OTA a gm-C"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "BJT: $I_o = I_0\\tanh\\frac{U}{2U_T}$, $g_m = \\frac{I_0}{2U_T}$ (lineární v proudu). MOS ($I_D = K(U_{GS}-U_{T0})^2$): $g_m = \\sqrt{2I_{SS}K}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_par.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Integrátor gm-C: přenos a výhody.",
+   "subsetPath": [
+    "IASA",
+    "OTA a gm-C"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\frac{U_o}{U_{in}} = \\frac{g_m}{sC}$. Otevřená smyčka → vysoké kmitočty, ladění proudem, uzemněný C.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_integrator.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak gyrátor ze dvou OTA vytvoří induktor?",
+   "subsetPath": [
+    "IASA",
+    "OTA a gm-C"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$Z_{in} = \\frac{sC}{g_{m1}g_{m2}}$ → $L = \\frac{C}{g_{m1}g_{m2}}$. Pro 100 µS a 10 pF je L = 1 mH.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_gyrator.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Na čem závisí ω₀ bikvadu gm-C?",
+   "subsetPath": [
+    "IASA",
+    "OTA a gm-C"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\omega_0 = \\sqrt{\\frac{g_{m1}g_{m2}}{C_1C_2}}$. Závisí na absolutní hodnotě $g_m/C$, proto je nutné automatické ladění.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_biquad.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se linearizuje OTA?",
+   "subsetPath": [
+    "IASA",
+    "OTA a gm-C"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Emitorová/source degenerace, vstupní dělič, křížové zapojení párů, adaptivní předpětí $I_{SS} = I_{DC}+\\frac K2U^2$ (pak $I_o = \\sqrt{2KI_{DC}}U$).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_linearizace.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Definujte konvejor CCII±.",
+   "subsetPath": [
+    "IASA",
+    "Konvejory a prvky proudového módu"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I_Y = 0$, $U_X = U_Y$, $I_Z = \\pm I_X$. Y vysokoohmový, X nízkoohmový, Z proudový výstup.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ccii.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké jsou základní aplikace CCII?",
+   "subsetPath": [
+    "IASA",
+    "Konvejory a prvky proudového módu"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zesilovač $U_o/U_{in} = R_2/R_1$ bez globální ZV, integrátor $\\frac{1}{sRC}$, převodník U/I, sčítání proudů.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ccii_aplikace.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je vztah CFA a CCII?",
+   "subsetPath": [
+    "IASA",
+    "Konvejory a prvky proudového módu"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "CFA = **CCII+ následovaný napěťovým sledovačem** (+IN = Y, −IN = X, vnitřní uzel = Z)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Definujte CDBA a CDTA.",
+   "subsetPath": [
+    "IASA",
+    "Konvejory a prvky proudového módu"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Obě: vstupy p, n na virtuální zemi, $I_z = I_p-I_n$. **CDBA:** $U_w = U_z$ (sledovač). **CDTA:** $I_x = \\pm g_mU_z$ (transkonduktor).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cdba_cdta.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je FVF (flipped voltage follower)?",
+   "subsetPath": [
+    "IASA",
+    "Konvejory a prvky proudového módu"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sledovač, jehož tranzistor má stálý proud a druhý tranzistor tvoří lokální zpětnou vazbu. $R_{out}\\approx\\frac{1}{g_{m1}g_{m2}r_o}$ (desítky Ω), nízké napájení.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/fvf.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Definujte DNL a INL.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$DNL = \\frac{S(i+1)-S(i)}{U_{LSB}}-1$ (odchylka kroku), $INL = \\frac{S(i)-S_{ref}(i)}{U_{LSB}}$ (odchylka od přímky, koncové body nebo best-fit).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/dac_inl_dnl.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kdy je převodník D/A monotónní?",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Když $S(i+1)>S(i)$ pro všechna i, tedy $DNL>-1$. Postačuje $\\lvert INL\\rvert\\le0{,}5$ LSB."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte kvantizační šum a SNR ideálního převodníku.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$e_{ef}^2 = \\frac1q\\int_{-q/2}^{q/2}e^2de = \\frac{q^2}{12}$; pro sinus přes celý rozsah $SNR = 6{,}02n+1{,}76$ dB. (Mimo podklady: SNR.)",
+     "image": {
+      "src": "magistr/B2M31IASA/img/kvantizace.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popište žebřík R–2R.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Dvě hodnoty odporů, v každém uzlu se proud dělí na polovinu, spínače přepínají mezi zemí a virtuální zemí. $U_o = -U_{ref}\\frac{D}{2^n}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/dac_r2r.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Převodník flash: princip a omezení.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$2^n-1$ komparátorů a odporový dělič, jeden takt. Omezení: počet komparátorů, vstupní kapacita, offset; do 8 bitů.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_flash.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Převodník SAR: princip.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Půlení intervalu od MSB: nastav bit, porovnej $U_{in}$ s výstupem DAC, ponech nebo vynuluj. n taktů.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_sar.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Dual slope: odvoďte výsledek a výhody.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\frac{U_{in}T_1}{RC} = \\frac{U_{ref}T_2}{RC}$ → $T_2 = T_1\\frac{U_{in}}{U_{ref}}$. Nezávisí na R, C ani na hodinách; $T_1$ = 20 ms potlačí síťové rušení.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_dual.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Pipeline a cyklický A/D: princip a rozdíl.",
+   "subsetPath": [
+    "IASA",
+    "Převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Stupeň určí bit a předá zbytek $2U_x-bU_{ref}$. Pipeline má n stupňů (vzorek na takt, latence), cyklický používá jeden stupeň nkrát.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_pipeline.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaká je strmost MOSFET ve slabé inverzi?",
+   "subsetPath": [
+    "IASA",
+    "Reference a mikropříkon"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$g_m = \\frac{I_D}{nU_T}$, tedy $g_m/I_D\\approx30$ V⁻¹ pro n = 1,3. Největší dosažitelná $g_m/I_D$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/slaba_inverze.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte proud zdroje PTAT.",
+   "subsetPath": [
+    "IASA",
+    "Reference a mikropříkon"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_{BE1}-U_{BE2} = IR$ → $I = \\frac{U_T\\ln N}{R}$. Úměrný T, nezávislý na napájení, potřebuje startovací obvod.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ref_ptat.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Princip bandgap reference.",
+   "subsetPath": [
+    "IASA",
+    "Reference a mikropříkon"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_{BE}$ (−2 mV/K) + $M\\,U_T\\ln N$ (kladný koeficient). Pro N = 8 je M ≈ 11,2 a $U_{ref}\\approx1{,}25$ V.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/bandgap_blok.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Výstupní napětí Dicksonovy pumpy.",
+   "subsetPath": [
+    "IASA",
+    "Nábojové pumpy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_o = (N+1)(U_{DD}-U_D)-\\frac{NI_o}{fC}$ (bez parazitních kapacit).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/np_dickson.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak zdvojovač napětí pracuje a jaký má výstupní odpor?",
+   "subsetPath": [
+    "IASA",
+    "Nábojové pumpy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "φ₁: C₁ se nabije na $U_{in}$; φ₂: připojí se do série se vstupem. $U_o = 2U_{in}-\\frac{I_o}{fC_1}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/np_zdvojovac.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se používá čtyřfázová pumpa?",
+   "subsetPath": [
+    "IASA",
+    "Nábojové pumpy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hradla přenosových tranzistorů se bootstrapem zvednou nad výstupní napětí, takže zmizí úbytek $U_{Tn}$ (zvětšený substrátovým jevem) na každém stupni."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Delta modulace: princip a podmínka přetížení.",
+   "subsetPath": [
+    "IASA",
+    "ΣΔ a třída D"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Kóduje se znaménko rozdílu vstupu a integrovaného výstupu. $2\\pi fA\\le\\Delta f_s$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/delta_mod.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte výstup modulátoru ΣΔ 1. řádu.",
+   "subsetPath": [
+    "IASA",
+    "ΣΔ a třída D"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$Y = H(X-Y)+E$, $H = \\frac{z^{-1}}{1-z^{-1}}$ → $Y = z^{-1}X+(1-z^{-1})E$. Šum je tvarován horní propustí.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sd_mod.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co přinese zdvojnásobení OSR u modulátoru řádu L?",
+   "subsetPath": [
+    "IASA",
+    "ΣΔ a třída D"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$(2L+1)\\cdot3$ dB, tedy $L+0{,}5$ bitu. Samotné převzorkování 0,5 bitu.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sd_tvarovani.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Zesilovač třídy D: princip a účinnost.",
+   "subsetPath": [
+    "IASA",
+    "ΣΔ a třída D"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "PWM porovnáním s pilou, půlmůstek, filtr LC. Tranzistory jen spínají, $\\eta\\approx\\frac{R_L}{R_L+R_{on}}$, prakticky 85–95 %. (Mimo podklady.)",
+     "image": {
+      "src": "magistr/B2M31IASA/img/trida_d.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte ekvivalentní odpor spínaného kapacitoru.",
+   "subsetPath": [
+    "IASA",
+    "SC obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Za periodu přejde $\\Delta Q = C(U_1-U_2)$ → $R = \\frac TC = \\frac{1}{f_sC}$. 1 pF a 100 kHz → 10 MΩ.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sc_odpor.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč jsou SC filtry přesné?",
+   "subsetPath": [
+    "IASA",
+    "SC obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Časová konstanta $\\tau = \\frac{C_2}{C_1}T$ závisí na **poměru** kapacit (0,1 %) a na hodinách, ne na absolutních hodnotách."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Parazitně necitlivé integrátory: H(z) a důvod necitlivosti.",
+   "subsetPath": [
+    "IASA",
+    "SC obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Neinvertující $\\frac{C_1}{C_2}\\frac{z^{-1}}{1-z^{-1}}$, invertující $-\\frac{C_1}{C_2}\\frac{1}{1-z^{-1}}$. Jedna parazitní kapacita se nabíjí ze zdroje, druhá má stále 0 V.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sc_int_necitlivy.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnejte transformace p–z: FE, BE, LDI, bilineární.",
+   "subsetPath": [
+    "IASA",
+    "SC obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "FE: může být nestabilní. BE: přidá tlumení. LDI: $\\omega_a = \\frac2T\\sin\\frac{\\omega T}{2}$. Bilineární: $\\omega_a = \\frac2T\\tan\\frac{\\omega T}{2}$, zachová stabilitu, celá osa jω na kružnici."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "LTC1060 v módu 3: f₀ a Q.",
+   "subsetPath": [
+    "IASA",
+    "SC obvody"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$f_0 = \\frac{f_{clk}}{M}\\sqrt{\\frac{R_2}{R_4}}$, $Q = \\frac{R_3}{\\sqrt{R_2R_4}}$, M = 50 nebo 100.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ltc1060_mod3.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak pracuje SI paměťová buňka 2. generace?",
+   "subsetPath": [
+    "IASA",
+    "SI obvody a reálné vlivy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "φ₁: M1 v diodovém zapojení, $J+i_{in}$, napětí se uloží na $C_{gs}$. φ₂: tentýž M1 drží proud, $i_o = -i_{in}$. Nevadí nesouběh.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/si_bunka.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je S²I?",
+   "subsetPath": [
+    "IASA",
+    "SI obvody a reálné vlivy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zápis ve dvou krocích: hrubá paměť zapíše signál, jemná její chybu. Ve φ₂ se chyba odečte, zůstane chyba druhého řádu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Injekce náboje: příčina a náprava.",
+   "subsetPath": [
+    "IASA",
+    "SI obvody a reálné vlivy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Náboj kanálu $WLC_{ox}(U_{GS}-U_{T0})$ odteče při vypnutí, asi polovina do $C_H$. Dummy spínač, CMOS spínač, vzorkování spodní elektrodou, diferenční zapojení.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/injekce_naboje.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoďte šum kT/C.",
+   "subsetPath": [
+    "IASA",
+    "SI obvody a reálné vlivy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$4kTR\\cdot\\frac{1}{4RC} = \\frac{kT}{C}$, nezávisí na R. 1 pF → 64 µV. (Odvození je doplněné.)"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnejte SC a SI.",
+   "subsetPath": [
+    "IASA",
+    "SI obvody a reálné vlivy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SC: napětí, lineární kapacity, OZ, přesnější. SI: proud, $C_{gs}$, bez OZ, běžná digitální CMOS, nízké napájení, nižší přesnost."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se párují prvky na čipu?",
+   "subsetPath": [
+    "IASA",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Jednotkové prvky, stejná orientace, prokládání ABBA nebo společné těžiště (lineární gradient), dummy prvky na okraji, ochranný prstenec.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/layout_parovani.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "1. Obvody s proudovým přenosem: uveďte motivaci a důvody uplatnění proudového přenosu, zejména v porovnání s napěťovým přenosem. Demonstrujte na základních stavebních blocích – proudové zrcadlo a zesilovací stupeň.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Informaci nese **proud**, napětí je pomocné. Důvody: nízké napájení, malé impedance uzlů → rychlost, sčítání v uzlu, digitální CMOS. **Zrcadlo:** $I_1\\to U_{BE}\\to I_2$, logaritmus a exponenciála se zruší, lineární i pro velký signál. **Stupeň:** $U_{BE}\\to I_C\\to U_2$, $A = -g_mR$, exponenciální zkreslení, na $R$ se pomalu nabíjí kapacita.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_vs_stupen.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "2. Uveďte schéma typického informatického systému, popište blokově jeho hlavní části. Vysvětlete jakým způsobem mohou analogové bloky limitovat výkonnost soudobých systémů pro zpracování informace.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Měnič → **analogové předzpracování** (zesílení, filtr, A/D) → **digitální trakt** → **analogové dokončení** (D/A, filtr, výkon) → měnič; všude napájecí zdroje. Limity: šum, offset a zkreslení (ENOB), pásmo a přeběh, jitter a aliasing, nízké napájení, technologie. 12 bitů = 72 dB = chyba 0,025 %. Chybu před A/D už digitál neopraví.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/inf_system.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "3. Řešení obvodů v proudovém módu. Uveďte obecné schéma soustavy s proudovým režimem. Vyjmenujte, které parametry v proudovém režimu mohou vycházet výhodněji než v napěťovém režimu?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$P_I = \\beta_K\\cdot\\frac{1}{1+Y_gZ_{inK}}\\cdot\\frac{1}{1+Y_{outK}Z_L}$, ideál $Z_{in} = 0$, $Z_{out} = \\infty$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_dvojbran.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Soustava: U→I, proudové jádro, I→U. Výhodnější: pásmo, rychlost přeběhu, minimální napájení a příkon, dynamika, linearita, složitost a plocha.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_smiseny.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "4. Transformace obvodů z napěťového do proudového módu. Teoretický základ přidružené transformace – Tellegenův teorém, kvazivýkony.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Tellegen:** $\\sum u_ki_k = 0$; plyne jen z topologie (Kirchhoffovy zákony), platí i pro nelineární prvky. **Kvazivýkony:** $\\sum u_k^Ai_k^B = \\sum u_k^Bi_k^A = 0$ pro dvě sítě se stejnou topologií. Volbou $\\hat{\\mathbf R} = \\mathbf R^T$ se vnitřní součet vyruší → $\\frac{U_o}{U_{in}}\\big\\vert_N = \\frac{I_o}{I_{in}}\\big\\vert_{\\hat N}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tellegen.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "5. Přidružená transformace – pravidla a postup transformace obvodu z napěťového do proudového módu a naopak. Uveďte přehledně výsledky transformace známých obvodových prvků a bloků.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "1. $U_{in}$ → zkrat, jeho proud = $I_o$. 2. Do výstupu zdroj $I_{in}$. 3. R, L, C beze změny. 4. Řízené zdroje prohodí brány: VCVS ↔ CCCS, CCVS a VCCS stejný typ, nulátor ↔ norátor, OZ → COA. Pak $A_i = A_u$. Není to dualita.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adj_rc.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "6. Přidružená transformace – praktický příklad. Nakreslete schéma napěťového neinvertujícího zesilovače s OZ a jeho adjungované varianty v proudovém režimu. Uveďte základní vztah pro zesílení v napěťovém a proudovém režimu.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Napěťově: $A_u = 1+\\frac{R_F}{R_G}$. Adjungovaně s proudovým OZ: $A_i = \\frac{I_o}{I_{in}} = 1+\\frac{R_F}{R_G}$ (vstup v místě původního výstupu). S konečným $A$ obě $\\frac{A}{1+\\beta A}$, $\\beta = \\frac{R_G}{R_G+R_F}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adj_neinv.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "7. Translineární princip a jeho teoretický základ. Uveďte stručný postup odvození a jeho základní formulaci. Uveďte, jaké jsou možnosti využití TL principu v analýze obvodů realizovaných bipolární, popřípadě CMOS technologií.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I_C = I_Se^{U_{BE}/U_T}$ → $g_m = I_C/U_T$ lineární v proudu. $\\sum_{CW}U_{BE} = \\sum_{CCW}U_{BE}$ → $$\\prod_{CW}\\frac IA = \\prod_{CCW}\\frac IA$$ Stejný počet přechodů v obou směrech, nezávisí na teplotě ani $I_S$. Platí pro BJT a CMOS ve **slabé** inverzi; v silné obdoba $\\sum\\sqrt{I/(W/L)}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tl_smycka.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "8. Základní principy funkčních bloků na bázi translineárního principu – vyberte si jednu násobičkovou nebo funkční buňku (Gilbertova buňka, kvadrátor) a napište TL rovnice platné pro její obvodovou analýzu.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Kvadrátor:** $U_{BE1}+U_{BE2} = U_{BE3}+U_{BE4}$ → $I_1I_2 = I_3I_4$ → $I_o = \\frac{I_x^2}{I_u}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tl_kvadrator.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "**Gilbert:** $I_{T1}I_{T4} = I_{T2}I_{T3}$; výstup $I_A-I_B = 2xy\\,I_y$ (čtyři kvadranty).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/tl_gilbert.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "9. Bipolární a unipolární proudová zrcadla – základní zrcadlo. Nakreslete schéma a jednoduchý ideový náčrtek layoutu. Jak vypadají zrcadla s násobným výstupem a zrcadla s poměrem daným racionálním číslem?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "BJT: $\\frac{I_2}{I_1} = \\frac{A_2}{A_1}$, chyba $2/\\beta$. MOS: $\\frac{(W/L)_2}{(W/L)_1}$. Layout: stejné prvky vedle sebe, stejná orientace, společná báze/hradlo.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_layout.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Násobný výstup: další tranzistory na téže bázi, chyba $(n+1)/\\beta$. Poměr $p/q$: $q$ jednotek na vstupu, $p$ na výstupu.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_nasobne.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "10. Pokročilá proudová zrcadla – Wilsonovo zrcadlo, kaskádní zrcadlo. Nakreslete obvodové schéma (vyberte si buď bipolární nebo unipolární verzi). U každého schématu vysvětlete, které parametry jsou vylepšené oproti základnímu zrcadlu.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Wilson:** chyba od β klesne z $2/\\beta$ na $2/\\beta^2$, $R_{out}\\approx\\frac\\beta2r_{CE}$ (zpětná vazba).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_wilson.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "**Kaskoda:** $R_{out}\\approx\\frac\\beta2r_{CE}$, u MOS $g_mr_{ds}^2$; T2 má stálé $U_{CE}$ (potlačí Earlyho jev). Chyba od β je $4/\\beta$, tedy **horší**. Cena obou: větší minimální napětí.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cm_kaskoda.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "11. Lineární funkční bloky s operačními zesilovači. Rozdělení operačních sítí. Vysvětlete pojmy ideální operační zesilovač a nulorová dvojice. Nakreslete schéma základní verze integrátoru a derivátoru, uveďte jejich ideální operátorové přenosy.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Dělení: invertující/neinvertující, napěťový/proudový výstup, ss/stř, lineární/nelineární, ideální/reálné. Ideální OZ: $A\\to\\infty$, $R_{in}\\to\\infty$, $R_{out} = 0$. **Nulátor** (vstup): $u = 0$, $i = 0$. **Norátor** (výstup): $u$, $i$ libovolné.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/nulor.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Integrátor $-\\frac{1}{pRC}$, derivátor $-pRC$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_int_der.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "12. Reálná lineární operační síť – zpětná vazba a operační rovnice. Uveďte, jaké jsou základní parametry makromodelu OZ. Napište Blackův vztah pro zpětnou vazbu a základní tvar operační rovnice. Vysvětlete obvodový význam složek operační rovnice.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Makromodel: $A(p)$, $Z_d$, $Z_{cm}$, $Z_o$, $u_r$, $I_r^\\pm$. **Black:** $K' = \\frac{K}{1+\\beta K}$. **Operační rovnice:** $u_o = u_sG+u_{or}$, $G = \\frac{G_\\infty\\beta A+G_0}{1+\\beta A}$: $G_\\infty$ ideální přenos, $\\frac{\\beta A}{1+\\beta A}$ korekční činitel, $G_0$ přímý průchod, $u_{or}$ rušení.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_makro.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "13. Chyby reálných operačních sítí. Jaké je základní rozdělení chyb operačních sítí? Nakreslete a vysvětlete obvodové schéma pro odporové vyvážení invertujícího zesilovače s OZ.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Aditivní** (offset, $I_b$, šum; nezávisí na signálu) a **multiplikativní** (konečné $A$, $\\approx-\\frac{1}{\\beta A}$). Obě statické i dynamické. Vyvážení: $R_3 = R_1\\parallel R_2$ do vstupu +, pak zbude jen $U_{os}\\left(1+\\frac{R_2}{R_1}\\right)+I_{os}R_2$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/op_vyvazeni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "14. Model operačního zesilovače s kmitočtově závislým zesílením. Napište vztah pro operátorový tvar zesílení 1.řádu a vysvětlete jeho význam na asymptotické kmitočtové závislosti zesílení. Jaká přibližná relace platí pro zesílení a šířku pásma v operační síti?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A(p) = \\frac{A_0}{1+p/\\omega_0}$: do $f_0$ konstantní, pak −20 dB/dek, $f_T = A_0f_0$. V síti $f_c = f_0(1+\\beta A_0)\\approx\\beta f_T$, neinvertující: $G\\cdot f_c\\approx f_T$ = konst.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/oz_asymptoty.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "15. Proudový konvejor (CC): uveďte jaké rozlišujeme základní typy CC a napište k nim definiční vztahy včetně příslušných impedančních poměrů.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_X = U_Y$, $I_Y = \\alpha I_X$, $I_Z = \\pm I_X$. **CCI** α = 1, **CCII** α = 0, **CCIII** α = −1. CCII: $Z_Y\\to\\infty$, $Z_X\\to0$, $Z_Z\\to\\infty$. Použití bez globální ZV: zesilovač $R_2/R_1$, integrátor $1/(pRC)$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ccii.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "16. Transimpedanční zesilovače (CFOA, TIA): vysvětlete koncepci a proveďte náčrtek obvodového řešení, Zapište základní vztah pro zesílení.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sledovač mezi vstupy, chybový **proud** $I_-$ se zrcadly kopíruje do uzlu s $R_T\\parallel C_C$: $U_o = Z_TI_-$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_struktura.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "$$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}},\\quad G = 1+\\frac{R_2}{R_1},\\quad f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$$",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "17. Zpětnovazební obvody s transimpedančními zesilovači. Vysvětlete, jaký je hlavní rozdíl oproti zpětnovazebním obvodům s běžnými OZ (zejména co se týče šířky pásma a zesílení).",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "VFA: chyba je napětí, $\\beta A = A/G$, $f_c = f_T/G$. CFOA: chyba je proud, $\\beta A = \\frac{Z_T}{R_2+GR_x}$, $f_c\\approx\\frac{1}{2\\pi R_2C_C}$. Malé a střední zisky: pásmo CFOA **konstantní**. Velké ($GR_x\\gg R_2$): $Gf_c$ = konst. jako OZ. Malé $R_2$ nebo C ve zpětné vazbě → kmitání.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_sirka.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "18. Modely transimpedančního zesilovače. Vysvětlete model ideálního TIA a nakreslete základní model pro časovou a kmitočtovou oblast. Vysvětlete důvod vysoké rychlosti přeběhu u TIA.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Ideál: $Z_T\\to\\infty$, $Z_{in+}\\to\\infty$, $Z_{in-} = 0$, $Z_{out} = 0$. Kmitočtový: $U_o = A_b\\frac{R_T}{1+j\\omega R_TC_C}I_-$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_model.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Časový: $\\frac{du_A}{dt} = \\frac{I_-}{C_C}$. Přeběh je vysoký, protože nabíjecí proud **není omezený klidovým proudem** páru, je úměrný odchylce. U OZ $SR = I_0/C_C$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/cfa_casovy.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "19. Transkonduktanční zesilovače (OTA): vyjmenujte základní vlastnosti, nakreslete náčrtek modelu a obvodového řešení. Jak můžeme zlepšit linearitu OTA modifikací jeho diferenčního stupně?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I_o = g_m(U_+-U_-)$, velká vstupní i výstupní impedance, $g_m$ laděné proudem, bez zpětné vazby. BJT: $I_0\\tanh\\frac{U_{in}}{2U_T}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_obvod.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Linearizace: **degenerace** $g_m' = \\frac{g_m}{1+g_mR}$, **křížové páry** (odečtou 3. harmonickou), **adaptivní napájení** $I_0 = I_{DC}+\\frac K2U_{in}^2$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_linearizace.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "20. Základní lineární funkční bloky s transkonduktančními zesilovači (OTA). Nakreslete schéma zesilovače napětí a proudu, sumátoru a integrátoru s OTA. Vysvětlete, jaké mají tato zapojení výhody a nevýhody v praktických aplikacích.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Napětí $g_mR$; proud $g_mR$; sumátor $\\frac{g_{m1}U_1+g_{m2}U_2}{g_m}$; integrátor $\\frac{g_m}{pC}$. **+** ladění proudem, bez ZV, bez odporů, C na zem. **−** linearita, závislost $g_m$ na teplotě a technologii (nutné doladění), citlivost na zátěž, konečné $r_o$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_bloky.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "21. Mikropříkonové obvody: motivace použití versus technologické a obvodové limity. Stručně vysvětlete pojmy silná a slabá inverze a inverzní faktor. Jak lze nastavit pracovní režim tranzistorů do oblasti silné a slabé inverze?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Baterie, implantáty × práh, svody, rozptyl, šum ($P_{min} = 8kTf\\frac SN$). **Silná:** drift, kvadratická. **Slabá:** difuze, exponenciální, $g_m = \\frac{I_D}{nU_T}$. $IC = \\frac{I_D}{2nU_T^2\\mu C_{ox}W/L}$: < 0,1 slabá, > 10 silná. Nastavení: velké W/L a malý proud → slabá; malé W/L → silná.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/slaba_inverze.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "22. Mikropříkonové obvody – diferenční pár a proudové zrcadlo ve slabé a silné inverzi. Uveďte u obou těchto základních obvodů výhody a nevýhody při jejich nastavení do obou jmenovaných režimů a vysvětlete, v kterém režimu je účelné každý z těchto bloků provozovat.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Pár → slabá inverze:** $\\sigma(\\Delta U_G) = \\sqrt{\\sigma_T^2+(\\frac{I_D}{g_m}\\sigma_\\beta)^2}$, největší $g_m$, nejmenší offset a šum; − malý lineární rozsah, velké tranzistory. **Zrcadlo → silná:** $\\sigma(\\frac{\\Delta I}{I}) = \\sqrt{\\sigma_\\beta^2+(\\frac{g_m}{I_D}\\sigma_T)^2}$; ve slabé dá 5 mV asi 15 % chyby, zato stačí malé $U_{DSsat}$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/ota_par.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "23. Metodika návrhu OZ pro dosažené parametry. Načrtněte základní schéma Millerovského OZ a vysvětlete na kterých obvodových prvcích závisí šířka pásma BW, zesílení A0, rychlost přeběhu SR, šum a proudová spotřeba OZ.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_0 = \\frac{g_{m1}}{g_{ds2}+g_{ds4}}\\cdot\\frac{g_{m5}}{g_{ds5}+g_{dsb2}}$; $GBW = \\frac{g_{m1}}{2\\pi C_c}$, druhý pól $\\frac{g_{m5}}{2\\pi C_L}$; $SR = \\frac{I_0}{C_c}$; šum: velké $g_{m1}$, malé $g_{m3}$; spotřeba $U_{DD}(I_{bias}+I_0+I_{b2})$. Postup: rozsah → šum, SR → $C_c$, $I_0$ → W/L → stabilita → zisk.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/oz_miller.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "24. Architektury mikropříkonových obvodů. Nakreslete blokový diagram a vysvětlete princip obvodu typu band-gap. Zapište zjednodušené vztahy pro jednotlivé složky výstupního napětí. Jaké jsou teplotní závislosti těchto složek a jak dochází k jejich kompenzaci?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_{REF} = U_{EB}+K\\Delta U_{EB}$. $U_{EB} = U_T\\ln\\frac{I_C}{I_S}\\approx650$ mV, **−2 mV/K**. $\\Delta U_{EB} = \\frac{kT}{q}\\ln\\frac{J_1}{J_2}$, **roste** (poměr 10: 60 mV, +0,198 mV/K). $K\\approx10$ → 1,25 V ≈ napětí zakázaného pásu.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/bandgap_blok.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "25. Architektury mikropříkonových obvodů. Načrtněte schéma jednoduchého obvodu typu band-gap, napište rovnici pro jeho výstupní napětí a vyjmenujte jeho reálné vlastnosti.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$$U_{REF} = U_{EB1}+\\frac{R_3}{R_2}\\Delta U_{EB}$$ Skutečné vlastnosti: startovací obvod (nulový stav), zákmity smyčky, teplotní závislost odporů, neideální PNP (β ≈ 10, $r_b$), parabolické zakřivení, offset OZ.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/bandgap_cmos.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "26. Diskrétně pracující soustavy: vyjmenujte a stručně vysvětlete charakteristické vlastnosti a rozdíl oproti spojitě pracujícím obvodům. Jaké jsou možnosti a co potřebuji diskrétního zpracování analogových signálů?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Diskrétní v čase, spojité v amplitudě** (SC, SI). Spínače a hodiny, $f_c > 2f_{max}$, rovnice v diferencích, $z = e^{pT}$; konstanty dané poměry a hodinami; aliasing, injekce, $kT/C$. Potřebuje: antialiasingový filtr, vzorkovač s pamětí, nepřekrývající se fáze, vyhlazovací filtr.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/disk_retez.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "27. Uveďte princip soustav se spínanými kapacitory (SC) a podmínky jejich správné činnosti. Načrtněte obvodovou realizaci SC rezistoru a odvození vzorce pro jeho ekvivalentní odpor. Jaké významné vlastnosti SC obvodů?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\Delta Q = C(U_1-U_2)$ za periodu → $$R_{ekv} = \\frac{T_c}{C} = \\frac{1}{f_cC}$$ 1 pF, 100 kHz → 10 MΩ. Podmínky: nepřekrývající se fáze, $f_c\\gg f_{sig}$, úplné nabití. Vlastnosti: τ dané **poměrem kapacit**, ladění hodinami, CMOS; − aliasing, injekce, $kT/C$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sc_odpor.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "28. Funkční bloky SC obvodů. Nakreslete schéma základního integrátoru SC a vysvětlete, proč může mít tento blok více přenosových funkcí.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$K^{ee} = -\\frac{C_1}{C_2}\\frac{z^{-1}}{1-z^{-1}}$, $K^{eo} = -\\frac{C_1}{C_2}\\frac{z^{-1/2}}{1-z^{-1}}$, $K^{oe} = K^{oo} = 0$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sc_int_citlivy.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Vstup i výstup lze vzorkovat ve φ₁ (e) nebo φ₂ (o) → **čtyři přenosy**. Výstup se mění jen ve φ₂. Další přenosy jiným zapojením spínačů (FD, BD).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/sc_prubeh.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "29. Obvody se spínanými proudy (SI). Nakreslete schéma a časový diagram základní SI buňky a vysvětlete princip její funkce. Stručně vysvětlete motivaci a technologické pozadí vzniku obvodů se spínanými proudy.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "φ₁: tranzistor jako dioda, $C_{gs}$ si zapamatuje $U_{GS}$ pro $J+i_{in}$. φ₂: hradlo odpojené, tranzistor je zdroj, $i_o = -i_{in}$, $H = -z^{-1/2}$. Zapisuje i čte **tentýž** tranzistor → bez nesouběhu. Motivace: SC potřebuje lineární C a OZ; SI stačí digitální CMOS a malé napájení.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/si_bunka_cas.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "30. Reálné vlastnosti SI obvodů – vyjmenujte a stručně vysvětlete hlavní zdroje chyb. Demonstrujte na zapojení základní paměťové buňky. Jakými principiálními způsoby lze tyto chyby kompenzovat?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Zdroje:** konečný poměr vodivostí $g_{out}/g_{in}$, neúplné ustálení $e^{-t/\\tau}$, injekce náboje a průnik hodin, časování, šum, svod. **Kompenzace:** kaskody a GGA, dummy spínač a větší $C$, spínání při stálém napětí, chybová zpětná vazba, S²I/S³I, dvojitá buňka, diferenční zapojení.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/injekce_naboje.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "31. Pokročilá obvodová řešení paměťových buněk SI s kompenzací chyb – načrtněte zjednodušené zapojení S3I buňky a vysvětlete princip její činnosti. Které neideální vlastnosti jsou zde kompenzovány?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\varphi_{1a}$: GGA drží uzel A, P je zdroj proudu, N (hrubá) zapíše $i_{in}$, vznikne $i_{err}$. $\\varphi_{1b}$: P (jemná, jako dioda) zapíše $i_{err}$. $\\varphi_2$: $i_{out} = (i_{in}+i_{err})-i_{err} = i_{in}$. Kompenzuje **injekci náboje** a **konečný vstupní odpor**, s kaskodou i výstupní.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/s3i.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "32. Nábojové pumpy. Uveďte základní princip činnosti. Vyberte si jedno obvodové řešení jednoduché pumpy (diskrétní či integrované), schematicky jej načrtněte a zhodnoťte možnosti využití.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Kondenzátor se nabije, spodní elektroda se zvedne hodinami, náboj jde dál jedním směrem. **Zdvojovač:** $U_o = 2U_{in}-\\frac{I_o}{fC_1}$, $R_o = \\frac{1}{fC_1}$. **+** bez cívky, integrovatelné; **−** malý proud, měkký zdroj, zvlnění. Použití: flash, EPROM, buzení spínačů.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/np_zdvojovac.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "33. Dicksonova nábojová pumpa. Nakreslete zjednodušené schéma její mikroelektronické realizace s diodami a s tranzistory jakožto spínacími elementy.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$$U_o = U_{in}-U_D+N\\left(U_\\phi\\frac{C}{C+C_s}-U_D-\\frac{I_o}{f(C+C_s)}\\right)$$",
+     "image": {
+      "src": "magistr/B2M31IASA/img/np_dickson.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "S MOS v diodovém zapojení: $U_{Tn}$ místo $U_D$, roste substrátovým jevem. Podmínka $\\Delta U > U_{Tn}$ → nevhodné pro nízké napájení (náprava: CTS, čtyři fáze).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/np_dickson_mos.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "34. Dvoufázová versus čtyřfázová nábojová pumpa. Charakterizujte a porovnejte jejich vlastnosti a dosahované parametry.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Dvoufázová:** diody, ztráta $U_D$ na stupeň, $(N+1)(U_{DD}-U_D)$, jednoduché hodiny. **Čtyřfázová:** NMOS plně otevřený bootstrapem ($M_{small}$, $C_{small}$), ≈ $(N+1)U_{DD}$, vyšší účinnost, nízké napájení; − složitější hodiny a plocha. Příklad 3,3 V, N = 4: 13,0 V × 16,5 V. Fáze: přednabití, předání náboje.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/np_4faze.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "35. Nepřevzorkující převodníky D/A a A/D. Jaké znáte typy a blokové struktury? Vyberte si jeden nepřevzorkující D/A nebo A/D převodník a diskutujte možnosti jeho obvodového řešení a implementace.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**D/A:** R–2R, W–2W, řetězec, přerozdělení náboje, proudové zdroje. **A/D:** flash, pipeline, SAR, algoritmický, dvojí integrace. **SAR** = S/H, komparátor, DAC, logika. DAC v SAR: R–2R (malá plocha, statický odběr), W–2W (jen tranzistory), **kapacitní** (bez statického příkonu, sám vzorkuje, velká plocha).",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_sar.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "36. Převodníky D/A v mikroelektronické realizaci: Načrtněte žebříčkový R-2R (nebo W-2W) převodník v proudovém a napěťovem módu.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Proudový mód:** proud se v uzlu půlí, přepínače do virtuální země, $U_o = -U_{ref}\\frac{D}{2^n}$, stálá zátěž reference, rychlý.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/dac_r2r.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "**Napěťový mód:** $U_o = U_{ref}\\frac{D}{2^n}$, $R_{out} = R$.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/dac_r2r_u.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "**W–2W:** $2W/L$ místo $R$, $W/L$ místo $2R$; jen tranzistory.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/dac_w2w.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "37. D/A převodník SC s přerozdělováním náboje. Načrtněte zjednodušené schéma a vysvětlete princip. Jaké jsou jeho reálné vlastnosti?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Reset na nulu, pak spodní elektrody s $b_i = 1$ na $U_{ref}$, náboj horního uzlu se zachová: $$U_o = U_{ref}\\frac{\\sum b_i2^iC_U}{2^nC_U} = U_{ref}\\frac{D}{2^n}$$ Vlastnosti: souběh kapacit, plocha $2^nC_U$, parazitní $C_p$ = chyba zisku, injekce, $kT/C$, svod; téměř nulový statický příkon.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/dac_sc.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "38. Převodníky A/D v mikroelektronické realizaci: Napište jejich stručný přehled a nejpoužívanější typy, se zaměřením na aproximační a algoritmické převodníky.",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Flash (nejrychlejší), pipeline, SAR, algoritmický, dvojí integrace (přesný, pomalý), ΣΔ (největší rozlišení). **SAR:** stálý vzorek, mění se DAC, binární vyhledávání, $n$ taktů.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_sar.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "**Algoritmický:** stálá reference, zbytek $x_{i+1} = 2x_i-b_iU_{ref}$. RSD: prahy $\\pm U_{ref}/4$, číslice −1, 0, 1, snese chybu komparátoru.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_pipeline.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "39. Vysvětlete násobící algoritmus A/D převodu. Nakreslete schematický náčrt implementace tohoto algoritmu technikou SI (jednoduché schéma a příslušný časový diagram). Jakým způsobem jsou realizovány jednotlivé algoritmické operace?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$2i > I_{ref}$? ano: bit 1, odečti $I_{ref}$; ne: bit 0. $i_{k+1} = 2i_k-b_kI_{ref}$, od MSB.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/alg_2x.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Fáze: 1. zápis do N1, 2. zápis do N2, 3. PN1 = součet $2i$, 4. $2i-I_{ref}$ do detektoru nuly. **×2** = dva zápisy a společné čtení, **odečtení** = spojení proudů v uzlu, **porovnání** = znaménko rozdílu.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/si_adc.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "40. Parametry a testování A/D převodníků. Vyjmenujte základní chybové parametry a uveďte jejich stručné definice (zejména INL a DNL).",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$DNL(c) = \\frac{U(c+1)-U(c)}{U_{LSB}}-1$ (šířka kódu), $INL(c) = \\frac{U(c)-U_{id}(c)}{U_{LSB}}$ (odchylka hrany od přímky, součet DNL). $DNL = -1$ = chybějící kód. Offset, zisk, monotónnost; SNR, SNDR, $ENOB = \\frac{SNDR-1{,}76}{6{,}02}$, SFDR, jitter. Testy: histogram, servosmyčka, FFT.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_inl.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "41. Metody testování A/D převodníků. Nakreslete blokové schéma servosmyčkové a histogramové metody. Jak fungují a jaké jsou jejich vlastnosti a využití?",
+   "subsetPath": [
+    "IASA",
+    "⭐ Otázky ke zkoušce 2. část"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Servosmyčka** (uzavřená): integrátor → ADC → komparátor s $C_{REG}$ → 1b DAC. Ustálí se na kódové hraně, voltmetr ji změří. Přesná, statické chyby, laboratoř a simulace.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_servo.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "**Histogram** (otevřená): známý signál, četnosti kódů, $DNL = \\frac{h}{h_{ref}}-1$, INL = součet DNL. I dynamické chyby, výroba, velký soubor dat. Sinus má vanovou křivku.",
+     "image": {
+      "src": "magistr/B2M31IASA/img/adc_histogram.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

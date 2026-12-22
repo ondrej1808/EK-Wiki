@@ -1,0 +1,1501 @@
+{
+ "title": "EK Magistr – B2M34NAIO Návrh analogových integrovaných obvodů",
+ "questions": [
+  {
+   "type": "open",
+   "question": "Napiš podmínky a vztahy pro proud NMOS v lineární oblasti a v saturaci.",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Lineární ($V_{DS}<V_{OV}$): $I_D=\\mu C_{ox}\\frac WL(V_{OV}V_{DS}-\\frac{V_{DS}^2}{2})$. Saturace ($V_{DS}\\ge V_{OV}$): $I_D=\\frac12\\mu C_{ox}\\frac WLV_{OV}^2(1+\\lambda V_{DS})$, kde $V_{OV}=V_{GS}-V_{TH}$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/mosfet-vystupni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je rozdíl mezi saturací a silnou inverzí?",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Saturace se týká napětí: $V_{DS}>V_{DSAT}$. Silná inverze se týká proudové hustoty: IC > 10. Tranzistor může být ve slabé inverzi a zároveň v saturaci (typicky diferenční pár)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli malosignálový model MOSFETu a vysvětli gm, gds, gmb.",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$g_m=\\partial I_D/\\partial V_{GS}$ (zdroj proudu), $g_{ds}=1/r_o=I_D/V_A$ (výstupní vodivost), $g_{mb}=(n-1)g_m$ (vliv substrátu). K tomu kapacity $C_{gs}$, $C_{gd}$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/mosfet-maly-signal.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je inverzní koeficient IC a jaké jsou jeho meze?",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$IC=\\dfrac{I_D}{I_\\square W/L}$, $I_\\square=2n\\mu C_{ox}U_T^2$. Slabá inverze < 0,1; střední 0,1 až 10; silná > 10.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/gmid-ic.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kolik je gm/ID ve slabé a v silné inverzi?",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Slabá: $\\frac{1}{nU_T}$ (asi 25–30 V⁻¹, maximum). Silná: $\\frac{2}{V_{OV}}=\\sqrt{\\frac{2\\mu C_{ox}W/L}{I_D}}$ (asi 6–10 V⁻¹).",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/gmid-ic.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš recept, jak metodou gm/ID určit W.",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "1. $I_D$ z rozpočtu, 2. IC podle funkce, 3. L podle zisku a rychlosti, 4. $W=\\dfrac{I_DL}{I_\\square\\,IC}$, 5. simulace."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je vlastní zisk tranzistoru a na čem závisí?",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_i=g_mr_o=\\frac{g_m}{I_D}V_A$. Závisí na IC (první činitel) a na L ($V_A\\propto L$), při stálém IC ne na proudu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co znamená PVT a jaké jsou typické rozptyly?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Process, Voltage, Temperature. Rezistory ±20 %, kapacity ±5 %, $\\beta$ BJT ±30 %, $\\mu$ ±10 %, $V_{TH}$ ±100 mV."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vysvětli corners TT, SS, FF, SF, FS.",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "První písmeno je NMOS, druhé PMOS; T typický, S pomalý, F rychlý. SS: rychlost a napěťová rezerva. FF: svody a spotřeba. SF a FS: posun pracovních bodů.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/corners.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč corners neukážou offset diferenčního páru?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Mění oba tranzistory stejně. Offset vzniká z rozdílu mezi nimi, ten ukáže Monte Carlo s mismatchem."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak mismatch VTH ovlivní zrcadlo a jak diferenční pár?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zrcadlo: $\\frac{\\Delta I}{I}=\\frac{g_m}{I_D}\\Delta V_{TH}$, chci malé $g_m/I_D$. Pár: $V_{OS}\\approx\\Delta V_{TH}+\\frac{\\Delta\\beta/\\beta}{g_m/I_D}$, chci velké $g_m/I_D$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč analogový návrh stojí na poměrech, ne na absolutních hodnotách?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Absolutní hodnota prvku na čipu kolísá o desítky procent, poměr stejných sousedních prvků sedí pod 1 %."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli jednoduché proudové zrcadlo a napiš poměr proudů.",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Reference je zapojená jako dioda, oba tranzistory mají stejné $V_{GS}$: $\\frac{I_{OUT}}{I_{REF}}=\\frac{(W/L)_2}{(W/L)_1}$. $R_{out}=r_o$, $V_{OUT,min}=V_{DSAT}$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/proudova-zrcadla.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoď výstupní odpor kaskódy.",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Na zdroji kaskody je $v_s=i_xr_{o2}$, $v_{gs4}=-v_s$. $v_x=(i_x+g_{m4}i_xr_{o2})r_{o4}+i_xr_{o2}$, tedy $R_{out}=r_{o4}+r_{o2}+g_{m4}r_{o4}r_{o2}\\approx g_{m4}r_{o4}r_{o2}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se zrcadla navrhují do silné inverze s dlouhým L?",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "IC 10–25 dává malé $g_m/I_D$, a tedy malou citlivost na $\\Delta V_{TH}$ ($V_{DSAT}$ 200–300 mV). Dlouhé L zvětší $r_o$ a plochu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaká chyba vznikne rozdílem VDS v jednoduchém zrcadle?",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\frac{\\Delta I}{I}\\approx\\frac{\\Delta V_{DS}}{V_A}$. Příklad: 0,5 V a $V_A$ = 140 V dá 0,36 %. Zmenší ji delší L nebo kaskóda."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak udělat poměr 1 : 5 a 1 : 0,5?",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "1 : 5: pět stejných jednotek paralelně (m = 5 nebo M2<0:4>). 1 : 0,5: dvě jednotky v sérii se společným hradlem (2L).",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/zrcadla-pomery.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se poměr zrcadla nikdy nedělá různým L?",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Efektivní délka se liší o konstantu a $V_{TH}$ závisí na L, takže poměr nesedí. Používá se počet stejných jednotek."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli 5tranzistorový OTA a napiš zisk.",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_V=g_{m1}(r_{o2}\\parallel r_{o4})$. M1/M2 pár, M3/M4 aktivní zátěž, M5 zdroj $I_{TAIL}$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/diferencni-par.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč má jednoduchý výstup páru se zrcadlem plný zisk a ne poloviční?",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "M2 dodá do výstupu $g_m\\frac{v_{id}}2$ přímo, M1 stejně velký proud přes zrcadlo M3/M4. Sečtou se na $g_mv_{id}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč je diferenční pár ve slabé inverzi?",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Největší $g_m/I_D$: nejvíc transkonduktance na proud, tedy zisk, nízký šum a malý offset. Cena: velké W a horší SR při daném GBW."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli dvoustupňový OZ a napiš celkový zisk.",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_0=g_{m1}(r_{o2}\\parallel r_{o4})\\cdot g_{m6}(r_{o6}\\parallel r_{o7}\\parallel R_L)$. V dB se zisky sčítají.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-dvoustupnovy.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Který vstup dvoustupňového OZ je neinvertující?",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hradlo tranzistoru páru, jehož drain vede přímo do druhého stupně: dvě inverze za sebou.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-dvoustupnovy.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč použít dva stupně místo jednoho?",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Větší zisk při malém napájení, kde se nevejdou kaskódy, a velký rozkmit výstupu. Cena: dva vysokoimpedanční póly a nutná kompenzace."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Definuj fázovou bezpečnost. Jaká je obvyklá hodnota?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$PM=180^\\circ+$ fáze smyčkového zisku tam, kde je jeho modul 1. Obvykle aspoň 60°. PM 45° dá překmit asi 23 %, 60° asi 9 %.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-bode.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je rozštěpení pólů?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$C_C$ se Millerovým jevem zvětší a posune první pól dolů; na vysokých kmitočtech propojí drain a hradlo M6, výstup vidí $1/g_{m6}$ a druhý pól se posune nahoru.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-maly-signal.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč vadí nula v pravé polorovině a odkud se bere?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zvedá modul, ale ubírá fázi. Vzniká přímým průchodem signálu přes $C_C$ dopředu, proti proudu M6."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co dělá odpor RZ v sérii s CC?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$z=\\frac{1}{C_C(1/g_{m6}-R_Z)}$. Pro $R_Z=1/g_{m6}$ nula zmizí, pro větší přejde vlevo a přidává fázi."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odkud je pravidlo CC ≥ 0,22 CL?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "PM 60° a $g_{m6}=10g_{m1}$: nula ubere 5,7°, na $p_2$ zbývá 24,3°, tedy $p_2\\ge2{,}2\\omega_T$. Odtud $C_C\\ge\\frac{2{,}2}{10}C_L$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak souvisí SR a GBW?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$SR=\\frac{I_{TAIL}}{C_C}=\\frac{4\\pi\\,GBW}{(g_m/I_D)_1}$. Velké $g_m/I_D$ páru tedy zhorší SR při daném GBW."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co udělá větší CL s PM jednostupňového a dvoustupňového OZ?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Jednostupňový: dominantní pól je na $C_L$, PM roste. Dvoustupňový: klesne $p_2$, PM klesá."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vysvětli princip bandgapu.",
+   "subsetPath": [
+    "NAIO",
+    "Bandgap"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sečte se $V_{BE}$ (klesá s teplotou, CTAT) a násobek $\\Delta V_{BE}=U_T\\ln N$ (roste, PTAT) tak, aby se lineární závislosti vyrušily. Vyjde asi 1,2 V.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/bgr-teplota.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoď ΔVBE = UT ln N.",
+   "subsetPath": [
+    "NAIO",
+    "Bandgap"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$V_{BE}=U_T\\ln\\frac{I}{J_SA}$. Rozdíl při stejném proudu a $A_2=NA_1$ je $U_T\\ln N$, $J_S$ se vykrátí."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli Brokawovu buňku a odvoď výstupní napětí.",
+   "subsetPath": [
+    "NAIO",
+    "Bandgap"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "OZ vyrovná kolektory, $I_1=I_2=\\Delta V_{BE}/R_2$. Odporem $R_1$ teče součet: $V_{BGR}=V_{BE1}+2\\frac{R_1}{R_2}U_T\\ln N$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/brokaw.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Spočítej R1 a R2 Brokawovy buňky: I = 10 µA, N = 8, TC = −2,2 mV/°C.",
+   "subsetPath": [
+    "NAIO",
+    "Bandgap"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\Delta V_{BE}=53{,}7$ mV, $R_2=5{,}37$ kΩ. $2R_1/R_2=2{,}2/0{,}177=12{,}4$, $R_1=33{,}3$ kΩ."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč bandgap potřebuje startovací obvod?",
+   "subsetPath": [
+    "NAIO",
+    "Bandgap"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Má i druhý stabilní stav s nulovým proudem. Startup do něj při zapnutí vnutí proud a po náběhu se odpojí.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/bgr-startup.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odkud je zbytková křivost bandgapu?",
+   "subsetPath": [
+    "NAIO",
+    "Bandgap"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$V_{BE}$ obsahuje člen $T\\ln T$. Vyruší se jen lineární část, zbyde parabola s vrcholem uvnitř rozsahu, řádu jednotek mV.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/bgr-teplota.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš tepelný šum MOSFETu v proudu a přepočtený na hradlo.",
+   "subsetPath": [
+    "NAIO",
+    "Šum"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\overline{i^2}/\\Delta f=4kT\\gamma g_m$, $\\overline{v^2}/\\Delta f=4kT\\gamma/g_m$, $\\gamma\\approx2/3$ pro dlouhý kanál."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je 1/f šum a jak ho snížit?",
+   "subsetPath": [
+    "NAIO",
+    "Šum"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\frac{K_f}{C_{ox}WLf}$, vzniká zachycováním nosičů v pastech na rozhraní. Pomůže větší plocha, PMOS vstup, chopper.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/sum-spektrum.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Čtyři zlatá pravidla matchingu?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Stejná orientace, pole jednotkových buněk, dummy po obvodu, symetrický routing.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/matching.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "ABAB a ABBA: v čem se liší?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "ABAB má krátké spoje, ale zbyde chyba od lineárního gradientu. ABBA (common centroid) má společné těžiště a lineární gradient vyruší; spoje jsou složitější.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/matching.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu je dummy a kam se připojí?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vyrovná okolí krajních prstů (leptání, STI). Hradlo i ostatní vývody na VSS (PMOS na VDD), nesmí plavat."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je WPE a jaký odstup žádá cvičení?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Ionty odražené od hrany rezistu přidají dotaci u kraje jámy a posunou $V_{TH}$. Odstup ≥ 3 µm u zrcadel, ≥ 5 µm u diferenčního páru."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je STI/LOD efekt?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Oxid v příkopu mechanicky tlačí na kanál: NMOS proud klesá, PMOS roste. Závisí na vzdálenostech SA a SB. Obrana: ≥ 2,5 µm, dummy na souvislé difúzi."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vysvětli anténní efekt a obranu.",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Při plazmovém leptání se na dlouhém kovu připojeném jen k hradlu hromadí náboj a poškodí oxid. Obrana: anténní dioda, přeskok do vyššího kovu u hradla, kratší kov.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/antenna.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je latch-up a jak mu zabránit?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sepnutí parazitního tyristoru PNPN mezi VDD a VSS proudem do substrátu. Obrana: husté tapy, guard ringy, větší odstup N a P.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/latch-up.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se tranzistor dělí na prsty?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Menší odpor hradla, sdílená difúze (menší kapacita drainu), vhodný tvar a možnost prokládat."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "DRC, LVS, PEX: na co která kontrola odpovídá?",
+   "subsetPath": [
+    "NAIO",
+    "Verifikace a SKILL"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "DRC: jde to vyrobit? LVS: je to stejný obvod jako schéma? PEX: jaké parazitní R a C přidaly spoje?"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se po layoutu simuluje znovu?",
+   "subsetPath": [
+    "NAIO",
+    "Verifikace a SKILL"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Parazity zhorší fázovou bezpečnost, GBW a offset a přidají přeslechy."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co dělá hiSetBindKey a jak se jmenuje klávesa Alt?",
+   "subsetPath": [
+    "NAIO",
+    "Verifikace a SKILL"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Přiřadí SKILL příkaz klávese v daném okně. Alt se zapisuje jako Meta."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš vztahy přednášky mezi S = W/L, gm, ID a VDS(sat).",
+   "subsetPath": [
+    "NAIO",
+    "MOSFET a gm/ID"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$S=\\frac{g_m^2}{2K'I_D}=\\frac{2I_D}{K'V_{DS(sat)}^2}$, $g_m=\\sqrt{2K'SI_D}$, kde $K'=\\mu C_{ox}$. V přednášce 04 je $k_0=K'/2$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vyjmenuj 8 kroků návrhu analogového IO podle přednášky.",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "1. specifikace, 2. zapojení a simulace, 3. layout, 4. fyzická verifikace (DRC, LVS), 5. extrakce parazit, 6. post-layout simulace, 7. GDSII, 8. testování a charakterizace.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/postup-navrhu.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš Pelgromův vztah včetně vzdálenosti.",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\sigma^2(\\Delta P)=\\frac{A_P^2}{WL}+S_P^2D^2$. První člen je náhodný (poloviční σ = 4× plocha), druhý systematický podle vzdálenosti $D$. Jeden tranzistor: $\\sigma_{VT}=\\frac{A_{VT}}{\\sqrt{2WL}}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Který požadavek na OZ určuje který tranzistor?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SR: $I_5$. GB: M1, M2. Max. ICMR: M3, M4. Min. ICMR: M5. PM a max. výstup: M6. Min. výstup: M7.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se při zvětšení všech proudů OZ změní zisk, GB, SR a výkon?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_v\\propto1/I$, $GB\\propto\\sqrt I$, $SR\\propto I$, $P\\propto I$ (rozměry pevné, silná inverze)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč je analogový návrh těžší než číslicový?",
+   "subsetPath": [
+    "NAIO",
+    "Postup návrhu, PVT, mismatch"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hodně protichůdných kritérií, spojité signály citlivé na rušení a shodu, ruční návrh a layout, při změně technologie se navrhuje znovu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Zrcadlo 10 → 100 µA: KP = 490 µA/V², VON = 0,1 V, L = 0,45 µm, λ = 0,046. Urči W2, W1 a rout.",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$W_2=\\frac{2LI}{KP\\,V_{ON}^2}=18{,}4\\to20$ µm, $W_1=2$ µm, $r_{out}=\\frac{1}{\\lambda I}=217$ kΩ."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnej rout a minimální výstupní napětí jednoduchého, kaskódového a Wilsonova zrcadla.",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Jednoduché: $r_{ds}$, $V_{ON}$. Kaskóda: $g_mr_{ds}^2$, $V_T+2V_{ON}$. Wilson: řádu $g_mr_{ds}^2$ (asi polovina), $V_T+2V_{ON}$; tabulka na slidu 03/31 uvádí $2V_{ON}$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/proudova-zrcadla.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký rout má zrcadlo s odpory RS ve zdrojích?",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$r_{out}=r_{ds2}[1+R_S(g_{m2}+g_{s2}+g_{ds2})]$. Cena: úbytek na $R_S$ zmenší napěťovou rezervu.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/zrcadla-dalsi.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Zrcadlo má referenci z odporu na VDD. Jak proud závisí na VDD?",
+   "subsetPath": [
+    "NAIO",
+    "Proudová zrcadla"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I=\\frac{V_{DD}-V_{GS}}{R}$, citlivost ≈ 1: změna VDD o 10 % změní proud asi o 10 %. Proto se používá napěťová reference."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoď zisk diferenčního páru s odpory R.",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\Delta I=k_0\\frac WL(a^2-b^2)$, $a-b=V_{id}$, $a+b=2(V_{cm}-V_c-V_t)$. Tedy $\\Delta V_o=2Rk_0\\frac WL(V_{cm}-V_c-V_t)V_{id}=Rg_mV_{id}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Odvoď CMRR diferenčního páru.",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Každá polovina má ve zdroji $2R_{ss}$: $\\frac{v_o}{v_{cm}}=\\frac{Rg_m}{1+2g_mR_{ss}}$. Podíl zisků: $CMRR\\approx2g_mR_{ss}$. Zlepší ho větší $r_{ds}$ zdroje a symetrie."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš rozsah ICMR NMOS páru podle přednášky.",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$V_{in(min)}=V_{SS}+\\sqrt{I_5/\\beta_1}+V_{T1max}+V_{DS5(sat)}$; $V_{in(max)}=V_{DD}-\\sqrt{I_5/\\beta_3}-\\lvert V_{T03}\\rvert_{max}+V_{T1min}$, $\\beta=K'S$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké zátěže může mít diferenční pár a co z nich plyne?",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Odpory (malý zisk); PMOS diody (malý zisk, stabilní pracovní bod); PMOS zdroje (velký zisk, nutná CMFB); PMOS zrcadlo (jednoduchý výstup, plný zisk)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč je 5T OTA stabilní a proč se nehodí na odporovou zátěž?",
+   "subsetPath": [
+    "NAIO",
+    "Diferenční pár"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Jediný dominantní pól $\\frac{1}{r_{out}C_L}$, $\\omega_T=g_m/C_L$. Výstupní odpor je velký (50–500 kΩ), malý $R_L$ by zničil zisk."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Podmínka nulového systematického offsetu dvoustupňového OZ (číslování přednášky)?",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\frac{S_6}{S_4}=2\\frac{S_7}{S_5}$. Plyne z $V_{SG4}=V_{SG6}$ a $I_6=I_7$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaký je rozdíl mezi SR a dobou ustálení?",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SR: velký signál, omezuje ho proud, $SR=I_5/C_C$. Doba ustálení: do dané tolerance, malý signál, závisí na GB a PM."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co přinese kaskódování prvního stupně?",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$r_{o1}\\approx(g_{mC}r_{dsC})r_{ds}$, zisk vzroste řádově o $g_mr_{ds}/2$. Cena: předpětí, menší rozkmit a posun úrovně pro M6.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-kaskoda.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu je plně diferenční OZ a co navíc potřebuje?",
+   "subsetPath": [
+    "NAIO",
+    "Dvoustupňový OZ"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Větší dynamický rozsah a odolnost proti rušení. Potřebuje CMFB, který drží souhlasnou úroveň výstupů."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš p1, p2, z1 a GB dvoustupňového OZ s CC.",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$p_1\\approx-\\frac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$, $p_2\\approx-\\frac{g_{m6}}{C_L}$, $z_1=+\\frac{g_{m6}}{C_C}$, $GB=\\frac{g_{m1}}{C_C}$ (rad/s).",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-maly-signal.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vyjmenuj postup návrhu dvoustupňového OZ podle přednášky.",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "L; $C_C>0{,}22C_L$; $I_5=SR\\,C_C$; $S_3$ z max. ICMR; $g_{m1}=GB\\,C_C$ a $S_1$; $S_5$ z min. ICMR; $g_{m6}$ a $S_6=S_4g_{m6}/g_{m4}$; $I_6=\\frac{g_{m6}^2}{2K_6'S_6}$; $S_7=S_5I_6/I_5$; zisk, výkon.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "GB = 5 MHz, SR = 10 V/µs, CC = 3 pF, KN′ = 110 µA/V². Urči I5, gm1 a S1.",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I_5=30$ µA, $g_{m1}=2\\pi\\cdot5\\cdot10^6\\cdot3\\cdot10^{-12}=94{,}25$ µS, $S_1=\\frac{g_{m1}^2}{K'I_5}=2{,}7\\to3$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké gm6 je potřeba pro PM 60°?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$g_{m6}\\ge2{,}2\\,g_{m1}\\frac{C_L}{C_C}$ a kvůli nule $g_{m6}\\ge10g_{m1}$. Platí větší z obou, pokud jsou další póly nad 10 GB."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kde je zrcadlový pól a kdy vadí?",
+   "subsetPath": [
+    "NAIO",
+    "Kompenzace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$p_3=-\\frac{g_{m3}}{C_{gs3}+C_{gs4}}$, s nulou na dvojnásobku. Nevadí, je-li nad 10 GB; kontroluji po návrhu M3."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak rozložíš diferenční pár a zrcadlo 1 : 2 v layoutu?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Pár: dvě řady ABBA / BAAB. Zrcadlo 1 : 2: dvě řady BAB / BAB. Obojí s dummy po obvodu.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/matching.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je přeslech a jak ho omezit?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Agresor přes vazební kapacitu ruší oběť (impulz, změna zpoždění). Pomůže kratší souběh, větší mezera a uzemněné stínění."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Které parazity v OZ hlídáš nejvíc?",
+   "subsetPath": [
+    "NAIO",
+    "Layout"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Uzel s velkou impedancí (krátký spoj, malý drain), symetrii páru, široké napájení s více prokovy, krátkou cestu přes CC."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vyjmenuj pět geometrických pravidel DRC.",
+   "subsetPath": [
+    "NAIO",
+    "Verifikace a SKILL"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Width (šířka), space (mezera), enclosure (obklopení), overlap (překryv), extension (přesah)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč se čipy testují už na waferu?",
+   "subsetPath": [
+    "NAIO",
+    "Verifikace a SKILL"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vadné se nepouzdří. Test se navrhuje spolu s čipem, má být rychlý a používá testovací plošky a pomocné obvody."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnej stupně CS, CD a CG.",
+   "subsetPath": [
+    "NAIO",
+    "Zesilovací stupně"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "CS: velký záporný zisk, velký vstupní i výstupní odpor. CD: zisk < 1, malý výstupní odpor. CG: kladný zisk, malý vstupní odpor.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/zesilovaci-stupne.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Zisk stupně se společným sourcem a aktivní zátěží?",
+   "subsetPath": [
+    "NAIO",
+    "Zesilovací stupně"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})=-\\frac{g_{m1}}{g_{ds1}+g_{ds2}}$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš zisk sledovače a hlavní důvod, proč je menší než 1.",
+   "subsetPath": [
+    "NAIO",
+    "Zesilovací stupně"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$A_V=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}$. Hlavní důvod je body effect ($g_{s1}$, podle přednášky 5–10 % $g_{m1}$)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vstupní odpor stupně se společným gatem a jeho použití?",
+   "subsetPath": [
+    "NAIO",
+    "Zesilovací stupně"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$r_{in}\\approx\\frac{1}{g_{m1}+g_{s1}}(1+\\frac{R_L}{r_{ds1}})$. Zakončení vedení 50 Ω, proudový vstup, kaskoda."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč aktivní zátěž místo odporu?",
+   "subsetPath": [
+    "NAIO",
+    "Zesilovací stupně"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Dá velký dynamický odpor při malém úbytku. Odpor 1 MΩ při 100 µA by potřeboval 100 V."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnej plně zákaznický návrh, standardní buňky, hradlové pole a FPGA.",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Plně zákaznický: všechny vrstvy, nejlepší plocha, velmi velké série a analog. Standardní buňky: knihovna, velké série. Hradlové pole: jen metalizace, střední série. FPGA: jen konfigurace, malé série."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Od kolika kusů se vyplatí ASIC proti FPGA?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Bod zvratu $n=\\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}$. ASIC má vysoké fixní náklady a levný kus, FPGA naopak.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Čím se liší sea-of-gates od hradlového pole?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Nemá propojovací kanály, spoje vedou nad tranzistory. Větší hustota, zvládne i RAM a ALU. Buňky se oddělí oxidem nebo trvale zavřeným hradlem."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "PROM, PAL, PLA: která matice je programovatelná?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "PROM: jen OR. PAL: jen AND. PLA: obě."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "EPROM, EEPROM, Flash: zápis a mazání?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "EPROM: lavinová injekce, mazání UV. EEPROM: tunelování tenkým oxidem, mazání elektricky, 2 tranzistory na bit. Flash: elektricky po blocích, i více bitů na buňku."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popiš fotolitografický cyklus.",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vytvoření vrstvy (oxidace), nanesení rezistu, expozice přes masku, vyvolání, leptání, odstranění rezistu, mytí a sušení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je OPC, PSM a EUV?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "OPC: předkreslení masky proti difrakci. PSM: maska s opačnou fází světla. EUV: vlnová délka 13,5 nm, vakuum, zrcadla Mo/Si."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Výhody technologie SOI?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Menší kapacita přechodů a body effect, nižší napájení, menší svod, žádný latch-up, teploty až 250 °C, odolnost proti záření."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak snížit dynamickou a statickou spotřebu čipu?",
+   "subsetPath": [
+    "NAIO",
+    "ASIC a technologie"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Dynamickou: clock gating, nižší napětí pomalých bloků. Statickou: vyšší $V_{TH}$ mimo kritické cesty, odpojení napájení bloků."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je assertion?",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Tvrzení v návrhu, které musí být vždy pravdivé. Kontroluje se při každé simulaci, nesyntetizuje se a hlásí chybu u zdroje."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč nestačí black-box verifikace?",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Chyba se musí dostat až na výstup, což trvá dlouho nebo nenastane. Pak se zpětně trasuje. White box sleduje vnitřní stavy."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co znamená: assert never (write='1' and full='1') @rising_edge(clk)?",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Při žádné náběžné hraně hodin se nesmí zapisovat do plné FIFO. Vzorkování hodinami brání falešným hlášením z hazardů."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "assert, cover, assume: rozdíl?",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "assert kontroluje vlastnost, cover měří, že situace nastala, assume omezuje vstupy pro formální verifikaci."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "PSL: co znamená a[*3], a[=3], a[->3]?",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "[*3]: třikrát po sobě. [=3]: třikrát, ne nutně po sobě. [->3]: totéž, ale sekvence končí třetím výskytem."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč 100 % code coverage nestačí?",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Říká jen, že se kód vykonal, ne že je správný nebo úplný. Funkce měří funkční pokrytí, které se píše ručně."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popiš constrained random verification.",
+   "subsetPath": [
+    "NAIO",
+    "Assertions"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Náhodné stimuly v povolených mezích, model a komparátor, funkční pokrytí; nepokryté stavy se dotestují ručně. Opakovatelnost zajistí seed."
+    }
+   ]
+  }
+ ]
+}

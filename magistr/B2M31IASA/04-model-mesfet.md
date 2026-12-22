@@ -37,7 +37,7 @@ V_{T1} = V_{T0} - \sigma V_{ds}
 $$
 
 - Prahové napětí **klesá s rostoucím $V_{ds}$** (parametr $\sigma$) – u krátkého kanálu drain ovlivňuje potenciálovou bariéru v kanálu (obdoba DIBL u MOSFET).
-- Projevuje se jako zvýšená výstupní vodivost v saturaci. Stejný princip (parametr $\sigma$) je použit u MOSFET, viz .
+- Projevuje se jako zvýšená výstupní vodivost v saturaci. Stejný princip (parametr $\sigma$) je použit u MOSFET, viz kapitola 5 (závislost prahového napětí na $V_{DS}$).
 
 ## Příklady výstupních charakteristik MESFET nebo pHEMT, oblast negativní diferenciální vodivosti
 
@@ -70,3 +70,17 @@ Příčinou poklesu je hlavně *samoohřev* (vyšší ztrátový výkon $\Righta
 Gate je horní deska kondenzátoru, spodní deska je nejbližší vodivé místo. Dokud pod gate zbývá n kanál, je spodní deska těsně pod vyprázdněnou oblastí ⇒ velká C. Když vyprázdnění dosáhne **poloizolačního substrátu**, kanál pod gate zmizí celý najednou a spodní deska „odskočí“ až k source/drain ⇒ C **skokem** klesne na malou okrajovou hodnotu. Hodnoty jsou ilustrační.
 
 ## <del>Metodika modelování zpoždění mikrovlnných tranzistorů Besselovou funkcí (jde o stejnou funkci a stejný přístup jako byl u modelování zpoždění mikrovlnných BJT)</del>
+
+<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf#page=11" target="_blank" rel="noopener">MESFET-Delay-Dispersion-B2M31IASA26.pdf, s. 11</a></small></p>
+
+> Podle zadavatele v testu nebude; doplněno pro úplnost.
+
+Konečná definice kapacitorů a induktorů na popis zpoždění mikrovlnného prvku nestačí. Do modelu se proto přidá řízený zdroj, jehož napětí $V_G$ je **zpožděnou kopií** napětí $V_G'$. Zpoždění se aproximuje Besselovou funkcí 2. řádu:
+
+$$
+\frac{1}{3\omega_0^2}\frac{d^2V_G}{dt^2} + \frac{1}{\omega_0}\frac{dV_G}{dt} + V_G = V_G'
+\qquad\Longleftrightarrow\qquad
+\Phi(s) = \frac{3\omega_0^2}{s^2 + 3\omega_0 s + 3\omega_0^2}
+$$
+
+Besselova aproximace se volí proto, že má **maximálně plochou skupinovou dobu zpoždění** (téměř konstantní zpoždění, malé zkreslení tvaru impulzu). Zpoždění na nízkých kmitočtech je $1/\omega_0$. Stejná funkce je i u BJT, tam ve vztahu pro proud (BJT6.pdf).

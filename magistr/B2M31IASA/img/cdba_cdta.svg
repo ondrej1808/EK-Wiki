@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 728 234" width="728" height="234" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><rect x="80" y="40" width="110" height="110" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="135.0" y="100.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">CDBA</tspan></text>
+<circle cx="30" cy="65" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="21" y="70" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">p</tspan></text>
+<polyline points="34.0,65.0 80.0,65.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="30" cy="125" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="21" y="130" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">n</tspan></text>
+<polyline points="34.0,125.0 80.0,125.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="250" cy="65" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="259" y="70" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">z</tspan></text>
+<polyline points="246.0,65.0 190.0,65.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="250" cy="125" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="259" y="130" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">w</tspan></text>
+<polyline points="246.0,125.0 190.0,125.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="38.0,52.0 66.0,52.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="72.0,52.0 62.8,48.1 62.8,55.9" fill="#1f5fbf"/>
+<text x="55.0" y="45.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">p</tspan></text>
+<polyline points="38.0,112.0 66.0,112.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="72.0,112.0 62.8,108.1 62.8,115.9" fill="#1f5fbf"/>
+<text x="55.0" y="105.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">n</tspan></text>
+<rect x="450" y="40" width="110" height="110" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="505.0" y="100.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">CDTA</tspan></text>
+<circle cx="400" cy="65" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="391" y="70" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">p</tspan></text>
+<polyline points="404.0,65.0 450.0,65.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="400" cy="125" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="391" y="130" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">n</tspan></text>
+<polyline points="404.0,125.0 450.0,125.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="620" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="629" y="65" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">z</tspan></text>
+<polyline points="616.0,60.0 560.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="620" cy="95" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="629" y="100" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">x+</tspan></text>
+<polyline points="616.0,95.0 560.0,95.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="620" cy="130" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="629" y="135" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">x−</tspan></text>
+<polyline points="616.0,130.0 560.0,130.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="408.0,52.0 436.0,52.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="442.0,52.0 432.8,48.1 432.8,55.9" fill="#1f5fbf"/>
+<text x="425.0" y="45.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">p</tspan></text>
+<polyline points="408.0,112.0 436.0,112.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="442.0,112.0 432.8,108.1 432.8,115.9" fill="#1f5fbf"/>
+<text x="425.0" y="105.0" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">n</tspan></text>
+<text x="135" y="185" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">I</tspan><tspan dy="3.9" font-size="10.4">z</tspan><tspan dy="-3.9"> = I</tspan><tspan dy="3.9" font-size="10.4">p</tspan><tspan dy="-3.9"> − I</tspan><tspan dy="3.9" font-size="10.4">n</tspan><tspan dy="-3.9">,  U</tspan><tspan dy="3.9" font-size="10.4">w</tspan><tspan dy="-3.9"> = U</tspan><tspan dy="3.9" font-size="10.4">z</tspan></text>
+<text x="505" y="185" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">I</tspan><tspan dy="3.9" font-size="10.4">z</tspan><tspan dy="-3.9"> = I</tspan><tspan dy="3.9" font-size="10.4">p</tspan><tspan dy="-3.9"> − I</tspan><tspan dy="3.9" font-size="10.4">n</tspan><tspan dy="-3.9">,  I</tspan><tspan dy="3.9" font-size="10.4">x</tspan><tspan dy="-3.9"> = ±g</tspan><tspan dy="3.9" font-size="10.4">m</tspan><tspan dy="-3.9">U</tspan><tspan dy="3.9" font-size="10.4">z</tspan></text></svg>

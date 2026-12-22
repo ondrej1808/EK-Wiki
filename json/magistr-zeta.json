@@ -1,0 +1,1169 @@
+{
+ "title": "EK Magistr – B2M34ZETA (Návrh zakázkové elektroniky)",
+ "questions": [
+  {
+   "type": "open",
+   "question": "Vyjmenuj fáze vývoje výrobku ve správném pořadí.",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Specifikace (marketing) → návrh HW a SW → **prototyp** → **vzorky** → návrh finálního produktu → **pokusná série** → sériová výroba → technická podpora.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/design_flow.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co všechno má obsahovat specifikace výrobku?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vstupy a výstupy, mechanika a design, napájení, ovládání, pracovní prostředí, cílová skupina (cena), EMC, bezpečnost, spolehlivost, testovatelnost, balení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Čím se liší prototyp od vzorků?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Prototyp ověří, že zařízení **vůbec funguje** a jde vyrobit. Vzorky ověří **opakovatelnost**: rozptyl parametrů, zátěž, spolehlivost, náklady, EMC a certifikaci."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč řešit EMC už na začátku vývoje?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Cena opravy roste s fází projektu. Na začátku stačí jiná skladba nebo menší smyčka, v sérii už jen filtr, stínění nebo nová DPS."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké podklady dostane výrobce DPS?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Gerbery (spoje, maska, potisk, pasta), vrtání Excellon, obrys a frézování, skladbu a zadání: materiál, tloušťka, Cu, povrch, barva masky, počet kusů, termín."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Gerber: co dělají D01, D02 a D03?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**D01** = kresli (svítí), **D02** = přesuň se (nesvítí), **D03** = blikni (ploška)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co znamená X0018348 při formátu 3.4?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "3 celá a 4 desetinná místa: **1,8348** v nastavených jednotkách."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co musí obsahovat řádek BOM u kondenzátoru a u IO?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Kondenzátor: hodnota, **napětí, dielektrikum, tolerance**, pouzdro. IO: úplný objednací kód včetně pouzdra, teplotního rozsahu a balení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co jsou fiducials a k čemu slouží?",
+   "subsetPath": [
+    "ZETA",
+    "Design flow a dokumentace"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zaměřovací značky na DPS. Podle nich se zarovná osazovací automat a šablona pasty."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké povinnosti má výrobce před uvedením na trh?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Posoudit shodu, mít **technickou dokumentaci**, vydat **prohlášení o shodě**, umístit **CE**, identifikovat výrobek a výrobce, uchovat doklady **10 let**, při neshodě sjednat nápravu nebo stažení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co obsahuje prohlášení o shodě?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Výrobce, výrobek, popis a určení, způsob posouzení, předpisy a normy, údaje o zkušebním protokolu, potvrzení bezpečnosti, datum a místo."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je EMC, EMI a EMS?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "EMC = zařízení funguje ve svém prostředí a samo neruší. **EMI** = vyzařování (kolik ruším). **EMS** = odolnost (kolik vydržím)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co zkouší normy EN 61000-4-2, -3, -4, -5, -6, -11?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "2 = **ESD**, 3 = vyzařované VF pole, 4 = **burst** (EFT), 5 = **surge**, 6 = VF po vedení, 11 = poklesy a výpadky napájení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Rozdíl burst a surge?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Burst**: série rychlých pulsů 5/50 ns, malá energie (spínání stykačů). **Surge**: jeden puls 1,2/50 µs, velká energie (blesk, spínání v síti)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co znamenají kritéria A, B, C? (mimo podklady)",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "A = bez zhoršení funkce. B = dočasné zhoršení, samo se obnoví. C = výpadek, nutný zásah obsluhy."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké látky omezuje RoHS a na kolik?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Pb, Hg, Cr(VI), PBB, PBDE: 0,1 %. **Cd 0,01 %** (slide chybně 0,1 %). Nově i čtyři ftaláty 0,1 %."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "ISO 9001 a ISO 14001?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "9001 = systém řízení **kvality**, 14001 = řízení dopadu na **životní prostředí**. Certifikuje se firma, ne výrobek."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "V jakém pásmu se měří vedené a v jakém vyzařované rušení?",
+   "subsetPath": [
+    "ZETA",
+    "Certifikace a EMC"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vedené 150 kHz–30 MHz přes umělou síť (LISN), vyzařované od 30 MHz anténou."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké jsou úrovně RS232?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Log. 1 = **−5 až −15 V**, log. 0 = **+5 až +15 V** na vysílači; přijímač pozná už ±3 V. Logika je obrácená."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "K čemu má MAX3232 kondenzátory?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Tvoří **nábojovou pumpu**, která z 3,3 V vyrobí kladné a záporné napětí pro RS232. Patří hned k IO."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Které vodiče má SPI a co musí udělat slave při SS = 1?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "SCK, MISO, MOSI a SS pro každý slave. Při SS = 1 musí jeho výstup přejít do **vysoké impedance**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč I²C potřebuje pull-up a co omezuje jeho velikost?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Výstupy jsou otevřený kolektor. Shora doba náběhu $R_{max}=t_r/(0{,}8473C_b)$, zdola proud výstupu $R_{min}=(V_{DD}-V_{OL})/I_{OL}$.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/i2c.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "I²C: 3,3 V, 400 kb/s, 200 pF. Jaký pull-up?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Min. 2,9 V/3 mA = **967 Ω**, max. 300 ns/(0,8473·200 pF) = **1,77 kΩ**. Volím 1,5 kΩ."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak funguje převodník úrovní s jedním NMOS?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Gate na nižší napětí, source na nižší stranu, drain na vyšší, obě strany pull-up. Nízká strana stáhne source → tranzistor sepne. Vysoká strana stáhne přes body diodu, pak tranzistor sepne.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/i2c.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kde a jak se zakončuje RS485 a CAN?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**120 Ω na obou koncích** vedení, nikde uprostřed. Odbočky k uzlům krátké.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/diferencni_sbernice.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaké je pravidlo pro rychlost a délku RS485?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Rychlost × délka ≈ **10⁸ bit/s·m**: 10 Mb/s 10 m, 1 Mb/s 100 m, 100 kb/s 1200 m."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Dominantní a recesivní stav CAN?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**Dominantní = 0**: CAN_H 3,5 V, CAN_L 1,5 V. **Recesivní = 1**: obě 2,5 V. Dominantní přebije recesivní.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/diferencni_sbernice.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč jsou sběrnice zdrojem rušení a co s tím?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Smyčka signál–zpětný proud je anténa. Pomůže malá plocha: souvislá GND těsně pod signálem a žádné přecházení přes mezeru."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč má 4vrstvá deska menší přeslech?",
+   "subsetPath": [
+    "ZETA",
+    "Sběrnice"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "GND je blízko (≈ 0,13 místo 1,6 mm), vazba do země je ≈ 3× větší (1,2 proti 0,4 pF/cm) a vazba mezi spoji relativně klesne."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kdy se spoj musí brát jako vedení?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Když je delší než $L_{max}=t_r/(2t_{pd})$. Pro 500 ps a microstrip 56 ps/cm je to ≈ 4,5 cm. Rozhoduje strmost hrany, ne kmitočet hodin."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Srovnej microstrip a stripline.",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Microstrip: vnější vrstva, **56 ps/cm**, 50 Ω při w ≈ 2h. Stripline: mezi plochami, **71 ps/cm**, 50 Ω při w ≈ h/3, méně vyzařuje.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/geometrie.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Vyjmenuj terminace a jejich hodnoty.",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Sériová $R_S=Z_0-R_i$ u vysílače; paralelní $Z_0$ na konci; Theveninova $R_1\\parallel R_2=Z_0$; RC; diodový omezovač; kombinovaná.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/terminace.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Výhoda a nevýhoda sériové terminace?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Výhoda: žádný trvalý proud. Nevýhoda: jen bod–bod, uprostřed vedení je do návratu odrazu poloviční napětí.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/odrazy.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Budič 17 Ω, vedení 50 Ω, 3,3 V, otevřený konec. Jaký překmit?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vlna 3,3·50/67 = 2,46 V se na konci zdvojnásobí na **4,93 V**. Lék: sériových 33 Ω.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/odrazy.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jaká je správná skladba 4 a 6 vrstev?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "4: **S G P S**. 6: S G S S P S, nebo S G S P G S. Každá signálová vrstva musí sousedit s plochou, skladba je symetrická.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/vrstvy.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je syndrom švýcarského sýra?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Hustá řada prokovů rozřízne GND plochu. Návratový proud obchází díru, roste smyčka, indukčnost a rušení."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je pravidlo 20H?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Napájecí plocha je na okraji o 20násobek vzdálenosti ploch menší než GND. Omezí vyzařování z okraje desky."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "$Z_{diff}$ pro USB, LVDS, Ethernet, CAN?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "USB 90 Ω, LVDS 100 Ω, Ethernet 100 Ω, CAN a RS485 120 Ω."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč mají související spoje vést ve stejné vrstvě?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Vnější a vnitřní vrstva mají jiné zpoždění (56 a 71 ps/cm). Na 5 cm je to rozdíl 75 ps i při stejné délce."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popiš elektrické parametry LVDS.",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Proud 3,5 mA do 100 Ω u přijímače = 350 mV, střed 1,2 V, práh přijímače ±100 mV."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je fly-by u DDR3?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Adresy a hodiny vedou postupně kolem všech čipů a končí odporem na $V_{TT}$ = 0,75 V. Nemá dlouhé odbočky jako strom u DDR2."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Pravidla blokování u BGA a DDR3?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Každá kulička GND/PWR má vlastní prokov, 0402 na opačné straně přímo pod čipem, malé hodnoty + 10 µF, krátké přívody."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Ethernet: co je mezi PHY a RJ45 a jak se řeší země?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Trafo. Digitální GND a kostra jsou oddělené, spojené 1 nF/2 kV a 1 MΩ, pod trafem žádná měď. Středy vinutí: Bob Smith 75 Ω + 1 nF/2 kV."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak se objednává řízená impedance?",
+   "subsetPath": [
+    "ZETA",
+    "High speed"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Pošlu pokusná data s požadavky, výrobce spočítá skladbu a šířky, podle nich dokončím návrh a výrobce podle skladby vyrobí."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "V jakém pořadí se zapíná TFT displej?",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "VDD → obrazová data (LVDS) → po ≥ 200 ms podsvícení. Vypnutí opačně."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč LED matice zlobí s modrými a bílými LED?",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Svítí už od ≈ 0,1 mA, takže je rozsvítí i svodové a závěrné proudy. Řešení: vlastní výstup pro každou LED (I²C expandér)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak ošetřit tlačítko?",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "ESD ochrana, sériový odpor, RC 10 kΩ + 100 nF, kovové stínění na GND, mechanická pevnost."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Pravidla pro kapacitní touchpad na DPS?",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Kosočtverce ≈ 5,5 mm, mezera 0,2 mm, pod nimi mřížkovaná GND, kolem zemní lem, ESD ochrana."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč $R_{ON}$ přepínače nevadí v PGA?",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Přepínač je v sérii se vstupem OZ, kudy neteče proud. Zisk určují jen odpory děliče (1, 10, 20, 100)."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Porovnej ADC: flash, SAR, sigma-delta. (mimo podklady)",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Flash: nejrychlejší, 6–8 b. SAR: 8–18 b, do jednotek MS/s, malá latence. Sigma-delta: 16–24 b, pomalý, převzorkování a filtr."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "LSB a SNR 12bit ADC při 3,3 V? (mimo podklady)",
+   "subsetPath": [
+    "ZETA",
+    "HID a převodníky"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "LSB = 3,3/4096 = **0,81 mV**, SNR = 6,02·12 + 1,76 = **74 dB**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli chráněný digitální vstup.",
+   "subsetPath": [
+    "ZETA",
+    "Vstupy a výstupy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "TVS hned u svorky, ferit, sériový R, pull-down, RC filtr, diody na GND a pomocný uzel $V_{CL}$ (kondenzátor, Zenerka, 1 kΩ z VCC).",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/vstup_ochrana.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč omezovací diody nedávat přímo na VCC?",
+   "subsetPath": [
+    "ZETA",
+    "Vstupy a výstupy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Velký rušivý proud by zvedl VCC celé desky. Pomocný uzel $V_{CL}$ proud pohltí.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/vstup_ochrana.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Které zapojení výstupu optronu je vhodné?",
+   "subsetPath": [
+    "ZETA",
+    "Vstupy a výstupy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Emitor na GND, $R_C$ na VCC, signál z **kolektoru**. Rušení přes vazební kapacitu jde do GND, ne do procesoru.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/optron.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Low-side, high-side, push-pull?",
+   "subsetPath": [
+    "ZETA",
+    "Vstupy a výstupy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Low-side = OC/OD = **sink**, zátěž k napájení. High-side = **source**, zátěž k GND. Push-pull umí obojí.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/vystupy.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč pro rychlý vstup 1N4148 v sérii místo Zenerky?",
+   "subsetPath": [
+    "ZETA",
+    "Vstupy a výstupy"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Zenerka má ≈ 500 pF a s 10 kΩ by propustila jen ≈ 32 kHz. Čtyři 1N4148 v sérii mají ≈ 1 pF."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli buck a napiš výstupní napětí.",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_2=DU_1$. Proud při sepnutí C1–S–L1–C2, při rozepnutí D1–L1–C2.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/menice.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Nakresli boost a napiš výstupní napětí.",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$U_2=U_1/(1-D)$, proud cívkou $I_2/(1-D)$. I vypnutý propouští vstup na výstup, proto odpojovač.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/menice.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Pravidla layoutu spínaného zdroje?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Malé smyčky, krátká společná GND C1–D1–C2, malý uzel SW, FB z výstupního kondenzátoru daleko od cívky, vstupní ferit. 1 cm spoje ≈ 1 V při 100 A/µs.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/menice.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "12 V → 3,3 V, 1 A: ztráty LDO a bucku (89 %)?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "LDO: 8,7·1 = **8,7 W** (účinnost 27,5 %). Buck: 3,3·(1/0,89 − 1) = **0,41 W**."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Buck 12 → 3,3 V, 2 A, 500 kHz, zvlnění 0,6 A. Jaká cívka?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "D = 0,275; $L=(12-3{,}3)\\cdot0{,}275/(500\\text{k}\\cdot0{,}6)$ = **8 µH** → 10 µH, saturace ≥ 3 A."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je flyback a kdy se použije?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Izolovaný buck-boost, energie se ukládá do magnetizační indukčnosti trafa. Do ≈ 200 W, síťové a víceúrovňové zdroje. $U_2=\\frac{D}{n(1-D)}U_1$."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč nestačí RC článek do EN pro sekvenci napájení?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Neřeší vypínání a při měkkém vstupním zdroji se pořadí změní. Správně sekvencer, µP nebo PMIC.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/sekvence.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Popiš kroky PoE.",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Detekce 25,5 kΩ (2,8–10 V) → klasifikace (15,5–20,5 V) → zapnutí → provoz 44–57 V. Třídy do 15,4 W, PoE+ 30 W."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kondenzátory X a Y: zapojení a porucha?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "**X**: L–N, rozdílové rušení, průraz nahodí pojistku. **Y**: k PE, souhlasné rušení, průraz = úraz.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/sitovy_filtr.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak poznat souhlasné rušení a čím ho tlumit?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Feritová klapka přes celý kabel pomůže → souhlasné. Tlumí ho proudově kompenzovaná tlumivka a kondenzátory Y."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Jak spočítat blokovací kondenzátor?",
+   "subsetPath": [
+    "ZETA",
+    "Napájení"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$C=I\\Delta t/\\Delta U$: 0,5 A, 20 ns, 0,1 V → **100 nF**. Nad rezonancí rozhoduje indukčnost přívodu, proto krátce k pinu."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Napiš tepelný Ohmův zákon pro součástku s chladičem.",
+   "subsetPath": [
+    "ZETA",
+    "Teplo"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$\\vartheta_j=\\vartheta_a+P(R_{THjc}+R_{THcs}+R_{THsa})$",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/tepelny_model.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "10 W, okolí 50 °C, čip 125 °C, TO220 (1 K/W), pasta 0,1. Jaký chladič?",
+   "subsetPath": [
+    "ZETA",
+    "Teplo"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "75/10 = 7,5; 7,5 − 1 − 0,1 = **6,4 K/W** nebo méně.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/tepelny_model.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Typické $R_{THja}$: TO220, D2PAK, SO8, SOT223, SOT23?",
+   "subsetPath": [
+    "ZETA",
+    "Teplo"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "50, 60, 100, 100, 400 K/W."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Rozdíl modelů Cauer a Foster?",
+   "subsetPath": [
+    "ZETA",
+    "Teplo"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Cauer: uzly odpovídají vrstvám, lze připojit chladič. Foster: proložení křivky $\\sum R_i(1-e^{-t/\\tau_i})$, uzly bez významu, spojovat nelze."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Kdy se použije $Z_{TH}$ místo $R_{TH}$?",
+   "subsetPath": [
+    "ZETA",
+    "Teplo"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Při krátkých impulzech, kdy se teplo nestačí rozšířit z čipu: $P_{DM}=\\Delta\\vartheta/Z_{THjc}$. Povolený výkon je pak mnohem větší."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Proč jsou chladiče černé a svislé?",
+   "subsetPath": [
+    "ZETA",
+    "Teplo"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Černý eloxovaný povrch má emisivitu ≈ 0,85 proti 0,05 u leštěného. Svislá žebra umožní komínové proudění."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Co je APC a proč ho laser potřebuje?",
+   "subsetPath": [
+    "ZETA",
+    "Laser a LED"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Regulace na stálý světelný výkon podle monitorovací fotodiody. Prahový proud silně závisí na teplotě, při stálém proudu by výkon kolísal.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/laser_apc.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Požadavky na budič laserové diody?",
+   "subsetPath": [
+    "ZETA",
+    "Laser a LED"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Dost napětí (červený 2–3 V, modrý 5–7 V), regulace výkonu, měkký start bez překmitu, omezení proudu, ESD ochrana."
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "SLD1121VS: práh 40 mA, 0,45 mW/mA. Proud pro 3 mW?",
+   "subsetPath": [
+    "ZETA",
+    "Laser a LED"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "$I=I_{th}+P/\\eta$ = 40 + 6,7 = **46,7 mA**.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/laser_apc.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "Tři způsoby buzení LED?",
+   "subsetPath": [
+    "ZETA",
+    "Laser a LED"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "Předřadný odpor $(U-U_F)/R$, lineární zdroj proudu $(U_B-U_{BE})/R_E$, spínaný budič $U_{SENSE}/R_{SENSE}$.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/led_buzeni.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "PWM, nebo analogové stmívání LED? (mimo podklady)",
+   "subsetPath": [
+    "ZETA",
+    "Laser a LED"
+   ],
+   "answer_parts": [
+    {
+     "title": "",
+     "text": "PWM: stálá barva, možné blikání. Analogové: nebliká, barva se mírně posune."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 470" width="620" height="470" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><polyline points="110,40 480,40" fill="none" stroke="#111" stroke-width="3"/>
+<text x="104" y="45" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.8">DD</tspan></text>
+<polyline points="222,90 204,90" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="204,75 204,105" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="198,72 198,108" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="198,78 180,78 180,58" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="198,102 180,102 180,122" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="181,78 188,78" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="196.0,78.0 188.0,82.0 188.0,74.0" fill="#111"/>
+<text x="172" y="95" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M3</tspan></text>
+<polyline points="358,90 376,90" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="376,75 376,105" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="382,72 382,108" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="382,78 400,78 400,58" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="382,102 400,102 400,122" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="399,78 392,78" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="384.0,78.0 392.0,74.0 392.0,82.0" fill="#111"/>
+<text x="408" y="95" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M4</tspan></text>
+<polyline points="180,58 180,40" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="400,58 400,40" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="222,90 358,90" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="180,122 180,190" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="400,122 400,190" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="180,145 260,145 260,90" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="180" cy="145" r="3.6" fill="#111"/>
+<circle cx="260" cy="90" r="3.6" fill="#111"/>
+<polyline points="138,222 156,222" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="156,207 156,237" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="162,204 162,240" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="162,210 180,210 180,190" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="162,234 180,234 180,254" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="163,234 170,234" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="178.0,234.0 170.0,238.0 170.0,230.0" fill="#111"/>
+<text x="188" y="227" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<polyline points="442,222 424,222" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="424,207 424,237" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="418,204 418,240" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="418,210 400,210 400,190" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="418,234 400,234 400,254" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="417,234 410,234" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="402.0,234.0 410.0,230.0 410.0,238.0" fill="#111"/>
+<text x="392" y="227" font-size="15" text-anchor="end" fill="#111" font-weight="bold"><tspan dy="0">M2</tspan></text>
+<polyline points="180,254 180,280 400,280 400,254" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="290" cy="280" r="3.6" fill="#111"/>
+<polyline points="248,335 266,335" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="266,320 266,350" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="272,317 272,353" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="272,323 290,323 290,303" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="272,347 290,347 290,367" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="273,347 280,347" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="288.0,347.0 280.0,351.0 280.0,343.0" fill="#111"/>
+<text x="298" y="340" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">M5</tspan></text>
+<polyline points="290,280 290,303" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="290,367 290,410" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="110,410 480,410" fill="none" stroke="#111" stroke-width="3"/>
+<text x="104" y="415" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.8">SS</tspan></text>
+<polyline points="138,222 110,222" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="106" cy="222" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="96" y="227" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.8">IN+</tspan></text>
+<polyline points="442,222 480,222" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="484" cy="222" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="494" y="227" font-size="15" text-anchor="start" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.8">IN−</tspan></text>
+<polyline points="248,335 200,335" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="196" cy="335" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="186" y="340" font-size="15" text-anchor="end" fill="#111"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.8">BN</tspan></text>
+<circle cx="400" cy="160" r="3.6" fill="#111"/>
+<polyline points="400,160 500,160" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="504" cy="160" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="514" y="165" font-size="15" text-anchor="start" fill="#111" font-weight="bold"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.8">OUT</tspan></text>
+<polyline points="306,290 306,310" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="306.0,318.0 302.0,310.0 310.0,310.0" fill="#c0392b"/>
+<text x="314" y="300" font-size="15" text-anchor="start" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">TAIL</tspan></text>
+<polyline points="166,150 166,174" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="166.0,182.0 162.0,174.0 170.0,174.0" fill="#c0392b"/>
+<text x="158" y="172" font-size="14" text-anchor="end" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.1">TAIL</tspan><tspan dy="-4">/2</tspan></text>
+<polyline points="414,168 414,190" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polygon points="414.0,198.0 410.0,190.0 418.0,190.0" fill="#c0392b"/>
+<text x="422" y="190" font-size="14" text-anchor="start" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.1">TAIL</tspan><tspan dy="-4">/2</tspan></text>
+<text x="300" y="450" font-size="14" text-anchor="middle" fill="#111"><tspan dy="0">5tranzistorový OTA: dif. pár (M1, M2) + aktivní zátěž (M3, M4) + proudový zdroj (M5)</tspan></text></svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="130" y="25" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">Bez prokládání</tspan></text>
+<rect x="30" y="40" width="30" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="45" y="75" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="64" y="40" width="30" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="79" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="98" y="40" width="30" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="113" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="132" y="40" width="30" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="147" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="166" y="40" width="30" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="181" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="200" y="40" width="30" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="215" y="75" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<text x="130" y="122" font-size="13" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">gradient → chyba 1. řádu</tspan></text>
+<text x="400" y="25" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">Interdigitace ABAB</tspan></text>
+<rect x="300" y="40" width="30" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="315" y="75" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="334" y="40" width="30" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="349" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="368" y="40" width="30" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="383" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="402" y="40" width="30" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="417" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="436" y="40" width="30" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="451" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="470" y="40" width="30" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="485" y="75" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<text x="400" y="122" font-size="13" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">těžiště se liší o 1 rozteč</tspan></text>
+<text x="670" y="25" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">ABBA (1D common centroid)</tspan></text>
+<rect x="570" y="40" width="30" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="585" y="75" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="604" y="40" width="30" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="619" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="638" y="40" width="30" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="653" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="672" y="40" width="30" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="687" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="706" y="40" width="30" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="721" y="75" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="740" y="40" width="30" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="755" y="75" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<text x="670" y="122" font-size="13" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">těžiště A = těžiště B</tspan></text>
+<text x="130" y="165" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">2D common centroid</tspan></text>
+<rect x="62" y="180" width="30" height="45" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="77" y="207.5" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="96" y="180" width="30" height="45" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="111" y="207.5" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="130" y="180" width="30" height="45" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="145" y="207.5" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="164" y="180" width="30" height="45" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="179" y="207.5" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="62" y="230" width="30" height="45" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="77" y="257.5" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="96" y="230" width="30" height="45" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="111" y="257.5" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">B</tspan></text>
+<rect x="130" y="230" width="30" height="45" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="145" y="257.5" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">A</tspan></text>
+<rect x="164" y="230" width="30" height="45" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="179" y="257.5" font-size="11" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<text x="130" y="298" font-size="13" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">křížové vázání (cross-quad)</tspan></text>
+<text x="130" y="316" font-size="13" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">ruší gradient v x i y</tspan></text>
+<text x="560" y="165" font-size="15" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">Zrcadlo 1 : 6 (řada jednotek se středem v referenci)</tspan></text>
+<rect x="380" y="180" width="36" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="398" y="215" font-size="12" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<rect x="422" y="180" width="36" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="440" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<rect x="464" y="180" width="36" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="482" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<rect x="506" y="180" width="36" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="524" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<rect x="548" y="180" width="36" height="60" fill="#f7c873" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="566" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">ref</tspan></text>
+<rect x="590" y="180" width="36" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="608" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<rect x="632" y="180" width="36" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="650" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<rect x="674" y="180" width="36" height="60" fill="#8ec5e8" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="692" y="215" font-size="12" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">M1</tspan></text>
+<rect x="716" y="180" width="36" height="60" fill="#ddd" stroke="#111" stroke-width="1.5" rx="0"/>
+<text x="734" y="215" font-size="12" text-anchor="middle" fill="#111"><tspan dy="0">dum</tspan></text>
+<polyline points="566,172 566,252" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="566" y="270" font-size="13" text-anchor="middle" fill="#c0392b"><tspan dy="0">společné těžiště</tspan></text>
+<text x="560" y="298" font-size="13" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">dummy: stejné okolí krajních prstů (leptání, STI); hradla připojit na V</tspan><tspan dy="4" font-size="9.4">SS</tspan><tspan dy="-4"> / V</tspan><tspan dy="4" font-size="9.4">DD</tspan></text></svg>

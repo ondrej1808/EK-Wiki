@@ -1,0 +1,84 @@
+# 08 Analogové přepínače, digitální potenciometry (a převodníky)
+
+> [!important] Co musíš umět
+>
+> Parametry a použití **analogového přepínače** (R_ON, svod, rozsah), princip **programovatelného zesílení**, **sample & hold** a **digitální potenciometr**. K tomu základní tabulku AD převodníků.
+
+Zdroj: `08_ZET_ADDA.pdf`, slidy 1–6. **Slidy navzdory názvu neobsahují vlastní AD/DA převodníky**, ty jsou doplněné níže a označené.
+
+## Analogové přepínače (08/2–4)
+
+| | DG442 | ADG72x |
+|---|---|---|
+| Napájení (jednoduché) | 2,7–12 V | 1,8–5,5 V |
+| $R_{ON}$ | ≈ 20 Ω | ≈ 4 Ω |
+| Svodový proud | ≈ 1 nA | ≈ 50 pA |
+| Signál | jen v rozsahu napájení | 0 až VDD |
+
+Další: ADG725 = dvojitý 16kanálový multiplexor ovládaný přes SPI.
+
+- $R_{ON}$ tvoří dělič se zátěží, proto za přepínač patří vstup s **vysokou impedancí**.
+- Svod × odpor zdroje = chyba offsetu. Příklad (AI): 1 nA × 100 kΩ = 0,1 mV.
+
+### Programovatelný zesilovač (PGA)
+
+Dělič 90k / 5k / 4k / 1k (celkem 100 kΩ) ve zpětné vazbě neinvertujícího zesilovače:
+
+$$A=\frac{R_{celk}}{R_{odbočka\to GND}}\ \Rightarrow\ \frac{100}{100}=1,\quad\frac{100}{10}=10,\quad\frac{100}{5}=20,\quad\frac{100}{1}=100$$
+
+Přepínač je zapojený v sérii se **vstupem OZ, kudy neteče proud**, proto se $R_{ON}$ neuplatní a přesnost určují jen odpory.
+
+### Sample & hold
+
+Spínač nabije kondenzátor na vstupní napětí, pak se rozpojí a sledovač drží hodnotu. Chyby: konečná doba nabíjení ($R_{ON}C$), pokles svodem, injekce náboje spínače.
+
+## Digitální potenciometry (08/5–6)
+
+| | MAX5400/5401 | MCP4018 |
+|---|---|---|
+| Rozhraní | SPI | I²C |
+| Kroků | 256 | 128 |
+| Odpor | 50k / 100k | 5k–100k |
+| Napájení | 2,7–5,5 V | 1,8–5,5 V |
+
+Použití ze slidu: nastavení proudu laserového budiče (vstup ISET, iC-WJB, viz [13](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F13-laser-led-budice.md)). Celkový odpor má toleranci řádu desítek procent, **poměr** je přesný, proto ho používej jako dělič (mimo podklady).
+
+## AD převodníky
+
+> [!warning] Mimo podklady
+>
+> Celá tato část je doplněná z obecné znalosti, na slidech není.
+
+$$LSB=\frac{FS}{2^N}\qquad SNR_{max}=6{,}02N+1{,}76\ \text{dB}\qquad f_s>2f_{max}$$
+
+12 bitů, FS 3,3 V → LSB **0,81 mV**, SNR **74 dB**.
+
+| Topologie | Rozlišení | Rychlost | Princip | Použití |
+|---|---|---|---|---|
+| **Flash** | 6–8 b | GS/s | $2^N-1$ komparátorů najednou | osciloskopy |
+| **Pipeline** | 8–16 b | 10 MS/s – GS/s | několik stupňů za sebou, latence | video, rádio |
+| **SAR** | 8–18 b | do jednotek MS/s | půlení intervalu, N kroků | mikrokontroléry, měření |
+| **Sigma-delta** | 16–24 b (32) | do stovek kS/s | převzorkování + tvarování šumu + číslicový filtr | váhy, audio, teplota |
+| **Integrační** | 12–22 b | jednotky až desítky S/s | měří čas integrace, potlačí 50 Hz | multimetry |
+
+| DAC | Princip |
+|---|---|
+| R-2R | odporová síť, jen dvě hodnoty odporů |
+| řetězec odporů (string) | vždy monotónní |
+| PWM + RC | nejlevnější, pomalý |
+| proudové zdroje | nejrychlejší |
+
+## Typické chyby
+
+- Signál mimo napájení přepínače (otevřou se ochranné diody).
+- Přepínač zapojený v proudové větvi zpětné vazby místo ve vstupu OZ.
+- Záměna **rozlišení** a **přesnosti**.
+
+## Cvičné otázky (AI)
+
+1. **Proč na $R_{ON}$ v PGA nezáleží?** Je v sérii se vstupem OZ bez proudu.
+2. **Jaké zisky dá dělič 90k/5k/4k/1k?** 1, 10, 20, 100.
+3. **Chyby sample & hold?** Doba nabití, pokles svodem, injekce náboje.
+4. **Kdy sigma-delta a kdy SAR?** Pomalé přesné měření × střední rychlost s malou latencí (mimo podklady).
+5. **LSB 10bit ADC s referencí 2,5 V?** 2,44 mV.
+6. **Čím se liší MAX5400 a MCP4018?** SPI a 256 kroků × I²C a 128 kroků.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 588 394" width="588" height="394" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><polyline points="60.0,320.0 534.0,320.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="540.0,320.0 530.8,316.1 530.8,323.9" fill="#1a1a1a"/>
+<polyline points="60.0,320.0 60.0,21.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="60.0,15.0 56.1,24.2 63.9,24.2" fill="#1a1a1a"/>
+<text x="535" y="340" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">u</tspan><tspan dy="4.2" font-size="11.1">in</tspan></text>
+<text x="68" y="22" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">kód</tspan></text>
+<polyline points="88.0,320.0 480.0,40.0" fill="none" stroke="#888" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,320.0 116.0,320.0 116.0,280.0 197.2,280.0 197.2,240.0 228.0,240.0 228.0,200.0 284.0,200.0 284.0,160.0 379.2,160.0 379.2,120.0 412.8,120.0 412.8,80.0 452.0,80.0 452.0,40.0 508.0,40.0" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="52" y="285" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">001</tspan></text>
+<polyline points="116.0,316.0 116.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="116" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">1</tspan></text>
+<text x="52" y="245" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">010</tspan></text>
+<polyline points="172.0,316.0 172.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="172" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">2</tspan></text>
+<text x="52" y="205" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">011</tspan></text>
+<polyline points="228.0,316.0 228.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="228" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">3</tspan></text>
+<text x="52" y="165" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">100</tspan></text>
+<polyline points="284.0,316.0 284.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="284" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">4</tspan></text>
+<text x="52" y="125" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">101</tspan></text>
+<polyline points="340.0,316.0 340.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="340" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">5</tspan></text>
+<text x="52" y="85" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">110</tspan></text>
+<polyline points="396.0,316.0 396.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="396" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">6</tspan></text>
+<text x="52" y="45" text-anchor="end" fill="#1a1a1a" font-size="12"><tspan dy="0.0">111</tspan></text>
+<polyline points="452.0,316.0 452.0,324.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="452" y="337" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">7</tspan></text>
+<polyline points="172.0,260.0 172.0,320.0" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="172.0,255.0 191.2,255.0" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="197.2,255.0 188.0,251.1 188.0,258.9" fill="#c0392b"/>
+<text x="205.6" y="268" text-anchor="start" fill="#c0392b" font-size="13"><tspan dy="0.0">INL(2) = +0,45 LSB</tspan></text>
+<polyline points="284.0,145.0 373.2,145.0" fill="none" stroke="#1e7d3c" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="379.2,145.0 370.0,141.1 370.0,148.9" fill="#1e7d3c"/>
+<polyline points="379.2,145.0 290.0,145.0" fill="none" stroke="#1e7d3c" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="284.0,145.0 293.2,148.9 293.2,141.1" fill="#1e7d3c"/>
+<text x="278.4" y="130" text-anchor="end" fill="#1e7d3c" font-size="13"><tspan dy="0.0">šířka kódu 4: 1,7 LSB → DNL = +0,7</tspan></text>
+<text x="300" y="360" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">u</tspan><tspan dy="3.4" font-size="8.9">in</tspan><tspan dy="-3.4"> [LSB]; čárkovaně ideální přímka středy kódů</tspan></text></svg>

@@ -51,3 +51,15 @@ $$
 - V charakteristikách existuje **bod**, který je v relativně širokém intervalu teplot **teplotně nezávislý** – unikátní jev JFETu.
 
 ## <del>Šumový model, stačí znát osmitřetinový vztah pro šum kanálu</del>
+
+<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/JFET6.pdf#page=17" target="_blank" rel="noopener">JFET6.pdf, s. 16–17</a></small></p>
+
+> Podle zadavatele v testu nebude; doplněno pro úplnost.
+
+$$
+\overline{i^2_{DS}} = \left(\frac{8}{3}\,kT\,\frac{\partial i_D}{\partial v_{GS}} + k_f\,\frac{i_D^{a_f}}{f}\right)\Delta f
+$$
+
+- První člen je **tepelný šum kanálu**: spektrální hustota $\frac{8}{3}kTg_m$, kde $g_m = \partial i_D/\partial v_{GS}$. Číslo 8/3 vznikne jako $\frac23\cdot 4kTg_m$ (činitel 2/3 platí pro saturaci).
+- Druhý člen je **blikavý šum** (1/f).
+- Odpory $R_D$ a $R_S$ přidávají tepelný šum $4kT/R$.

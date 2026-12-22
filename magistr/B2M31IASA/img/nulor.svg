@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 728 234" width="728" height="234" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><text x="80" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">nulátor</tspan></text>
+<text x="230" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">norátor</tspan></text>
+<text x="530" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">ideální OZ = nulátor + norátor</tspan></text>
+<polyline points="80.0,50.0 80.0,130.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="80" cy="90" rx="9" ry="18" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="230.0,50.0 230.0,130.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="230" cy="81" r="9.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="230" cy="99" r="9.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="80" cy="46" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="80" cy="134" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="230" cy="46" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="230" cy="134" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="80" y="165" text-anchor="middle" fill="#c0392b" font-size="14"><tspan dy="0.0">u = 0 a i = 0</tspan></text>
+<text x="80" y="185" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">(přeurčený prvek)</tspan></text>
+<text x="230" y="165" text-anchor="middle" fill="#c0392b" font-size="14"><tspan dy="0.0">u, i libovolné</tspan></text>
+<text x="230" y="185" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">(nedourčený prvek)</tspan></text>
+<polygon points="420,25 420,165 600,95" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="460.0,55.0 460.0,135.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="460" cy="95" rx="9" ry="18" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="460.0,55.0 390.0,55.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="460.0,135.0 390.0,135.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="386" cy="55" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="377" y="60" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">−</tspan></text>
+<circle cx="386" cy="135" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="377" y="140" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">+</tspan></text>
+<polyline points="600.0,95.0 530.0,95.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="530.0,95.0 530.0,175.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="530" cy="126" r="9.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="530" cy="144" r="9.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="604" cy="95" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="600.0,95.0 610.0,95.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="620" y="100" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
+<polyline points="530.0,175.0 530.0,183.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="519.0,183.0 541.0,183.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="523.0,188.0 537.0,188.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="527.0,193.0 533.0,193.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/></svg>

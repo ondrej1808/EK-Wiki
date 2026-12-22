@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 748 224" width="748" height="224" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><circle cx="26" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="26" cy="160" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="30.0,60.0 47.5,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="87.5,60.0 105.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M47.5,60.0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 " fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="67.5" y="45.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">l/2</tspan></text>
+<polyline points="105.0,60.0 121.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="159.0,60.0 175.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="121.0" y="53.0" width="38" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="140.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">r/2</tspan></text>
+<circle cx="175" cy="60" r="3.4" fill="#1a1a1a"/>
+<circle cx="215" cy="60" r="3.4" fill="#1a1a1a"/>
+<circle cx="175" cy="160" r="3.4" fill="#1a1a1a"/>
+<circle cx="215" cy="160" r="3.4" fill="#1a1a1a"/>
+<polyline points="175.0,60.0 245.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="175.0,60.0 175.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="175.0,114.0 175.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="161.0,106.0 189.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="161.0,114.0 189.0,114.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="156.0" y="115.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">c</tspan></text>
+<polyline points="215.0,60.0 215.0,91.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="215.0,129.0 215.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="208.0" y="91.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="227.0" y="115.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">g</tspan></text>
+<polyline points="245.0,60.0 262.5,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="302.5,60.0 320.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M262.5,60.0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 " fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="282.5" y="45.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">l</tspan></text>
+<polyline points="320.0,60.0 336.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="374.0,60.0 390.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="336.0" y="53.0" width="38" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="355.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">r</tspan></text>
+<circle cx="390" cy="60" r="3.4" fill="#1a1a1a"/>
+<circle cx="430" cy="60" r="3.4" fill="#1a1a1a"/>
+<circle cx="390" cy="160" r="3.4" fill="#1a1a1a"/>
+<circle cx="430" cy="160" r="3.4" fill="#1a1a1a"/>
+<polyline points="390.0,60.0 460.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="390.0,60.0 390.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="390.0,114.0 390.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="376.0,106.0 404.0,106.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="376.0,114.0 404.0,114.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="371.0" y="115.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">c</tspan></text>
+<polyline points="430.0,60.0 430.0,91.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="430.0,129.0 430.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="423.0" y="91.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="442.0" y="115.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">g</tspan></text>
+<polyline points="460.0,60.0 477.5,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="517.5,60.0 535.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M477.5,60.0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 " fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="497.5" y="45.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">l/2</tspan></text>
+<polyline points="535.0,60.0 551.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="589.0,60.0 605.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="551.0" y="53.0" width="38" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="570.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">r/2</tspan></text>
+<polyline points="30.0,160.0 605.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="609" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="609" cy="160" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="655" y="115" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">n</tspan><tspan dy="3.6" font-size="9.6">sect</tspan><tspan dy="-3.6"> sekcí</tspan></text></svg>
