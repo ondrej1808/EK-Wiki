@@ -440,6 +440,10 @@ Popisuje kolik skupenských fází může mít daná soustava
 
 $v = k - f + 2$. Udává **počet stupňů volnosti** (nezávislých stavových veličin – $T$, $p$, složení), které lze měnit, aniž se změní počet koexistujících fází. Např. trojný bod jednosložkové soustavy: $v = 1 - 3 + 2 = 0$.
 
+**Pomůcka od pana Gibbse:** **V**olnost = **K**apitáni − **F**regaty + 2 kormidla ($T$ a $p$).
+
+![](magistr/B2M34EPL/img/gibbs-pirat.svg)
+
 ## Otázka 18. : Nakreslete p,T diagram jednosložkové soustavy, označte plochy a významné body
 
 **📖 Slidy:** [P05a, s. 20 – p,T diagram](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=20) · [P05a, s. 21 – kritický bod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=21) · [P05a, s. 22 – trojný bod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=22)

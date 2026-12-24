@@ -518,6 +518,13 @@
      "text": "$v = k - f + 2$. Udává **počet stupňů volnosti** (nezávislých stavových veličin – $T$, $p$, složení), které lze měnit, aniž se změní počet koexistujících fází. Např. trojný bod jednosložkové soustavy: $v = 1 - 3 + 2 = 0$."
     },
     {
+     "title": "🏴‍☠️ Pomůcka od pana Gibbse",
+     "text": "**V**olnost = **K**apitáni − **F**regaty + 2 kormidla ($T$ a $p$).",
+     "image": {
+      "src": "magistr/B2M34EPL/img/gibbs-pirat.svg"
+     }
+    },
+    {
      "title": "📖 Slidy",
      "text": "[P05a, s. 15 – zákon](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=15) · [P05a, s. 17 – stupně volnosti](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=17)"
     }

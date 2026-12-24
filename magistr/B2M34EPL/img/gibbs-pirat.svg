@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Segoe UI, Arial, sans-serif">
+<title>Pirátská pomůcka ke Gibbsovu fázovému zákonu</title>
+<rect width="900" height="430" rx="14" fill="#e8f3fa"/>
+<circle cx="70" cy="62" r="30" fill="#ffd76a"/>
+<path d="M0 330q28-16 56 0t56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0 56 0V430H0Z" fill="#7fb6d6"/>
+<!-- postava -->
+<g stroke="#3b2a20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 430q-4-128 62-146h86q66 18 62 146Z" fill="#6d4a32"/>
+<path d="M132 284l43 60 43-60-12-16h-62Z" fill="#f3ead8"/>
+<path d="M132 284q-14 80-10 146h34q-4-60 19-86ZM218 284q14 80 10 146h-34q4-60-19-86Z" fill="#8a6242"/>
+<rect x="108" y="396" width="134" height="20" fill="#2f2622"/><rect x="161" y="391" width="30" height="30" rx="3" fill="#e0b13e"/>
+<!-- vlasy a kotlety -->
+<path d="M106 190q-22 50-4 92q22 12 34-6V180ZM244 190q22 50 4 92q-22 12-34-6V180Z" fill="#a9a39b"/>
+<ellipse cx="175" cy="208" rx="62" ry="70" fill="#eab48c"/>
+<path d="M113 200q-10 62 24 70q12-4 8-22q-14-20-12-54ZM237 200q10 62-24 70q-12-4-8-22q14-20 12-54Z" fill="#bdb7ae"/>
+<!-- satek -->
+<path d="M110 184q4-68 65-68t65 68q-65-24-130 0Z" fill="#b5382f"/>
+<path d="M238 176q30 2 34 26q-18 0-28-10q2 20-8 30q-8-22 2-46Z" fill="#b5382f"/>
+<!-- tvar -->
+<path d="M138 194q12-10 26-2M186 192q14-8 26 2" fill="none" stroke="#8d877f" stroke-width="7"/>
+<path d="M168 212q-10 20 7 22q17-2 7-22" fill="#dd9a72"/>
+<path d="M148 246q27 24 54 0q-27 6-54 0Z" fill="#fff"/>
+</g>
+<g fill="#f6dedb"><circle cx="140" cy="156" r="4"/><circle cx="165" cy="138" r="4"/><circle cx="192" cy="150" r="4"/><circle cx="216" cy="160" r="4"/></g>
+<circle cx="151" cy="207" r="5" fill="#2b2320"/><circle cx="199" cy="207" r="5" fill="#2b2320"/>
+<g fill="#e58d72" opacity=".6"><circle cx="136" cy="226" r="9"/><circle cx="214" cy="226" r="9"/></g>
+<!-- ruka s lahvi -->
+<g stroke="#3b2a20" stroke-width="3" stroke-linejoin="round">
+<path d="M262 330q34 14 42-34l24 8q-6 78-56 72Z" fill="#6d4a32"/>
+<path d="M302 262v-24h16v24q14 8 14 22v34h-44v-34q0-14 14-22Z" fill="#4c8a5b"/><rect x="303" y="228" width="14" height="11" fill="#c89b62"/>
+<rect x="290" y="286" width="40" height="22" fill="#f3ead8"/><rect x="296" y="306" width="34" height="18" rx="9" fill="#eab48c"/></g>
+<text x="310" y="302" font-size="14" font-weight="700" text-anchor="middle" fill="#3b2a20">RUM</text>
+<!-- bublina -->
+<path d="M384 24h470q18 0 18 18v178q0 18-18 18H384q-18 0-18-18v-24l-96-10 96-24V42q0-18 18-18Z" fill="#fff" stroke="#3b2a20" stroke-width="3" stroke-linejoin="round"/>
+<text x="619" y="60" font-size="20" text-anchor="middle" fill="#3b2a20">„Kapitáne! Zákon je zákon, i ten můj:“</text>
+<g text-anchor="middle" font-weight="700" font-size="50"><text x="430" y="130" fill="#1d6fb8">v</text><text x="492" y="130" fill="#333">=</text><text x="560" y="130" fill="#2f7d46">k</text><text x="625" y="130" fill="#333">−</text><text x="693" y="130" fill="#b5382f">f</text><text x="755" y="130" fill="#333">+</text><text x="815" y="130" fill="#a06a00">2</text></g>
+<g text-anchor="middle" font-size="18" font-weight="700"><text x="430" y="166" fill="#1d6fb8">Volnost</text><text x="560" y="166" fill="#2f7d46">Kapitáni</text><text x="693" y="166" fill="#b5382f">Fregaty</text><text x="815" y="166" fill="#a06a00">2 kormidla</text></g>
+<g text-anchor="middle" font-size="16" fill="#444"><text x="430" y="190">stupně</text><text x="430" y="210">volnosti</text><text x="560" y="190">složky</text><text x="693" y="190">fáze</text><text x="815" y="190">T a p</text></g>
+<!-- priklady -->
+<g stroke="#3b2a20" stroke-width="2.5" fill="#fff"><rect x="366" y="262" width="158" height="146" rx="10"/><rect x="540" y="262" width="158" height="146" rx="10"/><rect x="714" y="262" width="158" height="146" rx="10"/></g>
+<g text-anchor="middle" fill="#333"><g font-size="17" font-weight="700"><text x="445" y="290">jen voda</text><text x="619" y="290">voda + pára</text><text x="793" y="290">trojný bod</text></g>
+<g font-size="16"><text x="445" y="318">1 − 1 + 2</text><text x="619" y="318">1 − 2 + 2</text><text x="793" y="318">1 − 3 + 2</text></g>
+<g font-size="25" font-weight="700" fill="#1d6fb8"><text x="445" y="350">v = 2</text><text x="619" y="350">v = 1</text><text x="793" y="350">v = 0</text></g>
+<g font-size="15"><text x="445" y="376">měním T i p,</text><text x="445" y="395">pluju, kam chci</text><text x="619" y="376">volím T, p je dané,</text><text x="619" y="395">jen po křivce</text><text x="793" y="376">T i p jsou dané,</text><text x="793" y="395">stojím na kotvě</text></g></g>
+</svg>
