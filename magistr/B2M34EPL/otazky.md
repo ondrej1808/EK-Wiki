@@ -353,30 +353,52 @@ Optická větev: existuje jen pro ≥ 2 atomy v primitivní buňce, atomy kmitaj
 
 > **⚡ Rychlá odpověď**
 >
-> Oba modely počítají, kolik tepla pojmou kmity mřížky. Liší se tím, **jaké frekvence** kmitům přisoudí.
+> **Měrné teplo** $C_V$ = energie potřebná k ohřátí krystalu o 1 K. Teplo se ukládá do kmitů mřížky, jejichž kvanta jsou **fonony**. Modely se liší tím, **jaké frekvence** fononům přisoudí:
 >
-> - **Einstein:** všechny kmity mají **stejnou** frekvenci $\omega_E$. Při nízkých $T$ klesá $C_V$ exponenciálně, tedy moc rychle. Hodí se na úzké **optické** větve.
-> - **Debye:** kmity jsou **zvukové vlny** $\omega = vq$ s frekvencemi od 0 do $\omega_D$. Při nízkých $T$ je $C_V \sim T^3$, což sedí s měřením. Hodí se na **akustické** větve.
-> - **Vysoké $T$:** oba dávají $C_V = 3Nk_B$ (Dulongův–Petitův zákon).
+> - **Einstein:** všechny mají stejnou $\omega_E$. Při nízkých $T$ klesá $C_V$ exponenciálně, tedy moc rychle. Hodí se na úzké **optické** větve.
+> - **Debye:** zvukové vlny $\omega = vq$ od 0 do $\omega_D$. Při nízkých $T$ je $C_V \sim T^3$, což sedí s měřením. Hodí se na **akustické** větve.
+> - **Vysoké $T$:** oba dávají $C_V = 3Nk_B$ (Dulongův–Petitův zákon). Vysoké a nízké se míní vůči Debyeově teplotě $\Theta_D$ (Si 625 K).
 >
 > ![](magistr/B2M34EPL/img/teplo-einstein-debye.svg)
 
 **📝 Vysvětlení**
 
-**✔ Proč se liší při nízkých teplotách**
+**✔ Co je měrné teplo krystalu a jak souvisí s fonony**
 
-Kmit s frekvencí $\omega$ se rozkmitá, jen když na něj stačí tepelná energie: $k_BT \gtrsim \hbar\omega$.
+$C_V = \dfrac{dE}{dT}$, kde $E$ je energie kmitů mřížky. Krystal z $N$ atomů má $3N$ nezávislých kmitů (módů). Mód s frekvencí $\omega$ přijímá energii jen po kvantech $\hbar\omega$, tedy po **fononech**. Vyšší teplota = víc fononů = víc uložené energie.
 
-- **Einstein = jeden tón:** všechny kmity potřebují stejnou energii $\hbar\omega_E$. V chladu na ni nemá skoro žádný, takže $C_V \sim e^{-\hbar\omega_E/k_BT}$.
-- **Debye = celá stupnice od nuly:** dlouhé zvukové vlny mají energii skoro nulovou, takže se nějaké rozkmitají vždy. Jejich počet roste s $T^3$, a proto i $C_V \sim T^3$.
-- **Vysoké $T$:** energie stačí na všechny kmity a na jejich frekvenci už nezáleží. Proto vyjde oběma totéž.
+- $k_BT \gg \hbar\omega$: mód je plně vybuzený a přispívá k $C_V$ hodnotou $k_B$.
+- $k_BT \ll \hbar\omega$: fonony skoro nevznikají, mód je zamrzlý a nepřispívá.
+
+$C_V$ tedy zhruba udává, **kolik módů je při dané teplotě aktivních**. K výpočtu je potřeba znát jejich frekvence, a ty každý model odhaduje jinak.
+
+**✔ Jak se modely liší**
+
+- **Einstein, jedna frekvence $\omega_E$:** všechny módy zamrznou naráz, proto $C_V \sim e^{-\hbar\omega_E/k_BT}$.
+- **Debye, spojité frekvence od nuly:** dlouhé akustické vlny mají $\hbar\omega$ skoro nulové, takže část módů je aktivní vždy. Jsou to ty s $q \lesssim k_BT/\hbar v$. V $q$-prostoru vyplní kouli, jejich počet roste s $q^3 \sim T^3$, a proto $C_V \sim T^3$.
+- **Vysoké $T$:** aktivních je všech $3N$ módů a na jejich frekvencích nezáleží.
+
+**✔ Co je nízká a vysoká teplota**
+
+Měřítkem je **Debyeova teplota** $\Theta_D = \hbar\omega_D/k_B$, ne 300 K. Nízká teplota je zhruba pod $\Theta_D/10$ (tam platí $T^3$), vysoká od $\Theta_D$ výš. **Pokojových 300 K** proto znamená pro každý materiál něco jiného (podíl z $3Nk_B$ podle Debye):
+
+- **Diamant** ($\Theta_D$ = 1860 K): 25 %, většina módů je ještě zamrzlá.
+- **Si** (625 K): 81 %, přechodová oblast. Zákon $T^3$ platí až pod asi 60 K.
+- **Ge** (360 K): 93 %.
+- **Na** (150 K): 99 %, pro sodík je 300 K vysoká teplota.
+
+**✔ Který model na co**
+
+- **Debye na akustické větve:** u malých $q$ opravdu platí $\omega = vq$. Použije se hlavně pro nízké teploty.
+- **Einstein na optické větve:** jsou skoro ploché, takže jedna frekvence je vystihne dobře.
+- **Krystal s více atomy v buňce** má obojí, proto se modely kombinují.
 
 **✔ Vzorce z přednášky ([P04, s. 20–27](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=20))**
 
-- **Einstein:** $3Ns$ stejných oscilátorů ($s$ = počet atomů v buňce), Einsteinova teplota $\Theta_E = \hbar\omega_E/k_B$.
-- **Debye:** jeden atom v buňce ($s = 1$), hustota stavů $g(\omega) \sim \omega^2$, Debyeova teplota $\Theta_D = \hbar\omega_D/k_B$ (Si 625 K, diamant 1860 K).
+- **Einstein:** $3Ns$ stejných oscilátorů ($s$ = počet atomů v buňce), $\Theta_E = \hbar\omega_E/k_B$.
+- **Debye:** $s = 1$, hustota stavů $g(\omega) \sim \omega^2$.
 - **Debye pro $T \ll \Theta_D$:** $C_V = \dfrac{12\pi^4}{5}Nk_B\left(\dfrac{T}{\Theta_D}\right)^3$.
-- **Nejlepší je kombinace:** akustické větve Debyem, úzké optické Einsteinem.
+- **Značky:** $q = 2\pi/\lambda$ vlnové číslo, $v$ rychlost zvuku, $\omega_D$ nejvyšší frekvence.
 
 ## Otázka 16: S jakými jevy souvisí teplotní roztažnost krystalů
 
