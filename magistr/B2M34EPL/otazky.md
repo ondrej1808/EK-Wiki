@@ -822,19 +822,19 @@ Postup: do reciproké mřížky zakreslíme vlnový vektor dopadající vlny $\v
 
 Laueho metoda - jako zdroj celé spektrum, krystal odráží jednotlivé vlnové délky, ty se pak zachycují na film. Metoda slouží primárně k určení symetrie a orientace krystalu. Je rychlá nemusí být přesná.
 
-![](magistr/B2M34EPL/img/paste-3fa05ff1a056234abf1b69540e60f22d6c0bb121.jpg)
+![](magistr/B2M34EPL/img/rtg-laue.svg)
 
 Metoda rotujícího krystalu - monochromatické záření dopadá na rotující krystal, který je obklopený záchytným filmem. Jednotlivé roviny postupně splňují Braggovu podmínku a odrážejí záření.
 
-![](magistr/B2M34EPL/img/paste-632d9cd0cbfccb66d0c6d4281d9aa57b8cf435be.jpg)
+![](magistr/B2M34EPL/img/rtg-rotace.svg)
 
 Weissenbergova metoda - slouží k zobrazení reciproké mříže. Rotující krystal obklopený válcem s tenkou škvírkou, za kterou se nahoru a dolů posouvá film.
 
-![](magistr/B2M34EPL/img/paste-99805ef83aaec8544c0d05f8ba771b68c00ada0a.jpg)
+![](magistr/B2M34EPL/img/rtg-weissenberg.svg)
 
 Prášková metoda - polykrystal (prášek) je nanesen na tyčku která se otáčí, tyčka je obklopena filmem, ve kterém je tenká zdířka, kterou prochází monochromatické rentgenové záření. Metoda slouží k analýze meziatomových rovin a celkové struktury polykrystalu.
 
-![](magistr/B2M34EPL/img/paste-306f9678621401e874f86d968daa29c7092bca82.jpg)
+![](magistr/B2M34EPL/img/rtg-prasek.svg)
 
 **✔ Dle přednášky (P03 reciproká mřížka)**
 
