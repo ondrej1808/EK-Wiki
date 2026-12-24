@@ -8,6 +8,29 @@ Převzato z Anki kartiček a ověřeno proti přednáškám. Části **✔ Dle p
 3. Zobrazte krystalografické roviny určené Millerovými indexy (100) a (221)  
 4. Zobrazte krystalografické roviny určené Millerovými indexy (110) a (121)
 
+<!-- pdf:obrPostup -->
+
+### ✔ Postup kreslení roviny (hkl)
+
+1. Slabě nakreslíme jednotkovou krychli, zvolíme počátek a označíme osy $x, y, z$.
+2. Z Millerových indexů spočítáme **úseky na osách** = převrácené hodnoty $\frac1h, \frac1k, \frac1l$; index $0 \to \infty$ (rovina je s osou rovnoběžná).
+3. Úseky vyneseme jako body na osy (v násobcích hrany $a$).
+4. Body spojíme a rovinu vyšrafujeme. Kde je úsek $\infty$, vedeme z bodu přímky rovnoběžné s danou osou až na hrany krychle.
+
+Záporný index: počátek posuneme do sousedního vrcholu, aby úsek vyšel dovnitř krychle.
+
+**Názvosloví:** úseky v násobcích $a, b, c$ = **Weissovy indexy (parametry)**; jejich převrácené hodnoty převedené na nejmenší celá čísla = **Millerovy indexy**.
+
+**Příklad (311):**
+
+![](magistr/B2M34EPL/img/tikz-postup-311.svg)
+
+**Příklad (100):**
+
+![](magistr/B2M34EPL/img/tikz-postup-100.svg)
+
+<!-- /pdf -->
+
 ![](magistr/B2M34EPL/img/paste-4f54f414c8aa653c2557660799ab2ea6c0e5df01.jpg)
 
 ### ✔ Roviny ve vektorovém zobrazení
@@ -31,6 +54,19 @@ Převzato z Anki kartiček a ověřeno proti přednáškám. Části **✔ Dle p
 (hkl) = rodina rovnoběžných rovin, {hkl} = ekvivalentní roviny dle symetrie. V kubické mřížce je směr [hkl] ⊥ (hkl) a $d_{hkl} = \frac{a}{\sqrt{h^2+k^2+l^2}}$; vektor reciproké mřížky $\vec G_{hkl}\perp(hkl)$, $|\vec G|=2\pi/d$.
 
 **K čemu:** rentgenová difrakce (Braggova podmínka $2d\sin\theta=n\lambda$ → indexování píků), orientace Si waferů ((100) pro CMOS – nejmenší hustota povrchových stavů; (111) pro bipolár), anizotropní leptání KOH (rovina (111) se leptá nejpomaleji → V-drážky 54,7° v MEMS), štípání krystalů (Si podél {111}, GaAs podél {110} → zrcadla laserových diod), skluzové roviny dislokací ({111} v FCC), epitaxe a rekonstrukce povrchu (Si(111) 7×7).
+
+<!-- pdf:obrSiPovrch -->
+
+### ✔ Povrch křemíku Si(100) a Si(111)
+
+![](magistr/B2M34EPL/img/tikz-si-povrch.svg)
+
+- **Si(100):** čtvercová síť, 6,8·10¹⁴ atomů/cm², **2** volné vazby na atom, rekonstrukce 2×1 (dimery), v KOH se leptá rychle, štípe se na pravoúhlé kusy.
+- **Si(111):** trojúhelníková (šesterečná) síť, 7,8·10¹⁴ atomů/cm², **1** volná vazba na atom, rekonstrukce 7×7, v KOH se leptá velmi pomalu, štípe se na trojúhelníky (60°).
+
+Orientaci určuje **zárodek (seed)**: ingot při Czochralského růstu převezme jeho mřížku, deska se řeže kolmo k ose růstu.
+
+<!-- /pdf -->
 
 ## Otázka 5: Vyjmenujte a popište operace symetrie v krystalech
 
@@ -210,7 +246,13 @@ $v = k - f + 2$. Udává **počet stupňů volnosti** (nezávislých stavových 
 ## Otázka 19. : Nakreslete x,T diagram dvousložkové soustavy úplně mísitelné v kapalném i tuhém
 stavu, označte plochy
 
-![](magistr/B2M34EPL/img/paste-d0c88cfade1246dc1b676981fee1dde5cf623e45.jpg)
+<!-- pdf:obrMisitelne -->
+
+![](magistr/B2M34EPL/img/tikz-misitelne.svg)
+
+Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\alpha$ (neomezená mísitelnost, např. Si–Ge, Cu–Ni), mezi nimi koexistuje tavenina s krystaly. Složení fází se odečte na vodorovné přímce (konodě): $x_S$ na solidu, $x_L$ na likvidu; množství dává **pákové pravidlo**.
+
+<!-- /pdf -->
 
 ## Otázka 20. : Co je to kongruentní krystalizace
 
@@ -223,7 +265,13 @@ Kongruentně tající sloučenina má na x,T diagramu **maximum**, kde se křivk
 ## Otázka 21.: Nakreslete x,T diagram dvousložkové eutektické slitiny omezeně mísitelné v tuhém
 stavu, označte plochy
 
-![](magistr/B2M34EPL/img/paste-9637dccf67ef002531c80f981b5b94eae1fe88da.jpg)
+<!-- pdf:obrEutektikum -->
+
+![](magistr/B2M34EPL/img/tikz-eutektikum.svg)
+
+$\alpha$ = tuhý roztok B v A, $\beta$ = tuhý roztok A v B (omezená rozpustnost, zelené křivky **solvus**), červeně **likvidus**, modře **solidus**. V bodě E se tavenina při konstantní teplotě $T_E$ mění na směs obou tuhých roztoků: $\mathrm{L} \to \alpha + \beta$ (3 fáze v rovnováze).
+
+<!-- /pdf -->
 
 ## Otázka 22. : Jaké jsou podmínky vzniku substitučního tuhého roztoku
 
@@ -444,7 +492,11 @@ dřuje hustota stavů?
 
 Obrázek:
 
-![](magistr/B2M34EPL/img/paste-ec0f51381ff21bf5173491c1b423be221715bb11.jpg)
+<!-- pdf:obrHustota -->
+
+![](magistr/B2M34EPL/img/tikz-hustota-stavu.svg)
+
+<!-- /pdf -->
 
 Hustota stavů $g(E)$ = počet dovolených stavů **v jednotkovém intervalu energie a v jednotkovém objemu** krystalu.
 

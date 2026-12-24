@@ -445,6 +445,7 @@
             { type: 'cards', label: 'Kartičky – semestrální test (1–50)', src: 'set=json/magistr-epl.json&subject=EPL' },
             { type: 'cards', label: 'Kartičky – kompletní (1–87)',        src: 'set=json/magistr-epl-komplet.json&subject=EPL' },
             { type: 'note',  label: 'Applety, hystereze, literatura', src: MG_EPL + 'applety.md' },
+            { type: 'pdf',   label: '⭐ Vypracované otázky 1–87 (PDF)', src: MG_EPL + 'pdf/EPL-otazky-1-87.pdf' },
             { type: 'pdf',   label: 'Zadání – seznam testových otázek 1–87', src: MG_EPL + 'pdf/otazky-zadani-1-87.pdf' },
             { type: 'pdf',   label: 'Přednáška 1 – Krystaly', src: MG_EPL + 'pdf/P01-krystaly.pdf' },
             { type: 'pdf',   label: 'Přednáška 2a – Vodík, kvantová jáma', src: MG_EPL + 'pdf/P02a-vodik-kvantova-jama.pdf' },

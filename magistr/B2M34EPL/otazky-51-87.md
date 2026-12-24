@@ -221,7 +221,11 @@ Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod
 - **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).
 Při prvním zapnutí pole vychází z počátku **panenská křivka**. Plocha smyčky = ztráty na cyklus. Nad $T_C$ zaniká (paraelektrikum). Příklady: BaTiO₃, PZT.
 
-![](magistr/B2M34EPL/img/hystereze-feroelektrik.jpg)
+<!-- pdf:obrHystereze -->
+
+![](magistr/B2M34EPL/img/tikz-hystereze.svg)
+
+<!-- /pdf -->
 
 *Zdroj: P11, s. 25–31; Moodle – hystereze feroelektrik*
 
