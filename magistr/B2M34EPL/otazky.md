@@ -973,18 +973,36 @@ Boční překryv orbitalů je menší než čelní. Je to vidět na energiích (
 
 ## Otázka 39. : Jaký je vztah mezi elektronegativitou a iontovou vazbou?
 
-**📖 Slidy:** [P02b, s. 28 – rozdíl elektronegativit](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=28) · [P02b, s. 31 – iontové krystaly](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=31)
+**📖 Slidy:** [P02b, s. 26 – co je elektronegativita](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=26) · [P02b, s. 28 – rozdíl elektronegativit](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=28) · [P02b, s. 31 – iontové krystaly](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=31)
 
 > **⚡ Rychlá odpověď**
 >
-> Čím větší je **rozdíl elektronegativit**, tím iontovější je vazba. Rozdíl < 0,4 nepolární, 0,4–1,7 polární, ≥ 1,7 **iontová** (elektron přejde k elektronegativnějšímu atomu, vznikne kationt a aniont).
+> - **Elektronegativita $X$:** schopnost atomu ve vazbě přitahovat vazebné elektrony. Je to číslo bez jednotky, od 0,7 (Fr) do 4,0 (F).
+> - **Vztah k vazbě:** rozhoduje **rozdíl** elektronegativit $\Delta X$ obou atomů. Čím je větší, tím víc jsou elektrony posunuté k jednomu z nich a tím je vazba iontovější.
+> - **Iontová vazba:** $\Delta X \geq 1{,}7$. Elektron přejde k elektronegativnějšímu atomu, vznikne kationt a aniont, které se přitahují.
+>
+> ![](magistr/B2M34EPL/img/elektronegativita.svg)
 
 **📝 Vysvětlení**
 
-Podle elektronegativity rozlišujeme vazby na:  
-nepolární → **rozdíl** elektronegativit < 0,4, společně sdílená dvojice elektronů je přibližně uprostřed  
-polární → rozdíl 0,4 – 1,7, společná dvojice elektronů je vychýlena  
-iontová → extrémně polární vazba, rozdíl ≥ 1,7, vzniká kationt a aniont ([P02b, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=28))
+**✔ Hranice mezi vazbami**
+
+- **Nepolární kovalentní:** $\Delta X < 0{,}4$. Sdílený pár je uprostřed, např. Si–Si ($\Delta X = 0$).
+- **Polární kovalentní:** $\Delta X$ = 0,4 až 1,7. Pár je posunutý k jednomu atomu, např. O–H ($3{,}5 - 2{,}1 = 1{,}4$). GaAs leží těsně na spodní hranici ($2{,}0 - 1{,}6 = 0{,}4$).
+- **Iontová:** $\Delta X \geq 1{,}7$, např. NaCl ($3{,}0 - 0{,}9 = 2{,}1$).
+
+Přechod je plynulý, hranice jsou jen dohodnuté ([P02b, s. 28–29](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=28)).
+
+**✔ Jak se mění v periodické tabulce**
+
+- **Roste doprava:** jádro má větší náboj a elektrony přitahuje silněji.
+- **Roste nahoru:** vazebné elektrony jsou blíž k jádru.
+- Iontové krystaly proto tvoří prvky z opačných stran tabulky: kovy ze sloupců 1A a 2A s prvky 6A a 7A, např. NaCl, MgO, CsCl ([P02b, s. 31](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=31)).
+
+**✔ Odkud se hodnoty berou**
+
+- **Pauling:** z vazebných energií, pro vodík zvolil $X = 2{,}1$.
+- **Mulliken:** průměr první ionizační energie a elektronové afinity ([P02b, s. 27](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=27)).
 
 ## Otázka 40. : Charakterizujte vlastnosti krystalů podle toho, jaké vazby se v nich
 vyskytují.
