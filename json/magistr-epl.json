@@ -982,6 +982,13 @@
      }
     },
     {
+     "title": "✔ Příklad: Laueho snímek křemíku",
+     "text": "Vypočtené snímky na odraz (film 30 mm před krystalem, $a = 5{,}431$ Å, $\\lambda$ = 0,4 až 2,5 Å). Kroužek uprostřed je otvor pro svazek, modré body jsou stopy; kreslené jsou jen roviny s nízkými indexy.\n\n- **Určení orientace:** 4četná symetrie znamená, že svazek míří podél $[100]$, 3četná podél $[111]$. Skutečné snímky jsou na slidu [P03, s. 50](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=50).\n- **Kontrola náklonu:** při náklonu desky o 4° se odražený směr stočí o 8° a střed obrazce se posune o $30\\cdot\\tan 8^\\circ \\approx 4{,}2$ mm. Takto se krystal nastavuje před řezáním na desky.\n- **Jedna stopa, rovina (511):** $d = a/\\sqrt{27} = 1{,}045$ Å a se svazkem svírá $\\theta = 74{,}2^\\circ$. Ze spektra si vybere $\\lambda = 2d\\sin\\theta = 2{,}01$ Å. Stopa leží $30\\cdot\\tan(180^\\circ - 2\\theta) \\approx 18{,}4$ mm od středu.",
+     "image": {
+      "src": "magistr/B2M34EPL/img/rtg-laue-si.svg"
+     }
+    },
+    {
      "title": "✔ Dle přednášky (P03 reciproká mřížka)",
      "text": "Shrnutí: Laue – polychromatické záření, nehybný monokrystal; rotující krystal – monochromatické, rotující monokrystal; Weissenberg – jako rotující krystal + posuv filmu (rozvine jednu vrstvu reciproké mřížky); prášková (Debye-Scherrer) – monochromatické, polykrystal (náhodně orientovaná zrna → kužely)."
     },
