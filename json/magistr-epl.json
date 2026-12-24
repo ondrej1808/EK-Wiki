@@ -102,55 +102,20 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Kubická soustava:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Má nejvyšší symetrii (4 trojčetné osy podél tělesových úhlopříček) a tři Bravaisovy mřížky: prostou (P), prostorově centrovanou (BCC) a plošně centrovanou (FCC)."
+     "text": "**Kubická soustava:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Má nejvyšší symetrii (4 trojčetné osy podél tělesových úhlopříček) a tři Bravaisovy mřížky: prostou (P), prostorově centrovanou (BCC) a plošně centrovanou (FCC).",
+     "image": {
+      "src": "magistr/B2M34EPL/img/tikz-kubicka.svg"
+     }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Pokud máš rád svuj čas a život tak vyber kubickou a věz že je to prostě spíčená kostka.\n\nPro fajnšmekry:\ntriklinická:",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-82bd07563eda56d96e9c93d5564d394c124d1aa0.jpg"
-     }
+     "text": "Nejjednodušší volba je **kubická** soustava (krychle). Úhel $\\alpha$ svírají hrany $b$ a $c$, úhel $\\beta$ hrany $a$ a $c$, úhel $\\gamma$ hrany $a$ a $b$.\n\nPřehled všech soustav:"
     },
     {
      "title": "",
-     "text": "monoklinická:",
+     "text": "- **Triklinická:** $a \\neq b \\neq c$, $\\alpha \\neq \\beta \\neq \\gamma \\neq 90°$; bez symetrie\n- **Monoklinická:** $a \\neq b \\neq c$, $\\alpha = \\gamma = 90°$, $\\beta \\neq 90°$; jedna 2-četná osa\n- **Ortorombická:** $a \\neq b \\neq c$, $\\alpha = \\beta = \\gamma = 90°$; 3 kolmé 2-četné osy\n- **Tetragonální:** $a = b \\neq c$, $\\alpha = \\beta = \\gamma = 90°$; 4-četná osa\n- **Trigonální:** $a = b = c$, $\\alpha = \\beta = \\gamma \\neq 90°$; 3-četná osa\n- **Hexagonální:** $a = b \\neq c$, $\\alpha = \\beta = 90°$, $\\gamma = 120°$; 6-četná osa\n- **Kubická:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$; 4 trojčetné osy",
      "image": {
-      "src": "magistr/B2M34EPL/img/paste-0bb2505b6a74036c8287c5d2739b90c7f0a736dd.jpg"
-     }
-    },
-    {
-     "title": "",
-     "text": "ortorombická:",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-87984748cef7b18cffff624ef50b8766d0e6a2ff.jpg"
-     }
-    },
-    {
-     "title": "",
-     "text": "**Kubická:**",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-5fe952c4f4b00a1e6a3472544bfa5c6010688ec1.jpg"
-     }
-    },
-    {
-     "title": "",
-     "text": "Tetragonální:",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-f1b093f72536c7cdaf7d7d21b01863b1d16d3b5b.jpg"
-     }
-    },
-    {
-     "title": "",
-     "text": "Trigonální:",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-df0eae320624dce0976107dea9db4877bbff3d0d.jpg"
-     }
-    },
-    {
-     "title": "",
-     "text": "Hexagonální:",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-e9b76d27775c8b859200aa76f7a2246150d3ae1f.jpg"
+      "src": "magistr/B2M34EPL/img/tikz-soustavy.svg"
      }
     },
     {
@@ -172,14 +137,14 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Hexagonální těsné uspořádání (hcp):** vrstvy ABABAB\n- **Kubické těsné uspořádání (fcc):** vrstvy ABCABC\n\nObě mají zaplnění 74 % a 12 nejbližších sousedů."
+     "text": "- **Hexagonální těsné uspořádání (hcp):** vrstvy ABABAB\n- **Kubické těsné uspořádání (fcc):** vrstvy ABCABC\n\nObě mají zaplnění 74 % a 12 nejbližších sousedů.",
+     "image": {
+      "src": "magistr/B2M34EPL/img/tikz-nejtesnejsi.svg"
+     }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů):\n- **hexagonální těsné uspořádání (hcp)** – vrstvy **ABABAB**\n- **kubické těsné uspořádání (fcc)** – vrstvy **ABCABC**",
-     "image": {
-      "src": "magistr/B2M34EPL/img/paste-771ad094e3ce0afa655203022c7ab8767afeae1e.jpg"
-     }
+     "text": "Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů):\n- **hexagonální těsné uspořádání (hcp)** – vrstvy **ABABAB**\n- **kubické těsné uspořádání (fcc)** – vrstvy **ABCABC**\n\nPro srovnání: čtvercové vrstvy nejsou nejtěsnější, řazení AAAA dá prostou kubickou mřížku a ABAB mřížku BCC."
     },
     {
      "title": "📖 Slidy",

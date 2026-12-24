@@ -115,39 +115,24 @@ Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **r
 > **⚡ Rychlá odpověď**
 >
 > **Kubická soustava:** $a = b = c$, $\alpha = \beta = \gamma = 90°$. Má nejvyšší symetrii (4 trojčetné osy podél tělesových úhlopříček) a tři Bravaisovy mřížky: prostou (P), prostorově centrovanou (BCC) a plošně centrovanou (FCC).
+>
+> ![](magistr/B2M34EPL/img/tikz-kubicka.svg)
 
 **📝 Vysvětlení**
 
-Pokud máš rád svuj čas a život tak vyber kubickou a věz že je to prostě spíčená kostka.  
-  
-Pro fajnšmekry:  
-triklinická:
+Nejjednodušší volba je **kubická** soustava (krychle). Úhel $\alpha$ svírají hrany $b$ a $c$, úhel $\beta$ hrany $a$ a $c$, úhel $\gamma$ hrany $a$ a $b$.
 
-![](magistr/B2M34EPL/img/paste-82bd07563eda56d96e9c93d5564d394c124d1aa0.jpg)
+Přehled všech soustav:
 
-monoklinická:
+![](magistr/B2M34EPL/img/tikz-soustavy.svg)
 
-![](magistr/B2M34EPL/img/paste-0bb2505b6a74036c8287c5d2739b90c7f0a736dd.jpg)
-
-ortorombická:
-
-![](magistr/B2M34EPL/img/paste-87984748cef7b18cffff624ef50b8766d0e6a2ff.jpg)
-
-**Kubická:**
-
-![](magistr/B2M34EPL/img/paste-5fe952c4f4b00a1e6a3472544bfa5c6010688ec1.jpg)
-
-Tetragonální:
-
-![](magistr/B2M34EPL/img/paste-f1b093f72536c7cdaf7d7d21b01863b1d16d3b5b.jpg)
-
-Trigonální:
-
-![](magistr/B2M34EPL/img/paste-df0eae320624dce0976107dea9db4877bbff3d0d.jpg)
-
-Hexagonální:
-
-![](magistr/B2M34EPL/img/paste-e9b76d27775c8b859200aa76f7a2246150d3ae1f.jpg)
+- **Triklinická:** $a \neq b \neq c$, $\alpha \neq \beta \neq \gamma \neq 90°$; bez symetrie
+- **Monoklinická:** $a \neq b \neq c$, $\alpha = \gamma = 90°$, $\beta \neq 90°$; jedna 2-četná osa
+- **Ortorombická:** $a \neq b \neq c$, $\alpha = \beta = \gamma = 90°$; 3 kolmé 2-četné osy
+- **Tetragonální:** $a = b \neq c$, $\alpha = \beta = \gamma = 90°$; 4-četná osa
+- **Trigonální:** $a = b = c$, $\alpha = \beta = \gamma \neq 90°$; 3-četná osa
+- **Hexagonální:** $a = b \neq c$, $\alpha = \beta = 90°$, $\gamma = 120°$; 6-četná osa
+- **Kubická:** $a = b = c$, $\alpha = \beta = \gamma = 90°$; 4 trojčetné osy
 
 **✔ Dle přednášky (P01 krystaly)**
 
@@ -163,6 +148,8 @@ Kubická soustava: $a = b = c$, $\alpha = \beta = \gamma = 90°$. Bravaisovy mř
 > - **Kubické těsné uspořádání (fcc):** vrstvy ABCABC
 >
 > Obě mají zaplnění 74 % a 12 nejbližších sousedů.
+>
+> ![](magistr/B2M34EPL/img/tikz-nejtesnejsi.svg)
 
 **📝 Vysvětlení**
 
@@ -170,7 +157,7 @@ Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů):
 - **hexagonální těsné uspořádání (hcp)** – vrstvy **ABABAB**  
 - **kubické těsné uspořádání (fcc)** – vrstvy **ABCABC**
 
-![](magistr/B2M34EPL/img/paste-771ad094e3ce0afa655203022c7ab8767afeae1e.jpg)
+Pro srovnání: čtvercové vrstvy nejsou nejtěsnější, řazení AAAA dá prostou kubickou mřížku a ABAB mřížku BCC.
 
 ## Otázka 8: Nakreslete základní buňku kubické, prostorově centrované mřížky
 
