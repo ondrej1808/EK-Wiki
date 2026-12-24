@@ -54,6 +54,10 @@
     {
      "title": "",
      "text": "- **Si(100):** čtvercová síť, 6,8·10¹⁴ atomů/cm², **2** volné vazby na atom, rekonstrukce 2×1 (dimery), v KOH se leptá rychle, štípe se na pravoúhlé kusy.\n- **Si(111):** trojúhelníková (šesterečná) síť, 7,8·10¹⁴ atomů/cm², **1** volná vazba na atom, rekonstrukce 7×7, v KOH se leptá velmi pomalu, štípe se na trojúhelníky (60°).\n\nOrientaci určuje **zárodek (seed)**: ingot při Czochralského růstu převezme jeho mřížku, deska se řeže kolmo k ose růstu."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 65 – postup](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=65) · [P01, s. 66 – příklad](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=66) · [P01, s. 69 – index 0](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=69) · [P01, s. 68 – ekvivalentní roviny](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=68)"
     }
    ]
   },
@@ -74,6 +78,10 @@
     {
      "title": "✔ Dle přednášky (P01 krystaly; bodové grupy)",
      "text": "Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **reflexe** (zrcadlová rovina), **inverze** (střed symetrie), **rotační inverze** (rotace + inverze). V krystalu navíc **translace** a jejich kombinace: **šroubová osa** (rotace + posun) a **skluzová rovina** (zrcadlení + posun).\n\n**Proč jen $n = 1, 2, 3, 4, 6$:** otočení musí převést mřížku samu na sebe → $2\\cos\\varphi$ musí být celé číslo → $\\varphi = 0, 60, 90, 120, 180°$. Pětičetná osa nejde sloučit s translační periodicitou (jen kvazikrystaly).\n\n**Počty:** 7 krystalových soustav, 14 Bravaisových mřížek, 32 bodových grup, 230 prostorových grup. Krystal **se středem symetrie nemůže být piezoelektrický**."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 21 – rotace](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=21) · [P01, s. 23 – zrcadlení](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=23) · [P01, s. 24 – inverze](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=24) · [P01, s. 25 – šroubová osa](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=25) · [P01, s. 28 – skluzová rovina](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=28)"
     }
    ]
   },
@@ -136,6 +144,10 @@
     {
      "title": "✔ Dle přednášky (P01 krystaly)",
      "text": "Kubická soustava: $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Bravaisovy mřížky: prostá (P), prostorově centrovaná (BCC/I), plošně centrovaná (FCC/F). Nejvyšší symetrie (4 trojčetné osy podél tělesových úhlopříček)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 34 – přehled parametrů](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34) · [P01, s. 36 – triklinická, monoklinická](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36) · [P01, s. 37 – ortorombická, tetragonální](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37) · [P01, s. 38 – trigonální, hexagonální](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)"
     }
    ]
   },
@@ -152,6 +164,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-771ad094e3ce0afa655203022c7ab8767afeae1e.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 62 – vrstvy ABAB/ABCABC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62) · [P01, s. 52 – zaplnění 74 %](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=52)"
     }
    ]
   },
@@ -172,6 +188,10 @@
     {
      "title": "✔ Dle přednášky (P01 krystaly)",
      "text": "BCC: atomy ve vrcholech + 1 uprostřed krychle → **2 atomy** na buňku, 8 nejbližších sousedů, zaplnění 68 % (např. Fe-α, W, Na)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 53 – BCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=53) · [P01, s. 51 – zaplnění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=51)"
     }
    ]
   },
@@ -192,6 +212,10 @@
     {
      "title": "✔ Dle přednášky (P01 krystaly)",
      "text": "FCC: atomy ve vrcholech + uprostřed stěn → **4 atomy** na buňku, 12 nejbližších sousedů, zaplnění 74 % (Cu, Al, Au, Ni)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 54 – FCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54) · [P01, s. 51 – zaplnění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=51)"
     }
    ]
   },
@@ -215,6 +239,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-9e68890fbde4e4f3d86d3e116cb8feb6ca806378.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 49 – definice](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=49) · [P01, s. 50 – BCC a SC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=50)"
     }
    ]
   },
@@ -231,6 +259,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-30dd292b5d7e56649a0e795c97616cbb2fcea14c.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 57 – sfaleritová mřížka](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=57) · [P01, s. 56 – posunuté FCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=56)"
     }
    ]
   },
@@ -247,6 +279,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-b04752f75a58b93195671ab56cbb0845fe9438c9.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P01, s. 57 – diamantová mřížka](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=57) · [P01, s. 56 – posunuté FCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=56)"
     }
    ]
   },
@@ -267,6 +303,10 @@
     {
      "title": "✔ Dle přednášky (P04 kmity mřížky)",
      "text": "Akustická větev: sousední atomy kmitají **ve fázi**. $\\omega(0) = 0$, pro malá $q$ lineární $\\omega \\approx v_s q$ (rychlost zvuku), na hranici Brillouinovy zóny ($q = \\pi/a$) se ohne do maxima."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P04, s. 8 – akustická větev](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8) · [P04, s. 9 – typy kmitů](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9) · [P04, s. 10 – počet větví](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=10)"
     }
    ]
   },
@@ -287,6 +327,10 @@
     {
      "title": "✔ Dle přednášky (P04 kmity mřížky)",
      "text": "Optická větev: existuje jen pro ≥ 2 atomy v primitivní buňce, atomy kmitají **v protifázi**. $\\omega(0) \\neq 0$ (maximum), k hranici zóny klesá; u iontových krystalů se dá budit světlem (IR) – odtud název."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P04, s. 8 – optická větev](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8) · [P04, s. 9 – typy kmitů](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9) · [P04, s. 10 – počet větví](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=10)"
     }
    ]
   },
@@ -304,6 +348,10 @@
     {
      "title": "✔ Dle přednášky (P04 kmity mřížky, s. 20–27)",
      "text": "Einstein: všechny oscilátory mají stejnou $\\omega_E$ → při nízkých $T$ klesá $C_V$ **exponenciálně** (moc rychle). Debye: $\\omega = v q$ až do $\\omega_D$ → při nízkých $T$ platí $C_V \\sim T^3$ (souhlasí s experimentem). Při vysokých $T$ dávají obě $C_V = 3Nk_B$ (Dulongův–Petitův zákon). Vylepšení: akustické větve Debyem, úzké optické pásy Einsteinem."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P04, s. 20 – Einstein](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=20) · [P04, s. 21 – Debye](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=21) · [P04, s. 26 – srovnání](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=26)"
     }
    ]
   },
@@ -321,6 +369,10 @@
     {
      "title": "✔ Dle přednášky (P04 kmity mřížky, s. 43–45)",
      "text": "V harmonickém přiblížení by se střední vzdálenost atomů s teplotou neměnila. Reálný potenciál je **nesymetrický (anharmonický)** – s rostoucí amplitudou kmitů roste střední vzdálenost atomů → $\\Delta l / l_0 = \\alpha \\Delta T$. Anharmonicita způsobuje i konečnou tepelnou vodivost (fonon-fononové srážky)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P04, s. 43 – roztažnost](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=43) · [P04, s. 44 – anharmonický potenciál](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44)"
     }
    ]
   },
@@ -345,6 +397,10 @@
     {
      "title": "✔ Dle přednášky (P05a fázové přechody, s. 15–18)",
      "text": "$v = k - f + 2$. Udává **počet stupňů volnosti** (nezávislých stavových veličin – $T$, $p$, složení), které lze měnit, aniž se změní počet koexistujících fází. Např. trojný bod jednosložkové soustavy: $v = 1 - 3 + 2 = 0$."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P05a, s. 15 – zákon](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=15) · [P05a, s. 17 – stupně volnosti](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=17)"
     }
    ]
   },
@@ -361,6 +417,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-67c573f4f11f3211fa7bf24dd6f102f61962ca38.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P05a, s. 20 – p,T diagram](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=20) · [P05a, s. 21 – kritický bod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=21) · [P05a, s. 22 – trojný bod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=22)"
     }
    ]
   },
@@ -381,6 +441,10 @@
     {
      "title": "",
      "text": "Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\\alpha$ (neomezená mísitelnost, např. Si–Ge, Cu–Ni), mezi nimi koexistuje tavenina s krystaly. Složení fází se odečte na vodorovné přímce (konodě): $x_S$ na solidu, $x_L$ na likvidu; množství dává **pákové pravidlo**."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P05a, s. 52 – úplná mísitelnost](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52)"
     }
    ]
   },
@@ -398,6 +462,10 @@
     {
      "title": "✔ Dle přednášky (doplněno)",
      "text": "Kongruentně tající sloučenina má na x,T diagramu **maximum**, kde se křivky liquidu a solidu dotýkají – tavenina i krystal mají stejné složení, krystalizuje se jako u čisté látky (při konstantní teplotě)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P05a, s. 53 – společné minimum (tavenina a krystal mají stejné složení)](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=53)"
     }
    ]
   },
@@ -418,6 +486,10 @@
     {
      "title": "",
      "text": "$\\alpha$ = tuhý roztok B v A, $\\beta$ = tuhý roztok A v B (omezená rozpustnost, zelené křivky **solvus**), červeně **likvidus**, modře **solidus**. V bodě E se tavenina při konstantní teplotě $T_E$ mění na směs obou tuhých roztoků: $\\mathrm{L} \\to \\alpha + \\beta$ (3 fáze v rovnováze)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P05a, s. 59 – eutektická přeměna](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59) · [P05a, s. 55 – diagram slitiny](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55)"
     }
    ]
   },
@@ -431,6 +503,10 @@
     {
      "title": "",
      "text": "Atomy příměsi nahrazují původní atomy v uzlech mřížky (uspořádaně nebo neuspořádaně).\n\n**Hume-Rotheryho pravidla** (P06a, s. 32):\n1. rozdíl atomových poloměrů $< 15\\,\\%$\n2. blízká pozice v periodické tabulce (podobná elektronegativita)\n3. shodná krystalová struktura čistých složek\n4. shodná valence"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 32 – Humeova-Rotheryho pravidla](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)"
     }
    ]
   },
@@ -448,6 +524,10 @@
     {
      "title": "✔ Dle přednášky (P05b růst krystalů)",
      "text": "Princip: **segregační koeficient** $k = c_S / c_L < 1$ – nečistoty se lépe rozpouštějí v tavenině než v krystalu. Tavená zóna se posouvá po ingotu a nečistoty „nese“ s sebou na konec ingotu, který se pak odřízne. Opakováním průchodů se čistota zvyšuje."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P05b, s. 6 – zonální čištění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05b-rust-krystalu.pdf&page=6)"
     }
    ]
   },
@@ -464,6 +544,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-2a857e4566e512654553149f2a7e2a029f4dea78.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 4 – bodové poruchy](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=4)"
     }
    ]
   },
@@ -477,6 +561,10 @@
     {
      "title": "",
      "text": "Roste exponenciálně s teplotou:\n$c_v = n_v/N = \\exp(-E_f / k_B T)$, kde $E_f$ je energie vzniku vakance (~1 eV)"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 6 – vakance](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=6) · [P06a, s. 7 – rovnovážná koncentrace](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=7)"
     }
    ]
   },
@@ -493,6 +581,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-5cd0ef8e88a6b20fb17a93708eb5c5f8fc194c0f.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 11 – Frenkelova a Schottkyho porucha](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=11)"
     }
    ]
   },
@@ -509,6 +601,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-1803dd649a7386a6530e04ad2d33ec4358681c59.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 20 – rozdíl](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=20) · [P06a, s. 21 – hranová](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=21) · [P06a, s. 22 – šroubová](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=22)"
     }
    ]
   },
@@ -529,6 +625,10 @@
     {
      "title": "",
      "text": "**Skluz** (glide): dislokace se pohybuje **ve skluzové rovině** (obsahuje $\\vec b$ i dislokační čáru) postupným přepojováním vazeb o jednu meziatomovou vzdálenost. Nevyžaduje difúzi, stačí malé smykové napětí → plastická deformace kovů."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 19 – skluz](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=19) · [P06a, s. 25 – šplhání](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=25)"
     }
    ]
   },
@@ -549,6 +649,10 @@
     {
      "title": "",
      "text": "Matice $M$ vyjadřuje mřížkové vektory **rekonstruovaného povrchu** $\\vec b_1, \\vec b_2$ pomocí vektorů **ideálního povrchu** $\\vec a_1, \\vec a_2$ (P06a, s. 35):\n$\\vec b_1 = m_{11}\\vec a_1 + m_{12}\\vec a_2$, $\\vec b_2 = m_{21}\\vec a_1 + m_{22}\\vec a_2$.\nNapř. rekonstrukce $(2\\times2)$: $M = \\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$. Alternativa: Woodova notace $p/c(\\tfrac{b_1}{a_1}\\times\\tfrac{b_2}{a_2})R\\theta$-X."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P06a, s. 35 – maticová notace](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35) · [P06a, s. 36 – příklad](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36)"
     }
    ]
   },
@@ -562,6 +666,10 @@
     {
      "title": "",
      "text": "Vektory reciproké mřížky (P03):\n$$\\vec b_1 = 2\\pi\\frac{\\vec a_2\\times\\vec a_3}{V},\\quad \\vec b_2 = 2\\pi\\frac{\\vec a_3\\times\\vec a_1}{V},\\quad \\vec b_3 = 2\\pi\\frac{\\vec a_1\\times\\vec a_2}{V}$$\nkde $V = \\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)$ je objem elementární buňky. Platí $\\vec a_i\\cdot\\vec b_j = 2\\pi\\delta_{ij}$.\n\nObecný vektor reciproké mřížky: $\\vec G_{hkl} = h\\vec b_1 + k\\vec b_2 + l\\vec b_3$ – je **kolmý na rovinu (hkl)** a $|\\vec G_{hkl}| = 2\\pi/d_{hkl}$.\n\n(V krystalografii se píše i bez $2\\pi$: $a^* = (b\\times c)/V$ … – to uváděla původní kartička.)"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 1 – reciproká mřížka](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1)"
     }
    ]
   },
@@ -582,6 +690,10 @@
     {
      "title": "✔ Dle přednášky (P03 reciproká mřížka)",
      "text": "Odvození: vlny odražené od dvou sousedních rovin vzdálených $d$ mají dráhový rozdíl $2d\\sin\\theta$ ($\\theta$ = úhel mezi paprskem a rovinou). Konstruktivní interference nastane, je-li to celistvý násobek vlnové délky: $2d\\sin\\theta = n\\lambda$. Ekvivalentně (Laue): $\\vec k' - \\vec k = \\vec G$."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 12 – Braggova rovnice](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=12)"
     }
    ]
   },
@@ -602,6 +714,10 @@
     {
      "title": "✔ Dle přednášky (P03 reciproká mřížka, s. 26–29)",
      "text": "Postup: do reciproké mřížky zakreslíme vlnový vektor dopadající vlny $\\vec k$ tak, aby **končil v počátku** reciproké mřížky. Z jeho počátku opíšeme **Ewaldovu kouli** o poloměru $|\\vec k| = 2\\pi/\\lambda$. Difrakce nastane pro každý bod reciproké mřížky $\\vec G$, který **leží na povrchu koule** – pak $\\vec k' = \\vec k + \\vec G$ udává směr difraktovaného svazku. Otáčením krystalu (= reciproké mřížky) nebo změnou $\\lambda$ (poloměru koule) se na kouli dostávají další body."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 26 – postup](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26) · [P03, s. 27 – odvození](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=27)"
     }
    ]
   },
@@ -643,6 +759,10 @@
     {
      "title": "✔ Dle přednášky (P03 reciproká mřížka)",
      "text": "Shrnutí: Laue – polychromatické záření, nehybný monokrystal; rotující krystal – monochromatické, rotující monokrystal; Weissenberg – jako rotující krystal + posuv filmu (rozvine jednu vrstvu reciproké mřížky); prášková (Debye-Scherrer) – monochromatické, polykrystal (náhodně orientovaná zrna → kužely)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 46 – přehled metod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=46) · [P03, s. 47 – Laue](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=47) · [P03, s. 52 – rotující krystal](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=52) · [P03, s. 55 – prášková](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=55)"
     }
    ]
   },
@@ -660,6 +780,10 @@
     {
      "title": "✔ Dle přednášky (P03 reciproká mřížka, s. 17–25)",
      "text": "$F_{hkl} = \\sum_j f_j\\, e^{-i\\vec G_{hkl}\\cdot\\vec r_j}$ (součet přes atomy báze, $f_j$ = atomový rozptylový faktor). Intenzita reflexe $I \\sim |F_{hkl}|^2$. **Projev:** některé reflexe dovolené Braggovou rovnicí **vymizí** ($F = 0$, systematická vyhasnutí), např. BCC: chybí reflexe s $h+k+l$ lichým; FCC: přítomny jen $h,k,l$ všechny sudé nebo všechny liché. Z vyhasnutí se určuje typ mřížky."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 20 – strukturní faktor](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20) · [P03, s. 21 – vyhasínání reflexí](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=21) · [P03, s. 23 – BCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23) · [P03, s. 24 – FCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24)"
     }
    ]
   },
@@ -673,6 +797,10 @@
     {
      "title": "",
      "text": "Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \\approx 10^{-10}$ m = 1 Å. Pro elektron $\\lambda = h/p = h/\\sqrt{2m_e E}$ → $E = h^2/(2 m_e \\lambda^2) \\approx$ **100–300 eV** (P03, s. 31 uvádí ~300 eV; typický rozsah 10 eV – 1 keV). Elektrony nízkých energií silně interagují → difrakce je citlivá hlavně na **povrch** (LEED).\n\n*(Původní kartička uváděla 40 eV – to odpovídá λ ≈ 2 Å, tedy spodní hranici.)*"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 66 – difrakce elektronů](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=66) · [P03, s. 68 – srovnání metod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=68)"
     }
    ]
   },
@@ -690,6 +818,10 @@
     {
      "title": "✔ Dle přednášky (P03, P07)",
      "text": "Zavádí se proto, že stavy s $\\vec k$ a $\\vec k + \\vec G$ jsou ekvivalentní → stačí popsat disperzi (pásovou strukturu, fonony) v 1. BZ. Na hranicích zóny je splněna Braggova podmínka → vznikají zakázané pásy."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P03, s. 2 – konstrukce](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=2) · [P03, s. 6 – proč se zavádí](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=6) · [P07, s. 18 – redukovaná zóna](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=18)"
     }
    ]
   },
@@ -710,6 +842,10 @@
     {
      "title": "",
      "text": "v tomto vzorečku je Madelungova konstanta α"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 6 – odvození NaCl](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=6) · [P02b, s. 8 – hodnoty](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=8)"
     }
    ]
   },
@@ -726,6 +862,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-7bcfbb8a4fb5f9732353cbb8a30ba6dad4d6153d.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 19 – vazba σ](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=19) · [P02b, s. 20 – vazba π](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=20)"
     }
    ]
   },
@@ -739,6 +879,10 @@
     {
      "title": "",
      "text": "Podle elektronegativity rozlišujeme vazby na:\nnepolární → **rozdíl** elektronegativit < 0,4, společně sdílená dvojice elektronů je přibližně uprostřed\npolární → rozdíl 0,4 – 1,7, společná dvojice elektronů je vychýlena\niontová → extrémně polární vazba, rozdíl ≥ 1,7, vzniká kationt a aniont (P02b, s. 28)"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 28 – rozdíl elektronegativit](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=28) · [P02b, s. 31 – iontové krystaly](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=31)"
     }
    ]
   },
@@ -756,6 +900,10 @@
     {
      "title": "✔ Dle přednášky (P02b vazby)",
      "text": "Doplnit: **molekulové (van der Waals)** krystaly – měkké, nízký bod tání, izolanty (Ar, I₂, CO₂); **vodíková vazba** – led."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 53 – vlastnosti podle vazby](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=53) · [P02b, s. 52 – energie vazeb](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=52)"
     }
    ]
   },
@@ -790,6 +938,10 @@
     {
      "title": "✔ Dle přednášky (P02b vazby)",
      "text": "Hybridizace = lineární kombinace s a p orbitalů jednoho atomu → nové rovnocenné orbitaly. **sp³** – 4 orbitaly, tetraedr 109,5° (diamant, Si, CH₄); **sp²** – 3 orbitaly v rovině 120° + 1 p (grafit, grafen, π vazby); **sp** – 2 orbitaly 180° (acetylen, CO₂)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 21 – princip](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21) · [P02b, s. 22 – sp³](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22) · [P02b, s. 23 – sp²](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)"
     }
    ]
   },
@@ -807,6 +959,10 @@
     {
      "title": "✔ Dle přednášky (P02b vazby)",
      "text": "GaAs: převážně **kovalentní** (sp³, sfaleritová struktura) s **částečně iontovým** charakterem – Ga a As mají různou elektronegativitu."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 32 – kovalentní vazba (GaAs)](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=32) · [P02b, s. 28 – polární vazba](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=28)"
     }
    ]
   },
@@ -824,6 +980,10 @@
     {
      "title": "✔ Dle přednášky (P02b vazby)",
      "text": "Si: čistě **kovalentní** (sp³ hybridizace, 4 sousedé v tetraedru, diamantová struktura) – oba atomy stejné → nulový rozdíl elektronegativit."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 32 – kovalentní vazba (sloupec IVA)](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=32) · [P02b, s. 22 – hybridizace sp³](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)"
     }
    ]
   },
@@ -841,6 +1001,10 @@
     {
      "title": "✔ Dle přednášky (P02b vazby)",
      "text": "Fluktuace elektronového obalu vytvoří **okamžitý dipól**, ten **indukuje dipól** v sousedním atomu → slabé přitahování $U \\sim -1/r^6$ (Londonova disperzní síla). Odpuzování při překryvu obalů $\\sim 1/r^{12}$ → Lennard-Jonesův potenciál. Energie ~0,01–0,1 eV (inertní plyny, molekulové krystaly)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P02b, s. 40 – vznik](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=40) · [P02b, s. 41 – přitahování a odpuzování](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=41) · [P02b, s. 44 – fluktuující dipóly](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=44)"
     }
    ]
   },
@@ -865,6 +1029,10 @@
     {
      "title": "✔ Dle přednášky (P07, P08)",
      "text": "Objemový (3D) polovodič, parabolický pás: $g_c(E) = \\frac{1}{2\\pi^2}\\left(\\frac{2m_n^*}{\\hbar^2}\\right)^{3/2}\\sqrt{E - E_c}$ pro $E > E_c$, analogicky $g_v \\sim \\sqrt{E_v - E}$; v zakázaném pásu $g = 0$. Průběh = dvě odmocninové větve od hran pásů."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P07, s. 23 – g(E) 3D až 0D](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=23) · [P07, s. 22 – odvození](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=22)"
     }
    ]
   },
@@ -882,6 +1050,10 @@
     {
      "title": "✔ Dle přednášky (P07 pásový model)",
      "text": "Konstantní pole $\\mathcal E$: $\\hbar\\, dk/dt = -e\\mathcal E$ → $k$ roste lineárně. Když dosáhne hranice Brillouinovy zóny ($\\pi/a$), objeví se na $-\\pi/a$ (Braggův odraz). Rychlost $v = \\frac1\\hbar \\frac{dE}{dk}$ proto osciluje → elektron kmitá v prostoru s periodou $T_B = 2\\pi\\hbar/(e\\mathcal E a)$. V reálném krystalu je rozptyl rychlejší → pozorují se hlavně v supermřížkách."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P07, s. 26 – pohyb elektronu v pásu (základ)](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=26) · [P07, s. 18 – periodicita E(k)](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=18)"
     }
    ]
   },
@@ -895,6 +1067,10 @@
     {
      "title": "",
      "text": "Blochův teorém (P07): řešení Schrödingerovy rovnice s **periodickým potenciálem** $V(\\vec r + \\vec R) = V(\\vec r)$ mají tvar\n$$\\psi_{\\vec k}(\\vec r) = u_{\\vec k}(\\vec r)\\, e^{i\\vec k\\cdot\\vec r},$$\nkde $u_{\\vec k}$ má periodicitu mřížky. Při posunutí o mřížkový vektor se funkce změní jen o fázový faktor: $\\psi(\\vec r + \\vec R) = e^{i\\vec k\\cdot\\vec R}\\psi(\\vec r)$. Vyplývá z **translační symetrie krystalu** (Hamiltonián komutuje s operátorem translace)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P07, s. 15 – Blochova funkce](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=15) · [P07, s. 16 – odvození](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=16)"
     }
    ]
   },
@@ -911,6 +1087,10 @@
      "image": {
       "src": "magistr/B2M34EPL/img/paste-495e2e59fad604ab7fcd627a8dc2d0ef25d03711.jpg"
      }
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P07, s. 41 – model](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=41) · [P07, s. 42 – řešení](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=42)"
     }
    ]
   },
@@ -924,6 +1104,10 @@
     {
      "title": "",
      "text": "Tlak (mechanické napětí) mění **mřížkovou konstantu** → mění se překryv orbitalů a poloha pásů: mění se šířka zakázaného pásu $E_g$ (u přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje**), **rozštěpí se pás lehkých a těžkých děr** (degenerace v bodě Γ) a mění se efektivní hmotnosti $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$.\n\nPraktické využití: **pnutý křemík** v CMOS – tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS (P07, s. 47).\n\n*(Původní kartička: „zvyšování tlaku → rozšiřování zakázaného pásu“ – platí jen pro přímé polovodiče, ne obecně.)*"
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P07, s. 47 – vliv tlaku](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)"
     }
    ]
   },
@@ -941,6 +1125,10 @@
     {
      "title": "✔ Dle přednášky (P07 pásový model)",
      "text": "S rostoucí $T$ roste amplituda kmitů a mřížková konstanta (roztažnost) → $E_g$ **klesá** (Varshniho vztah $E_g(T) = E_g(0) - \\frac{\\alpha T^2}{T + \\beta}$; Si: 1,17 eV při 0 K → 1,12 eV při 300 K)."
+    },
+    {
+     "title": "📖 Slidy",
+     "text": "[P07, s. 46 – vliv teploty](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46)"
     }
    ]
   }

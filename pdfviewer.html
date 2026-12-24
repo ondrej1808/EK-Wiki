@@ -56,7 +56,7 @@ function savePos() {
 }
 
 const eventBus = new EventBus();
-const linkService = new PDFLinkService({ eventBus });
+const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 /* nová záložka */ });
 const viewer = new PDFViewer({ container: $('viewerContainer'), viewer: $('viewer'), eventBus, linkService });
 linkService.setViewer(viewer);
 

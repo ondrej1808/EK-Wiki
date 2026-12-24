@@ -935,6 +935,12 @@
     const wrapper = document.createElement('div');
     wrapper.innerHTML = html;
 
+    // odkazy na slidy otevírat v nové záložce, ať zůstane rozečtená otázka
+    wrapper.querySelectorAll('a[href^="pdfviewer.html"]').forEach(a => {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+
     // Convert ```tikz blocks → placeholder <span>s with source stored in dataset
     wrapper.querySelectorAll('pre > code.language-tikz').forEach(code => {
       const ph = document.createElement('span');

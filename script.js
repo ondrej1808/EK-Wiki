@@ -1078,13 +1078,14 @@ function buildAnswerContent(parts) {
 }
 
 /**
- * Připraví text odpovědi pro HTML: nové řádky → <br>, markdown **tučně** → <b>.
+ * Připraví text odpovědi pro HTML: nové řádky → <br>, markdown **tučně** → <b>, odkazy na slidy → <a>.
  * @param {string|null|undefined} text  text části odpovědi
  * @returns {string} HTML řetězec (prázdný pro null/undefined)
  */
 function formatTextWithLineBreaks(text) {
     if (text === null || text === undefined) return '';
     return String(text)
+        .replace(/\[([^\]\n]+)\]\((pdfviewer\.html\?[^)\s"]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
         .replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>')
         .replace(/\r\n|\r|\n/g, '<br>');
 }
