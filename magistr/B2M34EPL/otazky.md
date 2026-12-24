@@ -886,15 +886,41 @@ Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \approx 10^{
 
 > **⚡ Rychlá odpověď**
 >
-> **Wignerova-Seitzova buňka reciproké mřížky.** Vznikne z rovin, které kolmo půlí spojnice počátku s okolními body reciproké mřížky. Zavádí se proto, že stavy $\vec k$ a $\vec k + \vec G$ jsou ekvivalentní, takže stačí popsat $E(\vec k)$ a $\omega(\vec q)$ jen v 1. zóně.
+> - **Co to je:** oblast vlnových vektorů $\vec k$ kolem počátku reciproké mřížky, která obsahuje všechny navzájem různé stavy elektronů a fononů v krystalu. V 1D je to interval $-\pi/a$ až $+\pi/a$.
+> - **Jak vznikne:** v reciproké mřížce spojíme počátek se sousedními body a v půlce spojnic vedeme kolmé roviny. Zóna je oblast uvnitř.
+> - **Proč se zavádí:** $E(\vec k)$ i $\omega(\vec q)$ se v reciprokém prostoru opakují s periodou $\vec G$. Stačí je proto popsat v 1. zóně.
+>
+> ![](magistr/B2M34EPL/img/bz-vznik.svg)
 
 **📝 Vysvětlení**
 
-1. Brillouinova zóna = **Wignerova-Seitzova buňka reciproké mřížky** (konstrukce: kolmé roviny půlící spojnice počátku s nejbližšími body reciproké mřížky). Funkce $E(\vec k)$, $\omega(\vec q)$ jsou v reciprokém prostoru periodické, vyzkoumáme-li tedy vlastnosti pouze v této buňce známe je v celém materiálu.
+**✔ Souvislost s Wignerovou-Seitzovou buňkou**
 
-**✔ Dle přednášky (P03, P07)**
+Postup konstrukce je stejný (otázka 10), liší se mřížka, ve které se provádí:
 
-Zavádí se proto, že stavy s $\vec k$ a $\vec k + \vec G$ jsou ekvivalentní → stačí popsat disperzi (pásovou strukturu, fonony) v 1. BZ. Na hranicích zóny je splněna Braggova podmínka → vznikají zakázané pásy.
+- **Wignerova-Seitzova buňka:** v mřížce krystalu. Je to kus prostoru s rozměry v metrech, který připadá na jeden bod mřížky.
+- **Brillouinova zóna:** v reciproké mřížce. Není to místo v krystalu, ale rozsah vlnových vektorů s jednotkou 1/m.
+- Rozměry jsou převrácené: kde jsou atomy daleko od sebe, tam je zóna úzká.
+
+Proto se zkráceně říká, že 1. Brillouinova zóna je Wignerova-Seitzova buňka reciproké mřížky ([P03, s. 2](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=2)).
+
+**✔ Proč stačí první zóna**
+
+Vektory $\vec k$ a $\vec k + \vec G$ popisují v krystalu stejný stav, takže $E(\vec k + \vec G) = E(\vec k)$ ([P07, s. 18](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=18)). Tři zelené body v obrázku jsou jeden a tentýž stav, a proto se kreslí jen úsek od $-\pi/a$ do $+\pi/a$.
+
+![](magistr/B2M34EPL/img/bz-pasy.svg)
+
+**✔ Co se děje na hranici zóny**
+
+Na hranici $k = \pm\pi/a$ je vlnová délka elektronu $\lambda = 2\pi/k = 2a$. To je Braggova podmínka $2a\sin 90^\circ = \lambda$, vlna se odráží od atomových rovin a vznikne **zakázaný pás**.
+
+**✔ Příklad: křemík**
+
+Křemík má mřížku FCC ($a = 0{,}543$ nm), její reciproká mřížka je BCC. Zóna má tvar osmistěnu s uříznutými vrcholy ([P07, s. 19](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19)). Její význačné body se používají k popisu pásové struktury:
+
+- **Γ:** střed zóny, $\vec k = 0$. Leží zde maximum valenčního pásu.
+- **X:** střed čtvercové stěny ve směru $[100]$, $k = 2\pi/a \approx 11{,}6\ \mathrm{nm^{-1}}$. Minimum vodivostního pásu je asi v 85 % cesty od Γ k X, proto má křemík **nepřímý přechod**.
+- **L:** střed šestiúhelníkové stěny ve směru $[111]$.
 
 ## Otázka 37. : Co je to Madelungova konstanta?
 
