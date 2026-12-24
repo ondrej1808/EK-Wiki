@@ -197,15 +197,16 @@ FCC: atomy ve vrcholech + uprostřed stěn → **4 atomy** na buňku, 12 nejbli�
 
 > **⚡ Rychlá odpověď**
 >
-> Množina bodů, které jsou k danému bodu mřížky blíž než ke kterémukoliv jinému. **Konstrukce:** bod spojíme s okolními body mřížky a v půlce spojnic vedeme kolmice (ve 3D roviny). Ohraničená oblast kolem bodu je Wignerova-Seitzova buňka.
+> Množina bodů, které jsou k danému bodu mřížky blíž než ke kterémukoliv jinému. **Konstrukce:** bod spojíme s okolními body mřížky a v půlce spojnic vedeme kolmice (ve 3D roviny). Buňka je **plocha uvnitř** kolmic, přečnívající konce čar k ní nepatří.
 >
-> ![](magistr/B2M34EPL/img/paste-9e68890fbde4e4f3d86d3e116cb8feb6ca806378.jpg)
+> ![](magistr/B2M34EPL/img/ws-postup.svg)
 
 **📝 Vysvětlení**
 
-Wignerova-Seitzova buňka je množina bodů, které jsou k bodu mřížky blíže, než ke kterémukoliv jinému bodu mřížky:  
-  
-Konstrukce:
+- **Proč kolmice v půlce:** na ní je to k oběma bodům stejně daleko. Uvnitř je tedy nejblíž náš bod, za čárou už soused.
+- **Tvar:** ve čtvercové mřížce vyjde čtverec, v hexagonální šestiúhelník.
+- **Vlastnosti:** obsahuje právě jeden bod mřížky (je primitivní) a posouváním vyplní celou plochu bez mezer.
+- **Souvislost:** stejná konstrukce v reciproké mřížce dá 1. Brillouinovu zónu.
 
 ![](magistr/B2M34EPL/img/paste-3e21c4fe52b5b871336dacf2ca25ef0ea1069205.jpg)
 
@@ -342,31 +343,30 @@ Optická větev: existuje jen pro ≥ 2 atomy v primitivní buňce, atomy kmitaj
 
 > **⚡ Rychlá odpověď**
 >
-> - **Einstein:** všechny oscilátory mají stejnou frekvenci $\omega_E$. Při nízkých $T$ klesá $C_V$ exponenciálně (moc rychle). Hodí se na optické větve.
-> - **Debye:** $\omega = vq$ až do $\omega_D$. Při nízkých $T$ je $C_V \sim T^3$, což souhlasí s experimentem. Hodí se na akustické větve.
-> - Při vysokých $T$ dávají obě $C_V = 3Nk_B$ (Dulongův–Petitův zákon).
+> Oba modely počítají, kolik tepla pojmou kmity mřížky. Liší se tím, **jaké frekvence** kmitům přisoudí.
+>
+> - **Einstein:** všechny kmity mají **stejnou** frekvenci $\omega_E$. Při nízkých $T$ klesá $C_V$ exponenciálně, tedy moc rychle. Hodí se na úzké **optické** větve.
+> - **Debye:** kmity jsou **zvukové vlny** $\omega = vq$ s frekvencemi od 0 do $\omega_D$. Při nízkých $T$ je $C_V \sim T^3$, což sedí s měřením. Hodí se na **akustické** větve.
+> - **Vysoké $T$:** oba dávají $C_V = 3Nk_B$ (Dulongův–Petitův zákon).
+>
+> ![](magistr/B2M34EPL/img/teplo-einstein-debye.svg)
 
 **📝 Vysvětlení**
 
-Einsteinova aproximace:  
-Kmitající krystal nahrazuje souborem 3Ns stejných oscilátoru  
-s frekvencí ωE , tj. ideálním plynem fononů s energií ℏωE  
-  
-Použití: hodí se pro úzké optické pásy  
-  
-Debeyova aproximace:  
-Předpokládejme jedno jádro v elementární buňce (s=1) a  
-uvažuje izotropní elastické kontinuum s disperzní závislostí  
-  
-ω = v*q  
-  
-kde v je rychlost zvuku  
-  
-Použití: Hodí se na akustické větve
+**✔ Proč se liší při nízkých teplotách**
 
-**✔ Dle přednášky ([P04 kmity mřížky, s. 20–27](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=20))**
+Kmit s frekvencí $\omega$ se rozkmitá, jen když na něj stačí tepelná energie: $k_BT \gtrsim \hbar\omega$.
 
-Einstein: všechny oscilátory mají stejnou $\omega_E$ → při nízkých $T$ klesá $C_V$ **exponenciálně** (moc rychle). Debye: $\omega = v q$ až do $\omega_D$ → při nízkých $T$ platí $C_V \sim T^3$ (souhlasí s experimentem). Při vysokých $T$ dávají obě $C_V = 3Nk_B$ (Dulongův–Petitův zákon). Vylepšení: akustické větve Debyem, úzké optické pásy Einsteinem.
+- **Einstein = jeden tón:** všechny kmity potřebují stejnou energii $\hbar\omega_E$. V chladu na ni nemá skoro žádný, takže $C_V \sim e^{-\hbar\omega_E/k_BT}$.
+- **Debye = celá stupnice od nuly:** dlouhé zvukové vlny mají energii skoro nulovou, takže se nějaké rozkmitají vždy. Jejich počet roste s $T^3$, a proto i $C_V \sim T^3$.
+- **Vysoké $T$:** energie stačí na všechny kmity a na jejich frekvenci už nezáleží. Proto vyjde oběma totéž.
+
+**✔ Vzorce z přednášky ([P04, s. 20–27](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=20))**
+
+- **Einstein:** $3Ns$ stejných oscilátorů ($s$ = počet atomů v buňce), Einsteinova teplota $\Theta_E = \hbar\omega_E/k_B$.
+- **Debye:** jeden atom v buňce ($s = 1$), hustota stavů $g(\omega) \sim \omega^2$, Debyeova teplota $\Theta_D = \hbar\omega_D/k_B$ (Si 625 K, diamant 1860 K).
+- **Debye pro $T \ll \Theta_D$:** $C_V = \dfrac{12\pi^4}{5}Nk_B\left(\dfrac{T}{\Theta_D}\right)^3$.
+- **Nejlepší je kombinace:** akustické větve Debyem, úzké optické Einsteinem.
 
 ## Otázka 16: S jakými jevy souvisí teplotní roztažnost krystalů
 
