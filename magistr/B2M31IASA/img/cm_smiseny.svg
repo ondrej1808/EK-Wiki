@@ -44,4 +44,4 @@
 <polygon points="330.0,197.0 326.1,206.2 333.9,206.2" fill="#1f5fbf"/>
 <polyline points="420.0,235.0 420.0,203.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="420.0,197.0 416.1,206.2 423.9,206.2" fill="#1f5fbf"/>
-<text x="375" y="226" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">I</tspan><tspan dy="3.6" font-size="9.6">n+1</tspan><tspan dy="-3.6"> … I</tspan><tspan dy="3.6" font-size="9.6">n+m</tspan></text></svg>
+<text x="375" y="226" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">I</tspan><tspan dy="3.6" font-size="9.6">n+1</tspan><tspan dy="-3.6"> … I</tspan><tspan dy="3.6" font-size="9.6">n+m</tspan></text></svg>

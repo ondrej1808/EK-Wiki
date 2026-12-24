@@ -2,6 +2,14 @@
 
 *Zdroj: `003_OpAmp_gm_over_id.pdf` s. 8–24; `004_Current_mirror.pdf` s. 2–7, 13–20; `Kapitola4.MOSFET.pdf` (IASA); značení z přednášek `03` s. 4–7, `04` s. 4–6, `06` s. 5.*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Oblast určuje IC: slabá inverze pod 0,1, střední 0,1–10, silná nad 10. **Saturace** je něco jiného: $V_{DS}>V_{DSAT}$.
+> - Silná inverze: $I_D=\frac{K'}{2}S(V_{GS}-V_T)^2$, $g_m=\sqrt{2K'SI_D}$, $r_{ds}=\frac{1}{\lambda I_D}$.
+> - $g_m/I_D$ má maximum $\frac{1}{nU_T}\approx28$ V⁻¹ ve slabé inverzi, v silné je $\frac{2}{V_{OV}}$.
+> - Zisk $=\frac{g_m}{I_D}\cdot I_Dr_{out}$: první činitel volí IC, druhý L.
+> - Rozměr: $W=\frac{I_DL}{I_\square IC}$.
+
 ## Pracovní oblasti
 
 ![Výstupní charakteristiky NMOS](magistr/B2M34NAIO/img/mosfet-vystupni.svg)

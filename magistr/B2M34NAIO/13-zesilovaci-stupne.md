@@ -2,6 +2,13 @@
 
 *Zdroj: přednáška `03 Proudové zrcadlo` s. 32–43 (Jakovenko). Značení: $r_{ds}=1/g_{ds}$, $g_s$ = vliv substrátu ($g_{mb}$).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - **CS:** zisk $-g_{m1}(r_{ds1}\parallel r_{ds2})$, velký vstupní i výstupní odpor. Hlavní zesilovací stupeň.
+> - **CD (sledovač):** zisk pod 1 hlavně kvůli body efektu, malý výstupní odpor $\approx\frac{1}{g_m+g_s}$. Buffer.
+> - **CG:** zisk kladný, malý vstupní odpor $\approx\frac{1}{g_m+g_s}$. Kaskoda, proudový vstup.
+> - Aktivní zátěž dá velký odpor při malém úbytku.
+
 ![Tři zesilovací stupně](magistr/B2M34NAIO/img/zesilovaci-stupne.svg)
 
 ## Přehled

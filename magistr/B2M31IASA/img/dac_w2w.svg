@@ -125,7 +125,7 @@
 <text x="633" y="295" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">o+</tspan></text>
 <circle cx="624" cy="320" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="633" y="325" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">o−</tspan></text>
-<text x="176" y="215" text-anchor="start" fill="#1f5fbf" font-size="12"><tspan dy="0.0">I</tspan><tspan dy="3.4" font-size="8.9">ref</tspan><tspan dy="-3.4"> (MSB)</tspan></text>
+<text x="176" y="215" text-anchor="start" fill="#1f5fbf" font-size="12"><tspan dy="0.0">I</tspan><tspan dy="3.4" font-size="8.9">ref</tspan><tspan dy="-3.4"> (MSB)</tspan></text>
 <text x="326" y="215" text-anchor="start" fill="#1f5fbf" font-size="12"><tspan dy="0.0">I</tspan><tspan dy="3.4" font-size="8.9">ref</tspan><tspan dy="-3.4">/2</tspan></text>
 <text x="476" y="215" text-anchor="start" fill="#1f5fbf" font-size="12"><tspan dy="0.0">I</tspan><tspan dy="3.4" font-size="8.9">ref</tspan><tspan dy="-3.4">/4</tspan></text>
 <text x="350" y="350" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">2W/L ≙ R, W/L ≙ 2R; poslední větev W/L = zakončení</tspan></text></svg>

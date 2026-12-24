@@ -22,6 +22,14 @@
 
 ### 1. Mooreův zákon vs. Dennardovo škálování
 
+> **⚡ Rychlá odpověď**
+>
+> - **Moore:** počet tranzistorů se zdvojnásobí asi každé 2 roky, zatím platí.
+> - **Dennard:** při zmenšení klesá i napětí a proud, hustota výkonu je konstantní. Skončilo kolem **2005** (prahové napětí, svody).
+> - **Důsledek:** power wall, takt stojí a výkon roste paralelismem a specializací.
+
+**📝 Vysvětlení**
+
 - **Mooreův zákon:** počet tranzistorů na čipu se zdvojnásobí přibližně každé 2 roky. Pomalu stále (s obtížemi) platí.
 - **Dennardovo škálování:** při zmenšení tranzistorů se úměrně sníží napětí i proud, takže **hustota výkonu zůstává konstantní**. Menší tranzistory mohou běžet rychleji bez růstu spotřeby na plochu.
 
@@ -29,11 +37,23 @@ Dennardovo škálování **skončilo kolem roku 2005**. Napětí nelze dál sni�
 
 ### 2. Proč nelze libovolně zvyšovat takt ($P \approx C V^2 f$)
 
+> **⚡ Rychlá odpověď**
+>
+> Vyšší $f$ vyžaduje i vyšší $V$, takže $P \approx C V^2 f \sim f^3$: dvojnásobný takt znamená asi osminásobný příkon a teplo nelze odvést. Dvě pomalejší jádra dají teoreticky stejný výkon za zlomek energie.
+
+**📝 Vysvětlení**
+
 Dynamický výkon roste lineárně s $f$. Vyšší frekvence ale vyžaduje rychlejší přepínání tranzistorů, a tedy **vyšší napětí** $V$ (přibližně $V \sim f$ v rozumném rozsahu). Proto $P \sim C V^2 f \sim f^3$: dvojnásobný takt znamená asi **osminásobný příkon**. Teplo z čipu nelze odvést (omezení chlazení, ~100 W/cm²) a spotřeba baterie neúměrně roste.
 
 Naopak dvě jádra na poloviční frekvenci a nižším napětí dají teoreticky stejný výkon za zlomek energie. To je hlavní argument pro multicore.
 
 ### 3. Proč nepomohlo zvyšovat ILP
+
+> **⚡ Rychlá odpověď**
+>
+> ILP omezují datové závislosti a skoky na typicky 2–4 instrukce za takt. Hardware na jeho hledání roste kvadraticky a zisk je malý, takže tranzistory se lépe využijí v dalších jádrech a akcelerátorech.
+
+**📝 Vysvětlení**
 
 Paralelismus na úrovni instrukcí (superskalarita, out-of-order, spekulace) narazil na **meze**:
 - skutečný ILP v běžném kódu je omezený datovými závislostmi a skoky, typicky 2–4 instrukce za takt,
@@ -43,6 +63,12 @@ Paralelismus na úrovni instrukcí (superskalarita, out-of-order, spekulace) nar
 Investice tranzistorů do dalších jader nebo akcelerátorů je efektivnější.
 
 ### 4. Pohyb dat jako hlavní cena
+
+> **⚡ Rychlá odpověď**
+>
+> Sčítání stojí ~0,1 pJ, SRAM ~5 pJ, externí DRAM ~640 pJ, takže energii i výkon určuje přesun dat. V embedded o to víc: baterie, malé cache, pomalá externí paměť a omezené chlazení.
+
+**📝 Vysvětlení**
 
 Samotná aritmetická operace je dnes levná, kdežto **přesun dat** stojí řádově víc energie a času. 32bitové sčítání stojí ~0,1 pJ, čtení z SRAM ~5 pJ a přístup do externí DRAM ~640 pJ, tedy **tisíckrát víc**. Výkon i energii proto určuje, kolikrát a odkud se data čtou (paměťová zeď).
 
@@ -55,17 +81,33 @@ V **embedded** je to ještě naléhavější: zařízení běží z **baterie** 
 
 ### 1. ILP, DLP, TLP
 
+> **⚡ Rychlá odpověď**
+>
+> - **ILP:** instrukce jednoho vlákna, zajišťuje hardware (a kompilátor).
+> - **DLP:** stejná operace nad mnoha daty (SIMD, GPU), zajišťuje programátor nebo kompilátor.
+> - **TLP:** vlákna na více jádrech, zajišťuje programátor a OS.
+
+**📝 Vysvětlení**
+
 - **ILP (Instruction-Level Parallelism):** více nezávislých instrukcí jednoho vlákna současně. Zajišťuje **hardware** (pipeline, superskalarita, out-of-order) a částečně kompilátor (plánování).
 - **DLP (Data-Level Parallelism):** stejná operace nad mnoha daty (SIMD, vektory, GPU). Zajišťuje **programátor nebo kompilátor** (vektorizace, intrinsics, DSP instrukce) a hardware (SIMD jednotky).
 - **TLP (Thread-Level Parallelism):** více nezávislých vláken nebo úloh na více jádrech (nebo SMT). Zajišťuje **programátor a OS** (rozdělení na vlákna, synchronizace, plánovač).
 
 ### 2. Amdahlův zákon pro $p = 0{,}9$
 
-$S(N) = \dfrac{1}{(1-p) + p/N}$. Pro $N \to \infty$ je $S_{max} = \dfrac{1}{1-p} = \dfrac{1}{0{,}1} = 10$.
-
-I s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává. Pro 8 jader: $S = 1/(0{,}1 + 0{,}9/8) \approx 4{,}7$.
+> **⚡ Rychlá odpověď**
+>
+> $S(N) = \dfrac{1}{(1-p) + p/N}$. Pro $N \to \infty$ je $S_{max} = \dfrac{1}{1-p} = \dfrac{1}{0{,}1} = 10$.
+>
+> I s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává. Pro 8 jader: $S = 1/(0{,}1 + 0{,}9/8) \approx 4{,}7$.
 
 ### 3. Gustafsonův pohled
+
+> **⚡ Rychlá odpověď**
+>
+> Amdahl má **pevnou úlohu**, Gustafson **úlohu rostoucí s počtem jader** za stejný čas: $S(N) = (1-p) + pN$, téměř lineárně. Platí tam, kde roste objem dat (vyšší rozlišení, větší simulace).
+
+**📝 Vysvětlení**
 
 Amdahl předpokládá **pevnou velikost úlohy** (strong scaling). Gustafson říká, že s více jádry obvykle řešíme **větší úlohu** za stejný čas (weak scaling): sériová část zůstává konstantní, paralelní roste s $N$. Pak $S(N) = (1-p) + pN$ a zrychlení roste **téměř lineárně**.
 
@@ -73,19 +115,23 @@ Platí pro **úlohy, kde objem dat roste** s výkonem: vyšší rozlišení obra
 
 ### 4. Proč skutečné zrychlení zaostává
 
-- **synchronizace** (zámky, bariéry, čekání),
-- **komunikace a sdílení dat** (koherence cache, false sharing, propustnost sběrnice a paměti),
-- **nevyváženost zátěže** (některá jádra dřív skončí a čekají),
-- **režie** vytvoření a plánování vláken a přepínání kontextu,
-- soupeření o sdílené zdroje (paměť, sběrnice, cache).
+> **⚡ Rychlá odpověď**
+>
+> - **synchronizace** (zámky, bariéry, čekání),
+> - **komunikace a sdílení dat** (koherence cache, false sharing, propustnost sběrnice a paměti),
+> - **nevyváženost zátěže** (některá jádra dřív skončí a čekají),
+> - **režie** vytvoření a plánování vláken a přepínání kontextu,
+> - soupeření o sdílené zdroje (paměť, sběrnice, cache).
 
 ### 5. Granularita
 
-Granularita je **velikost úloh** (množství výpočtu) mezi body synchronizace nebo komunikace.
-- **Jemná:** mnoho malých úloh. Dobré vyvážení zátěže a paralelismus, ale velká **režie** synchronizace a komunikace vůči výpočtu.
-- **Hrubá:** málo velkých úloh. Malá režie, ale horší vyvážení a méně využitelného paralelismu.
-
-Kompromis tedy leží mezi **režií komunikace a vyvážením zátěže**.
+> **⚡ Rychlá odpověď**
+>
+> Granularita je **velikost úloh** (množství výpočtu) mezi body synchronizace nebo komunikace.
+> - **Jemná:** mnoho malých úloh. Dobré vyvážení zátěže a paralelismus, ale velká **režie** synchronizace a komunikace vůči výpočtu.
+> - **Hrubá:** málo velkých úloh. Malá režie, ale horší vyvážení a méně využitelného paralelismu.
+>
+> Kompromis tedy leží mezi **režií komunikace a vyvážením zátěže**.
 
 ## 8.3 Multicore v embedded
 
@@ -93,6 +139,13 @@ Kompromis tedy leží mezi **režií komunikace a vyvážením zátěže**.
 
 
 ### 1. SMP vs. AMP
+
+> **⚡ Rychlá odpověď**
+>
+> - **SMP:** jeden OS plánuje vlákna na stejná jádra se sdílenou koherentní pamětí (Linux, Cortex-A); automatické vyvážení zátěže.
+> - **AMP:** každé jádro má vlastní SW a komunikuje přes sdílený buffer a mailbox (STM32H7, STM32MP1); determinismus a izolace.
+
+**📝 Vysvětlení**
 
 | | SMP (symetrický) | AMP (asymetrický) |
 |---|---|---|
@@ -104,17 +157,35 @@ AMP dává determinismus a izolaci real-time části. SMP dává jednoduché pro
 
 ### 2. Koherence cache (MESI)
 
+> **⚡ Rychlá odpověď**
+>
+> Řádek cache je **Modified, Exclusive, Shared, nebo Invalid** a cache sledují sběrnici. Před zápisem do sdíleného řádku se kopie ostatních **invalidují**; další čtenář dostane aktuální data od vlastníka.
+
+**📝 Vysvětlení**
+
 Každý řádek cache má stav: **Modified** (jen tady, změněný), **Exclusive** (jen tady, čistý), **Shared** (i jinde, čistý) nebo **Invalid**. Řadiče cache **odposlouchávají (snooping)** sběrnici nebo používají adresář.
 
 Když jádro chce **zapsat** do řádku ve stavu S, pošle **invalidaci** ostatním cache. Jejich kopie přejdou do I a zapisující má řádek v M. Když jiné jádro pak čte, dostane aktuální data od vlastníka (ten je zapíše zpět nebo předá). Žádné jádro tak nemůže číst zastaralou kopii.
 
 ### 3. False sharing
 
+> **⚡ Rychlá odpověď**
+>
+> Dvě jádra zapisují **různé proměnné ve stejném řádku cache**, a ten se mezi nimi přehazuje. **Prevence:** oddělit proměnné na samostatné řádky (padding, `alignas(64)`) a akumulovat lokálně.
+
+**📝 Vysvětlení**
+
 Dvě jádra zapisují do **různých proměnných**, které ale leží ve **stejném řádku cache**. Koherence pracuje po řádcích, takže každý zápis invaliduje řádek u druhého jádra a řádek se přehazuje mezi cache (ping-pong). Výkon dramaticky klesá, i když data logicky sdílená nejsou.
 
 **Prevence:** proměnné různých jader **zarovnat a oddělit na samostatné řádky cache** (padding, `alignas(64)`, per-core struktury), seskupovat data podle vlastníka a omezit zápisy (akumulovat lokálně, zapsat jednou).
 
 ### 4. LDREX/STREX
+
+> **⚡ Rychlá odpověď**
+>
+> `LDREX` přečte hodnotu a označí adresu, `STREX` zapíše jen pokud mezitím nikdo nezapsal (0 = úspěch). Selže po zápisu jiného jádra nebo po přerušení či přepnutí kontextu; celá sekvence se pak opakuje.
+
+**📝 Vysvětlení**
 
 ```
 retry: LDREX R1, [R0]      ; načti a označ adresu (exkluzivní monitor)
@@ -130,6 +201,12 @@ retry: LDREX R1, [R0]      ; načti a označ adresu (exkluzivní monitor)
 
 ### 5. Paměťová bariéra v paralelním kódu
 
+> **⚡ Rychlá odpověď**
+>
+> Procesor i kompilátor mohou přeuspořádat přístupy, takže jiné jádro uvidí příznak `ready` dřív než data. **`DMB`** zaručí, že operace před ní budou viditelné dřív než operace po ní.
+
+**📝 Vysvětlení**
+
 Procesor (write buffer, out-of-order, cache) i kompilátor mohou **přeuspořádat** paměťové operace. Jiné jádro pak může vidět zápisy v jiném pořadí, než jsou v programu. Klasicky: producent zapíše data a pak příznak `ready = 1`, ale konzument vidí `ready` dřív než data.
 
 **Bariéra** (`DMB`) zaručí, že všechny paměťové operace před ní jsou viditelné dřív než ty po ní. Je nutná při předávání dat mezi jádry nebo s DMA, za zámkem, v lock-free strukturách. `DSB` navíc čeká na dokončení a `ISB` vyprázdní pipeline.
@@ -141,6 +218,12 @@ Procesor (write buffer, out-of-order, cache) i kompilátor mohou **přeuspořád
 
 ### 1. Proč obecné jádro spotřebuje víc energie
 
+> **⚡ Rychlá odpověď**
+>
+> Aritmetika tvoří u CPU pod 10 % energie instrukce, zbytek je **režie obecnosti** (fetch, decode, registrové pole, řízení). Specializovaná jednotka má operaci pevně zapojenou a data tečou přímo mezi bloky (10–1000× efektivnější).
+
+**📝 Vysvětlení**
+
 U obecného CPU tvoří samotná aritmetika jen **malý zlomek energie** instrukce (pod 10 %). Většinu spotřebuje **režie obecnosti**:
 - fetch a decode instrukce z paměti,
 - čtení a zápis registrového pole,
@@ -149,6 +232,12 @@ U obecného CPU tvoří samotná aritmetika jen **malý zlomek energie** instruk
 Specializovaná jednotka má operaci **pevně zapojenou**: data tečou přímo mezi funkčními bloky (bez registrového pole a instrukcí), s paralelismem a znovupoužitím dat v lokálních registrech. Je řádově (10–1000×) efektivnější.
 
 ### 2. CPU, DSP, GPU, FPGA, ASIC: flexibilita vs. efektivita
+
+> **⚡ Rychlá odpověď**
+>
+> **CPU → DSP → GPU → FPGA → ASIC**: od nejflexibilnějšího k nejefektivnějšímu.
+
+**📝 Vysvětlení**
 
 Od **nejflexibilnějšího a nejméně efektivního** po **nejméně flexibilní a nejefektivnější**:
 
@@ -162,6 +251,12 @@ Od **nejflexibilnějšího a nejméně efektivního** po **nejméně flexibilní
 
 ### 3. DSP „rozpuštěné do jádra“ Cortex-M4
 
+> **⚡ Rychlá odpověď**
+>
+> M4 nemá DSP koprocesor, schopnosti jsou **přímo v instrukční sadě**: jednocyklové MAC, SIMD nad 8/16 bity (`SMLAD`), saturace (`QADD`, `SSAT`), volitelně FPU. DSP a řídicí kód jsou jeden program bez přesouvání dat.
+
+**📝 Vysvětlení**
+
 M4 nemá samostatný DSP koprocesor. DSP schopnosti jsou **přímo v instrukční sadě a datové cestě jádra** (DSP extension):
 - **jednocyklové MAC** (`MLA`, `SMLAL`),
 - **SIMD nad 8/16bitovými daty** v jednom 32bitovém registru (`SMLAD` = dvě 16b MAC najednou, `QADD8`),
@@ -172,10 +267,23 @@ Program je jeden proud instrukcí, bez komunikace mezi procesory a přesouvání
 
 ### 4. Pevná funkce vs. FPGA
 
+> **⚡ Rychlá odpověď**
+>
+> - **Pevná funkce:** stabilní standard (AES, CRC, USB), velké série, minimální spotřeba a cena za kus.
+> - **FPGA:** malé série, prototypy, měnící se funkce, vlastní paralelní logika s tvrdým časováním.
+
+**📝 Vysvětlení**
+
 - **Pevná funkce (ASIC, HW blok v SoC):** funkce je **stabilní a standardní** (AES, CRC, video kodek, USB, NPU), **velké série** (náklady na návrh se rozpustí), požaduje se **minimální spotřeba, plocha a cena** na kus.
 - **FPGA:** **malé série**, prototypy, funkce se **mění nebo vyvíjí** (nové algoritmy, protokoly, aktualizace v poli), potřeba **vlastní paralelní logiky** nebo nestandardních rozhraní s tvrdým časováním (průmyslové sběrnice, zpracování obrazu), krátký time-to-market.
 
 ### 5. Akcelerátory a přístupy do paměti
+
+> **⚡ Rychlá odpověď**
+>
+> Přístup do paměti stojí řádově víc energie než MAC a její propustnost omezuje, kolik jednotek lze živit. Akcelerátor proto **maximalizuje znovupoužití dat** v lokálních bufferech.
+
+**📝 Vysvětlení**
 
 Výpočetní jednotky akcelerátoru jsou levné a lze jich mít mnoho. Energie a propustnost jsou ale dány hlavně **přísunem dat**: přístup do paměti (zvlášť DRAM) stojí řádově víc energie než operace MAC. Šířka pásma paměti omezuje, kolik jednotek lze reálně živit.
 
@@ -188,22 +296,48 @@ Efektivní akcelerátor proto **maximalizuje znovupoužití dat** (data reuse) v
 
 ### 1. Základní operace inference
 
+> **⚡ Rychlá odpověď**
+>
+> **MAC:** $y = \sum w_i x_i + b$ (násobení matic, konvoluce). Vhodná, protože jde o jedinou opakovanou operaci s předvídatelným tokem dat, masivně paralelní a s velkým znovupoužitím vah a aktivací.
+
+**📝 Vysvětlení**
+
 Inference neuronové sítě se redukuje na **MAC (multiply-accumulate)**: $y = \sum w_i x_i + b$, tedy násobení matic a vektorů (plně propojené vrstvy) a konvoluce (lze převést na násobení matic), plus jednoduché nelinearity (ReLU).
 
 Je to vhodné pro specializaci, protože jde o **jedinou opakovanou operaci** s **pravidelným a předvídatelným tokem dat** (žádné větvení), masivně paralelní (miliony nezávislých MAC) a s velkým **znovupoužitím vah i aktivací**. Lze ji tak realizovat polem jednoduchých MAC jednotek s lokální pamětí.
 
 ### 2. CPU a GPU pro inferenci na okraji
 
+> **⚡ Rychlá odpověď**
+>
+> - **CPU:** málo MAC jednotek a režie instrukcí na každou operaci.
+> - **GPU:** výkonné, ale desítky až stovky W, velké dávky a DRAM; pro jeden vzorek s nízkou latencí na baterii nevhodné.
+
+**📝 Vysvětlení**
+
 - **CPU:** málo paralelních MAC jednotek a velká režie instrukcí (fetch, decode) na každou operaci, takže je pomalé a energeticky neefektivní.
 - **GPU:** paralelní a výkonné, ale navržené pro velkou propustnost s **vysokou spotřebou** (desítky až stovky W), velkými dávkami (batch) a velkou pamětí (DRAM). Pro inferenci jednoho vzorku s nízkou latencí na baterii (edge, IoT) je to příliš drahé, velké a spotřebovává moc energie. Je také optimalizované na float a obecné shadery.
 
 ### 3. Systolické pole a weight-stationary
+
+> **⚡ Rychlá odpověď**
+>
+> **Systolické pole** je mřížka MAC buněk, které si data předávají sousedům, takže jednou načtená data se použijí mnohokrát. **Weight-stationary:** váhy zůstávají v buňkách a protékají jen aktivace, takže se váhy nečtou opakovaně z paměti.
+
+**📝 Vysvětlení**
 
 **Systolické pole** je 2D mřížka jednoduchých MAC buněk (PE). Data „pulzují“ rytmicky od souseda k sousedovi: každá buňka vezme vstup od souseda, provede MAC a předá data i dílčí součet dál. Data načtená jednou z paměti se tak **znovu použijí v mnoha buňkách** bez dalšího čtení z paměti. Propojení je jen lokální, což je ideální pro násobení matic (Google TPU).
 
 **Weight-stationary:** **váhy se nahrají do buněk jednou a zůstanou tam** (lokální registr) a jen aktivace protékají polem. Váhy (často největší objem dat) se nemusí opakovaně číst z paměti, takže je potřeba nejméně přístupů do drahé paměti a spotřeba energie je minimální.
 
 ### 4. Kvantizace na int8
+
+> **⚡ Rychlá odpověď**
+>
+> - **Získá:** 4× menší model i přenosy, menší a úspornější MAC jednotky, běh bez FPU.
+> - **Ztratí:** přesnost (typicky ~0,5–2 %) a dynamický rozsah; nutná kalibrace nebo QAT.
+
+**📝 Vysvětlení**
 
 **Získá:**
 - **4× menší model** (32 b float → 8 b) a méně paměti,
@@ -214,6 +348,12 @@ Je to vhodné pro specializaci, protože jde o **jedinou opakovanou operaci** s 
 **Ztratí:** **přesnost** (kvantizační chyba, typicky pokles o ~0,5–2 %, u některých sítí víc). Je potřeba **kalibrace** rozsahů (scale, zero-point) nebo trénink s ohledem na kvantizaci (QAT) a omezený dynamický rozsah (riziko saturace).
 
 ### 5. Proč je NPU řádově úspornější; role kvantizace
+
+> **⚡ Rychlá odpověď**
+>
+> NPU nemá režii instrukcí, počítá v masivně paralelním poli MAC a **minimalizuje pohyb dat** (10–100× efektivnější než CPU). Kvantizace zmenší přenosy, buffery i energii na operaci.
+
+**📝 Vysvětlení**
 
 NPU odstraňuje režii obecnosti (žádný fetch a decode na každou MAC), má **masivně paralelní pole MAC** a hlavně **minimalizuje pohyb dat**: lokální buffery, weight-stationary, dataflow, znovupoužití. Je tak 10–100× efektivnější než CPU.
 
@@ -226,6 +366,14 @@ NPU odstraňuje režii obecnosti (žádný fetch a decode na každou MAC), má *
 
 ### 1. Mapování úlohy na jednotky
 
+> **⚡ Rychlá odpověď**
+>
+> - Řízení, protokoly, OS → **CPU**. Filtrace, FFT, audio → **DSP**.
+> - Inference sítě → **NPU**. Obraz a grafika → **GPU** (ISP pro kameru).
+> - Rozhoduje charakter výpočtu, real-time požadavky a energie.
+
+**📝 Vysvětlení**
+
 Podle **charakteru výpočtu**: řídicí a sekvenční logika, paralelní data, pevná funkce, real-time požadavky, energie.
 - **Řízení, rozhodování, protokoly, OS → CPU** (Cortex-A pro Linux/UI, Cortex-M pro real-time řízení).
 - **Filtrace signálu, FFT, audio kodek → DSP** (MAC, nízká latence, deterministický stream).
@@ -236,11 +384,23 @@ Příklad (chytrá kamera): ISP upraví obraz, NPU detekuje objekty, CPU rozhodu
 
 ### 2. Pohyb dat jako úzké hrdlo
 
+> **⚡ Rychlá odpověď**
+>
+> Jednotky počítají rychle, ale data mezi nimi jdou přes **sdílenou paměť a propojení**: latence, omezená šířka pásma, energie DRAM a synchronizace. Pomáhají on-chip buffery, zero-copy a DMA.
+
+**📝 Vysvětlení**
+
 Každá jednotka je ve svém výpočtu velmi rychlá, ale data mezi nimi musí putovat přes **sdílenou paměť a propojení** (DRAM, sběrnice). Přenos stojí čas (latence, omezená šířka pásma), **energii** (přístup do DRAM je dražší než výpočet) a synchronizaci (kopie, koherence cache, předání vlastnictví).
 
 Jakmile je výpočetních jednotek dost, celkový výkon určuje, **jak rychle a úsporně lze data dopravit** mezi nimi. Proto se používají sdílené on-chip buffery, zero-copy, DMA a fúze kroků zpracování.
 
 ### 3. Programovací model „CPU jako dirigent“
+
+> **⚡ Rychlá odpověď**
+>
+> CPU nepočítá, ale **koordinuje**: připraví data a deskriptor, spustí akcelerátor, dělá jinou práci nebo spí a po přerušení převezme výsledek a spustí další krok.
+
+**📝 Vysvětlení**
 
 CPU nedělá těžké výpočty samo, ale **řídí a koordinuje** akcelerátory:
 1. připraví data a popis úlohy (deskriptor) v paměti,
@@ -251,6 +411,12 @@ CPU nedělá těžké výpočty samo, ale **řídí a koordinuje** akcelerátory
 Je to asynchronní řízení přes fronty, deskriptory a callbacky.
 
 ### 4. Izolace (MPU, TrustZone)
+
+> **⚡ Rychlá odpověď**
+>
+> Paměť sdílí části s různou důvěryhodností; bez izolace chyba nebo útok přepíše cizí data, ukradne klíče nebo ovládne zařízení. **MPU** omezí přístupy úlohy, **TrustZone** oddělí zabezpečený svět od nezabezpečeného.
+
+**📝 Vysvětlení**
 
 V heterogenním SoC sdílí paměť a periferie mnoho jader a akcelerátorů s různou úrovní důvěryhodnosti a kritičnosti (real-time řízení vs. síťový stack vs. aplikace třetích stran).
 

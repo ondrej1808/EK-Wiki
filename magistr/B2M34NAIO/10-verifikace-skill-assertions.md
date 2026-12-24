@@ -2,6 +2,14 @@
 
 *Zdroj: `001_CDN_SKILL_intro-1.pdf` s. 3–19; `008_BGR.pdf` s. 10–35; `009_Layout_CMs_OpAmp.pdf` s. 3–11, 40–54; řešení úkolu SKILL; `HW_09_-_OpAmp_Layout.pdf`; přednáška `02 Postup návrhu` s. 21–29. Assertions mají vlastní [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - **DRC**: jde to vyrobit? **LVS**: je to tentýž obvod? **PEX**: jaké R a C přidaly spoje?
+> - Pět pravidel DRC: width, space, enclosure, overlap, extension.
+> - Po extrakci se opakují simulace, hlídá se hlavně PM, GBW a offset.
+> - Tape-out = odevzdání GDSII. Test nejdřív na waferu, potom v pouzdře.
+> - SKILL je jazyk Cadence podobný Lispu, příkazy jdou do CIW.
+
 ## Fyzická verifikace
 
 | Kontrola | Otázka | Vstup | Typická chyba |

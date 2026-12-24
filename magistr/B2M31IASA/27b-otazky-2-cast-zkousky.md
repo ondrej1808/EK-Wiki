@@ -2,17 +2,26 @@
 
 Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_zkousky.txt`). Odpovědi jsou sestavené z přednášek, u každé je zdroj. Co v podkladech není, je označené. Pokračování: [otázky 1–20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27a-otazky-2-cast-zkousky.md).
 
+**Jak text používat:** rámeček ⚡ Rychlá odpověď je to, co napsat do testu (u kreslicích otázek i co nakreslit a popsat). Část 📝 Vysvětlení obsahuje schémata, odvození, příklady a na konci zdroj se stranou.
+
+**Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
+
 ## 21. Mikropříkonové obvody, silná a slabá inverze
 
 > **Znění:** Mikropříkonové obvody: motivace použití versus technologické a obvodové limity. Stručně vysvětlete pojmy silná a slabá inverze a inverzní faktor. Jak lze nastavit pracovní režim tranzistorů do oblasti silné a slabé inverze?
 
-**Motivace:** bateriová a přenosná zařízení, implantáty, hodinky, senzory s energií z okolí; menší ohřev a možnost velké integrace.
+> **⚡ Rychlá odpověď**
+>
+> - **Motivace:** baterie, implantáty, senzory. **Limity:** technologické ($U_{T0}$, svody, rozptyl), obvodové (šum: $P_{min} = 8kTf\cdot\frac SN$; malý proud = malé $g_m$ a pásmo).
+> - **Silná inverze** ($U_{GS}>U_{T0}$): drift, kvadratická závislost. **Slabá** ($U_{GS}<U_{T0}$): difuze, exponenciální závislost, $g_m = \frac{I_D}{nU_T}$.
+> - **Inverzní faktor:** $IC = \frac{I_D}{I_{lim}}$, $I_{lim} = 2nU_T^2\mu C_{ox}\frac WL$. Slabá < 0,1; střední 0,1–10; silná > 10.
+> - **Nastavení:** proudem a poměrem W/L. Slabá = velké W/L nebo malý proud, silná = malé W/L nebo velký proud.
 
-**Limity:**
+**📝 Vysvětlení**
 
-- **technologické:** prahové napětí $U_{T0}$ a minimální $U_{DD}$, svodové proudy, rozptyl parametrů, parazitní kapacity, velké odpory zabírají plochu,
-- **obvodové:** statický příkon $U_{DD}I$ analogu, dynamický příkon číslicových obvodů $P = fCU_{DD}^2$, šum. Teoretické minimum analogového příkonu na jeden pól je $P_{min} = 8kTf\cdot\frac SN$ (rozkmit přes celé napájení). Větší přesnost tedy vždy stojí příkon.
-- malý proud znamená malé $g_m$, malé pásmo a malou rychlost přeběhu.
+**Motivace:** bateriová a přenosná zařízení, implantáty, hodinky, senzory s energií z okolí; menší ohřev, velká integrace.
+
+**Limity technologické:** prahové napětí $U_{T0}$ a minimální $U_{DD}$, svodové proudy, rozptyl parametrů, parazitní kapacity, velká plocha odporů. **Obvodové:** statický příkon $U_{DD}I$, dynamický $P = fCU_{DD}^2$, šum: minimum analogového příkonu na jeden pól je $P_{min} = 8kTf\cdot\frac SN$, větší přesnost tedy vždy stojí příkon. Malý proud znamená malé $g_m$, pásmo a rychlost přeběhu.
 
 **Silná inverze** ($U_{GS}>U_{T0}$): vytvořený kanál, proud způsobuje **drift**, kvadratická závislost. V saturaci s $n = 1+C_d/C_{ox}$ (1,2–1,6), $\beta = \mu C_{ox}W/L$:
 
@@ -28,24 +37,11 @@ $$
 
 Saturace nastane už pro $U_{DS}\gtrsim$ 3 až 4 $U_T\approx100$ mV.
 
-**Inverzní faktor (koeficient inverze):**
+**Inverzní faktor (koeficient inverze):** $\boxed{IC = \dfrac{I_D}{I_{lim}}}$, $\ I_{lim} = 2nU_T^2\,\mu C_{ox}\dfrac WL$. Slabá inverze je pro $IC$ < 0,1, střední pro 0,1–10, silná pro $IC$ > 10.
 
-$$
-\boxed{IC = \frac{I_D}{I_{lim}}},\qquad I_{lim} = 2nU_T^2\,\mu C_{ox}\frac WL
-$$
+![](magistr/B2M31IASA/img/slaba_inverze.png)
 
-| IC | Režim |
-|---|---|
-| < 0,1 | slabá inverze |
-| 0,1–10 | střední |
-| > 10 | silná inverze |
-
-![Proud a účinnost transkonduktance](magistr/B2M31IASA/img/slaba_inverze.png)
-
-**Nastavení režimu:** při daném proudu rozhoduje **poměr W/L**.
-
-- **slabá:** velké W/L (např. 20/1 µm) nebo malý proud,
-- **silná:** malé W/L (dlouhý kanál, např. 1/20 µm) nebo velký proud.
+**Nastavení režimu:** při daném proudu rozhoduje **poměr W/L**. **Slabá:** velké W/L (např. 20/1 µm) nebo malý proud. **Silná:** malé W/L (dlouhý kanál, např. 1/20 µm) nebo velký proud.
 
 Předpětí se nastavuje **proudem** (zrcadlem), ne napětím: závislost na $U_{GS}$ je exponenciální a $U_{T0}$ má rozptyl. **Příklad:** $n$ = 1,3, $\mu C_{ox}$ = 200 µA/V², W/L = 10 → $I_{lim}$ = 3,5 µA. Proud 100 nA dá $IC$ = 0,03, tedy slabou inverzi.
 
@@ -55,20 +51,20 @@ Předpětí se nastavuje **proudem** (zrcadlem), ne napětím: závislost na $U_
 
 > **Znění:** Mikropříkonové obvody – diferenční pár a proudové zrcadlo ve slabé a silné inverzi. Uveďte u obou těchto základních obvodů výhody a nevýhody při jejich nastavení do obou jmenovaných režimů a vysvětlete, v kterém režimu je účelné každý z těchto bloků provozovat.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Diferenční pár → slabá inverze:** největší $g_m$ a zisk, nejmenší offset ($\approx\sigma_T$) a vstupní šum. Nevýhoda: malý lineární rozsah, velké tranzistory. V silné inverzi má větší rozsah a rychlost, ale i offset.
+> - **Proudové zrcadlo → silná inverze:** malá chyba proudu a šum. Nevýhoda: větší $U_{DS,sat}$. Ve slabé stačí 100 mV, ale chyba proudu je největší (5 mV → asi 15 %).
+> - **Proč:** $\frac{g_m}{I_D}$ je největší ve slabé inverzi. Zrcadlo: $\sigma\left(\frac{\Delta I}{I}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}$. Pár: $\sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}$.
+
+**📝 Vysvětlení**
+
 Oba bloky se skládají ze dvou „stejných“ tranzistorů. Rozhoduje, jak se projeví rozdíl prahových napětí ($\sigma_T$, 1–10 mV) a rozdíl $\beta$ ($\sigma_\beta$).
 
-![Diferenční páry](magistr/B2M31IASA/img/ota_par.svg)
-
-**Proudové zrcadlo** (stejné $U_{GS}$, zajímá nás chyba **proudu**):
+**Zrcadlo** má stejné $U_{GS}$, zajímá nás chyba **proudu**. **Pár** má stejný proud, zajímá nás chyba **napětí** (offset):
 
 $$
-\sigma\left(\frac{\Delta I_D}{I_D}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}
-$$
-
-**Diferenční pár** (stejný proud, zajímá nás chyba **napětí**, tj. offset):
-
-$$
-\sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}
+\sigma\left(\frac{\Delta I_D}{I_D}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2},\qquad \sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}
 $$
 
 Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v silné klesá. Proto má každý blok jiné optimum.
@@ -85,9 +81,7 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 - slabá: $I_{od} = I_0\tanh\dfrac{U_{id}}{2nU_T}$, rozsah pevný, jen desítky mV,
 - silná: $I_{od} = I_0\dfrac{U_{id}}{U_{DSsat}}\sqrt{2-\left(\dfrac{U_{id}}{U_{DSsat}}\right)^2}$ (přes $x = U_{id}/U_{DSsat}$), rozsah roste asi s $\sqrt{IC}$.
 
-> [!important] Závěr
->
-> **Diferenční pár → slabá inverze** (offset, šum, zisk). **Proudové zrcadlo → silná inverze** (přesnost proudu). Pár tedy dostane velké W/L, zrcadlo malé W/L s dlouhým kanálem.
+**Závěr:** **diferenční pár → slabá inverze** (offset, šum, zisk). **Proudové zrcadlo → silná inverze** (přesnost proudu). Pár tedy dostane velké W/L, zrcadlo malé W/L s dlouhým kanálem.
 
 *Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 15–18, `Weak-inversion_in_analog_design.pdf` s. 17. Číslo 15 % je přepočet pro $n$ = 1,3. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
@@ -95,9 +89,20 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 
 > **Znění:** Metodika návrhu OZ pro dosažené parametry. Načrtněte základní schéma Millerovského OZ a vysvětlete na kterých obvodových prvcích závisí šířka pásma BW, zesílení A0, rychlost přeběhu SR, šum a proudová spotřeba OZ.
 
-![Dvoustupňový OZ s Millerovou kompenzací](magistr/B2M31IASA/img/oz_miller.svg)
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** 1. stupeň = pár M1, M2 se zrcadlem M3, M4 a zdrojem $I_0$ (Mb1); 2. stupeň = M5 se společným sourcem a zátěží Mb2; $C_c$ mezi výstupem a hradlem M5, na výstupu $C_L$.
+>
+> - **BW:** $GBW = \frac{g_{m1}}{2\pi C_c}$ (pár, $C_c$); druhý pól $\frac{g_{m5}}{2\pi C_L}$ musí být výš.
+> - **$A_0$:** $\frac{g_{m1}}{g_{ds2}+g_{ds4}}\cdot\frac{g_{m5}}{g_{ds5}+g_{dsb2}}$ ($g_m$ a délky kanálů).
+> - **SR:** $\frac{I_0}{C_c}$. **Šum:** velké $g_{m1}$, malé $g_{m3}$, velká plocha pro 1/f.
+> - **Spotřeba:** $U_{DD}(I_{bias}+I_0+I_{b2})$, poměry W/L v Mb, Mb1, Mb2.
 
-**Stavba:** 1. stupeň = OTA (pár M1, M2 a zrcadlo M3, M4), 2. stupeň = M5 se společným sourcem a aktivní zátěží Mb2. $C_c$ je **Millerova kompenzace** mezi výstupem a vstupem 2. stupně. Zrcadlo Mb, Mb1, Mb2 nastavuje klidové proudy z $I_{bias}$.
+**📝 Vysvětlení**
+
+| Schéma | Popis |
+|---|---|
+| Zapojení: ![Dvoustupňový operační zesilovač s Millerovou kompenzací a zdroji klidových proudů](magistr/B2M31IASA/img/oz_miller.svg) | **1. stupeň** = OTA (pár M1, M2 a zrcadlo M3, M4), **2. stupeň** = M5 se společným sourcem a aktivní zátěží Mb2. $C_c$ je **Millerova kompenzace** mezi výstupem a vstupem 2. stupně. Zrcadlo Mb, Mb1, Mb2 nastavuje klidové proudy z $I_{bias}$. **Režimy:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum); M3, M4 a Mb silná inverze (přesné zrcadlo, malý šum, malá parazitní kapacita). **Kompenzace:** $C_c$ sníží první pól, druhý posune výš („pole splitting“) a vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi; odstraní ji odpor $1/g_{m5}$ v sérii s $C_c$. Stabilita: $f_2\ge$ asi 2 až 3 $GBW$. |
 
 | Parametr | Vztah | Rozhodující prvky |
 |---|---|---|
@@ -107,25 +112,29 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 | **šum** | $\overline{u_n^2}\approx\dfrac{8kT\gamma}{g_{m1}}\left(1+\dfrac{g_{m3}}{g_{m1}}\right)\Delta f$ | velké $g_{m1}$ (pár), malé $g_{m3}$ (zrcadlo); 1/f: velká plocha |
 | **spotřeba** | $P = U_{DD}(I_{bias}+I_0+I_{b2})$ | $I_{bias}$, poměry W/L v Mb, Mb1, Mb2 |
 
-**Režimy tranzistorů:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum); M3, M4 a Mb silná inverze (přesné zrcadlo, malý šum, malá parazitní kapacita).
-
-**Kompenzace:** $C_c$ sníží první pól a druhý posune výš („pole splitting“), zároveň vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi. Podmínka stability: $f_2\ge$ asi 2 až 3 $GBW$. Nulu odstraní odpor $1/g_{m5}$ v sérii s $C_c$.
-
 **Postup návrhu:** 1. vstupní rozsah → typ páru (NMOS pro vysoké, PMOS pro nízké souhlasné napětí). 2. $SR$, šum → $C_c$, $I_0$. 3. $GBW$ → $g_{m1}$ → W/L. 4. $C_L$ a stabilita → $g_{m5}$, proud 2. stupně. 5. $A_0$ → délky kanálů. 6. kontrola spotřeby a simulace.
 
 **Příklad:** $I_0$ = 1 µA, slabá inverze ($n$ = 1,3): $g_{m1} = \frac{0{,}5\,\mu\text A}{1{,}3\cdot25{,}85\,\text{mV}}$ = 14,9 µS. S $C_c$ = 2 pF je $GBW$ = 1,18 MHz a $SR$ = 0,5 V/µs. Ve slabé inverzi tedy $SR$ i $GBW$ určuje tentýž proud.
 
-> [!warning] Rozdíl proti snímku
->
-> Snímek 25 má u výstupního stupně „šířka pásma GBW ≈ $g_{m5}/C_L$“. To je poloha **druhého pólu**, tedy horní mez dosažitelného pásma. Vlastní GBW kompenzovaného zesilovače je $g_{m1}/C_c$ (doplněno, stejně jako přesný vztah pro šum a výstupní limit $SR$).
+**Pozor:** snímek 25 uvádí u výstupního stupně „GBW ≈ $g_{m5}/C_L$“, to je ale poloha **druhého pólu**.
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 19–26, `NavrhOTA.pdf`. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
+*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 19–26, `NavrhOTA.pdf`. GBW $= g_{m1}/C_c$, přesný vztah pro šum a výstupní limit $SR$ jsou doplněné. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
 ## 24. Band-gap: blokový diagram a teplotní kompenzace
 
 > **Znění:** Architektury mikropříkonových obvodů. Nakreslete blokový diagram a vysvětlete princip obvodu typu band-gap. Zapište zjednodušené vztahy pro jednotlivé složky výstupního napětí. Jaké jsou teplotní závislosti těchto složek a jak dochází k jejich kompenzaci?
 
-![Blokový diagram a teplotní závislosti](magistr/B2M31IASA/img/bandgap_blok.svg)
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** zdroj $U_{EB}$ a zdroj $\Delta U_{EB}$ násobený $K$ → součet → $U_{REF} = U_{EB}+K\,\Delta U_{EB}$.
+>
+> - $U_{EB} = U_T\ln\frac{I_C}{I_S}\approx0{,}65$ V, s teplotou **klesá** asi −2 mV/K (CTAT).
+> - $\Delta U_{EB} = \frac{kT}{q}\ln\frac{J_1}{J_2}$, s teplotou **roste** (PTAT); pro $J_1/J_2 = 10$ asi +0,2 mV/K.
+> - **Kompenzace:** $\frac{dU_{EB}}{dT}+K\frac kq\ln\frac{J_1}{J_2} = 0$ → $K\approx10$, $U_{REF}\approx1{,}25$ V, blízko napětí zakázaného pásu $U_{G0}$ = 1,205 V. Zbude mírné parabolické zakřivení.
+
+**📝 Vysvětlení**
+
+![](magistr/B2M31IASA/img/bandgap_blok.svg)
 
 **Princip:** sečtou se dvě napětí s **opačnou teplotní závislostí** tak, aby se závislosti vyrušily.
 
@@ -169,13 +178,21 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 
 > **Znění:** Architektury mikropříkonových obvodů. Načrtněte schéma jednoduchého obvodu typu band-gap, napište rovnici pro jeho výstupní napětí a vyjmenujte jeho reálné vlastnosti.
 
-![CMOS realizace band-gap](magistr/B2M31IASA/img/bandgap_cmos.svg)
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** z výstupu OZ dvě větve: $R_1$–T1 a $R_3$–$R_2$–T2 (větší plocha). T1, T2 jsou PNP s bází a kolektorem na zemi. Vstup + na emitor T1, vstup − mezi $R_3$ a $R_2$.
+>
+> $$
+> U_{REF} = U_{EB1}+\frac{R_3}{R_2}\Delta U_{EB}\approx1{,}25\ \text V,\qquad \Delta U_{EB} = U_T\ln\left(\frac{R_3}{R_1}\cdot\frac{A_2}{A_1}\right)
+> $$
+>
+> **Skutečné vlastnosti:** nutný startovací obvod (stabilní stav s nulovým proudem), možná nestabilita, teplotní závislost odporů, neideální tranzistory, zakřivení $U_{REF}(T)$, offset OZ zesílený asi $(1+R_3/R_2)$krát, konečné PSRR, šum.
 
-**Funkce:** OZ se zápornou zpětnou vazbou udržuje oba své vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát), T2 má větší plochu.
+**📝 Vysvětlení**
 
-1. Vstupy OZ: $U_{EB1} = I_{C2}R_2+U_{EB2}$
-2. Na $R_2$ je tedy $\Delta U_{EB} = U_{EB1}-U_{EB2}$ a proud $I_{C2} = \dfrac{\Delta U_{EB}}{R_2}$ (PTAT)
-3. Tentýž proud teče přes $R_3$, výstup je $U_{REF} = U_{EB1}+I_{C2}R_3$:
+| CMOS realizace | Funkce |
+|---|---|
+| Zapojení: ![Zapojení band-gap reference s operačním zesilovačem a dvěma tranzistory PNP](magistr/B2M31IASA/img/bandgap_cmos.svg) | OZ se zápornou zpětnou vazbou udržuje oba vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát), T2 má větší plochu. Vstupy OZ: $U_{EB1} = I_{C2}R_2+U_{EB2}$. Na $R_2$ je tedy $\Delta U_{EB} = U_{EB1}-U_{EB2}$ a proud $I_{C2} = \Delta U_{EB}/R_2$ (PTAT). Tentýž proud teče přes $R_3$, výstup je $U_{REF} = U_{EB1}+I_{C2}R_3$: |
 
 $$
 \boxed{U_{REF} = U_{EB1}+\frac{R_3}{R_2}\,\Delta U_{EB}},\qquad \Delta U_{EB} = U_T\ln\left(\frac{I_{C1}}{I_{C2}}\cdot\frac{A_2}{A_1}\right),\qquad \frac{I_{C1}}{I_{C2}} = \frac{R_3}{R_1}
@@ -201,7 +218,18 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 
 > **Znění:** Diskrétně pracující soustavy: vyjmenujte a stručně vysvětlete charakteristické vlastnosti a rozdíl oproti spojitě pracujícím obvodům. Jaké jsou možnosti a co potřebuji diskrétního zpracování analogových signálů?
 
-**Definice:** signál je **diskrétní v čase** (vzorky), ale **spojitý v amplitudě** (není kvantovaný). Leží tedy mezi spojitým analogem a číslicovými obvody. Příklady: obvody se spínanými kapacitory (SC) a proudy (SI), dříve N-cestné filtry a CCD.
+> **⚡ Rychlá odpověď**
+>
+> Signál je **diskrétní v čase, ale spojitý v amplitudě** (SC, SI obvody).
+>
+> - **Vlastnosti:** spínače řízené vícefázovými nepřekrývajícími se hodinami, paměť na kapacitách, vzorkovací teorém $f_c>2f_{max}$, popis diferencemi a $H(z)$, periodický přenos.
+> - **Rozdíl proti spojitým:** časové konstanty dané poměrem kapacit (nebo $W/L$) a hodinami → přesné (desetiny %) a laditelné. Navíc hrozí aliasing, průnik hodin, injekce náboje, šum $kT/C$; nižší kmitočty.
+> - **Potřebuji:** antialiasingový filtr → vzorkovač s pamětí → spínače, paměť a hodiny → vyhlazovací filtr.
+> - **Možnosti:** filtry, A/D a D/A, ΣΔ, třída D, spínané zdroje, nábojové pumpy.
+
+**📝 Vysvětlení**
+
+**Definice:** signál je **diskrétní v čase** (vzorky), ale **spojitý v amplitudě** (není kvantovaný). Příklady: obvody se spínanými kapacitory (SC) a proudy (SI), dříve N-cestné filtry a CCD.
 
 **Charakteristické vlastnosti:**
 
@@ -220,16 +248,13 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 | kmitočty | až GHz | užitečný signál asi řád pod nejvyšší hodinovou frekvencí |
 | navíc hrozí | – | aliasing, průnik hodin, injekce náboje, $kT/C$ |
 
-**Co přejímají:** od spojitých formu signálu, omezenou dynamiku, vliv šumu a parazitních prvků; od číslicových zpracování v taktech, přesnou opakovatelnost, univerzálnost a snadnou integraci.
+**Co přejímají:** od spojitých formu signálu, omezenou dynamiku a vliv šumu; od číslicových zpracování v taktech, opakovatelnost a snadnou integraci.
 
 **Co je potřeba k diskrétnímu zpracování:**
 
-![Řetězec diskrétního zpracování](magistr/B2M31IASA/img/disk_retez.svg)
+![](magistr/B2M31IASA/img/disk_retez.svg)
 
-1. **antialiasingový filtr** (spojitý), omezí pásmo pod $f_c/2$,
-2. **vzorkovač s pamětí**,
-3. spínače, paměťové prvky a **vícefázové hodiny**,
-4. **vyhlazovací filtr**, odstraní schodovitý průběh (činitel $\frac{\sin\pi fT}{\pi fT}$).
+**antialiasingový filtr** (spojitý, omezí pásmo pod $f_c/2$) → **vzorkovač s pamětí** → spínače, paměťové prvky a **vícefázové hodiny** → **vyhlazovací filtr** (odstraní schodovitý průběh, činitel $\frac{\sin\pi fT}{\pi fT}$).
 
 **Možnosti použití:** přesné laditelné filtry, převodníky A/D a D/A, modulátory ΣΔ, zesilovače třídy D, spínané zdroje a nábojové pumpy, čtení senzorů.
 
@@ -239,9 +264,20 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 
 > **Znění:** Uveďte princip soustav se spínanými kapacitory (SC) a podmínky jejich správné činnosti. Načrtněte obvodovou realizaci SC rezistoru a odvození vzorce pro jeho ekvivalentní odpor. Jaké významné vlastnosti SC obvodů?
 
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** spínač φ₁ od $U_1$, kondenzátor $C$ na zem, spínač φ₂ k $U_2$; pod tím nepřekrývající se hodiny.
+>
+> **Odvození:** za periodu se přenese $\Delta Q = C(U_1-U_2)$, $\bar I = \Delta Q/T_c$, proto $R_{ekv} = \dfrac{T_c}{C} = \dfrac{1}{f_cC}$ (1 pF, 100 kHz → 10 MΩ).
+>
+> - **Podmínky:** nepřekrývající se hodiny, $f_c\gg f_{sig}$, úplné nabití (5–10 $R_{on}C$), malé svody.
+> - **Vlastnosti:** $\tau = \frac{C_2}{C_1}\cdot\frac{1}{f_c}$ závisí jen na poměru kapacit (0,2 %) a hodinách → přesné, laditelné, bez odporů v CMOS. Nevýhody: aliasing, průnik hodin, injekce náboje, $kT/C$.
+
+**📝 Vysvětlení**
+
 **Princip:** kondenzátor přepínaný mezi dvěma uzly přenáší za každou periodu stejnou dávku náboje. Střední proud je pak úměrný napětí jako u odporu. Místo velkého odporu stačí malá kapacita a spínače MOS.
 
-![SC rezistor a hodiny](magistr/B2M31IASA/img/sc_odpor.svg)
+![](magistr/B2M31IASA/img/sc_odpor.svg)
 
 **Odvození:**
 
@@ -276,17 +312,29 @@ $$
 
 > **Znění:** Funkční bloky SC obvodů. Nakreslete schéma základního integrátoru SC a vysvětlete, proč může mít tento blok více přenosových funkcí.
 
-![Základní SC integrátor](magistr/B2M31IASA/img/sc_int_citlivy.svg)
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** $U_{in}$ – spínač φ₁ – uzel s $C_1$ na zem – spínač φ₂ – vstup − OZ; $C_2$ ve zpětné vazbě, vstup + na zemi.
+>
+> **Proč více přenosů:** perioda má dvě fáze a vstup i výstup lze vzorkovat v kterékoli z nich → čtyři přenosy $K^{ee}$, $K^{eo}$, $K^{oe}$, $K^{oo}$ (e = φ₁, o = φ₂):
+>
+> $$
+> K^{ee} = -\frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}},\qquad K^{eo} = -\frac{C_1}{C_2}\frac{z^{-1/2}}{1-z^{-1}},\qquad K^{oe} = K^{oo} = 0
+> $$
+>
+> Liší se jen zpožděním. Další přenosy (neinvertující, bez zpoždění) dá jiné zapojení spínačů.
 
-**Funkce:** φ₁: $C_1$ se nabije na $U_{in}$. φ₂: náboj přejde do virtuální země, tedy do $C_2$:
+**📝 Vysvětlení**
 
-$$
-C_2\left(U_o[n]-U_o[n-1]\right) = -C_1U_{in}[n-1]
-$$
+| Základní SC integrátor | Funkce |
+|---|---|
+| Zapojení: ![Základní SC integrátor: spínač φ₁, kondenzátor C1, spínač φ₂, OZ a C2](magistr/B2M31IASA/img/sc_int_citlivy.svg) | φ₁: $C_1$ se nabije na $U_{in}$. φ₂: náboj přejde do virtuální země, tedy do $C_2$: $C_2\left(U_o[n]-U_o[n-1]\right) = -C_1U_{in}[n-1]$. Zapojení je citlivé na parazitní kapacitu uzlu s $C_1$, ta se k $C_1$ přičítá. |
 
 **Proč více přenosových funkcí:** perioda má dvě fáze a každou lze brát jako samostatný vzorkovaný signál: **sudé** (S, *even* e, zde φ₁) a **liché** vzorky (L, *odd* o, zde φ₂). Vstup i výstup lze sledovat v kterékoli fázi, a tak existují **čtyři přenosy** $K^{ee}$, $K^{eo}$, $K^{oe}$, $K^{oo}$.
 
 ![Časový průběh výstupu](magistr/B2M31IASA/img/sc_prubeh.svg)
+
+### Přenosové funkce
 
 | Vstup → výstup | Přenos | Proč |
 |---|---|---|
@@ -296,20 +344,28 @@ $$
 
 Je-li na vstupu vzorkovač s pamětí (hodnota se nemění celou periodu), přenosy se podle toho sečtou. Pro $z\approx1+pT_c$ se všechny blíží ideálnímu $-\dfrac{f_cC_1}{pC_2}$, liší se jen zpožděním (fází). To rozhoduje ve smyčkách filtrů.
 
-**Další přenosy jiným zapojením spínačů** (stejné dva kondenzátory, necitlivé na parazitní kapacity):
+**Další přenosy** dá jiné zapojení spínačů se stejnými dvěma kondenzátory:
 
-![Integrátory necitlivé na parazitní kapacity](magistr/B2M31IASA/img/sc_int_necitlivy.svg)
-
-- neinvertující se zpožděním: $+\dfrac{C_1}{C_2}\dfrac{z^{-1}}{1-z^{-1}}$ (dopředná diference, FD; čtený o půl taktu dřív LDI),
-- invertující bez zpoždění: $-\dfrac{C_1}{C_2}\dfrac{1}{1-z^{-1}}$ (zpětná diference, BD).
-
-Základní zapojení je citlivé na parazitní kapacitu uzlu s $C_1$, ta se k $C_1$ přičítá.
+| Integrátory necitlivé na parazitní kapacity | Přenosy |
+|---|---|
+| Zapojení: ![Neinvertující zpožďující a invertující nezpožďující SC integrátor](magistr/B2M31IASA/img/sc_int_necitlivy.svg) | **Neinvertující se zpožděním:** $+\dfrac{C_1}{C_2}\dfrac{z^{-1}}{1-z^{-1}}$ (dopředná diference, FD; čtený o půl taktu dřív LDI). **Invertující bez zpoždění:** $-\dfrac{C_1}{C_2}\dfrac{1}{1-z^{-1}}$ (zpětná diference, BD). |
 
 *Zdroj:* `scsi.pdf` s. 11–16, 32, `SC-prehled.pdf` s. 7–15, `s-z.pdf` s. 5–8. V `scsi.pdf` s. 32 chybí u $K^{eo}$ znaménko minus, `s-z.pdf` s. 5 ho má správně. Kapitola: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md).
 
 ## 29. Základní SI buňka
 
 > **Znění:** Obvody se spínanými proudy (SI). Nakreslete schéma a časový diagram základní SI buňky a vysvětlete princip její funkce. Stručně vysvětlete motivaci a technologické pozadí vzniku obvodů se spínanými proudy.
+
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** M1 s $C_{gs}$, zdroj $J$ do drainu, spínač φ₁ na vstupu a mezi drainem a hradlem, spínač φ₂ na výstupu. **Časový diagram:** φ₁ a φ₂ protifázové, $u_{GS}$ se ustálí ve φ₁ a ve φ₂ drží, $i_o$ teče ve φ₂.
+>
+> - **φ₁ (zápis):** M1 je dioda, vede $J+i_{in}$, na $C_{gs}$ se uloží $u_{GS}$.
+> - **φ₂ (čtení):** hradlo odpojené, M1 dál vede $J+i_{in}$, takže $i_o = -i_{in}$, $H(z) = -z^{-1/2}$.
+>
+> **Motivace:** SC potřebují lineární kondenzátory a OZ, které běžná digitální CMOS nemá. SI stačí tranzistory, malé napájení a plocha. Cena: menší přesnost a větší šum.
+
+**📝 Vysvětlení**
 
 ![Paměťová buňka a časový diagram](magistr/B2M31IASA/img/si_bunka_cas.svg)
 
@@ -337,7 +393,19 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$. **Výhoda proti vzorkovanému z
 
 > **Znění:** Reálné vlastnosti SI obvodů – vyjmenujte a stručně vysvětlete hlavní zdroje chyb. Demonstrujte na zapojení základní paměťové buňky. Jakými principiálními způsoby lze tyto chyby kompenzovat?
 
-Schéma základní buňky je v [otázce 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Chyby vznikají takto:
+> **⚡ Rychlá odpověď**
+>
+> **Zdroje chyb** (buňka M1, $C_{gs}$, spínače φ₁, φ₂):
+> - konečný poměr vodivostí $\varepsilon\approx-g_{out}/g_{in}$,
+> - neúplné ustálení $\varepsilon = e^{-t/\tau}$, $\tau = C_{gs}/g_m$,
+> - injekce náboje a průnik hodin při vypnutí spínače: $\Delta u_{GS} = q/C_{gs}$, chyba $g_m\Delta u_{GS}$,
+> - časování hodin, šum a svod.
+>
+> **Kompenzace:** kaskody a zesilovač GGA ve smyčce (vodivosti); dummy spínač a větší kapacita (injekce); chybová zpětná vazba; vícenásobné vzorkování S²I, S³I; diferenční zapojení; nepřekrývající se hodiny.
+
+**📝 Vysvětlení**
+
+Schéma buňky: [otázka 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Chyby vznikají takto:
 
 | Chyba | Kde v buňce | Vztah nebo projev |
 |---|---|---|
@@ -347,16 +415,13 @@ Schéma základní buňky je v [otázce 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA
 | **časování** | překryv nebo mezera mezi φ₁ a φ₂ | ztráta náboje, proudové špičky; hradlový spínač se musí vypnout dřív než vstupní |
 | **šum a svod** | tepelný šum M1 a $J$ se navzorkuje na $C_{gs}$; svod spínače | omezená dynamika a doba paměti |
 
-![Injekce náboje při vypnutí spínače](magistr/B2M31IASA/img/injekce_naboje.svg)
+| Injekce náboje při vypnutí spínače | Principiální způsoby kompenzace |
+|---|---|
+| Zapojení: ![Náboj kanálu se při vypnutí spínače rozdělí na obě strany a část zůstane na C](magistr/B2M31IASA/img/injekce_naboje.svg) | **1. Vodivosti:** kaskoda a regulovaná kaskoda (zmenší $g_{out}$), zesilovač se společným hradlem **GGA** ve smyčce (zmenší $r_{in}$, drží stálé napětí drainu). **2. Spínač:** malý, poloviční **dummy** spínač s opačnými hodinami, větší paměťová kapacita, spínání při stálém napětí (chyba je pak konstantní). **3. Chybová zpětná vazba** (error feedback): chyba se změří a odečte; přesné, ale pomalé (asi 50 µs). |
 
-**Principiální způsoby kompenzace:**
-
-1. **Úprava vodivostí:** kaskoda a regulovaná kaskoda (zmenší $g_{out}$), zesilovač se společným hradlem **GGA** ve smyčce (zmenší $r_{in}$ a drží stálé napětí drainu).
-2. **Úprava spínače:** malý spínač, poloviční **dummy** spínač s opačnými hodinami, větší paměťová kapacita, spínání při stálém napětí (chyba je pak jen konstantní).
-3. **Chybová zpětná vazba** (error feedback): chyba se změří a odečte; přesné, ale pomalé (asi 50 µs).
 4. **Vícenásobné vzorkování** S²I, S³I: hrubá paměť a jemná paměť, která uloží chybu hrubé. Dvojitá buňka: dvě komplementární buňky za sebou mají chyby opačné polarity.
 5. **Diferenční zapojení:** souhlasné chyby (injekce, napájení) se odečtou.
-6. Časování: nepřekrývající se hodiny se zpožděnou hranou.
+6. **Časování:** nepřekrývající se hodiny se zpožděnou hranou.
 
 **Kompromis:** větší $C_{gs}$ zmenší injekci i šum, ale zpomalí ustálení. Dosažené chyby pokročilých buněk jsou asi 50–200 ppm.
 
@@ -366,7 +431,19 @@ Schéma základní buňky je v [otázce 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA
 
 > **Znění:** Pokročilá obvodová řešení paměťových buněk SI s kompenzací chyb – načrtněte zjednodušené zapojení S3I buňky a vysvětlete princip její činnosti. Které neideální vlastnosti jsou zde kompenzovány?
 
-![Zapojení a časování buňky S³I](magistr/B2M31IASA/img/s3i.svg)
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** mezi $U_{DD}$ a zemí v sérii P (jemná paměť) a N (hrubá paměť), každý s kapacitou u hradla; společný uzel A se vstupem (φ₁) a výstupem (φ₂); zesilovač GGA z uzlu A na hradlo N ($\varphi_{1a}$).
+>
+> 1. **$\varphi_{1a}$:** N uloží $i_{in}$, P je zdroj klidového proudu.
+> 2. **$\varphi_{1b}$:** N po vypnutí drží $i_{in}+i_{err}$, P (dioda) uloží rozdíl $i_{err}$.
+> 3. **φ₂:** $i_{out} = (i_{in}+i_{err})-i_{err} = i_{in}$.
+>
+> **Kompenzuje:** injekci náboje, konečný vstupní odpor (GGA drží uzel A na stálém napětí, tím i vliv $g_{ds}$ a $C_{dg}$), zčásti neúplné ustálení; verze s kaskodami i výstupní odpor.
+
+**📝 Vysvětlení**
+
+![](magistr/B2M31IASA/img/s3i.svg)
 
 **Prvky:** N = **hrubá paměť** (coarse, NMOS), P = **jemná paměť** (fine, PMOS), dvě paměťové kapacity C, zesilovač **GGA** (zesilovač se společným hradlem) mezi uzlem A a hradlem N. Zápisová fáze φ₁ se dělí na $\varphi_{1a}$ a $\varphi_{1b}$.
 
@@ -381,12 +458,7 @@ $$
 
 Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým, skoro stálým proudem $i_{err}$. Zbylá chyba je proto malá a téměř nezávislá na signálu (chyba druhého řádu).
 
-**Co se kompenzuje:**
-
-- **injekce náboje** hrubé paměti (odečtením),
-- **konečný vstupní odpor**: smyčka s GGA zmenší $r_{in}$ asi $A_{GGA}$krát a drží stálé napětí uzlu A, zmenší tedy i chybu od $g_{ds}$ a $C_{dg}$,
-- zčásti neúplné ustálení hrubé fáze (zbytek se zapíše do jemné),
-- ve verzi **S³I-GGA-casc** i konečný **výstupní odpor** (kaskody).
+**Co se kompenzuje:** **injekce náboje** hrubé paměti (odečtením); **konečný vstupní odpor** (smyčka s GGA zmenší $r_{in}$ asi $A_{GGA}$krát a drží stálé napětí uzlu A, zmenší tedy i chybu od $g_{ds}$ a $C_{dg}$); zčásti neúplné ustálení hrubé fáze (zbytek se zapíše do jemné); ve verzi **S³I-GGA-casc** i konečný **výstupní odpor** (kaskody).
 
 **Cena:** složitější hodiny, dva tranzistory a zesilovač, kratší čas na každý krok. **Dosaženo:** 0,5 µs na cyklus, rozsah 1–600 µA, chyba 120 ppm (simulace); měřením 50 ppm při 1,25 kHz a 200 ppm při 40 kHz.
 
@@ -396,11 +468,25 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 
 > **Znění:** Nábojové pumpy. Uveďte základní princip činnosti. Vyberte si jedno obvodové řešení jednoduché pumpy (diskrétní či integrované), schematicky jej načrtněte a zhodnoťte možnosti využití.
 
+> **⚡ Rychlá odpověď**
+>
+> **Princip:** kondenzátor se v jedné fázi nabije ze zdroje, ve druhé se jeho spodní elektroda zvedne o rozkmit hodin a horní předá náboj na vyšší napětí. Stačí kondenzátory a spínače, bez cívky.
+>
+> **Nakresli zdvojovač:** φ₁ nabije $C_1$ mezi $U_{in}$ a zemí, φ₂ připojí spodek $C_1$ na $U_{in}$ a vršek na $C_L$:
+>
+> $$
+> U_o = 2U_{in}-\frac{I_o}{fC_1},\qquad R_o = \frac{1}{fC_1}
+> $$
+>
+> **Zhodnocení:** + malé, integrovatelné, málo ruší; − jen malé proudy, zvlnění, napětí klesá se zátěží. **Použití:** programování EPROM a flash, buzení spínačů při nízkém $U_{DD}$, záporné předpětí.
+
+**📝 Vysvětlení**
+
 **Princip:** měnič napětí jen z kondenzátorů a spínačů (bez cívky). V první fázi se kondenzátor nabije ze zdroje. Ve druhé se jeho spodní elektroda zvedne o rozkmit hodin; protože se napětí na kondenzátoru nemůže změnit skokem, horní elektroda vystoupí nad napájení a předá náboj dál. Spínače (diody, MOS) dovolí tok náboje jen jedním směrem.
 
 **Vybrané zapojení: zdvojovač napětí**
 
-![Zdvojovač napětí](magistr/B2M31IASA/img/np_zdvojovac.svg)
+![](magistr/B2M31IASA/img/np_zdvojovac.svg)
 
 1. φ₁: $C_1$ se nabije na $U_{in}$.
 2. φ₂: spodní elektroda se připojí na $U_{in}$, horní má $2U_{in}$ a nabíjí $C_L$.
@@ -429,24 +515,28 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 
 > **Znění:** Dicksonova nábojová pumpa. Nakreslete zjednodušené schéma její mikroelektronické realizace s diodami a s tranzistory jakožto spínacími elementy.
 
-**S diodami:**
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** řetězec diod $D_1$–$D_{N+1}$ od $U_{in}$ k $U_o$, z každého vnitřního uzlu kondenzátor $C$ střídavě na φ₁ a φ₂ (protifáze), na výstupu $C_{out}$. **S tranzistory:** místo diod NMOS s hradlem spojeným s drainem.
+>
+> $$
+> U_o = U_{in}-U_D+N(\Delta U-U_D),\qquad \Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)}
+> $$
+>
+> S tranzistory je místo $U_D$ prahové $U_{Tn}$, které s napětím roste (substrátový jev), proto přírůstek dalších stupňů klesá. Podmínka funkce: $\Delta U-U_{Tn}>0$.
 
-![Dicksonova pumpa s diodami](magistr/B2M31IASA/img/np_dickson.svg)
+**📝 Vysvětlení**
 
-**S tranzistory MOS v diodovém zapojení:**
+![](magistr/B2M31IASA/img/np_dickson.svg)
 
-![Dicksonova pumpa s tranzistory NMOS](magistr/B2M31IASA/img/np_dickson_mos.svg)
+![](magistr/B2M31IASA/img/np_dickson_mos.svg)
 
 **Činnost:** φ₁ a φ₂ jsou protifázové. Při φ₁ = 1 se uzly s lichým číslem zvednou o $\Delta U$ a předají náboj doprava; při φ₂ = 1 sudé uzly. Zpětnému toku brání dioda. Kondenzátory jsou zapojené **paralelně k hodinám** (každý přímo na sběrnici), proto na rozdíl od Cockcroftova–Waltonova násobiče nevadí parazitní kapacity a počet stupňů může být velký.
 
-Přírůstek napětí v uzlu (s parazitní kapacitou $C_s$ a odběrem $I_o$):
+Přírůstek napětí v uzlu (parazitní kapacita $C_s$, odběr $I_o$) a výstupní napětí:
 
 $$
-\Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)}
-$$
-
-$$
-\boxed{U_o = U_{in}-U_D+N\left(U_\phi\frac{C}{C+C_s}-U_D-\frac{I_o}{f(C+C_s)}\right)}
+\Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)},\qquad \boxed{U_o = U_{in}-U_D+N(\Delta U-U_D)}
 $$
 
 Pro tranzistory se místo $U_D$ píše **$U_{Tn}$**. Výstupní odpor $R_o = \dfrac{N}{f(C+C_s)}$, zvlnění $\dfrac{I_o}{fC_{out}}$.
@@ -455,13 +545,9 @@ Pro tranzistory se místo $U_D$ píše **$U_{Tn}$**. Výstupní odpor $R_o = \df
 
 **Podmínka funkce:** přírůstek na stupeň $G_V = \Delta U-U_{Tn}>0$.
 
-| | Diody | NMOS v diodovém zapojení |
-|---|---|---|
-| úbytek | $U_D\approx0{,}7$ V, stálý | $U_{Tn}$, **roste** s napětím (substrátový jev) |
-| technologie | v CMOS chybí plovoucí diody (parazitní cesta do substrátu) | běžná CMOS |
-| použití | diskrétní, HV procesy | integrované pumpy |
+**Porovnání:** dioda má stálý úbytek $U_D\approx0{,}7$ V, ale v CMOS chybí plovoucí diody (parazitní cesta do substrátu), proto se používá diskrétně a ve vysokonapěťových procesech. NMOS v diodovém zapojení je běžná CMOS (integrované pumpy), jeho úbytek $U_{Tn}$ však **roste** s napětím (substrátový jev).
 
-U tranzistorové verze přírůstek dalších stupňů klesá a při nízkém napájení pumpa přestane fungovat. **Náprava:** pumpa s přídavnými spínači CTS (řízenými vyšším napětím dalšího stupně), $G_V = \Delta U$ bez ztráty prahu, nebo čtyřfázová pumpa.
+Přírůstek dalších stupňů proto klesá a při nízkém napájení pumpa přestane fungovat. **Náprava:** pumpa s přídavnými spínači CTS (řízenými vyšším napětím dalšího stupně), $G_V = \Delta U$ bez ztráty prahu, nebo čtyřfázová pumpa.
 
 *Zdroj:* `Charge_pumps.PDF` s. 2–4 (obr. 3–8). Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
 
@@ -469,15 +555,21 @@ U tranzistorové verze přírůstek dalších stupňů klesá a při nízkém na
 
 > **Znění:** Dvoufázová versus čtyřfázová nábojová pumpa. Charakterizujte a porovnejte jejich vlastnosti a dosahované parametry.
 
-**Dvoufázová:** Dicksonova pumpa, dvoje protifázové hodiny, přenosový prvek je dioda (nebo tranzistor v diodovém zapojení). Schéma v otázce 33.
+> **⚡ Rychlá odpověď**
+>
+> - **Dvoufázová (Dickson):** dioda nebo MOS jako dioda, dvoje protifázové hodiny. Jednoduchá, ale na každém stupni ztratí $U_D$ ($U_{Tn}$): naprázdno $(N+1)(U_{DD}-U_D)$. Nevhodná pro nízké napájení.
+> - **Čtyřfázová:** hlavní NMOS $M_{big}$ plně otevře pomocný obvod $M_{small}$, $C_{small}$ (bootstrap) → bez ztráty prahu, naprázdno ≈ $(N+1)U_{DD}$. Větší účinnost, méně stupňů, vhodná pro nízké napájení. Cena: 4 hodiny s přesným pořadím hran, větší složitost.
+> - **Příklad** 3,3 V, $N$ = 4: 13,0 V proti 16,5 V.
+
+**📝 Vysvětlení**
+
+**Dvoufázová:** Dicksonova pumpa, dvoje protifázové hodiny, přenosový prvek je dioda (nebo tranzistor v diodovém zapojení).
 
 **Čtyřfázová:** přenosový prvek je **tranzistor NMOS plně otevřený** pomocným obvodem (bootstrap).
 
-![Stupeň čtyřfázové pumpy a časování](magistr/B2M31IASA/img/np_4faze.svg)
+![](magistr/B2M31IASA/img/np_4faze.svg)
 
-- $M_{big}$ hlavní spínač, $C_{big}$ hlavní kondenzátor (hodiny $\Phi_{big}$),
-- $M_{small}$ a $C_{small}$ pomocný spínač a kondenzátor hradla (hodiny $\Phi_{small}$),
-- diody: ochrana proti zpětnému toku na vstupu a počáteční nabití uzlů.
+$M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$), $M_{small}$ a $C_{small}$ pomocný spínač a kondenzátor hradla (hodiny $\Phi_{small}$). Diody chrání proti zpětnému toku na vstupu a zajistí počáteční nabití.
 
 **Fáze 1, přednabití** ($\Phi^{lichá}$ = 0, $\Phi^{sudá}$ = 1): uzel B je vysoko, otevře $M_{small}$. Ten vyrovná napětí hradla a uzlu A (≈ $U_{DD}$), $M_{big}$ je zavřený.
 
@@ -489,11 +581,9 @@ U tranzistorové verze přírůstek dalších stupňů klesá a při nízkém na
 | ztráta na stupeň | $U_D$ nebo $U_{Tn}$ | jen malý $\Delta U_{drop}$ (odpor spínače) |
 | výstup naprázdno ($C_s$ = 0) | $(N+1)(U_{DD}-U_D)$ | ≈ $(N+1)U_{DD}$ |
 | příklad 3,3 V, $N$ = 4 | 13,0 V | 16,5 V |
-| nízké napájení | nevhodná ($\Delta U$ se blíží $U_{Tn}$) | vhodná |
-| účinnost, počet stupňů | nižší, víc stupňů | vyšší, méně stupňů |
+| nízké napájení, účinnost | nevhodná ($\Delta U$ se blíží $U_{Tn}$), nižší, víc stupňů | vhodná, vyšší, méně stupňů |
 | hodiny | 2 protifázové, jednoduché | 4 s přesným pořadím hran |
 | složitost, plocha | malá | na stupeň navíc $M_{small}$, $C_{small}$ a budiče |
-| další | vysokonapěťové diody | vysokonapěťové tranzistory NMOS |
 
 **Návrhové kompromisy u obou:** kmitočet hodin × ztráty v parazitních kapacitách, výstupní napětí × proud, doba náběhu × plocha kondenzátorů.
 
@@ -503,40 +593,36 @@ U tranzistorové verze přírůstek dalších stupňů klesá a při nízkém na
 
 > **Znění:** Nepřevzorkující převodníky D/A a A/D. Jaké znáte typy a blokové struktury? Vyberte si jeden nepřevzorkující D/A nebo A/D převodník a diskutujte možnosti jeho obvodového řešení a implementace.
 
+> **⚡ Rychlá odpověď**
+>
+> **Nepřevzorkující** = Nyquistovy, $f_s$ jen o málo větší než $2f_{max}$, každý vzorek se převádí samostatně.
+>
+> - **D/A:** váhové odpory, R–2R, W–2W, rezistorový řetězec, přerozdělení náboje, spínané proudové zdroje.
+> - **A/D:** flash (nejrychlejší, $2^n-1$ komparátorů), pipeline, SAR, algoritmický, dvojí integrace (pomalý, přesný).
+> - **SAR. Nakresli:** vzorkovač → komparátor → logika SAR → DAC → zpět na komparátor. Zkouší bity od MSB, hotovo za $n$ taktů.
+> - **Řešení:** rozhoduje DAC: R–2R (malá plocha, statický odběr), W–2W (jen tranzistory), **kapacitní** (téměř nulový statický příkon, sám vzorkuje; cena je plocha).
+
+**📝 Vysvětlení**
+
 **Nepřevzorkující** (Nyquistovy) převodníky pracují s $f_s$ jen o málo větším než $2f_{max}$; každý vzorek se převede samostatně. Opakem jsou převzorkující ΣΔ.
 
-| D/A | Struktura |
-|---|---|
-| s váhovými odpory, žebřík **R–2R**, **W–2W** | binární váhy proudů nebo napětí |
-| rezistorový řetězec | $2^n$ odporů a přepínač, monotónní |
-| **s přerozdělením náboje** | binárně vážené kondenzátory |
-| spínané proudové zdroje | nejrychlejší, horní bity teploměrově |
+**D/A:** váhové odpory, žebřík **R–2R** a **W–2W** (binární váhy proudů nebo napětí); rezistorový řetězec ($2^n$ odporů a přepínač, monotónní); **přerozdělení náboje** (binárně vážené kondenzátory); spínané proudové zdroje (nejrychlejší, horní bity teploměrově).
 
 | A/D | Struktura | Bity | Rychlost |
 |---|---|---|---|
 | **paralelní (flash)** | $2^n-1$ komparátorů a dekodér | 6–8 | největší |
 | **zřetězený (pipeline)** | řada stupňů S/H, malý ADC, DAC, zesílení zbytku | 8–16 | velká, ale zpoždění |
-| **postupná aproximace (SAR)** | komparátor, DAC, logika | 8–18 | střední, $n$ taktů |
+| **SAR** (postupná aproximace) | komparátor, DAC, logika | 8–18 | střední, $n$ taktů |
 | **algoritmický (cyklický)** | jeden stupeň ×2 použitý $n$krát | 8–12 | střední až malá |
 | **s dvojí integrací** | integrátor, komparátor, čítač | 12–20 | malá |
 
-**Vybraný převodník: postupná aproximace**
+| Vybraný převodník: SAR | Činnost |
+|---|---|
+| Zapojení: ![Blokové schéma převodníku s postupnou aproximací: vzorkovač, komparátor, logika, DAC](magistr/B2M31IASA/img/adc_sar.svg) | Vzorkovač drží $U_{in}$. Logika zkouší bity od MSB: nastaví bit na 1, DAC vytvoří $U_{DAC}$, komparátor porovná. Je-li $U_{in}<U_{DAC}$, bit se vrátí na 0. Po $n$ krocích je výsledek hotov. |
 
-![Blokové schéma SAR](magistr/B2M31IASA/img/adc_sar.svg)
+**Možnosti obvodového řešení** (rozhoduje hlavně DAC): **R–2R:** malá plocha, dvě hodnoty odporů; statický odběr, spínače v sérii s 2R. **W–2W:** jen tranzistory, trimování, jednoduchost; větší spotřeba, komparátor musí být přesný v celém rozsahu. **Kapacitní:** téměř nulový statický příkon, sám vzorkuje (netřeba S/H), kompenzace offsetu komparátoru; plocha, potřeba plovoucích kapacit.
 
-Vzorkovač drží $U_{in}$. Logika zkouší bity od MSB: nastaví bit na 1, DAC vytvoří $U_{DAC}$, komparátor porovná. Je-li $U_{in}<U_{DAC}$, bit se vrátí na 0. Po $n$ krocích je výsledek hotov.
-
-**Možnosti obvodového řešení** (rozhoduje hlavně DAC):
-
-| DAC v SAR | Výhody | Nevýhody |
-|---|---|---|
-| **R–2R** | malá plocha, dvě hodnoty odporů | statický odběr, spínače v sérii s 2R |
-| **W–2W** | jen tranzistory, trimování, jednoduchost | větší spotřeba, komparátor musí být přesný v celém rozsahu |
-| **kapacitní** | téměř nulový statický příkon, sám vzorkuje (netřeba S/H), kompenzace offsetu komparátoru | plocha kondenzátorů, potřeba plovoucích kapacit |
-
-- **komparátor:** předzesilovač a klopný obvod (latch), nulování offsetu; rozlišení lepší než ½ LSB,
-- **logika:** posuvný a výsledkový registr, malá plocha, s technologií se zmenšuje,
-- **vzorkovač:** šum $kT/C$ a jitter omezují rozlišení.
+**Další bloky:** **komparátor** = předzesilovač a klopný obvod, nulování offsetu, rozlišení lepší než ½ LSB; **logika** = posuvný a výsledkový registr, malá plocha; **vzorkovač**: šum $kT/C$ a jitter omezují rozlišení.
 
 Proto je kapacitní SAR dnes nejběžnější úsporný převodník pro 8–14 bitů a jednotky MS/s.
 
@@ -546,9 +632,19 @@ Proto je kapacitní SAR dnes nejběžnější úsporný převodník pro 8–14 b
 
 > **Znění:** Převodníky D/A v mikroelektronické realizaci: Načrtněte žebříčkový R-2R (nebo W-2W) převodník v proudovém a napěťovem módu.
 
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli R–2R:** podélně odpory $R$, příčně $2R$ s přepínači, na konci zakončení $2R$.
+>
+> - **Proudový mód:** $U_{ref}$ na začátek žebříku, proud se v každém uzlu půlí, přepínače ho vedou do virtuální země OZ nebo do země: $I_o = \frac{U_{ref}}{R}\cdot\frac{D}{2^n}$, $U_o = -R_FI_o$. Proudy se při přepínání nemění → rychlý.
+> - **Napěťový mód:** vstup a výstup prohozené, přepínače připojují $2R$ na $U_{ref}$ nebo zem, výstup je uzel u MSB (sledovač): $U_o = U_{ref}\frac{D}{2^n}$, $R_{out} = R$.
+> - **W–2W:** $R$ → tranzistor $2W/L$, $2R$ → tranzistor $W/L$, proudy $I_{ref}$, $I_{ref}/2$, $I_{ref}/4$, …
+
+**📝 Vysvětlení**
+
 **Proudový mód:**
 
-![R–2R v proudovém módu](magistr/B2M31IASA/img/dac_r2r.svg)
+![](magistr/B2M31IASA/img/dac_r2r.svg)
 
 Vidět z kteréhokoli uzlu dál je vždy odpor $2R$, paralelně s příčným $2R$, proud se tedy v každém uzlu **dělí na polovinu**. Přepínače vedou proud větve buď do virtuální země, nebo do země, proto se proudy při přepínání nemění:
 
@@ -556,15 +652,11 @@ $$
 I_k = \frac{U_{ref}}{R}\cdot\frac{2^k}{2^n},\qquad \boxed{I_o = \frac{U_{ref}}{R}\cdot\frac{D}{2^n},\quad U_o = -R_FI_o}
 $$
 
-**Napěťový mód** (prohozený vstup a výstup):
+### Napěťový mód R–2R a žebřík W–2W
 
-![R–2R v napěťovém módu](magistr/B2M31IASA/img/dac_r2r_u.svg)
-
-Přepínače připojují větve $2R$ na $U_{ref}$ nebo na zem. Podle Théveninovy věty každý uzel napětí od nižších bitů půlí:
-
-$$
-\boxed{U_o = U_{ref}\frac{D}{2^n}},\qquad R_{out} = R\ \text{(nezávisí na kódu)}
-$$
+| Schéma | Prohozený vstup a výstup |
+|---|---|
+| Zapojení: ![R–2R v napěťovém módu, větve 2R přepínané mezi referencí a zemí, na výstupu sledovač](magistr/B2M31IASA/img/dac_r2r_u.svg) | Přepínače připojují větve $2R$ na $U_{ref}$ nebo na zem. Podle Théveninovy věty každý uzel napětí od nižších bitů půlí: $\boxed{U_o = U_{ref}\dfrac{D}{2^n}}$, $R_{out} = R$ (nezávisí na kódu) |
 
 | | Proudový mód | Napěťový mód |
 |---|---|---|
@@ -576,7 +668,7 @@ Kritický přechod pro oba je 011…1 → 100…0 (chyba MSB větší než 1 LSB
 
 **W–2W (proudový mód v CMOS):**
 
-![Žebřík W–2W](magistr/B2M31IASA/img/dac_w2w.svg)
+![](magistr/B2M31IASA/img/dac_w2w.svg)
 
 - Odpor $R$ nahradí tranzistor $2W/L$, odpor $2R$ tranzistor $W/L$ (při stejném $U_{GS}$ se proud dělí v poměru $W/L$; platí i pro nelineární tranzistory).
 - Velikost proudů nastaví zrcadlo s $I_{ref}$: větve $I_{ref}$, $I_{ref}/2$, $I_{ref}/4$, … Poslední větev je zakončení.
@@ -590,7 +682,17 @@ Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výs
 
 > **Znění:** D/A převodník SC s přerozdělováním náboje. Načrtněte zjednodušené schéma a vysvětlete princip. Jaké jsou jeho reálné vlastnosti?
 
-![Kapacitní D/A převodník](magistr/B2M31IASA/img/dac_sc.svg)
+> **⚡ Rychlá odpověď**
+>
+> **Nakresli:** kondenzátory $C_U, 2C_U,\ldots,2^{n-1}C_U$ a zakončovací $C_U$ se společnou horní elektrodou (výstup a spínač reset na zem); spodní elektrody přepínané na $U_{ref}$ nebo zem.
+>
+> **Princip:** po resetu horní uzel plave a jeho náboj se zachová. Připojením spodních elektrod na $U_{ref}$ se náboj přerozdělí (kapacitní dělič): $U_o = U_{ref}\dfrac{D}{2^n}$.
+>
+> **Skutečné vlastnosti:** přesnost podle souběhu kapacit (asi 0,1 %, 10 bitů), plocha roste s $2^n$, parazitní kapacita horního uzlu = chyba zisku, injekce náboje = offset, šum $kT/C$, svod, nutný oddělovací stupeň. Výhoda: téměř nulový statický příkon, funguje i jako vzorkovač.
+
+**📝 Vysvětlení**
+
+![](magistr/B2M31IASA/img/dac_sc.svg)
 
 **Zapojení:** binárně vážené kondenzátory $C_U, 2C_U,\ldots,2^{n-1}C_U$ a jeden zakončovací $C_U$. Horní elektrody jsou společné (výstup), spodní se přepínají na $U_{ref}$ nebo zem. Celkem $C_{tot} = 2^nC_U$.
 
@@ -609,7 +711,7 @@ $$
 
 - **souběh kapacit** určuje DNL a INL; jednotkové kondenzátory ve společném těžišti, přesnost asi 0,1 % → 10 bitů bez kalibrace,
 - **plocha** roste jako $2^n$ (řešení: rozdělené pole s vazebním kondenzátorem),
-- **parazitní kapacita horního uzlu** $C_p$: $U_o = U_{ref}\frac{D}{2^n}\cdot\frac{C_{tot}}{C_{tot}+C_p}$, tedy jen chyba zisku; v SAR nevadí, protože se rozhoduje podle znaménka. Kapacita spodních elektrod nevadí, budí ji zdroje.
+- **parazitní kapacita horního uzlu** $C_p$: $U_o = U_{ref}\frac{D}{2^n}\cdot\frac{C_{tot}}{C_{tot}+C_p}$, tedy jen chyba zisku; v SAR nevadí, protože se rozhoduje podle znaménka.
 - **injekce náboje** resetovacího spínače: offset,
 - šum $kT/C_{tot}$ omezuje $C_U$ zdola,
 - **svod**: hodnota se drží jen omezenou dobu → nejnižší kmitočet,
@@ -622,47 +724,54 @@ $$
 
 > **Znění:** Převodníky A/D v mikroelektronické realizaci: Napište jejich stručný přehled a nejpoužívanější typy, se zaměřením na aproximační a algoritmické převodníky.
 
+> **⚡ Rychlá odpověď**
+>
+> **Přehled:** flash (1 takt, 6–8 bitů), pipeline (rychlý, zpoždění), **SAR** ($n$ taktů, 8–18 bitů), **algoritmický** ($n$ taktů, 8–12 bitů), dvojí integrace (pomalý, přesný), sigma-delta (16–24 bitů).
+>
+> - **SAR:** stálý vzorek se porovnává s postupně upravovaným napětím z DAC (binární vyhledávání od MSB). Přesnost určuje DAC, v CMOS nejčastěji kapacitní.
+> - **Algoritmický:** reference je stálá, mění se signál: $x_{i+1} = 2x_i-b_iU_{ref}$, $b_i = 1$ pro $2x_i\ge U_{ref}$. Jeden stupeň v kruhu = nejmenší plocha, přesnost určuje násobení ×2. **RSD** (1,5 bitu) dovolí chybu komparátoru do $\pm U_{ref}/4$.
+
+**📝 Vysvětlení**
+
 | Typ | Doba převodu | Bity | Klady a zápory |
 |---|---|---|---|
-| paralelní (flash) | 1 takt | 6–8 | nejrychlejší; $2^n-1$ komparátorů, plocha a příkon |
-| zřetězený (pipeline) | 1 vzorek na takt, zpoždění $n$ | 8–16 | rychlý; přesné zesilovače ×2 |
-| **postupná aproximace (SAR)** | $n$ taktů | 8–18 | malý příkon, jeden komparátor |
-| **algoritmický (cyklický)** | $n$ taktů | 8–12 | nejmenší plocha; přesnost násobení ×2 |
+| flash (paralelní) | 1 takt | 6–8 | nejrychlejší; $2^n-1$ komparátorů |
+| pipeline (zřetězený) | 1 takt, zpoždění $n$ | 8–16 | rychlý; přesné zesilovače ×2 |
+| **SAR** (aproximační) | $n$ taktů | 8–18 | malý příkon, jeden komparátor |
+| **algoritmický** | $n$ taktů | 8–12 | nejmenší plocha; nutné přesné ×2 |
 | s dvojí integrací | až $2^{n+1}$ taktů | 12–20 | přesný, pomalý, potlačí 50 Hz |
-| sigma-delta (převzorkující) | mnoho taktů | 16–24 | největší rozlišení, malé pásmo |
+| sigma-delta | mnoho taktů | 16–24 | převzorkující; malé pásmo |
 
-**Aproximační (SAR)**
+| Aproximační (SAR) | Činnost |
+|---|---|
+| Zapojení: ![Převodník s postupnou aproximací: vzorkovač, komparátor, logika a DAC](magistr/B2M31IASA/img/adc_sar.svg) | Porovnává **stálý vzorek** s postupně upravovaným napětím z DAC, tedy binární vyhledávání od MSB (½ rozsahu, další bit ¼…). Přesnost určuje **DAC**, v CMOS nejčastěji kapacitní (otázka 37). Příklad: 4 bity, $U_{ref}$ = 5 V, $U_{in}$ = 2,7 V → prahy 2,5 ✓; 3,75 ✗; 3,125 ✗; 2,81 ✗ → **1000**. |
 
-![Převodník s postupnou aproximací](magistr/B2M31IASA/img/adc_sar.svg)
+| Algoritmický (cyklický), jeden stupeň | Činnost |
+|---|---|
+| Zapojení: ![Jeden stupeň algoritmického převodníku: vzorkovač, 1b ADC, 1b DAC, rozdíl, násobení](magistr/B2M31IASA/img/adc_pipeline.svg) | Reference zůstává **stálá** a mění se **signál**: zbytek se násobí dvěma a případně se odečte reference (bity od MSB): $x_{i+1} = 2x_i-b_i\,U_{ref}$, $\ b_i = 1$ pro $2x_i\ge U_{ref}$. Jeden stupeň v kruhu → malá plocha; tytéž stupně za sebou → pipeline. Omezení: chyba násobení ×2, offset komparátoru, nahromadění chyb. |
 
-Porovnává **stálý vzorek** s postupně upravovaným napětím z DAC, tedy binární vyhledávání: MSB = ½ rozsahu, další bit ¼… Přesnost určuje **DAC**. Příklad: 4 bity, $U_{ref}$ = 5 V, $U_{in}$ = 2,7 V → prahy 2,5 ✓; 3,75 ✗; 3,125 ✗; 2,81 ✗ → **1000**. V CMOS nejčastěji s kapacitním DAC (otázka 37).
-
-**Algoritmické (cyklické)**
-
-![Jeden stupeň: rozhodnutí a zbytek](magistr/B2M31IASA/img/adc_pipeline.svg)
-
-Reference zůstává **stálá** a mění se **signál**: zbytek se násobí dvěma a případně se odečte reference (bity od MSB):
-
-$$
-x_{i+1} = 2x_i-b_i\,U_{ref},\qquad b_i = 1\ \text{pro}\ 2x_i\ge U_{ref}
-$$
-
-- jeden stupeň v kruhu → malá plocha; tytéž stupně za sebou → pipeline,
-- omezení: chyba násobení ×2, offset komparátoru, nahromadění chyb,
 - **RSD** (redundantní, 1,5 bitu): dva prahy $\pm U_{ref}/4$ a číslice −1, 0, +1. Zbytek $x_{i+1} = 2x_i-D_iU_{ref}$ zůstane v rozsahu i při chybě komparátoru do $\pm U_{ref}/4$, stačí tedy jednoduché komparátory,
 - realizace: SC (dva takty na bit, poměr kapacit 1:1) nebo SI (otázka 39).
 
-| | SAR | Algoritmický |
-|---|---|---|
-| mění se | reference (DAC) | signál (zbytek) |
-| hlavní zdroj chyb | souběh DAC | přesnost ×2 a odečtení |
-| plocha | pole $2^nC_U$ | téměř nezávisí na $n$ |
+**Porovnání:** SAR mění referenci (DAC), chyby dělá souběh DAC a plocha je $2^nC_U$. Algoritmický mění signál, chyby dělá násobení ×2 a odečtení, plocha téměř nezávisí na $n$.
 
 *Zdroj:* `ADC_DAC_souhrnna2026_v01.pdf` s. 28–36, `ADCvPNGv5_school.pdf` s. 9–28. Typické hodnoty bitů jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 39. Násobicí algoritmus a jeho realizace v SI
 
 > **Znění:** Vysvětlete násobící algoritmus A/D převodu. Nakreslete schematický náčrt implementace tohoto algoritmu technikou SI (jednoduché schéma a příslušný časový diagram). Jakým způsobem jsou realizovány jednotlivé algoritmické operace?
+
+> **⚡ Rychlá odpověď**
+>
+> **Algoritmus** (od MSB): vzorek zdvojnásob a porovnej s referencí. Je-li větší, bit = 1 a referenci odečti, jinak bit = 0. Zbytek jde do dalšího cyklu: $i_{k+1} = 2i_k-b_kI_{ref}$.
+>
+> **Realizace v SI. Nakresli:** společný uzel, na něm buňky N1, N2 (NMOS) a PN1 (PMOS), zdroj $I_{ref}$ se spínačem a komparátor.
+> - **násobení 2:** fáze 1 a 2 uloží tentýž proud do N1 a N2, ve fázi 3 se sečtou do PN1,
+> - **porovnání:** fáze 4, znaménko $2i-I_{ref}$ určí bit,
+> - **odečtení:** spojení proudů v uzlu, spínač $I_{ref}$ řídí bit,
+> - **paměť:** PN1 drží $2i$ do dalšího cyklu.
+
+**📝 Vysvětlení**
 
 **Algoritmus** (1 bit na cyklus, od MSB):
 
@@ -676,7 +785,7 @@ $$
 
 **Proč funguje:** násobení dvěma posune binární číslo o jedno místo doleva, porovnání zjistí bit, který „přetekl“.
 
-**Realizace technikou spínaných proudů:**
+### Realizace technikou spínaných proudů
 
 ![Schéma a časový diagram cyklického převodníku SI](magistr/B2M31IASA/img/si_adc.svg)
 
@@ -704,26 +813,25 @@ $$
 
 > **Znění:** Parametry a testování A/D převodníků. Vyjmenujte základní chybové parametry a uveďte jejich stručné definice (zejména INL a DNL).
 
+> **⚡ Rychlá odpověď**
+>
+> - **DNL:** odchylka **šířky kódu** od 1 LSB, $DNL(c) = \frac{U(c+1)-U(c)}{U_{LSB}}-1$. $DNL = -1$ = chybějící kód.
+> - **INL:** odchylka **kódové hrany** od ideální přímky, $INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}} = \sum_{k<c}DNL(k)$.
+> - **Offset** (posun první hrany), **chyba zisku** (sklon přímky), monotónnost, kvantizační chyba $\pm\frac12$ LSB.
+> - **Dynamické:** SNR (ideálně $6{,}02n+1{,}76$ dB), SNDR, $ENOB = \frac{SNDR-1{,}76}{6{,}02}$, SFDR, THD, jitter.
+> - **Testování:** histogramová metoda (otevřená smyčka), servosmyčka (uzavřená smyčka), FFT.
+
+**📝 Vysvětlení**
+
 **Kódová hrana** $U(c)$ je vstupní napětí, při kterém jsou kódy $c-1$ a $c$ stejně pravděpodobné. $U_{LSB} = U_{FSR}/2^n$.
 
-![INL a DNL na převodní charakteristice](magistr/B2M31IASA/img/adc_inl.svg)
+| INL a DNL na převodní charakteristice | Statické parametry |
+|---|---|
+| Graf: ![Převodní charakteristika převodníku s vyznačenou chybou DNL a INL v LSB](magistr/B2M31IASA/img/adc_inl.svg) | **DNL** (diferenciální nelinearita) = odchylka šířky kódu od 1 LSB: $\boxed{DNL(c) = \dfrac{U(c+1)-U(c)-U_{LSB}}{U_{LSB}}}$ **INL** (integrální nelinearita) = odchylka kódové hrany od ideální přímky (koncovými body nebo nejmenšími čtverci): $\boxed{INL(c) = \dfrac{U(c)-U_{id}(c)}{U_{LSB}} = \displaystyle\sum_{k<c}DNL(k)}$ |
 
-**Statické parametry:**
+**Další statické parametry:**
 
-- **DNL** (diferenciální nelinearita): odchylka šířky kódu od 1 LSB,
-
-$$
-\boxed{DNL(c) = \frac{U(c+1)-U(c)-U_{LSB}}{U_{LSB}}}
-$$
-
-- **INL** (integrální nelinearita): odchylka kódové hrany od ideální přímky (koncovými body nebo nejmenšími čtverci),
-
-$$
-\boxed{INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}} = \sum_{k<c}DNL(k)}
-$$
-
-- **offset**: posun první hrany, **chyba zisku**: odchylka sklonu přímky; oba se dají zkalibrovat,
-- **chybějící kód**: $DNL = -1$ LSB (kód se nikdy neobjeví),
+- **offset**: posun první hrany, **chyba zisku**: odchylka sklonu přímky; oba se dají zkalibrovat, **chybějící kód**: $DNL = -1$ LSB,
 - **monotónnost**: kód s rostoucím vstupem neklesá,
 - **kvantizační chyba**: $\pm\frac12$ LSB, efektivně $U_{LSB}/\sqrt{12}$ (i u ideálního převodníku).
 
@@ -732,16 +840,14 @@ $$
 **Dynamické parametry** (sinus na vstupu, FFT):
 
 - **SNR**: signál k šumu, ideálně $6{,}02n+1{,}76$ dB; **SNDR (SINAD)**: signál k šumu a zkreslení,
-- **ENOB** $= \dfrac{SNDR-1{,}76}{6{,}02}$: efektivní počet bitů,
+- **ENOB** $= \frac{SNDR-1{,}76}{6{,}02}$: efektivní počet bitů,
 - **SFDR**: odstup od největší rušivé složky, **THD**: harmonické zkreslení,
 - **aperturní jitter** $t_j$: $SNR_j = -20\log(2\pi f_{in}t_j)$,
-- dále rychlost převodu, zpoždění, příkon.
 
 **Testování** (vždy se hledají kódové hrany):
 
 - **otevřená smyčka**: počítání a vážení kódů, **histogramová metoda** (rychlá, i dynamické chyby),
-- **uzavřená smyčka**: **servosmyčka** (přesná poloha hrany, statické chyby),
-- FFT analýza pro dynamické parametry.
+- **uzavřená smyčka**: **servosmyčka** (přesná poloha hrany, statické chyby), FFT analýza pro dynamické parametry.
 
 *Zdroj:* `ADCextraction_present_cz_rev2.pdf` s. 4–7, `ADCvPNGv5_school.pdf` s. 4–6, 32–33, `31OTE_-_Sigma_Delta_ADC3u2.pdf` s. 2 (ENOB). Vztah pro jitter a THD jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
@@ -749,20 +855,27 @@ $$
 
 > **Znění:** Metody testování A/D převodníků. Nakreslete blokové schéma servosmyčkové a histogramové metody. Jak fungují a jaké jsou jejich vlastnosti a využití?
 
+> **⚡ Rychlá odpověď**
+>
+> - **Servosmyčka. Nakresli kruh:** integrátor → ADC → číslicový komparátor s kódem $C_{REG}$ → 1bitový DAC → integrátor; na vstupu ADC voltmetr. Vstup se ustálí **kolem kódové hrany** a voltmetr ji změří. Přesná, statické chyby, pomalá pro mnoho bitů; laboratoř a simulace.
+> - **Histogram. Nakresli řetězec:** generátor (sinus, trojúhelník) → filtr → ADC → histogram → výpočet. Širší kód zachytí víc vzorků: $DNL(c) = \frac{h(c)}{h_{ref}(c)}-1$, $INL(c) = \sum_{k<c}DNL(k)$. Rychlý, i dynamické chyby, ale velký soubor dat, čistý signál a neodhalí nemonotónnost; výrobní testování.
+
+**📝 Vysvětlení**
+
 **Servosmyčka (uzavřená smyčka, IEEE 1241)**
 
-![Servosmyčka](magistr/B2M31IASA/img/adc_servo.svg)
+![](magistr/B2M31IASA/img/adc_servo.svg)
 
 1. Do registru se zapíše hledaný kód $C_{REG}$.
 2. Číslicový komparátor porovná výstup převodníku: pro $C_{ADC}\ge C_{REG}$ je výsledek 0 a integrátor klesá, jinak 1 a integrátor roste.
 3. Smyčka se ustálí tak, že vstup **kmitá kolem kódové hrany** $C_{REG}$ (50 % kódů nad, 50 % pod).
-4. Voltmetr změří průměr na výstupu integrátoru = napětí hrany. Opakuje se pro další kódy a z hran se spočítá DNL a INL.
+4. Voltmetr změří průměr na výstupu integrátoru = napětí hrany. Z hran všech kódů se spočítá DNL a INL.
 
-Krok integrátoru určuje kompromis mezi rozlišením a dobou ustálení. **Vylepšená verze:** diskrétní integrátor s proměnným krokem a řídicí logikou, počáteční hodnota z kalibračního DAC, detekce chybějících kódů. Krok se s každou iterací zmenšuje, rozlišení po $N$ krocích je $\varepsilon^{N-1}$ LSB. Pro 1 mLSB stačí asi 18 kroků ($\varepsilon = 2/3$) místo 1000 při rovnoměrném kroku.
+**Vylepšená verze:** diskrétní integrátor s proměnným krokem a řídicí logikou, počáteční hodnota z kalibračního DAC, detekce chybějících kódů. Krok se s každou iterací zmenšuje, rozlišení po $N$ krocích je $\varepsilon^{N-1}$ LSB. Pro 1 mLSB stačí asi 18 kroků ($\varepsilon = 2/3$) místo 1000.
 
-**Histogramová metoda (otevřená smyčka)**
+### Histogramová metoda (otevřená smyčka)
 
-![Histogramová metoda](magistr/B2M31IASA/img/adc_histogram.svg)
+![](magistr/B2M31IASA/img/adc_histogram.svg)
 
 1. Generátor (a filtr) dodá čistý signál známého průběhu, který mírně přesahuje rozsah.
 2. Zaznamená se velký počet vzorků a spočítá četnost $h(c)$ každého kódu.
@@ -772,12 +885,10 @@ $$
 \boxed{DNL(c) = \frac{h(c)}{h_{ref}(c)}-1,\qquad INL(c) = \sum_{k<c}DNL(k)}
 $$
 
-Širší kód zachytí víc vzorků, proto je četnost úměrná šířce kódu. Chybějící kód má $h = 0$.
+Širší kód zachytí víc vzorků. Chybějící kód má $h = 0$.
 
 | | Servosmyčka | Histogram |
 |---|---|---|
-| smyčka | uzavřená | otevřená |
-| výsledek | přímo napětí hrany | nepřímo z četností |
 | zachytí | **statické** chyby | statické i **dynamické** (při skutečném $f_{in}$) |
 | data | málo převodů na hranu, ale pro každý kód zvlášť | **velký soubor** (při rozlišení 0,01 LSB asi 100 vzorků na kód) |
 | nároky | přesný voltmetr, stabilní smyčka | velmi čistý zdroj signálu, nesoudělné $f_{in}$ a $f_s$ |

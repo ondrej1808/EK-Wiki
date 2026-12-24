@@ -38,7 +38,7 @@
 <text x="189" y="101" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">2</tspan></text>
 <polyline points="192.0,108.0 192.0,132.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="192.0,138.0 195.9,128.8 188.1,128.8" fill="#1f5fbf"/>
-<text x="130" y="250" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">vstup I</tspan><tspan dy="3.6" font-size="9.6">1</tspan><tspan dy="-3.6"> → pomocné U</tspan><tspan dy="3.6" font-size="9.6">BE</tspan><tspan dy="-3.6"> → výstup I</tspan><tspan dy="3.6" font-size="9.6">2</tspan></text>
+<text x="130" y="250" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">vstup I</tspan><tspan dy="3.6" font-size="9.6">1</tspan><tspan dy="-3.6"> → pomocné U</tspan><tspan dy="3.6" font-size="9.6">BE</tspan><tspan dy="-3.6"> → výstup I</tspan><tspan dy="3.6" font-size="9.6">2</tspan></text>
 <text x="130" y="270" text-anchor="middle" fill="#1f5fbf" font-size="13"><tspan dy="0.0">dominantní veličina: PROUD</tspan></text>
 <polyline points="469.0,45.0 491.0,45.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="480" y="38" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">+U</tspan><tspan dy="3.6" font-size="9.6">CC</tspan></text>
@@ -72,5 +72,5 @@
 <polyline points="389.0,243.0 411.0,243.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
 <polyline points="393.0,248.0 407.0,248.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="397.0,253.0 403.0,253.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
-<text x="480" y="275" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">vstup U</tspan><tspan dy="3.6" font-size="9.6">BE</tspan><tspan dy="-3.6"> → pomocný I</tspan><tspan dy="3.6" font-size="9.6">C</tspan><tspan dy="-3.6"> → výstup U</tspan><tspan dy="3.6" font-size="9.6">2</tspan><tspan dy="-3.6"> = U</tspan><tspan dy="3.6" font-size="9.6">CC</tspan><tspan dy="-3.6"> − R I</tspan><tspan dy="3.6" font-size="9.6">C</tspan></text>
+<text x="480" y="275" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">vstup U</tspan><tspan dy="3.6" font-size="9.6">BE</tspan><tspan dy="-3.6"> → pomocný I</tspan><tspan dy="3.6" font-size="9.6">C</tspan><tspan dy="-3.6"> → výstup U</tspan><tspan dy="3.6" font-size="9.6">2</tspan><tspan dy="-3.6"> = U</tspan><tspan dy="3.6" font-size="9.6">CC</tspan><tspan dy="-3.6"> − R I</tspan><tspan dy="3.6" font-size="9.6">C</tspan></text>
 <text x="480" y="295" text-anchor="middle" fill="#c0392b" font-size="13"><tspan dy="0.0">dominantní veličina: NAPĚTÍ</tspan></text></svg>

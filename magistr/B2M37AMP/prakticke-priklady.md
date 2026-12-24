@@ -35,6 +35,15 @@ Při 2 V jsou časy zhruba 5× delší (273: $t_{su}$ = 60 ns). Pro 3,3 V datov�
 
 **Zadání:** k mikroprocesoru připoj 8bitovou výstupní a 8bitovou vstupní bránu, napiš čtení a zápis.
 
+> **⚡ Rychlá odpověď**
+>
+> 1. **Zapojení:** PA0–PA7 společně na D0–D7 obvodu 273 a O0–O7 obvodu 374; řídicí piny CP 273, CP 374 a `/OE` 374; `/MR` na VCC.
+> 2. **Klid:** `/OE` = 1, CP 273 = 1, CP 374 = 0, sběrnice jako vstup.
+> 3. **Zápis:** `/OE` = 1 → CP 273 = 0 → sběrnice výstup → data → CP 273 = 1 (náběžná hrana).
+> 4. **Čtení:** sběrnice **vstup** → pulz CP 374 → `/OE` = 0 → počkat → číst `IDR` → `/OE` = 1.
+
+**📝 Vysvětlení**
+
 ![Zapojení výstupní brány 74HC273 a vstupní brány 74HC374 na společné sběrnici D0–D7](magistr/B2M37AMP/img/pr1-74273-74374.svg)
 
 | MCU | Pin | Kam | Klid | Funkce |
@@ -46,6 +55,8 @@ Při 2 V jsou časy zhruba 5× delší (273: $t_{su}$ = 60 ns). Pro 3,3 V datov�
 | – | – | `/MR` 74273 (1) na VCC | – | reset nepoužit |
 
 **Proč právě takhle:** 273 nemá třístavový výstup, proto se hodí jen jako výstupní brána. 374 má `/OE`, takže se smí připojit na sběrnici. Osm vodičů se tak použije dvakrát a stačí tři řídicí piny.
+
+### Příklad 1: časování a pseudokód
 
 ![Časování zápisu do 74273 a čtení ze 74374](magistr/B2M37AMP/img/pr1-casovani.svg)
 
@@ -74,6 +85,8 @@ read():
     return temp
 ```
 
+### Příklad 1: chyby a obměna
+
 > [!warning] Kde se ztrácejí body
 >
 > - Chybí **přepnutí směru** PA[7..0] mezi zápisem a čtením (ve vzorovém řešení označeno vykřičníkem).
@@ -94,7 +107,19 @@ read():
 
 **Zadání:** tři displeje HDSP-7401 na multiplexované sběrnici `DA[7..0]` řadiče FSMC, báze `0x6000 0000`, rozsah `0x00–0xFF`. Displej musí jít celý zhasnout a rozsvítit beze změny dat. Obvody a hradla libovolné.
 
+> **⚡ Rychlá odpověď**
+>
+> 1. **Adresa:** U4 (latch) ji zachytí signálem `ALE`.
+> 2. **Výběr displeje:** tři hradla NOR, $LE_i = \overline{\overline{CE} + \overline{WE} + A_{i-1}}$ → adresy `0x6000 0006`, `0x6000 0005`, `0x6000 0003`.
+> 3. **Data:** latche U1–U3 drží segmenty, společná anoda svítí při 0.
+> 4. **Zhasnutí:** společné `/OE` z PA0 (1 = zhasnuto), data zůstanou.
+> 5. **Program:** PA0 = 1 → zapsat `KOD[]` na tři adresy → PA0 = 0.
+
+**📝 Vysvětlení**
+
 ![Tři statické sedmisegmentovky na multiplexované sběrnici FSMC s adresním latchem a třemi hradly NOR](magistr/B2M37AMP/img/pr2-fsmc-7segment.svg)
+
+### Příklad 2: princip a adresy
 
 **Myšlenka ve třech krocích**
 
@@ -113,6 +138,8 @@ read():
 Bity A3–A7 se nedekódují, proto se adresy v celém rozsahu opakují (zrcadlí).
 
 ![Časování zápisu číslice 1 na LED1 přes FSMC](magistr/B2M37AMP/img/pr2-casovani.svg)
+
+### Příklad 2: kódy číslic a pseudokód
 
 **Kódy číslic.** HDSP-7401 má **společnou anodu**, segment svítí při **0**. Pořadí bitů: bit 0 = A, 1 = B, 2 = C, 3 = D, 4 = E, 5 = F, 6 = G, 7 = DP.
 
@@ -142,6 +169,8 @@ rozsvit(): PA0 = 0
 
 **Kontrola polarit:** `/CE`, `/WE`, `/OE` jsou aktivní v nule, `ALE` a `LE` v jedničce. `ALE` proto jde do U4 přímo, `/WE` se musí invertovat, což udělá NOR. `MEM_OE` se nezapojuje, z displeje se nečte.
 
+### Příklad 2: jiné řešení a proud segmentů
+
 > [!note] Druhé správné řešení: dekodér 74138
 >
 > A0–A2 z U4 do vstupů dekodéru, `/CE` na `/G2A`, `/WE` na `/G2B`, G1 = VCC. Výstupy jsou aktivní v 0, `LE` latche je aktivní v 1, proto za každý výstup patří invertor. Adresy pak vyjdou 0, 1, 2 a vejde se až 8 displejů. Varianta s NOR je levnější a umí zapsat všechny displeje naráz, ale spotřebuje jeden adresový bit na displej (nejvýš 8).
@@ -156,6 +185,15 @@ rozsvit(): PA0 = 0
 
 **Zadání:** dynamický displej 8×8, funkce `zobraz(data, col)` pro jeden sloupec a `main`, který nakreslí čtvereček.
 
+> **⚡ Rychlá odpověď**
+>
+> 1. **Zapojení:** PA0–PA7 na data 373 (řádky), PA0–PA2 i na adresu 137 (sloupce); řídicí piny LE 373, `/LE` 137 a `/OE` 373.
+> 2. **`zobraz`:** zhasni (`/OE` = 1) → data a pulz LE 0-1-0 → číslo sloupce a pulz `/LE` 1-0-1 → rozsviť (`/OE` = 0).
+> 3. **`main`:** klidové úrovně, směr pinů, pak dokola 8 sloupců po 1 ms (125 Hz).
+> 4. **Čtvereček:** krajní sloupce `0xFF`, vnitřní `0x81`.
+
+**📝 Vysvětlení**
+
 ![Maticový displej 8×8: 74HC373 drží data řádků, 74HC137 vybírá sloupec](magistr/B2M37AMP/img/pr3-matice-8x8.svg)
 
 | MCU | Pin | Kam | Klid | Funkce |
@@ -167,6 +205,8 @@ rozsvit(): PA0 = 0
 | – | – | `/E1` (5) na GND, E2 (6) na VCC | – | dekodér trvale povolen |
 
 **Princip:** řádky jsou anody, sloupce katody. 74137 má **invertované výstupy**: vybraný sloupec je v 0, ostatní v 1. LED svítí tam, kde je řádek v 1 a sloupec v 0. V jednu chvíli svítí jen jeden sloupec, oko si obraz spojí.
+
+### Příklad 3: časování a pseudokód
 
 ![Časování funkce zobraz(data, col)](magistr/B2M37AMP/img/pr3-casovani.svg)
 
@@ -192,6 +232,8 @@ main():
 **Obnovovací frekvence:** $f = \frac{1}{8 \cdot 1\ \text{ms}} = 125\ \text{Hz}$, to nebliká (chce se nad 50–100 Hz). Každý sloupec svítí jen 1/8 času, proto je průměrný jas 8× nižší než špičkový.
 
 **Čtvereček:** krajní sloupce mají rozsvíceno vše (`0xFF`), vnitřní jen první a poslední řádek (`0x81` = bity 7 a 0).
+
+### Příklad 3: časovač a chyby
 
 > [!tip] Lepší varianta mimo čekání
 >

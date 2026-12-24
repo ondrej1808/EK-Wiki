@@ -4,6 +4,15 @@
 >
 > Co předat **výrobci DPS** (Gerber, Excellon, zadání), co **osazovací firmě** (pasta, lepidlo, souřadnice, výkres, BOM) a co musí obsahovat **řádek BOM**. Přečíst jednoduchý úsek Gerberu.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Výrobce DPS:** Gerber (RS-274X) všech vrstev, masky a potisku, vrtání **Excellon**, obrys a frézování, skladba, technické zadání (počet, materiál, tloušťka, Cu, maska, povrch, termín).
+> - **Osazovací firma:** šablona pasty, body lepidla, **souřadnice** (REFDES, hodnota, pouzdro, X, Y, natočení, MIRROR), výkres osazení, **BOM**, fiducials.
+> - **Vždy uveď** jednotky, formát čísel (3.4), potlačení nul a zda je průměr otvoru vrták, nebo konečný.
+> - **Gerber:** `D01` kresli, `D02` přesuň se, `D03` blikni (ploška), `%ADD10C,…` definice clony, `G54D12` výběr clony, `M02` konec. Ve formátu 3.4 je `X0018348` = 1,8348.
+> - **BOM, kondenzátor:** hodnota, **napětí, dielektrikum, tolerance**, pouzdro. **Rezistor:** hodnota, tolerance, výkon, pouzdro. **IO:** úplné objednací číslo.
+> - **ODB++, IPC-2581:** vrstvy, netlist i součástky v jednom; Gerber je obraz jedné vrstvy.
+
 Zdroj: `03_ZET_dokumentace.pdf`, slidy 2–26; `PCB_Editor_221_navod.pdf` a `viewmate_navod.pdf` (návody).
 
 ## Kdo co dostane (03/10–26)

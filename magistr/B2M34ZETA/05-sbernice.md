@@ -4,6 +4,19 @@
 >
 > **Srovnávací tabulku** RS232, SPI, I²C, RS485, CAN (vodiče, úrovně, rychlost, délka, terminace). Výpočet **pull-up u I²C**, kam patří **120 Ω**, a proč hlavní zdroj rušení je **plocha smyčky**.
 
+> **⚡ Rychlá odpověď**
+>
+> - **RS232:** TxD, RxD, GND, bod–bod; **log. 1 = −5 až −15 V**, log. 0 = +5 až +15 V; 2,5 m při 115200.
+> - **SPI:** SCK, MISO, MOSI + SS pro každý slave; CLK 10–100 MHz, ≈ 20 cm; při SS = 1 je výstup ve vysoké impedanci.
+> - **I²C:** SCL, SDA, otevřený kolektor, 7bit adresa, max. **400 pF**, nutný pull-up:
+>
+> $$R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\qquad R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}$$
+>
+> - **RS485:** diferenční A, B; 1200 m při 100 kb/s; rychlost × délka ≈ 10⁸ bit/s·m.
+> - **CAN:** diferenční; dominantní = 0 = H 3,5 V a L 1,5 V, recesivní = 1 = obě 2,5 V; 40 m při 1 Mb/s.
+> - **120 Ω** u RS485 i CAN na **obou fyzických koncích** sběrnice, nikam jinam.
+> - **Plocha smyčky** signál–návratový proud je anténa: signál veď těsně nad souvislou GND a nekřiž mezery.
+
 Zdroj: `05_ZET_sbernice.pdf`, slidy 1–31.
 
 ## Srovnání (05/4–30)

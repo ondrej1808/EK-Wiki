@@ -54,4 +54,4 @@
 <polyline points="430.0,130.0 494.0,130.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="500.0,130.0 490.8,126.1 490.8,133.9" fill="#1a1a1a"/>
 <text x="465.0" y="123.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">2 bity</tspan></text>
-<text x="300" y="300" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">n bitů: 2</tspan><tspan dy="-5.3" font-size="10.4">n</tspan><tspan dy="5.3"> rezistorů a 2</tspan><tspan dy="-5.3" font-size="10.4">n</tspan><tspan dy="5.3"> − 1 komparátorů</tspan></text></svg>
+<text x="300" y="300" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">n bitů: 2</tspan><tspan dy="-5.3" font-size="10.4">n</tspan><tspan dy="5.3"> rezistorů a 2</tspan><tspan dy="-5.3" font-size="10.4">n</tspan><tspan dy="5.3"> − 1 komparátorů</tspan></text></svg>

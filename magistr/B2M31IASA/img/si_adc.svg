@@ -149,7 +149,7 @@
 <polyline points="130.0,275.0 160.0,275.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="166.0,275.0 156.8,271.1 156.8,278.9" fill="#1a1a1a"/>
 <circle cx="695" cy="390" r="3.4" fill="#1a1a1a"/>
-<text x="300" y="458" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">b</tspan><tspan dy="3.6" font-size="9.6">i</tspan><tspan dy="-3.6"> řídí odečtení I</tspan><tspan dy="3.6" font-size="9.6">ref</tspan><tspan dy="-3.6"> (F8)</tspan></text>
+<text x="300" y="458" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">b</tspan><tspan dy="3.6" font-size="9.6">i</tspan><tspan dy="-3.6"> řídí odečtení I</tspan><tspan dy="3.6" font-size="9.6">ref</tspan><tspan dy="-3.6"> (F8)</tspan></text>
 <text x="480" y="220" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">společný uzel (sčítání proudů)</tspan></text>
 <text x="894" y="45" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">bit n−1</tspan></text>
 <text x="982" y="45" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">bit n−2</tspan></text>
@@ -192,6 +192,6 @@
 <text x="993" y="390" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">3</tspan></text>
 <text x="1015" y="390" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">4</tspan></text>
 <text x="938" y="410" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">fáze</tspan></text>
-<text x="20" y="500" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">fáze 1: i → N1;  fáze 2: i → N2;  fáze 3: PN1 uloží i</tspan><tspan dy="4.2" font-size="11.1">N1</tspan><tspan dy="-4.2"> + i</tspan><tspan dy="4.2" font-size="11.1">N2</tspan><tspan dy="-4.2"> = 2i (násobení dvěma)</tspan></text>
+<text x="20" y="500" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">fáze 1: i → N1;  fáze 2: i → N2;  fáze 3: PN1 uloží i</tspan><tspan dy="4.2" font-size="11.1">N1</tspan><tspan dy="-4.2"> + i</tspan><tspan dy="4.2" font-size="11.1">N2</tspan><tspan dy="-4.2"> = 2i (násobení dvěma)</tspan></text>
 <text x="20" y="525" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">fáze 4: do komparátoru teče 2i − I</tspan><tspan dy="4.2" font-size="11.1">ref</tspan><tspan dy="-4.2">; znaménko určí bit b (porovnání)</tspan></text>
-<text x="20" y="550" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">další bit: ve fázích 1 a 2 dodává PN1 zbytek 2i − b·I</tspan><tspan dy="4.2" font-size="11.1">ref</tspan><tspan dy="-4.2"> (F8 sepnut jen pro b = 1)</tspan></text></svg>
+<text x="20" y="550" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">další bit: ve fázích 1 a 2 dodává PN1 zbytek 2i − b·I</tspan><tspan dy="4.2" font-size="11.1">ref</tspan><tspan dy="-4.2"> (F8 sepnut jen pro b = 1)</tspan></text></svg>

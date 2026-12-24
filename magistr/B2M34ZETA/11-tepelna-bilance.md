@@ -4,6 +4,16 @@
 >
 > **Tepelný Ohmův zákon**, výpočet teploty čipu bez chladiče i s ním, výběr chladiče, impulzní zatížení přes $Z_{TH}$, rozdíl **Cauer × Foster**. Velmi pravděpodobný početní příklad (odhad AI, není potvrzeno).
 
+> **⚡ Rychlá odpověď**
+>
+> $$\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})\qquad R_{THsa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{THjc}-R_{THcs}$$
+>
+> - **Bez chladiče:** $\vartheta_j=\vartheta_a+P\,R_{THja}$; TO220 50, SO8 100, SOT223 100, SOT23 400 K/W.
+> - **Analogie:** výkon = proud, rozdíl teplot = napětí, $R_{TH}$ = odpor, $C_{TH}$ = kapacita.
+> - **Šíření tepla:** vedení $R_{TH}=\frac{l}{\lambda S}$, proudění $P=hA\,\Delta T$, sálání $P=\varepsilon\sigma A(T_s^4-T_a^4)$ v kelvinech. Černý chladič má ε 0,85, leštěný 0,05.
+> - **Impulz:** místo $R_{THjc}$ se dosadí $Z_{THjc}(t_p,D)$ z datasheetu, $P_{DM}=\frac{\vartheta_j-\vartheta_c}{Z_{THjc}}$.
+> - **Cauer** = kapacity k zemi, uzly jsou skutečné vrstvy, chladič lze připojit. **Foster** = RC články v sérii, proložení křivky $Z_{TH}$, spojovat nelze.
+
 Zdroj: `11_ZET_Tepelna_bilance.pdf`, slidy 3–50.
 
 ## Analogie

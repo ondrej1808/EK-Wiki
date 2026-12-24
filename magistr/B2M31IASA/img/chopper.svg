@@ -11,7 +11,7 @@
 <text x="199" y="64" text-anchor="middle" fill="#1a1a1a" font-size="14"></text>
 <polyline points="220.0,130.0 220.0,90.0" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="220.0,84.0 216.1,93.2 223.9,93.2" fill="#c0392b"/>
-<text x="220" y="150" text-anchor="middle" fill="#c0392b" font-size="13"><tspan dy="0.0">U</tspan><tspan dy="3.6" font-size="9.6">os</tspan><tspan dy="-3.6"> + šum 1/f</tspan></text>
+<text x="220" y="150" text-anchor="middle" fill="#c0392b" font-size="13"><tspan dy="0.0">U</tspan><tspan dy="3.6" font-size="9.6">os</tspan><tspan dy="-3.6"> + šum 1/f</tspan></text>
 <polyline points="233.0,70.0 274.0,70.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="280.0,70.0 270.8,66.1 270.8,73.9" fill="#1a1a1a"/>
 <rect x="280" y="45" width="90" height="50" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>

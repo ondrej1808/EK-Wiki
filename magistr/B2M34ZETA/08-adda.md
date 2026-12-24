@@ -2,7 +2,15 @@
 
 > [!important] Co musíš umět
 >
-> Parametry a použití **analogového přepínače** (R_ON, svod, rozsah), princip **programovatelného zesílení**, **sample & hold** a **digitální potenciometr**. K tomu základní tabulku AD převodníků.
+> Parametry a použití **analogového přepínače** ($R_{ON}$, svod, rozsah), princip **programovatelného zesílení**, **sample & hold** a **digitální potenciometr**. K tomu základní tabulku AD převodníků.
+
+> **⚡ Rychlá odpověď**
+>
+> - **Analogový přepínač:** $R_{ON}$ (ADG72x ≈ 4 Ω, DG442 ≈ 20 Ω) tvoří dělič se zátěží → za něj vysoká impedance. Svod × odpor zdroje = offset. Signál jen v rozsahu napájení.
+> - **PGA:** $A=R_{celk}/R_{odbočka\to GND}$; dělič 90k/5k/4k/1k dá zisky 1, 10, 20, 100. Přepínač je v sérii se vstupem OZ bez proudu, proto na $R_{ON}$ nezáleží.
+> - **Sample & hold:** spínač nabije C, rozpojí se, sledovač drží. Chyby: doba nabíjení $R_{ON}C$, pokles svodem, injekce náboje.
+> - **Digitální potenciometr:** MAX5400 SPI, 256 kroků; MCP4018 I²C, 128 kroků. Použití: nastavení proudu laserového budiče.
+> - **ADC (mimo podklady):** $LSB=\frac{FS}{2^N}$, $SNR=6{,}02N+1{,}76$ dB, $f_s>2f_{max}$. Flash nejrychlejší, SAR střed, sigma-delta nejpřesnější a pomalý.
 
 Zdroj: `08_ZET_ADDA.pdf`, slidy 1–6. **Slidy navzdory názvu neobsahují vlastní AD/DA převodníky**, ty jsou doplněné níže a označené.
 

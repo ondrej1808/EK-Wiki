@@ -55,4 +55,4 @@
 <polyline points="30.0,160.0 605.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="609" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <circle cx="609" cy="160" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="655" y="115" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">n</tspan><tspan dy="3.6" font-size="9.6">sect</tspan><tspan dy="-3.6"> sekcí</tspan></text></svg>
+<text x="655" y="115" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">n</tspan><tspan dy="3.6" font-size="9.6">sect</tspan><tspan dy="-3.6"> sekcí</tspan></text></svg>

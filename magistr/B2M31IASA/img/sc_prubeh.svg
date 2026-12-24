@@ -14,4 +14,4 @@
 <polyline points="340.0,12.0 340.0,225.0" fill="none" stroke="#888" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
 <circle cx="452" cy="158.11022897339583" r="3.4" fill="#1a1a1a"/>
 <polyline points="452.0,12.0 452.0,225.0" fill="none" stroke="#888" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
-<text x="330" y="238" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">výstup se mění jen ve φ</tspan><tspan dy="3.4" font-size="8.9">2</tspan><tspan dy="-3.4"> a drží se celou periodu</tspan></text></svg>
+<text x="330" y="238" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">výstup se mění jen ve φ</tspan><tspan dy="3.4" font-size="8.9">2</tspan><tspan dy="-3.4"> a drží se celou periodu</tspan></text></svg>

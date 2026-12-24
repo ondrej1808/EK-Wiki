@@ -22,6 +22,12 @@
 
 ### 1. Úrovně abstrakce přístupu k periferiím
 
+> **⚡ Rychlá odpověď**
+>
+> Přímé adresy → registrové struktury CMSIS → LL → HAL → RTOS ovladače / middleware. Každá vyšší úroveň vyměňuje **výkon a kontrolu** za **přenositelnost a pohodlí**.
+
+**📝 Vysvětlení**
+
 1. **Přímé adresy** (`*(volatile uint32_t*)0x40020014`): maximální kontrola, ale nečitelné a náchylné k chybám.
 2. **Registrové struktury CMSIS** (`GPIOA->ODR`): čitelné, bez režie. Stále vyžadují znalost registrů.
 3. **LL (Low-Layer) knihovna:** tenké inline funkce, téměř bez režie, částečně přenositelné.
@@ -32,6 +38,13 @@ Každá úroveň vyměňuje **výkon a kontrolu** za **přenositelnost a pohodl�
 
 ### 2. Síla a nebezpečí textové substituce
 
+> **⚡ Rychlá odpověď**
+>
+> - **Síla:** generuje kód, který C neumí (`##` slepí tokeny, podmíněný překlad, X-makra).
+> - **Nebezpečí:** žádná typová kontrola, vícenásobné vyhodnocení argumentu (`MAX(i++, j)`), nesrozumitelné chyby, debugger makra nevidí.
+
+**📝 Vysvětlení**
+
 Preprocesor neví nic o typech a syntaxi C, jen nahrazuje text před překladem.
 
 **Síla:** umí generovat kód, který by v C nešel. Operátor `##` slepuje tokeny, takže `#define IRQ(n) n##_IRQHandler` vytvoří jméno funkce. Dále jde o podmíněný překlad pro různé platformy a X-makra (jedna tabulka generuje enum i řetězce).
@@ -39,6 +52,12 @@ Preprocesor neví nic o typech a syntaxi C, jen nahrazuje text před překladem.
 **Nebezpečí:** chybí typová kontrola, argument se vyhodnotí vícekrát (`MAX(i++, j)`), chyby v rozvinutém textu jsou nesrozumitelné a debugger makra nevidí. Slepením lze vytvořit neexistující identifikátor, který se odhalí až při linkování, nebo nechtěně trefit jiné jméno.
 
 ### 3. Závorky v makrech
+
+> **⚡ Rychlá odpověď**
+>
+> Makro je textová náhrada a priorita operátorů se použije až po rozvinutí: `SQ(a+1)` bez závorek dá `a+1*a+1`. Závorkuj každý argument i celý výraz: `#define SQ(x) ((x)*(x))`.
+
+**📝 Vysvětlení**
 
 Protože jde o textovou náhradu, priorita operátorů se aplikuje až na rozvinutý text:
 
@@ -53,6 +72,14 @@ Správně je `#define SQ(x) ((x)*(x))`. Závorky kolem argumentu chrání vnitř
 
 ### 4. Požadavky na ISR; rychlá ISR + odložené zpracování
 
+> **⚡ Rychlá odpověď**
+>
+> - ISR má být krátká, neblokující (žádný `printf`, `malloc`, `HAL_Delay`), sdílet data přes `volatile` a atomicky a smazat příznak.
+> - **Vzor:** ISR jen převezme data a nastaví příznak nebo pošle zprávu do fronty; zpracování proběhne v hlavní smyčce nebo úloze.
+> - Důvod: nízká latence ostatních přerušení.
+
+**📝 Vysvětlení**
+
 ISR má být:
 - **krátká a deterministická:** blokuje přerušení se stejnou a nižší prioritou a prodlužuje jejich latenci,
 - **neblokující:** žádné čekání, `printf`, `malloc` ani `HAL_Delay`,
@@ -62,6 +89,12 @@ ISR má být:
 **Vzor:** ISR jen převezme data (např. bajt z UART do kruhového bufferu), nastaví příznak nebo pošle zprávu do fronty a skončí. Náročné zpracování (parsování, výpočty) proběhne v hlavní smyčce nebo v RTOS úloze (deferred processing, „bottom half“). Latence ostatních přerušení tak zůstane nízká.
 
 ### 5. `static inline` místo parametrického makra
+
+> **⚡ Rychlá odpověď**
+>
+> `static inline` má **typovou kontrolu**, vyhodnotí argument **jednou**, má vlastní rozsah a jde krokovat. S optimalizací dá stejný kód jako makro, tedy bez režie volání.
+
+**📝 Vysvětlení**
 
 `static inline` funkce:
 - má **typovou kontrolu** argumentů a návratové hodnoty,
@@ -78,6 +111,12 @@ MISRA-C (směrnice Directive 4.9) doporučuje funkci místo makra všude, kde to
 
 ### 1. Fáze překladu
 
+> **⚡ Rychlá odpověď**
+>
+> **Preprocesor** (`.i`) → **překladač** (`.s`) → **assembler** (`.o`) → **linker** (ELF, bin/hex). Linker spojí objekty a knihovny a umístí sekce na adresy. Oddělení umožní překládat soubory nezávisle a používat hotové knihovny.
+
+**📝 Vysvětlení**
+
 1. **Preprocesor:** rozvine `#include` a `#define`, provede podmíněný překlad. Výstupem je čistý C (`.i`).
 2. **Překladač:** syntaktická a sémantická analýza, optimalizace a generování assembleru (`.s`).
 3. **Assembler:** převod na strojový kód. Vznikne objektový soubor (`.o`) s relokacemi a tabulkou symbolů.
@@ -87,6 +126,14 @@ Oddělení umožňuje překládat soubory nezávisle (inkrementální překlad),
 
 ### 2. Prolog a epilog na `-O0`
 
+> **⚡ Rychlá odpověď**
+>
+> - **Prolog:** `push {r7, lr}`, alokace rámce, nastavení frame pointeru, uložení argumentů r0–r3.
+> - **Epilog:** uvolnění rámce, `pop {r7, pc}`.
+> - Na zásobník jde LR, použité callee-saved registry a na `-O0` všechny lokální proměnné (kvůli debuggeru).
+
+**📝 Vysvětlení**
+
 **Prolog:** `push {r7, lr}`, alokace rámce (`sub sp, #n`), nastavení frame pointeru (`add r7, sp, #0`) a uložení argumentů z r0–r3 do rámce na zásobníku.
 
 **Epilog:** uvolnění rámce, `pop {r7, pc}` (návrat).
@@ -94,6 +141,12 @@ Oddělení umožňuje překládat soubory nezávisle (inkrementální překlad),
 Na zásobník se ukládá **LR** (jinak by vnořené volání ztratilo návratovou adresu), callee-saved registry, které funkce použije, a na `-O0` **všechny lokální proměnné**. Každá proměnná žije v paměti, aby ji debugger vždy našel, takže kód je pomalý, ale věrně odpovídá zdrojáku.
 
 ### 3. Transformace `-O2` u `sum()`
+
+> **⚡ Rychlá odpověď**
+>
+> Proměnné v registrech místo na zásobníku, inkrementace ukazatele místo `a + i*4`, rozvinutí smyčky, odpočet k nule se `subs` a případně SIMD. Výsledek: méně instrukcí, přístupů do paměti a skoků na prvek.
+
+**📝 Vysvětlení**
 
 ```c
 int sum(const int *a, int n) { int s = 0; for (int i = 0; i < n; i++) s += a[i]; return s; }
@@ -109,6 +162,12 @@ Výsledek má méně instrukcí na prvek a méně přístupů do paměti i skok�
 
 ### 4. `volatile` u čekací smyčky
 
+> **⚡ Rychlá odpověď**
+>
+> Registr mění hardware, ale překladač to neví: bez `volatile` ho přečte jednou a smyčka se stane nekonečnou nebo zmizí. `volatile` (v CMSIS `__IO`) vynutí čtení při každém průchodu.
+
+**📝 Vysvětlení**
+
 ```c
 while (!(USART2->SR & USART_SR_TXE)) { }
 ```
@@ -116,6 +175,14 @@ while (!(USART2->SR & USART_SR_TXE)) { }
 Bez `volatile` by překladač registr přečetl **jednou** (z jeho pohledu se hodnota v cyklu nemění) a smyčku přeložil jako nekonečnou nebo ji úplně odstranil. Registr ale mění hardware. `volatile` vynutí nové čtení z adresy při každém průchodu (definice registrů v CMSIS jsou `__IO` = `volatile`).
 
 ### 5. `volatile` vs. bariéra vs. kritická sekce
+
+> **⚡ Rychlá odpověď**
+>
+> - **`volatile`:** překladač provede každý přístup (viditelnost změn z HW a ISR), neřeší atomicitu.
+> - **Bariéra** (`__DMB`, `__DSB`, `__ISB`): pořadí a dokončení paměťových operací.
+> - **Kritická sekce:** atomicita a vzájemné vyloučení.
+
+**📝 Vysvětlení**
 
 - **`volatile`:** zákaz optimalizace přístupu pro **překladač** (každý přístup se provede). Řeší viditelnost změn z HW nebo ISR. Neřeší atomicitu ani pořadí vůči jiným proměnným.
 - **Paměťová bariéra** (`__DMB`, `__DSB`, `__ISB`): zaručí **pořadí** a dokončení paměťových operací v hardwaru (write buffer, sběrnice), např. před spuštěním DMA nebo po změně konfigurace. Kompilátorová bariéra brání přeskládání překladačem.
@@ -128,11 +195,24 @@ Bez `volatile` by překladač registr přečetl **jednou** (z jeho pohledu se ho
 
 ### 1. ABI
 
+> **⚡ Rychlá odpověď**
+>
+> **ABI** je dohoda na binární úrovni: předávání argumentů a návratové hodnoty, zachovávané registry, zarovnání a rozložení typů. Moduly se spojují až v binární podobě, takže při porušení volání selže a překladač si toho nevšimne.
+
+**📝 Vysvětlení**
+
 **ABI (Application Binary Interface)** je dohoda o binární úrovni: předávání argumentů a návratových hodnot, které registry se zachovávají, zarovnání a uspořádání datových typů a struktur, formát zásobníku a objektových souborů.
 
 Musí ho dodržet všechny moduly, protože se spojují **až v binární podobě** linkerem. Funkce přeložená jiným překladačem, knihovna (libc, CMSIS-DSP) nebo assemblerový kód musí očekávat argumenty tam, kam je volající uložil. Jinak volání selže, aniž by si toho překladač všiml.
 
 ### 2. Caller-saved vs. callee-saved
+
+> **⚡ Rychlá odpověď**
+>
+> - **Caller-saved:** volaná funkce je smí přepsat, ukládá si je volající: **R0–R3, R12** (a LR).
+> - **Callee-saved:** volaná funkce je musí obnovit: **R4–R11** (a SP).
+
+**📝 Vysvětlení**
 
 - **Caller-saved (volatile, scratch):** volaná funkce je smí přepsat. Potřebuje-li volající jejich hodnotu po volání, musí si ji uložit sám. V AAPCS jsou to **R0–R3, R12** (a LR, xPSR, S0–S15).
 - **Callee-saved:** volaná funkce je musí před návratem obnovit. V AAPCS jsou to **R4–R11** (a SP, S16–S31).
@@ -140,6 +220,12 @@ Musí ho dodržet všechny moduly, protože se spojují **až v binární podob�
 Rozdělení minimalizuje ukládání: krátké listové funkce vystačí se scratch registry.
 
 ### 3. Pevná konvence pro argumenty
+
+> **⚡ Rychlá odpověď**
+>
+> Obě strany se překládají nezávisle a musí se shodnout předem. První **4 argumenty v R0–R3**, další na zásobník; návratová hodnota v **R0** (64 b v R0:R1); při hard-float floaty v S0–S15.
+
+**📝 Vysvětlení**
 
 Volající a volaný se překládají nezávisle, takže obě strany se musí shodnout bez vzájemné znalosti. V AAPCS:
 - první **4 celočíselné argumenty** jdou v **R0–R3**, další na zásobník,
@@ -149,11 +235,24 @@ Volající a volaný se překládají nezávisle, takže obě strany se musí sh
 
 ### 4. Osmibajtové zarovnání zásobníku
 
+> **⚡ Rychlá odpověď**
+>
+> SP musí být dělitelný 8 **na rozhraní funkcí**, protože to vyžaduje `double` a LDRD/STRD. `push {r4}` posune SP jen o 4 B, proto překladač ukládá sudý počet registrů (`push {r4, lr}`) nebo doplní výplň.
+
+**📝 Vysvětlení**
+
 Na **rozhraní funkcí** (při volání veřejné funkce) musí být SP dělitelný 8. Instrukce LDRD/STRD a `double` (8 B) vyžadují zarovnání a knihovny s ním počítají. Přístup k `double` na nezarovnané adrese by byl pomalejší nebo by selhal.
 
 `push {r4}` posune SP o 4 B, takže SP přestane být násobkem 8. Překladač proto ukládá sudý počet registrů (`push {r4, lr}`) nebo doplní výplň. Hardware při vstupu do výjimky zarovnání zajistí sám (bit `STKALIGN`).
 
 ### 5. Rámec zásobníku a hlídání přetečení
+
+> **⚡ Rychlá odpověď**
+>
+> - **Rámec (od vyšších adres):** argumenty nad 4, LR a callee-saved registry, lokální proměnné, výplň.
+> - **Hlídání přetečení:** vzorek na dně (canary/watermark), MPU guard region, PSPLIM/MSPLIM, statická analýza (`-fstack-usage`).
+
+**📝 Vysvětlení**
 
 Zásobník roste dolů. Typický rámec od vyšších adres:
 1. argumenty nad 4 (uložené volajícím),
@@ -174,11 +273,25 @@ Zásobník roste dolů. Typický rámec od vyšších adres:
 
 ### 1. Kompilační jednotka
 
+> **⚡ Rychlá odpověď**
+>
+> Je to **jeden `.c` soubor po preprocesoru**, překládaný samostatně do `.o`. S ostatními komunikuje jen externími symboly, které spojí linker, takže jde nezávisle překládat, testovat a nahradit.
+
+**📝 Vysvětlení**
+
 Kompilační jednotka je **jeden `.c` soubor po zpracování preprocesorem**, tedy s rozvinutými hlavičkami. Překládá se samostatně do `.o`.
 
 Jednotky komunikují jen přes **externí symboly** (funkce a globální proměnné bez `static`). Hlavička deklaruje rozhraní a linker přiřadí odkazy definicím. To je základ modularity: jednotka zveřejní rozhraní a skryje implementaci, dá se nezávisle překládat, testovat a nahradit.
 
 ### 2. Hlavička vs. zdroj; include guard; `static`
+
+> **⚡ Rychlá odpověď**
+>
+> - **`.h`:** veřejné rozhraní (prototypy, typy, konstanty, `extern`). **`.c`:** definice a privátní části.
+> - **Include guard** brání vícenásobnému vložení hlavičky.
+> - **`static`** omezí viditelnost na jednu jednotku: zapouzdření, bez kolizí jmen.
+
+**📝 Vysvětlení**
 
 - **Hlavička (`.h`):** veřejné rozhraní, tedy prototypy funkcí, typy, konstanty, makra, `extern` deklarace. Žádné definice proměnných a kódu (kromě `static inline`).
 - **Zdroj (`.c`):** definice funkcí a proměnných a vnitřní (privátní) části.
@@ -186,6 +299,12 @@ Jednotky komunikují jen přes **externí symboly** (funkce a globální proměn
 - **`static` u funkce nebo globální proměnné** omezí viditelnost na jednu jednotku (interní linkage). Jde o zapouzdření, žádné kolize jmen a překladač může funkci lépe optimalizovat (inlining).
 
 ### 3. Neprůhledný typ (opaque handle)
+
+> **⚡ Rychlá odpověď**
+>
+> V hlavičce je jen `typedef struct uart_s *uart_handle_t;`, struktura je definovaná až v `.c`. Modul získá **zapouzdření**, **stabilní rozhraní** (změna struktury nevyžaduje překlad volajícího) a více instancí.
+
+**📝 Vysvětlení**
 
 V hlavičce je jen deklarace `typedef struct uart_s *uart_handle_t;` a struktura je definovaná až v `.c`. Uživatel pracuje jen s ukazatelem a ke členům se nedostane.
 
@@ -196,11 +315,25 @@ Modul tím získá:
 
 ### 4. Skrytý stav a návratové kódy
 
+> **⚡ Rychlá odpověď**
+>
+> Volající nemůže stav poškodit ani obejít inicializaci a závisí jen na rozhraní. **Návratové kódy** (`OK`, `BUSY`, `TIMEOUT`, `ERR_PARAM`) dávají jednotné a kontrolovatelné hlášení chyb, na které lze reagovat.
+
+**📝 Vysvětlení**
+
 Když ovladač skrývá vnitřní stav, volající nemůže zapsat nekonzistentní data ani přeskočit inicializaci a ovladač si invarianty hlídá sám. Volající závisí jen na rozhraní, takže implementaci lze měnit.
 
 **Návratové kódy** (`enum { OK, BUSY, TIMEOUT, ERR_PARAM }`) dávají explicitní, jednotné a kontrolovatelné hlášení chyb bez výjimek. Volající může na chybu reagovat (opakovat, degradovat, zalogovat) a MISRA vyžaduje návratovou hodnotu testovat. Kód je robustnější a čitelnější.
 
 ### 5. Asynchronní ovladač: fronta a callback
+
+> **⚡ Rychlá odpověď**
+>
+> - **Fronta:** ISR uloží data, aplikace si je vyzvedne později.
+> - **Callback:** ovladač po dokončení zavolá registrovanou funkci; běží v kontextu ISR, musí být krátká.
+> - Společný vzor: **rychlá ISR + odložené zpracování**.
+
+**📝 Vysvětlení**
 
 - **Fronta:** ISR uloží přijatá data nebo událost do (kruhové) fronty a aplikace si je vyzvedne, až má čas (polling nebo blokující čtení v RTOS). Producent a konzument jsou oddělení.
 - **Callback:** aplikace zaregistruje funkci a ovladač ji zavolá při dokončení (např. `HAL_UART_RxCpltCallback`). Pozor, callback běží v kontextu ISR, takže musí být krátký.
@@ -208,6 +341,12 @@ Když ovladač skrývá vnitřní stav, volající nemůže zapsat nekonzistentn
 Obojí je realizace vzoru **„rychlá ISR + odložené zpracování“**: ISR jen předá data nebo signál a těžká práce proběhne mimo přerušení.
 
 ### 6. Oddělení HW vrstvy (HAL / BSP)
+
+> **⚡ Rychlá odpověď**
+>
+> Aplikace volá abstraktní rozhraní (`led_set()`) a registry zná jen tenká HW vrstva. Při změně MCU se přepíše jen ona (**přenositelnost**) a jde nahradit mockem pro testy na PC (**testovatelnost**).
+
+**📝 Vysvětlení**
 
 Logika aplikace volá abstraktní rozhraní (`led_set()`, `sensor_read()`). Přístup k registrům je soustředěný v tenké HW vrstvě.
 
@@ -222,6 +361,12 @@ Logika aplikace volá abstraktní rozhraní (`led_set()`, `sensor_read()`). Př�
 
 ### 1. Velikost kódu a RAM jako rozpočet
 
+> **⚡ Rychlá odpověď**
+>
+> MCU má pevnou Flash (stovky kB) a RAM (desítky kB) bez swapu; při překročení se program nevejde nebo spadne. Sleduje se přes `arm-none-eabi-size`, map soubor, `-fstack-usage` a limity v CI.
+
+**📝 Vysvětlení**
+
 MCU má pevnou Flash (stovky kB) a RAM (desítky kB) bez virtuální paměti a swapu. Přetečení znamená, že se program nevejde nebo za běhu spadne, a větší čip zvýší cenu při sériové výrobě.
 
 **Sledování:**
@@ -231,6 +376,12 @@ MCU má pevnou Flash (stovky kB) a RAM (desítky kB) bez virtuální paměti a s
 - kontroly v CI (alarm při překročení limitu).
 
 ### 2. WCET
+
+> **⚡ Rychlá odpověď**
+>
+> **WCET** je nejdelší možná doba běhu přes všechny vstupy a stavy; real-time systém musí stihnout deadline vždy, ne v průměru. Zhoršují ho neomezené smyčky, rekurze, `malloc`, cache a predikce, blokování a dlouhé ISR.
+
+**📝 Vysvětlení**
 
 **WCET (Worst-Case Execution Time)** je nejdelší možná doba běhu kódu přes všechny vstupy a stavy. Real-time systém musí stihnout deadline **vždy**, ne v průměru: jedno pozdní řízení airbagu nebo motoru je selhání.
 
@@ -243,6 +394,13 @@ Konstrukce, které WCET zhoršují nebo znemožňují jeho odhad:
 - dlouhé ISR a zákaz přerušení.
 
 ### 3. Proč ne `malloc`
+
+> **⚡ Rychlá odpověď**
+>
+> - **Proč ne:** fragmentace, nedeterministická doba, těžko řešitelné selhání a únik paměti, nesmí se volat z ISR, zákaz v MISRA.
+> - **Náhrady:** statická alokace, memory pool, alokace jen při inicializaci.
+
+**📝 Vysvětlení**
 
 - **Fragmentace haldy:** po dlouhém běhu alokace selže, i když je volné paměti dost.
 - **Nedeterministická doba** alokace (WCET).
@@ -258,16 +416,35 @@ Konstrukce, které WCET zhoršují nebo znemožňují jeho odhad:
 
 ### 4. Rekurze a přetečení zásobníku
 
+> **⚡ Rychlá odpověď**
+>
+> Hloubka rekurze závisí na datech, takže spotřebu zásobníku nelze staticky omezit a přetečení tiše přepíše jiná data. Nahrazuje se iterací. **Hlídání:** watermark, MPU guard, MSPLIM/PSPLIM, kontrola v RTOS, statický výpočet.
+
+**📝 Vysvětlení**
+
 Rekurze má hloubku závislou na datech, takže nelze staticky omezit spotřebu zásobníku. Zásobník je malý a bez ochrany přetečení tiše přepíše jiná data. Rekurzi navíc nezvládne statická analýza ani výpočet WCET. MISRA (pravidlo 17.2) ji zakazuje a nahrazuje se iterací.
 
 **Hlídání:** vzorek nebo watermark (vyplnit vzorem a kontrolovat), MPU guard region, MSPLIM/PSPLIM, kontrola v RTOS (`configCHECK_FOR_STACK_OVERFLOW`) a statický výpočet hloubky.
 
 ### 5. Přetečení znaménkového vs. bezznaménkového čísla
 
+> **⚡ Rychlá odpověď**
+>
+> - **Bezznaménkové:** definované, aritmetika modulo $2^n$ (wrap-around).
+> - **Znaménkové:** **nedefinované chování**; překladač předpokládá, že nenastane, a může např. odstranit kontrolu `if (x + 1 < x)`.
+
+**📝 Vysvětlení**
+
 - **Bezznaménkové** přetečení je v C **definované**: aritmetika modulo $2^n$ (wrap-around). Je předvídatelné a využívá se (časové rozdíly `now - start`).
 - **Znaménkové** přetečení je **nedefinované chování (UB)**. Překladač smí předpokládat, že nenastane, a optimalizovat podle toho, např. odstranit kontrolu `if (x + 1 < x)` nebo vytvořit nekonečnou smyčku. Výsledek je nepředvídatelný a liší se podle optimalizace.
 
 ### 6. Vrstvy robustnosti
+
+> **⚡ Rychlá odpověď**
+>
+> Defenzivní programování → statická analýza a MISRA → hardwarová ochrana (MPU, fault handlery) → watchdog → bezpečný stav a obnova (CRC, brown-out reset, redundance).
+
+**📝 Vysvětlení**
 
 1. **Defenzivní programování:** kontrola parametrů a návratových kódů, `assert`, rozsahy, timeouty u všech čekání.
 2. **Statická analýza a MISRA:** odhalí chyby před během.
@@ -282,6 +459,12 @@ Rekurze má hloubku závislou na datech, takže nelze staticky omezit spotřebu 
 
 ### 1. Co je MISRA-C
 
+> **⚡ Rychlá odpověď**
+>
+> **MISRA-C** je soubor pravidel pro bezpečnou podmnožinu C v kritických systémech (automotive, železnice, letectví, zdravotnictví, průmysl). Vyhýbá se **nedefinovanému**, **nespecifikovanému** a **implementačně definovanému** chování.
+
+**📝 Vysvětlení**
+
 **MISRA-C** (Motor Industry Software Reliability Association) je soubor pravidel pro bezpečnou podmnožinu jazyka C pro kritické systémy. Normativně, případně jako de-facto požadavek, se vyžaduje v automotive (ISO 26262), železnici (EN 50128), letectví (DO-178C), zdravotnictví (IEC 62304) a průmyslu (IEC 61508).
 
 Vyhýbá se třem kategoriím chování:
@@ -293,6 +476,13 @@ K tomu přidává omezení konstrukcí náchylných k chybám.
 
 ### 2. Kategorie pravidel a odchylka
 
+> **⚡ Rychlá odpověď**
+>
+> - **Mandatory:** bez výjimky. **Required:** výjimka jen formální odchylkou. **Advisory:** doporučení.
+> - **Odchylka:** dokumentované a schválené porušení (pravidlo, místo, zdůvodnění, posouzení rizika, schválení).
+
+**📝 Vysvětlení**
+
 - **Mandatory:** musí se dodržet vždy, odchylka není povolena.
 - **Required:** musí se dodržet. Výjimka je možná jen formální odchylkou.
 - **Advisory:** doporučení, dodržuje se podle uvážení a nedodržení se nemusí formálně dokumentovat.
@@ -300,6 +490,12 @@ K tomu přidává omezení konstrukcí náchylných k chybám.
 **Odchylka (deviation)** je dokumentované a schválené porušení pravidla. Obsahuje pravidlo, místo, zdůvodnění (proč je to nutné a bezpečné), posouzení rizika a schválení (review). Zaznamená se v kódu (komentář nebo suppress) i v dokumentaci shody (compliance matrix).
 
 ### 3. Vynucování; statická analýza
+
+> **⚡ Rychlá odpověď**
+>
+> Vynucuje se **statickou analýzou** v CI, code review a varováními překladače. Je levnější než ladění na cíli: prověří všechny cesty bez spuštění a hardwaru, automaticky a brzy, kdy je oprava levná.
+
+**📝 Vysvětlení**
 
 Vynucuje se **nástroji statické analýzy** (PC-lint, Polyspace, Cppcheck MISRA addon, Helix QAC, LDRA) v CI, code review a kompilátorovými varováními (`-Wall -Wextra -Werror`).
 
@@ -312,11 +508,23 @@ Ladění na cíli najde jen chyby, které se náhodou projeví při testu, a vy�
 
 ### 4. Ariane 5 a konverze
 
+> **⚡ Rychlá odpověď**
+>
+> Převod 64bitového `float` (horizontální rychlost) na **16bitové znaménkové číslo** přetekl a neošetřená výjimka vyřadila obě jednotky se stejným kódem. Pravidla MISRA o konverzích řeší právě ztrátu informace a přetečení při převodu typů.
+
+**📝 Vysvětlení**
+
 Ariane 5 (1996) se rozpadla 37 s po startu. Software inerciální navigace převzatý z Ariane 4 převáděl 64bitový `float` (horizontální rychlost) na **16bitové znaménkové celé číslo**. Hodnota byla u Ariane 5 vyšší, takže převod přetekl, vznikla neošetřená výjimka a selhaly obě redundantní jednotky (stejný kód).
 
 Pravidla MISRA o **konverzích** (essential type model, zákaz implicitních zužujících konverzí, kontrola rozsahu) řeší třídu chyb **ztráty informace a přetečení při převodu typů**.
 
 ### 5. MISRA jako disciplína návrhu
+
+> **⚡ Rychlá odpověď**
+>
+> Pravidla vedou k jednoduchému, explicitnímu a analyzovatelnému kódu (explicitní konverze, bez rekurze a dynamické paměti, kontrola návratových hodnot). Smyslem je, aby určité třídy chyb **nemohly vzniknout**, ne splnit checklist.
+
+**📝 Vysvětlení**
 
 Pravidla nutí psát kód **jednoduše, explicitně a analyzovatelně**: explicitní typy a konverze, jeden výstup z funkce, žádná rekurze ani dynamická paměť, ošetřené všechny větve, kontrola návratových hodnot. Takový kód má předvídatelné chování, je čitelný, testovatelný a ověřitelný nástroji.
 
@@ -329,6 +537,14 @@ Smysl není „splnit checklist“, ale navrhovat software tak, aby určité tř
 
 ### 1. JTAG vs. SWD
 
+> **⚡ Rychlá odpověď**
+>
+> - **JTAG:** 4–5 vodičů, boundary scan, řetězení čipů.
+> - **SWD:** 2 vodiče (SWDIO, SWCLK), volitelně SWO; stejný přístup k ladění.
+> - Na Cortex-M je standardem SWD, protože šetří piny.
+
+**📝 Vysvětlení**
+
 - **JTAG:** standard IEEE 1149.1 s 4–5 vodiči (TCK, TMS, TDI, TDO, nTRST). Umožňuje boundary scan a řetězení více čipů.
 - **SWD (Serial Wire Debug):** ARM rozhraní se **2 vodiči** (SWDIO obousměrný, SWCLK), volitelně SWO pro trace. Poskytuje stejný přístup k ladicím prostředkům (přes DAP).
 
@@ -336,10 +552,23 @@ SWD je standardem na Cortex-M, protože šetří piny (u malých MCU zásadní),
 
 ### 2. Breakpoint (FPB) vs. watchpoint (DWT)
 
+> **⚡ Rychlá odpověď**
+>
+> - **Breakpoint (FPB):** zastaví při vykonání instrukce na dané adrese.
+> - **Watchpoint (DWT):** zastaví při přístupu k datové adrese; hodí se, když nevíš, kdo přepisuje proměnnou.
+
+**📝 Vysvětlení**
+
 - **Breakpoint (FPB, Flash Patch and Breakpoint):** zastaví jádro při **vykonání instrukce** na dané adrese. Použije se ke krokování a k zastavení na řádku kódu. Ve Flash jsou jen hardwarové, typicky 6.
 - **Watchpoint (DWT, Data Watchpoint and Trace):** zastaví nebo zaznamená při **přístupu k datové adrese** (čtení nebo zápis). Použije se, když nevíte, **kdo** přepisuje proměnnou (přetečení bufferu, divoký ukazatel). DWT umí i čítač taktů `CYCCNT` pro měření času.
 
 ### 3. Trace (ITM/SWO, ETM)
+
+> **⚡ Rychlá odpověď**
+>
+> Trace sleduje program **bez zastavení jádra**, takže nenaruší real-time chování. **ITM/SWO:** `printf`, přerušení, vzorkování PC. **ETM:** úplný tok instrukcí. Breakpoint ukáže jen stav v jednom okamžiku.
+
+**📝 Vysvětlení**
 
 Trace sleduje program **za běhu bez zastavení** jádra. To je zásadní u real-time systému, kde zastavení změní chování (motor, komunikace, časování).
 
@@ -350,10 +579,25 @@ Breakpoint ukáže jen statický stav v jednom okamžiku a naruší časování.
 
 ### 4. Semihosting vs. RTT
 
+> **⚡ Rychlá odpověď**
+>
+> - **Semihosting:** `BKPT` zastaví jádro na ms; bez debuggeru skončí v HardFault.
+> - **RTT:** zápis do kruhového bufferu v RAM trvá µs, debugger ho čte přes SWD bez zastavení jádra.
+
+**📝 Vysvětlení**
+
 - **Semihosting:** jádro provede `BKPT 0xAB`, **zastaví se**, debugger obslouží požadavek (printf, soubor) a jádro pustí dál. Každé volání trvá ms a zcela rozbije real-time chování. Bez připojeného debuggeru program na BKPT spadne do HardFault.
 - **RTT (Segger Real-Time Transfer):** data se zapisují do kruhového bufferu v RAM a debugger je čte přes SWD na pozadí, **bez zastavení jádra**. Zápis trvá µs a vliv na běh je minimální.
 
 ### 5. Analýza HardFault
+
+> **⚡ Rychlá odpověď**
+>
+> 1. Podle bitu 2 v `EXC_RETURN` urči zásobník (MSP/PSP) a z rámce přečti **PC** a LR.
+> 2. Přečti **CFSR** (příčina), HFSR a `MMFAR`/`BFAR` (adresa dat).
+> 3. PC dohledej v map souboru nebo přes `addr2line`.
+
+**📝 Vysvětlení**
 
 1. V handleru zjistit, který zásobník byl aktivní (bit 2 v `EXC_RETURN` v LR: MSP nebo PSP), a přečíst **uložený rámec**: **PC** = adresa instrukce, která chybu způsobila (nebo následující), LR = odkud byla funkce volána, plus xPSR a R0–R3.
 2. Přečíst **registry chyb v SCB:**

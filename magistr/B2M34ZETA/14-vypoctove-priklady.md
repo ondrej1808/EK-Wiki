@@ -8,6 +8,16 @@
 
 **Zadání:** stabilizátor v TO220 ztrácí 5 W, okolí 40 °C, čip max. 125 °C, $R_{jc}$ = 1, pasta 0,1 K/W. Jaký chladič?
 
+> **⚡ Rychlá odpověď**
+>
+> $$R_{THsa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{jc}-R_{cs}=\mathbf{15{,}9\ K/W}$$
+>
+> Bez chladiče by čip měl 290 °C. S rezervou 10 K/W vyjde **95,5 °C**.
+
+**📝 Vysvětlení**
+
+Dovolené oteplení 125 − 40 = 85 K vydělíme výkonem a dostaneme největší celkový odpor. Od něj odečteme přechod čip–pouzdro a pastu, zbytek smí mít chladič.
+
 $$R_{THsa}\le\frac{125-40}{5}-1-0{,}1=17-1{,}1=\mathbf{15{,}9\ K/W}$$
 
 Bez chladiče: 40 + 5·50 = 290 °C, tedy nutný. Vezmi rezervu, např. 10 K/W → čip 40 + 5·11,1 = **95,5 °C**.
@@ -16,11 +26,29 @@ Bez chladiče: 40 + 5·50 = 290 °C, tedy nutný. Vezmi rezervu, např. 10 K/W �
 
 **Zadání:** 5 V → 3,3 V, 0,5 A, okolí 50 °C, $R_{THja}$ = 100 K/W.
 
+> **⚡ Rychlá odpověď**
+>
+> $\vartheta_j=\vartheta_a+(U_1-U_2)\,I\,R_{THja}$ = **135 °C**, pro mez 125 °C nevyhoví. Největší proud **0,44 A**.
+
+**📝 Vysvětlení**
+
+Na lineárním stabilizátoru zůstane rozdíl napětí, protéká jím celý výstupní proud. Největší proud dostaneme obráceně: dovolené oteplení 75 K / 100 K/W dá výkon 0,75 W a ten dělíme úbytkem 1,7 V.
+
 $P$ = 1,7·0,5 = **0,85 W** → $\vartheta_j$ = 50 + 85 = **135 °C**. Pro mez 125 °C nevyhoví. Největší proud pro 125 °C: 75/100/1,7 = **0,44 A**. Pomůže víc mědi pod pouzdrem.
 
 ## 3. LDO × buck (10)
 
 **Zadání:** 12 V → 3,3 V, 1 A. Buck má 89 %.
+
+> **⚡ Rychlá odpověď**
+>
+> $P_{LDO}=(U_1-U_2)\,I$ = **8,7 W**, $\eta=U_2/U_1$ = **27,5 %**
+>
+> $P_{buck}=P_{out}\left(\frac1\eta-1\right)$ = **0,41 W**, vstupní proud **0,31 A**. LDO potřebuje chladič, buck ne.
+
+**📝 Vysvětlení**
+
+Vstupní proud LDO se rovná výstupnímu. U bucku vyjde z výkonu: 3,3 W / (0,89 · 12 V).
 
 | | LDO | Buck |
 |---|---|---|
@@ -33,6 +61,16 @@ $P$ = 1,7·0,5 = **0,85 W** → $\vartheta_j$ = 50 + 85 = **135 °C**. Pro mez 1
 
 **Zadání:** microstrip w = 0,2 mm, h = 0,125 mm, t = 35 µm, $\varepsilon_r$ = 4,5, mezera páru s = 0,4 mm.
 
+> **⚡ Rychlá odpověď**
+>
+> $$Z_0=\frac{60}{\sqrt{0{,}475\,\varepsilon_r+0{,}67}}\ln\frac{4h}{0{,}67(0{,}8w+t)}=\mathbf{48\ \Omega}$$
+>
+> $$Z_{diff}=2Z_0\left(1-0{,}48\,e^{-0{,}96\,s/h}\right)=\mathbf{94\ \Omega}$$
+
+**📝 Vysvětlení**
+
+Všechny rozměry dosadíme v mm: 0,8w = 0,16 a t = 0,035. Pro pár použijeme vypočtené $Z_0$ a poměr s/h = 3,2.
+
 $$Z_0=\frac{60}{\sqrt{0{,}475\cdot4{,}5+0{,}67}}\ln\frac{4\cdot0{,}125}{0{,}67(0{,}16+0{,}035)}=\mathbf{48\ \Omega}$$
 
 $$Z_{diff}=2\cdot48(1-0{,}48\,e^{-0{,}96\cdot0{,}4/0{,}125})=\mathbf{94\ \Omega}$$
@@ -43,6 +81,14 @@ Stripline w = 0,1, h = 0,3 (mezi plochami), t = 18 µm: **49,8 Ω**.
 
 **Zadání:** hrana 500 ps, microstrip 50 Ω, délka 10 cm, na něm 4 vstupy po 5 pF.
 
+> **⚡ Rychlá odpověď**
+>
+> $L_{max}=\frac{t_r}{2t_{pd}}$ = **4,5 cm**, se zátěží **2,7 cm** → spoj 10 cm je nutné přizpůsobit.
+>
+> $t'_{pd}=t_{pd}\sqrt{1+C_d/C}$ = **93 ps/cm**, $Z'_0=Z_0/\sqrt{1+C_d/C}$ = **30 Ω**.
+
+**📝 Vysvětlení**
+
 - Bez zátěže: $L_{max}$ = 500/(2·56) = **4,5 cm** → 10 cm je vedení.
 - Kapacita vedení: $C=t_{pd}/Z_0$ = 56 ps / 50 Ω = 1,12 pF/cm. Zátěž $C_d$ = 20 pF/10 cm = 2 pF/cm.
 - $\sqrt{1+2/1{,}12}$ = 1,67 → $t'_{pd}$ = **93 ps/cm**, $Z'_0$ = 50/1,67 = **30 Ω**, $L_{max}$ = **2,7 cm**.
@@ -52,6 +98,16 @@ Stripline w = 0,1, h = 0,3 (mezi plochami), t = 18 µm: **49,8 Ω**.
 ## 6. Odrazy a terminace (06)
 
 **Zadání:** budič 3,3 V, $R_i$ = 17 Ω, vedení 50 Ω, vysokoimpedanční vstup na konci.
+
+> **⚡ Rychlá odpověď**
+>
+> - Bez terminace: vyslaná vlna $U\frac{Z_0}{R_i+Z_0}$ = 2,46 V, na konci **4,93 V** (překmit 49 %).
+> - **Sériová:** $R_S=Z_0-R_i$ = **33 Ω** u vysílače, trvalý proud 0.
+> - **Paralelní:** $R=Z_0$ = 50 Ω na konci, trvalý proud **66 mA**.
+
+**📝 Vysvětlení**
+
+Výstupní odpor budiče a vedení tvoří dělič. Otevřený konec má Γ = +1, proto se tam napětí zdvojnásobí. Vlna se vrátí k budiči, odrazí se s $\Gamma_S$ a napětí na konci se postupně ustálí na 3,3 V.
 
 - Vyslaná vlna 3,3·50/67 = **2,46 V**, na otevřeném konci se zdvojnásobí na **4,93 V** (překmit 49 %).
 - $\Gamma_S$ = (17 − 50)/67 = −0,49; další hodnoty: 2,50; 3,69; 3,11 V…
@@ -66,6 +122,16 @@ Stripline w = 0,1, h = 0,3 (mezi plochami), t = 18 µm: **49,8 Ω**.
 
 **Zadání:** 12 V → 3,3 V, 2 A, 500 kHz, zvlnění 30 %.
 
+> **⚡ Rychlá odpověď**
+>
+> - $D=U_2/U_1$ = **0,275**
+> - $L=\frac{(U_1-U_2)D}{f\,\Delta I}$ = **8,0 µH** → 10 µH
+> - $I_{L,max}=I_2+\Delta I/2$ = **2,24 A** → cívka se saturací ≥ 3 A
+
+**📝 Vysvětlení**
+
+Zvlnění 30 % z 2 A je 0,6 A. Po zaokrouhlení L nahoru se zvlnění zmenší, proto se v bodě 3 počítá znovu.
+
 1. $D$ = 3,3/12 = **0,275**
 2. $L=\frac{(12-3{,}3)\cdot0{,}275}{500\text{k}\cdot0{,}6}$ = **8,0 µH** → volím 10 µH
 3. $\Delta I$ = 0,48 A, $I_{L,max}$ = **2,24 A** → cívka se saturací ≥ 3 A
@@ -76,9 +142,28 @@ Stripline w = 0,1, h = 0,3 (mezi plochami), t = 18 µm: **49,8 Ω**.
 
 **Zadání:** 3,3 V → 12 V, 0,3 A, 500 kHz, zvlnění 30 %.
 
-$D$ = 1 − 3,3/12 = **0,725**; $I_L$ = 0,3/0,275 = **1,09 A** (s účinností 85 % asi 1,28 A); $L=\frac{3{,}3\cdot0{,}725}{500\text{k}\cdot0{,}327}$ = **14,6 µH** → 15 µH; špička ≈ 1,26 A ideálně. **Past:** cívku a spínač dimenzuj na vstupní proud, ne na 0,3 A.
+> **⚡ Rychlá odpověď**
+>
+> - $D=1-U_1/U_2$ = **0,725**
+> - $I_L=\frac{I_2}{1-D}$ = **1,09 A**, špička ≈ 1,25 A
+> - $L=\frac{U_1D}{f\,\Delta I}$ = **14,6 µH** → 15 µH
+
+**📝 Vysvětlení**
+
+Cívkou boostu teče vstupní proud, zvlnění 30 % se proto bere z 1,09 A (0,327 A).
+
+$D$ = 1 − 3,3/12 = **0,725**; $I_L$ = 0,3/0,275 = **1,09 A** (s účinností 85 % asi 1,28 A); $L=\frac{3{,}3\cdot0{,}725}{500\text{k}\cdot0{,}327}$ = **14,6 µH** → 15 µH; špička ≈ 1,25 A ideálně. **Past:** cívku a spínač dimenzuj na vstupní proud, ne na 0,3 A.
 
 ## 9. LED (07, 13)
+
+> **⚡ Rychlá odpověď**
+>
+> - $R=(U-U_F)/I$: červená z 5 V **160 Ω**, modrá z 5 V **190 Ω**.
+> - Modrá z 3,3 V přes 330 Ω: jen **0,6 mA**.
+> - Zdroj proudu: $R_E=(U_B-U_{BE})/I$ = **32,5 Ω**.
+> - 5 LED z 24 V: odpor ztratí **2,55 W** (účinnost 65 %), spínaný budič **0,52 W**.
+
+**📝 Vysvětlení**
 
 | Zadání | Výpočet | Výsledek |
 |---|---|---|
@@ -93,11 +178,29 @@ $D$ = 1 − 3,3/12 = **0,725**; $I_L$ = 0,3/0,275 = **1,09 A** (s účinností 8
 
 ## 10. Laser (13)
 
+> **⚡ Rychlá odpověď**
+>
+> $$I=I_{th}+\frac{P_{opt}}{\eta_d}=\mathbf{46{,}7\ mA}$$
+
+**📝 Vysvětlení**
+
+Vztah $P_{opt}=\eta_d(I-I_{th})$ vyřešíme pro proud.
+
 SLD1121VS: $I_{th}$ = 40 mA, η = 0,45 mW/mA, požadavek 3 mW: $I$ = 40 + 3/0,45 = **46,7 mA**. Při ohřátí se $I_{th}$ posune, proto APC.
 
 ## 11. Blokovací kondenzátor (06, 10)
 
 **Zadání:** odběr skočí o 0,5 A na 20 ns, dovolený pokles 0,1 V.
+
+> **⚡ Rychlá odpověď**
+>
+> $$C=\frac{I\,\Delta t}{\Delta U}=\mathbf{100\ nF}$$
+>
+> Nad rezonancí $f_0=\frac{1}{2\pi\sqrt{LC}}$ rozhoduje indukčnost přívodu, proto krátké spoje a malé pouzdro.
+
+**📝 Vysvětlení**
+
+Kondenzátor musí po dobu skoku dodat náboj $I\,\Delta t$ = 10 nC a napětí přitom smí klesnout jen o $\Delta U$.
 
 $$C=\frac{I\,\Delta t}{\Delta U}=\frac{0{,}5\cdot20\text{n}}{0{,}1}=\mathbf{100\ nF}$$
 
@@ -111,6 +214,13 @@ Vliv přívodu (100 nF):
 Nad rezonancí rozhoduje **indukčnost, ne kapacita**. Proto krátké spoje a malé pouzdro.
 
 ## 12. Šířka a úbytek spoje
+
+> **⚡ Rychlá odpověď**
+>
+> - 2 A vně, 35 µm, +10 K: šířka **0,78 mm** (IPC-2221, mimo podklady).
+> - $R=\rho l/S$ = **31 mΩ**, úbytek $RI$ = **61 mV**, ztráta $RI^2$ = 0,12 W.
+
+**📝 Vysvětlení**
 
 > [!warning] Mimo podklady
 >
@@ -126,13 +236,39 @@ Nad rezonancí rozhoduje **indukčnost, ne kapacita**. Proto krátké spoje a ma
 
 ## 13. Dělič zpětné vazby (10/20)
 
+> **⚡ Rychlá odpověď**
+>
+> $$R_2=\frac{R_1}{U_2/U_{REF}-1}=\mathbf{3{,}05\ k\Omega}$$
+
+**📝 Vysvětlení**
+
+Vychází se z $U_2=U_{REF}(1+R_1/R_2)$, odkud se vyjádří $R_2$.
+
 $U_{REF}$ = 0,8 V, chci 5 V, $R_1$ = 16 kΩ: $R_2=\frac{16}{5/0{,}8-1}$ = **3,05 kΩ**. Slide to skládá z 3,3k ∥ 39k = 3,04k → 5,01 V.
 
 ## 14. Ferit a LC filtr (Power seminář, strany PDF 38 a 57)
+
+> **⚡ Rychlá odpověď**
+>
+> - $A=20\log\frac{Z_A+Z_F+Z_B}{Z_A+Z_B}$ = **21,6 dB**
+> - $f_0\approx f_{sw}/10$, $L=\frac{1}{(2\pi f_0)^2C}$ = **0,99 µH**
+
+**📝 Vysvětlení**
+
+Ferit zvětší impedanci smyčky z 20 na 240 Ω. Mezní kmitočet LC filtru volíme desetinu spínacího a z Thomsonova vztahu vyjádříme L.
 
 - $Z_A+Z_B$ = 20 Ω, ferit 220 Ω: $A=20\log(240/20)$ = **21,6 dB**.
 - $f_{sw}$ = 1,6 MHz → $f_0$ = 160 kHz, C = 1 µF: $L=\frac{1}{(2\pi f_0)^2C}$ = **0,99 µH**.
 
 ## 15. Pull-up I²C
+
+> **⚡ Rychlá odpověď**
+>
+> - $R_{p,min}=\frac{V_{DD}-V_{OL}}{I_{OL}}$ = **967 Ω**
+> - $R_{p,max}=\frac{t_r}{0{,}8473\,C_b}$ = **1,77 kΩ** (200 pF)
+
+**📝 Vysvětlení**
+
+Minimum: (3,3 − 0,4) V / 3 mA. Maximum: 300 ns / (0,8473 · 200 pF). Zdola omezuje proud výstupu, shora doba náběhu.
 
 Viz [05](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F05-sbernice.md): 3,3 V, 400 kb/s, 200 pF → 967 Ω až 1,77 kΩ. Při 400 pF na 400 kb/s by $R_{p,max}$ kleslo na 885 Ω, tedy **pod minimum**: nutný silnější výstup, repeater nebo nižší rychlost.

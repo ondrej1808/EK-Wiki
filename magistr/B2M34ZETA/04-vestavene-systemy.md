@@ -4,6 +4,19 @@
 >
 > Nakreslit blok systému (modul + HID + komunikace + IO + napájení), zdůvodnit **koupit × navrhnout** modul a rozdělit signály do **pěti skupin** podle nároků na DPS.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Blokové schéma:** univerzální modul (CPU, DDR, Flash, PMIC, Ethernet PHY) + HID + komunikace + vstupy a výstupy + napájení.
+> - **Vývojová deska:** levná a hned hotová, ale většinou jen pro vývoj (nezaručená dostupnost, teplota, konektory).
+> - **Průmyslový modul (SOM):** rychlé DDR je vyřešené, stačí jednodušší nosná deska; minus cena kusu a závislost na dodavateli.
+> - **Vlastní návrh:** cena v sérii, rozměr, nezávislost; minus dlouhý vývoj, DDR3, víc vrstev, riziko.
+> - **Pět skupin signálů:**
+>   1. pomalé (GPIO, I²C, SPI, CAN, RS485): malá smyčka, ochrana u konektoru
+>   2. napájení: krátké smyčky, šířka, blokování
+>   3. rychlé (DDR3, HDMI, LVDS, USB): $Z_0$, stejné délky, souvislá GND
+>   4. Ethernet: 100 Ω, oddělená kostra
+>   5. rádio: 50 Ω, pod anténou žádná měď
+
 Zdroj: `04_ZET_Emb.pdf`, slidy 2–10.
 
 ## Dřív a dnes (04/2)

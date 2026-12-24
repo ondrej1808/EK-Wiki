@@ -4,6 +4,15 @@
 >
 > Vyjmenovat fáze vývoje ve správném pořadí a u každé říct, **co je jejím cílem a co se na ní testuje**. Vyjmenovat body specifikace. Vysvětlit, proč se EMC a testovatelnost řeší hned na začátku.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Pořadí fází:** specifikace (marketing) → návrh prototypu → **prototyp** → **vzorky** → návrh finálního produktu → **pokusná série** → sériová výroba → technická podpora.
+> - **Prototyp:** funguje to vůbec? Oživení, vyrobitelnost, testovatelnost, první EMC a bezpečnost.
+> - **Vzorky:** funguje to vždy? Rozptyl parametrů, zátěžové testy, spolehlivost, náklady, EMC, **certifikace**.
+> - **Pokusná série:** umí to výroba? Výrobní postup, testery, balení.
+> - **Specifikace, 11 bodů:** vstupy a výstupy, mechanika a design, napájení, ovládání, prostředí, cílová skupina (cena), EMC, bezpečnost, spolehlivost, testovatelnost, balení.
+> - **EMC a testovatelnost hned na začátku:** cena opravy s fází roste a volnost řešení klesá; na hotové DPS už není místo na testovací body.
+
 Zdroj: `01_ZET_design_flow.pdf`, slidy 2–10; graf nákladů na EMC `Power_Seminar_2015EN.pdf`, strana s číslem slidu 13. Čísla v závorkách níže = přednáška/slide.
 
 ## Fáze

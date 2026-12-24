@@ -46,4 +46,4 @@
 <polyline points="327.0,158.0 333.0,158.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="330.0,60.0 430.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="434" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="443" y="65" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2"> ≈ 2U</tspan><tspan dy="4.2" font-size="11.1">in</tspan></text></svg>
+<text x="443" y="65" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2"> ≈ 2U</tspan><tspan dy="4.2" font-size="11.1">in</tspan></text></svg>

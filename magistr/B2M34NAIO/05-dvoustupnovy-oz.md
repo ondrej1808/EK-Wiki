@@ -2,6 +2,14 @@
 
 *Zdroj: `003_OpAmp_gm_over_id.pdf` s. 5–11; `006_OpAmp_60dB.pdf` s. 13–39; `007_OpAmp_80dB.pdf` s. 5–29; domácí úkoly hw05, hw07. **Přednášky:** `05 OpAmp-pro` s. 2–9, 25–27; `06 OpAmp návrh II` s. 2, 16–17, 30–41. Úplný návrh podle přednášky je v [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Diferenční stupeň + společný source: $A_v=\frac{g_{m1}}{g_{ds2}+g_{ds4}}\cdot\frac{g_{m6}}{g_{ds6}+g_{ds7}}$. V decibelech se zisky sčítají.
+> - Dva stupně, protože jeden má strop $\frac{g_m}{I_D}V_A$. Cena: dva póly, nutná kompenzace.
+> - $SR=\frac{I_5}{C_C}$. Neinvertující vstup je M2.
+> - Nulový systematický offset: $\frac{S_6}{S_4}=2\frac{S_7}{S_5}$.
+> - Malý $R_L$ zničí zisk 2. stupně, délka L nepomůže.
+
 ## Operační zesilovač jako blok
 
 **Bloky (05 s. 2, 8):** diferenční stupeň → druhý ziskový stupeň → (výstupní buffer), k tomu kompenzace a proudové reference. Pohled převodů: **V→I** (pár M1, M2) → **I→V** (zrcadlo M3, M4 a uzel s velkou impedancí) → **V→I** (M6) → **I→V** (M7 jako zátěž).

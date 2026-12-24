@@ -36,4 +36,4 @@
 <polyline points="379.2,145.0 290.0,145.0" fill="none" stroke="#1e7d3c" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="284.0,145.0 293.2,148.9 293.2,141.1" fill="#1e7d3c"/>
 <text x="278.4" y="130" text-anchor="end" fill="#1e7d3c" font-size="13"><tspan dy="0.0">šířka kódu 4: 1,7 LSB → DNL = +0,7</tspan></text>
-<text x="300" y="360" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">u</tspan><tspan dy="3.4" font-size="8.9">in</tspan><tspan dy="-3.4"> [LSB]; čárkovaně ideální přímka středy kódů</tspan></text></svg>
+<text x="300" y="360" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">u</tspan><tspan dy="3.4" font-size="8.9">in</tspan><tspan dy="-3.4"> [LSB]; čárkovaně ideální přímka středy kódů</tspan></text></svg>

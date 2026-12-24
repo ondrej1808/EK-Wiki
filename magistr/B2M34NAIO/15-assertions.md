@@ -2,6 +2,14 @@
 
 *Zdroj: přednáška `Přednáška Šťastný` (Ing. Jakub Šťastný, ASICentrum), s. 5–54. Hostující přednáška z 9. 11., do zkoušky očekávej jednu pojmovou otázku nebo čtení krátkého zápisu PSL (odhad).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - **Assertion** je tvrzení v návrhu, které musí vždy platit. Nesyntetizuje se a hlásí chybu hned u zdroje.
+> - Black box vidí jen výstupy, white box i vnitřní stavy.
+> - PSL: `assert always/never (vlastnost) @rising_edge(clk)`; `cover` měří, že situace nastala.
+> - Constrained random: náhodné stimuly v mezích + model + funkční pokrytí + semínko.
+> - 100 % code coverage není důkaz správnosti.
+
 ## Proč se verifikuje
 
 - Návrh číslicového bloku: asi **30 % RTL, 70 % verifikace** (dnes až 80 %).
@@ -86,7 +94,13 @@ end process;
 | `a[=3]` | 3 výskyty, ne nutně po sobě |
 | `a[->3]` | jako předchozí, ale sekvence končí třetím výskytem |
 
-Handshake: `{(req and not ack)[*4]; (req and ack)[*3]; (not req and ack)[*2]; (not req and not ack)[*2]}`. Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover`.
+Handshake:
+
+```vhdl
+{(req and not ack)[*4]; (req and ack)[*3]; (not req and ack)[*2]; (not req and not ack)[*2]}
+```
+
+Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover`.
 
 > [!warning] Mimo podklady: totéž v SVA a vacuous pass
 >

@@ -4,6 +4,17 @@
 >
 > **Povinnosti výrobce** před uvedením na trh, obsah **prohlášení o shodě**, rozdíl EMI × EMS, co zkouší řada **EN 61000-4-x**, kritéria A/B/C, co je RoHS, ISO 9001 a ISO 14001.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Povinnosti výrobce:** technická dokumentace, **prohlášení o shodě**, označení **CE**, identifikace výrobku a výrobce, prokázat shodu dozoru (ČOI), uchovat doklady **10 let**, sjednat nápravu nebo stažení.
+> - **CE** = výrobek splňuje předpisy, které se na něj vztahují. Odpovídá výrobce, ne zkušebna; není to značka kvality.
+> - **Prohlášení o shodě:** výrobce, výrobek, popis a určení, způsob posouzení, předpisy a normy, zkušební protokol, potvrzení bezpečnosti, datum a místo.
+> - **EMC = EMI** (kolik ruším) **+ EMS** (kolik vydržím). Mez odolnosti je vyšší než mez rušení.
+> - **EN 61000-4-x:** 2 ESD, 3 vyzařované VF pole, 4 burst, 5 surge, 6 VF po vedení, 8 magnetické pole sítě, 11 poklesy a výpadky.
+> - **Burst** 5/50 ns opakovaně, malá energie; **surge** 1,2/50 µs, velká energie.
+> - **Kritéria (mimo podklady):** A bez zhoršení, B zhoršení se samo obnoví, C nutný zásah obsluhy nebo restart.
+> - **RoHS:** Pb, Hg, Cd, Cr(VI), PBB, PBDE. **ISO 9001** kvalita, **ISO 14001** životní prostředí (certifikuje se firma, ne výrobek).
+
 Zdroj: `02_ZET_certifikace.pdf`, slidy 3–40. Meze rušení: `Power_Seminar_2015EN.pdf`, čísla natištěná na slidech 5, 11 a 12.
 
 ## Pojmy a povinnosti (02/4–10)

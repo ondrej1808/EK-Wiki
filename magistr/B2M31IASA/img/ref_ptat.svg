@@ -34,7 +34,7 @@
 <polyline points="244.0,183.0 260.0,170.0 260.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="244.0,197.0 260.0,210.0 260.0,220.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="258.4,208.7 254.6,200.6 249.6,206.6" fill="#1a1a1a"/>
-<text x="267" y="195" text-anchor="start" fill="#1a1a1a" font-size="14"><tspan dy="0.0">T</tspan><tspan dy="3.9" font-size="10.4">2</tspan><tspan dy="-3.9"> (N×)</tspan></text>
+<text x="267" y="195" text-anchor="start" fill="#1a1a1a" font-size="14"><tspan dy="0.0">T</tspan><tspan dy="3.9" font-size="10.4">2</tspan><tspan dy="-3.9"> (N×)</tspan></text>
 <polyline points="170.0,190.0 230.0,190.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="200" cy="190" r="3.4" fill="#1a1a1a"/>
 <polyline points="200.0,190.0 200.0,145.0 140.0,145.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>

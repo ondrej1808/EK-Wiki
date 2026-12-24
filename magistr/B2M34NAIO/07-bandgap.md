@@ -2,6 +2,14 @@
 
 *Zdroj: `002_BGR_intro_ideal.pdf` s. 3–23; `003_OpAmp_gm_over_id.pdf` s. 4; `008_BGR.pdf` s. 7–35; domácí úkol hw08 (verze 3).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Sečtu napětí, které s teplotou klesá ($V_{BE}$, asi −2 mV/°C), a napětí, které roste ($\Delta V_{BE}=U_T\ln N$).
+> - Brokaw: $V_{BGR}=V_{BE1}+2\frac{R_1}{R_2}U_T\ln N\approx1{,}2$ V. Záleží jen na **poměru** odporů.
+> - OZ vyrovná kolektorová napětí, tedy proudy. Vstup „+“ patří na kolektor Q1.
+> - Zbude parabola $T\ln T$, ve cvičení 12,6 ppm/°C.
+> - Druhý stabilní stav je nulový proud, proto startup.
+
 ## Princip
 
 Čip potřebuje napětí nezávislé na procesu, napájení a teplotě. Sečtou se dvě napětí s opačnou teplotní závislostí:

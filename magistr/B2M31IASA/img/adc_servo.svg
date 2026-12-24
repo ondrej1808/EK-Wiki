@@ -27,9 +27,9 @@
 <polygon points="452.0,240.0 461.2,243.9 461.2,236.1" fill="#1a1a1a"/>
 <rect x="300" y="215" width="150" height="50" rx="4" fill="#f4f7fb" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="375.0" y="236.5" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">1bitový DAC</tspan></text>
-<text x="375.0" y="253.5" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">+U</tspan><tspan dy="3.9" font-size="10.4">α</tspan><tspan dy="-3.9"> / −U</tspan><tspan dy="3.9" font-size="10.4">α</tspan></text>
+<text x="375.0" y="253.5" text-anchor="middle" fill="#1a1a1a" font-size="14"><tspan dy="0.0">+U</tspan><tspan dy="3.9" font-size="10.4">α</tspan><tspan dy="-3.9"> / −U</tspan><tspan dy="3.9" font-size="10.4">α</tspan></text>
 <polyline points="300.0,240.0 0.0,240.0 0.0,88.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="0.0,88.0 12.0,88.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="18.0,88.0 8.8,84.1 8.8,91.9" fill="#1a1a1a"/>
-<text x="580" y="228" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">0 pro C</tspan><tspan dy="3.4" font-size="8.9">ADC</tspan><tspan dy="-3.4"> ≥ C</tspan><tspan dy="3.4" font-size="8.9">REG</tspan><tspan dy="-3.4">, jinak 1</tspan></text>
+<text x="580" y="228" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">0 pro C</tspan><tspan dy="3.4" font-size="8.9">ADC</tspan><tspan dy="-3.4"> ≥ C</tspan><tspan dy="3.4" font-size="8.9">REG</tspan><tspan dy="-3.4">, jinak 1</tspan></text>
 <text x="150" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">integruj nahoru / dolů</tspan></text></svg>

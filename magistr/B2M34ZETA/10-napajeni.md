@@ -4,6 +4,23 @@
 >
 > **Buck, boost, buck-boost, flyback, push-pull, LDO**: vzorec, výhody, kdy použít. Nakreslit **proudové smyčky** bucku a boostu a pravidla layoutu. **Sekvence napájení**, **PoE**, kondenzátory **X a Y**. Nejrozsáhlejší blok spolu s high speed.
 
+> **⚡ Rychlá odpověď**
+>
+> | Topologie | $U_2$ | Kdy |
+> |---|---|---|
+> | Buck | $D\,U_1$ | $U_2<U_1$ |
+> | Boost | $U_1/(1-D)$ | $U_2>U_1$; vypnutý neodpojí výstup |
+> | Buck-boost | nahoru i dolů | Li-Ion → 3,3 V |
+> | Flyback | $\frac{D}{n(1-D)}U_1$ | izolovaný, do ≈ 200 W |
+> | Push-pull | podle převodu trafa | malé izolované napájení |
+> | LDO | $U_2<U_1$, $\eta\approx U_2/U_1$ | malý rozdíl napětí a proud, nízký šum |
+>
+> - **Kritická smyčka:** buck C1–spínač–D1, boost spínač–D1–C2 (mimo podklady). 1 cm spoje ≈ 10 nH ≈ 1 V při 100 A/µs.
+> - **Layout:** malé smyčky, krátká společná GND, malý uzel SW, FB z výstupního kondenzátoru, pod cívkou nic.
+> - **Sekvence:** sekvencer nebo PMIC, vypínat opačně. RC v EN je špatně, neřeší vypnutí.
+> - **PoE:** detekce **25,5 kΩ** → klasifikace → zapnutí, provoz 44–57 V, 15,4 W (PoE+ 30 W).
+> - **X** = L–N, rozdílové rušení, při průrazu vypadne pojistka. **Y** = k PE, souhlasné rušení, průraz ohrozí člověka.
+
 Zdroj: `10_ZET_PWR.pdf`, slidy 3–69; `Power_Seminar_2015EN.pdf` (dále „PS“ + číslo strany PDF).
 
 ## 1. Topologie

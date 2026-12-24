@@ -26,6 +26,15 @@
 
 **Zadání:** $f_{TIM}$ = 84 MHz. (a) servo na PC6 (TIM3_CH1, AF2): 50 Hz, puls 1 až 2 ms, střed 1,5 ms. (b) LED na PB0 přes PWM 20 kHz se střídou 35 %, jaké je rozlišení?
 
+> **⚡ Rychlá odpověď**
+>
+> 1. **Servo:** krok 1 µs → PSC = 83; perioda 20 ms → ARR = 19 999; střed CCR = 1500 (krajní polohy 1000 a 2000).
+> 2. **LED:** $84\,000\,000/20\,000 = 4200$ → PSC = 0, ARR = 4199, CCR = 1470; rozlišení asi 12 bitů.
+> 3. **Různé časovače**, protože perioda (ARR) je společná pro všechny kanály.
+> 4. **Init:** hodiny → pin na AF2 → PSC, ARR, CCR → PWM mód 1 s preloadem → `UG` → `CC1E` → `CEN`.
+
+**📝 Vysvětlení**
+
 **Řešení (a).** Zvolím krok čítače 1 µs: $PSC = 84 - 1 = 83$. Perioda 20 ms = 20 000 kroků, $ARR = 19\,999$. Střed: $CCR = 1500$, krajní polohy 1000 a 2000.
 
 **Řešení (b).** $84\,000\,000/20\,000 = 4200$, tedy $PSC = 0$, $ARR = 4199$, $CCR = 0{,}35 \cdot 4200 = 1470$. Rozlišení $\log_2 4200 \approx 12$ bitů. Vyšší frekvence PWM znamená menší ARR a hrubší střídu. Obě úlohy potřebují různou periodu, proto musí být na **různých časovačích** (jeden časovač má pro všechny kanály společné ARR).
@@ -49,6 +58,14 @@ Servo se napájí z vlastních 5 V, zemi má společnou s MCU.
 ## 2. UART a RS-485 (BRR a řízení směru)
 
 **Zadání:** spočti BRR pro (a) 9600 Bd z 16 MHz, (b) 115 200 Bd z 42 MHz. Doplň budič RS-485.
+
+> **⚡ Rychlá odpověď**
+>
+> 1. $BRR = f_{PCLK}/baud$: (a) 1667 = `0x683`, (b) 365 = `0x16D`.
+> 2. **Zapojení:** TX → DI, RX ← RO, GPIO → DE a `/RE`, A/B s 120 Ω na obou koncích.
+> 3. **Vysílání:** DE = 1 → bajty po `TXE` → počkat na **`TC`** → DE = 0.
+
+**📝 Vysvětlení**
 
 | | $f_{PCLK}/baud$ | BRR | skutečně | chyba |
 |---|---|---|---|---|
@@ -76,6 +93,15 @@ posli(buf, n):
 ## 3. I²C paměť EEPROM CAT24C256
 
 **Zadání:** připoj EEPROM, zapiš bajt na adresu `0x1234` a přečti ho zpět. PCLK1 = 42 MHz, 100 kHz.
+
+> **⚡ Rychlá odpověď**
+>
+> 1. **Zapojení:** SDA a SCL s pull-upy, adresa čipu `0x50` (zápis `0xA0`, čtení `0xA1`).
+> 2. **Registry:** CCR = 210, TRISE = 43, FREQ = 42.
+> 3. **Zápis:** START, `0xA0`, dva bajty adresy, data, STOP, pak čekat na ACK (max. 5 ms).
+> 4. **Čtení:** START, `0xA0`, dva bajty adresy, opakovaný START, `0xA1`, bajt, **NACK**, STOP.
+
+**📝 Vysvětlení**
 
 ![EEPROM CAT24C256 na sběrnici I2C s pull-up rezistory](magistr/B2M37AMP/img/cv-i2c-eeprom.svg)
 
@@ -105,6 +131,15 @@ cti(adr):
 ## 4. SPI: 74HC595 a sériová paměť
 
 **Zadání:** rozsviť 8 LED přes 74HC595 pomocí hardwarového SPI1. Pak naznač čtení sériové paměti 25LC256.
+
+> **⚡ Rychlá odpověď**
+>
+> 1. **Zapojení:** MOSI → DS, SCK → SHCP, GPIO → STCP.
+> 2. **SPI:** master, mód 0, 8 bitů, MSB první.
+> 3. **Zápis LED:** `DR` = data → čekat `TXE` a `BSY` = 0 → pulz STCP přepíše výstupy naráz.
+> 4. **25LC256:** čtení CS = 0, `0x03`, adresa (2 B), data, CS = 1; před zápisem samostatný rámec WREN `0x06`.
+
+**📝 Vysvětlení**
 
 ![Řízení osmi LED přes posuvný registr 74HC595 z SPI](magistr/B2M37AMP/img/cv-spi-595.svg)
 
@@ -142,6 +177,16 @@ zapis(adr,d): CS = 0; spi(0x06); CS = 1                 // WREN, samostatny rame
 
 **Zadání:** vzorkuj PA6 (ADC1_IN6) přesně 10 kHz do bufferu 1024 vzorků a zpracuj ho bez ztráty dat. Jaké bude rozlišení FFT?
 
+> **⚡ Rychlá odpověď**
+>
+> 1. **TIM2:** $84\,\text{MHz}/10\,\text{kHz} = 8400$ → PSC = 0, ARR = 8399, TRGO při update.
+> 2. **ADC:** spouštění z TIM2_TRGO, převod 4,57 µs, výsledek přes DMA.
+> 3. **DMA:** cirkulární, 1024 × 16 b, přerušení HT a TC; na polovinu bufferu je 51,2 ms.
+> 4. **FFT:** $\Delta f = 10\,000/1024 = 9{,}77$ Hz.
+> 5. Časovač spustit jako poslední.
+
+**📝 Vysvětlení**
+
 **Výpočet:** $84\,\text{MHz}/10\,\text{kHz} = 8400$, tedy TIM2: $PSC = 0$, $ARR = 8399$, TRGO při update. ADC takt 84/4 = 21 MHz, doba vzorkování 84 cyklů: $T = (84+12)/21\,\text{MHz} = 4{,}57\ \mu s$, to je hluboko pod periodou 100 µs. Přerušení HT/TC přijde každých $512/10\,000 = 51{,}2$ ms, tolik času je na zpracování poloviny. FFT z 1024 bodů: $\Delta f = 10\,000/1024 = 9{,}77$ Hz.
 
 ```c
@@ -168,6 +213,15 @@ Před ADC patří dolní propust s mezní frekvencí pod 5 kHz (Nyquist).
 ## 6. Tlačítko přes EXTI s ošetřením zákmitů
 
 **Zadání:** tlačítko mezi PB5 a GND přepíná LED na PA5. Zákmity do 10 ms, bez čekání v ISR.
+
+> **⚡ Rychlá odpověď**
+>
+> 1. **Zapojení:** PB5 vstup s pull-up, stisk = sestupná hrana.
+> 2. **Init:** hodiny i pro `SYSCFG`, `EXTICR` linka 5 = port B, `FTSR`, `IMR`, TIM3 jednorázově 20 ms.
+> 3. **ISR EXTI:** smazat `PR`, zakázat linku, spustit TIM3.
+> 4. **ISR TIM3:** smazat `UIF`; když je PB5 stále 0, přepnout LED; smazat `PR` a linku znovu povolit.
+
+**📝 Vysvětlení**
 
 **Zapojení:** PB5 vstup s vnitřním pull-up, sestupná hrana = stisk. EXTI linka 5 sdílí vektor `EXTI9_5`.
 
@@ -199,6 +253,15 @@ ISR TIM3:
 
 **Zadání:** WS2812B na PA7 (TIM3_CH2, AF2), takt čítače 16 MHz. Urči ARR a CCR a dobu přenosu 24 LED.
 
+> **⚡ Rychlá odpověď**
+>
+> 1. Bit 1,25 µs při 16 MHz → **ARR = 19**, bit 0: **CCR = 5** (312,5 ns), bit 1: **CCR = 14** (875 ns).
+> 2. 24 LED × 24 bitů × 1,25 µs = **720 µs**, s resetem asi 1,02 ms.
+> 3. PWM na TIM3_CH2, DMA při každém bitu přepisuje `CCR2`; pořadí G, R, B, MSB první.
+> 4. Na konec 250 nul = reset.
+
+**📝 Vysvětlení**
+
 **Z datového listu:** bit má asi 1,25 µs. T0H 220–380 ns, T1H 750 ns–1,6 µs, T0L 750 ns–1,6 µs, T1L 220–420 ns, reset > 300 µs v nule. Pořadí **G, R, B**, MSB první.
 
 $ARR = 16\,\text{MHz} \cdot 1{,}25\ \mu s - 1 = 19$, $CCR_0 = 5$ (312,5 ns), $CCR_1 = 14$ (875 ns).
@@ -227,6 +290,15 @@ Proč DMA: při 16 MHz je na bit jen 20 taktů, softwarové přepínání by roz
 
 **Zadání:** (a) vnitřní RTC z krystalu 32 768 Hz, probuzení každých 10 s, nastav 23:59:45. (b) přečti sekundy a minuty z externího RX8111CE.
 
+> **⚡ Rychlá odpověď**
+>
+> 1. **(a)** Děličky 127 a 255 dají z 32 768 Hz 1 Hz; čas v BCD `TR = 0x00235945`; `WUTR` = 9 pro 10 s.
+> 2. Postup: `DBP` → LSE → odemknout `WPR` → `INIT` → `PRER`, `TR` → konec `INIT` → wakeup → EXTI 22.
+> 3. **(b)** START, `0x64`, `0x10`, opakovaný START, `0x65`, sekundy (ACK), minuty (NACK), STOP.
+> 4. Převod z BCD: $(s \gg 4)\cdot 10 + (s\ \&\ 15)$.
+
+**📝 Vysvětlení**
+
 **(a)** $f_{1Hz} = \frac{32\,768}{(127+1)(255+1)} = 1$ Hz, tedy asynchronní dělička 127 a synchronní 255. Čas je v **BCD**: `TR = 0x00235945`. Wakeup z 1 Hz: `WUTR = 10 − 1 = 9`.
 
 ```c
@@ -254,6 +326,15 @@ Sekundy a minuty čti **jedním** přenosem, jinak může mezi nimi přeskočit 
 ## 9. Watchdog
 
 **Zadání:** (a) IWDG kolem 5 s, najdi i nejhorší případ. (b) WWDG z PCLK1 = 42 MHz, dělička 8, smí se obnovit nejdřív po polovině periody.
+
+> **⚡ Rychlá odpověď**
+>
+> 1. **IWDG:** dělička 64 → 500 Hz, **RLR = 2499** pro 5 s; kvůli rozptylu LSI 3,4 až 9,4 s, krmit častěji než po 3,4 s.
+> 2. Postup: `0x5555` → `PR`, `RLR` → `0xAAAA` → `0xCCCC`.
+> 3. **WWDG:** krok 780,2 µs, start `0x7F`, okno `W = 0x5F` → obnova mezi **25,0 a 49,9 ms**.
+> 4. Obnovovat z hlavní smyčky, ne z ISR časovače.
+
+**📝 Vysvětlení**
 
 **(a)** Dělička 64: $32\,000/64 = 500$ Hz, $RLR = 5 \cdot 500 - 1 = 2499$. LSI má podle datového listu 17 až 47 kHz, skutečný čas je tedy **3,4 až 9,4 s**. Program musí krmit častěji než po 3,4 s.
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 788 274" width="788" height="274" font-family="Arial, Helvetica, sans-serif"><rect x="-14" y="-12" width="100%" height="100%" fill="#ffffff"/><text x="170" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">násobný výstup</tspan></text>
-<text x="560" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">racionální poměr I</tspan><tspan dy="4.2" font-size="11.1">1</tspan><tspan dy="-4.2"> = (3/2) I</tspan><tspan dy="4.2" font-size="11.1">0</tspan></text>
+<text x="560" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">racionální poměr I</tspan><tspan dy="4.2" font-size="11.1">1</tspan><tspan dy="-4.2"> = (3/2) I</tspan><tspan dy="4.2" font-size="11.1">0</tspan></text>
 <polyline points="40.0,130.0 50.0,130.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="50.0,116.0 50.0,144.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
 <polyline points="56.0,113.0 56.0,147.0" fill="none" stroke="#1a1a1a" stroke-width="2.8" stroke-linejoin="round"/>
@@ -67,7 +67,7 @@
 <polyline points="310.0,90.0 310.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="310" cy="56" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="319" y="61" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">n</tspan></text>
-<text x="170" y="225" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">I</tspan><tspan dy="3.6" font-size="9.6">1</tspan><tspan dy="-3.6"> = I</tspan><tspan dy="3.6" font-size="9.6">2</tspan><tspan dy="-3.6"> = … = I</tspan><tspan dy="3.6" font-size="9.6">n</tspan><tspan dy="-3.6"> = I</tspan><tspan dy="3.6" font-size="9.6">0</tspan><tspan dy="-3.6"> (stejné W/L)</tspan></text>
+<text x="170" y="225" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">I</tspan><tspan dy="3.6" font-size="9.6">1</tspan><tspan dy="-3.6"> = I</tspan><tspan dy="3.6" font-size="9.6">2</tspan><tspan dy="-3.6"> = … = I</tspan><tspan dy="3.6" font-size="9.6">n</tspan><tspan dy="-3.6"> = I</tspan><tspan dy="3.6" font-size="9.6">0</tspan><tspan dy="-3.6"> (stejné W/L)</tspan></text>
 <text x="170" y="243" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan dy="0.0">bipolárně: chyba (n+1)/β od bázových proudů</tspan></text>
 <polyline points="420.0,130.0 430.0,130.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="430.0,116.0 430.0,144.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>

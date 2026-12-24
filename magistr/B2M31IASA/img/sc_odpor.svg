@@ -28,7 +28,7 @@
 <polyline points="384.0,60.0 431.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="469.0,60.0 516.0,60.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="431.0" y="53.0" width="38" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
-<text x="450.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">R</tspan><tspan dy="4.2" font-size="11.1">ekv</tspan><tspan dy="-4.2"> = T/C</tspan></text>
+<text x="450.0" y="46.0" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">R</tspan><tspan dy="4.2" font-size="11.1">ekv</tspan><tspan dy="-4.2"> = T/C</tspan></text>
 <circle cx="520" cy="60" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="520" y="50" text-anchor="middle" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">2</tspan></text>
 <text x="375" y="135" text-anchor="end" fill="#1a1a1a" font-size="13"><tspan dy="0.0">φ</tspan><tspan dy="3.6" font-size="9.6">1</tspan></text>

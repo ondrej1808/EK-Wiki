@@ -10,7 +10,7 @@
 <circle cx="90" cy="105" r="3.4" fill="#1a1a1a"/>
 <polyline points="90.0,105.0 200.0,105.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="204" cy="105" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="213" y="110" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">ref</tspan><tspan dy="-4.2"> ≈ 1,25 V</tspan></text>
+<text x="213" y="110" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">ref</tspan><tspan dy="-4.2"> ≈ 1,25 V</tspan></text>
 <polyline points="90.0,105.0 90.0,116.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="90.0,154.0 90.0,165.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="83.0" y="116.0" width="14" height="38" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
@@ -28,5 +28,5 @@
 <polyline points="79.0,233.0 101.0,233.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
 <polyline points="83.0,238.0 97.0,238.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="87.0,243.0 93.0,243.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
-<text x="240" y="150" text-anchor="start" fill="#c0392b" font-size="13"><tspan dy="0.0">M·U</tspan><tspan dy="3.6" font-size="9.6">t</tspan><tspan dy="-3.6"> ln N   (roste s T)</tspan></text>
-<text x="240" y="200" text-anchor="start" fill="#1f5fbf" font-size="13"><tspan dy="0.0">U</tspan><tspan dy="3.6" font-size="9.6">BE</tspan><tspan dy="-3.6">  (klesá, asi −2 mV/K)</tspan></text></svg>
+<text x="240" y="150" text-anchor="start" fill="#c0392b" font-size="13"><tspan dy="0.0">M·U</tspan><tspan dy="3.6" font-size="9.6">t</tspan><tspan dy="-3.6"> ln N   (roste s T)</tspan></text>
+<text x="240" y="200" text-anchor="start" fill="#1f5fbf" font-size="13"><tspan dy="0.0">U</tspan><tspan dy="3.6" font-size="9.6">BE</tspan><tspan dy="-3.6">  (klesá, asi −2 mV/K)</tspan></text></svg>

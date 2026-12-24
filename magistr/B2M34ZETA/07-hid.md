@@ -4,6 +4,16 @@
 >
 > Porovnat displeje a jejich rozhraní, vysvětlit **zapínací a vypínací sekvenci**, princip **LED matice** a proč nové LED parazitně svítí, a pravidla pro **tlačítko** a **kapacitní dotyk**.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Displeje:** TFT = RGB, LVDS, DSI, HDMI + podsvícení; OLED = kladné ELVDD a záporné ELVSS, bez podsvícení; znakový LCD = paralelně, I²C, SPI; digitron ≥ 170 V.
+> - **Zapnutí TFT:** VDD → data → (≥ 200 ms) podsvícení. **Vypnutí opačně.** Nejdřív logika a data, světlo nakonec.
+> - **LED:** $R=\frac{U_{CC}-U_F-U_{sw}}{I}$; červená ≈ 1,6–1,8 V, modrá a bílá ≈ 3 V, proto z 5 V.
+> - **Matice:** $m+n$ pinů ovládá $m\cdot n$ LED, sloupce se rychle střídají.
+> - **Parazitní svit:** nové LED svítí už od ≈ **0,1 mA**, stačí svodový nebo závěrný proud. Řešení: vlastní výstup expandéru pro každou LED.
+> - **Tlačítko:** ESD dioda, sériový R, RC 10 kΩ + 100 nF ($\tau$ = 1 ms), stínění na GND, síla ne do pájených plošek.
+> - **Kapacitní dotyk:** prst zvýší kapacitu elektrody; pod ní jen **mřížkovaná** GND, kolem zemní lem, ESD ochrana.
+
 Zdroj: `07_ZET_HID.pdf`, slidy 2–34.
 
 ## Displeje

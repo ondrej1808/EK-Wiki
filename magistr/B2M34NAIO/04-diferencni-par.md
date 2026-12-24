@@ -2,6 +2,14 @@
 
 *Zdroj: `005_Differential_pair.pdf` s. 7–28; `006_OpAmp_60dB.pdf` s. 3–28; `IAS-OTA.pdf` s. 2–4 (IASA). **Hlavní zdroj:** přednáška `04 Diferenční pár` s. 2–17, ICMR a SR `05` s. 25–27.*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Zdroj M5 dává stálý proud, pár M1/M2 ho dělí podle $V_{id}$, zrcadlo M3/M4 obě poloviny sečte.
+> - Zisk $A_v=g_{m1}(r_{ds2}\parallel r_{ds4})$, $CMRR\approx2g_mR_{ss}$.
+> - $GB=\frac{g_{m1}}{C_L}$, $SR=\frac{I_5}{C_L}$, jediný dominantní pól, proto je OTA stabilní.
+> - ICMR: dole $V_{DS5(sat)}+V_{GS1}$, nahoře $V_{DD}-\lvert V_{GS3}\rvert+V_{T1}$.
+> - Offset určuje hlavně vstupní pár: velká plocha a slabá inverze.
+
 ![Diferenční pár s aktivní zátěží](magistr/B2M34NAIO/img/diferencni-par.svg)
 
 ## Funkce

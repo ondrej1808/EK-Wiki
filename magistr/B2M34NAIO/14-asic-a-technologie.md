@@ -2,6 +2,14 @@
 
 *Zdroj: přednáška `02 Postup návrhu` s. 30–73 (úrovně abstrakce, typy ASIC, PLD, FPGA); `01 Úvod-opakování` s. 13–64 (technologie, spoje, spotřeba).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Typy podle toho, kolik masek je na míru: plně zákaznický a standardní buňky všechny, hradlové pole jen kovy, FPGA žádná.
+> - Volba podle počtu kusů: $n_{zvrat}=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}$.
+> - PROM programuje OR, PAL AND, PLA obojí. Paměťový prvek je tranzistor s plovoucím hradlem.
+> - Litografii zlepšuje OPC, PSM a EUV. SOI ruší latch-up, FinFET a GAA lépe ovládají kanál.
+> - Při zmenšování roste zpoždění spojů, zpoždění hradel klesá.
+
 V náplni předmětu (01 s. 3) jsou typy ASIC a jejich **porovnání** výslovně uvedené. Čekej otázku typu „porovnej a vyber“.
 
 ## Porovnání typů ASIC

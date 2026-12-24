@@ -2,6 +2,13 @@
 
 *Zdroj: přednášky `05 OpAmp-pro` s. 12–27 a `06 OpAmp návrh II` s. 2–19 (Jakovenko; postup podle Allena a Holberga). Číslování tranzistorů je z přednášky: M1 (−) a M2 (+) pár, M3/M4 PMOS zrcadlo, M5 zdroj páru, M6 PMOS 2. stupně, M7 jeho zátěž, M8 reference.*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Bez kompenzace dva blízké póly a PM ≈ 0. $C_C$ je **rozštěpí**: $p_1\approx-\frac{1}{g_{m6}R_IR_{II}C_C}$, $p_2\approx-\frac{g_{m6}}{C_L}$.
+> - Nula vpravo $z_1=+\frac{g_{m6}}{C_C}$ zvedá modul a ubírá fázi.
+> - $GB=\frac{g_{m1}}{C_C}$, $SR=\frac{I_5}{C_C}$. Pro PM 60°: $g_{m6}=10g_{m1}$ a $C_C\ge0{,}22C_L$.
+> - Pořadí návrhu: $C_C$ → $I_5$ → $S_{3,4}$ → $S_{1,2}$ → $S_5$ → $S_6$, $I_6$ → $S_7$ → kontrola zisku a výkonu.
+
 **Tohle je nejdůležitější kapitola předmětu:** dvě přednášky a jediný úplný návrhový příklad.
 
 ## Proč kompenzovat
@@ -168,6 +175,8 @@ Stejný postup jako v přednášce, jen rozměry počítám přes IC, protože p
 
 **Zadání:** VDD = 2,5 V, $C_L$ = 2 pF, GBW ≥ 2 MHz, SR ≥ 1 V/µs, PM ≥ 60°, $A_0$ ≥ 80 dB, ICC ≤ 10 µA. $I_\square$ = 388,3 / 105,8 nA; $n$ = 1,355 / 1,496; $V_A$ ≈ 9·L (N) a 14·L (P) voltů (L v µm).
 
+### Proudy, transkonduktance a PM
+
 1. **$C_C$** ≥ 0,22·2 = 0,44 pF → volím **1 pF** (rezerva na parazity, dobrá shoda).
 2. **$g_{m1}$** $=2\pi\cdot2\cdot10^6\cdot10^{-12}=12{,}6$ µS.
 3. **$I_{TAIL}$** ≥ SR·$C_C$ = **1 µA** → $I_{D1}$ = 0,5 µA → $g_m/I_D$ = 25,1 V⁻¹ (WI, dosažitelné).
@@ -175,6 +184,8 @@ Stejný postup jako v přednášce, jen rozměry počítám přes IC, protože p
 5. **$R_Z$** = 1/75 µS = **13,3 kΩ**.
 6. **PM bez $R_Z$:** $\omega_T/p_2=12{,}6/37{,}5$ → 18,5°; $\omega_T/z=12{,}6/75$ → 9,5°; PM ≈ **62°**. S $R_Z$: ≈ **71°**.
 7. **Spotřeba:** 0,5 (bias) + 1 + 5 = **6,5 µA** ✓.
+### Rozměry, zisk a rychlost přeběhu
+
 8. **Rozměry** $W=I_DL/(I_\square IC)$:
 
 | Tranzistor | $I_D$ | IC | L | W | Pozn. |
@@ -189,7 +200,9 @@ Stejný postup jako v přednášce, jen rozměry počítám přes IC, protože p
 10. **SR:** vnitřní 1 V/µs; na výstupu $(5-1)/2=2$ V/µs, rozhoduje vnitřní ✓.
 11. **Pól $p_1$** ≈ 80 Hz.
 
-**Kontrola numerickým modelem** ($C_1$ = 0,1 pF):
+### Kontrola numerickým modelem a oprava
+
+Model počítá s $C_1$ = 0,1 pF:
 
 ![Bodeho charakteristika](magistr/B2M34NAIO/img/oz-bode.svg)
 
@@ -204,7 +217,9 @@ Stejný postup jako v přednášce, jen rozměry počítám přes IC, protože p
 >
 > Průchod nulou je kvůli $p_2$ asi o 6 % níž než $g_{m1}/2\pi C_C$, takže **1,87 MHz požadavek 2 MHz těsně nesplní**. Zvýším proto $g_{m1}$ i $I_{TAIL}$ o 10 %: $g_{m1}$ = 13,8 µS, $I_{TAIL}$ = 1,1 µA, W₁ = 8,7 µm. Model pak dá $f_T$ ≈ 2,04 MHz a PM ≈ 69° s $R_Z$. U ruční volby proto počítej GBW s rezervou aspoň 10 %.
 
-> [!important] Co zhorší stabilitu
+### Co zhorší stabilitu
+
+> [!important] Souhrn
 >
 > Větší $C_L$ (u dvoustupňového OZ $p_2$ klesne, **zatímco u jednostupňového OTA větší $C_L$ stabilitu zlepší**), menší $g_{m6}$, menší $C_C$, větší $\beta$. Corner: menší $C_C$ a velké $g_{m1}$.
 

@@ -2,6 +2,14 @@
 
 *Zdroj: `002_BGR_intro_ideal.pdf` s. 3 (PVT a rozptyly); `004_Current_mirror.pdf` s. 22 (postup); `008_BGR.pdf` s. 20–35 (corners); `009_Layout_CMs_OpAmp.pdf` s. 26–27, 37 (mismatch). Přednášky: `02 Postup návrhu` s. 2–34, `06` s. 16–19, 27.*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Osm kroků: specifikace, zapojení a simulace, layout, DRC a LVS, extrakce, post-layout simulace, GDSII, test.
+> - Absolutní hodnoty na čipu mají chybu desítky %, **poměry** pod 1 %. Proto se navrhuje na poměrech.
+> - **Corners** mění všechny prvky stejně (PVT extrémy), **Monte Carlo** každý zvlášť (offset, výtěžnost).
+> - Pelgrom: $\sigma^2(\Delta V_T)=\frac{A_{VT}^2}{WL}+S^2D^2$. Poloviční σ stojí čtyřnásobnou plochu.
+> - Zrcadlo chce malé $g_m/I_D$, diferenční pár velké.
+
 ## Postup návrhu analogového bloku
 
 Přednáška 02 (s. 6) má **osm kroků**. Tohle pořadí se nauč:

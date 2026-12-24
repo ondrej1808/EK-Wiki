@@ -30,4 +30,4 @@
 <circle cx="434" cy="72" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="443" y="77" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">OUT</tspan></text>
 <text x="400" y="150" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">du</tspan><tspan dy="4.2" font-size="11.1">A</tspan><tspan dy="-4.2">/dt = I</tspan><tspan dy="4.2" font-size="11.1">−</tspan><tspan dy="-4.2">/C</tspan><tspan dy="4.2" font-size="11.1">C</tspan></text>
-<text x="400" y="172" text-anchor="middle" fill="#1f5fbf" font-size="14"><tspan dy="0.0">I</tspan><tspan dy="3.9" font-size="10.4">−</tspan><tspan dy="-3.9"> není omezen → SR → ∞</tspan></text></svg>
+<text x="400" y="172" text-anchor="middle" fill="#1f5fbf" font-size="14"><tspan dy="0.0">I</tspan><tspan dy="3.9" font-size="10.4">−</tspan><tspan dy="-3.9"> není omezen → SR → ∞</tspan></text></svg>

@@ -4,6 +4,17 @@
 >
 > L-I charakteristiku laseru a **prahový proud**, proč se reguluje **světelný výkon (APC)** přes monitorovací fotodiodu, požadavky na budič a tři způsoby buzení LED včetně výpočtu R.
 
+> **⚡ Rychlá odpověď**
+>
+> - **L-I charakteristika:** pod prahem $I_{th}$ svítí jen jako LED, nad prahem výkon roste lineárně: $P_{opt}=\eta_d\,(I-I_{th})$.
+> - **Teplota:** $I_{th}$ roste, takže při stálém proudu výkon klesá; roste i vlnová délka.
+> - **APC** = regulace na stálý výkon podle proudu monitorovací fotodiody, $I_{MD}=U_{REF}/R_M$. **ACC** drží jen proud, při ochlazení výkon vzroste a může laser zničit.
+> - **Budič laseru:** dost napětí (červený 2–3 V, modrý 5–7 V), regulace podle světla, DC i pulzy, pomalý náběh bez překmitu, omezení proudu, ESD ochrana.
+> - **LED se budí proudem:**
+>   - odpor $R=(U_{CC}-U_F)/I$: nejlevnější, proud závisí na napájení
+>   - lineární zdroj $I=(U_B-U_{BE})/R_E$: stálý proud, neruší, ztráty
+>   - spínaný budič $I=U_{SENSE}/R_{SENSE}$: účinný, ale cívka a EMC
+
 Zdroj: `13_ZET_laser_led_drv.pdf`, slidy 2–25.
 
 ## Laserová dioda (13/2–15)

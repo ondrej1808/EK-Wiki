@@ -2,6 +2,14 @@
 
 *Zdroj: `004_Current_mirror.pdf` s. 8–36; `Current_Mirrors_EN.pdf` (IASA) s. 2–26; `005_Differential_pair.pdf` s. 3–6. **Hlavní zdroj:** přednáška `03 Proudové zrcadlo` s. 2–31. Zesilovací stupně z téže přednášky jsou v [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Dioda převede proud na $V_{GS}$, druhý tranzistor ho převede zpět: $\frac{I_{OUT}}{I_{REF}}=\frac{(W/L)_2}{(W/L)_1}$.
+> - Jednoduché: $r_{out}=r_{ds}$, minimum $V_{ON}$. Kaskoda: $g_mr_{ds}^2$, minimum $V_T+2V_{ON}$. Wilson: řádově totéž díky zpětné vazbě.
+> - Chyby: různé $V_{DS}$ (λ), rozdíl $V_T$ a $K'$, výstup v triodě.
+> - Poměr se dělá počtem **stejných jednotek**, nikdy délkou L.
+> - Návrh: silná inverze a dlouhé L.
+
 ## Princip
 
 Referenční tranzistor je zapojen jako **dioda** (hradlo spojené s drainem), takže je vždy v saturaci. Referenční proud si vynutí $V_{GS}$ a stejné $V_{GS}$ dostane výstupní tranzistor. V saturaci pak teče proud v poměru rozměrů:

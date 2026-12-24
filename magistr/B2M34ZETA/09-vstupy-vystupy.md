@@ -4,6 +4,16 @@
 >
 > Nakreslit **chráněný digitální vstup** a vysvětlit každou součástku, **vhodné zapojení optronu**, rozdíl **low-side / high-side / push-pull** a čím chránit výstup.
 
+> **⚡ Rychlá odpověď**
+>
+> - **Digitální vstup od svorky:** TVS → ferit → sériový $R_2$ → $C_1$ (dolní propust) → diody na GND a do uzlu $V_{CL}$; $R_1$ definuje klid.
+> - **Proč $V_{CL}$ a ne VCC:** proud poruchy by zvedl napájení celé desky; $V_{CL}$ ho pohltí kondenzátorem a Zenerovou diodou.
+> - **Optron:** emitor na **GND**, signál z **kolektoru** s $R_C$ na napájení. Rušení přes vazební kapacitu odteče do GND.
+> - **Low-side** = otevřený kolektor/drain = **sink**, zátěž mezi +PWR a výstupem.
+> - **High-side** = otevřený emitor/source = **source**, zátěž mezi výstupem a GND.
+> - **Push-pull** = oba směry proudu.
+> - **Ochrany výstupu:** proudová, přepěťová (u indukční zátěže nulová dioda nebo TVS), ESD, teplotní (doplněk AI).
+
 Zdroj: `09_ZET_IO.pdf`, slidy 3–14.
 
 ## Digitální vstup (09/4–5)

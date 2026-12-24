@@ -65,4 +65,4 @@
 <polyline points="510.0,134.0 500.0,134.0 500.0,170.0 600.0,170.0 600.0,80.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="566.0,120.0 600.0,120.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="600" cy="120" r="3.4" fill="#1a1a1a"/>
-<text x="490" y="205" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">ztrátový (g</tspan><tspan dy="3.6" font-size="9.6">m2</tspan><tspan dy="-3.6"> zapojený jako odpor 1/g</tspan><tspan dy="3.6" font-size="9.6">m2</tspan><tspan dy="-3.6">)</tspan></text></svg>
+<text x="490" y="205" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">ztrátový (g</tspan><tspan dy="3.6" font-size="9.6">m2</tspan><tspan dy="-3.6"> zapojený jako odpor 1/g</tspan><tspan dy="3.6" font-size="9.6">m2</tspan><tspan dy="-3.6">)</tspan></text></svg>

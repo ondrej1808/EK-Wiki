@@ -23,7 +23,7 @@
 <circle cx="215" cy="80" r="3.4" fill="#1a1a1a"/>
 <circle cx="254" cy="80" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="263" y="85" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
-<text x="170" y="185" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2">/U</tspan><tspan dy="4.2" font-size="11.1">in</tspan><tspan dy="-4.2"> = g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2"> R</tspan></text>
+<text x="170" y="185" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2">/U</tspan><tspan dy="4.2" font-size="11.1">in</tspan><tspan dy="-4.2"> = g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2"> R</tspan></text>
 <text x="560" y="8" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">b) zesilovač proudu</tspan></text>
 <circle cx="410" cy="66" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <polyline points="418.0,54.0 452.0,54.0" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
@@ -60,7 +60,7 @@
 <polyline points="629.0,148.0 651.0,148.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
 <polyline points="633.0,153.0 647.0,153.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="637.0,158.0 643.0,158.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
-<text x="560" y="185" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2">/I</tspan><tspan dy="4.2" font-size="11.1">in</tspan><tspan dy="-4.2"> = g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2"> R</tspan></text>
+<text x="560" y="185" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2">/I</tspan><tspan dy="4.2" font-size="11.1">in</tspan><tspan dy="-4.2"> = g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2"> R</tspan></text>
 <text x="170" y="225" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">c) sumátor</tspan></text>
 <circle cx="40" cy="266" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="31" y="271" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">1</tspan></text>
@@ -106,7 +106,7 @@
 <circle cx="300" cy="280" r="3.4" fill="#1a1a1a"/>
 <circle cx="344" cy="280" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="353" y="285" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
-<text x="170" y="425" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2"> = (g</tspan><tspan dy="4.2" font-size="11.1">m1</tspan><tspan dy="-4.2">U</tspan><tspan dy="4.2" font-size="11.1">1</tspan><tspan dy="-4.2"> + g</tspan><tspan dy="4.2" font-size="11.1">m2</tspan><tspan dy="-4.2">U</tspan><tspan dy="4.2" font-size="11.1">2</tspan><tspan dy="-4.2">)/g</tspan><tspan dy="4.2" font-size="11.1">m</tspan></text>
+<text x="170" y="425" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2"> = (g</tspan><tspan dy="4.2" font-size="11.1">m1</tspan><tspan dy="-4.2">U</tspan><tspan dy="4.2" font-size="11.1">1</tspan><tspan dy="-4.2"> + g</tspan><tspan dy="4.2" font-size="11.1">m2</tspan><tspan dy="-4.2">U</tspan><tspan dy="4.2" font-size="11.1">2</tspan><tspan dy="-4.2">)/g</tspan><tspan dy="4.2" font-size="11.1">m</tspan></text>
 <text x="170" y="447" text-anchor="middle" fill="#1a1a1a" font-size="13"><tspan dy="0.0">OTA vpravo má funkci odporu 1/g</tspan><tspan dy="3.6" font-size="9.6">m</tspan></text>
 <text x="560" y="225" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold"><tspan dy="0.0">d) integrátor</tspan></text>
 <circle cx="440" cy="276" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -134,4 +134,4 @@
 <circle cx="610" cy="290" r="3.4" fill="#1a1a1a"/>
 <circle cx="654" cy="290" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="663" y="295" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan></text>
-<text x="560" y="425" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2">/U</tspan><tspan dy="4.2" font-size="11.1">in</tspan><tspan dy="-4.2"> = g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2">/(sC)</tspan></text></svg>
+<text x="560" y="425" text-anchor="middle" fill="#1f5fbf" font-size="15"><tspan dy="0.0">U</tspan><tspan dy="4.2" font-size="11.1">o</tspan><tspan dy="-4.2">/U</tspan><tspan dy="4.2" font-size="11.1">in</tspan><tspan dy="-4.2"> = g</tspan><tspan dy="4.2" font-size="11.1">m</tspan><tspan dy="-4.2">/(sC)</tspan></text></svg>

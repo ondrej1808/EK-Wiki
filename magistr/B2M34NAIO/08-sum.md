@@ -4,6 +4,13 @@
 >
 > Přednášky ani cvičení NAIO šum neodvozují. Zmiňují jen, že MOS OZ má malý proudový šum a větší šum 1/f (06 s. 2) a že $e_n$, $i_n$ patří k parametrům OZ (05 s. 4). Zbytek kapitoly je z obecných znalostí, priorita je nízká.
 
+> **⚡ Rychlé shrnutí**
+>
+> - Tepelný šum je bílý: rezistor $4kTR$, kanál MOS $4kT\gamma g_m$. Blikavý klesá s kmitočtem: $\frac{K_f}{C_{ox}WL}\cdot\frac1f$.
+> - Na vstupu: $\frac{4kT\gamma}{g_m}+\frac{K_f}{C_{ox}WL}\cdot\frac1f$.
+> - Vstupní pár chce **velké** $g_m$, zátěž a zrcadla **malé**.
+> - 1/f snížím plochou, PMOS vstupem nebo chopperem. Vzorkování přidá $kT/C$.
+
 ## Zdroje šumu
 
 | Zdroj | Hustota | Vlastnost |
@@ -29,7 +36,7 @@ $$
 
 *Vlastní ilustrační graf: bílá složka 53 nV/√Hz z příkladu níže, lomový kmitočet $f_c$ = 2 kHz je zvolený.*
 
-**Lomový kmitočet $f_c$:** obě složky jsou stejné. $f_c=\dfrac{K_f\,g_m}{4kT\gamma\,C_{ox}WL}$. Efektivní hodnota se dostane integrací hustoty přes pásmo; u jednopólového systému je šumová šířka pásma $\frac{\pi}{2}f_{-3dB}$.
+**Lomový kmitočet $f_c$:** obě složky jsou stejné. $f_c=\frac{K_f\,g_m}{4kT\gamma\,C_{ox}WL}$. Efektivní hodnota se dostane integrací hustoty přes pásmo; u jednopólového systému je šumová šířka pásma $\frac{\pi}{2}f_{-3dB}$.
 
 ## Diferenční pár s aktivní zátěží
 

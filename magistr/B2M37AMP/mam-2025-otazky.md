@@ -10,7 +10,7 @@ Soubor „MAM 2025 Otázky, příklady“ (P. Skalický, katedra radioelektronik
 
 ## A. Teoretické otázky
 
-### Procesor a program
+### Procesor a program (1–9)
 
 1. **Proč mají některé procesory kromě priority i úrovně priority?** Úroveň (preempční priorita) rozhoduje, zda smí přerušení přerušit jinou běžící ISR. Podpriorita rozhoduje jen o pořadí, když čeká víc přerušení stejné úrovně.
 2. **V jaké paměti a s jakým přístupem může být interpretovaný program?** (†) V libovolné paměti, kterou umí interpret číst jako data: Flash, RAM, EEPROM, externí sériová paměť, SD karta. Nemusí být v programovém prostoru. Skoky vyžadují přístup na libovolnou adresu, při sekvenčním médiu si interpret program načte do RAM.
@@ -21,6 +21,9 @@ Soubor „MAM 2025 Otázky, příklady“ (P. Skalický, katedra radioelektronik
 7. **Zásobník ARM** se při plnění pohybuje **k nižším adresám** a SP ukazuje na **poslední uloženou** položku (full descending).
 8. **Lze otestovat potřebnou hloubku zásobníku?** Ano: zásobník se předem vyplní vzorem (např. `0xA5A5A5A5`) a po běhu se najde nejvzdálenější přepsané slovo (high-water mark). Staticky přes `-fstack-usage` a strom volání, k tomu připočti vnořená přerušení.
 9. **Jak ARM získá 32bitovou konstantu nebo adresu, když má instrukce nejvýš 32 bitů?** Z tabulky konstant za kódem (literal pool): `LDR Rx, [PC, #offset]`, nebo dvojicí `MOVW` + `MOVT` po 16 bitech.
+
+### Procesor a program (10–18)
+
 10. **Co se ukládá při předání řízení jiné úloze?** Kontext: registry R0–R12, SP, LR, PC, xPSR, případně registry FPU.
 11. **Na co převede kompilátor program?** Na strojový kód cílového procesoru (přes assembler do objektových souborů, které spojí linker).
 12. **Co lze zjistit ze strojového kódu?** Zpětně instrukce (disassemblerem), ale jen když je znám typ procesoru. Komentáře, názvy proměnných a typy ne.
@@ -201,7 +204,7 @@ $x = (-1)^s \cdot 1{,}f \cdot 2^{e-127}$. Pozor, zadání uvádí **nejdřív ex
 | 0111 1111 = 127 | 1, 0000… | $-1 \cdot 2^0$ | **−1** | `0xBF800000` |
 | 0111 1110 = 126 | 1, 1000… | $-1{,}5 \cdot 2^{-1}$ | **−0,75** | `0xBF400000` |
 
-### D3. Programy (assembler a C)
+### D3. Programy 1 a 2: součet a součet v BCD
 
 **1. Součet dvou 16bitových čísel.** Výsledek má až 17 bitů.
 
@@ -244,6 +247,8 @@ soucet_bcd: MOVW R2, #0x6666
 
 Kontrola: `0x4567 + 0x5678` dá `0x10245` (4567 + 5678 = 10 245). Ověřeno na 20 000 náhodných dvojicích.
 
+### D3. Programy 3 až 5: násobení
+
 **3. Násobení bez znaménka:** výsledek má 32 bitů.
 
 ```c
@@ -270,6 +275,8 @@ k_posun:   LSR  R1, R0, #3
 ```
 
 Pro $x = 1000$ vyjde 2125, pro 65 535 vyjde 139 261 (přesně 139 261,875). Výsledek se do 16 bitů nevejde.
+
+### D3. Úlohy 6 a 7: mantisa a čítač s displejem
 
 **6. Kolik bitů na mantisu a exponent?** Čtu zadání jako 4 platné desetinné číslice a rozsah $10^{-3}$ až $10^{3}$:
 

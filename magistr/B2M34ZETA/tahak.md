@@ -2,7 +2,7 @@
 
 > [!important] Pořadí čtení
 >
-> 1. teplo → 2. zdroje → 3. rychlé spoje → 4. sběrnice → 5. CE a EMC → 6. zbytek. Před testem jen tučné.
+> Teplo (1) → zdroje (2) → rychlé spoje (3) → sběrnice (4) → CE a EMC (5) → zbytek (6). Čísla odpovídají částem taháku. Před testem čti jen tučné.
 
 ## 1. Teplo
 

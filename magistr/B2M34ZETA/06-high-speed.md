@@ -4,6 +4,18 @@
 >
 > **Kdy je spoj vedení** ($L_{max}$), vzorec a pravidla pro $Z_0$, šest **terminací**, **skladby vrstev**, vyrovnání délek a pravidla pro USB, Ethernet a DDR3. Je to nejdelší přednáška (78 slidů).
 
+> **⚡ Rychlá odpověď**
+>
+> $$f_{hrany}\approx\frac1{\pi t_r}\qquad L_{max}=\frac{t_r}{2\,t_{pd}}\qquad Z_0=\sqrt{\frac LC}\qquad\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
+>
+> - **Spoj je vedení**, když je delší než $L_{max}$. Rozhoduje strmost hrany, ne frekvence. (Vzorec pro Γ je mimo podklady.)
+> - **Microstrip** 56 ps/cm, 50 Ω při w = 2h; **stripline** 71 ps/cm, 50 Ω při w = h/3. $Z_0$ roste s užším spojem, větším h a menším $\varepsilon_r$.
+> - **Terminace:** sériová $R_S=Z_0-R_i$ u vysílače · paralelní $R=Z_0$ na konci · Theveninova $R_1\parallel R_2=Z_0$ · RC · diody · kombinovaná.
+> - **4 vrstvy: S–GND–PWR–S.** Každá signálová vrstva sousedí s plochou, skladba je symetrická, pravidlo 20H, GND nerozříznout prokovy.
+> - **Délky:** rozdíl časů ≈ 5 % $t_r$, související spoje do stejné vrstvy.
+> - **USB** 90 Ω, **LVDS a Ethernet** 100 Ω. Ethernet: PHY → trafo → RJ45, kostra oddělená, pod trafem žádná plocha.
+> - **DDR3:** fly-by s $V_{TT}$ na konci, 1,5 V, $V_{REF}$ = 0,75 V, min. 4 vrstvy, mezery 2w ve třídě a 3w mezi třídami.
+
 Zdroj: `06_ZET_High_Speed.pdf`, slidy 7–78.
 
 ## 1. Rozhoduje hrana, ne frekvence (06/7, 17–18)

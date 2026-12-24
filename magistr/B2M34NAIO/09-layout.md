@@ -2,6 +2,14 @@
 
 *Zdroj: `009_Layout_CMs_OpAmp.pdf` s. 13–54; `010_Layout_DP_DRC.pdf` (stejné jádro, navíc postup routingu a verifikace); `Layout02.pdf` (Maloberti) s. 4–38; `HW_09_-_OpAmp_Layout.pdf`, řešení hw10. Přednášky: `02` s. 11–25, `03` s. 10–12, `06` s. 20–29, `01` s. 40–49, 58.*
 
+> **⚡ Rychlé shrnutí**
+>
+> - Shoda: stejná orientace, stejné jednotky, dummy po obvodu, symetrické spoje.
+> - **ABBA** (common centroid) vyruší lineární gradient, ABAB ne.
+> - Prsty zmenší odpor hradla a kapacitu drainu.
+> - WPE a STI posouvají $V_{TH}$ a proud: držet odstup od jámy, souvislá difúze s dummy.
+> - Anténní efekt: dioda nebo přeskok do vyššího kovu. Latch-up: husté tapy a guard ringy.
+
 ## Matching
 
 Přesná zrcadla potřebují chybu poměru pod 0,1 %, zatímco rozptyl procesu přes čip přesahuje 10 % (009 s. 26). Záchranou je shoda **sousedních** prvků.

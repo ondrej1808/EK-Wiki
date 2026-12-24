@@ -338,6 +338,7 @@
           code: 'B2M31IASA', title: 'Implementace analogových soustav',
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce, tahák, plán', src: MG_IASA + '00-prehled-zkouska.md' },
+            { type: 'pdf',  label: '⭐ Vypracované otázky 1–41 (PDF)', src: MG_IASA + 'pdf/IASA-otazky-1-41.pdf' },
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 1–20', src: MG_IASA + '27a-otazky-2-cast-zkousky.md' },
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 21–41', src: MG_IASA + '27b-otazky-2-cast-zkousky.md' },
             { type: 'note', label: '1 – Model diody',                     src: MG_IASA + '01-model-diody.md' },
@@ -387,6 +388,7 @@
           code: 'B2M34NAIO', title: 'Návrh analogových integrovaných obvodů',
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce, tahák, plán', src: MG_NAIO + '00-prehled-zkouska.md' },
+            { type: 'pdf',  label: '⭐ Příprava ke zkoušce (PDF)', src: MG_NAIO + 'pdf/NAIO-priprava-ke-zkousce.pdf' },
             { type: 'cards', label: 'Kartičky (100)', src: 'set=json/magistr-naio.json&subject=NAIO' },
             { type: 'note', label: '1 – MOSFET a gm/ID', src: MG_NAIO + '01-mosfet-gm-id.md' },
             { type: 'note', label: '2 – Postup návrhu, PVT, mismatch', src: MG_NAIO + '02-postup-navrhu-pvt-mismatch.md' },
@@ -409,6 +411,7 @@
           code: 'B2M34ZETA', title: 'Návrh zakázkové elektroniky',
           resources: [
             { type: 'note', label: '⭐ Přehled a plán k testu', src: MG_ZETA + '00-prehled-zkouska.md' },
+            { type: 'pdf',  label: '⭐ Příprava k testu (PDF)', src: MG_ZETA + 'pdf/ZETA-priprava-k-testu.pdf' },
             { type: 'cards', label: 'Kartičky (78)', src: 'set=json/magistr-zeta.json&subject=ZETA' },
             { type: 'note', label: '⭐ Tahák (30 min před testem)', src: MG_ZETA + 'tahak.md' },
             { type: 'note', label: '01 – Design flow', src: MG_ZETA + '01-design-flow.md' },
@@ -481,6 +484,8 @@
           code: 'B2M37AMP', title: 'Aplikace mikroprocesorů',
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce (forma, tahák, plán)', src: MG_AMP + '00-prehled-zkouska.md' },
+            { type: 'pdf',  label: '⭐ Příklady a otázky (PDF)', src: MG_AMP + 'pdf/AMP-priklady-a-otazky.pdf' },
+            { type: 'pdf',  label: '⭐ Teorie, 381 kontrolních otázek (PDF)', src: MG_AMP + 'pdf/AMP-teorie-kontrolni-otazky.pdf' },
             { type: 'cards', label: 'Kartičky – teorie (141)', src: 'set=json/magistr-amp.json&subject=AMP' },
             { type: 'note', label: '⭐ Praktické příklady ze zkoušky – řešení', src: MG_AMP + 'prakticke-priklady.md' },
             { type: 'note', label: 'Cvičné praktické příklady (AI)', src: MG_AMP + 'cvicne-priklady.md' },
