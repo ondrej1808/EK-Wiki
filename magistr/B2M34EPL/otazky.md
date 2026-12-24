@@ -244,11 +244,29 @@ Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ t�
 
 > **⚡ Rychlá odpověď**
 >
-> Kvanta kmitů mřížky, při kterých sousední atomy kmitají **ve fázi**. V grafu $E = \hbar\omega$: větev vychází z nuly, pro malá $q$ je lineární ($\omega \approx v_s q$, $v_s$ = rychlost zvuku) a na hranici Brillouinovy zóny $q = \pi/a$ má maximum (dolní křivka).
+> **Akustické fonony** = kvanta kmitů mřížky, při kterých se sousední atomy pohybují **společně (ve fázi)**, jako při šíření zvuku.
 >
-> ![](magistr/B2M34EPL/img/paste-ac9016e86e041cb879ded105b7ac6b5618db4aa1.jpg)
+> Graf $E(q)$: větev **začíná v nule**, pro malá $q$ roste lineárně ($E = \hbar v_s q$, $v_s$ = rychlost zvuku) a na hranici Brillouinovy zóny $q = \pi/a$ má maximum.
+>
+> ![](magistr/B2M34EPL/img/fonon-akusticka.svg)
 
 **📝 Vysvětlení**
+
+**✔ Co říká E(q)**
+
+**Disperzní charakteristika** $E(q)$ říká, jakou energii $E = \hbar\omega$ má kmit s danou vlnovou délkou $\lambda$.
+- **Vodorovně** $q = 2\pi/\lambda$: vlevo dlouhé vlny, vpravo krátké. Na hranici zóny je $\lambda = 2a$, kratší vlny už nic nového nepopisují.
+- **Svisle** energie jednoho fononu, tedy jak rychle atomy kmitají.
+- **Sklon** křivky je rychlost, kterou se vlna šíří: $v = \dfrac1\hbar\dfrac{dE}{dq}$.
+
+**✔ Jak si větve zapamatovat**
+
+- **Akustická = zvuk = spolu.** Při $q = 0$ je vlna nekonečně dlouhá, celý krystal se jen posune. Pružiny mezi atomy se nenapnou, energie je nulová, proto větev **začíná v nule (dole)**.
+- **Optická = proti sobě.** Sousedé jdou proti sobě i při $q = 0$, pružiny se napínají vždy, proto větev **začíná nahoře**. U iontových krystalů jde o kladné a záporné ionty, vznikne kmitající dipól a ten rozkmitá světlo, odtud název.
+
+![](magistr/B2M34EPL/img/fonon-kmity.gif)
+
+Větší plné kuličky jsou těžší atomy, menší prázdné lehčí. Oba kmity mají stejnou vlnovou délku (stejné $q$), tečky v grafu ukazují jejich energii. Výchylky jsou pro názornost nakreslené svisle (příčné kmity).
 
 Kvanta kmitů v krystalové mřížce: pohybují se ve stejném směru a fázi
 
@@ -262,11 +280,21 @@ Akustická větev: sousední atomy kmitají **ve fázi**. $\omega(0) = 0$, pro m
 
 > **⚡ Rychlá odpověď**
 >
-> Kvanta kmitů mřížky, při kterých sousední atomy kmitají **v protifázi**; existují jen pro ≥ 2 atomy v primitivní buňce. V grafu $E = \hbar\omega$: větev má v $q = 0$ nenulové maximum a k hranici zóny $q = \pi/a$ klesá (horní křivka).
+> **Optické fonony** = kvanta kmitů mřížky, při kterých se sousední atomy pohybují **proti sobě (v protifázi)**. Existují jen pro ≥ 2 atomy v primitivní buňce.
 >
-> ![](magistr/B2M34EPL/img/paste-c1a1ab0517d2a09b6fc2355466d82e7aafefeae9.jpg)
+> Graf $E(q)$: větev leží **nahoře**, v $q = 0$ má nenulové maximum a k hranici Brillouinovy zóny $q = \pi/a$ klesá.
+>
+> ![](magistr/B2M34EPL/img/fonon-opticka.svg)
 
 **📝 Vysvětlení**
+
+**✔ Jak si větve zapamatovat**
+
+- **Optická = proti sobě.** Sousedé jdou proti sobě i při $q = 0$, pružiny se napínají vždy, proto větev **začíná nahoře**. U iontových krystalů jde o kladné a záporné ionty, vznikne kmitající dipól a ten rozkmitá světlo, odtud název.
+
+![](magistr/B2M34EPL/img/fonon-kmity.gif)
+
+Větší plné kuličky jsou těžší atomy, menší prázdné lehčí.
 
 Kvanta kmitů v krystalické mřížce pohybující se proti sobě v protifázi
 
