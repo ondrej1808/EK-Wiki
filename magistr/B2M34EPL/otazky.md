@@ -215,13 +215,30 @@ Konstrukce:
 
 > **⚡ Rychlá odpověď**
 >
-> Dvě FCC mřížky posunuté o $\tfrac14$ tělesové úhlopříčky, každá z **jiného druhu atomů** (GaAs, ZnS). Nakreslíme atom uprostřed tetraedru a v jeho rozích 4 sousedy druhého druhu.
+> Dvě FCC mřížky posunuté o $\tfrac14$ tělesové úhlopříčky, každá z **jiného druhu atomů** (GaAs, ZnS). Atom má **4 nejbližší sousedy druhého druhu** v rozích čtyřstěnu, vazby svírají 109,5°.
 >
-> ![](magistr/B2M34EPL/img/paste-30dd292b5d7e56649a0e795c97616cbb2fcea14c.jpg)
+> ![](magistr/B2M34EPL/img/tikz-sfalerit-postup.svg)
 
 **📝 Vysvětlení**
 
-Dvě FCC mřížky posunuté o $\tfrac14$ tělesové úhlopříčky, každá z **jiného druhu atomů** (GaAs, ZnS). Každý atom má **4 nejbližší sousedy druhého druhu** v rozích tetraedru.
+**✔ Postup kreslení**
+
+1. Nakreslíme krychli o hraně $a/2$ (osmina buňky).
+2. Doprostřed dáme atom Ga.
+3. Sousedy As dáme do 4 rohů: dole na jednu úhlopříčku, nahoře na tu **druhou**. Žádní dva sousedé neleží na společné hraně.
+4. Střed spojíme se všemi čtyřmi a popíšeme atomy a úhel 109,5°.
+
+**✔ Úhel a délka vazby**
+
+Čtyři sousedé tvoří pravidelný čtyřstěn (tetraedr). Vazby svírají $\cos\theta = -\tfrac13$, tedy $\theta = 109{,}5°$. **Pozor, 120° to není**: ten patří rovinné hybridizaci sp² (grafit, grafen). Délka vazby je čtvrtina tělesové úhlopříčky, $d = \dfrac{a\sqrt3}{4}$, počet nejbližších sousedů 4.
+
+**✔ Diamantová a sfaleritová mřížka**
+
+Geometrie je stejná, liší se jen obsazení:
+- **Diamantová:** všechny atomy stejné (C, Si, Ge).
+- **Sfaleritová:** sousedé jsou vždy druhého prvku (GaAs, InP, ZnS).
+
+**SiC** má dva různé prvky, proto jeho kubická forma 3C-SiC je sfaleritová, ne diamantová ([P14, s. 43](pdfviewer.html?file=magistr/B2M34EPL/pdf/P14-opticke-vlastnosti.pdf&page=43)). Existují i hexagonální formy, např. 2H a 6H. Mimo podklady: v elektronice se nejvíc používá 4H-SiC.
 
 ## Otázka 12: Jak vznikne diamantová mřížka, nakreslete jeden atom v této mřížce s jeho nejbližšími
 sousedy
@@ -230,11 +247,28 @@ sousedy
 
 > **⚡ Rychlá odpověď**
 >
-> Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ tělesové úhlopříčky. Nakreslíme atom uprostřed tetraedru a v jeho rozích 4 stejné sousedy (úhel vazeb 109,5°).
+> Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ tělesové úhlopříčky. Atom má **4 nejbližší sousedy téhož druhu** v rozích čtyřstěnu, vazby svírají 109,5°.
 >
-> ![](magistr/B2M34EPL/img/paste-b04752f75a58b93195671ab56cbb0845fe9438c9.jpg)
+> ![](magistr/B2M34EPL/img/tikz-diamant-postup.svg)
 
 **📝 Vysvětlení**
+
+**✔ Postup kreslení**
+
+1. Nakreslíme krychli o hraně $a/2$ (osmina buňky).
+2. Doprostřed dáme atom Si.
+3. Sousedy Si dáme do 4 rohů: dole na jednu úhlopříčku, nahoře na tu **druhou**. Žádní dva sousedé neleží na společné hraně.
+4. Střed spojíme se všemi čtyřmi a popíšeme atomy a úhel 109,5°.
+
+**✔ Úhel a délka vazby**
+
+Čtyři sousedé tvoří pravidelný čtyřstěn (tetraedr). Vazby svírají $\cos\theta = -\tfrac13$, tedy $\theta = 109{,}5°$. Délka vazby je čtvrtina tělesové úhlopříčky, $d = \dfrac{a\sqrt3}{4}$, počet nejbližších sousedů 4.
+
+**✔ Diamantová a sfaleritová mřížka**
+
+Kreslí se úplně stejně jako sfaleritová (ot. 11), jen jsou **všechny atomy stejné**. Kdyby byl střed jiný prvek než rohy, šlo by o sfaleritovou mřížku.
+
+**✔ Vznik mřížky**
 
 Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ tělesové úhlopříčky, tj. o $(\tfrac a4, \tfrac a4, \tfrac a4)$. Každý atom má **4 nejbližší sousedy v tetraedru** (úhel vazeb 109,5°), 8 atomů na kubickou buňku.
 
