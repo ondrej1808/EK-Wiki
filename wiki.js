@@ -1392,6 +1392,71 @@
     renderMulti();
   }
 
+  /** Zavře víc karet najednou (jediné překreslení).
+   *  @param {string[]} tabIds id karet k zavření
+   *  @returns {void} */
+  function closeTabs(tabIds) {
+    const gone = new Set(tabIds);
+    for (const pane of multiState.panes) {
+      const idx = pane.tabIds.indexOf(pane.activeTabId);
+      const next = pane.tabIds.slice(idx + 1).find(id => !gone.has(id));
+      pane.tabIds = pane.tabIds.filter(id => !gone.has(id));
+      if (gone.has(pane.activeTabId)) {
+        pane.activeTabId = next || pane.tabIds[pane.tabIds.length - 1] || null;
+      }
+    }
+    gone.forEach(id => { delete multiState.tabs[id]; });
+    saveMultiState();
+    renderMulti();
+  }
+
+  let tabMenuEl = null;
+
+  /** Skryje kontextovou nabídku karet, pokud je otevřená.
+   *  @returns {void} */
+  function hideTabMenu() {
+    if (tabMenuEl) { tabMenuEl.remove(); tabMenuEl = null; }
+  }
+
+  /** Zobrazí kontextovou nabídku karet (zavřít / ostatní / vpravo / všechny).
+   *  @param {MouseEvent} e událost contextmenu
+   *  @param {string|null} tabId karta pod kurzorem, null = prázdné místo lišty
+   *  @returns {void} */
+  function showTabMenu(e, tabId) {
+    const all = multiState.panes.flatMap(p => p.tabIds);
+    if (!all.length) return;
+    e.preventDefault();
+    hideTabMenu();
+    const right = tabId ? all.slice(all.indexOf(tabId) + 1) : [];
+    const items = tabId ? [
+      ['Zavřít', [tabId]],
+      ['Zavřít ostatní', all.filter(id => id !== tabId)],
+      ['Zavřít karty vpravo', right],
+    ] : [];
+    items.push(['Zavřít všechny', all]);
+    tabMenuEl = document.createElement('div');
+    tabMenuEl.className = 'mc-tab-menu';
+    for (const [label, ids] of items) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.disabled = !ids.length;
+      b.addEventListener('click', () => { hideTabMenu(); closeTabs(ids); });
+      tabMenuEl.appendChild(b);
+    }
+    document.body.appendChild(tabMenuEl);
+    tabMenuEl.style.left = Math.min(e.clientX, window.innerWidth - tabMenuEl.offsetWidth - 8) + 'px';
+    tabMenuEl.style.top = Math.min(e.clientY, window.innerHeight - tabMenuEl.offsetHeight - 8) + 'px';
+  }
+
+  els.mcTabbar.addEventListener('contextmenu', e => {
+    const el = e.target.closest('.mc-tab');
+    showTabMenu(e, el ? el.dataset.tabId : null);
+  });
+  document.addEventListener('mousedown', e => { if (!e.target.closest('.mc-tab-menu')) hideTabMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTabMenu(); });
+  window.addEventListener('blur', hideTabMenu); // klik do iframe (PDF, kartičky)
+
   function moveTabToPane(tabId, targetPane, beforeTabId) {
     let sourcePane = null;
     for (const pane of multiState.panes) {
@@ -1432,6 +1497,7 @@
     const el = document.createElement('div');
     el.className = 'mc-tab' + (pane.activeTabId === tabId ? ' active' : '');
     el.draggable = true;
+    el.dataset.tabId = tabId;
     el.innerHTML =
       `<span class="res-tag ${tag.cls}">${tag.label}</span>` +
       `<span class="mc-tab-label">${esc(tab.label)}</span>` +
