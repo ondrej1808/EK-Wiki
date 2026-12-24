@@ -945,15 +945,31 @@ v tomto vzorečku je Madelungova konstanta α
 
 > **⚡ Rychlá odpověď**
 >
-> - **σ vazba:** maximum hustoty elektronů **na spojnici** jader; pevnější.
-> - **π vazba:** maximum hustoty elektronů **mimo spojnici** jader; slabší, vzniká spolu s vazbou σ.
+> - **σ vazba:** orbitaly se překrývají čelně, maximum hustoty elektronů je **na spojnici** jader. Je pevnější a je v každé kovalentní vazbě.
+> - **π vazba:** orbitaly p se překrývají bočně, maximum hustoty je **mimo spojnici** jader (nad ní a pod ní). Je slabší a vzniká jen navíc k vazbě σ, tedy v násobných vazbách.
+>
+> ![](magistr/B2M34EPL/img/vazby-ethen.svg)
 
 **📝 Vysvětlení**
 
-σ vazba: Maximální hustota elektronů na spojnici atomových jader. Stabilní a silná vazba.  
-π vazba: Maximální hustota elektronů mimo spojnici atomových jader. Slabší kovalentní vazba, která vzniká společně se σ vazbami
+**✔ Jak to číst ve vzorci**
 
-![](magistr/B2M34EPL/img/paste-7bcfbb8a4fb5f9732353cbb8a30ba6dad4d6153d.jpg)
+- **Jednoduchá vazba:** 1 σ.
+- **Dvojná vazba:** 1 σ + 1 π.
+- **Trojná vazba:** 1 σ + 2 π.
+
+Ve vzorci se obě čárky kreslí stejně, barvy jsou tu jen pro rozlišení. Každá čárka je jeden sdílený pár elektronů.
+
+![](magistr/B2M34EPL/img/vazby-c-c.svg)
+
+**✔ Proč je π slabší**
+
+Boční překryv orbitalů je menší než čelní. Je to vidět na energiích (zaokrouhlené hodnoty mimo podklady): C–C má asi 350 kJ/mol, C=C asi 610 kJ/mol. Vazba π tedy přidá jen asi 260 kJ/mol. Kolem jednoduché vazby σ se části molekuly mohou otáčet, vazba π otáčení brání.
+
+**✔ Příklady v materiálech**
+
+- **Diamant a křemík:** jen vazby σ. Elektrony jsou pevně vázané mezi atomy.
+- **Grafen a grafit:** vazby σ drží atomy v rovině, elektrony vazeb π jsou společné celé vrstvě a vedou proud.
 
 ## Otázka 39. : Jaký je vztah mezi elektronegativitou a iontovou vazbou?
 
