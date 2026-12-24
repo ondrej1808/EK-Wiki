@@ -10,6 +10,17 @@
    ],
    "answer_parts": [
     {
+     "title": "⚡ Rychlá odpověď",
+     "text": "Úseky roviny na osách jsou převrácené hodnoty indexů: $\\frac1h, \\frac1k, \\frac1l$ (v násobcích hrany $a$). Index 0 znamená úsek ∞, rovina je s osou rovnoběžná. Úseky vyneseme na osy a body spojíme.\n- (100): 1, ∞, ∞ – stěna krychle kolmá na $x$\n- (311): 1/3, 1, 1 – trojúhelník\n- (111): 1, 1, 1 – trojúhelník přes tři vrcholy\n- (210): 1/2, 1, ∞ – obdélník ∥ $z$\n- (221): 1/2, 1/2, 1 – trojúhelník\n- (110): 1, 1, ∞ – úhlopříčná rovina ∥ $z$\n- (121): 1, 1/2, 1 – trojúhelník",
+     "image": {
+      "src": "magistr/B2M34EPL/img/millerovy-roviny.svg"
+     }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": ""
+    },
+    {
      "title": "✔ Postup kreslení roviny (hkl)",
      "text": "1. Slabě nakreslíme jednotkovou krychli, zvolíme počátek a označíme osy $x, y, z$.\n2. Z Millerových indexů spočítáme **úseky na osách** = převrácené hodnoty $\\frac1h, \\frac1k, \\frac1l$; index $0 \\to \\infty$ (rovina je s osou rovnoběžná).\n3. Úseky vyneseme jako body na osy (v násobcích hrany $a$).\n4. Body spojíme a rovinu vyšrafujeme. Kde je úsek $\\infty$, vedeme z bodu přímky rovnoběžné s danou osou až na hrany krychle.\n\nZáporný index: počátek posuneme do sousedního vrcholu, aby úsek vyšel dovnitř krychle.\n\n**Názvosloví:** úseky v násobcích $a, b, c$ = **Weissovy indexy (parametry)**; jejich převrácené hodnoty převedené na nejmenší celá čísla = **Millerovy indexy**."
     },
@@ -32,13 +43,6 @@
      "text": "",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-4f54f414c8aa653c2557660799ab2ea6c0e5df01.jpg"
-     }
-    },
-    {
-     "title": "✔ Roviny ve vektorovém zobrazení",
-     "text": "",
-     "image": {
-      "src": "magistr/B2M34EPL/img/millerovy-roviny.svg"
      }
     },
     {
@@ -71,7 +75,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Bodové operace:** identita, rotace o $360°/n$ ($n = 1, 2, 3, 4, 6$), reflexe (zrcadlení v rovině), inverze (symetrie přes bod), rotační inverze.\n- **S posunem:** translace, šroubová osa (rotace + posun), skluzová rovina (zrcadlení + posun)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "inverze: symetrie přes bod\nreflexe: symetrie přes rovinu\nrotace: symetrie přes rotační osu",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-4729d78f76c8867efe4b1bd6607a0a7c22e9f2a4.jpg"
@@ -96,7 +104,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Kubická soustava:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Má nejvyšší symetrii (4 trojčetné osy podél tělesových úhlopříček) a tři Bravaisovy mřížky: prostou (P), prostorově centrovanou (BCC) a plošně centrovanou (FCC)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Pokud máš rád svuj čas a život tak vyber kubickou a věz že je to prostě spíčená kostka.\n\nPro fajnšmekry:\ntriklinická:",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-82bd07563eda56d96e9c93d5564d394c124d1aa0.jpg"
@@ -163,7 +175,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Hexagonální těsné uspořádání (hcp):** vrstvy ABABAB\n- **Kubické těsné uspořádání (fcc):** vrstvy ABCABC\n\nObě mají zaplnění 74 % a 12 nejbližších sousedů."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů):\n- **hexagonální těsné uspořádání (hcp)** – vrstvy **ABABAB**\n- **kubické těsné uspořádání (fcc)** – vrstvy **ABCABC**",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-771ad094e3ce0afa655203022c7ab8767afeae1e.jpg"
@@ -184,11 +200,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**BCC:** atomy ve všech vrcholech krychle + 1 uprostřed krychle, tedy 2 atomy na buňku a 8 nejbližších sousedů.",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-6fc764f1da897bc1cfc6870654444108df53e5ba.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": ""
     },
     {
      "title": "✔ Dle přednášky (P01 krystaly)",
@@ -209,11 +229,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**FCC:** atomy ve všech vrcholech krychle + uprostřed každé stěny, tedy 4 atomy na buňku a 12 nejbližších sousedů.",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-dee695d61a53964a8fbae8d72a0808aa3377e826.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": ""
     },
     {
      "title": "✔ Dle přednášky (P01 krystaly)",
@@ -234,17 +258,17 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Wignerova-Seitzova buňka je množina bodů, které jsou k bodu mřížky blíže, než ke kterémukoliv jinému bodu mřížky:\n\nKonstrukce:",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Množina bodů, které jsou k danému bodu mřížky blíž než ke kterémukoliv jinému. **Konstrukce:** bod spojíme s okolními body mřížky a v půlce spojnic vedeme kolmice (ve 3D roviny). Ohraničená oblast kolem bodu je Wignerova-Seitzova buňka.",
      "image": {
-      "src": "magistr/B2M34EPL/img/paste-3e21c4fe52b5b871336dacf2ca25ef0ea1069205.jpg"
+      "src": "magistr/B2M34EPL/img/paste-9e68890fbde4e4f3d86d3e116cb8feb6ca806378.jpg"
      }
     },
     {
-     "title": "",
-     "text": "Ve 2D:",
+     "title": "📝 Vysvětlení",
+     "text": "Wignerova-Seitzova buňka je množina bodů, které jsou k bodu mřížky blíže, než ke kterémukoliv jinému bodu mřížky:\n\nKonstrukce:",
      "image": {
-      "src": "magistr/B2M34EPL/img/paste-9e68890fbde4e4f3d86d3e116cb8feb6ca806378.jpg"
+      "src": "magistr/B2M34EPL/img/paste-3e21c4fe52b5b871336dacf2ca25ef0ea1069205.jpg"
      }
     },
     {
@@ -262,11 +286,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Dvě FCC mřížky posunuté o $\\tfrac14$ tělesové úhlopříčky, každá z **jiného druhu atomů** (GaAs, ZnS). Každý atom má **4 nejbližší sousedy druhého druhu** v rozích tetraedru.",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Dvě FCC mřížky posunuté o $\\tfrac14$ tělesové úhlopříčky, každá z **jiného druhu atomů** (GaAs, ZnS). Nakreslíme atom uprostřed tetraedru a v jeho rozích 4 sousedy druhého druhu.",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-30dd292b5d7e56649a0e795c97616cbb2fcea14c.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Dvě FCC mřížky posunuté o $\\tfrac14$ tělesové úhlopříčky, každá z **jiného druhu atomů** (GaAs, ZnS). Každý atom má **4 nejbližší sousedy druhého druhu** v rozích tetraedru."
     },
     {
      "title": "📖 Slidy",
@@ -283,11 +311,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\\tfrac14$ tělesové úhlopříčky, tj. o $(\\tfrac a4, \\tfrac a4, \\tfrac a4)$. Každý atom má **4 nejbližší sousedy v tetraedru** (úhel vazeb 109,5°), 8 atomů na kubickou buňku.",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\\tfrac14$ tělesové úhlopříčky. Nakreslíme atom uprostřed tetraedru a v jeho rozích 4 stejné sousedy (úhel vazeb 109,5°).",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-b04752f75a58b93195671ab56cbb0845fe9438c9.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\\tfrac14$ tělesové úhlopříčky, tj. o $(\\tfrac a4, \\tfrac a4, \\tfrac a4)$. Každý atom má **4 nejbližší sousedy v tetraedru** (úhel vazeb 109,5°), 8 atomů na kubickou buňku."
     },
     {
      "title": "📖 Slidy",
@@ -304,11 +336,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Kvanta kmitů v krystalové mřížce: pohybují se ve stejném směru a fázi\n\nNakreslit chce asi tenhle obrázek?:",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Kvanta kmitů mřížky, při kterých sousední atomy kmitají **ve fázi**. V grafu $E = \\hbar\\omega$: větev vychází z nuly, pro malá $q$ je lineární ($\\omega \\approx v_s q$, $v_s$ = rychlost zvuku) a na hranici Brillouinovy zóny $q = \\pi/a$ má maximum (dolní křivka).",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-ac9016e86e041cb879ded105b7ac6b5618db4aa1.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Kvanta kmitů v krystalové mřížce: pohybují se ve stejném směru a fázi"
     },
     {
      "title": "✔ Dle přednášky (P04 kmity mřížky)",
@@ -329,11 +365,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Kvanta kmitů v krystalické mřížce pohybující se proti sobě v protifázi\n\nObrázek:",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Kvanta kmitů mřížky, při kterých sousední atomy kmitají **v protifázi**; existují jen pro ≥ 2 atomy v primitivní buňce. V grafu $E = \\hbar\\omega$: větev má v $q = 0$ nenulové maximum a k hranici zóny $q = \\pi/a$ klesá (horní křivka).",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-c1a1ab0517d2a09b6fc2355466d82e7aafefeae9.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Kvanta kmitů v krystalické mřížce pohybující se proti sobě v protifázi"
     },
     {
      "title": "✔ Dle přednášky (P04 kmity mřížky)",
@@ -354,7 +394,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Einstein:** všechny oscilátory mají stejnou frekvenci $\\omega_E$. Při nízkých $T$ klesá $C_V$ exponenciálně (moc rychle). Hodí se na optické větve.\n- **Debye:** $\\omega = vq$ až do $\\omega_D$. Při nízkých $T$ je $C_V \\sim T^3$, což souhlasí s experimentem. Hodí se na akustické větve.\n- Při vysokých $T$ dávají obě $C_V = 3Nk_B$ (Dulongův–Petitův zákon)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Einsteinova aproximace:\nKmitající krystal nahrazuje souborem 3Ns stejných oscilátoru\ns frekvencí ωE , tj. ideálním plynem fononů s energií ℏωE\n\nPoužití: hodí se pro úzké optické pásy\n\nDebeyova aproximace:\nPředpokládejme jedno jádro v elementární buňce (s=1) a\nuvažuje izotropní elastické kontinuum s disperzní závislostí\n\nω = v*q\n\nkde v je rychlost zvuku\n\nPoužití: Hodí se na akustické větve"
     },
     {
@@ -376,7 +420,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "S **anharmonickými kmity mřížky**: meziatomový potenciál je nesymetrický, takže s rostoucí amplitudou kmitů roste střední vzdálenost atomů, $\\Delta l/l_0 = \\alpha\\,\\Delta T$. V čistě harmonickém přiblížení by roztažnost byla nulová."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "S anharmonickými jevy a anharmonickým kmitáním – střední vzdálenost se totiž lineárně zvyšuje s teplotou. Musíme upravit aproximaci kmitání"
     },
     {
@@ -398,7 +446,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$v = k - f + 2$$\n$v$ = počet stupňů volnosti, $k$ = počet složek, $f$ = počet koexistujících fází. Vyjadřuje, **kolik stavových veličin** ($T$, $p$, složení) lze nezávisle měnit, aniž se změní počet koexistujících fází."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Gibbsův fázový zákon:",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-29ed96d820b76ffd038d830861b60fad03e8ceaf.jpg"
@@ -427,11 +479,19 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Osy: $p$ svisle, $T$ vodorovně.\n- **Plochy:** pevná látka (vlevo), kapalina (nahoře uprostřed), pára/plyn (vpravo dole).\n- **Trojný bod:** v rovnováze jsou všechny tři fáze.\n- **Kritický bod:** konec křivky syté páry; nad ním zmizí rozdíl mezi kapalinou a plynem.",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-67c573f4f11f3211fa7bf24dd6f102f61962ca38.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Křivky v diagramu oddělují jednotlivé fáze a na každé z nich jsou dvě fáze v rovnováze: tání (pevná látka–kapalina), sytá pára (kapalina–plyn) a sublimace (pevná látka–plyn). Podle Gibbsova fázového zákona je v ploše $v = 2$, na křivce $v = 1$ a v trojném bodě $v = 0$."
+    },
+    {
+     "title": "✔ Dle přednášky (P05a fázové přechody)",
+     "text": "V **trojném bodě** jsou v rovnováze pevná látka, kapalina a sytá pára (voda: 0 °C, 610 Pa). **Kritický bod** je nejvyšší teplota, při které látka existuje v kapalném skupenství; hustoty kapaliny a syté páry se vyrovnají a rozhraní zmizí (voda: 374 °C, 22,13 MPa)."
     },
     {
      "title": "📖 Slidy",
@@ -448,14 +508,14 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Dvě křivky spojující $T_A$ a $T_B$: horní **likvidus**, dolní **solidus**. Plochy: nad likvidem tavenina L, mezi křivkami L + $\\alpha$, pod solidem tuhý roztok $\\alpha$.",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-misitelne.svg"
      }
     },
     {
-     "title": "",
+     "title": "📝 Vysvětlení",
      "text": "Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\\alpha$ (neomezená mísitelnost, např. Si–Ge, Cu–Ni), mezi nimi koexistuje tavenina s krystaly. Složení fází se odečte na vodorovné přímce (konodě): $x_S$ na solidu, $x_L$ na likvidu; množství dává **pákové pravidlo**."
     },
     {
@@ -473,7 +533,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Krystalizace, při které má vznikající **krystal stejné chemické složení jako tavenina**. Probíhá při konstantní teplotě jako u čisté látky; na x,T diagramu se v tom bodě dotýkají likvidus a solidus."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Proces, při kterém se **kapalná fáze (tavenina) přeměňuje na pevnou fázi (krystal) o naprosto stejném chemickém složení**, a to bez jakýchkoliv mezikroků nebo vzniku jiných fází."
     },
     {
@@ -495,14 +559,14 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Plochy: tavenina L; L + $\\alpha$; L + $\\beta$; tuhé roztoky $\\alpha$ (u kraje A) a $\\beta$ (u kraje B); pod eutektickou teplotou směs $\\alpha + \\beta$. V eutektickém bodě E probíhá při $T_E$ přeměna $\\mathrm{L} \\to \\alpha + \\beta$.",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-eutektikum.svg"
      }
     },
     {
-     "title": "",
+     "title": "📝 Vysvětlení",
      "text": "$\\alpha$ = tuhý roztok B v A, $\\beta$ = tuhý roztok A v B (omezená rozpustnost, zelené křivky **solvus**), červeně **likvidus**, modře **solidus**. V bodě E se tavenina při konstantní teplotě $T_E$ mění na směs obou tuhých roztoků: $\\mathrm{L} \\to \\alpha + \\beta$ (3 fáze v rovnováze)."
     },
     {
@@ -520,7 +584,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Humeova-Rotheryho pravidla:**\n- rozdíl atomových poloměrů < 15 %\n- podobná elektronegativita\n- stejná krystalová struktura složek\n- stejná valence"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Atomy příměsi nahrazují původní atomy v uzlech mřížky (uspořádaně nebo neuspořádaně).\n\n**Hume-Rotheryho pravidla** (P06a, s. 32):\n1. rozdíl atomových poloměrů $< 15\\,\\%$\n2. blízká pozice v periodické tabulce (podobná elektronegativita)\n3. shodná krystalová struktura čistých složek\n4. shodná valence"
     },
     {
@@ -538,7 +606,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Po ingotu se pomalu posouvá úzká **roztavená zóna** (indukční cívka). Nečistoty se lépe rozpouštějí v tavenině než v krystalu, segregační koeficient $k = c_S/c_L < 1$. Zóna je proto odnese na konec ingotu, který se odřízne; opakováním roste čistota."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Nečistoty se drží v kapalině\n\nVezme se křemíkový ingot a na jednom konci okolo něj přiloží cívka(co ho indukcí lokálně roztaví) cívka se velmi pomalu pohybuje podél ingotu. S cívkou se táhne i roztavená zóna v ingotu, která “sbírá” všechny nečistoty"
     },
     {
@@ -560,11 +632,19 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **vakance** – chybějící atom\n- **intersticiál** – vlastní atom mimo uzel mřížky\n- **substituční příměs** – cizí atom v uzlu mřížky\n- **intersticiální příměs** – cizí atom mezi uzly",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-2a857e4566e512654553149f2a7e2a029f4dea78.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": ""
+    },
+    {
+     "title": "✔ Dle přednášky (P06a poruchy)",
+     "text": "**Vakance** je neobsazená pozice atomu, **intersticiál** je atom mezi normálními pozicemi. Příměs buď nahradí původní atom (**substituční**, např. P nebo B v Si), nebo sedí mezi atomy mřížky (**intersticiální**). Úmyslně přidané příměsi jsou **dopanty**, nechtěné jsou **nečistoty**."
     },
     {
      "title": "📖 Slidy",
@@ -581,7 +661,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Roste **exponenciálně** s teplotou: $c_v = \\dfrac{n_v}{N} = \\exp\\left(-\\dfrac{E_f}{k_BT}\\right)$, kde $E_f$ je energie vzniku vakance."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Roste exponenciálně s teplotou:\n$c_v = n_v/N = \\exp(-E_f / k_B T)$, kde $E_f$ je energie vzniku vakance (~1 eV)"
     },
     {
@@ -599,7 +683,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Frenkelova:** vakance + intersticiál (iont se přesunul z uzlu mezi uzly).\n- **Schottkyho:** pár kationtové a aniontové vakance."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Frenkelova porucha: pár kationtové vakance a intersticiálu\nSchottkyho porucha: pár kationtové a aniontové vakance",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-5cd0ef8e88a6b20fb17a93708eb5c5f8fc194c0f.jpg"
@@ -620,7 +708,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Hranová:** Burgersův vektor je **kolmý** na dislokační čáru.\n- **Šroubová:** Burgersův vektor je **rovnoběžný** s dislokační čárou."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Je-li Burgersův vektor **kolmý na dislokační čáru** hovoříme o hranové dislokaci\n\nJe-li Burgersův vektor **rovnoběžný s dislokační čárou** hovoříme o šroubové dislokaci",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-1803dd649a7386a6530e04ad2d33ec4358681c59.jpg"
@@ -641,7 +733,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Skluz:** pohyb dislokace **ve skluzové rovině** postupným přepojováním vazeb; stačí smykové napětí, bez difúze.\n- **Šplhání:** pohyb **kolmo ke skluzové rovině** pohlcením nebo vznikem vakancí na hraně nadbytečné poloroviny; difúzní proces, hlavně za vysokých teplot."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**Šplhání** (climb): na hraně nadbytečné poloroviny se **anihilují vakance** (nebo vznikají) → dislokace se posune **kolmo** ke skluzové rovině. Je to difúzní proces, uplatní se hlavně za vysokých teplot (P06a, s. 25).",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-cc5d852b5a4d320648be4182b4bc6a981d444170.jpg"
@@ -666,7 +762,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Matice $M$ vyjadřuje mřížkové vektory **rekonstruovaného povrchu** $\\vec b_1, \\vec b_2$ pomocí vektorů **ideálního povrchu** $\\vec a_1, \\vec a_2$:\n$$\\begin{pmatrix}\\vec b_1\\\\ \\vec b_2\\end{pmatrix} = \\begin{pmatrix}m_{11}&m_{12}\\\\ m_{21}&m_{22}\\end{pmatrix}\\begin{pmatrix}\\vec a_1\\\\ \\vec a_2\\end{pmatrix}$$\nNapř. rekonstrukce $(2\\times2)$: $M = \\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-63a2c5c8521ed804a804d9da09ab8b746219a9e0.jpg"
@@ -691,7 +791,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$\\vec G_{hkl} = h\\vec b_1 + k\\vec b_2 + l\\vec b_3,\\qquad \\vec b_1 = 2\\pi\\frac{\\vec a_2\\times\\vec a_3}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)}\\ \\text{(ostatní cyklicky)}$$\nPlatí $\\vec a_i\\cdot\\vec b_j = 2\\pi\\delta_{ij}$. Vektor $\\vec G_{hkl}$ je kolmý na rovinu (hkl) a $|\\vec G_{hkl}| = 2\\pi/d_{hkl}$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Vektory reciproké mřížky (P03):\n$$\\vec b_1 = 2\\pi\\frac{\\vec a_2\\times\\vec a_3}{V},\\quad \\vec b_2 = 2\\pi\\frac{\\vec a_3\\times\\vec a_1}{V},\\quad \\vec b_3 = 2\\pi\\frac{\\vec a_1\\times\\vec a_2}{V}$$\nkde $V = \\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)$ je objem elementární buňky. Platí $\\vec a_i\\cdot\\vec b_j = 2\\pi\\delta_{ij}$.\n\nObecný vektor reciproké mřížky: $\\vec G_{hkl} = h\\vec b_1 + k\\vec b_2 + l\\vec b_3$ – je **kolmý na rovinu (hkl)** a $|\\vec G_{hkl}| = 2\\pi/d_{hkl}$.\n\n(V krystalografii se píše i bez $2\\pi$: $a^* = (b\\times c)/V$ … – to uváděla původní kartička.)"
     },
     {
@@ -709,11 +813,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "nλ = 2d*sin(**θ**)",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Nakreslíme dvě rovnoběžné roviny ve vzdálenosti $d$ a dva paprsky dopadající pod úhlem $\\theta$ k rovině. Spodní paprsek urazí navíc $2d\\sin\\theta$. Vlny se zesílí, když je tento rozdíl násobkem vlnové délky:\n$$2d\\sin\\theta = n\\lambda$$",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-5447988e4c584842bdba31634e54aa154fe8cb76.jpg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "nλ = 2d*sin(**θ**)"
     },
     {
      "title": "✔ Dle přednášky (P03 reciproká mřížka)",
@@ -734,7 +842,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "1. Do reciproké mřížky zakreslíme vlnový vektor $\\vec k$ dopadající vlny tak, aby končil v počátku mřížky.\n2. Z jeho začátku opíšeme kouli o poloměru $|\\vec k| = 2\\pi/\\lambda$.\n3. Difrakce nastane pro body $\\vec G$, které leží **na povrchu koule**: $\\vec k' = \\vec k + \\vec G$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Geometrické vyjádření **Braggova (Laueho) zákona** v reciprokém prostoru.",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-ccff5c5d6e29623f1e78110fd48103557e7995f4.jpg"
@@ -759,7 +871,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Laueho:** celé spektrum, nehybný monokrystal; určuje orientaci a symetrii.\n- **Rotující krystal:** monochromatické záření, monokrystal se otáčí a roviny postupně splňují Braggovu podmínku.\n- **Weissenbergova:** jako rotující krystal + posuv filmu; zobrazí reciprokou mřížku.\n- **Prášková (Debye-Scherrer):** monochromatické záření, polykrystal; mezirovinné vzdálenosti a struktura."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Laueho metoda - jako zdroj celé spektrum, krystal odráží jednotlivé vlnové délky, ty se pak zachycují na film. Metoda slouží primárně k určení symetrie a orientace krystalu. Je rychlá nemusí být přesná.",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-3fa05ff1a056234abf1b69540e60f22d6c0bb121.jpg"
@@ -805,7 +921,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Určuje **intenzitu** difrakčních maxim: $I \\sim |F_{hkl}|^2$, $F_{hkl} = \\sum_j f_j\\,e^{-i\\vec G_{hkl}\\cdot\\vec r_j}$. Je-li $F = 0$, reflexe **vymizí**, i když splňuje Braggovu podmínku. Např. u BCC chybí reflexe s lichým $h + k + l$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Strukturní faktor udává intenzitu krystalem rozptýleného záření. Jedná se o součet amplitud vln rozptýlenými jednotlivými atomy v mřížce."
     },
     {
@@ -827,7 +947,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Přibližně **100–300 eV**. Vlnová délka elektronu musí být srovnatelná s meziatomovou vzdáleností (~1 Å): $\\lambda = \\dfrac{h}{\\sqrt{2m_eE}}$, tedy $E = \\dfrac{h^2}{2m_e\\lambda^2}$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \\approx 10^{-10}$ m = 1 Å. Pro elektron $\\lambda = h/p = h/\\sqrt{2m_e E}$ → $E = h^2/(2 m_e \\lambda^2) \\approx$ **100–300 eV** (P03, s. 31 uvádí ~300 eV; typický rozsah 10 eV – 1 keV). Elektrony nízkých energií silně interagují → difrakce je citlivá hlavně na **povrch** (LEED).\n\n*(Původní kartička uváděla 40 eV – to odpovídá λ ≈ 2 Å, tedy spodní hranici.)*"
     },
     {
@@ -845,7 +969,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Wignerova-Seitzova buňka reciproké mřížky.** Vznikne z rovin, které kolmo půlí spojnice počátku s okolními body reciproké mřížky. Zavádí se proto, že stavy $\\vec k$ a $\\vec k + \\vec G$ jsou ekvivalentní, takže stačí popsat $E(\\vec k)$ a $\\omega(\\vec q)$ jen v 1. zóně."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "1. Brillouinova zóna = **Wignerova-Seitzova buňka reciproké mřížky** (konstrukce: kolmé roviny půlící spojnice počátku s nejbližšími body reciproké mřížky). Funkce $E(\\vec k)$, $\\omega(\\vec q)$ jsou v reciprokém prostoru periodické, vyzkoumáme-li tedy vlastnosti pouze v této buňce známe je v celém materiálu."
     },
     {
@@ -867,7 +995,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Bezrozměrná geometrická konstanta $\\alpha$ iontového krystalu: součet Coulombových interakcí jednoho iontu se všemi ostatními. Závisí jen na typu struktury (NaCl: 1,748).\n$$U = -\\alpha\\frac{e^2}{4\\pi\\varepsilon_0 r}$$"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Bezrozměrná **geometrická konstanta iontového krystalu** – vzniká sečtením Coulombových interakcí jednoho iontu se všemi ostatními ionty mřížky. Závisí jen na **typu krystalové struktury** (NaCl: $\\alpha = 1{,}748$; CsCl: 1,763; ZnS: 1,638).",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-2608259440c27ab69b8f3922c7a293f787c237eb.jpg"
@@ -892,7 +1024,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **σ vazba:** maximum hustoty elektronů **na spojnici** jader; pevnější.\n- **π vazba:** maximum hustoty elektronů **mimo spojnici** jader; slabší, vzniká spolu s vazbou σ."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "σ vazba: Maximální hustota elektronů na spojnici atomových jader. Stabilní a silná vazba.\nπ vazba: Maximální hustota elektronů mimo spojnici atomových jader. Slabší kovalentní vazba, která vzniká společně se σ vazbami",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-7bcfbb8a4fb5f9732353cbb8a30ba6dad4d6153d.jpg"
@@ -913,7 +1049,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Čím větší je **rozdíl elektronegativit**, tím iontovější je vazba. Rozdíl < 0,4 nepolární, 0,4–1,7 polární, ≥ 1,7 **iontová** (elektron přejde k elektronegativnějšímu atomu, vznikne kationt a aniont)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Podle elektronegativity rozlišujeme vazby na:\nnepolární → **rozdíl** elektronegativit < 0,4, společně sdílená dvojice elektronů je přibližně uprostřed\npolární → rozdíl 0,4 – 1,7, společná dvojice elektronů je vychýlena\niontová → extrémně polární vazba, rozdíl ≥ 1,7, vzniká kationt a aniont (P02b, s. 28)"
     },
     {
@@ -931,7 +1071,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé, průhledné.\n- **Kovalentní** (diamant): velmi tvrdé, křehké, vysoký bod tání, malá vodivost.\n- **Kovové** (Cu, Al): kujné, měkčí, dobrá elektrická i tepelná vodivost.\n- **Molekulové** (Ar, CO₂): měkké, nízký bod tání, izolanty."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Iontové krystaly : Křehké, Tvrdé, vysoký bod tání, nevedou el. proud a jsou průhledné v širokém spektru (příklad: NaCl)\n\nKovové krystaly: Kujné, měkčí, dobrá tepelná a el. vodivost (příklad: Cu, Al)\n\nKovalentní materiály: Vysoká tvrdost a křehkost, vysoký bod tání, nízká el. vodivost příklad: (diamant)"
     },
     {
@@ -953,7 +1097,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Lineární kombinace orbitalů s a p jednoho atomu, vzniknou nové rovnocenné orbitaly.\n- **sp³:** tetraedr, 109,5° (diamant, Si, CH₄)\n- **sp²:** rovina, 120° (grafit, grafen)\n- **sp:** přímka, 180° (acetylen, CO₂)"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Dojde k mixování orbitalů na jedné energetické úrovni vznikají tak sp orbitaly. Hybridní orbitaly vznikají když se elektrony z různých orbitalů dostanou na stejnou úroveň.\n\nTypy hybridizace:\nsp3: (a.k.a 3D struktura)",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-cf9365a83f66c37a3b93c19e698909a84f0e3b54.jpg"
@@ -992,7 +1140,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Kovalentní vazba s částečně iontovým charakterem** (polární), protože Ga a As mají různou elektronegativitu."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Smíšená **kovalentně-iontová** vazba."
     },
     {
@@ -1014,7 +1166,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Čistě kovalentní** vazba (hybridizace sp³, 4 sousedé v tetraedru). Atomy jsou stejné, rozdíl elektronegativit je nulový."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Čistě kovalentní vazby."
     },
     {
@@ -1036,7 +1192,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Fluktuace elektronového obalu vytvoří **okamžitý dipól**, který **indukuje dipól** v sousedním atomu. Dipóly se slabě přitahují, $U \\sim -1/r^6$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Interakcí mezi elektrickými dipóly a nerovnoměrnou distribucí elektronů kolem jádra."
     },
     {
@@ -1058,14 +1218,14 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Obrázek:",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Hustota stavů $g(E)$ je počet dovolených stavů v jednotkovém intervalu energie a v jednotkovém objemu. V 3D polovodiči jsou to dvě odmocninové větve od hran pásů: $g_c \\sim \\sqrt{E - E_c}$, $g_v \\sim \\sqrt{E_v - E}$; v zakázaném pásu $g = 0$.",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-hustota-stavu.svg"
      }
     },
     {
-     "title": "",
+     "title": "📝 Vysvětlení",
      "text": "Hustota stavů $g(E)$ = počet dovolených stavů **v jednotkovém intervalu energie a v jednotkovém objemu** krystalu."
     },
     {
@@ -1087,7 +1247,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "V konstantním elektrickém poli $\\mathcal E$ roste $k$ elektronu lineárně: $\\hbar\\,\\dfrac{dk}{dt} = -e\\mathcal E$. Na hranici Brillouinovy zóny se elektron Braggovsky odrazí (přejde z $\\pi/a$ na $-\\pi/a$), takže jeho rychlost i poloha **periodicky kmitají** s periodou $T_B = \\dfrac{2\\pi\\hbar}{e\\mathcal E a}$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Blochova oscilace je jev kdy částice zachycena v poli s periodickým potenciálem a na danou částici působí konstantní síla, tak bude pohyb částice periodický.\n\nVezmeme-li tedy ideální krystal a dáme ho do konstantního elektrického pole, tak elektrony v něm budou kmitat."
     },
     {
@@ -1109,7 +1273,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Řešení Schrödingerovy rovnice v **periodickém potenciálu** krystalu:\n$$\\psi_{\\vec k}(\\vec r) = u_{\\vec k}(\\vec r)\\,e^{i\\vec k\\cdot\\vec r},$$\nkde $u_{\\vec k}$ má periodicitu mřížky. Vyplývá z translační symetrie krystalu."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Blochův teorém (P07): řešení Schrödingerovy rovnice s **periodickým potenciálem** $V(\\vec r + \\vec R) = V(\\vec r)$ mají tvar\n$$\\psi_{\\vec k}(\\vec r) = u_{\\vec k}(\\vec r)\\, e^{i\\vec k\\cdot\\vec r},$$\nkde $u_{\\vec k}$ má periodicitu mřížky. Při posunutí o mřížkový vektor se funkce změní jen o fázový faktor: $\\psi(\\vec r + \\vec R) = e^{i\\vec k\\cdot\\vec R}\\psi(\\vec r)$. Vyplývá z **translační symetrie krystalu** (Hamiltonián komutuje s operátorem translace)."
     },
     {
@@ -1127,7 +1295,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Model, který potenciál krystalu nahrazuje **periodickou řadou pravoúhlých bariér** (jáma šířky $a$, bariéra šířky $b$ a výšky $V_0$). Řešení Schrödingerovy rovnice dává **dovolené pásy** energie oddělené **zakázanými pásy**."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Aproximuje potenciál periodickou řadou pravoúhlých potenciálových bariér (jáma šířky $a$, bariéra šířky $b$, výšky $V_0$).\nŘešení Schrödingerovy rovnice s tímto modelem potenciální energie dává přípustné hodnoty energie elektronů rozdělené do pásů oddělených od sebe tzv. zakázaným pásem",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-495e2e59fad604ab7fcd627a8dc2d0ef25d03711.jpg"
@@ -1148,7 +1320,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Tlak mění **mřížkovou konstantu**, a tím překryv orbitalů. Změní se $E_g$ (u přímých polovodičů, např. GaAs, s hydrostatickým tlakem **roste**), rozštěpí se pásy lehkých a těžkých děr a změní se efektivní hmotnosti. Využití: pnutý křemík v CMOS."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Tlak (mechanické napětí) mění **mřížkovou konstantu** → mění se překryv orbitalů a poloha pásů: mění se šířka zakázaného pásu $E_g$ (u přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje**), **rozštěpí se pás lehkých a těžkých děr** (degenerace v bodě Γ) a mění se efektivní hmotnosti $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$.\n\nPraktické využití: **pnutý křemík** v CMOS – tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS (P07, s. 47).\n\n*(Původní kartička: „zvyšování tlaku → rozšiřování zakázaného pásu“ – platí jen pro přímé polovodiče, ne obecně.)*"
     },
     {
@@ -1166,7 +1342,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "S rostoucí teplotou $E_g$ **klesá** (větší kmity mřížky a roztažnost): $E_g(T) = E_g(0) - \\dfrac{\\alpha T^2}{T + \\beta}$. Např. Si: 1,17 eV při 0 K, 1,12 eV při 300 K."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Se zvyšující se teplotou se zmenšuje zakázaný pás a polovodiče lépe vedou proud."
     },
     {
@@ -1188,7 +1368,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "V **silném magnetickém poli** a při nízké teplotě ($\\hbar\\omega_c \\gg k_BT$, $\\omega_c\\tau \\gg 1$). Cyklotronový pohyb elektronu v rovině kolmé na $\\vec B$ se kvantuje:\n$$E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega_c + \\frac{\\hbar^2k_z^2}{2m^*},\\qquad \\omega_c = \\frac{eB}{m^*}$$"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "V **silném magnetickém poli** $\\vec B$ (a při nízké teplotě, kdy $\\hbar\\omega_c \\gg k_BT$ a elektron stihne oběhnout dráhu mezi srážkami, $\\omega_c\\tau \\gg 1$). Lorentzova síla nutí elektrony obíhat po **cyklotronových drahách** v rovině kolmé na $\\vec B$ → pohyb v této rovině se kvantuje a spojitá disperze se rozpadne na diskrétní **Landauovy hladiny**:\n$$E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega_c + \\frac{\\hbar^2 k_z^2}{2m^*},\\qquad \\omega_c = \\frac{eB}{m^*}$$\nVe směru $\\vec B$ ($k_z$) zůstává pohyb volný. Důsledky: změna hustoty stavů (ostré maxima), zvětšení efektivní šířky zakázaného pásu o $\\hbar\\omega_c/2$, Zeemanovo štěpení, kvantový Hallův jev, oscilace de Haas–van Alphen."
     },
     {
@@ -1217,7 +1401,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Na nosiče proudu v kolmém magnetickém poli působí **Lorentzova síla** a hromadí je na jedné straně vzorku. Vznikne příčné Hallovo napětí\n$$U_H = \\frac{IB}{qnt},\\qquad R_H = \\frac{1}{qn}$$\n($t$ = tloušťka). Jeho znaménko určí typ nosičů, velikost jejich koncentraci."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Vodič/polovodič protékaný proudem $I$ (ve směru $x$) v magnetickém poli $B_z$: na nosiče působí **Lorentzova síla** $\\vec F = q\\vec v\\times\\vec B$ → nosiče se hromadí na jedné straně vzorku → vznikne příčné **Hallovo pole** $E_y$, které v rovnováze sílu vyrovná: $qE_y = qv_xB_z$.\n\nHallovo napětí $U_H = \\dfrac{IB}{qnt}$ ($t$ = tloušťka), Hallova konstanta $R_H = \\dfrac{E_y}{j_xB_z} = \\dfrac{1}{qn}$.\n\n**Využití:** znaménko $U_H$ určí **typ nosičů** (n/p), velikost jejich **koncentraci** $n$, spolu s vodivostí **pohyblivost** $\\mu = |R_H|\\sigma$; Hallovy sondy pro měření $B$.\n\n**Měření vodivosti a koncentrace v praxi:** měrný odpor $\\rho = \\dfrac{1}{e(n\\mu_n + p\\mu_p)}$ se měří **čtyřhrotovou metodou** (plošný odpor $R_s = \\rho/t$, jednotka Ω/□), u vzorků libovolného tvaru **metodou van der Pauw**; v kombinaci s Hallovým jevem se určí $n$ i $\\mu$."
     },
     {
@@ -1246,15 +1434,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu leží mimo $\\Gamma$ ve směru [100] blízko bodu $X$ (~85 % cesty, 6 ekvivalentních minim – „doliny“). $E_g \\approx 1{,}12$ eV (300 K). Ve valenčním pásu v $\\Gamma$ degenerují pásy **lehkých a těžkých děr** (+ odštěpený pás). Optický přechod vyžaduje účast fononu."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Si je **nepřímý** polovodič, $E_g \\approx 1{,}12$ eV. Maximum valenčního pásu (lehké a těžké díry) je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu mimo $\\Gamma$ ve směru [100] blízko bodu $X$.",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu leží mimo $\\Gamma$ ve směru [100] blízko bodu $X$ (~85 % cesty, 6 ekvivalentních minim – „doliny“). $E_g \\approx 1{,}12$ eV (300 K). Ve valenčním pásu v $\\Gamma$ degenerují pásy **lehkých a těžkých děr** (+ odštěpený pás). Optický přechod vyžaduje účast fononu."
     },
     {
      "title": "Zdroj: P07, s. 44; P08, s. 3",
@@ -1275,15 +1463,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\\Gamma$ ($k = 0$), $E_g \\approx 1{,}42$ eV (300 K). Dolina $\\Gamma$ je úzká (malá $m^* \\approx 0{,}067\\,m_0$), výš leží boční doliny $L$ (~0,3 eV nad Γ) a $X$ s velkou efektivní hmotností. Valenční pás: lehké a těžké díry degenerované v $\\Gamma$. Přímý přechod → účinná emise světla (LED, lasery)."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}42$ eV. Minimum vodivostního i maximum valenčního pásu (lehké a těžké díry) jsou v bodě $\\Gamma$ ($k = 0$). Výš leží boční doliny $L$ a $X$.",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\\Gamma$ ($k = 0$), $E_g \\approx 1{,}42$ eV (300 K). Dolina $\\Gamma$ je úzká (malá $m^* \\approx 0{,}067\\,m_0$), výš leží boční doliny $L$ (~0,3 eV nad Γ) a $X$ s velkou efektivní hmotností. Valenční pás: lehké a těžké díry degenerované v $\\Gamma$. Přímý přechod → účinná emise světla (LED, lasery)."
     },
     {
      "title": "Zdroj: P07, s. 44; P08, s. 3",
@@ -1304,7 +1492,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **efektivní hmotnost** ze zakřivení: $\\dfrac{1}{m^*} = \\dfrac{1}{\\hbar^2}\\dfrac{d^2E}{dk^2}$\n- **grupová rychlost** ze sklonu: $v = \\dfrac1\\hbar\\dfrac{dE}{dk}$\n- odezva na sílu: $\\hbar\\,\\dfrac{dk}{dt} = F$\n- poloha a počet minim, $E_g$, přímý/nepřímý polovodič"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "- **Efektivní hmotnost** ze zakřivení pásu: $\\left(\\dfrac{1}{m^*}\\right)_{ij} = \\dfrac{1}{\\hbar^2}\\dfrac{\\partial^2E}{\\partial k_i\\partial k_j}$ (v okolí minima parabolická aproximace $E = E_c + \\hbar^2k^2/2m^*$).\n- **Grupovou rychlost** elektronu: $\\vec v = \\dfrac1\\hbar\\nabla_k E(\\vec k)$.\n- **Hybnost krystalu** $\\hbar\\vec k$ a odezvu na sílu: $\\hbar\\,\\dfrac{d\\vec k}{dt} = \\vec F$.\n- Polohu minim (přímý/nepřímý polovodič, šířku $E_g$, počet ekvivalentních dolin) → **hustotu stavů** a anizotropii."
     },
     {
@@ -1326,15 +1518,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála (v lineárním měřítku), v semilog. měřítku přímka se sklonem $-1/k_BT$; při 300 K je $k_BT \\approx 26$ meV. Pro $E = E_F$ dává 1, pro $E < E_F$ by vycházela > 1 → je to jen aproximace Fermiho-Diracovy funkce pro $E - E_F > 3$–$4\\,k_BT$ (nedegenerovaný polovodič). Platí pro rozlišitelné klasické částice."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála, pro $E = E_F$ má hodnotu 1; při 300 K je $k_BT \\approx 26$ meV. Použitelná je pro $E - E_F > 3k_BT$ jako aproximace Fermiho-Diracovy funkce.",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-FD-MB.png"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála (v lineárním měřítku), v semilog. měřítku přímka se sklonem $-1/k_BT$; při 300 K je $k_BT \\approx 26$ meV. Pro $E = E_F$ dává 1, pro $E < E_F$ by vycházela > 1 → je to jen aproximace Fermiho-Diracovy funkce pro $E - E_F > 3$–$4\\,k_BT$ (nedegenerovaný polovodič). Platí pro rozlišitelné klasické částice."
     },
     {
      "title": "Zdroj: P08, s. 5–8",
@@ -1355,15 +1547,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "$$f_{FD}(E) = \\frac{1}{1 + \\exp\\left(\\frac{E - E_F}{k_BT}\\right)}$$\n- **0 K:** schod – $f = 1$ pro $E < E_F$, $f = 0$ pro $E > E_F$.\n- **300 K:** schod se „rozmaže“ v pásmu několika $k_BT$ (~0,1 eV) kolem $E_F$; vždy $f(E_F) = \\tfrac12$, průběh je středově souměrný kolem bodu $(E_F, \\tfrac12)$."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$f_{FD}(E) = \\frac{1}{1 + \\exp\\left(\\frac{E - E_F}{k_BT}\\right)}$$\n- **0 K:** schod z 1 na 0 v $E_F$.\n- **300 K:** schod rozmazaný v okolí několika $k_BT$; vždy $f(E_F) = \\tfrac12$.",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-rozdelovaci-funkce.png"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "$$f_{FD}(E) = \\frac{1}{1 + \\exp\\left(\\frac{E - E_F}{k_BT}\\right)}$$\n- **0 K:** schod – $f = 1$ pro $E < E_F$, $f = 0$ pro $E > E_F$.\n- **300 K:** schod se „rozmaže“ v pásmu několika $k_BT$ (~0,1 eV) kolem $E_F$; vždy $f(E_F) = \\tfrac12$, průběh je středově souměrný kolem bodu $(E_F, \\tfrac12)$."
     },
     {
      "title": "Zdroj: P08, s. 6–8",
@@ -1384,7 +1576,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Pravděpodobnost, že stav s energií $E$ je obsazen elektronem** v termodynamické rovnováze při teplotě $T$. Díra ho obsazuje s pravděpodobností $1 - f(E)$; na Fermiho hladině je $f(E_F) = \\tfrac12$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**Pravděpodobnost, že stav s energií $E$ je obsazen elektronem** v termodynamické rovnováze při teplotě $T$ (pro fermiony – nerozlišitelné částice se spinem ½, splňující Pauliho princip). $1 - f(E)$ je pravděpodobnost obsazení dírou. Koncentrace nosičů: $n = \\int g_c(E)\\,f(E)\\,dE$, $p = \\int g_v(E)\\,[1 - f(E)]\\,dE$. **Fermiho hladina** $E_F$ = energie, kde $f = \\tfrac12$."
     },
     {
@@ -1406,7 +1602,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$\\vec j_n = e\\,n\\,\\mu_n\\vec E + e\\,D_n\\,\\nabla n$$\nPrvní člen je **drift** v elektrickém poli, druhý **difúze** způsobená gradientem koncentrace. Platí $D_n = \\mu_nk_BT/e$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Drift-difúzní aproximace:\n$$\\vec j_n = e\\,n\\,\\mu_n\\vec E + e\\,D_n\\,\\nabla n$$\n(driftová + difúzní složka), Einsteinův vztah $D_n = \\mu_n k_BT/e$. Ekvivalentně pomocí kvazifermiho hladiny: $\\vec j_n = n\\,\\mu_n\\nabla E_{Fn}$. Pro díry: $\\vec j_p = e\\,p\\,\\mu_p\\vec E - e\\,D_p\\nabla p$.\n\nObecně z Boltzmannovy rovnice vychází ještě třetí člen s gradientem teploty elektronů $\\nabla T_e$ (Soretův koeficient); v drift-difúzní aproximaci je $T_e = T_L$ = konst., takže **odpadá**."
     },
     {
@@ -1428,7 +1628,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$\\nabla\\cdot(\\varepsilon\\nabla\\psi) = -\\rho = -e\\,(p - n + N_D^+ - N_A^-)$$\nVyjadřuje vztah mezi rozložením **prostorového náboje** (volné nosiče a ionizované příměsi) a **elektrostatickým potenciálem**."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "$$\\nabla\\cdot(\\varepsilon\\nabla\\psi) = -\\rho = -e\\,(p - n + N_D^+ - N_A^-)$$\n(pro homogenní $\\varepsilon$: $\\nabla^2\\psi = -\\rho/\\varepsilon$, $\\vec E = -\\nabla\\psi$). Vyplývá z Maxwellovy rovnice $\\operatorname{div}\\vec D = \\rho$. Vyjadřuje vztah mezi **rozložením prostorového náboje** (volné nosiče + ionizované příměsi) a **elektrostatickým potenciálem/polem** v polovodiči – spolu s rovnicemi kontinuity tvoří základ simulace součástek."
     },
     {
@@ -1450,7 +1654,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Podmínkou neutrality $n = p$. Fermiho hladina leží **téměř uprostřed zakázaného pásu**, malý posun určuje poměr efektivních hmotností a teplota:\n$$E_F = \\frac{E_c + E_v}{2} + \\frac34k_BT\\ln\\frac{m_p^*}{m_n^*}$$"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Z podmínky elektrické neutrality $n = p = n_i$:\n$$E_F = E_i = \\frac{E_c + E_v}{2} + \\frac{k_BT}{2}\\ln\\frac{N_v}{N_c} = \\frac{E_c + E_v}{2} + \\frac{3}{4}k_BT\\ln\\frac{m_p^*}{m_n^*}$$\nLeží tedy **téměř uprostřed zakázaného pásu**; posun od středu je dán **poměrem efektivních hmotností** (efektivních hustot stavů) děr a elektronů a teplotou."
     },
     {
@@ -1472,7 +1680,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Oddělené Fermiho hladiny pro elektrony ($E_{Fn}$) a díry ($E_{Fp}$), které popisují jejich koncentrace v **nerovnovážném stavu** (injekce, osvětlení, napětí):\n$$np = n_i^2\\exp\\frac{E_{Fn} - E_{Fp}}{k_BT}$$\nV rovnováze splynou: $E_{Fn} = E_{Fp} = E_F$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "V **nerovnovážném stavu** (injekce, osvětlení, přiložené napětí) už nelze koncentrace popsat jednou Fermiho hladinou. Elektrony ve vodivostním pásu a díry ve valenčním pásu jsou ale každé zvlášť v rovnováze (rychlá relaxace uvnitř pásu) → zavádí se zvlášť $E_{Fn}$ a $E_{Fp}$:\n$$n = N_c\\exp\\frac{E_{Fn} - E_c}{k_BT},\\qquad p = N_v\\exp\\frac{E_v - E_{Fp}}{k_BT},\\qquad np = n_i^2\\exp\\frac{E_{Fn} - E_{Fp}}{k_BT}$$\nV rovnováze $E_{Fn} = E_{Fp} = E_F$. Gradient kvazifermiho hladiny je hnací síla proudu: $\\vec j_n = n\\mu_n\\nabla E_{Fn}$."
     },
     {
@@ -1494,7 +1706,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$\\frac{\\partial\\Delta n_p}{\\partial t} = D_n\\frac{\\partial^2\\Delta n_p}{\\partial x^2} - \\frac{\\Delta n_p}{\\tau_n} + G$$\nČleny vpravo: difúze, rekombinace, generace. Ustálené řešení bez generace: $\\Delta n_p(x) = \\Delta n_p(0)\\,e^{-x/L_n}$, $L_n = \\sqrt{D_n\\tau_n}$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Rovnice kontinuity + drift-difúze, bez pole (neutralita):\n$$\\frac{\\partial\\Delta n_p}{\\partial t} = D_n\\frac{\\partial^2\\Delta n_p}{\\partial x^2} - \\frac{\\Delta n_p}{\\tau_n} + G$$\nkde $\\Delta n_p = n_p - n_{p0}$ jsou nadbyteční (minoritní) elektrony, $\\tau_n$ jejich doba života. Ustálený stav bez generace: $\\Delta n_p(x) = \\Delta n_p(0)\\,e^{-x/L_n}$, **difúzní délka** $L_n = \\sqrt{D_n\\tau_n}$."
     },
     {
@@ -1516,7 +1732,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Limituje ji záchyt **minoritních elektronů** na rekombinačních centrech:\n$$R = \\frac{\\Delta n}{\\tau_n},\\qquad \\tau_n = \\frac{1}{\\sigma_nv_{th}N_t}$$\nZávisí na nadbytečné koncentraci $\\Delta n$, koncentraci center $N_t$, jejich záchytném průřezu $\\sigma_n$, tepelné rychlosti $v_{th}$ a energetické poloze centra."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Fononová (SRH) rekombinace přes rekombinační centra. V P-typu při slabé injekci limituje **záchyt minoritních elektronů**:\n$$R = \\frac{\\Delta n}{\\tau_n},\\qquad \\tau_n = \\frac{1}{\\sigma_n\\,v_{th}\\,N_t}$$\nZávisí tedy na **koncentraci rekombinačních center $N_t$**, jejich **záchytném průřezu pro elektrony $\\sigma_n$**, **tepelné rychlosti $v_{th}$** (teplotě), na **nadbytečné koncentraci elektronů $\\Delta n$** a na **energetické poloze centra $E_t$** (nejúčinnější jsou hluboká centra blízko středu zakázaného pásu, např. Au v Si)."
     },
     {
@@ -1538,7 +1758,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Past:** nosič zachytí a po čase ho **uvolní zpět** do téhož pásu; nosič nezaniká, jen se zpozdí. Mělké hladiny u okraje pásu.\n- **Rekombinační centrum:** zachytí elektron i díru, **pár zanikne**; zkracuje dobu života. Hluboké hladiny u středu zakázaného pásu."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Obojí jsou lokalizované hladiny v zakázaném pásu. Rozhoduje poměr pravděpodobnosti, že zachycený nosič bude **znovu emitován** zpět do pásu (G), nebo že centrum zachytí **nosič opačného typu** (R): $K = R/G$.\n- **Past** ($K < 1$): nosič je zachycen a po čase **uvolněn zpět** do téhož pásu → nosiče nezanikají, jen se zpožďují (pomalé přechodové jevy, snížení pohyblivosti/fotovodivost). Typicky mělké hladiny blízko okraje pásu.\n- **Rekombinační centrum** ($K > 1$): zachytí elektron i díru → **pár zanikne** (zkracuje dobu života). Typicky hluboké hladiny blízko středu $E_g$."
     },
     {
@@ -1567,7 +1791,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Třičásticový** proces: energie uvolněná rekombinací elektronu s dírou se předá **třetímu nosiči**. Rychlost $R = C_nn^2p + C_pnp^2$, uplatní se proto při silné dotaci nebo injekci. Opačný proces je nárazová ionizace."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**Třičásticový** proces: elektron rekombinuje s dírou a uvolněnou energii (~$E_g$) **předá třetímu nosiči** (elektronu nebo díře), který se dostane vysoko do pásu a energii pak ztratí srážkami (teplo). Rychlost $R_{Auger} = C_n n^2p + C_p np^2$ – roste se **třetí mocninou koncentrace**, proto je významná při **silné dotaci** nebo **silné injekci/excitaci** (emitory, lasery). Opačný proces k **nárazové ionizaci**."
     },
     {
@@ -1596,7 +1824,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Povrch přerušuje periodicitu krystalu. **Nenasycené vazby** a nečistoty vytvoří povrchové stavy v zakázaném pásu, které působí jako rekombinační centra. Popisuje se rychlostí povrchové rekombinace $s$, potlačuje se pasivací (SiO₂)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Na povrchu je přerušena periodicita krystalu → **nenasycené (volné) vazby**, adsorbované nečistoty a poruchy vytvoří velké množství **povrchových stavů** s energiemi v zakázaném pásu (spojité rozložení). Ty působí jako SRH rekombinační centra. Popisuje se **rychlostí povrchové rekombinace** $s$ (cm/s): tok nosičů do povrchu $= s\\cdot\\Delta n$. Snižuje se **pasivací** povrchu (SiO₂, H-terminace)."
     },
     {
@@ -1618,7 +1850,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$n_0\\,p_0 = n_i^2 = N_cN_v\\exp\\left(-\\frac{E_g}{k_BT}\\right)$$\nV nedegenerovaném polovodiči platí Maxwellova-Boltzmannova statistika a v součinu $n_0p_0$ se **$E_F$ vykrátí**. Součin proto nezávisí na dotaci, jen na materiálu a teplotě."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**Zákon působících hmot:** $$n_0\\,p_0 = n_i^2 = N_cN_v\\exp\\left(-\\frac{E_g}{k_BT}\\right)$$\n**Proč:** v nedegenerovaném polovodiči lze Fermiho-Diracovu funkci nahradit Maxwell-Boltzmannovou → $n_0 = N_c e^{-(E_c - E_F)/kT}$, $p_0 = N_v e^{-(E_F - E_v)/kT}$; v součinu se $E_F$ **vykrátí**. Součin tedy nezávisí na dotaci, jen na materiálu ($E_g$, $m^*$) a teplotě. Platí jen v **termodynamické rovnováze**."
     },
     {
@@ -1640,15 +1876,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Při nízké dotaci (< ~$10^{15}$ cm⁻³) je pohyblivost elektronů v Si konstantní **~1400 cm²/Vs** (omezena rozptylem na fononech). Nad ~$10^{16}$ cm⁻³ začne převládat **rozptyl na ionizovaných příměsích** → pohyblivost klesá (esovitá křivka v log-log) k ~**70–90 cm²/Vs** při $10^{19}$–$10^{20}$ cm⁻³. Díry: ~470 → ~45 cm²/Vs. Empiricky Arorův / Caughey-Thomasův model: $\\mu = \\mu_{min} + \\dfrac{\\mu_{max} - \\mu_{min}}{1 + (N/N_{ref})^\\alpha}$.\n\nVlivy se skládají podle **Matthiessenova pravidla** $\\dfrac1\\mu = \\sum_i\\dfrac1{\\mu_i}$. S teplotou: rozptyl na příměsích $\\mu_I \\sim T^{3/2}/N_i$ (nízké $T$), na fononech $\\mu_L \\sim T^{-3/2}$ (vysoké $T$) → pohyblivost má maximum."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Při nízké dotaci konstantní **~1400 cm²/Vs** (rozptyl na fononech), nad ~$10^{16}$ cm⁻³ klesá kvůli **rozptylu na ionizovaných příměsích** až k ~70–90 cm²/Vs. Vodorovná osa (koncentrace) je logaritmická.",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-2026-pohyblivost-dotace.png"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Při nízké dotaci (< ~$10^{15}$ cm⁻³) je pohyblivost elektronů v Si konstantní **~1400 cm²/Vs** (omezena rozptylem na fononech). Nad ~$10^{16}$ cm⁻³ začne převládat **rozptyl na ionizovaných příměsích** → pohyblivost klesá (esovitá křivka v log-log) k ~**70–90 cm²/Vs** při $10^{19}$–$10^{20}$ cm⁻³. Díry: ~470 → ~45 cm²/Vs. Empiricky Arorův / Caughey-Thomasův model: $\\mu = \\mu_{min} + \\dfrac{\\mu_{max} - \\mu_{min}}{1 + (N/N_{ref})^\\alpha}$.\n\nVlivy se skládají podle **Matthiessenova pravidla** $\\dfrac1\\mu = \\sum_i\\dfrac1{\\mu_i}$. S teplotou: rozptyl na příměsích $\\mu_I \\sim T^{3/2}/N_i$ (nízké $T$), na fononech $\\mu_L \\sim T^{-3/2}$ (vysoké $T$) → pohyblivost má maximum."
     },
     {
      "title": "Zdroj: P09, s. 44–48",
@@ -1669,7 +1905,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Limituje ji záchyt **minoritních děr**, protože centra jsou elektrony téměř stále obsazená:\n$$R = \\frac{\\Delta p}{\\tau_p},\\qquad \\tau_p = \\frac{1}{\\sigma_pv_{th}N_t}$$\nZávisí na $\\Delta p$, koncentraci center $N_t$, záchytném průřezu pro díry $\\sigma_p$, tepelné rychlosti $v_{th}$ a energetické poloze centra."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "V N-typu jsou elektrony **majoritní** – rekombinační centra jsou jimi téměř stále obsazená, takže rychlost SRH rekombinace je limitována **záchytem minoritních děr**:\n$$R = \\frac{\\Delta p}{\\tau_p},\\qquad \\tau_p = \\frac{1}{\\sigma_p\\,v_{th}\\,N_t}$$\nZávisí na **koncentraci center $N_t$**, **záchytném průřezu pro díry $\\sigma_p$**, **tepelné rychlosti** (teplotě), **nadbytečné koncentraci minoritních děr $\\Delta p$** (= nadbytečných elektronů) a **energetické poloze $E_t$** centra. Na koncentraci majoritních elektronů při slabé injekci prakticky nezávisí."
     },
     {
@@ -1691,7 +1931,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$3k_BT$ od okrajů pásů; stačí Maxwellova-Boltzmannova statistika, platí $np = n_i^2$.\n- **Degenerovaný:** silná dotace (~$10^{19}$ cm⁻³), $E_F$ je u okraje pásu nebo přímo v pásu; nutná Fermiho-Diracova statistika, chová se skoro jako kov."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "- **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$3k_BT$ od okrajů pásů (střední dotace) → lze použít **Maxwell-Boltzmannovu** statistiku, $n = N_c e^{-(E_c - E_F)/kT}$, platí $np = n_i^2$.\n- **Degenerovaný:** velmi silná dotace (~$10^{19}$ cm⁻³ a víc) → $E_F$ je blízko okraje pásu nebo **přímo v pásu** → nutno použít **Fermiho-Diracovu** statistiku (Fermiho integrál $F_{1/2}$); polovodič se chová skoro jako kov, příměsové hladiny splývají v pás, zužuje se $E_g$ (bandgap narrowing)."
     },
     {
@@ -1713,15 +1957,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Při malém poli lineární nárůst $v = \\mu E$ (velká pohyblivost, ~8500 cm²/Vs). Rychlost dosáhne **maxima ~$2\\times10^7$ cm/s** při ~3–4 kV/cm, pak **klesá** (oblast **záporné diferenciální pohyblivosti**) a saturuje na ~$1\\times10^7$ cm/s. Důvod: elektrony získají energii a přejdou z úzké doliny $\\Gamma$ (malá $m^*$) do bočních dolin $L$ s velkou $m^*$ a malou pohyblivostí (**přenos mezi dolinami**, Gunnův jev). Si pro srovnání roste monotónně do saturace ~$10^7$ cm/s."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Lineární růst $v = \\mu E$, **maximum ~$2\\times10^7$ cm/s** při ~3–4 kV/cm, pak **pokles** a saturace na ~$1\\times10^7$ cm/s. Pokles způsobí přechod elektronů z doliny $\\Gamma$ do bočních dolin $L$ s velkou efektivní hmotností (Gunnův jev).",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-2026-rychlost-GaAs.png"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Při malém poli lineární nárůst $v = \\mu E$ (velká pohyblivost, ~8500 cm²/Vs). Rychlost dosáhne **maxima ~$2\\times10^7$ cm/s** při ~3–4 kV/cm, pak **klesá** (oblast **záporné diferenciální pohyblivosti**) a saturuje na ~$1\\times10^7$ cm/s. Důvod: elektrony získají energii a přejdou z úzké doliny $\\Gamma$ (malá $m^*$) do bočních dolin $L$ s velkou $m^*$ a malou pohyblivostí (**přenos mezi dolinami**, Gunnův jev). Si pro srovnání roste monotónně do saturace ~$10^7$ cm/s."
     },
     {
      "title": "Zdroj: P09, s. 51–52",
@@ -1742,7 +1986,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Elektronová (atomová):** posun elektronového obalu vůči jádru.\n- **Iontová:** vzájemný posun kationtů a aniontů.\n- **Orientační (dipólová):** natáčení permanentních dipólů do směru pole; závisí na teplotě, $\\alpha_o = \\dfrac{p_0^2}{3k_BT}$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**1) Posuvná polarizace**\n- **Elektronová (atomová)** – deformace elektronového obalu vůči jádru, v polárních i nepolárních látkách, nejrychlejší (do ~$10^{15}$ Hz, UV). $\\alpha_e = 4\\pi\\varepsilon_0R^3$ – roste s 3. mocninou poloměru atomu.\n- **Iontová** – vzájemný posun kationtů a aniontů (iontové krystaly, do ~$10^{13}$ Hz, IR), na teplotě nezávisí. $\\alpha_i = \\dfrac{e^2}{\\omega_0^2}\\left(\\dfrac1m + \\dfrac1M\\right)$.\n\n**2) Orientační (dipólová) polarizace** – natáčení permanentních dipólů do směru pole (polární látky, H₂O, HCl), pomalejší než iontová, **silně závislá na teplotě**: $\\alpha_o = \\dfrac{p_0^2}{3k_BT}$.\n\nCelkem (Langevinova–Debyeova rovnice): $\\alpha = \\alpha_e + \\alpha_i + \\alpha_o$, $P = P_e + P_i + P_o$.\n\n*Nad rámec přednášky:* prostorová (mezivrstvová, Maxwell-Wagnerova) – hromadění náboje na rozhraních a poruchách, jen nízké frekvence."
     },
     {
@@ -1771,7 +2019,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "S rostoucí frekvencí **schodovitě klesá**, protože mechanismy postupně přestávají stíhat sledovat pole: nejdřív orientační (MHz–GHz), pak iontová (IR, ~$10^{13}$ Hz), nakonec elektronová (UV, ~$10^{15}$ Hz)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "S rostoucí frekvencí jednotlivé mechanismy **přestávají stíhat** sledovat pole a „vypadávají“ → $\\varepsilon_r(\\omega)$ klesá **schodovitě**: nejprve prostorová (Hz–kHz), pak orientační (relaxační průběh v MHz–GHz, Debyeův model, maximum ztrát $\\varepsilon''$), pak iontová (rezonance v IR, ~$10^{13}$ Hz), nakonec elektronová (rezonance v UV, ~$10^{15}$ Hz). Nad UV zůstává $\\varepsilon_r \\to 1$. U relaxačních mechanismů je pokles plynulý s maximem ztrát, u rezonančních (iontová, elektronová) je rezonanční „zákmit“."
     },
     {
@@ -1800,15 +2052,15 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty:\n- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem; přesně se odečítá extrapolací nasyceného úseku na $E = 0$ = spontánní polarizace),\n- **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci),\n- **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).\nPři prvním zapnutí pole vychází z počátku **panenská křivka**. Plocha smyčky = ztráty na cyklus. Nad $T_C$ zaniká (paraelektrikum). Příklady: BaTiO₃, PZT."
-    },
-    {
-     "title": "",
-     "text": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Smyčka $P(E)$ pod Curieovou teplotou. Vyznačíme:\n- **$P_s$** – saturační polarizace,\n- **$P_r$** – remanentní polarizace (při $E = 0$),\n- **$E_c$** – koercitivní pole (při $P = 0$),\n- panenskou křivku z počátku.",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-hystereze.svg"
      }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty:\n- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem; přesně se odečítá extrapolací nasyceného úseku na $E = 0$ = spontánní polarizace),\n- **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci),\n- **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).\nPři prvním zapnutí pole vychází z počátku **panenská křivka**. Plocha smyčky = ztráty na cyklus. Nad $T_C$ zaniká (paraelektrikum). Příklady: BaTiO₃, PZT."
     },
     {
      "title": "Zdroj: P11, s. 25–31; Moodle – hystereze feroelektrik",
@@ -1829,7 +2081,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Přímý jev:** mechanické namáhání krystalu vytvoří polarizaci, a tím náboj na plochách: $P = d\\cdot\\sigma$.\n- **Nepřímý jev:** přiložené elektrické pole krystal deformuje.\n\nPodmínkou je krystal **bez středu symetrie** (křemen, PZT, BaTiO₃)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**Přímý jev:** mechanické namáhání (tlak, tah) krystalu bez středu symetrie → posun iontů → změna polarizace → na plochách vzniká **elektrický náboj/napětí**: $P = d\\cdot\\sigma$ ($d$ = piezoelektrický koeficient).\n**Nepřímý (obrácený) jev:** přiložené elektrické pole → **mechanická deformace** krystalu.\nPodmínka: krystal **bez středu souměrnosti** (20 z 32 bodových grup). Materiály: křemen (SiO₂), PZT, BaTiO₃, ZnO, AlN. Každé feroelektrikum je piezoelektrické, ne naopak. Využití: senzory tlaku a zrychlení, krystalové oscilátory, ultrazvuk, aktuátory, SAW filtry.\n\nObecně $P_i = \\sum_{j=1}^{6} d_{ij}X_j$ ($j$ = 1–3 tah/tlak, 4–6 smyk); u tetragonálních krystalů (4mm) jsou nezávislé jen $d_{31}, d_{33}, d_{15}$. Nezaměňovat s **elektrostrikcí** – ta je ve všech dielektrikách a směr deformace **nezávisí na polaritě** napětí."
     },
     {
@@ -1851,7 +2107,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Tepelný:** ztráty zahřívají materiál, roste vodivost i ztráty.\n- **Lavinový (elektrický):** nárazová ionizace urychlenými elektrony.\n- **Výbojový:** částečné výboje v dutinách erodují materiál.\n- **Elektrolytický:** pohyb iontů a vlhkost vytvoří vodivé cesty.\n- **Elektromechanický:** přitažlivá síla elektrod izolant stlačí."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Při velmi vysoké intenzitě pole se dielektrikum stane vodivým:\n- **Tepelný** – ztráty zahřívají materiál → roste vodivost (iontová) → ještě víc tepla (kladná zpětná vazba).\n- **Lavinový (elektrický)** – urychlené elektrony nárazovou ionizací uvolní další elektrony → lavina.\n- **Výbojový** – částečné výboje v dutinách/pórech postupně erodují materiál („stromečky“).\n- **Elektrolytický (elektrochemický)** – pohybem iontů a vlivem vlhkosti se postupně tvoří vodivé cesty.\n- **Elektromechanický** – elektrostatická přitažlivá síla mezi elektrodami mechanicky stlačí a ztenčí měkčí izolant.\n\nPodle doby namáhání: lavinový, elektromechanický a tepelný jsou rychlé (ns–ms, vysoká pole), výbojový a elektrolytický pomalé (až roky, nižší pole).\n\nElektrická pevnost závisí na homogenitě, geometrii, typu namáhání (DC/AC/puls) a okolí (vlhkost, teplota)."
     },
     {
@@ -1880,7 +2140,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "**Wiedemannův-Franzův zákon:** náboj i teplo přenášejí volné elektrony, proto\n$$\\frac{\\kappa}{\\sigma} = L\\,T,\\qquad L = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 \\approx 2{,}45\\times10^{-8}\\ \\mathrm{W\\,\\Omega\\,K^{-2}}$$"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "**Wiedemannův-Franzův zákon:** v kovech přenášejí náboj i teplo hlavně **volné elektrony**, proto je poměr tepelné (elektronové) a elektrické vodivosti úměrný teplotě:\n$$\\frac{\\kappa}{\\sigma} = L\\,T,\\qquad L = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 \\approx 2{,}45\\times10^{-8}\\ \\mathrm{W\\,\\Omega\\,K^{-2}}$$\n($L$ = Lorenzovo číslo). Dobré elektrické vodiče jsou i dobré tepelné vodiče (Ag, Cu)."
     },
     {
@@ -1902,7 +2166,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "1. Kolem **každého bodu reciproké mřížky** opíšeme Fermiho kouli o poloměru $k_F = (3\\pi^2n)^{1/3}$.\n2. Body ležící uvnitř alespoň $n$ koulí patří do **$n$-té Brillouinovy zóny** (obsazené stavy v $n$-tém pásu).\n3. Části ploch přeneseme o vektory $\\vec G$ do 1. zóny."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Konstrukce Fermiho ploch v **modelu téměř volných elektronů**: kolem **každého bodu reciproké mřížky** se opíše **Fermiho koule** o poloměru $k_F$ (daném koncentrací valenčních elektronů, $k_F = (3\\pi^2n)^{1/3}$). Bod $\\vec k$, který leží **uvnitř alespoň $n$ koulí, patří do $n$-té Brillouinovy zóny** (je obsazen v $n$-tém pásu). Části ploch v jednotlivých zónách se pak posunutím o vektory $\\vec G$ přenesou do 1. BZ (redukované schéma). Vznikají tak „kapsy“ elektronů a děr."
     },
     {
@@ -1931,7 +2199,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "1. Pole $B$ vyvolá Larmorovu precesi elektronů, $\\omega_L = \\dfrac{eB}{2m}$.\n2. $Z$ elektronů vytvoří proud $I = -Ze\\dfrac{\\omega_L}{2\\pi}$ a moment $\\mu = I\\pi\\langle\\rho^2\\rangle$, kde $\\langle\\rho^2\\rangle = \\tfrac23\\langle r^2\\rangle$.\n3. Pro $N$ atomů v objemu:\n\n$$\\chi = \\frac{\\mu_0N\\mu}{B} = -\\frac{\\mu_0NZe^2}{6m}\\langle r^2\\rangle$$"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "V magnetickém poli $B$ konají elektrony atomu **Larmorovu precesi** s $\\omega_L = \\dfrac{eB}{2m}$. $Z$ elektronů tak vytváří proud $I = -Ze\\dfrac{\\omega_L}{2\\pi} = -\\dfrac{Ze^2B}{4\\pi m}$.\nMagnetický moment proudové smyčky $\\mu = I\\cdot\\pi\\langle\\rho^2\\rangle = -\\dfrac{Ze^2B}{4m}\\langle\\rho^2\\rangle$, kde $\\langle\\rho^2\\rangle = \\langle x^2 + y^2\\rangle = \\tfrac23\\langle r^2\\rangle$ (sférická symetrie).\nPro $N$ atomů v objemu: $$\\chi = \\frac{\\mu_0 N\\mu}{B} = -\\frac{\\mu_0 N Z e^2}{6m}\\langle r^2\\rangle$$\n**Záporná**, malá (~$10^{-6}$) a **nezávislá na teplotě** – indukovaný moment působí proti poli (Lenzovo pravidlo)."
     },
     {
@@ -1953,7 +2225,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "$$\\chi = \\frac{C}{T}$$\nSusceptibilita paramagnetik je kladná a **nepřímo úměrná teplotě**, protože tepelný pohyb ruší natočení magnetických momentů do směru pole."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "$$\\chi = \\frac{C}{T},\\qquad C = \\frac{\\mu_0 N\\mu_{eff}^2}{3k_B},\\quad \\mu_{eff} = g_J\\sqrt{J(J+1)}\\,\\mu_B$$\nSusceptibilita paramagnetika je **kladná** a **nepřímo úměrná teplotě** – tepelný pohyb ruší uspořádání permanentních magnetických momentů do směru pole. (Pro feromagnetika nad $T_C$: **Curieův-Weissův** zákon $\\chi = C/(T - T_C)$.)"
     },
     {
@@ -1975,7 +2251,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Přímá výměna:** přímý překryv vlnových funkcí sousedních atomů.\n- **Supervýměna:** přes nemagnetický aniont (O²⁻).\n- **RKKY:** přes vodivostní elektrony, dalekodosahová, osciluje se vzdáleností."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Výměnná interakce je kvantový jev (Pauliho princip + Coulomb), Heisenbergův hamiltonián $\\hat H = -2\\sum J_{ij}\\hat S_i\\cdot\\hat S_j$ ($J > 0$ feromagnetické, $J < 0$ antiferomagnetické uspořádání):\n- **Přímá výměna** – přímý překryv vlnových funkcí sousedních atomů, krátkodosahová (3d kovy Fe, Co, Ni).\n- **Nepřímá – supervýměna (superexchange)** – zprostředkovaná nemagnetickým aniontem (O²⁻) mezi magnetickými ionty (oxidy, ferity; často antiferomagnetická).\n- **Nepřímá – RKKY** – zprostředkovaná **vodivostními elektrony**, dalekodosahová, oscilující se vzdáleností (vzácné zeminy 4f).\n(+ dvojná výměna – double exchange v manganitech.)"
     },
     {
@@ -1997,7 +2277,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **Blochova stěna:** magnetizace se stáčí v rovině stěny; objemové materiály.\n- **Néelova stěna:** magnetizace se stáčí v rovině kolmé ke stěně; tenké vrstvy."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Doménová stěna = přechodová oblast, ve které se směr magnetizace postupně stáčí (~stovky atomových vzdáleností; kompromis mezi výměnnou a anizotropní energií).\n- **Blochova stěna** – magnetizace se stáčí **v rovině stěny** (rotuje kolem normály stěny) → nevznikají magnetické póly na stěně; typická pro objemové materiály.\n- **Néelova stěna** – magnetizace se stáčí **v rovině kolmé ke stěně** (v rovině vzorku); výhodná v **tenkých vrstvách**.\nPodle úhlu mezi doménami: 180° a 90° stěny."
     },
     {
@@ -2026,7 +2310,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Pod kritickou teplotou $T_c$:\n- **nulový elektrický odpor**,\n- **ideální diamagnetismus** (Meissnerův jev, $\\chi = -1$): pole je vytlačeno z objemu,\n- Cooperovy páry a zakázaný pás $2\\Delta$, kvantování magnetického toku $\\Phi_0 = h/2e$."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Pod **kritickou teplotou $T_c$**:\n- **Ideální vodivost** – nulový stejnosměrný elektrický odpor (perzistentní proudy).\n- **Ideální diamagnetismus – Meissnerův-Ochsenfeldův jev** – vnější magnetické pole je vytlačeno z objemu ($\\chi = -1$), nezávisle na historii (odlišnost od pouhého ideálního vodiče); pole proniká jen do hloubky $\\lambda_L$ (Londonova hloubka vniku).\n- Existence **zakázaného pásu $2\\Delta$** v energetickém spektru a **Cooperových párů** (BCS), **kvantování magnetického toku** $\\Phi_0 = h/2e$, Josephsonovy jevy, skok měrného tepla v $T_c$."
     },
     {
@@ -2048,7 +2336,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Na třech veličinách, žádná nesmí překročit kritickou hodnotu:\n- **teplota** $T < T_c$\n- **magnetické pole** $B < B_c(T) = B_c(0)\\left[1 - (T/T_c)^2\\right]$\n- **proudová hustota** $J < J_c$"
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Supravodivý stav existuje jen uvnitř oblasti ohraničené třemi **kritickými parametry** (kritická plocha v prostoru $T$–$B$–$J$):\n- **teplota** $T < T_c$,\n- **magnetické pole** $B < B_c(T)$, přibližně $B_c(T) = B_c(0)\\left[1 - (T/T_c)^2\\right]$,\n- **proudová hustota** $J < J_c$.\nPo překročení kterékoli z nich přejde materiál do normálního stavu. (Ovlivňuje to i tlak, složení, izotop – izotopový jev $T_c \\sim M^{-1/2}$.)"
     },
     {
@@ -2070,7 +2362,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "- **1. druhu:** většina čistých kovů (Hg, Pb, Al); jedno, nízké kritické pole $H_c$. Pod ním dokonalý diamagnetismus, nad ním skokem normální stav.\n- **2. druhu:** slitiny a sloučeniny (NbTi, Nb₃Sn, YBCO); dvě kritická pole. Mezi $H_{c1}$ a $H_{c2}$ je **smíšený stav**, pole proniká v kvantovaných vírech. Vysoké $H_{c2}$, vhodné pro magnety."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "- **1. druhu:** většina čistých kovů (Hg, Pb, Sn, Al…), nízká $T_c$ a nízké kritické pole $H_c$. **Dokonalý diamagnetismus** až do $H_c$, pak skokem přechod do normálního stavu. Proud teče jen v povrchové vrstvě. Prakticky nevyužitelné.\n- **2. druhu:** slitiny a sloučeniny, z čistých kovů Nb a V (NbTi, Nb₃Sn, YBCO – vysokoteplotní). Dvě kritická pole: pod $H_{c1}$ Meissnerův stav, mezi $H_{c1}$ a $H_{c2}$ **smíšený (vírový) stav** – pole proniká v kvantovaných **vírech** (Abrikosovova mříž, tok $\\Phi_0$), nad $H_{c2}$ normální stav. $H_{c2}$ může být velmi vysoké → **supravodivé magnety** (MRI, LHC). Rozlišení podle Ginzburgova-Landauova parametru $\\kappa = \\lambda/\\xi$ ($< 1/\\sqrt2$ → 1. druh)."
     },
     {
@@ -2099,7 +2395,11 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "⚡ Rychlá odpověď",
+     "text": "Cooperovy páry tunelují tenkou bariérou mezi dvěma supravodiči.\n- **Stejnosměrný:** bez napětí teče supravodivý proud $I = I_c\\sin\\varphi$.\n- **Střídavý:** při konstantním napětí $V$ proud osciluje s frekvencí $f = \\dfrac{2eV}{h}$ (483,6 GHz/mV)."
+    },
+    {
+     "title": "📝 Vysvětlení",
      "text": "Josephsonův přechod: dva supravodiče oddělené tenkou bariérou (izolant ~1 nm). **Cooperovy páry tunelují** a vlnové funkce na obou stranách jsou korelované (fázový rozdíl $\\varphi$).\n- **Stejnosměrný jev:** **bez přiloženého napětí** teče supravodivý proud $I = I_c\\sin\\varphi$ až do kritického proudu $I_c$.\n- **Střídavý jev:** při **konstantním napětí $V$** se fáze mění $\\dfrac{d\\varphi}{dt} = \\dfrac{2eV}{\\hbar}$ → proud **osciluje** s frekvencí $f = \\dfrac{2eV}{h} \\approx 483{,}6$ GHz/mV (vyzařování).\nVyužití: SQUID (měření velmi slabých mag. polí), napěťový etalon, supravodivé qubity."
     },
     {
