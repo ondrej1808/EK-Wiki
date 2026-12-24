@@ -703,16 +703,33 @@ Je-li Burgersův vektor **rovnoběžný s dislokační čárou** hovoříme o š
 
 > **⚡ Rychlá odpověď**
 >
-> - **Skluz:** pohyb dislokace **ve skluzové rovině** postupným přepojováním vazeb; stačí smykové napětí, bez difúze.
-> - **Šplhání:** pohyb **kolmo ke skluzové rovině** pohlcením nebo vznikem vakancí na hraně nadbytečné poloroviny; difúzní proces, hlavně za vysokých teplot.
+> - **Skluz:** pohyb dislokace **ve skluzové rovině** postupným přepojováním vazeb. Stačí smykové napětí, bez difúze.
+> - **Šplhání:** pohyb **kolmo ke skluzové rovině**. Nadbytečná polorovina se zkrátí pohlcením vakance, nebo prodlouží jejím vznikem. Je to difúzní proces, hlavně za vysokých teplot.
+>
+> ![](magistr/B2M34EPL/img/dislokace-pohyb.svg)
 
 **📝 Vysvětlení**
 
-**Šplhání** (climb): na hraně nadbytečné poloroviny se **anihilují vakance** (nebo vznikají) → dislokace se posune **kolmo** ke skluzové rovině. Je to difúzní proces, uplatní se hlavně za vysokých teplot ([P06a, s. 25](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=25)).
+**✔ Co je na obrázku**
 
-![](magistr/B2M34EPL/img/paste-cc5d852b5a4d320648be4182b4bc6a981d444170.jpg)
+- **Modré kroužky:** atomy v řezu krystalem.
+- **Červený sloupec:** nadbytečná polorovina, tedy řada atomů, která uvnitř krystalu končí.
+- **Značka ⊥:** hranová dislokace, tedy konec té poloroviny. Dislokační čára vede kolmo do papíru.
+- **Čárkovaná čára:** skluzová rovina. **V:** vakance, tedy chybějící atom.
 
-**Skluz** (glide): dislokace se pohybuje **ve skluzové rovině** (obsahuje $\vec b$ i dislokační čáru) postupným přepojováním vazeb o jednu meziatomovou vzdálenost. Nevyžaduje difúzi, stačí malé smykové napětí → plastická deformace kovů.
+**✔ Skluz (glide)**
+
+Smykové napětí posouvá horní část krystalu proti dolní. Nepřetrhnou se všechny vazby naráz, ale vždy jen jedna řada u dislokace: přepojí se na sousední sloupec a dislokace poskočí o jednu meziatomovou vzdálenost. Atomy nepřibývají ani neubývají, proto stačí malé napětí. Takto vzniká plastická deformace kovů.
+
+**✔ Šplhání (climb)**
+
+- **Nahoru:** k hraně poloroviny přidifunduje vakance a krajní atom do ní přeskočí. Vakance zanikne (**anihilace**) a polorovina je o atom kratší.
+- **Dolů:** opačný děj. Atom se k polorovině připojí a po něm zůstane nová vakance (**emise**).
+- Vakance se musí k dislokaci dostat difúzí, proto se šplhání uplatní hlavně za vysokých teplot.
+
+**✔ Jak číst obrázek na slidu**
+
+Na slidu ([P06a, s. 25](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=25)) je ⊥ dislokace a V vakance. Dvojice (a) → (b) je zánik vakance a pohyb nahoru, (c) → (d) vznik vakance a pohyb dolů. Šipka ukazuje směr pohybu dislokace.
 
 ## Otázka 29. : Popište maticovou notaci rekonstruovaného povrchu krystalu
 
