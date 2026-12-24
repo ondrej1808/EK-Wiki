@@ -275,7 +275,7 @@ Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ t�
 
 ## Otázka 13: Co to jsou akustické fonony, nakreslete závislost E(q) pro akustickou větev
 
-**📖 Slidy:** [P04, s. 8 – akustická větev](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8) · [P04, s. 9 – typy kmitů](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9) · [P04, s. 10 – počet větví](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=10)
+**📖 Slidy:** [P04, s. 6 – stačí 1. zóna](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=6) · [P04, s. 8 – akustická větev](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8) · [P04, s. 9 – typy kmitů](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9) · [P04, s. 10 – počet větví](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=10)
 
 > **⚡ Rychlá odpověď**
 >
@@ -290,9 +290,19 @@ Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ t�
 **✔ Co říká E(q)**
 
 **Disperzní charakteristika** $E(q)$ říká, jakou energii $E = \hbar\omega$ má kmit s danou vlnovou délkou $\lambda$.
-- **Vodorovně** $q = 2\pi/\lambda$: vlevo dlouhé vlny, vpravo krátké. Na hranici zóny je $\lambda = 2a$, kratší vlny už nic nového nepopisují.
+- **$q$ je vlnové číslo**, tedy jak hustá je vlna: $q = 2\pi/\lambda$. Malé $q$ = dlouhá vlna, velké $q$ = krátká vlna. Ve 3D je to vektor ve směru šíření.
+- **Vodorovně** je $q$: vlevo dlouhé vlny, vpravo krátké. Na hranici zóny je $\lambda = 2a$, kratší vlny už nic nového nepopisují.
 - **Svisle** energie jednoho fononu, tedy jak rychle atomy kmitají.
 - **Sklon** křivky je rychlost, kterou se vlna šíří: $v = \dfrac1\hbar\dfrac{dE}{dq}$.
+
+**✔ Co je Brillouinova zóna**
+
+**Rozsah $q$, který stačí k popisu všech kmitů.** V jednom rozměru je to $-\pi/a \le q \le \pi/a$, kde $a$ je perioda mřížky.
+- **Proč stačí:** vlna existuje jen v místech atomů. Vlny s $q$ a $q + 2\pi/a$ posunou všechny atomy úplně stejně, takže je to tentýž kmit. Křivka $E(q)$ se proto dál jen opakuje.
+- **Co je na hranici:** $q = \pi/a$ znamená $\lambda = 2a$, sousední buňky kmitají proti sobě. Vlna se nešíří, jen stojí na místě (sklon $E(q)$ je nulový).
+- **Obecně ve 3D:** je to Wignerova-Seitzova buňka reciproké mřížky (ot. 10 a 36).
+
+![](magistr/B2M34EPL/img/fonon-zona.svg)
 
 **✔ Jak si větve zapamatovat**
 
