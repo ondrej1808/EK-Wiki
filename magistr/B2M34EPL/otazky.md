@@ -444,6 +444,12 @@ $v = k - f + 2$. Udává **počet stupňů volnosti** (nezávislých stavových 
 
 ![](magistr/B2M34EPL/img/gibbs-pirat.svg)
 
+**✔ Konkrétní příklady**
+
+- **Čistá voda** ($k = 1$): jen kapalina $v = 2$. Led + voda $v = 1$: zvolíme tlak a teplota tání je tím daná (při 101 kPa 0 °C). Led + voda + pára $v = 0$: jen 0 °C a 610 Pa ([P05a, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=22)).
+- **Ge–Si, tavenina + krystal** ($k = 2$, $f = 2$): $v = 2$. Při pevném tlaku zbývá jedna volnost: zvolíme $T$ a složení obou fází je dané.
+- **Ag–Cu v eutektickém bodě** ($k = 2$, $f = 3$): $v = 1$. Při pevném tlaku $v = 0$, proto eutektikum tuhne při jediné teplotě, asi 1050 K ([P05a, s. 59](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59)).
+
 ## Otázka 18. : Nakreslete p,T diagram jednosložkové soustavy, označte plochy a významné body
 
 **📖 Slidy:** [P05a, s. 20 – p,T diagram](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=20) · [P05a, s. 21 – kritický bod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=21) · [P05a, s. 22 – trojný bod](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=22)
@@ -465,6 +471,14 @@ Křivky v diagramu oddělují jednotlivé fáze a na každé z nich jsou dvě f�
 
 V **trojném bodě** jsou v rovnováze pevná látka, kapalina a sytá pára (voda: 0 °C, 610 Pa). **Kritický bod** je nejvyšší teplota, při které látka existuje v kapalném skupenství; hustoty kapaliny a syté páry se vyrovnají a rozhraní zmizí (voda: 374 °C, 22,13 MPa).
 
+**✔ Konkrétní příklady**
+
+- **Voda:** trojný bod 0 °C a 610 Pa, kritický bod 374 °C a 22,13 MPa ([P05a, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=22)). Atmosférický tlak leží nad trojným bodem, proto led při ohřevu nejdřív taje. Křivka tání je skloněná doleva, protože led má menší hustotu než voda. Stejně se chová **křemík**.
+- **CO₂:** trojný bod −57 °C a 518 kPa. Atmosférický tlak leží **pod** ním, proto suchý led netaje, ale při −78 °C sublimuje. Kritický bod je 31 °C a 7,4 MPa.
+- **Uhlík:** v pevné fázi má dvě oblasti, grafit a diamant ([P05a, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=3)). Za běžného tlaku je stabilní grafit, diamant se vyrábí při tlacích kolem 5 GPa.
+
+*Hodnoty bez odkazu na slide jsou tabulkové, mimo podklady.*
+
 ## Otázka 19. : Nakreslete x,T diagram dvousložkové soustavy úplně mísitelné v kapalném i tuhém
 stavu, označte plochy
 
@@ -484,6 +498,18 @@ stavu, označte plochy
 
 Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\alpha$ (neomezená mísitelnost, např. Si–Ge, Cu–Ni), mezi nimi koexistuje tavenina s krystaly. Složení fází se odečte na vodorovné přímce (konodě): $x_S$ na solidu, $x_L$ na likvidu; množství dává **pákové pravidlo**.
 
+**✔ Konkrétní příklady**
+
+**Ge–Si** ([P05a, s. 52](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52)): Ge taje při 1211 K, Si při 1687 K. Chladíme taveninu se 70 % Si, hodnoty jsou odečtené z grafu:
+
+- **1605 K (bod B):** začíná tuhnout, první krystaly mají asi 87 % Si.
+- **1545 K (bod C):** tavenina má 51 % Si, krystal 79 % Si. Pákové pravidlo dá podíl krystalu $\dfrac{0{,}70 - 0{,}51}{0{,}79 - 0{,}51} \approx 68\,\%$.
+- **1485 K (bod D):** vše ztuhlo, poslední kapka taveniny měla asi 35 % Si.
+
+**Důsledek:** krystal SiGe tažený z taveniny mění složení po délce. Stejný typ diagramu má **Cu–Ni** (1085 °C a 1455 °C).
+
+![](magistr/B2M34EPL/img/slide-ge-si.png)
+
 ## Otázka 20. : Co je to kongruentní krystalizace
 
 **📖 Slidy:** [P05a, s. 53 – společné minimum (tavenina a krystal mají stejné složení)](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=53)
@@ -499,6 +525,16 @@ Proces, při kterém se **kapalná fáze (tavenina) přeměňuje na pevnou fázi
 **✔ Dle přednášky (doplněno)**
 
 Kongruentně tající sloučenina má na x,T diagramu **maximum**, kde se křivky liquidu a solidu dotýkají – tavenina i krystal mají stejné složení, krystalizuje se jako u čisté látky (při konstantní teplotě).
+
+**✔ Konkrétní příklady**
+
+- **Cs–Rb** ([P05a, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=53)): při složení asi 45 % Rb se likvidus a solidus dotýkají v minimu, kolem 283 K. Slitina tam tuhne jako čistá látka.
+- **GaAs:** sloučenina 1 : 1 taje kongruentně při 1238 °C, proto se dá táhnout Czochralského metodou. As se z taveniny odpařuje, a tak se překrývá B₂O₃ a drží pod tlakem ([P05b, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05b-rust-krystalu.pdf&page=3)).
+- **Protipříklad Ge–Si:** z taveniny se 70 % Si rostou krystaly s 87 % Si. To kongruentní není.
+
+*Hodnoty bez odkazu na slide jsou tabulkové, mimo podklady.*
+
+![](magistr/B2M34EPL/img/slide-cs-rb.png)
 
 ## Otázka 21.: Nakreslete x,T diagram dvousložkové eutektické slitiny omezeně mísitelné v tuhém
 stavu, označte plochy
@@ -518,6 +554,22 @@ stavu, označte plochy
 **📝 Vysvětlení**
 
 $\alpha$ = tuhý roztok B v A, $\beta$ = tuhý roztok A v B (omezená rozpustnost, zelené křivky **solvus**), červeně **likvidus**, modře **solidus**. V bodě E se tavenina při konstantní teplotě $T_E$ mění na směs obou tuhých roztoků: $\mathrm{L} \to \alpha + \beta$ (3 fáze v rovnováze). Při nulové rozpustnosti v tuhém stavu oblasti $\alpha$ a $\beta$ zmizí.
+
+**✔ Konkrétní příklady**
+
+**Ag–Cu** ([P05a, s. 59](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59)), hodnoty odečtené z grafu:
+
+- **Eutektický bod:** 40 % Cu, asi 1050 K. To je níž, než kde taje Ag (1235 K) i Cu (1358 K).
+- **$\alpha$ = Ag s trochou Cu:** nejvýš asi 14 % Cu. **$\beta$ = Cu s trochou Ag:** nejvýš asi 5 % Ag. Při chlazení rozpustnost klesá skoro k nule (solvus).
+- **Použití:** stříbrné pájky.
+
+**Sn–Pb:** eutektikum 62 hm. % Sn taje při 183 °C, čisté Sn při 232 °C a Pb při 327 °C. Proto se s ním pájí elektronika: ztuhne naráz a při nízké teplotě.
+
+**Au–Si:** eutektikum při 363 °C, zatímco Au taje při 1064 °C a Si při 1414 °C. Používá se k připájení čipu na pouzdro.
+
+*Hodnoty bez odkazu na slide jsou tabulkové, mimo podklady.*
+
+![](magistr/B2M34EPL/img/slide-ag-cu.png)
 
 ## Otázka 22. : Jaké jsou podmínky vzniku substitučního tuhého roztoku
 
@@ -541,6 +593,15 @@ Atomy příměsi nahrazují původní atomy v uzlech mřížky (uspořádaně ne
 3. shodná krystalová struktura čistých složek  
 4. shodná valence
 
+**✔ Konkrétní příklady**
+
+- **Cu–Ni, splněno:** poloměry 128 a 125 pm (rozdíl asi 3 %), obě FCC, podobná elektronegativita. Mísí se v libovolném poměru.
+- **Si–Ge, splněno:** mřížky se liší asi o 4 %, obě diamantové, obě čtyřmocné. Mísí se úplně.
+- **Ag–Cu, jen částečně:** obě FCC a jednomocné, ale poloměry 144 a 128 pm se liší asi o 12 %, tedy blízko hranice. Mísí se omezeně a vzniká eutektikum (ot. 21).
+- **C v železe, nesplněno:** uhlík je moc malý, neusadí se v uzlu, ale mezi atomy. Vzniká **intersticiální** roztok (ocel).
+
+*Hodnoty bez odkazu na slide jsou tabulkové, mimo podklady.*
+
 ## Otázka 23. : Vysvětlete metodu zonálního čištění krystalu
 
 **📖 Slidy:** [P05b, s. 6 – zonální čištění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05b-rust-krystalu.pdf&page=6)
@@ -558,6 +619,18 @@ Vezme se křemíkový ingot a na jednom konci okolo něj přiloží cívka(co ho
 **✔ Dle přednášky (P05b růst krystalů)**
 
 Princip: **segregační koeficient** $k = c_S / c_L < 1$ – nečistoty se lépe rozpouštějí v tavenině než v krystalu. Tavená zóna se posouvá po ingotu a nečistoty „nese“ s sebou na konec ingotu, který se pak odřízne. Opakováním průchodů se čistota zvyšuje.
+
+**✔ Konkrétní příklady**
+
+Segregační koeficienty příměsí v **křemíku**:
+
+- **Fe:** $k \approx 10^{-5}$, **Cu:** $4\cdot10^{-4}$. V krystalu skoro nezůstanou, kovy se odstraní výborně.
+- **P:** $k \approx 0{,}35$. Na začátku ingotu zůstane po prvním průchodu asi 35 % původní koncentrace.
+- **B:** $k \approx 0{,}8$. Zůstane asi 80 %, proto se bor zonálním čištěním odstraňuje nejhůř.
+
+**Použití:** metoda vznikla pro **germanium** na první tranzistory. U **křemíku** se zóna drží jen povrchovým napětím bez kelímku (float zone), protože tavenina Si s kelímkem reaguje. Vzniká tak velmi čistý Si pro výkonové součástky.
+
+*Hodnoty bez odkazu na slide jsou tabulkové, mimo podklady.*
 
 ## Otázka 24. : Nakreslete jednotlivé typy bodový poruch v krystalu
 
