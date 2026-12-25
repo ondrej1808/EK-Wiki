@@ -27,7 +27,13 @@ $I_S = J_SA$ je saturační proud (roste s plochou emitoru $A$), $U_A$ Earlyho n
 |---|---|
 | Graf: ![Výstupní charakteristiky BJT](magistr/B2M31IASA/img/prip_bjt.svg) | $g_m = I_C/U_T\approx40\,I_C$, $r_\pi = \beta/g_m$, $r_o = U_A/I_C$. Příklad: $I_C$ = 1 mA, $\beta$ = 100, $U_A$ = 100 V → $g_m$ = 39 mS, $r_\pi$ = 2,6 kΩ, $r_o$ = 100 kΩ. **PNP:** totéž s opačnými znaménky napětí a proudů. |
 
-*Opakování:* podle kapitol [1](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F01-model-diody.md), [2](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F02-model-bipolarniho-tranzistoru.md) a [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md); tabulka režimů, malosignálové vztahy a příklad jsou doplněné z obecných znalostí.
+**Earlyho jev** (modulace šířky báze): $I_C$ mírně roste s $U_{CE}$, i když se $U_{BE}$ nemění.
+
+| Earlyho napětí | Příčina a důsledky |
+|---|---|
+| Graf: ![Určení Earlyho napětí z charakteristik](magistr/B2M31IASA/img/prip_early.svg) | **Příčina:** větší $U_{CE}$ → širší vyprázdněná oblast závěrně pólovaného přechodu B–C → užší báze → strmější spád koncentrace elektronů → větší $I_C$. **$U_A$:** prodloužené charakteristiky se protnou v $U_{CE} = -U_A$ (desítky až stovky V). **Důsledek:** konečný $r_o\approx U_A/I_C$, tedy chyba zrcadel (řeší kaskoda, Wilson) a největší zesílení stupně $g_mr_o = U_A/U_T$. **MOSFET:** obdobou je modulace délky kanálu, $\lambda\approx1/U_A$; delší kanál ji zmenší. |
+
+*Opakování:* podle kapitol [1](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F01-model-diody.md), [2](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F02-model-bipolarniho-tranzistoru.md) a [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md); tabulka režimů, malosignálové vztahy, důsledky Earlyho jevu a příklad jsou doplněné z obecných znalostí.
 
 ## Připomenutí: MOSFET
 
