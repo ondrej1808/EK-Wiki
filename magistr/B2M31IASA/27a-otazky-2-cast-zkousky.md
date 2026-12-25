@@ -139,13 +139,7 @@ Okolí pracuje většinou s napětím. Proto jsou na vstupu převodníky U→I, 
 
 **📝 Vysvětlení**
 
-**Tellegenův teorém:** v každém obvodu s $b$ větvemi a spotřebičovou orientací je v každém okamžiku
-
-$$
-\sum_{k=1}^{b}u_ki_k = 0
-$$
-
-(součet okamžitých výkonů všech větví je nula).
+**Tellegenův teorém:** v každém obvodu s $b$ větvemi a spotřebičovou orientací je v každém okamžiku $\sum_{k=1}^{b}u_ki_k = 0$ (součet okamžitých výkonů všech větví je nula).
 
 **Odvození:** napětí větví plynou z uzlových napětí, $\mathbf u = \mathbf A^T\mathbf v$ (2. Kirchhoffův zákon), proudy splňují $\mathbf A\mathbf i = 0$ (1. zákon). Pak $\mathbf u^T\mathbf i = \mathbf v^T\mathbf A\mathbf i = 0$. V odvození se nikde neobjevily vlastnosti prvků, jen **topologie** ($\mathbf A$). Platí tedy i pro nelineární a časově proměnné prvky.
 
@@ -159,21 +153,19 @@ Součin $u^Ai^B$ není skutečný výkon, proto „kvazivýkon“. Místo dvou s
 
 ![Číselné ověření na dvou sítích](magistr/B2M31IASA/img/tellegen.svg)
 
+**Pozor, sítě A a B nejsou transformace.** Mají schválně různé, libovolně zvolené odpory; ukazují jen, že teorému stačí stejná topologie.
+
 **Cesta k přidružené síti:** oba součty odečteme a oddělíme brány od vnitřních větví:
 
 $$
 \sum_{\text{brány}}(u\hat i-\hat ui)+\sum_{\text{vnitřní}}(u_k\hat i_k-\hat u_ki_k) = 0
 $$
 
-Prvky sítě $\hat N$ zvolíme tak, aby vnitřní součet byl nula. Pro $\mathbf u = \mathbf R\mathbf i$ to splní $\boxed{\hat{\mathbf R} = \mathbf R^T}$: pasivní prvky (diagonála) zůstanou, řízené zdroje si prohodí vstup a výstup. Z bran potom vyjde
+Prvky sítě $\hat N$ zvolíme tak, aby vnitřní součet byl nula. Pro $\mathbf u = \mathbf R\mathbf i$ to splní $\hat{\mathbf R} = \mathbf R^T$: pasivní prvky (diagonála) zůstanou, řízené zdroje si prohodí vstup a výstup. Z bran potom vyjde $\frac{U_o}{U_{in}}\big|_{N} = \frac{I_o}{I_{in}}\big|_{\hat N}$: napěťový přenos se převede na stejný proudový přenos. Zachovají se i citlivosti.
 
-$$
-\frac{U_o}{U_{in}}\bigg|_{N} = \frac{I_o}{I_{in}}\bigg|_{\hat N}
-$$
+**Příklad: skutečná přidružená síť k síti A.** Hodnoty se nehledají, jen opíšou: odpory 2 kΩ, 6 kΩ a 6 kΩ zůstanou, zdroj 10 V → zkrat (teče jím $I_o$), do výstupního uzlu (napětí na větvi 4) se připojí zdroj $I_{in}$ libovolné velikosti. S 6 kΩ ∥ 6 kΩ = 3 kΩ vyjde $\frac{U_o}{U_{in}} = \frac{3}{2+3} = 0{,}6$ (10 V → 6 V) a $\frac{I_o}{I_{in}} = \frac{3}{2+3} = 0{,}6$ (10 mA → 6 mA).
 
-Napěťový přenos se převede na stejný proudový přenos. Zachovají se i citlivosti.
-
-*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2) s. [2–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2), [18–19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=18). Maticový důkaz a číselný příklad jsou doplněné. Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
+*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2) s. [2–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2), [18–19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=18). Maticový důkaz a číselné příklady jsou doplněné. Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
 
 ## 5. Přidružená transformace: pravidla
 
