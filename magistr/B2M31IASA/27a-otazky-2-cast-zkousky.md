@@ -283,7 +283,7 @@ V nulorovém modelu si nulátor na vstupu a norátor na výstupu jen vymění m�
 
 > **⚡ Rychlá odpověď**
 >
-> **Základ:** $I_C = I_Se^{U_{BE}/U_T}$, proto $g_m = I_C/U_T$ je lineární funkcí proudu.
+> **Základ:** $I_C = I_Se^{U_{BE}/U_T}$, proto $g_m = \frac{\partial I_C}{\partial U_{BE}} = \frac{I_C}{U_T}$ je lineární funkcí proudu.
 >
 > **Odvození:** ve smyčce přechodů B–E platí $\sum_{CW}U_{BE} = \sum_{CCW}U_{BE}$; dosadíme $U_{BE} = U_T\ln\frac{I}{J_SA}$, součet logaritmů je logaritmus součinu a $U_T$, $J_S$ se zkrátí: $\ \prod_{CW}\frac{I_i}{A_i} = \prod_{CCW}\frac{I_j}{A_j}$.
 >
@@ -291,7 +291,7 @@ V nulorovém modelu si nulátor na vstupu a norátor na výstupu jen vymění m�
 
 **📝 Vysvětlení**
 
-**Základ:** $I_C = I_Se^{U_{BE}/U_T}$, tedy $g_m = \dfrac{dI_C}{dU_{BE}} = \dfrac{I_C}{U_T}$. Transkonduktance je **lineární funkcí proudu**, odtud název.
+**Základ:** $I_C = I_Se^{U_{BE}/U_T}$, tedy $g_m = \dfrac{\partial I_C}{\partial U_{BE}} = \dfrac{1}{U_T}I_Se^{U_{BE}/U_T} = \dfrac{I_C}{U_T}$. Transkonduktance je **lineární funkcí proudu**, odtud název.
 
 | Translineární smyčky | Předpoklady |
 |---|---|
