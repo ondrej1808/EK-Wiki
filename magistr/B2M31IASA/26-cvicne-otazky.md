@@ -60,7 +60,9 @@ $$
 
 ### C1. Odvoďte chybu základního a Wilsonova zrcadla od konečného β. Vyčíslete pro β = 50.
 
-**Řešení:** základní $\frac{1}{1+2/\beta} = 0{,}9615$ (−3,85 %); Wilson $1-\frac{2}{\beta^2+2\beta+2} = 0{,}99923$ (−0,077 %). Postup v [kapitole 13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
+| | <span style="display:inline-block;width:120px"></span> |
+|---|---|
+| **Řešení:** základní $\frac{1}{1+2/\beta} = 0{,}9615$ (−3,85 %); Wilson $1-\frac{2}{\beta^2+2\beta+2} = 0{,}99923$ (−0,077 %). Postup v [kapitole 13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md). | *Wilson* ![Wilson](magistr/B2M34NAIO/img/wilson.svg) |
 
 ### C2. Odvoďte translineární princip. Proč musí být počet přechodů v obou směrech stejný?
 

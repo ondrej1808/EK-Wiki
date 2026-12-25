@@ -57,7 +57,9 @@ $$
 R_{out}\approx \frac{\beta}{2}\,r_{CE}
 $$
 
-**Proč je $R_{out}$ velký:** vzroste-li $I_2$, vzroste proud T2 a přes zrcadlo i proud T1. Ten odebere proud z báze T3 a $I_2$ zase klesne (záporná zpětná vazba). Cena: výstup potřebuje aspoň $U_{BE}+U_{CE,sat}$.
+| | <span style="display:inline-block;width:120px"></span> |
+|---|---|
+| **Proč je $R_{out}$ velký:** vzroste-li $I_2$, vzroste proud T2 a přes zrcadlo i proud T1. Ten odebere proud z báze T3 a $I_2$ zase klesne (záporná zpětná vazba). Cena: výstup potřebuje aspoň $U_{BE}+U_{CE,sat}$. | *Wilson* ![Wilson](magistr/B2M34NAIO/img/wilson.svg) |
 
 ## Kaskodové zrcadlo
 

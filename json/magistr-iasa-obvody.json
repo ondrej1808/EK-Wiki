@@ -416,6 +416,13 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_wilson.svg"
      }
+    },
+    {
+     "title": "",
+     "text": "*Wilson*",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/wilson.svg"
+     }
     }
    ]
   },
@@ -1440,6 +1447,13 @@
      "text": "**Wilson:** chyba od β klesne z $2/\\beta$ na $2/\\beta^2$, $R_{out}\\approx\\frac\\beta2r_{CE}$ (zpětná vazba).",
      "image": {
       "src": "magistr/B2M31IASA/img/cm_wilson.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "*Wilson*",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/wilson.svg"
      }
     },
     {

@@ -477,9 +477,9 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 
 **📝 Vysvětlení**
 
-| | Wilson | Kaskoda |
+| <span style="display:inline-block;width:110px"></span> | Wilson | Kaskoda |
 |---|---|---|
-| schéma | Zapojení: ![Wilsonovo zrcadlo se třemi tranzistory, T2 zapojený jako dioda](magistr/B2M31IASA/img/cm_wilson.svg) | Zapojení: ![Kaskodové zrcadlo se čtyřmi tranzistory, T1 a T3 jako diody](magistr/B2M31IASA/img/cm_kaskoda.svg) |
+| schéma ![Wilson](magistr/B2M34NAIO/img/wilson.svg) | Zapojení: ![Wilsonovo zrcadlo se třemi tranzistory, T2 zapojený jako dioda](magistr/B2M31IASA/img/cm_wilson.svg) | Zapojení: ![Kaskodové zrcadlo se čtyřmi tranzistory, T1 a T3 jako diody](magistr/B2M31IASA/img/cm_kaskoda.svg) |
 | přenos | $M = \dfrac{I_2}{I_1} = 1-\dfrac{2}{\beta^2+2\beta+2}$ | $M = \dfrac{1}{1+\frac4\beta+\frac2{\beta^2}}$ |
 | chyba od β (základní $2/\beta$) | asi $2/\beta^2$; pro β = 50 klesne z 3,85 % na 0,077 % | asi $4/\beta$, **nezlepší se**; u MOS odpadá |
 | $R_{out}$ (základní $r_{CE}$) | $\frac\beta2r_{CE}$ | $\frac\beta2r_{CE}$; u MOS $g_{m4}r_{ds4}r_{ds2}$ |
