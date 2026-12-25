@@ -14,13 +14,13 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 >
 > Informaci nese **proud**, napětí uzlů je jen pomocné: velké změně proudu odpovídá malá změna napětí.
 > - **Motivace:** nízké napájení (pod 1,5 V), rychlost (malé impedance a rozkmit napětí, $i = C\,du/dt$), sčítání pouhým spojením vodičů, slučitelnost s digitální CMOS.
-> - **Zrcadlo:** $I_1\to U_{BE}\to I_2$, $\frac{I_2}{I_1} = \frac{A_2}{A_1}$. Logaritmus a exponenciála se vyruší → lineární i pro velký signál; desetinásobný proud změní $U_{BE}$ jen o 60 mV.
-> - **Zesilovací stupeň:** $U_{BE}\to I_C\to U_2 = U_{CC}-RI_C$, $A = -g_mR$. Exponenciální → lineární jen pro mV, potřebuje velký rozkmit, je pomalejší.
+> - **Zrcadlo:** $I_1\to U_{BE}\to I_2$, $\frac{I_2}{I_1} = \frac{A_2}{A_1}$, kde $A_1$, $A_2$ jsou **plochy emitorů** T1 a T2 (u FETu místo nich poměr $W/L$: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$). Logaritmus a exponenciála se vyruší → lineární i pro velký signál; desetinásobný proud změní $U_{BE}$ jen o 60 mV.
+> - **Zesilovací stupeň:** $U_{BE}\to I_C\to U_2 = U_{CC}-RI_C$, zesílení $A_u = -g_mR$. Exponenciální → lineární jen pro mV, potřebuje velký rozkmit, je pomalejší.
 > - **Nakresli:** zrcadlo T1 (dioda), T2 a vedle něj stupeň se společným emitorem a odporem $R$.
 
 **📝 Vysvětlení**
 
-**Co je proudový přenos:** informaci nese proud, napětí uzlů je jen pomocná veličina. Základní myšlenka: velké změně signálového proudu odpovídá malá změna napětí.
+**Princip:** informaci nese proud; jeho velké změně odpovídá jen malá změna napětí uzlů.
 
 **Motivace:**
 
@@ -32,7 +32,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 | Základní bloky | Vlastnosti |
 |---|---|
-| Zapojení: ![Proudové zrcadlo a vedle něj napěťový zesilovací stupeň se společným emitorem](magistr/B2M31IASA/img/cm_vs_stupen.svg) | **Zrcadlo:** $I_1$ vytvoří $U_{BE} = nU_T\ln\left(\frac{I_1}{I_{0E}}+1\right)$, stejné $U_{BE}$ vytvoří $I_2$; $\frac{I_2}{I_1} = \frac{A_2}{A_1}$. Logaritmus a exponenciála se vyruší: přenos je lineární i pro velký signál. Desetinásobný proud změní $U_{BE}$ jen o 60 mV. **Stupeň:** $I_C = I_{0E}\left(e^{U_{BE}/nU_T}-1\right)$, $U_2 = U_{CC}-RI_C$, $A = -g_mR$. Lineární jen pro několik mV, potřebuje velký rozkmit a na velkém $R$ se pomalu nabíjí kapacita. |
+| Zapojení: ![Proudové zrcadlo a vedle něj napěťový zesilovací stupeň se společným emitorem](magistr/B2M31IASA/img/cm_vs_stupen.svg) | **Zrcadlo:** $I_1$ vytvoří $U_{BE} = nU_T\ln\left(\frac{I_1}{I_{0E}}+1\right)$, stejné $U_{BE}$ vytvoří $I_2$; $\frac{I_2}{I_1} = \frac{A_2}{A_1}$ ($A$ = plocha emitoru, $I_{0E}\sim A$). Logaritmus a exponenciála se vyruší: přenos je lineární i pro velký signál. Desetinásobný proud změní $U_{BE}$ jen o 60 mV. **Stupeň:** $I_C = I_{0E}\left(e^{U_{BE}/nU_T}-1\right)$, $U_2 = U_{CC}-RI_C$, $A_u = -g_mR$. Lineární jen pro několik mV, potřebuje velký rozkmit a na velkém $R$ se pomalu nabíjí kapacita. |
 
 | | Napěťový přenos | Proudový přenos |
 |---|---|---|
@@ -42,9 +42,9 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 | linearita | nutná zpětná vazba | plyne z principu |
 | hlavní omezení | napájení, $S$, tranzitní kmitočet | souběh tranzistorů |
 
-U MOS platí totéž slaběji: napětí se mění s **odmocninou** proudu.
+**Zrcadlo s FETy (MOS):** $I_D = \frac{K'}{2}\frac{W}{L}(U_{GS}-U_{T0})^2$ a stejné $U_{GS}$ → $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$. Rozhoduje poměr šířky a délky kanálu, ne plocha $W\cdot L$; při stejném $L$ jen šířky, $\frac{I_2}{I_1} = \frac{W_2}{W_1}$. $U_{GS}$ se mění s **odmocninou** proudu.
 
-*Zdroj:* `IAS-P1_uvod.pdf` s. 2–7, `IAS_uvod_analog_CZ.pdf` s. 7–12, 18. Kapitoly: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md), [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
+*Zdroj:* `IAS-P1_uvod.pdf` s. 2–7, `IAS-P2_CM_FB-PZ1.pdf` s. 1–3 (poměry $A$ a $W/L$), `IAS_uvod_analog_CZ.pdf` s. 7–12, 18. Kapitoly: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md), [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
 
 ## 2. Typický informatický systém
 
