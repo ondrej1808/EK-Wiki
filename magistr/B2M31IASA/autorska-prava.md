@@ -4,12 +4,7 @@ EK Viki slouží **jen ke studiu**. Prezentace a studijní texty vyučujících 
 
 ## Transkonduktanční zesilovače a proudové konvejory
 
-**Soubor:** [OTA_CCII.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/OTA_CCII.pdf&page=1)
-
-© Jiří Hospodka, Ondřej Šubrt, Pravoslav Martinek
-
-- Dokument používej pouze pro vlastní studium.
-- Další šíření a tisk jsou podle úvodní strany dokumentu možné **jen se souhlasem autora**.
+Prezentace autorů Jiřího Hospodky, Ondřeje Šubrta a Pravoslava Martinka tu zveřejněná není. Místo ní jsou tu [vlastní výpisky s citacemi](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F28-vypisky-ota-konvejory.md).
 
 ## Žádost o odstranění
 
