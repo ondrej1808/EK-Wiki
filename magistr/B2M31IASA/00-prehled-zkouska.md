@@ -21,8 +21,10 @@
 
 ## 🎧 Poslechni si to jako AI slop
 
-- **BJT vs. MOSFET – saturace, Earlyho jev, modulace délky kanálu, slabá/silná inverze (6:47)**
+- **Audio – BJT vs. MOSFET: saturace, Earlyho jev, modulace délky kanálu, slabá/silná inverze (6:47)**
   <audio controls preload="metadata" style="width:100%;margin-top:0.35em;" src="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Váš prohlížeč nepodporuje přehrávání audia. <a href="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Stáhnout audio (.m4a)</a></audio>
+- **Video – Zrádné slovo saturace u tranzistorů (BJT vs. MOSFET)**
+  <video controls preload="metadata" style="width:100%;max-width:720px;margin-top:0.35em;border-radius:10px;background:#000;" src="magistr/B2M31IASA/video/bjt-vs-mosfet-saturace.mp4">Váš prohlížeč nepodporuje přehrávání videa. <a href="magistr/B2M31IASA/video/bjt-vs-mosfet-saturace.mp4">Stáhnout video (.mp4)</a></video>
 
 ## 41 otázek ke 2. části zkoušky
 

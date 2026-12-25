@@ -342,6 +342,7 @@
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 1–20', src: MG_IASA + '27a-otazky-2-cast-zkousky.md' },
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 21–41', src: MG_IASA + '27b-otazky-2-cast-zkousky.md' },
             { type: 'audio', label: '🎧 Audio – BJT vs. MOSFET (saturace, Earlyho jev)', src: MG_IASA + 'audio/bjt-vs-mosfet-saturace.m4a' },
+            { type: 'video', label: '🎬 Video – Zrádné slovo saturace u tranzistorů (BJT vs. MOSFET)', src: MG_IASA + 'video/bjt-vs-mosfet-saturace.mp4' },
             { type: 'note', label: '1 – Model diody',                     src: MG_IASA + '01-model-diody.md' },
             { type: 'note', label: '2 – Model bipolárního tranzistoru',   src: MG_IASA + '02-model-bipolarniho-tranzistoru.md' },
             { type: 'note', label: '3 – Model JFET',                      src: MG_IASA + '03-model-jfet.md' },
