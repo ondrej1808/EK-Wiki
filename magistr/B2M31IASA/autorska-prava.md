@@ -8,7 +8,6 @@ EK Viki slouží **jen ke studiu**. Prezentace a studijní texty vyučujících 
 
 © Jiří Hospodka, Ondřej Šubrt, Pravoslav Martinek
 
-- Na EK Viki je zveřejněno s **ústním souhlasem autorů**, a to jen pro studijní účely.
 - Dokument používej pouze pro vlastní studium.
 - Další šíření a tisk jsou podle úvodní strany dokumentu možné **jen se souhlasem autora**.
 
