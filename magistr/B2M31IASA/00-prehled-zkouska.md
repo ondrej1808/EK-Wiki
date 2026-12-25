@@ -6,6 +6,7 @@
 |---|---|
 | **Termín** | 7. 1. 2027, 9:15–10:45 |
 | **Forma** | nejméně dvě části; ke **2. části** je zveřejněno 41 otázek (níže) |
+| **1. část** | oficiálně nepopsaná (ani v e-mailu z 22. 12. 2026, ani na Moodle); **odhad:** modely prvků podle seznamu témat J. Dobeše |
 | **Modely prvků** | J. Dobeš, seznam témat `Temata2026modely.pdf` → kapitoly 1–7 |
 | **Obvodová část** | J. Náhlík → kapitoly 8–25 |
 | **Body** | v lokálních podkladech nejsou uvedeny |

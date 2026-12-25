@@ -6,6 +6,58 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
+## Připomenutí: bipolární tranzistor (BJT)
+
+**Shockleyho rovnice** (přechod PN): $I = I_S\left(e^{U/nU_T}-1\right)$, $U_T = kT/q \approx$ 26 mV. V propustném směru (nad asi 100 mV) se −1 zanedbá. V tranzistoru se tak chová přechod B–E, výsledný proud ale teče kolektorem:
+
+$$
+I_C = I_S\,e^{U_{BE}/U_T}\left(1+\frac{U_{CE}}{U_A}\right),\qquad U_{BE} = U_T\ln\frac{I_C}{I_S},\qquad I_C = \beta I_B
+$$
+
+$I_S = J_SA$ je saturační proud (roste s plochou emitoru $A$), $U_A$ Earlyho napětí. $U_{BE}$ bývá 0,6–0,7 V, na desetinásobek proudu vzroste o 60 mV a s teplotou klesá asi o 2 mV/K.
+
+| Režim (NPN) | Přechod B–E | Přechod B–C | Co platí | Použití |
+|---|---|---|---|---|
+| **aktivní** | propustně | závěrně | $I_C = \beta I_B$, téměř nezávisí na $U_{CE}$ | zesilovač, zrcadlo |
+| **saturace** | propustně | propustně | $U_{CE}\approx$ 0,1–0,2 V, $I_C < \beta I_B$ | sepnutý spínač |
+| **závěrný** | závěrně | závěrně | $I_C\approx0$ | rozepnutý spínač |
+| **inverzní** | závěrně | propustně | prohozený C a E, malé $\beta_R$ | téměř se nepoužívá |
+
+| Graf | Malý signál (aktivní režim) |
+|---|---|
+| Graf: ![Výstupní charakteristiky BJT](magistr/B2M31IASA/img/prip_bjt.svg) | $g_m = I_C/U_T\approx40\,I_C$, $r_\pi = \beta/g_m$, $r_o = U_A/I_C$. Příklad: $I_C$ = 1 mA, $\beta$ = 100, $U_A$ = 100 V → $g_m$ = 39 mS, $r_\pi$ = 2,6 kΩ, $r_o$ = 100 kΩ. **PNP:** totéž s opačnými znaménky napětí a proudů. |
+
+*Opakování:* podle kapitol [1](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F01-model-diody.md), [2](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F02-model-bipolarniho-tranzistoru.md) a [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md); tabulka režimů, malosignálové vztahy a příklad jsou doplněné z obecných znalostí.
+
+## Připomenutí: MOSFET
+
+Popisují ho **dvě nezávislé otázky:** jak silný je kanál u source (určuje $U_{GS}$ → **inverze**) a jestli kanál sahá až k drainu (určuje $U_{DS}$ → **odporový režim nebo saturace**).
+
+![](magistr/B2M31IASA/img/prip_mos.svg)
+
+| Režim (silná inverze, $K' = \mu C_{ox}$) | Podmínka | Proud | Použití |
+|---|---|---|---|
+| **odporový** (lineární, triodový) | $U_{DS} < U_{GS}-U_{T0}$ | $I_D = K'\frac WL\left[(U_{GS}-U_{T0})U_{DS}-\frac{U_{DS}^2}{2}\right]$ | spínač, řízený odpor |
+| **saturace** | $U_{DS} \ge U_{GS}-U_{T0}$ | $I_D = \frac{K'}{2}\frac WL(U_{GS}-U_{T0})^2(1+\lambda U_{DS})$ | zesilovač, zrcadlo |
+
+| Inverze (v saturaci) | Slabá | Střední | Silná |
+|---|---|---|---|
+| $IC = I_D/I_{lim}$ | < 0,1 | 0,1–10 | > 10 |
+| $U_{GS}-U_{T0}$ (pro $n$ = 1,3) | pod −0,07 V | −0,07 až 0,2 V | nad 0,2 V |
+| proud způsobuje | difuze | difuze i drift | drift |
+| závislost $I_D$ na $U_{GS}$ | exponenciální (jako BJT) | přechod mezi nimi | kvadratická |
+| $g_m$ | $\frac{I_D}{nU_T}$ | mezi nimi | $\frac{2I_D}{U_{GS}-U_{T0}} = \sqrt{2K'\frac WLI_D}$ |
+| saturace od $U_{DS}$ | asi 0,1 V ($4U_T$) | mezi nimi | $U_{GS}-U_{T0}$ |
+| výhoda | největší $g_m/I_D$, malý příkon | kompromis | rychlost, přesná zrcadla |
+
+- **Inverzní faktor:** $I_{lim} = 2nU_T^2K'\frac WL$. Režim se volí proudem a poměrem $W/L$.
+- **Jeden vzorec pro vše (EKV, saturace):** $I_D = I_{lim}\ln^2\left(1+e^{(U_{GS}-U_{T0})/2nU_T}\right)$. V tabulce proudů a $g_m$ pro silnou inverzi je $n\approx1$.
+- **Nepleť si:** $U_T = kT/q$ je **teplotní** napětí (26 mV při 300 K, roste o 0,086 mV/K), $U_{T0}$ **prahové** napětí (threshold, desetiny voltu, vlastnost tranzistoru).
+- **Pozor na slovo saturace:** u BJT je to sepnutý spínač (malé $U_{CE}$), u MOSFETu naopak zesilovací režim (velké $U_{DS}$). Aktivnímu režimu BJT odpovídá saturace MOSFETu.
+- **Závěrný stav:** v jednoduchém modelu je pod $U_{T0}$ proud nulový, ve skutečnosti tam začíná slabá inverze. **PMOS:** opačná znaménka.
+
+*Opakování:* podle kapitol [5](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md) a [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md) a otázky 21; meze $U_{GS}$ jsou spočítané z EKV vzorce, použití je doplněné.
+
 ## 1. Proudový přenos: motivace a srovnání
 
 > **Znění:** Obvody s proudovým přenosem: uveďte motivaci a důvody uplatnění proudového přenosu, zejména v porovnání s napěťovým přenosem. Demonstrujte na základních stavebních blocích – proudové zrcadlo a zesilovací stupeň.
@@ -301,23 +353,19 @@ V nulorovém modelu si nulátor na vstupu a norátor na výstupu jen vymění m�
 
 1. Kirchhoffův zákon ve smyčce: $\sum_{CW}U_{BE} = \sum_{CCW}U_{BE}$
 2. $U_{BE} = U_T\ln\dfrac{I}{J_SA}$ ($J_S$ hustota saturačního proudu, $A$ plocha emitoru)
-3. $U_T$ se zkrátí, součet logaritmů je logaritmus součinu, při stejném počtu přechodů se zkrátí i $J_S$:
+3. $U_T$ se zkrátí, součet logaritmů je logaritmus součinu. Na obou stranách je $N$ přechodů, tedy stejný činitel $1/J_S^N$, a zkrátí se i $J_S$:
 
 $$
 \boxed{\prod_{CW}\frac{I_i}{A_i} = \prod_{CCW}\frac{I_j}{A_j}}
 $$
 
-**Formulace:** v uzavřené smyčce se stejným počtem přechodů v obou směrech se **součin proudových hustot** po směru rovná součinu proti směru. Výsledek nezávisí na teplotě ani na $I_S$ a platí i pro velký signál.
+**Formulace:** v uzavřené smyčce se stejným počtem přechodů v obou směrech se **součin proudových hustot** po směru rovná součinu proti směru. Nezávisí na teplotě ani na $I_S$, platí i pro velký signál.
 
-**Využití v analýze:** rovnice smyček a uzlové rovnice proudů se řeší algebraicky, bez exponenciál.
+**Využití v analýze** (algebraické rovnice bez exponenciál):
 
 - **Bipolární:** násobičky a děličky, kvadrátor, odmocnina, převodník RMS, zesilovače s řízeným ziskem, zrcadla s řízeným poměrem.
-- **CMOS, slabá inverze:** závislost je také exponenciální ($I_D\propto e^{U_{GS}/nU_T}$), princip platí beze změny. Cena: malé proudy, malá rychlost, citlivost na $\Delta U_{T0}$.
-- **CMOS, silná inverze:** kvadratická obdoba, součiny se změní na součty odmocnin:
-
-$$
-\sum_{CW}\sqrt{\frac{I}{W/L}} = \sum_{CCW}\sqrt{\frac{I}{W/L}}
-$$
+- **CMOS, slabá inverze:** závislost je také exponenciální ($I_D\propto e^{U_{GS}/nU_T}$), princip platí beze změny. Cena: malé proudy, malá rychlost, citlivost na rozdíl **prahových** napětí $\Delta U_{T0}$ ($U_T$ v exponentu je **teplotní** napětí).
+- **CMOS, silná inverze:** kvadratická obdoba, součiny se změní na součty odmocnin, $\sum_{CW}\sqrt{\frac{I}{W/L}} = \sum_{CCW}\sqrt{\frac{I}{W/L}}$.
 
 *Zdroj:* [`TranslinearCircuits_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1) s. [1–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1), [`IAS-P2_CM_FB-TLNB1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1); vztah pro silnou inverzi je doplněný. Kapitola: [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md).
 
