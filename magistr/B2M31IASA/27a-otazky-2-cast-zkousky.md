@@ -66,6 +66,33 @@ Popisují ho **dvě nezávislé otázky:** jak silný je kanál u source (určuj
 
 *Opakování:* podle kapitol [5](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md) a [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md) a otázky 21; meze $U_{GS}$ jsou spočítané z EKV vzorce, použití a srovnání $U_{DS,sat}$ s $U_{CE,sat}$ je doplněné.
 
+### Definice prahového napětí $U_{T0}$ (threshold)
+
+Proud při prahu neskočí, roste plynule. Proto je definic víc a na stejném tranzistoru dají hodnoty lišící se o desítky mV.
+
+| Definice | Co říká | Kde se používá |
+|---|---|---|
+| **Zjednodušená** | $U_{GS}$, od kterého vznikne vodivý kanál a tranzistor „se otevře“ | první přiblížení, spínače |
+| **Fyzikální** (silná inverze) | $U_{GS}$, při kterém je u povrchu stejně indukovaných nosičů, kolik je majoritních nosičů v substrátu; povrchový potenciál je $2\varphi_F$ | teorie, výpočet z technologie |
+| **Modelová** (EKV) | $U_G$, při kterém je pinch-off napětí $U_P\approx\frac{U_G-U_{T0}}{n}$ nulové; střed střední inverze, $IC = \ln^22\approx0{,}5$ | simulace, ruční návrh |
+| **1. Extrapolace v odporovém režimu** | malé $U_{DS}$ (asi 50 mV), tečna k $I_D(U_{GS})$ v místě největšího $g_m$; průsečík s osou minus $U_{DS}/2$ | měření |
+| **2. Extrapolace v saturaci** | přímka proložená $\sqrt{I_D}(U_{GS})$; průsečík s osou | měření, kvadratický model |
+| **3. Konstantní proud** | $U_{GS}$, při kterém teče smluvený proud, např. $I_D$ = 100 nA · $W/L$ | rychlé výrobní měření |
+
+![Tři měřicí definice na jednom modelovém tranzistoru se zadaným prahem 0,45 V](magistr/B2M31IASA/img/prip_ut0.svg)
+
+Metoda 1 dá po odečtení $U_{DS}/2$ asi 0,47 V, metoda 2 dá 0,45 V a metoda 3 dá 0,41 V. **U hodnoty prahu proto vždy uveď i metodu.**
+
+**Fyzikální výpočet:** $U_{T0} = U_{FB}+2\varphi_F+\gamma\sqrt{2\varphi_F}$, kde $U_{FB}$ je napětí rovných pásem, $\varphi_F = U_T\ln\frac{N_A}{n_i}$ Fermiho potenciál substrátu a $\gamma = \frac{\sqrt{2q\varepsilon_{Si}N_A}}{C_{ox}}$ substrátový činitel.
+
+**Skutečný práh $U_{Th}$ není konstanta:**
+
+- **Substrátový jev:** napětí source–substrát ho zvětší, $U_{Th} = U_{T0}+\gamma\left(\sqrt{2\varphi_F+U_{SB}}-\sqrt{2\varphi_F}\right)$. Nula v indexu $U_{T0}$ znamená $U_{SB} = 0$.
+- **DIBL:** u krátkého kanálu ho zmenší napětí drainu (člen $-\sigma U_{DS}$).
+- **Teplota:** klesá asi o 1–2 mV/K.
+
+*Zdroj:* fyzikální definice [`MOSoperation.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=4) s. [4](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=4), pinch-off napětí [`EKVvsBSIMoverview26.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7) s. [7](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7), DIBL kapitola [5](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md). **Mimo podklady:** měřicí metody, fyzikální výpočet, substrátový jev a teplota; graf je vypočtený z modelu EKV ($n$ = 1,3).
+
 ## 1. Proudový přenos: motivace a srovnání
 
 > **Znění:** Obvody s proudovým přenosem: uveďte motivaci a důvody uplatnění proudového přenosu, zejména v porovnání s napěťovým přenosem. Demonstrujte na základních stavebních blocích – proudové zrcadlo a zesilovací stupeň.
