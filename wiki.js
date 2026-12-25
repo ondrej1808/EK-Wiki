@@ -341,6 +341,7 @@
             { type: 'pdf',  label: '⭐ Vypracované otázky 1–41 (PDF)', src: MG_IASA + 'pdf/IASA-otazky-1-41.pdf' },
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 1–20', src: MG_IASA + '27a-otazky-2-cast-zkousky.md' },
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 21–41', src: MG_IASA + '27b-otazky-2-cast-zkousky.md' },
+            { type: 'audio', label: '🎧 Audio – BJT vs. MOSFET (saturace, Earlyho jev)', src: MG_IASA + 'audio/bjt-vs-mosfet-saturace.m4a' },
             { type: 'note', label: '1 – Model diody',                     src: MG_IASA + '01-model-diody.md' },
             { type: 'note', label: '2 – Model bipolárního tranzistoru',   src: MG_IASA + '02-model-bipolarniho-tranzistoru.md' },
             { type: 'note', label: '3 – Model JFET',                      src: MG_IASA + '03-model-jfet.md' },
@@ -864,6 +865,8 @@
     sum:  { label: 'HEX', cls: 'tag-sum'  },
     cards:{ label: 'CARDS', cls: 'tag-cards' },
     sim:  { label: 'SIM',  cls: 'tag-sim'  },
+    audio:{ label: 'AUDIO', cls: 'tag-audio' },
+    video:{ label: 'VIDEO', cls: 'tag-video' },
   };
 
   /* ═══════════════════════════════════════════════════════
@@ -1118,7 +1121,7 @@
   async function renderResourceInto(targets, label, src, type) {
     targets.docTitle.textContent = label;
     targets.docMeta.textContent  = src;
-    if (type === 'pdf' || type === 'sim') {
+    if (type === 'pdf' || type === 'sim' || type === 'audio' || type === 'video') {
       targets.docMeta.insertAdjacentHTML('beforeend',
         ` · <a href="${encodePath(src)}" target="_blank" rel="noopener" class="pdf-newtab-inline">↗ Otevřít v nové záložce</a>`);
     }
@@ -1154,6 +1157,22 @@
       targets.docBody.classList.remove('status');
       targets.docBody.innerHTML =
         `<iframe src="${enc}" class="sim-frame" title="${esc(label)}"></iframe>`;
+      return;
+    }
+
+    if (type === 'audio') {
+      const enc = encodePath(src);
+      targets.docBody.classList.remove('status');
+      targets.docBody.innerHTML =
+        `<div class="media-player-wrap"><audio controls preload="metadata" style="width:100%" src="${enc}">Váš prohlížeč nepodporuje přehrávání audia. <a href="${enc}">Stáhnout audio</a></audio></div>`;
+      return;
+    }
+
+    if (type === 'video') {
+      const enc = encodePath(src);
+      targets.docBody.classList.remove('status');
+      targets.docBody.innerHTML =
+        `<div class="media-player-wrap"><video controls preload="metadata" style="width:100%;max-height:75vh;border-radius:10px;background:#000" src="${enc}">Váš prohlížeč nepodporuje přehrávání videa. <a href="${enc}">Stáhnout video</a></video></div>`;
       return;
     }
 
@@ -1576,7 +1595,7 @@
     el.innerHTML =
       `<span class="res-tag ${tag.cls}">${tag.label}</span>` +
       `<span class="mc-tab-label">${esc(tab.label)}</span>` +
-      ((tab.type === 'pdf' || tab.type === 'sim')
+      ((tab.type === 'pdf' || tab.type === 'sim' || tab.type === 'audio' || tab.type === 'video')
         ? `<a class="mc-tab-open" href="${encodePath(tab.src)}" target="_blank" rel="noopener" title="Otevřít v nové záložce">↗</a>`
         : '') +
       `<button type="button" class="mc-tab-close" title="Zavřít">✕</button>`;
