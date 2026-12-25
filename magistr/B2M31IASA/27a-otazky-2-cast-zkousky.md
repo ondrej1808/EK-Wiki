@@ -184,7 +184,7 @@ Napěťový přenos se převede na stejný proudový přenos. Zachovají se i ci
 > 1. Zdroj $U_{in}$ → **zkrat**, jeho proud je výstup $I_o$.
 > 2. Na původní výstup $U_o$ → **zdroj proudu** $I_{in}$.
 > 3. R, L, C a topologie **beze změny**.
-> 4. Aktivní prvky → přidružené s **prohozeným vstupem a výstupem**: VCVS ↔ CCCS, CCVS a VCCS zůstanou stejného typu, nulátor ↔ norátor, OZ → proudový OZ (COA).
+> 4. Aktivní prvky → přidružené s **prohozeným vstupem a výstupem**: napěťový zesilovač (VCVS) ↔ proudový zesilovač (CCCS) se stejným $A$; VCCS ($g_m$) a CCVS ($r$) zůstanou stejného typu, jen se otočí; nulátor ↔ norátor; OZ → proudový OZ (COA).
 >
 > Výsledek: $\frac{I_o}{I_{in}} = \frac{U_o}{U_{in}}$. Naopak se postupuje stejně (dvojí transpozice). Zachová se přenos a citlivosti, **ne impedance**.
 
@@ -216,6 +216,26 @@ Napěťový přenos se převede na stejný proudový přenos. Zachovají se i ci
 $\dfrac{U_o}{U_{in}} = \dfrac{1}{1+pRC} = \dfrac{I_o}{I_{in}}$ (dělič napětí → dělič proudu).
 
 **Pozor:** zachová se **přenos a citlivosti**, ne impedance. Přidružená síť není duální síť (R zůstává R, C zůstává C, zapojení se nemění).
+
+### Zkratky a otočení aktivních prvků
+
+**Zkratky řízených zdrojů:** první dvojice písmen říká, čím je zdroj řízen, druhá, co dává. **VC** = voltage-controlled (řízený napětím), **CC** = current-controlled (řízený proudem), **VS** = voltage source (zdroj napětí), **CS** = current source (zdroj proudu).
+
+| Zkratka | Význam | Co dělá | Po transformaci (otočený) |
+|---|---|---|---|
+| **VCVS** | zdroj napětí řízený napětím (napěťový zesilovač) | $U_2 = AU_1$ | **CCCS**: snímá proud na bráně 2, dává $A$krát větší proud na bráně 1 |
+| **CCCS** | zdroj proudu řízený proudem (proudový zesilovač) | $I_2 = AI_1$ | **VCVS**: snímá napětí na bráně 2, dává $A$krát větší napětí na bráně 1 |
+| **VCCS** | zdroj proudu řízený napětím (strmost, OTA) | $I_2 = g_mU_1$ | **VCCS** se stejným $g_m$, opačným směrem |
+| **CCVS** | zdroj napětí řízený proudem (transimpedance) | $U_2 = rI_1$ | **CCVS** se stejným $r$, opačným směrem |
+| **OZ** | operační zesilovač | VCVS s velkým $A$ | **COA** |
+| **COA** | current operational amplifier, proudový operační zesilovač | CCCS s velkým $A$ | **OZ** |
+
+- **Nulátor:** $u = 0$ a zároveň $i = 0$, model vstupu ideálního OZ. **Norátor:** $u$ i $i$ libovolné, model jeho výstupu. Prohodit vstup a výstup proto znamená prohodit nulátor a norátor.
+- **Proč se prvky otáčejí:** v přidružené síti se prohodil vstup a výstup celého obvodu, signál tedy musí i aktivním prvkem projít opačně.
+- **Co se stane s branou:** snímač napětí (nulový proud) ↔ zdroj proudu, zdroj napětí ↔ snímač proudu (zkrat). Proto z VCVS vznikne CCCS, ale VCCS a CCVS zůstanou stejného typu.
+- **Příklad:** zesilovač 1 V → 10 V (VCVS, $A = 10$) se změní na zesilovač 1 mA → 10 mA (CCCS, $A = 10$) zapojený opačně.
+
+Znaménka závisí na zvolených směrech. Pravidla jsou ze snímků, vysvětlení bran a příklad jsou doplněné.
 
 *Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12) s. [12–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12). Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
 
