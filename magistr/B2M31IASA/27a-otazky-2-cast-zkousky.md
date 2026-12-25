@@ -4,7 +4,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Jak text používat:** rámeček ⚡ Rychlá odpověď je to, co napsat do testu (u kreslicích otázek i co nakreslit a popsat). Část 📝 Vysvětlení obsahuje schémata, odvození, příklady a na konci zdroj se stranou.
 
-**Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
+**Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
 ## 1. Proudový přenos: motivace a srovnání
 
@@ -25,7 +25,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 **Motivace:**
 
 1. **Nízké napájení** (z 5 V na 3 V a pod 1,5 V): napěťový signál nemá prostor, proudový ano.
-2. **Rychlost:** uzly mají malou impedanci a malý rozkmit napětí, parazitní kapacity se nabíjejí málo ($i = C\,du/dt$).
+2. **Rychlost:** malá impedance uzlů i rozkmit napětí, kapacity se nabíjejí málo ($i = C\,du/dt$).
 3. **Šum a rozlišení:** 16 bitů při malém napájení znamená LSB asi 15 µV, tedy úroveň šumu.
 4. **Jednodušší operace:** sčítání proudů je jen spojení vodičů.
 5. **Slučitelnost** s běžnou digitální CMOS (jeden čip).
@@ -40,11 +40,11 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 | sčítání | zesilovač a odpory | uzel |
 | rozbočení | uzel | další výstup zrcadla |
 | linearita | nutná zpětná vazba | plyne z principu |
-| hlavní omezení | napájení, $S$, tranzitní kmitočet | souběh tranzistorů |
+| hlavní omezení | napájení, rychlost přeběhu $SR$ (slew rate), tranzitní kmitočet $f_T$ | souběh tranzistorů |
 
 **Zrcadlo s FETy (MOS):** $I_D = \frac{K'}{2}\frac{W}{L}(U_{GS}-U_{T0})^2$ a stejné $U_{GS}$ → $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$. Rozhoduje poměr šířky a délky kanálu, ne plocha $W\cdot L$; při stejném $L$ jen šířky, $\frac{I_2}{I_1} = \frac{W_2}{W_1}$. $U_{GS}$ se mění s **odmocninou** proudu.
 
-*Zdroj:* `IAS-P1_uvod.pdf` s. 2–7, `IAS-P2_CM_FB-PZ1.pdf` s. 1–3 (poměry $A$ a $W/L$), `IAS_uvod_analog_CZ.pdf` s. 7–12, 18. Kapitoly: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md), [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
+*Zdroj:* [`IAS-P1_uvod.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2) s. [2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2), [`IAS-P2_CM_FB-PZ1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) s. [1–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) (poměry $A$ a $W/L$), [`IAS_uvod_analog_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=7) s. [7–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=7), [18](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=18). Kapitoly: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md), [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
 
 ## 2. Typický informatický systém
 
@@ -54,7 +54,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 >
 > **Nakresli řetězec:** měnič (senzor) → analogové předzpracování (zesílení, antialiasingový filtr, vzorkování) → **A/D** → digitální zpracování → **D/A** → analogové dokončení (rekonstrukční filtr, výkon) → měnič (aktuátor); ke všem částem napájecí zdroje.
 >
-> **Omezení analogem:** chyba vzniklá před A/D se už digitálně neopraví. Šum, offset, zkreslení a nesouběh omezí skutečný počet bitů (12 bitů = 72 dB = chyba 0,025 %), pásmo a doba ustálení rychlost, jitter a aliasing vzorkování, nízké napájení dynamiku. Výkonnost určuje nejhorší analogový blok, většinou A/D převodník.
+> **Omezení analogem:** chyba vzniklá před A/D se už digitálně neopraví. Šum, offset, zkreslení a nesouběh omezí skutečný počet bitů (12 bitů = 72 dB, 1 LSB je $1/2^{12}$ = 0,025 % rozsahu), pásmo a doba ustálení rychlost, jitter a aliasing vzorkování, nízké napájení dynamiku. Výkonnost určuje nejhorší analogový blok, většinou A/D převodník.
 
 **📝 Vysvětlení**
 
@@ -69,11 +69,13 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Jak analogové bloky omezují systém:** chyba vzniklá před převodníkem se už digitálně neopraví. Přesnost analogové části musí odpovídat délce slova:
 
-| Slovo | Dynamika | Dovolená analogová chyba |
+| Slovo | Dynamika | Analogová chyba odpovídající 1 bitu |
 |---|---|---|
 | 8 bitů | 48 dB | 0,4 % |
 | 12 bitů | 72 dB | 0,025 % |
 | 16 bitů | 96 dB | 0,0015 % |
+
+**Analogová chyba** tu není povolená mez, ale velikost 1 bitu (1 LSB) v procentech plného rozsahu: $\frac{U_{LSB}}{U_{FS}} = \frac{1}{2^N}$; dynamika $20\log 2^N \approx 6{,}02N$ dB. Příklad: 12 bitů, rozsah 5 V → odchylka 1,2 mV posune výsledek o 1 bit. V praxi se obvykle chce chyba do ½ LSB (vzorec, příklad a ½ LSB jsou doplněné).
 
 - **Šum, offset, zkreslení, nesouběh** omezí skutečný počet bitů (ENOB).
 - **Šířka pásma, doba ustálení a rychlost přeběhu** omezí rychlost vzorkování (požadavek: jednotky až desítky MHz, $10^2$ V/µs).
@@ -83,7 +85,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 Celkové rozlišení a rychlost proto určuje nejhorší analogový blok, většinou A/D převodník se vstupním obvodem.
 
-*Zdroj:* `IAS_uvod_analog_CZ.pdf` s. 3–8, `IAS-P1_uvod.pdf` s. 2–3. Kapitoly: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md), [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`IAS_uvod_analog_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=3) s. [3–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=3), [`IAS-P1_uvod.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2) s. [2–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2). Kapitoly: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md), [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 3. Obecné schéma soustavy v proudovém módu
 
@@ -123,7 +125,7 @@ Okolí pracuje většinou s napětím. Proto jsou na vstupu převodníky U→I, 
 
 **Nevýhody:** přesnost stojí na souběhu tranzistorů, každý odběr potřebuje kopii proudu, konečné $Z_{out}$ způsobuje chybu.
 
-*Zdroj:* `IAS-P1_uvod.pdf` s. 6–7, `IAS_uvod_analog_CZ.pdf` s. 12–18. Kapitola: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md).
+*Zdroj:* [`IAS-P1_uvod.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=6) s. [6–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=6), [`IAS_uvod_analog_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=12) s. [12–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=12). Kapitola: [12](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F12-proudovy-mod.md).
 
 ## 4. Tellegenův teorém a kvazivýkony
 
@@ -171,7 +173,7 @@ $$
 
 Napěťový přenos se převede na stejný proudový přenos. Zachovají se i citlivosti.
 
-*Zdroj:* `Pridruzena_Transformace.pdf` s. 2–11, 18–19. Maticový důkaz a číselný příklad jsou doplněné. Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
+*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2) s. [2–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2), [18–19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=18). Maticový důkaz a číselný příklad jsou doplněné. Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
 
 ## 5. Přidružená transformace: pravidla
 
@@ -215,7 +217,7 @@ $\dfrac{U_o}{U_{in}} = \dfrac{1}{1+pRC} = \dfrac{I_o}{I_{in}}$ (dělič napětí
 
 **Pozor:** zachová se **přenos a citlivosti**, ne impedance. Přidružená síť není duální síť (R zůstává R, C zůstává C, zapojení se nemění).
 
-*Zdroj:* `Pridruzena_Transformace.pdf` s. 12–17. Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
+*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12) s. [12–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12). Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
 
 ## 6. Neinvertující zesilovač a jeho adjungovaná varianta
 
@@ -261,7 +263,7 @@ $$
 
 V nulorovém modelu si nulátor na vstupu a norátor na výstupu jen vymění místo.
 
-*Zdroj:* `Pridruzena_Transformace.pdf` s. 20–21. Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
+*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20) s. [20–21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20). Kapitola: [16](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F16-pridruzena-transformace.md).
 
 ## 7. Translineární princip
 
@@ -305,7 +307,7 @@ $$
 \sum_{CW}\sqrt{\frac{I}{W/L}} = \sum_{CCW}\sqrt{\frac{I}{W/L}}
 $$
 
-*Zdroj:* `TranslinearCircuits_EN.pdf` s. 1–18, `IAS-P2_CM_FB-TLNB1.pdf` s. 1–6; vztah pro silnou inverzi je doplněný. Kapitola: [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md).
+*Zdroj:* [`TranslinearCircuits_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1) s. [1–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1), [`IAS-P2_CM_FB-TLNB1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1); vztah pro silnou inverzi je doplněný. Kapitola: [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md).
 
 ## 8. Funkční blok na translineárním principu
 
@@ -340,7 +342,7 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 
 **Skutečné chyby:** konečné β, nesouběh $U_{BE}$ (1 mV → 3,9 %), sériové odpory, Earlyho jev.
 
-*Zdroj:* `TranslinearCircuits_EN.pdf`, `IAS-P2_CM_FB-TLNB1.pdf` s. 1–6, Toumazou kap. 2. Kapitola: [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md).
+*Zdroj:* [`TranslinearCircuits_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1), [`IAS-P2_CM_FB-TLNB1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1), Toumazou kap. 2. Kapitola: [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md).
 
 ## 9. Základní zrcadla, layout, násobný výstup, racionální poměr
 
@@ -377,7 +379,7 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 - **Racionální poměr** $p/q$: na vstup $q$ a na výstup $p$ **stejných jednotkových** tranzistorů paralelně. Příklad: $I_1 = \frac32I_0$ = 2 vstupní a 3 výstupní jednotky, $I_1 = \frac13I_0$ = 3 vstupní a 1 výstupní.
 - **Libovolný poměr** různou plochou emitoru nebo šířkou $W$ (víceemitorový tranzistor) je menší, ale má **horší souběh**. Nikdy se nemění délka $L$.
 
-*Zdroj:* `Current_Mirrors_EN.pdf` s. 3–10, 18–22, 25. Kapitoly: [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md), [25](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F25-layout-parovani.md).
+*Zdroj:* [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3) s. [3–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3), [18–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18), [25](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25). Kapitoly: [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md), [25](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F25-layout-parovani.md).
 
 ## 10. Wilsonovo a kaskádní zrcadlo
 
@@ -411,7 +413,7 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 
 **Cena obou:** větší minimální napětí na výstupu i na vstupu ($2U_{BE}$), tedy horší využití nízkého napájení. MOS verze jsou přímé kopie bipolárních (T → M).
 
-*Zdroj:* `Current_Mirrors_EN.pdf` s. 11–15, 23–25, `IAS-P2_CM_FB-PZ1.pdf` s. 1–4; vztah pro MOS kaskodu je doplněný. Kapitola: [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
+*Zdroj:* [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11) s. [11–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11), [23–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23), [`IAS-P2_CM_FB-PZ1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1); vztah pro MOS kaskodu je doplněný. Kapitola: [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md).
 
 ## 11. Operační sítě, nulorová dvojice, integrátor a derivátor
 
@@ -444,7 +446,7 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 | časově | $u_o = u_o(0)-\frac{1}{RC}\int_0^tu_{in}\,dt$ | $u_o = -RC\frac{du_{in}}{dt}$ |
 | modul | −20 dB/dek, fáze +90° | +20 dB/dek, fáze −90° |
 
-*Zdroj:* `IAS_operacni_site_prezentace_CZ.pdf` s. 2–12, `IAS-operacni_site.pdf`. Snímek 11 uvádí vstupní impedanci derivátoru jako $pC$, to je ale admitance. Kapitola: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md).
+*Zdroj:* [`IAS_operacni_site_prezentace_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=2) s. [2–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=2), [`IAS-operacni_site.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=1). Snímek 11 uvádí vstupní impedanci derivátoru jako $pC$, to je ale admitance. Kapitola: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md).
 
 ## 12. Reálná operační síť, Blackův vztah, operační rovnice
 
@@ -489,7 +491,7 @@ $$
 
 **Příklad (invertující zesilovač):** $\beta = \dfrac{R_1}{R_1+R_2}$, $G_I = -\dfrac{R_2}{R_1}$. Chybu a pásmo ale určuje $1/\beta$.
 
-*Zdroj:* `IAS_operacni_site_prezentace_CZ.pdf` s. 13–16, `Zpetna_vazba_intro_CZ_new.pdf` s. 4–10. Kapitoly: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md), [9](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F09-zpetna-vazba-a-stabilita.md).
+*Zdroj:* [`IAS_operacni_site_prezentace_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=13) s. [13–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=13), [`Zpetna_vazba_intro_CZ_new.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4) s. [4–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4). Kapitoly: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md), [9](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F09-zpetna-vazba-a-stabilita.md).
 
 ## 13. Chyby operačních sítí a odporové vyvážení
 
@@ -533,7 +535,7 @@ $$
 
 **Příklad:** $R_1$ = 10 kΩ, $R_2$ = 100 kΩ, $I_b$ = 80 nA, $I_{os}$ = 20 nA: proudová složka klesne z 8 mV na 2 mV, $R_3$ = 9,1 kΩ. U unipolárních vstupů (pA) nemá vyvážení smysl, u CFOA nefunguje (proudy vstupů spolu nesouvisí).
 
-*Zdroj:* `IAS_operacni_site_prezentace_CZ.pdf` s. 17–23, 30. Kapitola: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md).
+*Zdroj:* [`IAS_operacni_site_prezentace_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=17) s. [17–23](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=17), [30](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=30). Kapitola: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md).
 
 ## 14. Kmitočtově závislé zesílení OZ
 
@@ -578,7 +580,7 @@ $$
 
 U invertujícího zapojení je $1/\beta = 1+|G|$, pásmo je tedy menší: zisk −10 → 90,9 kHz, zisk −1 → polovina $f_T$.
 
-*Zdroj:* `IAS_operacni_site_prezentace_CZ.pdf` s. 24–28. Kapitola: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md).
+*Zdroj:* [`IAS_operacni_site_prezentace_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=24) s. [24–28](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=24). Kapitola: [11](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F11-operacni-site.md).
 
 ## 15. Proudový konvejor
 
@@ -620,7 +622,7 @@ Trojbran se svorkami **Y** (vstup, řídicí napětí), **X** (vstup proudu, vý
 
 CCII+ a sledovač napětí = transimpedanční zesilovač (AD844).
 
-*Zdroj:* `OTA_CCII.pdf` s. 27–38, `CM_FB-CCII.pdf` s. 1–5. Rok CCIII a slovní popis impedance Y u CCI a CCIII jsou doplněné. Kapitola: [18](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F18-proudove-konvejory-cdba-cdta-coa.md).
+*Zdroj:* [`OTA_CCII.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=27) s. [27–38](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=27), [`CM_FB-CCII.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1) s. [1–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1). Rok CCIII a slovní popis impedance Y u CCI a CCIII jsou doplněné. Kapitola: [18](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F18-proudove-konvejory-cdba-cdta-coa.md).
 
 ## 16. Transimpedanční zesilovač: koncepce a zesílení
 
@@ -650,7 +652,7 @@ $\boxed{U_o = Z_T\,I_-}$, $\quad Z_T = \dfrac{R_T}{1+j\omega R_TC_C}\ [\Omega]$
 
 Pro $Z_T\to\infty$ je zisk $G$, stejný jako u běžného OZ. **Mezní kmitočet:** $\boxed{f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}}$
 
-*Zdroj:* `TIA_ADS_1.0_present_cz.pdf` s. 2–4, 14–16. Kapitoly: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
+*Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2) s. [2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2), [14–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14). Kapitoly: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
 
 ## 17. Zpětná vazba s CFOA a s běžným OZ
 
@@ -689,7 +691,7 @@ $$
 | kondenzátor ve zpětné vazbě | ano (integrátor) | přímo ne |
 | stejnosměrná přesnost, CMRR | lepší | horší |
 
-*Zdroj:* `TIA_ADS_1.0_present_cz.pdf` s. 12–17. Kapitola: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md).
+*Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=12) s. [12–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=12). Kapitola: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md).
 
 ## 18. Modely TIA a rychlost přeběhu
 
@@ -728,7 +730,7 @@ $$
 
 Odezva je exponenciála bez přeběhu, v modelu $SR\to\infty$. Ve skutečnosti ji omezí zrcadla, proudy $I_B$ a parazitní kapacity (stovky až tisíce V/µs). U běžného OZ je $SR = I_0/C_C$ pevné, protože rozdílový stupeň nedá víc než $I_0$.
 
-*Zdroj:* `TIA_ADS_1.0_present_cz.pdf` s. 5–8. Kapitola: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md).
+*Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=5) s. [5–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=5). Kapitola: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md).
 
 ## 19. Transkonduktanční zesilovač (OTA)
 
@@ -767,7 +769,7 @@ Pár M1, M2 převede napětí na rozdíl proudů, zrcadlo M3, M4 ho odečte na v
 | **křížově vázané páry** | proudy dvou různých párů se odečtou tak, že se zruší 3. harmonická: $\left[\frac{(W/L)_1}{(W/L)_2}\right]^{3/2} = \left(\frac{I_{01}}{I_{02}}\right)^{1/2}$ | odečte se i část $g_m$, větší spotřeba |
 | **adaptivní napájení** | klidový proud roste s $U_{in}^2$: $I_0 = I_{DC}+k'U_{in}^2$, pro $k' = K/2$ je $I_o = \sqrt{2KI_{DC}}\,U_{in}$ přesně lineární | složitější, citlivé na souběh a pohyblivost |
 
-*Zdroj:* `OTA_CCII.pdf` s. 2–4, 13–26, `IAS-OTA.pdf` s. 1–6. Kapitola: [17](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F17-ota-a-gm-c.md).
+*Zdroj:* [`OTA_CCII.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=2) s. [2–4](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=2), [13–26](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=13), [`IAS-OTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1). Kapitola: [17](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F17-ota-a-gm-c.md).
 
 ## 20. Základní bloky s OTA
 
@@ -795,4 +797,4 @@ V sumátoru nahrazuje zatěžovací odpor OTA s výstupem spojeným se vstupem �
 
 **Nevýhody:** **omezená linearita**, malý vstupní rozsah (mV u bipolárních, stovky mV u MOS); $g_m$ závisí na **teplotě a technologii** (desítky procent) → filtry potřebují automatické doladění; velký výstupní odpor: zisk **závisí na zátěži**, pro další stupeň s malou vstupní impedancí je nutný oddělovací stupeň; konečné $r_o$: integrátor je ztrátový pod $1/(2\pi r_oC)$; horší šum a stejnosměrná přesnost než síť s OZ.
 
-*Zdroj:* `OTA_CCII.pdf` s. 5–8, 10–14, `IAS-OTA.pdf`. Kapitola: [17](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F17-ota-a-gm-c.md).
+*Zdroj:* [`OTA_CCII.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=5) s. [5–8](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=5), [10–14](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=10), [`IAS-OTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1). Kapitola: [17](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F17-ota-a-gm-c.md).

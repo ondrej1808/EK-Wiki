@@ -4,7 +4,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Jak text používat:** rámeček ⚡ Rychlá odpověď je to, co napsat do testu (u kreslicích otázek i co nakreslit a popsat). Část 📝 Vysvětlení obsahuje schémata, odvození, příklady a na konci zdroj se stranou.
 
-**Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
+**Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
 ## 21. Mikropříkonové obvody, silná a slabá inverze
 
@@ -45,7 +45,7 @@ Saturace nastane už pro $U_{DS}\gtrsim$ 3 až 4 $U_T\approx100$ mV.
 
 Předpětí se nastavuje **proudem** (zrcadlem), ne napětím: závislost na $U_{GS}$ je exponenciální a $U_{T0}$ má rozptyl. **Příklad:** $n$ = 1,3, $\mu C_{ox}$ = 200 µA/V², W/L = 10 → $I_{lim}$ = 3,5 µA. Proud 100 nA dá $IC$ = 0,03, tedy slabou inverzi.
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 5–14, `Weak-inversion_in_analog_design.pdf` s. 2–7, 13, 16, `MOSoperation.pdf`. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=5) s. [5–14](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=5), [`Weak-inversion_in_analog_design.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=2) s. [2–7](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=2), [13](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=13), [16](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=16), [`MOSoperation.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=1). Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
 ## 22. Diferenční pár a zrcadlo ve slabé a silné inverzi
 
@@ -83,7 +83,7 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 
 **Závěr:** **diferenční pár → slabá inverze** (offset, šum, zisk). **Proudové zrcadlo → silná inverze** (přesnost proudu). Pár tedy dostane velké W/L, zrcadlo malé W/L s dlouhým kanálem.
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 15–18, `Weak-inversion_in_analog_design.pdf` s. 17. Číslo 15 % je přepočet pro $n$ = 1,3. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15) s. [15–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [`Weak-inversion_in_analog_design.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=17) s. [17](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=17). Číslo 15 % je přepočet pro $n$ = 1,3. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
 ## 23. Millerovský OZ a jeho parametry
 
@@ -118,7 +118,7 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 
 **Pozor:** snímek 25 uvádí u výstupního stupně „GBW ≈ $g_{m5}/C_L$“, to je ale poloha **druhého pólu**.
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 19–26, `NavrhOTA.pdf`. GBW $= g_{m1}/C_c$, přesný vztah pro šum a výstupní limit $SR$ jsou doplněné. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19) s. [19–26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19), [`NavrhOTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/NavrhOTA.pdf&page=1). GBW $= g_{m1}/C_c$, přesný vztah pro šum a výstupní limit $SR$ jsou doplněné. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
 ## 24. Band-gap: blokový diagram a teplotní kompenzace
 
@@ -172,7 +172,7 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 
 **Zbytková závislost:** $U_{EB}(T)$ není přesně přímka. Křivka $U_{REF}(T)$ je proto mírná parabola s nulovou směrnicí jen při jedné teplotě.
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 27–30. Číselný výpočet $K$ je doplněný. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27) s. [27–30](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27). Číselný výpočet $K$ je doplněný. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
 ## 25. Band-gap: schéma, rovnice, skutečné vlastnosti
 
@@ -212,7 +212,7 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 - **offset OZ** se zesílí asi $(1+R_3/R_2)$krát: 1 mV → asi 12 mV, často největší chyba,
 - konečné potlačení změn napájení (PSRR), šum.
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` s. 31–33. Vliv offsetu, PSRR a šumu je doplněný. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31) s. [31–33](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31). Vliv offsetu, PSRR a šumu je doplněný. Kapitola: [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md).
 
 ## 26. Diskrétně pracující soustavy
 
@@ -258,7 +258,7 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 
 **Možnosti použití:** přesné laditelné filtry, převodníky A/D a D/A, modulátory ΣΔ, zesilovače třídy D, spínané zdroje a nábojové pumpy, čtení senzorů.
 
-*Zdroj:* `IAS_disAn_1.pdf` s. 1–6, `IAS_Transf_p-z.pdf`, `scsi.pdf` s. 5–10, 30. Kapitoly: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md), [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
+*Zdroj:* [`IAS_disAn_1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), [`IAS_Transf_p-z.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_Transf_p-z.pdf&page=1), [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5) s. [5–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [30](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=30). Kapitoly: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md), [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
 
 ## 27. Spínané kapacitory: princip a ekvivalentní odpor
 
@@ -306,7 +306,7 @@ $$
 - celé v CMOS, malá plocha, malý příkon, žádné přesné odpory,
 - nevýhody: aliasing (nutné vstupní a výstupní filtry), průnik hodin a injekce náboje, šum $kT/C$, vliv parazitních kapacit, nároky na ustálení OZ, omezený kmitočet.
 
-*Zdroj:* `scsi.pdf` s. 2–10, `SC-prehled.pdf` s. 1–4. Kapitola: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md).
+*Zdroj:* [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2) s. [2–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2), [`SC-prehled.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1) s. [1–4](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1). Kapitola: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md).
 
 ## 28. SC integrátor a jeho přenosové funkce
 
@@ -350,7 +350,7 @@ Je-li na vstupu vzorkovač s pamětí (hodnota se nemění celou periodu), přen
 |---|---|
 | Zapojení: ![Neinvertující zpožďující a invertující nezpožďující SC integrátor](magistr/B2M31IASA/img/sc_int_necitlivy.svg) | **Neinvertující se zpožděním:** $+\dfrac{C_1}{C_2}\dfrac{z^{-1}}{1-z^{-1}}$ (dopředná diference, FD; čtený o půl taktu dřív LDI). **Invertující bez zpoždění:** $-\dfrac{C_1}{C_2}\dfrac{1}{1-z^{-1}}$ (zpětná diference, BD). |
 
-*Zdroj:* `scsi.pdf` s. 11–16, 32, `SC-prehled.pdf` s. 7–15, `s-z.pdf` s. 5–8. V `scsi.pdf` s. 32 chybí u $K^{eo}$ znaménko minus, `s-z.pdf` s. 5 ho má správně. Kapitola: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md).
+*Zdroj:* [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=11) s. [11–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=11), [32](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32), [`SC-prehled.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=7) s. [7–15](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=7), [`s-z.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) s. [5–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5). V [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32) s. [32](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32) chybí u $K^{eo}$ znaménko minus, [`s-z.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) s. [5](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) ho má správně. Kapitola: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md).
 
 ## 29. Základní SI buňka
 
@@ -387,7 +387,7 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$. **Výhoda proti vzorkovanému z
 - **Výhody:** digitální technologie, malé napájení (malý rozkmit napětí), malá plocha, rychlost, snadné sčítání proudů, žádný OZ,
 - **Nevýhody:** nižší přesnost (injekce náboje, konečné vodivosti), větší šum, větší klidový proud.
 
-*Zdroj:* `IAS-SIcells.pdf` s. 1–4, `scsi.pdf` s. 33, 38–48, `IAS_disAn_1.pdf` s. 1. Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
+*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=1) s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=1), [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33) s. [33](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33), [38–48](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=38), [`IAS_disAn_1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1) s. [1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1). Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
 
 ## 30. Chyby SI obvodů a jejich kompenzace
 
@@ -425,7 +425,7 @@ Schéma buňky: [otázka 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2
 
 **Kompromis:** větší $C_{gs}$ zmenší injekci i šum, ale zpomalí ustálení. Dosažené chyby pokročilých buněk jsou asi 50–200 ppm.
 
-*Zdroj:* `IAS-SIcells.pdf` s. 3–11, 15. Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
+*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3) s. [3–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3), [15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15). Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
 
 ## 31. Buňka S³I
 
@@ -462,7 +462,7 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 
 **Cena:** složitější hodiny, dva tranzistory a zesilovač, kratší čas na každý krok. **Dosaženo:** 0,5 µs na cyklus, rozsah 1–600 µA, chyba 120 ppm (simulace); měřením 50 ppm při 1,25 kHz a 200 ppm při 40 kHz.
 
-*Zdroj:* `IAS-SIcells.pdf` s. 7, 12–15. Poznámka o zbytkové chybě je doplněná. Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
+*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7) s. [7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7), [12–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=12). Poznámka o zbytkové chybě je doplněná. Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
 
 ## 32. Nábojové pumpy
 
@@ -509,7 +509,7 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 
 **Použití:** programování pamětí EPROM a flash (10–15 V, Fowlerovo–Nordheimovo tunelování), napájení analogových bloků a buzení hradel spínačů při nízkém $U_{DD}$, záporné předpětí, budiče rozhraní.
 
-*Zdroj:* `Charge_pumps.PDF` s. 1–2, 5–7. Porovnání integrované a diskrétní verze a vztah pro zvlnění zdvojovače jsou doplněné. Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
+*Zdroj:* [`Charge_pumps.PDF`](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1) s. [1–2](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1), [5–7](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=5). Porovnání integrované a diskrétní verze a vztah pro zvlnění zdvojovače jsou doplněné. Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
 
 ## 33. Dicksonova nábojová pumpa
 
@@ -549,7 +549,7 @@ Pro tranzistory se místo $U_D$ píše **$U_{Tn}$**. Výstupní odpor $R_o = \df
 
 Přírůstek dalších stupňů proto klesá a při nízkém napájení pumpa přestane fungovat. **Náprava:** pumpa s přídavnými spínači CTS (řízenými vyšším napětím dalšího stupně), $G_V = \Delta U$ bez ztráty prahu, nebo čtyřfázová pumpa.
 
-*Zdroj:* `Charge_pumps.PDF` s. 2–4 (obr. 3–8). Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
+*Zdroj:* [`Charge_pumps.PDF`](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2) s. [2–4](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2) (obr. 3–8). Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
 
 ## 34. Dvoufázová a čtyřfázová pumpa
 
@@ -587,7 +587,7 @@ $M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$)
 
 **Návrhové kompromisy u obou:** kmitočet hodin × ztráty v parazitních kapacitách, výstupní napětí × proud, doba náběhu × plocha kondenzátorů.
 
-*Zdroj:* `CPpresent_short.pdf` s. 2–7, `Charge_pumps.PDF` s. 2–4. Číselné porovnání je přepočet pro ideální spínač. Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
+*Zdroj:* [`CPpresent_short.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=2) s. [2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=2), [`Charge_pumps.PDF`](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2) s. [2–4](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2). Číselné porovnání je přepočet pro ideální spínač. Kapitola: [21](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md).
 
 ## 35. Nepřevzorkující převodníky
 
@@ -626,7 +626,7 @@ $M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$)
 
 Proto je kapacitní SAR dnes nejběžnější úsporný převodník pro 8–14 bitů a jednotky MS/s.
 
-*Zdroj:* `ADCvPNGv5_school.pdf` s. 9–20, `ADC_DAC_souhrnna2026_v01.pdf` s. 28–36. Typické počty bitů a závěr jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9) s. [9–20](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9), [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=28) s. [28–36](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=28). Typické počty bitů a závěr jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 36. Žebříčkové převodníky R–2R a W–2W
 
@@ -676,7 +676,7 @@ Kritický přechod pro oba je 011…1 → 100…0 (chyba MSB větší než 1 LSB
 
 Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výstupu, větve přepínané mezi $U_{ref}$ a zemí). Tranzistory musí pracovat v lineární oblasti jako odpory, v praxi se používá téměř jen proudová verze.
 
-*Zdroj:* `ADCvPNGv5_school.pdf` s. 11–12, `ADC_DAC_souhrnna2026_v01.pdf`. Napěťový mód není v přednášce rozkreslen, je doplněný z obecných znalostí. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11) s. [11–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11), [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=1). Napěťový mód není v přednášce rozkreslen, je doplněný z obecných znalostí. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 37. SC D/A převodník s přerozdělováním náboje
 
@@ -718,7 +718,7 @@ $$
 - výstup nesnese stejnosměrnou zátěž, nutný oddělovací stupeň,
 - výhody: téměř nulový statický příkon, dobrá teplotní stálost, funguje i jako vzorkovač, kompenzuje offset komparátoru.
 
-*Zdroj:* `ADCvPNGv5_school.pdf` s. 13–20. Na s. 15 je první zbytek uveden jako 0,31, graf na s. 19 i výpočet dávají 0,21. Vztahy s $C_p$, $kT/C$ a rozdělené pole jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13) s. [13–20](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13). Na s. 15 je první zbytek uveden jako 0,31, graf na s. 19 i výpočet dávají 0,21. Vztahy s $C_p$, $kT/C$ a rozdělené pole jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 38. Převodníky A/D: přehled, aproximační a algoritmické
 
@@ -755,7 +755,7 @@ $$
 
 **Porovnání:** SAR mění referenci (DAC), chyby dělá souběh DAC a plocha je $2^nC_U$. Algoritmický mění signál, chyby dělá násobení ×2 a odečtení, plocha téměř nezávisí na $n$.
 
-*Zdroj:* `ADC_DAC_souhrnna2026_v01.pdf` s. 28–36, `ADCvPNGv5_school.pdf` s. 9–28. Typické hodnoty bitů jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=28) s. [28–36](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=28), [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9) s. [9–28](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9). Typické hodnoty bitů jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 39. Násobicí algoritmus a jeho realizace v SI
 
@@ -807,7 +807,7 @@ $$
 
 **Vlastnosti:** + digitální CMOS, násobení **nezávisí na poměru kapacit** ani na souběhu tranzistorů (tytéž buňky zapisují i čtou), malá plocha. − chyby buněk (injekce, vodivosti) se násobí, proto buňky S³I-GGA-casc; malý příkon by vyžadoval slabou inverzi, a ta má velký šum.
 
-*Zdroj:* `IAS-SIcells.pdf` s. 17–25. Schéma je zjednodušené (paměťové buňky bez GGA a kaskod). Kapitoly: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md), [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17) s. [17–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17). Schéma je zjednodušené (paměťové buňky bez GGA a kaskod). Kapitoly: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md), [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 40. Parametry a testování A/D převodníků
 
@@ -849,7 +849,7 @@ $$
 - **otevřená smyčka**: počítání a vážení kódů, **histogramová metoda** (rychlá, i dynamické chyby),
 - **uzavřená smyčka**: **servosmyčka** (přesná poloha hrany, statické chyby), FFT analýza pro dynamické parametry.
 
-*Zdroj:* `ADCextraction_present_cz_rev2.pdf` s. 4–7, `ADCvPNGv5_school.pdf` s. 4–6, 32–33, `31OTE_-_Sigma_Delta_ADC3u2.pdf` s. 2 (ENOB). Vztah pro jitter a THD jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`ADCextraction_present_cz_rev2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=4) s. [4–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=4), [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4) s. [4–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [32–33](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) s. [2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) (ENOB). Vztah pro jitter a THD jsou doplněné. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
 
 ## 41. Servosmyčková a histogramová metoda
 
@@ -895,4 +895,4 @@ $$
 | slabiny | pomalá pro mnoho bitů, šum v hraně | neodhalí nemonotónnost (kódy se jen počítají) |
 | **využití** | laboratoř, **simulace** (převod trvá hodiny, důležitý je počet kroků) | **výrobní testování**, měření hotových čipů |
 
-*Zdroj:* `ADCextraction_present_cz_rev2.pdf` s. 7–22, `ADCvPNGv5_school.pdf` s. 33–39. Řádek o nárocích a slabinách je zčásti doplněný. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
+*Zdroj:* [`ADCextraction_present_cz_rev2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=7) s. [7–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=7), [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=33) s. [33–39](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=33). Řádek o nárocích a slabinách je zčásti doplněný. Kapitola: [19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).
