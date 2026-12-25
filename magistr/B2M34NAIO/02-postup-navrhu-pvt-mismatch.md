@@ -1,6 +1,6 @@
 # 2 – Postup návrhu, PVT, corners, Monte Carlo a mismatch
 
-*Zdroj: `002_BGR_intro_ideal.pdf` s. 3 (PVT a rozptyly); `004_Current_mirror.pdf` s. 22 (postup); `008_BGR.pdf` s. 20–35 (corners); `009_Layout_CMs_OpAmp.pdf` s. 26–27, 37 (mismatch). Přednášky: `02 Postup návrhu` s. 2–34, `06` s. 16–19, 27.*
+*Zdroj: `002_BGR_intro_ideal.pdf` s. 3 (PVT a rozptyly); `004_Current_mirror.pdf` s. 22 (postup); `008_BGR.pdf` s. 20–35 (corners); `009_Layout_CMs_OpAmp.pdf` s. 26–27, 37 (mismatch). Přednášky: [`02 Postup návrhu` s. 2–34](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=2), [`06` s. 16–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=16), 27.*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -10,9 +10,45 @@
 > - Pelgrom: $\sigma^2(\Delta V_T)=\frac{A_{VT}^2}{WL}+S^2D^2$. Poloviční σ stojí čtyřnásobnou plochu.
 > - Zrcadlo chce malé $g_m/I_D$, diferenční pár velké.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **PVT** | proces, napětí, teplota (Process, Voltage, Temperature) |
+| **DRC** | kontrola návrhových pravidel (Design Rule Check) |
+| **LVS** | porovnání layoutu se schématem (Layout vs. Schematic) |
+| **GDSII** | formát dat layoutu pro výrobu masek |
+| **GB** | součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) |
+| **PM** | fázová bezpečnost (Phase Margin) |
+| **SR** | rychlost přeběhu výstupu, V/µs (Slew Rate) |
+| **ICMR** | rozsah souhlasného vstupního napětí (Input Common-Mode Range) |
+| **PDK** | balík dat výrobce: modely, pravidla, buňky (Process Design Kit) |
+| **BSIM** | standardní simulační model MOSFETu |
+| **DC** | stejnosměrný (Direct Current) |
+| **AC** | střídavý, malosignálový (Alternating Current) |
+| **HDL** | jazyk pro popis hardwaru (Hardware Description Language) |
+| **RF** | vysokofrekvenční obvody (Radio Frequency) |
+| **IC** | inverzní koeficient, míra inverze kanálu (Inversion Coefficient) |
+| **GBW** | totéž co GB, součin zisku a šířky pásma |
+| **OZ** | operační zesilovač |
+| **BJT** | bipolární tranzistor |
+| **VDD** | kladné napájení |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **TT** | oba typy tranzistorů typické |
+| **SS** | NMOS i PMOS pomalé (slow) |
+| **FF** | NMOS i PMOS rychlé (fast) |
+| **FS** | NMOS rychlý, PMOS pomalý |
+| **SF** | NMOS pomalý, PMOS rychlý |
+| **MOSFET** | tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor) |
+| **GM** | amplitudová bezpečnost (Gain Margin) |
+| **WPE** | vliv blízké hrany jámy na práh (Well Proximity Effect) |
+| **STI** | izolační příkop z oxidu (Shallow Trench Isolation) |
+| **pCM** | PMOS proudové zrcadlo (Current Mirror) |
+
 ## Postup návrhu analogového bloku
 
-Přednáška 02 (s. 6) má **osm kroků**. Tohle pořadí se nauč:
+[Přednáška 02 (s. 6)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=6) má **osm kroků**. Tohle pořadí se nauč:
 
 ![Postup návrhu](magistr/B2M34NAIO/img/postup-navrhu.svg)
 
@@ -29,6 +65,8 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 
 ### Proč je analogový návrh těžší než číslicový (02 s. 2–5)
 
+**📖 Slidy:** [02, s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=2)
+
 | | Číslicový | Analogový |
 |---|---|---|
 | Signál | dvě úrovně, šumová imunita | spojitý, vadí každé rušení |
@@ -38,6 +76,8 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 | Proč ho potřebuju | zpracování a paměť | rozhraní s reálným světem: senzory, napájení, převodníky, RF |
 
 ### Požadavek → tranzistor (02 s. 7)
+
+**📖 Slidy:** [02, s. 7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=7)
 
 Číslování přednášky, schéma je v [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).
 
@@ -64,6 +104,8 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 | rozkmit | menší $V_{DSAT}$ | shodu proudů v zrcadlech |
 
 ### Co proměnné návrhu dělají s OZ (06 s. 16–17)
+
+**📖 Slidy:** [06, s. 16](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=16)
 
 | Chci | Udělám |
 |---|---|
@@ -92,7 +134,7 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 
 **Tolerance podle přednášky 02 (s. 5):** polykřemíkový rezistor absolutně ±25 %, shoda 2,5 %·µm; přesný difúzní rezistor ±10 %, shoda 0,5 %·µm. Cvičení uvádí obecně ±20 %; rozdíl je v typu rezistoru, ne v principu.
 
-**Rozsah corner analýzy v přednášce (02 s. 9):** T −30 až 125 °C, VDD 2,4–4,8 V, zátěžový proud 1–25 µA, tranzistory a navíc tolerance R a C.
+**Rozsah corner analýzy v přednášce ([02 s. 9](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=9)):** T −30 až 125 °C, VDD 2,4–4,8 V, zátěžový proud 1–25 µA, tranzistory a navíc tolerance R a C.
 
 ## Process corners
 
@@ -140,7 +182,7 @@ Corners **neukážou offset**: oba tranzistory páru se v nich změní stejně.
 
 ### Pelgromův zákon
 
-*Přednáška 02 s. 10 a 14, 06 s. 27 a 36–39.*
+*Přednáška [02 s. 10](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10) a 14, [06 s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=27) a 36–39.*
 
 $$
 \sigma^2(\Delta P)=\frac{A_P^2}{WL}+S_P^2D^2
@@ -154,9 +196,9 @@ $$
 
 > [!important] Rozdíl dvojice, nebo jeden tranzistor?
 >
-> $A_{VT}/\sqrt{WL}$ je rozptyl **rozdílu dvojice**. Jednomu tranzistoru přísluší $A_{VT}/\sqrt{2WL}$ (02 s. 10).
+> $A_{VT}/\sqrt{WL}$ je rozptyl **rozdílu dvojice**. Jednomu tranzistoru přísluší $A_{VT}/\sqrt{2WL}$ ([02 s. 10](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10)).
 
-**Příklad z přednášky (06 s. 38):** PMOS 18,6/0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\beta$ = 1,19 %·µm. Plocha 11,9 µm² → $\sigma^2_{VT}$ = 3,49 mV², $\sigma$ = **1,87 mV**; $\sigma_\beta$ = **0,34 %**.
+**Příklad z přednášky ([06 s. 38](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=38)):** PMOS 18,6/0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\beta$ = 1,19 %·µm. Plocha 11,9 µm² → $\sigma^2_{VT}$ = 3,49 mV², $\sigma$ = **1,87 mV**; $\sigma_\beta$ = **0,34 %**.
 
 Pro 180nm uzel bývá $A_{VT}$ řádově 3–5 mV·µm (zhruba 1 mV·µm na 1 nm oxidu, *mimo podklady*); příklady níže počítají s 5 mV·µm a 1 %·µm jako s předpokladem.
 

@@ -10,6 +10,24 @@
 > - Zbude parabola $T\ln T$, ve cvičení 12,6 ppm/°C.
 > - Druhý stabilní stav je nulový proud, proto startup.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **OZ** | operační zesilovač |
+| **CTAT** | s teplotou klesá (Complementary To Absolute Temperature) |
+| **PTAT** | roste úměrně absolutní teplotě (Proportional To Absolute Temperature) |
+| **TC** | teplotní koeficient |
+| **VDD** | kladné napájení |
+| **PVT** | proces, napětí, teplota (Process, Voltage, Temperature) |
+| **PSRR** | potlačení vlivu napájení (Power Supply Rejection Ratio) |
+| **RC** | odpor a kapacita, časová konstanta $RC$ |
+| **CMOS** | technologie s NMOS i PMOS na jednom čipu (Complementary MOS) |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **PNP** | bipolární tranzistor PNP |
+| **DC** | stejnosměrný (Direct Current) |
+| **BJT** | bipolární tranzistor |
+
 ## Princip
 
 Čip potřebuje napětí nezávislé na procesu, napájení a teplotě. Sečtou se dvě napětí s opačnou teplotní závislostí:

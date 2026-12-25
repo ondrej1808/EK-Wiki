@@ -10,6 +10,23 @@
 > - Constrained random: náhodné stimuly v mezích + model + funkční pokrytí + semínko.
 > - 100 % code coverage není důkaz správnosti.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **PSL** | jazyk pro zápis vlastností návrhu (Property Specification Language) |
+| **RTL** | popis na úrovni registrů (Register Transfer Level) |
+| **DUT** | testovaný obvod (Device Under Test) |
+| **VHDL** | jazyk pro popis číslicových obvodů |
+| **OVL** | knihovna hotových kontrol (Open Verification Library) |
+| **IEEE** | organizace vydávající technické normy |
+| **SVA** | assertions v SystemVerilogu (SystemVerilog Assertions) |
+| **FIFO** | fronta, první dovnitř, první ven (First In, First Out) |
+| **SRC** | převodník vzorkovací frekvence (Sample Rate Converter) |
+| **IP** | hotový převzatý blok návrhu (Intellectual Property) |
+| **CRV** | náhodné testy s omezením (Constrained Random Verification) |
+| **FSM** | stavový automat (Finite State Machine) |
+
 ## Proč se verifikuje
 
 - Návrh číslicového bloku: asi **30 % RTL, 70 % verifikace** (dnes až 80 %).
@@ -65,6 +82,8 @@ end process;
 
 ### Anatomie PSL (s. 23–26)
 
+**📖 Slidy:** [Šťastný, s. 23](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=23)
+
 ```vhdl
 -- psl plny_zapis : assert never (write='1' and full='1')
 --     report "Zapis do plne FIFO" @rising_edge(clk);
@@ -84,6 +103,8 @@ end process;
 **Kvíz ze slidu 26:** `assert always (write='1' -> next empty='0')`. Po zápisu nesmí být FIFO v dalším taktu prázdná.
 
 ### Sekvence a opakování (s. 27–28)
+
+**📖 Slidy:** [Šťastný, s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=27)
 
 | Zápis | Význam |
 |---|---|
@@ -108,6 +129,8 @@ Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover`.
 
 ## Příklad: kde co hlídat (blok SRC, s. 17–19)
 
+**📖 Slidy:** [Šťastný, s. 17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=17)
+
 | Část | assert | cover |
 |---|---|---|
 | FIFO | nikdy zápis do plné, čtení z prázdné; hodiny vypnuté v klidu | stav plno i prázdno nastal |
@@ -129,6 +152,8 @@ Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover`.
 
 ## Constrained random verification (s. 36–41)
 
+**📖 Slidy:** [Šťastný, s. 36](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=36)
+
 Deterministický test ověří jen to, co verifikátora napadlo („klapky na očích“). CRV:
 
 1. **Náhodné stimuly s omezením** (platné adresy, rozsahy, pravděpodobnosti).
@@ -139,6 +164,8 @@ Deterministický test ověří jen to, co verifikátora napadlo („klapky na o�
 Výhoda: velký stavový prostor, nečekané okrajové případy. Nevýhoda: složitější prostředí, větší počáteční investice, nehodí se pro první ladění. Opakovatelnost zajistí uložené **semínko (seed)**.
 
 ## Kdy je hotovo: metriky pokrytí (s. 42–45)
+
+**📖 Slidy:** [Šťastný, s. 42](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=42)
 
 | Metrika | Otázka | Druh |
 |---|---|---|

@@ -1,6 +1,6 @@
 # 4 – Diferenční pár
 
-*Zdroj: `005_Differential_pair.pdf` s. 7–28; `006_OpAmp_60dB.pdf` s. 3–28; `IAS-OTA.pdf` s. 2–4 (IASA). **Hlavní zdroj:** přednáška `04 Diferenční pár` s. 2–17, ICMR a SR `05` s. 25–27.*
+*Zdroj: `005_Differential_pair.pdf` s. 7–28; `006_OpAmp_60dB.pdf` s. 3–28; `IAS-OTA.pdf` s. 2–4 (IASA). **Hlavní zdroj:** přednáška [`04 Diferenční pár` s. 2–17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=2), ICMR a SR [`05` s. 25–27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -10,18 +10,43 @@
 > - ICMR: dole $V_{DS5(sat)}+V_{GS1}$, nahoře $V_{DD}-\lvert V_{GS3}\rvert+V_{T1}$.
 > - Offset určuje hlavně vstupní pár: velká plocha a slabá inverze.
 
-![Diferenční pár s aktivní zátěží](magistr/B2M34NAIO/img/diferencni-par.svg)
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **CMRR** | potlačení souhlasného signálu (Common-Mode Rejection Ratio) |
+| **GB** | součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) |
+| **SR** | rychlost přeběhu výstupu, V/µs (Slew Rate) |
+| **OTA** | transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud |
+| **ICMR** | rozsah souhlasného vstupního napětí (Input Common-Mode Range) |
+| **PSRR** | potlačení vlivu napájení (Power Supply Rejection Ratio) |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **CMFB** | zpětná vazba držící souhlasnou úroveň výstupů (Common-Mode Feedback) |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **VDD** | kladné napájení |
+| **WI** | slabá inverze (Weak Inversion) |
+| **SI** | silná inverze (Strong Inversion) |
+| **OZ** | operační zesilovač |
+| **GBW** | totéž co GB, součin zisku a šířky pásma |
+| **IC** | inverzní koeficient, míra inverze kanálu (Inversion Coefficient) |
+| **ICC** | celkový odběr proudu |
+| **HV** | vysokonapěťový tranzistor (tlustší oxid) |
+| **pCM** | PMOS proudové zrcadlo (Current Mirror) |
 
 ## Funkce
+
+![Diferenční pár s aktivní zátěží](magistr/B2M34NAIO/img/diferencni-par.svg)
 
 - **M5** dodává konstantní $I_{TAIL}$, pár **M1/M2** ho dělí podle $V_{ID}=V_{IN+}-V_{IN-}$.
 - V klidu teče každou větví $I_{TAIL}/2$.
 - **M3/M4** převrátí proud levé větve doprava, takže se na výstupu **sečtou obě poloviny** signálu a výstup je jednoduchý (single-ended).
 - Souhlasný signál jen posouvá společný zdroj, proud se nemění, proto se potlačí.
 
-**Proč ne jednoduchý zesilovač (04 s. 2, 9):** jednoduchý stupeň zesílí i rušení na vstupu a z napájení. Diferenční pár má velký CMRR a PSRR, stejný zisk jako jednoduchý stupeň a stálý odběr. Nevýhoda: víc součástek a nutná shoda, nehodí se pro diskrétní stavbu.
+**Proč ne jednoduchý zesilovač ([04 s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=2), 9):** jednoduchý stupeň zesílí i rušení na vstupu a z napájení. Diferenční pár má velký CMRR a PSRR, stejný zisk jako jednoduchý stupeň a stálý odběr. Nevýhoda: víc součástek a nutná shoda, nehodí se pro diskrétní stavbu.
 
 ## Odvození z přednášky: pár s odpory (04 s. 4–10)
+
+**📖 Slidy:** [04, s. 4](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=4)
 
 Vstupy $V_{1,2}=V_{cm}\pm\frac{V_{id}}2$, společný zdroj $V_c$, $I_D=k_0\frac WL(V_{GS}-V_t)^2$, $k_0=\frac{\mu C_{ox}}2$, zdroj proudu $2I_d$.
 
@@ -41,6 +66,8 @@ $$
 **Příklad (s. 10):** $g_m$ = 1 mS, R = 10 kΩ → G = 10. S aktivní zátěží místo odporů vyjde 100 i víc (s. 11), CMRR snadno 1000 (60 dB).
 
 ### Druhy zátěže (04 s. 12)
+
+**📖 Slidy:** [04, s. 12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=12)
 
 | Zátěž | Výstup | Vlastnost |
 |---|---|---|
@@ -79,7 +106,7 @@ $$
 
 ## Pracovní body a rozsahy
 
-**Rozsah souhlasného vstupu (ICMR), NMOS pár.** Přednáška 05 (s. 27) s krajními hodnotami prahu:
+**Rozsah souhlasného vstupu (ICMR), NMOS pár.** [Přednáška 05 (s. 27)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=27) s krajními hodnotami prahu:
 
 $$
 V_{in(min)}=V_{SS}+\sqrt{\frac{I_5}{\beta_1}}+V_{T1max}+V_{DS5(sat)},\qquad V_{in(max)}=V_{DD}-\sqrt{\frac{I_5}{\beta_3}}-\lvert V_{T03}\rvert_{max}+V_{T1min}
@@ -101,7 +128,7 @@ $$
 
 Proti výsledku přednášky $2g_mR_{ss}$ je navíc činitel $g_{m3}(r_{o2}\parallel r_{o4})$: zrcadlo souhlasné proudy na výstupu ještě odečte. U zkoušky uveď nejdřív $2g_mR_{ss}$. Zlepším ho velkým $r_{o5}$ (dlouhé L, kaskóda) a symetrií páru. Na vyšších kmitočtech klesá, protože $r_{o5}$ přemostí kapacita společného uzlu.
 
-**Vstupní offset** (přednáška 06 s. 40–41 má tentýž princip pro kaskódový OTA, viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md)):
+**Vstupní offset** (přednáška [06 s. 40–41](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=40) má tentýž princip pro kaskódový OTA, viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md)):
 
 $$
 V_{OS}\approx\Delta V_{TH1,2}+\frac{g_{m3}}{g_{m1}}\Delta V_{TH3,4}+\frac{1}{(g_m/I_D)_1}\left[\left(\frac{\Delta\beta}{\beta}\right)_{1,2}+\left(\frac{\Delta\beta}{\beta}\right)_{3,4}\right]
@@ -114,7 +141,7 @@ $$
 
 **Šířka pásma:** $GBW=\dfrac{g_{m1}}{2\pi C_L}$, dominantní pól $\dfrac{1}{2\pi(r_{o2}\parallel r_{o4})C_L}$, vedlejší zrcadlový pól asi $\dfrac{g_{m3}}{2\pi\cdot2C_{gs3}}$ s nulou na dvojnásobném kmitočtu.
 
-**Přednáška 04 (s. 13–17):** $r_{out}$ bývá 50–500 kΩ; $g_m$ = 1 mS a 500 kΩ dá G = 500. Obvod má jeden dominantní pól $\frac{1}{r_{out}C_L}$ a jednotkový zisk na $\omega_T=\frac{g_m}{C_L}$, proto je ve zpětné vazbě **stabilní**. (Na s. 16 je zapsáno $g_m^{-1}C$, to je odpovídající časová konstanta.) Se zpětnou vazbou klesne výstupní odpor na $\frac{r_{out}}{\beta G}$: 500 kΩ, G = 500, $\beta$ = 0,1 → 10 kΩ. OTA se proto hodí na **kapacitní** zátěž (filtry se spínanými kapacitory), ne na odporovou.
+**[Přednáška 04 (s. 13–17)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=13):** $r_{out}$ bývá 50–500 kΩ; $g_m$ = 1 mS a 500 kΩ dá G = 500. Obvod má jeden dominantní pól $\frac{1}{r_{out}C_L}$ a jednotkový zisk na $\omega_T=\frac{g_m}{C_L}$, proto je ve zpětné vazbě **stabilní**. (Na s. 16 je zapsáno $g_m^{-1}C$, to je odpovídající časová konstanta.) Se zpětnou vazbou klesne výstupní odpor na $\frac{r_{out}}{\beta G}$: 500 kΩ, G = 500, $\beta$ = 0,1 → 10 kΩ. OTA se proto hodí na **kapacitní** zátěž (filtry se spínanými kapacitory), ne na odporovou.
 
 ## NMOS, nebo PMOS vstup
 

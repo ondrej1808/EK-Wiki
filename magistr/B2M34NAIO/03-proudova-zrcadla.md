@@ -1,6 +1,6 @@
 # 3 – Proudová zrcadla
 
-*Zdroj: `004_Current_mirror.pdf` s. 8–36; `Current_Mirrors_EN.pdf` (IASA) s. 2–26; `005_Differential_pair.pdf` s. 3–6. **Hlavní zdroj:** přednáška `03 Proudové zrcadlo` s. 2–31. Zesilovací stupně z téže přednášky jsou v [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
+*Zdroj: `004_Current_mirror.pdf` s. 8–36; `Current_Mirrors_EN.pdf` (IASA) s. 2–26; `005_Differential_pair.pdf` s. 3–6. **Hlavní zdroj:** přednáška [`03 Proudové zrcadlo` s. 2–31](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=2). Zesilovací stupně z téže přednášky jsou v [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -10,6 +10,21 @@
 > - Poměr se dělá počtem **stejných jednotek**, nikdy délkou L.
 > - Návrh: silná inverze a dlouhé L.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **VDD** | kladné napájení |
+| **WPE** | vliv blízké hrany jámy na práh (Well Proximity Effect) |
+| **STI** | izolační příkop z oxidu (Shallow Trench Isolation) |
+| **IC** | inverzní koeficient, míra inverze kanálu (Inversion Coefficient) |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **GPDK** | cvičný PDK firmy Cadence (Generic PDK) |
+| **pCM** | PMOS proudové zrcadlo (Current Mirror) |
+| **HV** | vysokonapěťový tranzistor (tlustší oxid) |
+| **EKV** | model MOSFETu spojitý přes všechny inverze (Enz, Krummenacher, Vittoz) |
+| **nCM** | NMOS proudové zrcadlo (Current Mirror) |
+
 ## Princip
 
 Referenční tranzistor je zapojen jako **dioda** (hradlo spojené s drainem), takže je vždy v saturaci. Referenční proud si vynutí $V_{GS}$ a stejné $V_{GS}$ dostane výstupní tranzistor. V saturaci pak teče proud v poměru rozměrů:
@@ -18,11 +33,11 @@ $$
 \frac{I_{OUT}}{I_{REF}}=\frac{(W/L)_2}{(W/L)_1}
 $$
 
-Poměr nezávisí na $V_{TH}$, $\mu$ ani teplotě, protože ty jsou u obou tranzistorů stejné. **Použití (03 s. 2):** rozvod předpětí po čipu, aktivní zátěž, násobení proudu, převod diferenčního signálu na jednoduchý.
+Poměr nezávisí na $V_{TH}$, $\mu$ ani teplotě, protože ty jsou u obou tranzistorů stejné. **Použití ([03 s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=2)):** rozvod předpětí po čipu, aktivní zátěž, násobení proudu, převod diferenčního signálu na jednoduchý.
 
 ![Tři proudová zrcadla](magistr/B2M34NAIO/img/proudova-zrcadla.svg)
 
-Malosignálově (03 s. 13–14): dioda M1 je odpor $1/g_{m1}$, na hradle M2 není signál ($v_{gs2}=0$), a proto
+Malosignálově ([03 s. 13–14](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=13)): dioda M1 je odpor $1/g_{m1}$, na hradle M2 není signál ($v_{gs2}=0$), a proto
 
 $$
 r_{out}=r_{ds2}=\frac{1}{\lambda I_{D2}}=\frac{V_A}{I_{D2}},\qquad V_{OUT(min)}=V_{GS2}-V_T=\sqrt{\frac{2I_{D2}}{K'S_2}}
@@ -50,7 +65,9 @@ $V_{ON}=V_{DSAT}$. Přesný výstupní odpor kaskody (s. 23): $r_{out}=r_{ds4}[1
 
 > [!warning] Pozor na Wilsona
 >
-> Hodnota $2V_{ON}$ neodpovídá zapojení na s. 30: na zdroji výstupního tranzistoru je celé $V_{GS2}=V_T+V_{ON}$, takže minimum je **$V_T+2V_{ON}$**, stejně jako u kaskody. V testu uveď odvození; kdyby se chtělo číslo z tabulky, je to $2V_{ON}$.
+> | | <span style="display:inline-block;width:120px"></span> |
+> |---|---|
+> | Hodnota $2V_{ON}$ neodpovídá zapojení na s. 30: na zdroji výstupního tranzistoru je celé $V_{GS2}=V_T+V_{ON}$, takže minimum je **$V_T+2V_{ON}$**, stejně jako u kaskody. V testu uveď odvození; kdyby se chtělo číslo z tabulky, je to $2V_{ON}$. | *Wilson* ![Wilson](magistr/B2M34NAIO/img/wilson.svg) |
 
 **Proč má klasická kaskóda tak velké minimum:** hradlo M4 je na $2V_{GS}=2V_{TH}+2V_{DSAT}$. Drain M2 je o $V_{GS4}$ níž, tedy na $V_{TH}+V_{DSAT}$, ačkoli by stačilo $V_{DSAT}$. Zbytečně se ztrácí jedno $V_{TH}$.
 
@@ -70,9 +87,9 @@ $$
 
 ![Zrcadlo s odpory a Wilsonovo zrcadlo](magistr/B2M34NAIO/img/zrcadla-dalsi.svg)
 
-**Odpor ve zdroji (03 s. 20):** $r_{out}=r_{ds2}[1+R_S(g_{m2}+g_{s2}+g_{ds2})]$. Je to tentýž vztah jako u kaskody, jen místo $r_{ds2}$ dolního tranzistoru je $R_S$. Slabina: úbytek na $R_S$ ubírá napětí a tranzistor hůř zůstane v saturaci.
+**Odpor ve zdroji ([03 s. 20](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=20)):** $r_{out}=r_{ds2}[1+R_S(g_{m2}+g_{s2}+g_{ds2})]$. Je to tentýž vztah jako u kaskody, jen místo $r_{ds2}$ dolního tranzistoru je $R_S$. Slabina: úbytek na $R_S$ ubírá napětí a tranzistor hůř zůstane v saturaci.
 
-**Wilson (03 s. 30):** diodový M2 v sérii s výstupem snímá výstupní proud a řídí M1. Když $I_{OUT}$ vzroste, M1 stáhne hradlo M3 dolů. Odpor je řádu $g_mr_{ds}^2$, asi **polovina kaskody**. U bipolární verze navíc kompenzuje bázové proudy (konečné β). Jednoduchá verze má $V_{DS1}\ne V_{DS2}$, a tedy systematickou chybu.
+**Wilson ([03 s. 30](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=30)):** diodový M2 v sérii s výstupem snímá výstupní proud a řídí M1. Když $I_{OUT}$ vzroste, M1 stáhne hradlo M3 dolů. Odpor je řádu $g_mr_{ds}^2$, asi **polovina kaskody**. U bipolární verze navíc kompenzuje bázové proudy (konečné β). Jednoduchá verze má $V_{DS1}\ne V_{DS2}$, a tedy systematickou chybu.
 
 **Bipolární jednoduché zrcadlo** (`Current_Mirrors_EN.pdf`, s. 3), $M_{id}=A_2/A_1$:
 
@@ -82,7 +99,7 @@ $$
 
 ## Zdroje chyb
 
-Přednáška (03 s. 7) sčítá tři relativní příspěvky:
+Přednáška ([03 s. 7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=7)) sčítá tři relativní příspěvky:
 
 $$
 \frac{\Delta I}{I}\approx(\lambda_2V_{DS2}-\lambda_1V_{DS1})+\frac{KP_2-KP_1}{KP}-\frac{2(V_{T2}-V_{T1})}{V_{GS}-V_T}
@@ -114,7 +131,7 @@ Orientační rozptyly podle IASA slidů (s. 18): parametry 0,2–20 %, $V_{TH}$ 
 >
 > Poměr se dělá **počtem stejných jednotek** (stejné W i L), nikdy změnou L. Skutečné rozměry se liší od nakreslených o konstantu ($W-\Delta W$, $L-\Delta L$), takže poměr různě velkých tranzistorů nesedí. IASA slidy (s. 22) přímo varují před různým L.
 
-**Layout poměru 1 : 2 podle přednášky (03 s. 10–12):** jednotky B A B ve dvou řadách nad sebou, dummy kolem dokola, stejné kontakty, vyvážený přívod k source, bulk kontakty, krátké citlivé uzly. Na slidu je jednotka 6,25/1 µm.
+**Layout poměru 1 : 2 podle přednášky ([03 s. 10–12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=10)):** jednotky B A B ve dvou řadách nad sebou, dummy kolem dokola, stejné kontakty, vyvážený přívod k source, bulk kontakty, krátké citlivé uzly. Na slidu je jednotka 6,25/1 µm.
 
 Zlomek 2 : 3 udělám jako 2 jednotky v referenci a 3 ve výstupu.
 
@@ -126,6 +143,8 @@ Zlomek 2 : 3 udělám jako 2 jednotky v referenci a 3 ve výstupu.
 - **Ibias** malý: šetří spotřebu a dává velké $r_o$. Příliš malý zhorší rychlost a při 125 °C je srovnatelný se svody.
 
 ## Příklady z přednášky (03 s. 15–29)
+
+**📖 Slidy:** [03, s. 15](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=15)
 
 **Technologie** GPDK 90 nm: $KP_n$ = 490 µA/V², $KP_p$ = 200 µA/V², $V_T$ = 0,6 V, $\lambda$ = 0,046 V⁻¹, VDD = 2,5 V.
 

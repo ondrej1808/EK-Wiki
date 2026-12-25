@@ -1,6 +1,6 @@
 # 13 – Základní zesilovací stupně CMOS
 
-*Zdroj: přednáška `03 Proudové zrcadlo` s. 32–43 (Jakovenko). Značení: $r_{ds}=1/g_{ds}$, $g_s$ = vliv substrátu ($g_{mb}$).*
+*Zdroj: přednáška [`03 Proudové zrcadlo` s. 32–43](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=32) (Jakovenko). Značení: $r_{ds}=1/g_{ds}$, $g_s$ = vliv substrátu ($g_{mb}$).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -8,6 +8,16 @@
 > - **CD (sledovač):** zisk pod 1 hlavně kvůli body efektu, malý výstupní odpor $\approx\frac{1}{g_m+g_s}$. Buffer.
 > - **CG:** zisk kladný, malý vstupní odpor $\approx\frac{1}{g_m+g_s}$. Kaskoda, proudový vstup.
 > - Aktivní zátěž dá velký odpor při malém úbytku.
+
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **CMOS** | technologie s NMOS i PMOS na jednom čipu (Complementary MOS) |
+| **CS** | stupeň se společným sourcem |
+| **CD** | stupeň se společným drainem (sledovač) |
+| **CG** | stupeň se společným gatem |
+| **OZ** | operační zesilovač |
 
 ![Tři zesilovací stupně](magistr/B2M34NAIO/img/zesilovaci-stupne.svg)
 

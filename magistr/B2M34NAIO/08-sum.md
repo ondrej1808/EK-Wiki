@@ -2,7 +2,7 @@
 
 > [!warning] Mimo podklady
 >
-> Přednášky ani cvičení NAIO šum neodvozují. Zmiňují jen, že MOS OZ má malý proudový šum a větší šum 1/f (06 s. 2) a že $e_n$, $i_n$ patří k parametrům OZ (05 s. 4). Zbytek kapitoly je z obecných znalostí, priorita je nízká.
+> Přednášky ani cvičení NAIO šum neodvozují. Zmiňují jen, že MOS OZ má malý proudový šum a větší šum 1/f ([06 s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=2)) a že $e_n$, $i_n$ patří k parametrům OZ ([05 s. 4](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=4)). Zbytek kapitoly je z obecných znalostí, priorita je nízká.
 
 > **⚡ Rychlé shrnutí**
 >
@@ -10,6 +10,18 @@
 > - Na vstupu: $\frac{4kT\gamma}{g_m}+\frac{K_f}{C_{ox}WL}\cdot\frac1f$.
 > - Vstupní pár chce **velké** $g_m$, zátěž a zrcadla **malé**.
 > - 1/f snížím plochou, PMOS vstupem nebo chopperem. Vzorkování přidá $kT/C$.
+
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **OZ** | operační zesilovač |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **BJT** | bipolární tranzistor |
+| **RC** | odpor a kapacita, časová konstanta $RC$ |
+| **WI** | slabá inverze (Weak Inversion) |
+| **SI** | silná inverze (Strong Inversion) |
+| **CDS** | dvojité korelované vzorkování (Correlated Double Sampling) |
 
 ## Zdroje šumu
 

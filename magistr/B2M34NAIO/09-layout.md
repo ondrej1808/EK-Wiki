@@ -1,6 +1,6 @@
 # 9 – Layout analogových obvodů
 
-*Zdroj: `009_Layout_CMs_OpAmp.pdf` s. 13–54; `010_Layout_DP_DRC.pdf` (stejné jádro, navíc postup routingu a verifikace); `Layout02.pdf` (Maloberti) s. 4–38; `HW_09_-_OpAmp_Layout.pdf`, řešení hw10. Přednášky: `02` s. 11–25, `03` s. 10–12, `06` s. 20–29, `01` s. 40–49, 58.*
+*Zdroj: `009_Layout_CMs_OpAmp.pdf` s. 13–54; `010_Layout_DP_DRC.pdf` (stejné jádro, navíc postup routingu a verifikace); `Layout02.pdf` (Maloberti) s. 4–38; `HW_09_-_OpAmp_Layout.pdf`, řešení hw10. Přednášky: [`02` s. 11–25](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=11), [`03` s. 10–12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=10), [`06` s. 20–29](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=20), [`01` s. 40–49](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=40), 58.*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -9,6 +9,38 @@
 > - Prsty zmenší odpor hradla a kapacitu drainu.
 > - WPE a STI posouvají $V_{TH}$ a proud: držet odstup od jámy, souvislá difúze s dummy.
 > - Anténní efekt: dioda nebo přeskok do vyššího kovu. Latch-up: husté tapy a guard ringy.
+
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **ABBA** | prokládání se společným těžištěm obou tranzistorů |
+| **ABAB** | střídavé prokládání, těžiště se liší |
+| **WPE** | vliv blízké hrany jámy na práh (Well Proximity Effect) |
+| **STI** | izolační příkop z oxidu (Shallow Trench Isolation) |
+| **VSSA** | zem analogové části |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **VDDA** | kladné napájení analogové části |
+| **DP** | diferenční pár (Differential Pair) |
+| **DUM** | dummy, nefunkční tranzistor na kraji |
+| **nCM** | NMOS proudové zrcadlo (Current Mirror) |
+| **OZ** | operační zesilovač |
+| **IR** | úbytek napětí na odporu vodiče ($I\cdot R$) |
+| **OTA** | transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud |
+| **LOD** | vliv délky difúze (Length of Diffusion) |
+| **SA, SB** | vzdálenosti hradla od hrany STI na obou stranách |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **HV** | vysokonapěťový tranzistor (tlustší oxid) |
+| **LV** | nízkonapěťový tranzistor (tenčí oxid) |
+| **CM** | proudové zrcadlo (Current Mirror) |
+| **SOI** | křemík na izolantu (Silicon on Insulator) |
+| **PNP** | bipolární tranzistor PNP |
+| **NPN** | bipolární tranzistor NPN |
+| **VDD** | kladné napájení |
+| **VSS** | záporné napájení nebo zem |
+| **ESD** | elektrostatický výboj |
+| **PTAP** | kontakt P-substrátu na VSS |
+| **NTAP** | kontakt N-jámy na VDD |
 
 ## Matching
 
@@ -38,12 +70,14 @@ Přesná zrcadla potřebují chybu poměru pod 0,1 %, zatímco rozptyl procesu p
 
 | Struktura | Uspořádání | Slide |
 |---|---|---|
-| diferenční pár | dvě řady **ABBA / BAAB**, dummy kolem | 06 s. 21 |
-| zrcadlo 1 : 2 | dvě řady **B A B / B A B** nebo jedna B A B B A B | 03 s. 11, 06 s. 22 |
-| zrcadlo 5 : 1 | jednotky 5 + 1, **ne** jeden široký tranzistor | 06 s. 20 |
-| OZ | řada zrcadla M3, M4 a M6; řada páru M1/M2; řada zdrojů M5, M7, M8; $C_C$ vedle | 02 s. 15 |
+| diferenční pár | dvě řady **ABBA / BAAB**, dummy kolem | [06 s. 21](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=21) |
+| zrcadlo 1 : 2 | dvě řady **B A B / B A B** nebo jedna B A B B A B | [03 s. 11](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=11), [06 s. 22](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=22) |
+| zrcadlo 5 : 1 | jednotky 5 + 1, **ne** jeden široký tranzistor | [06 s. 20](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=20) |
+| OZ | řada zrcadla M3, M4 a M6; řada páru M1/M2; řada zdrojů M5, M7, M8; $C_C$ vedle | [02 s. 15](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=15) |
 
 ## Kterou parazitní kapacitu a kde hlídat (06 s. 23–25)
+
+**📖 Slidy:** [06, s. 23](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=23)
 
 | Místo | Opatření |
 |---|---|
@@ -53,9 +87,11 @@ Přesná zrcadla potřebují chybu poměru pod 0,1 %, zatímco rozptyl procesu p
 | široký tranzistor (M6) | víc prstů |
 | cesta přes $C_C$ | krátká |
 
-**Čtvercový (prstencový) tranzistor** má drain uprostřed uzavřeného hradla: menší kapacita drainu. Další tvary (vafle, vlna, elipsa) šetří plochu nebo odpor (02 s. 16).
+**Čtvercový (prstencový) tranzistor** má drain uprostřed uzavřeného hradla: menší kapacita drainu. Další tvary (vafle, vlna, elipsa) šetří plochu nebo odpor ([02 s. 16](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=16)).
 
 ## Přeslechy a integrita signálu (02 s. 18–19, 01 s. 40–46)
+
+**📖 Slidy:** [02, s. 18](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=18) · [01, s. 40](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=40)
 
 - **Agresor** (rychle se měnící vodič) přes vazební kapacitu ovlivní **oběť**: impulz na klidném vodiči, zrychlení nebo zpomalení hrany, až logická chyba.
 - Obrana: omezit délku souběhu, zvětšit mezery, **stínění** uzemněným vodičem, citlivé uzly daleko od číslicových.
@@ -101,7 +137,7 @@ Obrana: **anténní dioda** u hradla (v normálním provozu v závěru, odvede n
 
 > [!warning] Mimo podklady
 >
-> Přednáška 01 (s. 58) latch-up jen zmiňuje jako jev, kterému technologie **SOI** zabrání (tranzistor je na izolantu, tyristor nevznikne). V domácích úkolech je jen pravidlo gpdk180, že source/drain má mít tap do 10 µm.
+> [Přednáška 01 (s. 58)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=58) latch-up jen zmiňuje jako jev, kterému technologie **SOI** zabrání (tranzistor je na izolantu, tyristor nevznikne). V domácích úkolech je jen pravidlo gpdk180, že source/drain má mít tap do 10 µm.
 
 Parazitní PNP (P+ v jámě / N-well / substrát) a NPN (N+ / substrát / N-well) tvoří tyristor mezi VDD a VSS. Spustí ho proud do substrátu (ESD, překmit na vstupu/výstupu nad VDD), který na $R_{sub}$ nebo $R_{well}$ vytvoří asi 0,6 V. Sepnutý zůstane, dokud se nevypne napájení, a může čip zničit.
 

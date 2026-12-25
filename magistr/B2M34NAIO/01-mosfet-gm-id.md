@@ -1,6 +1,6 @@
 # 1 – MOSFET a metodika gm/ID
 
-*Zdroj: `003_OpAmp_gm_over_id.pdf` s. 8–24; `004_Current_mirror.pdf` s. 2–7, 13–20; `Kapitola4.MOSFET.pdf` (IASA); značení z přednášek `03` s. 4–7, `04` s. 4–6, `06` s. 5.*
+*Zdroj: `003_OpAmp_gm_over_id.pdf` s. 8–24; `004_Current_mirror.pdf` s. 2–7, 13–20; `Kapitola4.MOSFET.pdf` (IASA); značení z přednášek [`03` s. 4–7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=4), [`04` s. 4–6](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=4), [`06` s. 5](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=5).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -9,6 +9,25 @@
 > - $g_m/I_D$ má maximum $\frac{1}{nU_T}\approx28$ V⁻¹ ve slabé inverzi, v silné je $\frac{2}{V_{OV}}$.
 > - Zisk $=\frac{g_m}{I_D}\cdot I_Dr_{out}$: první činitel volí IC, druhý L.
 > - Rozměr: $W=\frac{I_DL}{I_\square IC}$.
+
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **MOSFET** | tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor) |
+| **IC** | inverzní koeficient, míra inverze kanálu (Inversion Coefficient) |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **WI** | slabá inverze (Weak Inversion) |
+| **SI** | silná inverze (Strong Inversion) |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **OZ** | operační zesilovač |
+| **EKV** | model MOSFETu spojitý přes všechny inverze (Enz, Krummenacher, Vittoz) |
+| **MI** | střední inverze (Moderate Inversion) |
+| **HV** | vysokonapěťový tranzistor (tlustší oxid) |
+| **LV** | nízkonapěťový tranzistor (tenčí oxid) |
+| **nCM** | NMOS proudové zrcadlo (Current Mirror) |
+| **pCM** | PMOS proudové zrcadlo (Current Mirror) |
+| **nDP** | NMOS diferenční pár (Differential Pair) |
 
 ## Pracovní oblasti
 
@@ -34,7 +53,7 @@ Přednášky počítají **kvadratickým zákonem** (silná inverze), cvičení 
 |---|---|---|
 | 03, 05, 06 | $I_D=\frac{K'}{2}S(V_{GS}-V_T)^2$, $S=W/L$, $K'=KP=\mu C_{ox}$ | $g_m=\sqrt{2K'SI_D}$ |
 | 04 | $I_D=k_0\frac WL(V_{GS}-V_t)^2$, $k_0=\frac{\mu C_{ox}}{2}$ | $g_m=2\sqrt{k_0\frac WLI_D}$, tedy $k_0=K'/2$ |
-| 05 s. 27 | $\beta=K'S$ | $V_{DS(sat)}=\sqrt{2I_D/\beta}$ |
+| [05 s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=27) | $\beta=K'S$ | $V_{DS(sat)}=\sqrt{2I_D/\beta}$ |
 | 03, 04 | $r_{ds}=1/g_{ds}=\frac{1}{\lambda I_D}$, $g_s$ místo $g_{mb}$ | $r_{ds}$ = zdejší $r_o$ |
 | 04 / 05, 06 | proud zdroje páru $2I_d$ / $I_5$ | zdejší $I_{TAIL}$ |
 
@@ -46,7 +65,7 @@ $$
 
 > [!note] Rozdíl v $g_{mb}$
 >
-> Přednáška 03 (s. 35) počítá $g_s$ asi 5–10 % $g_m$. Ze změřeného $n$ = 1,355 vychází $(n-1)g_m$ = 35 %. Zkušební příklad počítej se zadanou hodnotou; kvalitativní závěr je stejný.
+> [Přednáška 03 (s. 35)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=35) počítá $g_s$ asi 5–10 % $g_m$. Ze změřeného $n$ = 1,355 vychází $(n-1)g_m$ = 35 %. Zkušební příklad počítej se zadanou hodnotou; kvalitativní závěr je stejný.
 
 ## Malosignálový model
 

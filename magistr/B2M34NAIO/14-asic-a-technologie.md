@@ -1,6 +1,6 @@
 # 14 – Typy ASIC a technologie
 
-*Zdroj: přednáška `02 Postup návrhu` s. 30–73 (úrovně abstrakce, typy ASIC, PLD, FPGA); `01 Úvod-opakování` s. 13–64 (technologie, spoje, spotřeba).*
+*Zdroj: přednáška [`02 Postup návrhu` s. 30–73](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=30) (úrovně abstrakce, typy ASIC, PLD, FPGA); [`01 Úvod-opakování` s. 13–64](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=13) (technologie, spoje, spotřeba).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -10,7 +10,47 @@
 > - Litografii zlepšuje OPC, PSM a EUV. SOI ruší latch-up, FinFET a GAA lépe ovládají kanál.
 > - Při zmenšování roste zpoždění spojů, zpoždění hradel klesá.
 
-V náplni předmětu (01 s. 3) jsou typy ASIC a jejich **porovnání** výslovně uvedené. Čekej otázku typu „porovnej a vyber“.
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **ASIC** | zákaznický integrovaný obvod (Application-Specific IC) |
+| **FPGA** | programovatelné hradlové pole (Field-Programmable Gate Array) |
+| **PROM** | programovatelná paměť, volí se matice OR (Programmable Read-Only Memory) |
+| **PAL** | programovatelná jen matice AND (Programmable Array Logic) |
+| **PLA** | programovatelné obě matice (Programmable Logic Array) |
+| **OPC** | předkreslení masky proti difrakci (Optical Proximity Correction) |
+| **PSM** | matice spínačů v FPGA (Programmable Switch Matrix); v litografii maska s posuvem fáze (Phase Shift Mask) |
+| **EUV** | extrémní ultrafialové záření, litografie 13,5 nm |
+| **SOI** | křemík na izolantu (Silicon on Insulator) |
+| **GAA** | hradlo kolem celého kanálu (Gate-All-Around) |
+| **RAM** | paměť pro čtení i zápis (Random Access Memory) |
+| **ALU** | aritmeticko-logická jednotka |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **VSS** | záporné napájení nebo zem |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **VDD** | kladné napájení |
+| **NAND** | hradlo s negovaným součinem (NOT AND) |
+| **NRE** | jednorázové náklady na vývoj (Non-Recurring Engineering) |
+| **EPROM** | paměť mazaná UV zářením (Erasable PROM) |
+| **UV** | ultrafialové záření |
+| **EEPROM** | elektricky mazatelná paměť (Electrically Erasable PROM) |
+| **SLC** | 1 bit na buňku (Single-Level Cell) |
+| **MLC** | 2 bity na buňku (Multi-Level Cell) |
+| **TLC** | 3 bity na buňku (Triple-Level Cell) |
+| **QLC** | 4 bity na buňku (Quad-Level Cell) |
+| **CLB** | konfigurovatelný logický blok FPGA |
+| **BSIM** | standardní simulační model MOSFETu |
+| **RTL** | popis na úrovni registrů (Register Transfer Level) |
+| **OZ** | operační zesilovač |
+| **ADC** | analogově-číslicový převodník |
+| **PVD** | fyzikální nanášení vrstev z par (Physical Vapor Deposition) |
+| **CVD** | chemické nanášení vrstev z par (Chemical Vapor Deposition) |
+| **MOSFET** | tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor) |
+| **TSV** | svislý průchod křemíkem (Through-Silicon Via) |
+| **ESD** | elektrostatický výboj |
+
+V náplni předmětu ([01 s. 3](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=3)) jsou typy ASIC a jejich **porovnání** výslovně uvedené. Čekej otázku typu „porovnej a vyber“.
 
 ## Porovnání typů ASIC
 
@@ -34,6 +74,8 @@ V náplni předmětu (01 s. 3) jsou typy ASIC a jejich **porovnání** výslovn�
 
 ### Ekonomika (02 s. 73)
 
+**📖 Slidy:** [02, s. 73](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=73)
+
 ![Celkové náklady podle počtu kusů](magistr/B2M34NAIO/img/asic-naklady.svg)
 
 $$
@@ -43,6 +85,8 @@ $$
 $N_{fix}$ jsou jednorázové náklady (NRE: návrh, masky), $c$ cena kusu. Příklad (vlastní čísla): ASIC 400 000 + 8 Kč/ks, FPGA 5 000 + 200 Kč/ks → $n=\frac{395\,000}{192}\approx$ **2060 kusů**.
 
 ## Programovatelné obvody (02 s. 53–72)
+
+**📖 Slidy:** [02, s. 53](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=53)
 
 Základ je matice AND následovaná maticí OR (součet součinů).
 
@@ -66,6 +110,8 @@ Základ je matice AND následovaná maticí OR (součet součinů).
 
 ## Úrovně abstrakce (02 s. 31–34)
 
+**📖 Slidy:** [02, s. 31](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=31)
+
 Systém → modul → hradlo → obvod → součástka. Na každé úrovni se popisuje **funkce, struktura a geometrie** (Gajskiho diagram Y):
 
 | Osa | Analog | Číslicové |
@@ -78,6 +124,8 @@ Systém → modul → hradlo → obvod → součástka. Na každé úrovni se po
 
 ## Technologie výroby (01 s. 53–56)
 
+**📖 Slidy:** [01, s. 53](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=53)
+
 **Základní operace:** příprava monokrystalu a substrátu, litografie, leptání, termická oxidace, difúze, implantace, nanášení vrstev (PVD, CVD), epitaxe, pouzdření.
 
 **Fotolitografický cyklus:** oxidace (vrstva) → nanesení fotorezistu → expozice přes masku → vyvolání → leptání → odstranění rezistu → mytí a sušení → další krok.
@@ -88,6 +136,8 @@ Systém → modul → hradlo → obvod → součástka. Na každé úrovni se po
 - **EUV:** vlnová délka **13,5 nm**, vše ve vakuu, protože záření se pohlcuje; místo čoček zrcadla z vrstev Mo/Si, reflexní maska.
 
 ## Tranzistory po planárním MOSFETu (01 s. 30–37, 58–60)
+
+**📖 Slidy:** [01, s. 30](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=30)
 
 | Řešení | Podstata | Přínos |
 |---|---|---|

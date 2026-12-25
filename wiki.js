@@ -401,6 +401,7 @@
             { type: 'pdf',  label: 'Prezentace – Přidružená transformace', src: MG_IASA + 'pdf/Pridruzena_Transformace.pdf' },
             { type: 'pdf',  label: 'Prezentace – Přidružená transformace (EN)', src: MG_IASA + 'pdf/Adjoint_Transformation.pdf' },
             { type: 'pdf',  label: 'Text – Transkonduktanční zesilovač OTA', src: MG_IASA + 'pdf/IAS-OTA.pdf' },
+            { type: 'pdf',  label: 'Prezentace – OTA a proudové konvejory (© autoři, jen ke studiu)', src: MG_IASA + 'pdf/OTA_CCII.pdf' },
             { type: 'pdf',  label: 'Text – Proudové konvejory', src: MG_IASA + 'pdf/CM_FB-CCII.pdf' },
             { type: 'pdf',  label: 'Text – Aktivní prvky', src: MG_IASA + 'pdf/Aktivni_prvky_v2.pdf' },
             { type: 'pdf',  label: 'Text – Operační režimy MOS', src: MG_IASA + 'pdf/MOSoperation.pdf' },
@@ -416,6 +417,7 @@
             { type: 'pdf',  label: 'Prezentace – Měření parametrů A/D převodníků', src: MG_IASA + 'pdf/ADCextraction_present_cz_rev2.pdf' },
             { type: 'pdf',  label: 'Text – Převodníky ΣΔ', src: MG_IASA + 'pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf' },
             { type: 'pdf',  label: 'Zadání semestrálních prací', src: MG_IASA + 'pdf/SemPrac_IAS.pdf' },
+            { type: 'note', label: '© Autorská práva a použití materiálů', src: MG_IASA + 'autorska-prava.md' },
           ],
         },
         {

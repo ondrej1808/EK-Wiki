@@ -1,6 +1,6 @@
 # 5 – Dvoustupňový OZ: zisk 60 a 80 dB
 
-*Zdroj: `003_OpAmp_gm_over_id.pdf` s. 5–11; `006_OpAmp_60dB.pdf` s. 13–39; `007_OpAmp_80dB.pdf` s. 5–29; domácí úkoly hw05, hw07. **Přednášky:** `05 OpAmp-pro` s. 2–9, 25–27; `06 OpAmp návrh II` s. 2, 16–17, 30–41. Úplný návrh podle přednášky je v [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: `003_OpAmp_gm_over_id.pdf` s. 5–11; `006_OpAmp_60dB.pdf` s. 13–39; `007_OpAmp_80dB.pdf` s. 5–29; domácí úkoly hw05, hw07. **Přednášky:** [`05 OpAmp-pro` s. 2–9](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=2), 25–27; [`06 OpAmp návrh II` s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=2), 16–17, 30–41. Úplný návrh podle přednášky je v [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -10,20 +10,44 @@
 > - Nulový systematický offset: $\frac{S_6}{S_4}=2\frac{S_7}{S_5}$.
 > - Malý $R_L$ zničí zisk 2. stupně, délka L nepomůže.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **OZ** | operační zesilovač |
+| **SR** | rychlost přeběhu výstupu, V/µs (Slew Rate) |
+| **ICMR** | rozsah souhlasného vstupního napětí (Input Common-Mode Range) |
+| **GB** | součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) |
+| **CMRR** | potlačení souhlasného signálu (Common-Mode Rejection Ratio) |
+| **PM** | fázová bezpečnost (Phase Margin) |
+| **PSRR** | potlačení vlivu napájení (Power Supply Rejection Ratio) |
+| **OTA** | transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **ICC** | celkový odběr proudu |
+| **VDD** | kladné napájení |
+| **BJT** | bipolární tranzistor |
+| **nCM** | NMOS proudové zrcadlo (Current Mirror) |
+| **pCM** | PMOS proudové zrcadlo (Current Mirror) |
+| **IC** | inverzní koeficient, míra inverze kanálu (Inversion Coefficient) |
+| **CMFB** | zpětná vazba držící souhlasnou úroveň výstupů (Common-Mode Feedback) |
+| **MI** | střední inverze (Moderate Inversion) |
+| **DC** | stejnosměrný (Direct Current) |
+| **WI** | slabá inverze (Weak Inversion) |
+
 ## Operační zesilovač jako blok
 
-**Bloky (05 s. 2, 8):** diferenční stupeň → druhý ziskový stupeň → (výstupní buffer), k tomu kompenzace a proudové reference. Pohled převodů: **V→I** (pár M1, M2) → **I→V** (zrcadlo M3, M4 a uzel s velkou impedancí) → **V→I** (M6) → **I→V** (M7 jako zátěž).
+**Bloky ([05 s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=2), 8):** diferenční stupeň → druhý ziskový stupeň → (výstupní buffer), k tomu kompenzace a proudové reference. Pohled převodů: **V→I** (pár M1, M2) → **I→V** (zrcadlo M3, M4 a uzel s velkou impedancí) → **V→I** (M6) → **I→V** (M7 jako zátěž).
 
-| Statické parametry (05 s. 4) | Dynamické (05 s. 5–7) |
+| Statické parametry ([05 s. 4](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=4)) | Dynamické ([05 s. 5–7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=5)) |
 |---|---|
 | zisk $A_v$, vstupní odpor a kapacita, rozsah ICMR | GB, fázová bezpečnost |
 | offset $V_{OS}$, vstupní proudy $I_{B1}$, $I_{B2}$, $I_{OS}=I_{B1}-I_{B2}$ | **SR**: strmost při velkém signálu, omezuje ji proud 1. stupně |
 | CMRR, šum $e_n$, $i_n$ | **doba ustálení** $T_s$: do zadané tolerance, malý signál, určuje ji GB a PM |
 | | $PSRR=\frac{\Delta V_{DD}}{\Delta V_{OUT}}A_v$ |
 
-**MOS proti bipolárnímu OZ (06 s. 2):** plus: nepatrný vstupní proud, velký vstupní odpor, malý proudový šum. Minus: větší rozptyl offsetu a jeho drift 5–50 µV/°C, větší šum 1/f.
+**MOS proti bipolárnímu OZ ([06 s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=2)):** plus: nepatrný vstupní proud, velký vstupní odpor, malý proudový šum. Minus: větší rozptyl offsetu a jeho drift 5–50 µV/°C, větší šum 1/f.
 
-**Zapojení (05 s. 3):** invertující $A=-\frac{R_2}{R_1}$, neinvertující $A=1+\frac{R_2}{R_1}$.
+**Zapojení ([05 s. 3](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=3)):** invertující $A=-\frac{R_2}{R_1}$, neinvertující $A=1+\frac{R_2}{R_1}$.
 
 ## Dvě číslování téhož obvodu
 
@@ -64,7 +88,7 @@ V decibelech se zisky **sčítají**: 50 dB + 30 dB = 80 dB, tj. 316 · 31,6 = 1
 
 **Proč dva stupně:** jeden stupeň má strop daný $\frac{g_m}{I_D}V_A$ a při malém napájení se kaskódy nevejdou. Druhý stupeň přidá zisk a rozkmit $V_{DSAT15}$ až $V_{DD}-V_{DSAT11}$. Cenou jsou dva póly s vysokou impedancí, a tedy nutná kompenzace.
 
-**Vzorce přednášky (05 s. 26):**
+**Vzorce přednášky ([05 s. 26](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=26)):**
 
 $$
 A_{v1}=\frac{g_{m1}}{g_{ds2}+g_{ds4}}=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)},\qquad A_{v2}=\frac{g_{m6}}{g_{ds6}+g_{ds7}}=\frac{g_{m6}}{I_6(\lambda_6+\lambda_7)}
@@ -107,6 +131,8 @@ Zatížení v bandgapu: vstup dvou bází, celkem řádu 100–900 nA, výstup n
 
 ## Kaskódování a plně diferenční OZ (06 s. 30–41)
 
+**📖 Slidy:** [06, s. 30](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=30)
+
 **Slabiny jednoduchého OTA:** omezený zisk, stabilita při velké zátěži u dvou stupňů, malý PSRR.
 
 ![Kaskódovaný první stupeň](magistr/B2M34NAIO/img/oz-kaskoda.svg)
@@ -118,7 +144,7 @@ Zatížení v bandgapu: vstup dvou bází, celkem řádu 100–900 nA, výstup n
 
 **Plně diferenční OZ:** dva výstupy, větší dynamický rozsah a odolnost proti rušení. Souhlasnou úroveň výstupů musí držet obvod **CMFB** (Common-Mode Feedback), jinak se výstupy „odplaví“ k napájení.
 
-**Offset plně diferenční skládané kaskody (06 s. 40–41)**, M3/M4 a M9/M10 jsou proudové zdroje:
+**Offset plně diferenční skládané kaskody ([06 s. 40–41](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=40))**, M3/M4 a M9/M10 jsou proudové zdroje:
 
 $$
 v_{os}^2=\sigma_{VT1,2}^2+\left(\frac{I_0}{2g_{m1}}\right)^2\sigma_{\beta1,2}^2+\sum_{k=3,9}\left(\frac{g_{mk}}{g_{m1}}\right)^2\left[\sigma_{VTk}^2+\left(\frac{I_k}{g_{mk}}\right)^2\sigma_{\beta k}^2\right]

@@ -8,7 +8,7 @@
 | **Známky** | A 90+, B 80–89, C 70–79, D 60–69, E 50–59, F pod 50 |
 | **Lidé** | přednášky Jiří Jakovenko, cvičení Dalibor Barri |
 
-*Zdroj: stránka kurzu v Moodle a přednáška `01` s. 3–6 (stejné podmínky). U známky C je na obou místech „89–70“, jde zjevně o překlep za 79–70.*
+*Zdroj: stránka kurzu v Moodle a přednáška [`01` s. 3–6](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=3) (stejné podmínky). U známky C je na obou místech „89–70“, jde zjevně o překlep za 79–70.*
 
 > [!important] Stav podkladů
 >
@@ -19,15 +19,15 @@
 | Kapitola | Co umět u tabule | Přednáška |
 |---|---|---|
 | [1 – MOSFET a gm/ID](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md) | $S$, $K'$, $g_m$, $V_{DS(sat)}$, převod značení | 03, 04, cvičení 003 |
-| [2 – Postup návrhu, PVT, mismatch](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md) | **8 kroků**, corners, Monte Carlo, Pelgrom | **02** s. 2–34, 06 s. 16–19 |
+| [2 – Postup návrhu, PVT, mismatch](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md) | **8 kroků**, corners, Monte Carlo, Pelgrom | **02** s. 2–34, [06 s. 16–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=16) |
 | [3 – Proudová zrcadla](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md) | **příklad 10 → 100 µA**, kaskoda, Wilson, chyby | **03** s. 2–31 |
 | [4 – Diferenční pár](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md) | odvození $G=Rg_m$, $CMRR=2g_mR_{ss}$, OTA | **04** |
-| [5 – Dvoustupňový OZ](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md) | bloky, parametry, podmínka offsetu, kaskody | **05**, 06 s. 30–41 |
+| [5 – Dvoustupňový OZ](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md) | bloky, parametry, podmínka offsetu, kaskody | **05**, [06 s. 30–41](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=30) |
 | [6 – Kompenzace a návrh OZ](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md) | póly, nula, PM, **celý návrh** | **05** s. 12–27, **06** s. 4–15 |
 | [7 – Bandgap reference](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md) | Brokaw, R1 a R2, startup | jen cvičení 002, 008 |
 | [8 – Šum](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F08-sum.md) | tepelný a 1/f | skoro nic |
 | [9 – Layout](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md) | ABBA/BAAB, dummy, parazity | 02, 03, 06; cvičení 009–011 |
-| [10 – Verifikace a SKILL](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md) | **5 pravidel DRC**, LVS, test čipu | 02 s. 21–29, cvičení |
+| [10 – Verifikace a SKILL](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md) | **5 pravidel DRC**, LVS, test čipu | [02 s. 21–29](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=21), cvičení |
 | [13 – Zesilovací stupně](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md) | CS, CD, CG: zisk a odpory | **03** s. 32–43 |
 | [14 – ASIC a technologie](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md) | **porovnání typů ASIC**, PLD, FPGA, litografie | **02** s. 35–73, 01 |
 | [15 – Assertions](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md) | definice, čtení PSL, pokrytí, CRV | Šťastný |

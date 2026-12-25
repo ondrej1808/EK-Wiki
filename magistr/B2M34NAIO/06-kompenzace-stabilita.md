@@ -1,6 +1,6 @@
 # 6 – Kompenzace, stabilita a kompletní návrh OZ
 
-*Zdroj: přednášky `05 OpAmp-pro` s. 12–27 a `06 OpAmp návrh II` s. 2–19 (Jakovenko; postup podle Allena a Holberga). Číslování tranzistorů je z přednášky: M1 (−) a M2 (+) pár, M3/M4 PMOS zrcadlo, M5 zdroj páru, M6 PMOS 2. stupně, M7 jeho zátěž, M8 reference.*
+*Zdroj: přednášky [`05 OpAmp-pro` s. 12–27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=12) a [`06 OpAmp návrh II` s. 2–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=2) (Jakovenko; postup podle Allena a Holberga). Číslování tranzistorů je z přednášky: M1 (−) a M2 (+) pár, M3/M4 PMOS zrcadlo, M5 zdroj páru, M6 PMOS 2. stupně, M7 jeho zátěž, M8 reference.*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -9,11 +9,32 @@
 > - $GB=\frac{g_{m1}}{C_C}$, $SR=\frac{I_5}{C_C}$. Pro PM 60°: $g_{m6}=10g_{m1}$ a $C_C\ge0{,}22C_L$.
 > - Pořadí návrhu: $C_C$ → $I_5$ → $S_{3,4}$ → $S_{1,2}$ → $S_5$ → $S_6$, $I_6$ → $S_7$ → kontrola zisku a výkonu.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **OZ** | operační zesilovač |
+| **PM** | fázová bezpečnost (Phase Margin) |
+| **GB** | součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) |
+| **SR** | rychlost přeběhu výstupu, V/µs (Slew Rate) |
+| **ICMR** | rozsah souhlasného vstupního napětí (Input Common-Mode Range) |
+| **VDD** | kladné napájení |
+| **VSS** | záporné napájení nebo zem |
+| **MOSFET** | tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor) |
+| **PVT** | proces, napětí, teplota (Process, Voltage, Temperature) |
+| **GBW** | totéž co GB, součin zisku a šířky pásma |
+| **IC** | inverzní koeficient, míra inverze kanálu (Inversion Coefficient) |
+| **ICC** | celkový odběr proudu |
+| **WI** | slabá inverze (Weak Inversion) |
+| **OTA** | transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud |
+| **PSRR** | potlačení vlivu napájení (Power Supply Rejection Ratio) |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+
 **Tohle je nejdůležitější kapitola předmětu:** dvě přednášky a jediný úplný návrhový příklad.
 
 ## Proč kompenzovat
 
-Přednáška (05 s. 12): $L(s)=-A(s)F(s)$, $\dfrac{V_{OUT}}{V_{IN}}=\dfrac{A}{1+AF}$. Stabilní je obvod, u kterého $\lvert L(j\omega_{0^\circ})\rvert<1$, neboli
+Přednáška ([05 s. 12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=12)): $L(s)=-A(s)F(s)$, $\dfrac{V_{OUT}}{V_{IN}}=\dfrac{A}{1+AF}$. Stabilní je obvod, u kterého $\lvert L(j\omega_{0^\circ})\rvert<1$, neboli
 
 $$
 \Phi_M=\arg[-A(j\omega_{0dB})F(j\omega_{0dB})]>0^\circ
@@ -25,12 +46,14 @@ Fáze $-AF$ začíná na **180°** a póly ji snižují; $\Phi_M$ je to, co zbud
 |---|---|
 | < 0° | osciluje |
 | 45° | minimum podle přednášky; překmit asi 23 % |
-| **60°** | doporučený cíl (05 s. 14); překmit asi 9 % |
+| **60°** | doporučený cíl ([05 s. 14](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=14)); překmit asi 9 % |
 | ≥ 76° | prakticky bez překmitu |
 
-(Překmity: *mimo podklady*, ideální systém 2. řádu.) Nejhorší případ je **sledovač**, F = 1 (05 s. 17).
+(Překmity: *mimo podklady*, ideální systém 2. řádu.) Nejhorší případ je **sledovač**, F = 1 ([05 s. 17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=17)).
 
 ## Nekompenzovaný OZ (05 s. 15–16)
+
+**📖 Slidy:** [05, s. 15](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=15)
 
 | Uzel | Odpor | Kapacita | Pól |
 |---|---|---|---|
@@ -46,7 +69,7 @@ Dva uzly mají velkou impedanci, póly jsou blízko sebe a PM ≈ 0.
 
 *Na obrázku $R_1,C_1$ = $R_I,C_I$ a $R_2,C_L$ = $R_{II},C_{II}$ z přednášky.*
 
-$C_C$ se Millerovým jevem tváří v uzlu I jako $C_C(1+g_{m6}R_{II})$. První pól klesne, druhý stoupne: **rozštěpení pólů**. Z uzlových rovnic (05 s. 19):
+$C_C$ se Millerovým jevem tváří v uzlu I jako $C_C(1+g_{m6}R_{II})$. První pól klesne, druhý stoupne: **rozštěpení pólů**. Z uzlových rovnic ([05 s. 19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=19)):
 
 $$
 A(s)=\frac{g_{m1}g_{m6}R_IR_{II}\left(1-\frac{sC_C}{g_{m6}}\right)}{1+as+bs^2}
@@ -62,7 +85,7 @@ $$
 
 Pro vzdálené póly $p_1\approx-1/a$, $p_2\approx-a/b$; platí-li $C_{II}>C_C>C_I$:
 
-| Veličina | Vztah (05 s. 20–22) | Poznámka |
+| Veličina | Vztah ([05 s. 20–22](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20)) | Poznámka |
 |---|---|---|
 | Dominantní pól | $p_1\approx-\dfrac{1}{g_{m6}R_IR_{II}C_C}=-\dfrac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$ | Hz až kHz |
 | Druhý pól | $p_2\approx-\dfrac{g_{m6}}{C_L}$ | výstup |
@@ -90,6 +113,8 @@ Platí jen tehdy, když jsou ostatní póly nad 10 GB.
 
 ## Návrhový postup přednášky (06 s. 4–8)
 
+**📖 Slidy:** [06, s. 4](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=4)
+
 Vstup: $A_v$, GB, SR, $C_L$, ICMR, rozkmit výstupu, $P_{diss}$, VDD, VSS a parametry $K'$, $V_T$, $\lambda$. $S=W/L$.
 
 1. **L** podle $\lambda$ (stejné pro všechny; delší L = větší zisk).
@@ -111,6 +136,8 @@ $$
 12. **Malý zisk?** Zmenším $I_5$, $I_6$ nebo zvětším $S_2$, $S_6$ a kontroly zopakuji. Nakonec simulace.
 
 ## Příklad z přednášky (06 s. 9–15)
+
+**📖 Slidy:** [06, s. 9](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=9)
 
 ![OZ s výslednými rozměry](magistr/B2M34NAIO/img/oz-prednaska.svg)
 
@@ -136,7 +163,9 @@ $$
 
 **Moje kontrola:** GB = 31,4 Mrad/s, $p_2$ = 94 Mrad/s, $z_1$ = 314 Mrad/s → $\Phi_M=90-18{,}4-5{,}7$ = **66°** ✓. Podmínka offsetu: $\frac{S_6}{S_4}=6{,}27$, $\frac{2S_7}{S_5}=6{,}22$ ✓. S větví M8 je odběr 155 µA, tj. 0,775 mW.
 
-> [!warning] Chyby na slidech, ať tě nezmatou
+### Chyby na slidech
+
+> [!warning] Ať tě nezmatou
 >
 > - **s. 10:** píše se, že nula má ležet desetkrát *níže* než GB. Musí být **výš** (tak je to i ve vzorcích).
 > - **s. 11:** $p_3$ je uveden 2,81·10⁹ rad/s (448 MHz). S $C_{ox}$ = 0,4 fF/µm² vychází 1,9·10¹⁰ rad/s (asi 3 GHz). Závěr $p_3\gg10\,GB$ platí v obou případech.
