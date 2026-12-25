@@ -19,13 +19,13 @@ $I_S = J_SA$ je saturační proud (roste s plochou emitoru $A$), $U_A$ Earlyho n
 | Režim (NPN) | Přechod B–E | Přechod B–C | Co platí | Použití |
 |---|---|---|---|---|
 | **aktivní** | propustně | závěrně | $I_C = \beta I_B$, téměř nezávisí na $U_{CE}$ | zesilovač, zrcadlo |
-| **saturace** | propustně | propustně | $U_{CE}\approx$ 0,1–0,2 V, $I_C < \beta I_B$ | sepnutý spínač |
+| **saturace** | propustně | propustně | $U_{CE} = U_{CE,sat}\approx$ 0,2 V, $I_C < \beta I_B$ | sepnutý spínač |
 | **závěrný** | závěrně | závěrně | $I_C\approx0$ | rozepnutý spínač |
 | **inverzní** | závěrně | propustně | prohozený C a E, malé $\beta_R$ | téměř se nepoužívá |
 
-| Graf | Malý signál (aktivní režim) |
+| Graf | Malý signál a saturační napětí |
 |---|---|
-| Graf: ![Výstupní charakteristiky BJT](magistr/B2M31IASA/img/prip_bjt.svg) | $g_m = I_C/U_T\approx40\,I_C$, $r_\pi = \beta/g_m$, $r_o = U_A/I_C$. Příklad: $I_C$ = 1 mA, $\beta$ = 100, $U_A$ = 100 V → $g_m$ = 39 mS, $r_\pi$ = 2,6 kΩ, $r_o$ = 100 kΩ. **PNP:** totéž s opačnými znaménky napětí a proudů. |
+| Graf: ![Výstupní charakteristiky BJT](magistr/B2M31IASA/img/prip_bjt.svg) | **Aktivní režim:** $g_m = I_C/U_T\approx40\,I_C$, $r_\pi = \beta/g_m$, $r_o = U_A/I_C$. Příklad: $I_C$ = 1 mA, $\beta$ = 100, $U_A$ = 100 V → $g_m$ = 39 mS, $r_\pi$ = 2,6 kΩ, $r_o$ = 100 kΩ. **PNP:** totéž s opačnými znaménky napětí a proudů. **$U_{CE,sat}$** (saturační napětí) = zbytkové $U_{CE}$ sepnutého tranzistoru, asi **0,1–0,3 V**. Oba přechody vedou a jejich napětí se odečtou: $U_{CE,sat} = U_{BE}-U_{BC}$, např. 0,7 − 0,5 = 0,2 V. Je to zároveň **nejmenší $U_{CE}$**, při kterém zrcadlo nebo zesilovač ještě funguje; pod ním $I_C$ prudce klesá. Na $U_{BE}$ skoro nezávisí, s $I_C$ mírně roste. Obdoba u MOSFETu: $U_{DS,sat}$. |
 
 **Earlyho jev** (modulace šířky báze): $I_C$ mírně roste s $U_{CE}$, i když se $U_{BE}$ nemění.
 
@@ -33,7 +33,7 @@ $I_S = J_SA$ je saturační proud (roste s plochou emitoru $A$), $U_A$ Earlyho n
 |---|---|
 | Graf: ![Určení Earlyho napětí z charakteristik](magistr/B2M31IASA/img/prip_early.svg) | **Příčina:** větší $U_{CE}$ → širší vyprázdněná oblast závěrně pólovaného přechodu B–C → užší báze → strmější spád koncentrace elektronů → větší $I_C$. **$U_A$:** prodloužené charakteristiky se protnou v $U_{CE} = -U_A$ (desítky až stovky V). **Důsledek:** konečný $r_o\approx U_A/I_C$, tedy chyba zrcadel (řeší kaskoda, Wilson) a největší zesílení stupně $g_mr_o = U_A/U_T$. **MOSFET:** obdobou je modulace délky kanálu, $\lambda\approx1/U_A$; delší kanál ji zmenší. |
 
-*Opakování:* podle kapitol [1](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F01-model-diody.md), [2](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F02-model-bipolarniho-tranzistoru.md) a [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md); tabulka režimů, malosignálové vztahy, důsledky Earlyho jevu a příklad jsou doplněné z obecných znalostí.
+*Opakování:* podle kapitol [1](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F01-model-diody.md), [2](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F02-model-bipolarniho-tranzistoru.md) a [14](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md); tabulka režimů, malosignálové vztahy, $U_{CE,sat}$, důsledky Earlyho jevu a příklad jsou doplněné z obecných znalostí.
 
 ## Připomenutí: MOSFET
 
@@ -53,16 +53,18 @@ Popisují ho **dvě nezávislé otázky:** jak silný je kanál u source (určuj
 | proud způsobuje | difuze | difuze i drift | drift |
 | závislost $I_D$ na $U_{GS}$ | exponenciální (jako BJT) | přechod mezi nimi | kvadratická |
 | $g_m$ | $\frac{I_D}{nU_T}$ | mezi nimi | $\frac{2I_D}{U_{GS}-U_{T0}} = \sqrt{2K'\frac WLI_D}$ |
-| saturace od $U_{DS}$ | asi 0,1 V ($4U_T$) | mezi nimi | $U_{GS}-U_{T0}$ |
+| saturace od $U_{DS,sat}$ | asi 0,1 V ($4U_T$) | mezi nimi | $U_{GS}-U_{T0}$ |
 | výhoda | největší $g_m/I_D$, malý příkon | kompromis | rychlost, přesná zrcadla |
 
 - **Inverzní faktor:** $I_{lim} = 2nU_T^2K'\frac WL$. Režim se volí proudem a poměrem $W/L$.
 - **Jeden vzorec pro vše (EKV, saturace):** $I_D = I_{lim}\ln^2\left(1+e^{(U_{GS}-U_{T0})/2nU_T}\right)$. V tabulce proudů a $g_m$ pro silnou inverzi je $n\approx1$.
 - **Nepleť si:** $U_T = kT/q$ je **teplotní** napětí (26 mV při 300 K, roste o 0,086 mV/K), $U_{T0}$ **prahové** napětí (threshold, desetiny voltu, vlastnost tranzistoru).
+- **$U_{DS,sat}$** (saturační napětí, obdoba $U_{CE,sat}$) = nejmenší $U_{DS}$, při kterém je MOSFET v saturaci: kanál se u drainu právě zaškrtí a proud dál skoro neroste. Silná inverze: $U_{DS,sat} = U_{GS}-U_{T0} = \sqrt{\frac{2I_D}{K'W/L}}$, slabá: asi $4U_T\approx0{,}1$ V. Příklad: $I_D$ = 100 µA, $K'\frac WL$ = 2 mA/V² → 0,32 V.
+- **Hlavní rozdíl:** $U_{CE,sat}$ je skoro pevné (asi 0,2 V), $U_{DS,sat}$ si volí návrhář: širší kanál ($W/L$) nebo menší proud ho zmenší.
 - **Pozor na slovo saturace:** u BJT je to sepnutý spínač (malé $U_{CE}$), u MOSFETu naopak zesilovací režim (velké $U_{DS}$). Aktivnímu režimu BJT odpovídá saturace MOSFETu.
 - **Závěrný stav:** v jednoduchém modelu je pod $U_{T0}$ proud nulový, ve skutečnosti tam začíná slabá inverze. **PMOS:** opačná znaménka.
 
-*Opakování:* podle kapitol [5](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md) a [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md) a otázky 21; meze $U_{GS}$ jsou spočítané z EKV vzorce, použití je doplněné.
+*Opakování:* podle kapitol [5](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md) a [20](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F20-mikroprikonove-obvody-a-reference.md) a otázky 21; meze $U_{GS}$ jsou spočítané z EKV vzorce, použití a srovnání $U_{DS,sat}$ s $U_{CE,sat}$ je doplněné.
 
 ## 1. Proudový přenos: motivace a srovnání
 
