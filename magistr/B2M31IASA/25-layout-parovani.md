@@ -25,7 +25,9 @@ Analogové obvody stojí na **poměrech** (zrcadla, SC, R–2R, translineární 
 >
 > Pelgromův vztah: $\sigma(\Delta U_T) = \dfrac{A_{VT}}{\sqrt{WL}}$. Pro $A_{VT}$ = 5 mV·µm a plochu 100 µm² je σ = 0,5 mV. Dvojnásobná přesnost stojí čtyřnásobnou plochu.
 
-![Náčrtek layoutu bipolárního a MOS zrcadla](magistr/B2M31IASA/img/cm_layout.svg)
+![Layout zrcadel NMOS a PMOS s dummy, vrstvy podle gpdk180](magistr/B2M31IASA/img/cm_layout.svg)
+
+![Layout zrcadel NPN a PNP s dummy, obecný náčrtek](magistr/B2M31IASA/img/cm_layout_bjt.svg)
 
 ![Násobný výstup a poměr 3:2](magistr/B2M31IASA/img/cm_nasobne.svg)
 

@@ -416,7 +416,7 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 
 > **⚡ Rychlá odpověď**
 >
-> **Nakresli:** T1 (M1) jako dioda se vstupem $I_1$, společná báze (hradlo) s T2 (M2), emitory (sourcy) na zem. **Layout:** dva stejné tranzistory vedle sebe, stejná orientace, společný pás báze (hradla) a emitoru (sourcu), spoj C1–B (D1–G).
+> **Nakresli:** T1 (M1) jako dioda se vstupem $I_1$, společná báze (hradlo) s T2 (M2), emitory (sourcy) na zem. **Layout:** dva stejné tranzistory vedle sebe, stejná orientace, společný pás báze (hradla) a emitoru (sourcu), spoj C1–B (D1–G), na krajích dummy.
 >
 > - Bipolární: $\frac{I_2}{I_1} = \frac{A_2}{A_1}\cdot\frac{1}{1+(1+A_2/A_1)/\beta}$. Unipolární: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$, bez chyby od β.
 > - **Násobný výstup:** další tranzistory na stejnou bázi (hradlo), kolektory oddělené; bipolárně $\frac{I_i}{I_0} = \frac{1}{1+(n+1)/\beta}$.
@@ -431,19 +431,31 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 | stejná plocha: $\dfrac{1}{1+2/\beta}$ | hradlem neteče proud, chyba od β není |
 | $R_{in} = U_T/I_1$, $R_{out} = r_{CE}$ | $R_{in} = 1/g_m$ (asi 10× větší), $R_{out} = r_{ds}$ |
 
-### Layout, násobný výstup a racionální poměr
-
-![Náčrtek layoutu obou zrcadel](magistr/B2M31IASA/img/cm_layout.svg)
-
-Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hradlo) a emitor (source), krátké spoje. Přesnost: bipolární 1–10 % (poměr ploch emitorů, rozptyl technologie), MOS 0,2–20 % ($\Delta U_{T0}$ 1–20 mV, rozměry kanálu).
-
-**Násobný výstup a racionální poměr:**
+### Násobný výstup a racionální poměr
 
 ![Zrcadlo s násobným výstupem a s poměrem 3:2](magistr/B2M31IASA/img/cm_nasobne.svg)
 
 - **Násobný výstup:** další tranzistory se připojí na stejnou bázi (hradlo), kolektory zůstanou oddělené. U bipolárního teče ze vstupu $(n+1)$ bázových proudů: $\dfrac{I_i}{I_0} = \dfrac{1}{1+(n+1)/\beta}$. V layoutu řada stejných prvků se společným hradlem.
 - **Racionální poměr** $p/q$: na vstup $q$ a na výstup $p$ **stejných jednotkových** tranzistorů paralelně. Příklad: $I_1 = \frac32I_0$ = 2 vstupní a 3 výstupní jednotky, $I_1 = \frac13I_0$ = 3 vstupní a 1 výstupní.
 - **Libovolný poměr** různou plochou emitoru nebo šířkou $W$ (víceemitorový tranzistor) je menší, ale má **horší souběh**. Nikdy se nemění délka $L$.
+
+### Layout zrcadel
+
+**MOS** (vrstvy pojmenované jako v gpdk180):
+
+![Layout zrcadel NMOS a PMOS s dummy tranzistory a legendou vrstev](magistr/B2M31IASA/img/cm_layout.svg)
+
+Kanál je tam, kde Poly kříží Oxide: $L$ = šířka Poly, $W$ = výška Oxide. Spoj $D_1$–G je diodové zapojení T1.
+
+**Bipolární** (obecný náčrtek, ne gpdk180):
+
+![Layout zrcadel NPN a PNP s dummy tranzistory a legendou vrstev](magistr/B2M31IASA/img/cm_layout_bjt.svg)
+
+$A$ = plocha emitoru. PNP bývá v běžném procesu laterální, tady je pro srovnání nakreslený stejně jako NPN.
+
+**Dummy** = nefunkční krajní tranzistor. T1 i T2 pak mají stejné okolí (leptání, STI). Všechny vývody má na zemi (PMOS, PNP na +U), nesmí zůstat plovoucí.
+
+Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hradlo) a emitor (source), krátké spoje. Přesnost: bipolární 1–10 % (poměr ploch emitorů, rozptyl technologie), MOS 0,2–20 % ($\Delta U_{T0}$ 1–20 mV, rozměry kanálu).
 
 *Zdroj:* [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3) s. [3–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3), [18–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18), [25](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25). Kapitoly: [13](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md), [25](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F25-layout-parovani.md).
 
