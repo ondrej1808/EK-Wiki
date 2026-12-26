@@ -12,6 +12,8 @@
 
 ![Zjednodušená struktura CFA](magistr/B2M31IASA/img/cfa_struktura.svg)
 
+*Překresleno podle: [TIA_ADS_1.0_present_cz.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=3), opraveno podle [Aktivni_prvky_v2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)*
+
 | Blok | Funkce |
 |---|---|
 | T1, T2 | zapojené jako diody, posunou napětí +IN (spojené emitory) o $\pm U_{BE}$ na báze T3 a T4 |
@@ -20,7 +22,7 @@
 | $R_T \parallel C_C$ | transimpedance: převede rozdílový proud na napětí |
 | výstupní sledovač | oddělí uzel A od zátěže |
 
-> [!warning] Chyby na snímku 3 ([`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf))
+> [!warning] Chyby na snímku 3 ([`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=1))
 > - **T2 a T4 jsou nakreslené jako NPN, správně jsou PNP.** T2 jako NPN by měl bázi spojenou s emitorem, tedy $U_{BE} = 0$, a nevedl by. T4 by měl na −IN kolektor a nebyl by sledovačem.
 > - **Proud $I_{IN-}$ má šipku dovnitř**, vztah $U_o = Z_TI_-$ ale platí pro proud ven z −IN.
 > - Správně je to v [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3) (s. [3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3), obr. 3.5). Snímek 4 sám mluví o T1, T3 jako o zrcadle N a o T2, T4 jako o zrcadle P. Pomůcka: všechny čtyři emitory míří do středu, na +IN a −IN.
@@ -30,6 +32,8 @@ Princip: v klidu $I_{C3} = I_{C4}$ a do uzlu A neteče nic. Když z −IN vyték
 $$
 \boxed{U_o = Z_T\,I_-},\qquad Z_T = \frac{R_T}{1+j\omega R_TC_T}
 $$
+
+*Zdroj: [TIA_ADS_1.0_present_cz.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4); [TIA_ADS_1.0_present_cz.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6)*
 
 Typické hodnoty: $R_T$ = 0,1–5 MΩ, $C_T$ jednotky pF, $R_x$ = 10–50 Ω, $S$ = 1000–2000 V/µs.
 
@@ -80,6 +84,8 @@ Poslední řádek ukazuje třídu AB: špička $I_-$ je mnohem větší než kli
 
 ![Základní model CFA](magistr/B2M31IASA/img/cfa_model.svg)
 
+*Překresleno podle: [TIA_ADS_1.0_present_cz.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6)*
+
 1. Sledovač +IN → X se ziskem 1 (vstup +IN má velkou impedanci).
 2. $R_x$: výstupní odpor sledovače = **vstupní odpor −IN**.
 3. Proud $I_x$ se zkopíruje do uzlu Z na $R_T\parallel C_T$.
@@ -90,6 +96,8 @@ Poslední řádek ukazuje třídu AB: špička $I_-$ je mnohem větší než kli
 ## Odvození přenosu a mezního kmitočtu (neinvertující zapojení)
 
 ![CFA v neinvertujícím zapojení](magistr/B2M31IASA/img/cfa_neinv.svg)
+
+*Překresleno podle: [TIA_ADS_1.0_present_cz.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
 
 **Krok 1, KCL v uzlu X** ($I_x$ vytéká ze sledovače, $I_2$ teče z výstupu):
 
@@ -119,6 +127,8 @@ $$
 \boxed{\frac{U_o}{U_{in}} = \frac{G}{1+\dfrac{R_2+G R_x}{Z_T}}}
 $$
 
+*Vlastní odvození z: [TIA_ADS_1.0_present_cz.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6); [TIA_ADS_1.0_present_cz.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
+
 **Krok 7.** Dosadíme $\frac{1}{Z_T} = \frac{1}{R_T}+j\omega C_T$ a označíme $R_e = R_2+G R_x$:
 
 $$
@@ -133,6 +143,8 @@ $$
 \;\xrightarrow{\,R_T\gg R_e\,}\;
 \boxed{f_c = \frac{1}{2\pi\,(R_2+G R_x)\,C_T}}
 $$
+
+*Vlastní odvození z: [TIA_ADS_1.0_present_cz.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
 
 **Závěr:**
 
@@ -149,6 +161,8 @@ $$
 \beta = \frac{R_1\parallel R_x}{R_2+R_1\parallel R_x},\qquad G = G_I\frac{\beta A}{1+\beta A},\quad G_I = 1+\frac{R_2}{R_1},\qquad \omega_c = \omega_0(1+\beta A_0)
 $$
 
+*Zdroj: [TIA_ADS_1.0_present_cz.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
+
 Kontrola: $\dfrac{\beta}{R_x} = \dfrac{R_1}{R_1R_x+R_2(R_1+R_x)} = \dfrac{1}{R_2+R_x\left(1+\frac{R_2}{R_1}\right)} = \dfrac{1}{R_2+G R_x}$, takže $\beta A = \dfrac{Z_T}{R_2+G R_x}$. Obě cesty se shodují. ✓
 
 > [!warning] Překlep v podkladech
@@ -162,6 +176,8 @@ Kontrola: $\dfrac{\beta}{R_x} = \dfrac{R_1}{R_1R_x+R_2(R_1+R_x)} = \dfrac{1}{R_2
 $$
 \frac{U_o}{U_{in}} = -\frac{R_2}{R_1}\cdot\frac{1}{1+\dfrac{R_2+\left(1+\frac{R_2}{R_1}\right)R_x}{Z_T}}
 $$
+
+*Vlastní odvození z: [TIA_ADS_1.0_present_cz.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=12); [TIA_ADS_1.0_present_cz.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=15)*
 
 Jmenovatel, a tedy i $f_c$, je **stejný** (v závorce zůstává $1+R_2/R_1$, ne $R_2/R_1$).
 
@@ -188,6 +204,8 @@ U VFA je $S = I_{max}/C_C$ pevné.
 
 ![Šířka pásma v závislosti na zisku](magistr/B2M31IASA/img/cfa_sirka.png)
 
+*Vlastní graf podle: [TIA_ADS_1.0_present_cz.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=15)*
+
 | | VFA | CFA |
 |---|---|---|
 | chybová veličina | napětí $U_d$ | **proud $I_x$** |
@@ -210,6 +228,8 @@ U VFA je $S = I_{max}/C_C$ pevné.
 $$
 U_{OSO} = \pm U_{OS}\left(1+\frac{R_2}{R_1}\right)\pm I_{B+}R_B\left(1+\frac{R_2}{R_1}\right)\pm I_{B-}R_2
 $$
+
+*Zdroj: [TIA_ADS_1.0_present_cz.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=9)*
 
 $R_B$ je odpor zapojený u +IN. Protože $I_{B+}$ a $I_{B-}$ jsou různé (i znaménkem), volba $R_B = R_1\parallel R_2$ chybu spolehlivě nezruší. Ke zmenšení chyby pomáhá malé $R_2$.
 

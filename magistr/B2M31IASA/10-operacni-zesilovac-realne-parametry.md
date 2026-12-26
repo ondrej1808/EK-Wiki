@@ -22,9 +22,13 @@ Skupiny parametrů: **statické** ($A_0$, $R_d$, $R_{cm}$, $R_o$), **dynamické*
 
 ![Lineární model OZ](magistr/B2M31IASA/img/oz_model.svg)
 
+*Překresleno podle: [IAS-P1-OA_1b.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=2)*
+
 $$
 A(p) = \frac{A_0}{1+p/\omega_0} = \frac{A_0\,\omega_0}{p+\omega_0},\qquad \omega_0 = \frac{1}{R_T C_T},\qquad \boxed{f_T = A_0 f_0}
 $$
+
+*Zdroj: [Obvody_OZ_CZ_new.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=5); [IAS-P1-OA_1b.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=2)*
 
 - $f_0$ je kmitočet dominantního pólu (jednotky až desítky Hz), $f_T$ tranzitní kmitočet, kde $|A| = 1$.
 - Nad $f_0$ klesá $|A|$ o 20 dB/dek a platí $|A(f)| \approx f_T/f$.
@@ -35,6 +39,8 @@ $$
 $$
 f_P = \frac{S}{2\pi U_m}
 $$
+
+*Mimo přednášky (odvození); parametr $f_P$ uvádí: [IAS-P1-OA_1b.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=1)*
 
 **Příklad:** $S = 6$ V/µs, $U_m = 10$ V → $f_P = 95{,}5$ kHz, i když malosignálově může zesilovač jít o řád výš.
 
@@ -62,6 +68,8 @@ $$
 
 ![Přístrojový zesilovač se třemi OZ](magistr/B2M31IASA/img/ina3.svg)
 
+*Překresleno podle: [IAS-P1-OA_1b.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=6)*
+
 1. Na $R_G$ je díky virtuálním zkratům rozdíl vstupů: $I_G = (U_2 - U_1)/R_G$.
 2. Stejný proud teče oběma $R_1$, rozdíl výstupů prvního stupně je tedy $(U_2-U_1)\left(1+\frac{2R_1}{R_G}\right)$.
 3. Rozdílový stupeň přidá $R_5/R_3$:
@@ -69,6 +77,8 @@ $$
 $$
 \boxed{A = \frac{U_o}{U_2-U_1} = \left(1+\frac{2R_1}{R_G}\right)\frac{R_5}{R_3}}
 $$
+
+*Odvozeno pro zapojení [IAS-P1-OA_1b.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=6); tam je zisk zjednodušeně $\frac{2R_1R_5}{R_GR_3}$, bez jedničky*
 
 - **Souhlasný** signál první stupeň nezesiluje: na $R_G$ není rozdíl, neteče proud, zisk pro souhlasný signál je 1. Proto první stupeň zlepší CMRR celku $\left(1+\frac{2R_1}{R_G}\right)$krát.
 - Potlačení ve druhém stupni omezuje souběh čtyř odporů.
@@ -81,6 +91,8 @@ Integrované verze v proudovém módu (např. AD8237) převádějí vstupní i z
 ## Potlačení nesymetrie a šumu 1/f
 
 ![Princip chopper zesilovače](magistr/B2M31IASA/img/chopper.svg)
+
+*Překresleno podle: [IAS-P1-OA_1b.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=7)*
 
 **Chopper** (modulace):
 

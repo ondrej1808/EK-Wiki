@@ -7,7 +7,7 @@
 | **Termín** | 7. 1. 2027, 9:15–10:45 |
 | **Forma** | nejméně dvě části; ke **2. části** je zveřejněno 41 otázek (níže) |
 | **1. část** | oficiálně nepopsaná (ani v e-mailu z 22. 12. 2026, ani na Moodle); **odhad:** modely prvků podle seznamu témat J. Dobeše |
-| **Modely prvků** | J. Dobeš, seznam témat [`Temata2026modely.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Temata2026modely.pdf) → kapitoly 1–7 |
+| **Modely prvků** | J. Dobeš, seznam témat [`Temata2026modely.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Temata2026modely.pdf&page=1) → kapitoly 1–7 |
 | **Obvodová část** | J. Náhlík → kapitoly 8–25 |
 | **Body** | v lokálních podkladech nejsou uvedeny |
 
@@ -104,13 +104,13 @@ Procvičení: [cvičné otázky s řešením](#doc=B2M31IASA%7Cmagistr%2FB2M31IA
 
 ## Tahák vzorců
 
-**CFA**
+**CFA** *([TIA_ADS_1.0_present_cz.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4); [TIA_ADS_1.0_present_cz.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14))*
 
 $$
 f_c = \frac{1}{2\pi(R_2+GR_x)C_T},\quad G = 1+\frac{R_2}{R_1},\quad U_o = Z_TI_x,\quad \varepsilon_0\approx-\frac{R_2+GR_x}{R_T}
 $$
 
-**Zpětná vazba a operační sítě**
+**Zpětná vazba a operační sítě** *([Zpetna_vazba_intro_CZ_new.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4); [Zpetna_vazba_intro_CZ_new.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=15); [IAS_operacni_site_prezentace_CZ.pdf, s. 20](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=20); [IAS_operacni_site_prezentace_CZ.pdf, s. 27](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=27))*
 
 $$
 K' = \frac{K}{1+\beta K},\quad \frac{\Delta K'}{K'} = \frac{1}{1+\beta K}\frac{\Delta K}{K},\quad f_c\approx\beta f_T,\quad R_3 = R_1\parallel R_2,\quad f_P = \frac{S}{2\pi U_m}
@@ -120,25 +120,25 @@ $$
 t_s = \tau_c\ln\frac1\varepsilon,\qquad t_s = \frac{U_\infty}{S}-\tau_c+\tau_c\ln\frac{S\tau_c}{\varepsilon U_\infty}\ (\text{s přeběhem})
 $$
 
-**Zrcadla, translineární obvody**
+**Zrcadla, translineární obvody** *([Current_Mirrors_EN.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3); [Current_Mirrors_EN.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11); [TranslinearCircuits_EN.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=7))*
 
 $$
 M_{\text{zákl}} = \frac{1}{1+2/\beta},\quad M_{Wilson} = 1-\frac{2}{\beta^2+2\beta+2},\quad R_{out,Wilson} = \frac\beta2r_{CE},\quad \prod_{CW}\frac{I}{A} = \prod_{CCW}\frac{I}{A}
 $$
 
-**OTA**
+**OTA** *([IAS-OTA.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2); [IAS-OTA.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3); OTA_CCII.pdf, s. 8, 10 a 14 (jen Moodle))*
 
 $$
 I_o = I_0\tanh\frac{U_{in}}{2U_T},\quad g_{m,MOS} = \sqrt{2I_{SS}K},\quad L = \frac{C}{g_{m1}g_{m2}},\quad \omega_0 = \sqrt{\frac{g_{m1}g_{m2}}{C_1C_2}}
 $$
 
-**Převodníky**
+**Převodníky** *([ADCvPNGv5_school.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4); [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2))*
 
 $$
 DNL = \frac{S(i+1)-S(i)}{U_{LSB}}-1,\quad INL = \frac{S(i)-S_{ref}(i)}{U_{LSB}},\quad e_{ef} = \frac{q}{\sqrt{12}},\quad SNR = 6{,}02n+1{,}76
 $$
 
-**SC, SI, reference, pumpy, ΣΔ**
+**SC, SI, reference, pumpy, ΣΔ** *([scsi.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2); [s-z.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=7); [Micropower_circuits_lecture_1.2.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10); [Micropower_circuits_lecture_1.2.pdf, s. 28–30](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28); [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=3); Charge_pumps.PDF, s. 2 (jen Moodle); LTC1060 a $kT/C$ jsou mimo přednášky)*
 
 $$
 R_{ekv} = \frac{1}{f_sC},\quad H = \frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}},\quad f_0 = \frac{f_{clk}}{M}\sqrt{\frac{R_2}{R_4}},\quad Q = \frac{R_3}{\sqrt{R_2R_4}},\quad \overline{u_n^2} = \frac{kT}{C}

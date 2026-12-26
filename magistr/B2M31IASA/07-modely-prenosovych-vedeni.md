@@ -11,6 +11,8 @@
 
 ![Braninův model bezeztrátového vedení](magistr/B2M31IASA/img/vedeni_branin.svg)
 
+*Překresleno podle: [TransmissionLine6.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=1)*
+
 Každá brána vedení se nahradí charakteristickou impedancí $Z_0$ v sérii se zdrojem napětí. Zdroj „pamatuje“, co se dělo na druhé bráně před dobou zpoždění $T_D$:
 
 $$
@@ -38,6 +40,8 @@ $$
 
 ![Model LRCG složený ze sekcí](magistr/B2M31IASA/img/vedeni_lrcg.svg)
 
+*Překresleno podle: [TransmissionLine6.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=6)*
+
 Vedení se rozdělí na $n_{sect}$ stejných sekcí s podélnými prvky $l$, $r$ a příčnými $c$, $g$. Krajní podélné prvky jsou poloviční ($l/2$, $r/2$). Model umí i **ztráty**: $r = R_S/n_{sect}$, $g = G_P/n_{sect}$ ($R_S$ celkový podélný odpor, $G_P$ celkový příčný svod).
 
 ### <del>Charakteristická impedance vedení</del>
@@ -46,6 +50,8 @@ $$
 Z_0(s) = \sqrt{\frac{r + sl}{g + sc}} \quad\xrightarrow{\ r = g = 0\ }\quad Z_0 = \sqrt{\frac{l}{c}}
 $$
 
+*Zdroj: [TransmissionLine6.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=6)*
+
 ### <del>Zpoždění jedné sekce vedení</del>
 
 $$
@@ -53,6 +59,8 @@ t_d = \frac{T_D}{n_{sect}} = \sqrt{lc}
 \quad\Rightarrow\quad
 l = \frac{T_D}{n_{sect}}\,Z_0, \qquad c = \frac{T_D}{n_{sect}}\,\frac{1}{Z_0}
 $$
+
+*Zdroj: [TransmissionLine6.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=6)*
 
 Kontrola dosazením: $l/c = Z_0^2$ a $lc = (T_D/n_{sect})^2$.
 
@@ -72,5 +80,7 @@ Rozhoduje poměr periody nejvyšší význačné harmonické $1/f_{max}$ a zpož
 $$
 \frac{1/f_{max}}{T_D/n_{sect}} = 8 \quad\Rightarrow\quad \boxed{n_{sect} = 8\,T_D f_{max}}
 $$
+
+*Zdroj: [TransmissionLine6.pdf, s. 9–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=9)*
 
 Kontrola: pro čtvrtvlnné vedení je $T_D = 1/(4f_{max})$, takže $n_{sect} = 2$. **Příklad:** $T_D = 1$ ns, $f_{max} = 1$ GHz → 8 sekcí, pro 50 Ω je $l = 6{,}25$ nH a $c = 2{,}5$ pF.

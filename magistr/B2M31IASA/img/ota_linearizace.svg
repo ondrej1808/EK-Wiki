@@ -25,13 +25,13 @@
 <circle cx="100.0" cy="220.0" r="17" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
 <polyline points="100.0,209.0 100.0,226.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="100.0,232.0 103.9,222.8 96.1,222.8" fill="#1a1a1a"/>
-<text x="78.0" y="225.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">SS</tspan></text>
+<text x="78.0" y="225.0" text-anchor="end" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">SS</tspan><tspan dy="-4.2">/2</tspan></text>
 <polyline points="200.0,190.0 200.0,203.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="200.0,237.0 200.0,250.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="200.0" cy="220.0" r="17" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
 <polyline points="200.0,209.0 200.0,226.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="200.0,232.0 203.9,222.8 196.1,222.8" fill="#1a1a1a"/>
-<text x="222.0" y="225.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">SS</tspan></text>
+<text x="222.0" y="225.0" text-anchor="start" fill="#1a1a1a" font-size="15"><tspan dy="0.0">I</tspan><tspan dy="4.2" font-size="11.1">SS</tspan><tspan dy="-4.2">/2</tspan></text>
 <polyline points="100.0,250.0 100.0,258.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="89.0,258.0 111.0,258.0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
 <polyline points="93.0,263.0 107.0,263.0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>

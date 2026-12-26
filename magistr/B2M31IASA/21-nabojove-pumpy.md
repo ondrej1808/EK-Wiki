@@ -1,6 +1,6 @@
 # 21 Nábojové pumpy
 
-*Zdroj:* [`Charge_pumps.PDF`](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF) (Pylarinos, 7 s.), [`CPpresent_short.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf) (ASICentrum, 7 s.). Číselné příklady a účinnost jsou doplněné.
+*Zdroj:* [`Charge_pumps.PDF`](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF) (Pylarinos, 7 s.), [`CPpresent_short.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=1) (ASICentrum, 7 s.). Číselné příklady a účinnost jsou doplněné.
 
 Zkouškové odpovědi: [otázky 32–34](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
 
@@ -9,6 +9,8 @@ Nábojová pumpa zvyšuje (nebo obrací) napětí **jen kondenzátory a spínač
 ## Zdvojovač napětí
 
 ![Zdvojovač napětí](magistr/B2M31IASA/img/np_zdvojovac.svg)
+
+*Podle: Charge_pumps.PDF, s. 1, obr. 1–2 (jen Moodle)*
 
 1. φ₁: $C_1$ se nabije na $U_{in}$.
 2. φ₂: spodní elektroda $C_1$ se připojí na $U_{in}$, horní má $2U_{in}$ a předá náboj do $C_L$.
@@ -19,11 +21,15 @@ $$
 \boxed{U_o = 2U_{in}-\frac{I_o}{fC_1}},\qquad R_o = \frac{1}{fC_1}
 $$
 
+*Zdroj: Charge_pumps.PDF, s. 1, vztahy 1–3 (jen Moodle)*
+
 **Příklad:** 3,3 V, 1 µF, 100 kHz, 1 mA → úbytek 10 mV, $U_o$ = 6,59 V.
 
 ## Dicksonova pumpa
 
 ![Dicksonova pumpa se čtyřmi stupni](magistr/B2M31IASA/img/np_dickson.svg)
+
+*Podle: Charge_pumps.PDF, s. 2, obr. 4 (jen Moodle)*
 
 φ₁ a φ₂ jsou protifázové hodiny s rozkmitem $U_{clk}$. Odvození pro $N$ stupňů (kondenzátorů):
 
@@ -34,6 +40,8 @@ $$
 $$
 \boxed{U_o = U_{DD}-U_D+N\left(U_{clk}\frac{C}{C+C_s}-U_D-\frac{I_o}{f(C+C_s)}\right)}
 $$
+
+*Zdroj: Charge_pumps.PDF, s. 2, vztahy 4–6 (jen Moodle)*
 
 Pro $C_s = 0$ a $U_{clk} = U_{DD}$: $U_o = (N+1)(U_{DD}-U_D)-\dfrac{N I_o}{fC}$, výstupní odpor $R_o = \dfrac{N}{fC}$.
 
@@ -55,6 +63,8 @@ V integrované verzi jsou místo diod MOS tranzistory v diodovém zapojení:
 
 ![Dicksonova pumpa s tranzistory NMOS](magistr/B2M31IASA/img/np_dickson_mos.svg)
 
+*Podle: Charge_pumps.PDF, s. 3, obr. 6 (jen Moodle)*
+
 Ve vztahu je pak $U_{Tn}$ místo $U_D$, přírůstek na stupeň je $G_V = \Delta U-U_{Tn}$. Vlivem **substrátového jevu** prahové napětí roste s výstupním napětím, takže přírůstek na stupeň klesá a pumpa se od určitého počtu stupňů „zasekne“.
 
 **Pumpa s přídavnými spínači (CTS):** ke každému tranzistoru v diodovém zapojení je paralelně spínač, jehož hradlo řídí vyšší napětí z **dalšího** stupně. Pak $G_V = \Delta U$ (bez ztráty prahu). Podmínka sepnutí $2\Delta U>U_{Tn}$; jednoduchá verze (NCP-1) má zpětný svod, protože spínač nejde úplně zavřít. Verze NCP-2 to řeší dynamickým řízením hradel.
@@ -62,6 +72,8 @@ Ve vztahu je pak $U_{Tn}$ místo $U_D$, přírůstek na stupeň je $G_V = \Delta
 **Čtyřfázová pumpa:** každý přenosový tranzistor má pomocný tranzistor a malý kondenzátor (bootstrap):
 
 ![Stupeň čtyřfázové pumpy a časování](magistr/B2M31IASA/img/np_4faze.svg)
+
+*Překresleno podle: [CPpresent_short.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=3); fáze [CPpresent_short.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5); [CPpresent_short.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6)*
 
 1. přednabití: pomocný tranzistor $M_{small}$ nabije hradlo přenosového tranzistoru na napětí zdrojového uzlu,
 2. předání náboje: hlavní hodiny zvednou uzel k $2U_{DD}$, pak další fáze zvedne hradlo přes $C_{small}$ **nad** toto napětí,

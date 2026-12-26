@@ -10,6 +10,8 @@ Bipolární tranzistor má $I_C = I_S e^{U_{BE}/U_T}$. Jeho transkonduktance $g_
 
 ![Dvě základní čtyřprvkové smyčky](magistr/B2M31IASA/img/tl_smycka.svg)
 
+*Překresleno podle: [TranslinearCircuits_EN.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=9)*
+
 Předpoklady: uzavřená smyčka $N$ přechodů B-E, stejná teplota, všechny vodivé, zanedbané bázové proudy a sériové odpory.
 
 1. KVL ve smyčce: $\displaystyle\sum_{CW}U_{BE,i} - \sum_{CCW}U_{BE,j} = 0$
@@ -33,6 +35,8 @@ $$
 \prod_{CW}I_i = \lambda\prod_{CCW}I_j,\quad \lambda = \frac{\prod_{CW} A_i}{\prod_{CCW} A_j}
 $$
 
+*Zdroj: [TranslinearCircuits_EN.pdf, s. 5–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=5)*
+
 **Slovně:** v uzavřené smyčce se stejným počtem přechodů po směru a proti směru hodinových ručiček se rovnají součiny proudových hustot v obou směrech. Výsledek **nezávisí na teplotě ani na $I_S$**.
 
 **Smyčka se zdrojem napětí $U_x$:** $\prod_{CW} I_i= e^{U_x/U_T}\prod_{CCW} I_j$ (stejné plochy). Teplotní závislost se vrátí, proto má být $U_x$ PTAT. Nesouběh $\Delta U_{BE}$ se chová stejně jako takový zdroj: 1 mV ≈ 3,9 % chyby λ.
@@ -41,11 +45,15 @@ $$
 
 ![Translineární kvadrátor/dělička](magistr/B2M31IASA/img/tl_kvadrator.svg)
 
+*Překresleno podle: [TranslinearCircuits_EN.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=15)*
+
 Smyčka: $U_{BE1}+U_{BE2} = U_{BE3}+U_{BE4}$, takže $I_x\cdot I_x = I_u\cdot I_o$:
 
 $$
 \boxed{I_o = \frac{I_x^2}{I_u}}
 $$
+
+*Zdroj: [TranslinearCircuits_EN.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=16)*
 
 **Příklad:** $I_x = 200$ µA, $I_u = 100$ µA → $I_o = 400$ µA. Když do T1 a T2 tečou různé proudy, je to jednokvadrantová **násobička/dělička** $I_o = I_xI_y/I_u$. Prohozením vstupu a výstupu vznikne **odmocnina** $I_o = \sqrt{I_xI_y}$.
 
@@ -56,6 +64,8 @@ $$
 ## Dvoukvadrantová násobička: buňka A
 
 ![Buňka typu A](magistr/B2M31IASA/img/tl_typ_a.svg)
+
+*Překresleno podle: [TranslinearCircuits_EN.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=9)*
 
 Proudy: T1 $I_x(1+x)$, T2 $I_x(1-x)$, T4 $I_y(1+w)$, T3 $I_y(1-w)$; $x, w\in(-1,1)$ jsou modulační činitele.
 
@@ -68,11 +78,15 @@ $$
 G_c = \frac{I_4-I_3}{I_1-I_2} = \frac{I_y}{I_x}
 $$
 
+*Zdroj: [TranslinearCircuits_EN.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=11)*
+
 Zisk se řídí poměrem dvou klidových proudů a přenos je **přesně lineární pro libovolně velké $x$**. S konečným β je $G_c = (1-\frac1\beta)\frac{I_y}{I_x}$: bázové proudy T3, T4 jsou úměrné vstupním proudům, proto poměr nezkreslí („beta-immune“).
 
 ## Buňka B a Gilbertův zesilovací stupeň
 
 ![Buňka typu B](magistr/B2M31IASA/img/tl_typ_b.svg)
+
+*Překresleno podle: [TranslinearCircuits_EN.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=9)*
 
 Smyčka od společné báze: $U_{BE1}+U_{BE4} = U_{BE2}+U_{BE3}$ → $(1-x)(1+w) = (1+x)(1-w)$ → opět $w = x$. S konečným β:
 
@@ -80,11 +94,15 @@ $$
 w = \frac{x}{1+\frac{2}{\beta}\frac{I_y}{I_x}},\qquad G_c = \frac{1-\frac1\beta}{1+\frac2\beta\frac{I_y}{I_x}}\cdot\frac{I_y}{I_x}
 $$
 
+*Zdroj: [TranslinearCircuits_EN.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=12)*
+
 Pro velké $I_y/I_x$ chyba roste („beta-allergic“). Když se kolektory vnějších tranzistorů správně přičtou k vnitřním, vznikne **Gilbertův zesilovací stupeň** se ziskem
 
 $$
 G_c = 1+\frac{I_y}{I_x}
 $$
+
+*Zdroj: [TranslinearCircuits_EN.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=14)*
 
 Stupně jdou řadit přímo za sebe bez zvyšování napájecího napětí a mají pásmo blízké $f_T$ tranzistoru.
 
@@ -98,6 +116,8 @@ Stupně jdou řadit přímo za sebe bez zvyšování napájecího napětí a maj
 
 ![Čtyřkvadrantové jádro](magistr/B2M31IASA/img/tl_gilbert.svg)
 
+*Mimo přednášky: Toumazou a kol., kap. 2; přednáška kreslí jednodušší čtyřkvadrantovou násobičku: [TranslinearCircuits_EN.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=13)*
+
 Vstup $x$ přichází z diod T1, T2 (předzkreslení, buňka A). Druhý vstup $y$ řídí proudy obou párů.
 
 1. Levý pár: $I_{T3}-I_{T4} = x\,I_y(1+y)$
@@ -107,6 +127,8 @@ Vstup $x$ přichází z diod T1, T2 (předzkreslení, buňka A). Druhý vstup $y
 $$
 I_A - I_B = xI_y(1+y) - xI_y(1-y) = \boxed{2\,x\,y\,I_y}
 $$
+
+*Zdroj: [TranslinearCircuits_EN.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=14)*
 
 Klidové složky i samotné $x$ a $y$ se vyrušily, zůstal součin pro **všechny čtyři kombinace znamének**. Bez předzkreslovacích diod by $x$ bylo nahrazeno $\tanh(U_x/2U_T)$: obvod pak slouží jako směšovač nebo modulátor.
 
@@ -121,6 +143,8 @@ Klidové složky i samotné $x$ a $y$ se vyrušily, zůstal součin pro **všech
 
 ![Implicitní převodník RMS](magistr/B2M31IASA/img/rms_blok.svg)
 
+*Mimo přednášky: Toumazou a kol., kap. 2, s. 40 (podle zadání [SemPrac_IAS.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/SemPrac_IAS.pdf&page=1))*
+
 Efektivní hodnota je $U_{ef} = \sqrt{\overline{u^2}}$. **Implicitní** výpočet:
 
 1. Jádro: $I_o = I_x^2/I_w$, kde $I_x = |u_x|/R_x$
@@ -130,6 +154,8 @@ Efektivní hodnota je $U_{ef} = \sqrt{\overline{u^2}}$. **Implicitní** výpoče
 $$
 \boxed{U_w = \frac{\sqrt{R_fR_w}}{R_x}\,U_{x,ef}}
 $$
+
+*Vlastní odvození, mimo přednášky: Toumazou a kol., kap. 2*
 
 **Proč implicitně:** přímý výpočet $u^2$ má dvojnásobný dynamický rozsah v dB (60 dB na vstupu → 120 dB za kvadrátorem). Implicitní struktura pracuje jen s poměrem $I_x^2/I_w$, který má stejný dynamický rozsah jako vstup.
 

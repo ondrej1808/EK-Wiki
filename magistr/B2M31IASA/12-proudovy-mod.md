@@ -20,6 +20,8 @@ Signál nese **proud**, ne napětí. Uzly mají malou impedanci, takže napěťo
 
 ![Řetězec se zpracováním v proudovém módu](magistr/B2M31IASA/img/cm_retez.svg)
 
+*Vlastní schéma podle: [IAS_uvod_analog_CZ.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=16)*
+
 | | Napěťový mód | Proudový mód |
 |---|---|---|
 | ideální vstup | $Z_{in}\to\infty$ | $Z_{in}\to 0$ |
@@ -36,11 +38,15 @@ $$
 U_{BE} = nU_T\ln\left(\frac{I_1}{I_{E0}}+1\right)
 $$
 
+*Zdroj: [IAS_uvod_analog_CZ.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=9); [IAS_uvod_analog_CZ.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=11)*
+
 Změní-li se proud 10×, změní se $U_{BE}$ jen o $U_T\ln 10 \approx 60$ mV (pro $n = 1$, 300 K). U MOS v silné inverzi platí odmocninová závislost $U_{GS} = U_{T0}+\sqrt{2I_D/(\mu C_{ox}W/L)}$.
 
 ### Kaskáda dvou proudových stupňů
 
 ![Kaskáda stupňů v proudovém módu](magistr/B2M31IASA/img/cm_kaskada.svg)
+
+*Vlastní schéma podle: [IAS_uvod_analog_CZ.pdf, s. 13–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=13)*
 
 1. Dělič proudu na vstupu: $I_{in} = I_1\dfrac{1}{1+Y_{out1}Z_{in2}}$
 2. Zesílení: $K_I I_{in}$
@@ -49,6 +55,8 @@ Změní-li se proud 10×, změní se $U_{BE}$ jen o $U_T\ln 10 \approx 60$ mV (p
 $$
 P_I = \frac{I_L}{I_1} = K_I\cdot\frac{1}{1+Y_{out1}Z_{in2}}\cdot\frac{1}{1+Y_{out2}Z_L}
 $$
+
+*Vlastní odvození z: [IAS_uvod_analog_CZ.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=15)*
 
 Přenos je přesný, když $Y_{out1}Z_{in2}\ll1$ a $Y_{out2}Z_L\ll1$. Proto se u zrcadel tolik řeší výstupní odpor.
 

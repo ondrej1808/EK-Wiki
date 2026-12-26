@@ -1,16 +1,20 @@
 # 18 Proudové konvejory, CDBA, CDTA, COA, FVF
 
-*Zdroj:* [`CM_FB-CCII.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1) (s. [1–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)), [`OTA_CCII.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=26) (s. [26–42](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=26)), [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1) (s. [1–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1)), `Nove_obvodove_prvky-ER04.pdf`, `LV-LP_CMOS_CDBA.pdf`, `Low_Voltage_Current_Differencing_Transconductance_Amplifier.pdf`, `The_Flipped_Voltage_Follower.pdf` (s. 1–3).
+*Zdroj:* [`CM_FB-CCII.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1) (s. [1–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)), OTA_CCII.pdf (jen Moodle) (s. 26–42), [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1) (s. [1–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1)), `Nove_obvodove_prvky-ER04.pdf`, `LV-LP_CMOS_CDBA.pdf`, `Low_Voltage_Current_Differencing_Transconductance_Amplifier.pdf`, `The_Flipped_Voltage_Follower.pdf` (s. 1–3).
 
 ## Proudový konvejor
 
 ![CCII: symbol a model](magistr/B2M31IASA/img/ccii.svg)
+
+*Překresleno podle: [CM_FB-CCII.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)*
 
 $$
 \begin{pmatrix} I_Y\\ U_X\\ I_Z\end{pmatrix} =
 \begin{pmatrix} 0 & \alpha & 0\\ 1 & 0 & 0\\ 0 & \pm1 & 0\end{pmatrix}
 \begin{pmatrix} U_Y\\ I_X\\ U_Z\end{pmatrix}
 $$
+
+*Zdroj: [CM_FB-CCII.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)*
 
 | Generace | α | Význam |
 |---|---|---|
@@ -26,6 +30,8 @@ $$
 ### Aplikace
 
 ![Zesilovač a integrátor s CCII+](magistr/B2M31IASA/img/ccii_aplikace.svg)
+
+*Podle: OTA_CCII.pdf, s. 33 (jen Moodle); $R_X$ a $C_Z$ skutečného prvku: [CM_FB-CCII.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=2)*
 
 1. $U_X = U_{in}$, odporem na zem teče $U_{in}/R$, tedy $I_X = -U_{in}/R$ (kladný dovnitř).
 2. $I_Z = I_X$ (dovnitř), do zátěže proto vytéká $U_{in}/R$.
@@ -51,6 +57,8 @@ Vše **bez globální zpětné vazby**, proto pásmo nezávisí na zisku (jen na
 
 ![CDBA a CDTA](magistr/B2M31IASA/img/cdba_cdta.svg)
 
+*Podle: OTA_CCII.pdf, s. 38 (jen Moodle)*
+
 | | CDBA | CDTA |
 |---|---|---|
 | název | current differencing buffered amplifier | current differencing transconductance amplifier |
@@ -67,6 +75,8 @@ Se zátěží $Z$ na svorce z je u CDTA $I_x = g_mZ(I_p-I_n)$. Pro $Z\to\infty$ 
 
 ![Bikvad v proudovém módu](magistr/B2M31IASA/img/cdta_biquad.svg)
 
+*Podle: OTA_CCII.pdf, s. 40 (jen Moodle)*
+
 1. $sC_1U_{z1} = I_{in}-I_{x1}-I_{x2}$, $I_{x1} = g_{m1}U_{z1}$
 2. $sC_2U_{z2} = I_{x1}$, $I_{x2} = g_{m2}U_{z2}$
 3. Dosazením $I_{x1} = \frac{sC_2}{g_{m2}}I_{x2}$ a $U_{z1} = I_{x1}/g_{m1}$:
@@ -79,11 +89,15 @@ $$
 \omega_0 = \sqrt{\frac{g_{m1}g_{m2}}{C_1C_2}},\qquad Q = \sqrt{\frac{C_1g_{m2}}{C_2g_{m1}}}
 $$
 
+*Vlastní odvození pro zapojení z OTA_CCII.pdf, s. 40 (jen Moodle)*
+
 Jen dva aktivní prvky, dva uzemněné kondenzátory, žádný odpor. $I_{x1}/I_{in}$ je pásmová propust.
 
 ## FVF (flipped voltage follower)
 
 ![Flipped voltage follower](magistr/B2M31IASA/img/fvf.svg)
+
+*Podle: [CM_FB-CCII.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=3) (tranzistory M7–M9); [IAS-OTA.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=6)*
 
 Sledovač, u kterého M1 vede **stálý proud $I_B$** a výstupní proud dodává M2 v místní zpětné vazbě.
 
@@ -93,6 +107,8 @@ Sledovač, u kterého M1 vede **stálý proud $I_B$** a výstupní proud dodáv�
 $$
 R_{out}\approx\frac{1}{g_{m1}g_{m2}r_{o1}}\quad(\text{typicky }20\text{–}100\ \Omega)
 $$
+
+*Zdroj: OTA_CCII.pdf, s. 31 (jen Moodle)*
 
 - minimální napájení asi $U_T+2U_{DS,sat}$ (0,95 V v technologii 0,35 µm),
 - stabilita: druhý pól musí být nad dvojnásobkem GBW smyčky,

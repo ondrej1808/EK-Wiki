@@ -1,6 +1,6 @@
 # 16 Přidružená (adjungovaná) transformace
 
-*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf) (22 snímků), [`IAS-P2_CM.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1) (s. [1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1)).
+*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=1) (22 snímků), [`IAS-P2_CM.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1) (s. [1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1)).
 
 ## K čemu slouží
 
@@ -9,6 +9,8 @@ Převádí obvod pracující v **napěťovém módu** na obvod v **proudovém m�
 $$
 \boxed{A_u = \frac{U_o}{U_{in}}\ \text{původní sítě} \;=\; A_i = \frac{I_o}{I_{in}}\ \text{přidružené sítě}}
 $$
+
+*Zdroj: [Pridruzena_Transformace.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12)*
 
 Osvědčené napěťové filtry se tak dají převést bez nového návrhu.
 
@@ -19,6 +21,8 @@ Osvědčené napěťové filtry se tak dají převést bez nového návrhu.
 $$
 \sum_k u_k\,\hat i_k = 0,\qquad \sum_k \hat u_k\,i_k = 0
 $$
+
+*Zdroj: [Pridruzena_Transformace.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=11)*
 
 2. Odečtením a oddělením vnějších bran 1 (vstup), 2 (výstup) od vnitřních větví:
 
@@ -33,6 +37,8 @@ $$
 $$
 u_1\hat i_1 = -u_2\hat i_2 \;\Rightarrow\; \frac{u_2}{u_1} = -\frac{\hat i_1}{\hat i_2}
 $$
+
+*Vlastní odvození z: [Pridruzena_Transformace.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=11)*
 
 Oba proudy jsou orientovány dovnitř bran. Definujeme-li výstupní proud jako tekoucí **ven** do zkratu, znaménko minus zmizí.
 
@@ -60,12 +66,16 @@ Oba proudy jsou orientovány dovnitř bran. Definujeme-li výstupní proud jako 
 
 ![Přidružená dvojice RC](magistr/B2M31IASA/img/adj_rc.svg)
 
+*Vlastní příklad podle pravidel: [Pridruzena_Transformace.pdf, s. 12–13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12)*
+
 - Napěťový mód: $\frac{U_o}{U_{in}} = \frac{1/(sC)}{R+1/(sC)} = \frac{1}{1+sRC}$
 - Proudový mód (dělič proudu): $\frac{I_o}{I_{in}} = \frac{1/(sC)}{R+1/(sC)} = \frac{1}{1+sRC}$ ✓
 
 ## Příklad 2: neinvertující zesilovač → proudový zesilovač s COA
 
 ![Převod neinvertujícího zesilovače](magistr/B2M31IASA/img/adj_neinv.svg)
+
+*Překresleno podle: [Pridruzena_Transformace.pdf, s. 20](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20)*
 
 **Postup:** 1. zdroj $U_{in}$ nahradíme zkratem, jeho proud je $I_o$. 2. Na výstup připojíme zdroj $I_{in}$. 3. $R_F$ a $R_G$ necháme. 4. VCVS (OZ) nahradíme CCCS: řídicí proud $I_e$ se měří tam, kde byl výstup, a zdroj $A I_e$ je mezi bývalými vstupy.
 
@@ -78,6 +88,8 @@ Oba proudy jsou orientovány dovnitř bran. Definujeme-li výstupní proud jako 
 $$
 \frac{I_o}{I_{in}} = 1+\frac{R_F}{R_G}
 $$
+
+*Zdroj: [Pridruzena_Transformace.pdf, s. 20](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20)*
 
 Stejný zisk jako u napěťového zapojení ✓. Výsledný proudový zesilovač má malý vstupní a velký výstupní odpor.
 

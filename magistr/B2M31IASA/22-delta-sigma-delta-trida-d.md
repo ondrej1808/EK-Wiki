@@ -1,12 +1,14 @@
 # 22 Modulátory delta a sigma-delta, třída D
 
-*Zdroj:* [`Sigma-Delta_1.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (rukopis, 6 s.), [`Sigma-Delta_Dolivka.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (7 s.), [`Sigma-Delta_SP_Kafka.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (10 s.), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf) (8 s.), [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=19) (s. [19–20](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=19)). Třída D v podkladech není, je označená níže.
+*Zdroj:* [`Sigma-Delta_1.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (rukopis, 6 s.), [`Sigma-Delta_Dolivka.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (7 s.), [`Sigma-Delta_SP_Kafka.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (10 s.), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=1) (8 s.), [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=19) (s. [19–20](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=19)). Třída D v podkladech není, je označená níže.
 
 Mezi 41 otázkami ke 2. části toto téma **samostatně není** (jen zmínka u převzorkování).
 
 ## Delta modulace
 
 ![Delta modulátor](magistr/B2M31IASA/img/delta_mod.svg)
+
+*Podle: Sigma-Delta_1.pdf, s. 1–2, a Sigma-Delta_Dolivka.pdf, s. 2, obr. 3 (jen Moodle)*
 
 Porovnává se vstup s **integrovaným** výstupem, posílá se jen znaménko **změny**. Odhad roste nebo klesá o krok $\Delta$ za periodu $T_s$.
 
@@ -23,6 +25,8 @@ Porovnává se vstup s **integrovaným** výstupem, posílá se jen znaménko **
 
 ![Sigma-delta modulátor 1. řádu](magistr/B2M31IASA/img/sd_mod.svg)
 
+*Podle: [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=3); Sigma-Delta_Dolivka.pdf, s. 3, obr. 5 (jen Moodle)*
+
 Integrátor se přesune **před** komparátor (do přímé větve). Průměr výstupního jednobitového toku odpovídá přímo vstupu, přijímač potřebuje jen dolní propust.
 
 ### Odvození tvarování šumu
@@ -33,11 +37,15 @@ Kvantizátor nahradíme součtem s chybou $E(z)$, integrátor $H(z) = \dfrac{z^{
 2. $Y(1+H) = HX+E$
 3. $$Y = \underbrace{\frac{H}{1+H}}_{STF}X+\underbrace{\frac{1}{1+H}}_{NTF}E = \boxed{z^{-1}X+(1-z^{-1})E}$$
 
+*Vlastní odvození z: [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=3)*
+
 Signál projde jen se zpožděním, šum se **derivuje** (horní propust).
 
 4. Pro $z = e^{j2\pi f/f_s}$: $|NTF| = |1-e^{-j2\pi f/f_s}| = 2\left|\sin\frac{\pi f}{f_s}\right|$
 
 ![Tvarování šumu](magistr/B2M31IASA/img/sd_tvarovani.png)
+
+*Vlastní graf podle: [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=3)*
 
 Celkový šum se zvětší, ale přesune se nad užitečné pásmo, kde ho odstraní číslicový decimační filtr.
 
@@ -48,6 +56,8 @@ Pro řád $L$, $N$bitový kvantizátor a $OSR = \frac{f_s}{2f_B}$:
 $$
 SNR = 6{,}02N+1{,}76-10\log\frac{\pi^{2L}}{2L+1}+(2L+1)\,10\log OSR
 $$
+
+*Zdroj: Sigma-Delta_Dolivka.pdf, s. 3, vztah (3) pro jednobitový kvantizátor (tam bez členu $6{,}02N$), a Sigma-Delta_1.pdf, s. 4–5 (jen Moodle); člen $6{,}02N+1{,}76$: [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2)*
 
 | Řád | Zisk na zdvojnásobení OSR | SNR pro N = 1, OSR = 64 |
 |---|---|---|
@@ -84,6 +94,8 @@ Rukopis uvádí pro $M = f_s/f_N$ = OSR: 1. řád $9\log_2M-5{,}2$ dB, 2. řád 
 > Přednáška k třídě D lokálně není, tato část vychází z obecných znalostí.
 
 ![Zesilovač třídy D](magistr/B2M31IASA/img/trida_d.svg)
+
+*Mimo přednášky (obecné znalosti)*
 
 1. Porovnáním vstupu s pilou vznikne **PWM** se střídou $D = \frac12\left(1+\frac{u_{in}}{U_{pila}}\right)$.
 2. Půlmůstek spíná výstup mezi 0 a $U_{DD}$, střední hodnota je $D\,U_{DD}$, lineární se vstupem.

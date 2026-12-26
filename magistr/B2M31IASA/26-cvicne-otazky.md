@@ -18,6 +18,8 @@ $$
 \frac{U_o}{U_{in}} = \frac{G}{1+\frac{R_2+GR_x}{Z_T}}\ \Rightarrow\ f_c = \frac{1}{2\pi(R_2+GR_x)C_T}
 $$
 
+*Vlastní odvození z: [TIA_ADS_1.0_present_cz.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
+
 ### A2. CFA má $R_x$ = 50 Ω, $C_T$ = 5 pF, $R_T$ = 4 MΩ. Zapojení $R_2$ = 1 kΩ, G = 10. Určete $f_c$, statickou chybu zisku a zisk, při kterém pásmo klesne na polovinu ideálního.
 
 **Řešení:** $R_e = 1000+10\cdot50 = 1500$ Ω. $f_c = \frac{1}{2\pi\cdot1500\cdot5\cdot10^{-12}} = 21{,}2$ MHz. $\varepsilon_0 = -1500/4\cdot10^6 = -0{,}0375$ %. Polovina pro $GR_x = R_2$ → G = 20.

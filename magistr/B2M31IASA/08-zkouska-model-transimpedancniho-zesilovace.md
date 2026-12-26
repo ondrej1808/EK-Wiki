@@ -5,6 +5,8 @@
 
 ![Základní model transimpedančního zesilovače (tabule)](magistr/B2M31IASA/img/cfa_model_tabule.webp)
 
+*Foto ze cvičení; stejný model: [TIA_ADS_1.0_present_cz.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6)*
+
 ## Model
 
 | Prvek | Funkce |
@@ -22,6 +24,8 @@ $$
 \boxed{\frac{V_{OUT}}{I_X} = Z_T(j\omega) = R_T\parallel\frac{1}{j\omega C_T} = \frac{R_T}{1+j\omega R_TC_T}},\qquad f_0 = \frac{1}{2\pi R_TC_T}
 $$
 
+*Zdroj: [TIA_ADS_1.0_present_cz.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4); [TIA_ADS_1.0_present_cz.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6); [Aktivni_prvky_v2.pdf, s. 3–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)*
+
 Pro $R_T$ = 4 MΩ a $C_T$ = 5 pF je $f_0$ = 8 kHz (v LTspice také 8,0 kHz).
 
 ## Frekvenční vztah (neinvertující zapojení)
@@ -33,6 +37,8 @@ $$
 \qquad\Rightarrow\qquad
 f_c = \frac{1}{2\pi\,(R_2 + G\,R_x)\,C_T}
 $$
+
+*Vlastní odvození z: [TIA_ADS_1.0_present_cz.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6); [TIA_ADS_1.0_present_cz.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
 
 - Šířku pásma určuje hlavně **R2**, ne zesílení G → u CFA lze měnit zisk pomocí R1 bez ztráty šířky pásma.
 - Pro $R_x \to 0$: $f_c = \frac{1}{2\pi R_2 C_T}$.

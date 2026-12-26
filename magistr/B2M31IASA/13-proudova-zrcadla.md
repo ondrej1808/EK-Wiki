@@ -1,10 +1,12 @@
 # 13 Proudová zrcadla
 
-*Zdroj:* [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf) (26 snímků), [`IAS-P2_CM_FB-PZ1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) (s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1)). Widlarův zdroj a MOS kaskoda jsou doplněné mimo podklady.
+*Zdroj:* [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=1) (26 snímků), [`IAS-P2_CM_FB-PZ1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) (s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1)). Widlarův zdroj a MOS kaskoda jsou doplněné mimo podklady.
 
 ## Základní bipolární zrcadlo
 
 ![Základní proudové zrcadlo](magistr/B2M31IASA/img/cm_zakladni.svg)
+
+*Překresleno podle: [Current_Mirrors_EN.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3)*
 
 Oba tranzistory mají stejné $U_{BE}$, takže poměr kolektorových proudů určují jen plochy emitorů: $I_{C2}/I_{C1} = A_2/A_1$.
 
@@ -18,11 +20,15 @@ $$
 \boxed{M = \frac{I_2}{I_1} = \frac{1}{1+\frac{2}{\beta}}}
 $$
 
+*Vlastní odvození z: [Current_Mirrors_EN.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3)*
+
 Obecně s poměrem ploch $M_{id} = A_2/A_1$ a Earlyho jevem:
 
 $$
 M = M_{id}\,\frac{1+U_{CB2}/U_{AF}}{1+(1+M_{id})/\beta},\qquad R_{out} = r_{CE2}\approx\frac{U_{AF}}{I_2}
 $$
+
+*Zdroj: [Current_Mirrors_EN.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3)*
 
 - Chyba od β je asi $-2/\beta$ (β = 100 → −2 %).
 - Chyba od Earlyho jevu: pro $U_{AF} = 80$ V a $U_{CB2} = 5$ V je +6 %. Bývá větší než chyba od β.
@@ -41,6 +47,8 @@ $$
 
 ![Wilsonovo zrcadlo](magistr/B2M31IASA/img/cm_wilson.svg)
 
+*Překresleno podle: [Current_Mirrors_EN.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11)*
+
 Odvození pro stejná β (bázové proudy $I_C/\beta$):
 
 1. T1, T2 mají stejné $U_{BE}$: $I_{C1} = I_{C2} = I_C$.
@@ -55,11 +63,15 @@ $$
 \boxed{M = 1-\frac{2}{\beta^2+2\beta+2}}
 $$
 
+*Vlastní odvození z: [Current_Mirrors_EN.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11)*
+
 Pro různá zesílení uvádí zdroj $M \approx 1 - \dfrac{2(\beta_1-\beta_2)+2}{\beta_1\beta_3+2\beta_1+2}$. **Rozdíl β je tedy horší než jejich konečná velikost.**
 
 $$
 R_{out}\approx \frac{\beta}{2}\,r_{CE}
 $$
+
+*Zdroj: [Current_Mirrors_EN.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11)*
 
 | | <span style="display:inline-block;width:120px"></span> |
 |---|---|
@@ -73,9 +85,13 @@ $$
 
 ![Kaskodové zrcadlo](magistr/B2M31IASA/img/cm_kaskoda.svg)
 
+*Překresleno podle: [Current_Mirrors_EN.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=13)*
+
 $$
 M = \frac{1}{1+\frac4\beta+\frac{2}{\beta^2}},\qquad R_{out}\approx\frac{\beta}{2}\,r_{CE}
 $$
+
+*Zdroj: [Current_Mirrors_EN.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=13)*
 
 T4 drží na kolektoru T2 stálé napětí, takže se výstupní napětí na T2 nepřenese (malý Earlyho jev). Chyba od β je ale dvojnásobná proti základnímu zrcadlu.
 
@@ -95,11 +111,15 @@ T4 drží na kolektoru T2 stálé napětí, takže se výstupní napětí na T2 
 
 ![MOS zrcadlo](magistr/B2M31IASA/img/cm_mos.svg)
 
+*Překresleno podle: [Current_Mirrors_EN.pdf, s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23)*
+
 Stejné $U_{GS}$, saturace: $I_D = \frac{\mu C_{ox}}{2}\frac WL(U_{GS}-U_T)^2(1+\lambda U_{DS})$
 
 $$
 \frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}\cdot\frac{1+\lambda U_{DS2}}{1+\lambda U_{DS1}}
 $$
+
+*Zdroj: [Current_Mirrors_EN.pdf, s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23)*
 
 - Hradlem neteče proud, **chyba od β odpadá**. Zůstává $\lambda$ a nesouběh.
 - Vstupní odpor $R_{in} = 1/g_m$ je asi 10× větší než u bipolárního ($U_T/I$). Příklad: 100 µA, $\mu C_{ox} = 200$ µA/V², W/L = 10 → $g_m = 632$ µS, $R_{in} = 1{,}58$ kΩ; bipolární má 259 Ω.
@@ -113,17 +133,23 @@ $$
 
 ![Widlarův zdroj proudu](magistr/B2M31IASA/img/cm_widlar.svg)
 
+*Mimo přednášky (obecné znalosti)*
+
 $U_{BE1} = U_{BE2} + I_2R_E$, tedy
 
 $$
 I_2R_E = U_T\ln\frac{I_1}{I_2}
 $$
 
+*Mimo přednášky*
+
 **Příklad:** z 1 mA udělat 50 µA: $R_E = \frac{25{,}85\,\text{mV}}{50\,\mu\text{A}}\ln 20 = 1{,}55$ kΩ.
 
 ## Zrcadlo s řízeným poměrem
 
 ![Princip zrcadla s řízeným zesílením](magistr/B2M31IASA/img/cm_rizene.svg)
+
+*Zjednodušeno podle: [Current_Mirrors_EN.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=16)*
 
 Rozdílový pár rozdělí proud $I$ podle řídicího napětí $U_r$:
 
@@ -133,6 +159,8 @@ Rozdílový pár rozdělí proud $I$ podle řídicího napětí $U_r$:
 $$
 I_{T1} = I\frac{e^{U_r/U_T}}{1+e^{U_r/U_T}},\qquad I_{T2} = \frac{I}{1+e^{U_r/U_T}},\qquad \boxed{\frac{I_2}{I_1} = e^{U_r/U_T}}
 $$
+
+*Zdroj: [Current_Mirrors_EN.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=16)*
 
 Zisk v decibelech je lineární s $U_r$ (8,686 dB na $U_T$, asi 0,34 dB/mV). Aby zisk nezávisel na teplotě, musí být $U_r$ úměrné absolutní teplotě (PTAT).
 

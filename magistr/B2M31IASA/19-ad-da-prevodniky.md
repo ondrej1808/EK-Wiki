@@ -1,10 +1,12 @@
 # 19 Převodníky D/A a A/D
 
-*Zdroj:* [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf) (37 snímků), [`IAS_DACz2017.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945) (14 snímků), [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17) (s. [17–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17)), [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf) (43 s.), [`ADCextraction_present_cz_rev2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf) (24 s.), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) (s. [2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), SNR a ENOB). Odvození SNR a jitter jsou doplněné (označeno). Zkouškové odpovědi: [otázky 35–41](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
+*Zdroj:* [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf) (37 snímků), [`IAS_DACz2017.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945) (14 snímků), [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17) (s. [17–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17)), [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=1) (43 s.), [`ADCextraction_present_cz_rev2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=1) (24 s.), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) (s. [2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), SNR a ENOB). Odvození SNR a jitter jsou doplněné (označeno). Zkouškové odpovědi: [otázky 35–41](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
 
 ## Kvantování a dynamické parametry
 
 ![Kvantování a kvantizační chyba](magistr/B2M31IASA/img/kvantizace.png)
+
+*Vlastní graf; převodník jako kvantizér: [ADCvPNGv5_school.pdf, s. 30](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=30)*
 
 $1\ \text{LSB} = q = U_{FSR}/2^n$. Kvantizační chyba leží v intervalu $\pm q/2$ a předpokládá se rovnoměrně rozložená:
 
@@ -20,6 +22,8 @@ $$
 >
 > $$SNR = 20\log\frac{2^nq/(2\sqrt2)}{q/\sqrt{12}} = 20\log\left(2^n\sqrt{1{,}5}\right) = \boxed{6{,}02\,n+1{,}76\ \text{dB}}$$
 >
+> *Zdroj: [31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2); odvození vlastní*
+>
 > **Efektivní počet bitů:** $ENOB = \dfrac{SINAD-1{,}76}{6{,}02}$. Např. SINAD 68 dB → 11,0 bitu.
 >
 > **Převzorkování** (OSR = $f_s/2f_B$): zisk $10\log OSR$, tedy +0,5 bitu na zdvojnásobení $f_s$.
@@ -33,6 +37,8 @@ $$
 ## Vzorkovač (S&H)
 
 ![Vzorkovač s pamětí](magistr/B2M31IASA/img/sh_obvod.svg)
+
+*Vlastní schéma; vzorkovač v řetězci: [ADCvPNGv5_school.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=2)*
 
 Problémy (s. 27): aliasing (nutný filtr, $f_s>2f_{max}$), šum kT/C, jitter, konečná doba ustálení, injekce náboje a průnik hodin spínače (kapitola 24), pokles napětí při držení.
 
@@ -60,6 +66,8 @@ $$
 gain = \frac{NK_4-K_1K_2}{NK_3-K_1^2},\qquad offset = \frac{K_2}{N}-gain\frac{K_1}{N}
 $$
 
+*Zdroj: IAS_DACz2017.pdf, s. 7 (jen Moodle)*
+
 > [!important] Chytáky
 >
 > - $DNL<-1$ LSB = **nemonotónní** DAC, $DNL = -1$ = chybějící kód u ADC.
@@ -84,6 +92,8 @@ $$
 offset = 22{,}5-109{,}35\cdot7{,}5 = -797{,}65\ \text{mV},\quad \text{DAC offset} = 8\,gain+offset = 77{,}2\ \text{mV}
 $$
 
+*Vlastní výpočet; vztahy IAS_DACz2017.pdf, s. 7–8 (jen Moodle)*
+
 Chyba zisku +9,35 %, chyba offsetu +77,2 mV.
 
 **DNL a INL (koncové body, $U_{LSB}$ = 107 mV):** např. první krok je 75 mV, $DNL(0) = \frac{75-107}{107} = -0{,}299$; druhý 175 mV, $DNL(1) = +0{,}636$.
@@ -104,6 +114,8 @@ Výsledek: $DNL_{max} = 0{,}82$ LSB, $INL_{max} = \pm0{,}75$ LSB, **monotónní*
 
 ![Charakteristika, DNL a INL příkladu](magistr/B2M31IASA/img/dac_inl_dnl.png)
 
+*Vlastní výpočet, zadání IAS_DACz2017.pdf, s. 14 (jen Moodle); definice INL a DNL: [ADCvPNGv5_school.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4)*
+
 Vzor DNL se opakuje: kroky 75 mV odpovídají změně bitu $b_0$, takže bity mají chybné váhy ($b_0$ = 75 mV, $b_1$ = 250 mV, $b_2$ = 380 mV, znaménkový = 900 mV). Je to typické pro binárně váhovaný DAC.
 
 ## Statické parametry ADC a testování
@@ -112,9 +124,13 @@ U A/D se neměří úrovně, ale **kódové hrany** $U(c)$: napětí, při kter�
 
 ![INL a DNL převodníku A/D](magistr/B2M31IASA/img/adc_inl.svg)
 
+*Překresleno podle: [ADCvPNGv5_school.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4); [ADCextraction_present_cz_rev2.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6)*
+
 $$
 DNL(c) = \frac{U(c+1)-U(c)}{U_{LSB}}-1,\qquad INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}}
 $$
+
+*Zdroj: [ADCvPNGv5_school.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4)*
 
 $DNL = -1$ znamená chybějící kód. (Snímky `ADCvPNGv5` s. 4 značí DNL o jeden kód posunutě.)
 
@@ -122,15 +138,21 @@ $DNL = -1$ znamená chybějící kód. (Snímky `ADCvPNGv5` s. 4 značí DNL o j
 
 ![Servosmyčka](magistr/B2M31IASA/img/adc_servo.svg)
 
+*Překresleno podle: [ADCextraction_present_cz_rev2.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=10)*
+
 **Histogram** (otevřená smyčka): známý signál, četnost kódů, $DNL(c) = \frac{h(c)}{h_{ref}(c)}-1$, INL je součet DNL. Rychlá ve výrobě, zachytí i dynamické chyby, potřebuje mnoho vzorků.
 
 ![Histogramová metoda](magistr/B2M31IASA/img/adc_histogram.svg)
+
+*Překresleno podle: [ADCextraction_present_cz_rev2.pdf, s. 8](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=8)*
 
 ## Architektury D/A
 
 ### Žebřík R–2R
 
 ![DAC R–2R](magistr/B2M31IASA/img/dac_r2r.svg)
+
+*Překresleno podle: [ADCvPNGv5_school.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11) (OZ doplněn)*
 
 - Stačí dvě hodnoty odporů. Vpravo od každého uzlu je vidět $2R$, takže se proud v každém uzlu dělí na polovinu: $I_{n-1} = \frac{U_{ref}}{2R}$, $I_{n-2} = \frac{U_{ref}}{4R}$, …
 - Přepínače přepínají proud mezi zemí a virtuální zemí, takže referenční zdroj má stálou zátěž $R$.
@@ -139,17 +161,23 @@ $DNL = -1$ znamená chybějící kód. (Snímky `ADCvPNGv5` s. 4 značí DNL o j
 
 ![R–2R v napěťovém módu](magistr/B2M31IASA/img/dac_r2r_u.svg)
 
+*Podle: ADC_DAC_souhrnna2026_v01.pdf, s. 14 (jen Moodle)*
+
 - Kritický je přechod 0111→1000 (největší chyba vah, možná nemonotónnost, zákmit).
 
 ### Žebřík W–2W
 
 ![Žebřík W–2W](magistr/B2M31IASA/img/dac_w2w.svg)
 
+*Překresleno podle: [ADCvPNGv5_school.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11)*
+
 Odpory nahradí tranzistory ($2W/L$ místo $R$, $W/L$ místo $2R$). Jen tranzistory a možnost trimování, ale větší spotřeba.
 
 ### Kapacitní DAC (přerozdělení náboje)
 
 ![Kapacitní DAC](magistr/B2M31IASA/img/dac_sc.svg)
+
+*Překresleno podle: [ADCvPNGv5_school.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)*
 
 Po vynulování se spodní elektrody s $b_i = 1$ připojí na $U_{ref}$, náboj horního uzlu se zachová: $U_o = U_{ref}\frac{D}{2^n}$. Téměř nulový statický příkon, slouží i jako vzorkovač v SAR.
 
@@ -177,11 +205,15 @@ Po vynulování se spodní elektrody s $b_i = 1$ připojí na $U_{ref}$, náboj 
 
 ![Paralelní převodník](magistr/B2M31IASA/img/adc_flash.svg)
 
+*Podle: ADC_DAC_souhrnna2026_v01.pdf, s. 29 (jen Moodle)*
+
 $2^n$ odporů, $2^n-1$ komparátorů (8 bitů → 255). Výstup je teploměrový kód. Offset komparátoru musí být pod 0,5 LSB.
 
 ### Postupná aproximace
 
 ![Převodník SAR](magistr/B2M31IASA/img/adc_sar.svg)
+
+*Překresleno podle: [ADCvPNGv5_school.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10)*
 
 Od nejvyššího bitu: nastav bit 1, porovnej $U_{in}$ s $U_{DAC}$; je-li $U_{in}<U_{DAC}$, bit vynuluj. **Příklad:** 4 bity, $U_{ref} = 5$ V, $U_{in} = 2{,}7$ V: 2,5 V ✓ → 1; 3,75 ✗ → 0; 3,125 ✗ → 0; 2,8125 ✗ → 0. Kód **1000** = 2,5 V.
 
@@ -191,6 +223,8 @@ Od nejvyššího bitu: nastav bit 1, porovnej $U_{in}$ s $U_{DAC}$; je-li $U_{in
 
 ![Převodník s dvojí integrací](magistr/B2M31IASA/img/adc_dual.svg)
 
+*Podle: ADC_DAC_souhrnna2026_v01.pdf, s. 31 (jen Moodle)*
+
 1. Pevná doba $T_1$: integruje se $U_{in}$, $U_C = \frac{U_{in}T_1}{RC}$.
 2. Integruje se $-U_{ref}$ zpět do nuly za dobu $T_2$: $\frac{U_{ref}T_2}{RC} = \frac{U_{in}T_1}{RC}$
 
@@ -198,11 +232,15 @@ $$
 \boxed{T_2 = T_1\frac{U_{in}}{U_{ref}}}
 $$
 
+*Vlastní odvození pro zapojení z ADC_DAC_souhrnna2026_v01.pdf, s. 31 (jen Moodle)*
+
 $R$, $C$ ani kmitočet hodin (je-li během převodu stálý) se neuplatní. $T_1$ = celistvý násobek 20 ms potlačí rušení 50 Hz.
 
 ### Zřetězený a cyklický
 
 ![Stupeň zřetězeného převodníku](magistr/B2M31IASA/img/adc_pipeline.svg)
+
+*Podle: ADC_DAC_souhrnna2026_v01.pdf, s. 36 (jen Moodle); algoritmus [ADCvPNGv5_school.pdf, s. 21](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21); [ADCvPNGv5_school.pdf, s. 22](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=22)*
 
 V každém stupni: je-li $U_x\ge U_{ref}/2$, bit $b = 1$, jinak 0; zbytek $\boxed{U_{x+1} = 2U_x-b\,U_{ref}}$.
 

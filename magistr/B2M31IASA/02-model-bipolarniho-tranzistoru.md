@@ -2,13 +2,15 @@
 
 > ⭐ = podtržené téma — **nejpravděpodobněji v testu** (vyučující: „některé z nich se v testu objeví“). <del>Přeškrtnuté</del> v testu nebude (šum, přenosová vedení).
 
-<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/BJT6.pdf" target="_blank" rel="noopener">BJT6.pdf</a></small></p>
+<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/BJT6.pdf#page=1" target="_blank" rel="noopener">BJT6.pdf</a></small></p>
 
 ## Základní prvky (jen jádro) modelu bipolárního tranzistoru (jádro modelu je dáno proudy $i_1$ až $i_9$, toto jádro je společné všem hlavním programům typu SPICE)
 
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/BJT6.pdf#page=2" target="_blank" rel="noopener">BJT6.pdf, s. 2</a></small></p>
 
 <div style="display:flex;gap:12px;align-items:flex-end;justify-content:space-between"><figure style="flex:0 1 40%;min-width:0;margin:0"><img src="magistr/B2M31IASA/img/bjt_jadro_only.png" alt="" style="width:100%"><figcaption style="text-align:center;font-size:.9em"><em>Jen jádro ($i_1$–$i_9$), tranzistor NPN</em></figcaption></figure><figure style="flex:0 1 56%;min-width:0;margin:0"><img src="magistr/B2M31IASA/img/bjt_jadro.png" alt="" style="width:100%"><figcaption style="text-align:center;font-size:.9em"><em>Celý model (BJT6.pdf, s. 2)</em></figcaption></figure></div>
+
+*Zdroj: [BJT6.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=2) (vlevo jen jádro, překresleno)*
 
 *Model BJT – jádro, kvazisaturační a substrátová část*
 
@@ -130,6 +132,9 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 > **Odpověď:** Nakreslit výstupní charakteristiky $i_C = f(v_{\mathrm{CE}})$ pro několik $i_B$ (obrázek níže). **Pozor: při $v_{\mathrm{CE}} = 0$ je proud $i_C$ záporný** – charakteristiky nezačínají v nule. **Earlyho napětí** $V_{AF}$ udává **sklon charakteristik v aktivním režimu** – zdroj proudu $i_C \approx \beta_F i_B$ není ideální, proud s $v_{\mathrm{CE}}$ mírně roste. Prodloužené přímky se protnou v bodě $-V_{AF}$ na ose $v_{\mathrm{CE}}$, proto **pro větší $i_C$ je sklon větší**.
 
 ![Výstupní charakteristiky tranzistoru a Earlyho napětí](magistr/B2M31IASA/img/bjt_vystupni_early.png)
+
+*Zdroj: [BJT6.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=14)*
+
 *Výstupní charakteristiky tranzistoru a Earlyho napětí*
 
 **Vysvětlení:**
@@ -145,6 +150,9 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 > **Odpověď:** Bázový odpor $r_b$ **klesá s rostoucím proudem báze** – monotónně z hodnoty $r_B$ k minimu $r_{Bm}$ (velký proud), viz obrázek níže. **Pro $i_B = 0$ je odpor konstanta $r_B$** – při kreslení musí graf **začínat na ose $r_b$ v bodě $r_B$**. Průběh popisují **tři parametry** $r_B$, $r_{Bm}$, $I_{rB}$.
 
 ![Proudová závislost bázové rezistance](magistr/B2M31IASA/img/bjt_rb_iB.png)
+
+*Zdroj: [BJT6.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=16)*
+
 *Proudová závislost bázové rezistance*
 
 | Parametr | Význam |
@@ -170,6 +178,9 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 > - **aktivní oblast** – téměř vodorovný průběh. **Fyzikální příčina:** rozšiřování báze do slabě dotované epitaxní oblasti kolektoru – vnitřní přechod B-C se otevře, i když vnější je ještě uzavřený.
 
 ![Kvazisaturace – výstupní charakteristiky](magistr/B2M31IASA/img/bjt_kvazisaturace.png)
+
+*Zdroj: [BJT6.pdf, s. 20](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=20)*
+
 *Kvazisaturace – výstupní charakteristiky*
 
 - **Definice:** kvazisaturace je zvláštní mód činnosti tranzistoru – *vnitřní* přechod báze-kolektor se **otevírá**, zatímco *vnější* přechod zůstává **uzavřen**.
@@ -182,6 +193,9 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 > **Odpověď:** **Průletová doba** $\tau_f$ je průměrná doba, za kterou minoritní nosiče injektované z emitoru **projdou bází do kolektoru**. Určuje, kolik náboje je v bázi uloženo ($q_f = \tau_f\, i_f$, difúzní kapacita), a tím i **rychlost tranzistoru** (mezní kmitočet $f_T \approx 1/(2\pi\tau_f)$). Závislost na přímém proudu (obrázek níže): pro **malé a střední proudy je konstantní** $\tau_f = \tau_F$, pro **velké proudy** (nad $I_{\tau F}$) **prudce roste** – tranzistor je pomalejší.
 
 ![Závislost průletové doby tau_f na přímém proudu i_f](magistr/B2M31IASA/img/bjt_tauf_if.png)
+
+*Zdroj: [BJT6.pdf, s. 24](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=24)*
+
 *Závislost průletové doby $\tau_f$ na přímém proudu $i_f$*
 
 **Vysvětlení:**
@@ -197,9 +211,15 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 > **Odpověď:** Přechod B-C leží zčásti pod emitorem (**vnitřní báze**) a zčásti mimo něj (**vnější báze**), obrázek níže. Proto se kapacita $C_{JC}$ **dělí**: podíl $X_{CJC}$ je za odporem $r_b$, zbytek $(1-X_{CJC})$ před ním (obrázek níže). Bez rozdělení by model nesprávně fungoval na **vysokých kmitočtech**.
 
 ![Schematický řez planárním NPN tranzistorem – vnitřní a vnější báze, rozdělení kapacity B-C (vlastní kresba)](magistr/B2M31IASA/img/bjt_rez.png)
+
+*Vlastní řez; dělení kapacity podle: [BJT6.pdf, s. 32](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=32)*
+
 *Schematický řez planárním NPN tranzistorem – vnitřní a vnější báze, rozdělení kapacity B-C (vlastní kresba)*
 
 ![Výřez náhradního modelu: vnitřní kapacita i_8 a vnější kapacita i_9 (barvy odpovídají řezu)](magistr/B2M31IASA/img/bjt_kap_bc.png)
+
+*Překresleno podle: [BJT6.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=2); [BJT6.pdf, s. 32](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=32)*
+
 *Výřez náhradního modelu: vnitřní kapacita $i_8$ a vnější kapacita $i_9$ (barvy odpovídají řezu)*
 
 *Zdroje:* [Qucs – Technical documentation, Gummel–Poon model](https://qucs.github.io/tech/node70.html) (kapacita B-C rozdělena na vnější a vnitřní část, parametr XCJC); [US5525818A – Reducing extrinsic base-collector capacitance](https://patents.google.com/patent/US5525818) (vnitřní a vnější báze a jejich podíl na kapacitě B-C).

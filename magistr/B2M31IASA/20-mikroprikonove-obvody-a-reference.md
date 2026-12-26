@@ -1,6 +1,6 @@
 # 20 Mikropříkonové obvody, slabá inverze, napěťové reference
 
-*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf) (O. Šubrt, 36 s.; verze 1.1 má stejné stránkování), [`Weak-inversion_in_analog_design.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf) (EM Marin, 28 s.), [`MOSoperation.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf) (6 s.), [`NavrhOTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/NavrhOTA.pdf), [`IAS-P1-OA_1b.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8) (s. [8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8)). PTAT zrcadlo a beta multiplier: Toumazou kap. 2 a obecné znalosti.
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=1) (O. Šubrt, 36 s.; verze 1.1 má stejné stránkování), [`Weak-inversion_in_analog_design.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf) (EM Marin, 28 s.), [`MOSoperation.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=1) (6 s.), [`NavrhOTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/NavrhOTA.pdf&page=1), [`IAS-P1-OA_1b.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8) (s. [8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8)). PTAT zrcadlo a beta multiplier: Toumazou kap. 2 a obecné znalosti.
 
 **Značení (podle přednášky):** $U_{T0}$ prahové napětí, $U_T = kT/q$ = 25,9 mV teplotní napětí, $n = 1+C_d/C_{ox}$ (1,2–1,6) strmostní činitel, $\beta = \mu C_{ox}W/L$ (proudový činitel tranzistoru, ne zesílení BJT).
 
@@ -23,9 +23,13 @@ $$
 \boxed{\frac{g_m}{I_D} = \frac{1}{nU_T}}
 $$
 
+*Zdroj: [Micropower_circuits_lecture_1.2.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10)*
+
 Pro $n = 1{,}3$ je to 29,8 V⁻¹ (BJT má $1/U_T$ = 38,7 V⁻¹). V silné inverzi je $g_m/I_D = 2/(U_{GS}-U_{T0})$, např. 10 V⁻¹ při 0,2 V. Podprahová strmost $S = nU_T\ln10\approx77$ mV/dekádu (minimum při 300 K je 60).
 
 ![Přechod mezi slabou a silnou inverzí](magistr/B2M31IASA/img/slaba_inverze.png)
+
+*Vlastní graf podle: [Micropower_circuits_lecture_1.2.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=12); [EKVvsBSIMoverview26.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7)*
 
 (V grafu je $U_T$ na vodorovné ose vlevo prahové napětí a $U_t$ teplotní.)
 
@@ -34,6 +38,8 @@ Pro $n = 1{,}3$ je to 29,8 V⁻¹ (BJT má $1/U_T$ = 38,7 V⁻¹). V silné inve
 $$
 \boxed{IC = \frac{I_D}{I_{lim}}},\qquad I_{lim} = 2n\beta U_T^2 = \underbrace{2nU_T^2\mu C_{ox}}_{I_{norm}}\cdot\frac WL
 $$
+
+*Zdroj: [Micropower_circuits_lecture_1.2.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13)*
 
 | Oblast | IC | Jak ji nastavit | Vlastnost |
 |---|---|---|---|
@@ -63,6 +69,8 @@ $$
 \sigma\left(\frac{\Delta I_D}{I_D}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}\ \text{(zrcadlo)},\qquad \sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}\ \text{(pár)}
 $$
 
+*Zdroj: [Micropower_circuits_lecture_1.2.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15); [Micropower_circuits_lecture_1.2.pdf, s. 17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17)*
+
 > [!important] Pravidlo
 >
 > **Proudové zrcadlo → silná inverze** (malé $g_m/I_D$ zmenší chybu proudu). **Diferenční pár → slabá inverze** (velké $g_m/I_D$ zmenší offset a šum).
@@ -79,6 +87,8 @@ Převodní charakteristika páru:
 ## Millerovský OZ
 
 ![Dvoustupňový OZ s Millerovou kompenzací](magistr/B2M31IASA/img/oz_miller.svg)
+
+*Překresleno podle: [Micropower_circuits_lecture_1.2.pdf, s. 19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19)*
 
 | Parametr | Vztah |
 |---|---|
@@ -99,9 +109,13 @@ Podrobný rozbor, příklad a postup návrhu: [otázka 23](#doc=B2M31IASA%7Cmagi
 
 ![Blokový diagram a teplotní závislosti](magistr/B2M31IASA/img/bandgap_blok.svg)
 
+*Překresleno podle: [Micropower_circuits_lecture_1.2.pdf, s. 30](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*
+
 $$
 \boxed{U_{REF} = U_{EB}+K\,\Delta U_{EB}},\qquad \Delta U_{EB} = \frac{kT}{q}\ln\left(\frac{A_2}{A_1}\cdot\frac{I_{C1}}{I_{C2}}\right)
 $$
+
+*Zdroj: [Micropower_circuits_lecture_1.2.pdf, s. 29–30](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*
 
 - $U_{EB}\approx650$ mV při 300 K, **klesá** asi −2 mV/K,
 - $\Delta U_{EB}$ **roste**: poměr hustot 10 → 60 mV a +0,198 mV/K; poměr 8 → 53,8 mV a +0,179 mV/K.
@@ -112,11 +126,15 @@ Podmínka nulového koeficientu pro poměr 8: $-2+K\cdot0{,}179 = 0 \Rightarrow 
 
 ![CMOS realizace band-gap](magistr/B2M31IASA/img/bandgap_cmos.svg)
 
+*Překresleno podle: [Micropower_circuits_lecture_1.2.pdf, s. 32](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*
+
 OZ vyrovná vstupy, na $R_2$ je $\Delta U_{EB}$, tentýž proud teče přes $R_3$:
 
 $$
 \boxed{U_{REF} = U_{EB1}+\frac{R_3}{R_2}\,\Delta U_{EB}}
 $$
+
+*Zdroj: [Micropower_circuits_lecture_1.2.pdf, s. 32](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*
 
 T1, T2 jsou parazitní vertikální PNP v n-jámě (β ≈ 10, $r_b$ ≈ 1 kΩ, proud 1–100 µA). Teplotní koeficient nastaví poměr $R_3/R_2$, rozptyl odstraní trimování, spotřeba 10–100 µA.
 
@@ -130,6 +148,8 @@ T1, T2 jsou parazitní vertikální PNP v n-jámě (β ≈ 10, $r_b$ ≈ 1 kΩ, 
 
 ![Zdroj proudu PTAT](magistr/B2M31IASA/img/ref_ptat.svg)
 
+*Mimo přednášky (obecné znalosti); princip $\Delta U_{EB}$: [Micropower_circuits_lecture_1.2.pdf, s. 29](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*
+
 Zrcadlo M3, M4 vnutí oběma větvím stejný proud. T2 má $N$krát větší plochu.
 
 1. $U_{BE1} = U_{BE2}+IR$
@@ -139,6 +159,8 @@ $$
 \boxed{I = \frac{U_T\ln N}{R}}
 $$
 
+*Mimo přednášky (obecné znalosti)*
+
 Proud je úměrný absolutní teplotě a **nezávisí na napájení**. Pro $N = 8$ a 10 µA vyjde $R = 5{,}38$ kΩ. I tento obvod má druhý stabilní stav $I = 0$ a potřebuje startovací obvod.
 
 > [!warning] Mimo podklady
@@ -146,6 +168,8 @@ Proud je úměrný absolutní teplotě a **nezávisí na napájení**. Pro $N = 
 > Obdoba jen z MOS tranzistorů (**beta multiplier**), $K$ je poměr W/L:
 
 ![Beta multiplier](magistr/B2M31IASA/img/ref_betamult.svg)
+
+*Mimo přednášky (obecné znalosti)*
 
 - slabá inverze: $I = \dfrac{nU_T\ln K}{R}$ (PTAT),
 - silná inverze: $I = \dfrac{2}{\beta R^2}\left(1-\frac{1}{\sqrt K}\right)^2$ a $g_{m1} = \frac2R\left(1-\frac{1}{\sqrt K}\right)$ závisí jen na $R$ (constant-gm).

@@ -1,10 +1,12 @@
 # 9 Zpětná vazba a stabilita
 
-*Zdroj:* [`Zpetna_vazba_intro_CZ_new.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4) (s. [4–26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)). Fázová bezpečnost je doplněná mimo podklady (označeno).
+*Zdroj:* [`Zpetna_vazba_intro_CZ_new.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4) (s. [4–26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)). Fázová a modulová jistota jsou zakreslené na s. [13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=13), číselné meze jsou doplněné mimo podklady (označeno).
 
 ## Základní vztah
 
 ![Blokové schéma zpětné vazby](magistr/B2M31IASA/img/fb_blok.svg)
+
+*Překresleno podle: [Zpetna_vazba_intro_CZ_new.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)*
 
 Odvození po krocích:
 
@@ -15,6 +17,8 @@ Odvození po krocích:
 $$
 \boxed{K' = \frac{Y}{X} = \frac{K}{1+\beta K}}
 $$
+
+*Zdroj: [Zpetna_vazba_intro_CZ_new.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)*
 
 | Symbol | Význam |
 |---|---|
@@ -29,6 +33,8 @@ $$
 ## Čtyři typy zapojení
 
 ![Čtyři typy zpětné vazby](magistr/B2M31IASA/img/fb_typy.svg)
+
+*Překresleno podle: [Zpetna_vazba_intro_CZ_new.pdf, s. 7–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=7)*
 
 Název má dvě slova. První říká, **co se snímá na výstupu** (napětí: paralelně k zátěži, proud: do série se zátěží). Druhé říká, **jak se signál na vstupu odečítá** (sériově se odečítají napětí, paralelně proudy).
 
@@ -49,6 +55,8 @@ $$
 Z_{in}' = \frac{U_{in}}{I} = \frac{U_\varepsilon(1+\beta K)}{U_\varepsilon/Z_{in}} = Z_{in}(1+\beta K)
 $$
 
+*Zdroj: [Zpetna_vazba_intro_CZ_new.pdf, s. 19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=19)*
+
 **Odvození $Z_{out}'$ (napěťová):** vstup vynulujeme a do výstupu vnutíme $U$. Pak $U_\varepsilon = -\beta U$ a vnitřní zdroj má $-\beta K U$. Proud je $I = \frac{U + \beta K U}{Z_{out}}$, tedy $Z_{out}' = \frac{Z_{out}}{1+\beta K}$.
 
 ## Citlivost, šířka pásma, šum
@@ -61,6 +69,8 @@ $$
 \boxed{\frac{\Delta K'}{K'} = \frac{1}{1+\beta K}\cdot\frac{\Delta K}{K}}
 $$
 
+*Zdroj: [Zpetna_vazba_intro_CZ_new.pdf, s. 15](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=15)*
+
 Vztah platí pro malé změny. Změna $K$ se potlačí $(1+\beta K)$krát, chyba samotného $\beta$ se ale **nepotlačí** (projeví se skoro celá).
 
 **Šířka pásma.** Pro zesilovač s horní mezí $K(s) = \dfrac{K_0}{1+s/\omega_h}$:
@@ -69,6 +79,8 @@ $$
 K' = \frac{\frac{K_0}{1+s/\omega_h}}{1+\frac{\beta K_0}{1+s/\omega_h}} = \frac{K_0}{1+\beta K_0 + s/\omega_h}
 = \frac{K_0}{1+\beta K_0}\cdot\frac{1}{1+\frac{s}{\omega_h(1+\beta K_0)}}
 $$
+
+*Zdroj: [Zpetna_vazba_intro_CZ_new.pdf, s. 26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=26)*
 
 - horní mez vzroste: $\omega_h' = \omega_h(1+\beta K_0)$,
 - dolní mez klesne: $\omega_d' = \omega_d/(1+\beta K_0)$,
@@ -98,9 +110,13 @@ $$
 \beta K(j\omega) = -1 \quad\Leftrightarrow\quad |\beta K| = 1 \ \text{a zároveň}\ \arg \beta K = -180°
 $$
 
+*Zdroj: [Zpetna_vazba_intro_CZ_new.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=12)*
+
 **Nyquistovo kritérium:** má-li otevřená smyčka stabilní póly, je uzavřená smyčka stabilní, když charakteristika $\beta K(j\omega)$ **neobíhá bod −1** (při růstu $\omega$ zůstává bod −1 vlevo).
 
 ![Nyquistova charakteristika pro tři póly](magistr/B2M31IASA/img/fb_nyquist.png)
+
+*Vlastní graf podle: [Zpetna_vazba_intro_CZ_new.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=13)*
 
 Obrázek platí pro tři stejné póly $\beta K = \beta K_0/(1+j\omega/\omega_1)^3$. Mez: každý pól přispěje −60°, tedy $\omega/\omega_1 = \tan 60° = \sqrt3$ a $|1+j\sqrt3|^3 = 8$. Proto je mezní $\beta K_0 = 8$.
 
@@ -109,6 +125,8 @@ Obrázek platí pro tři stejné póly $\beta K = \beta K_0/(1+j\omega/\omega_1)
 > **Fázová bezpečnost** $PM = 180° + \arg\beta K(j\omega_x)$, kde $\omega_x$ je kmitočet, na kterém $|\beta K| = 1$. V Bodeho grafu je to průsečík $|A|$ s přímkou $1/\beta$. Praktické hodnoty: $PM \ge 45°$ přijatelné, 60° bez výrazného překmitu. **Amplitudová bezpečnost** je $-20\log|\beta K|$ na kmitočtu, kde je fáze −180°.
 
 ![Fázová bezpečnost v Bodeho grafu](magistr/B2M31IASA/img/fb_bode.png)
+
+*Vlastní graf; charakteristika se zpětnou vazbou: [Zpetna_vazba_intro_CZ_new.pdf, s. 26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=26)*
 
 OZ s $A_0 = 10^5$, póly 10 Hz a 1 MHz: při $\beta = 1$ vyjde $PM = 52°$, při $\beta = 0{,}1$ je $PM = 84°$. **Nejhorší případ je sledovač** ($\beta = 1$), protože má největší smyčkový přenos. Proto se OZ kompenzují na $\beta = 1$ (dominantní pól).
 

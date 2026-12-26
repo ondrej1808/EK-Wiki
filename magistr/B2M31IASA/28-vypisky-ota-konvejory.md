@@ -15,6 +15,8 @@
 
 ![Symbol a model OTA](magistr/B2M31IASA/img/ota_model.svg)
 
+*Překresleno podle: [IAS-OTA.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)*
+
 Skutečný OTA má na vstupech kapacity $C_i$ (asi 100 fF) a na výstupu $R_o$ a $C_o$ (100 fF až 1 pF) [1, sn. 2–3]. Zesílení naprázdno je $A_0 = g_m/g_o$, obvykle $10^2$–$10^4$ [1, sn. 14].
 
 | Požadavek | Proč |
@@ -45,6 +47,8 @@ $$
 HD_3\approx\frac{K}{16I_{SS}}U_{in}^2
 $$
 
+*Zdroj: [IAS-OTA.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3)*
+
 **Daň za větší rozsah** [2, s. 184]: větší $I_{SS}$ znamená větší příkon. Větší proud nebo menší $W/L$ zároveň zvýší $U_{GS}$, čímž se zmenší rozsah souhlasného napětí a víc se projeví pokles pohyblivosti.
 
 **Příklad:** $I_{SS} = 300$ µA, $K = 1$ mA/V² → $\sqrt{I_{SS}/K} = 0{,}55$ V. Odchylka 1 % je při 0,11 V, THD 1 % při 0,22 V.
@@ -57,6 +61,8 @@ $$
 |g_m(p)| = g_m\left|\frac{1-p\,C_{GD}/g_m}{1+p\,R_s(C_{GS}+C_{GD})}\right|
 $$
 
+*Zdroj: [IAS-OTA.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3)*
+
 - **Pól** dělá odpor zdroje signálu $R_s$ s kapacitami hradla.
 - **Nula** $g_m/C_{GD}$ leží v **pravé** polorovině: signál projde přes $C_{GD}$ přímo na výstup a fáze se dál zpožďuje.
 
@@ -65,6 +71,8 @@ $$
 ## Čtyři cesty k lepší linearitě
 
 ![Degenerace a křížově vázané páry](magistr/B2M31IASA/img/ota_linearizace.svg)
+
+*Překresleno podle: [IAS-OTA.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=4); [IAS-OTA.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=5)*
 
 1. **Degenerace.** Odpor $R$ v každém source přidá místní zpětnou vazbu: $g_m' = \frac{g_m}{1+g_mR}$, rozsah vzroste o $I_{SS}R$ ($I_{SS}$ je celkový proud páru). Obvyklejší je jeden odpor $2R$ mezi sourcy a dva zdroje s polovičním proudem, protože klidový proud pak odporem neteče [1, sn. 22]. Prezentace kreslí v každé větvi $R/2$; pro takové značení vychází ve vztazích $R/2$ místo $R$ (vlastní přepočet).
 2. **Křížově vázané páry.** Dva různé páry se odečtou tak, aby se zrušila třetí harmonická. Zbude $g_m = g_{m1}-g_{m2}$, zaplatíš tedy proudem i šumem [1, sn. 23; 2, s. 192–193].
@@ -83,6 +91,8 @@ $$
 k'_{opt} = K\,\frac{\Theta-\frac{1}{2\sqrt2}\sqrt{K/I_{DC}}}{\Theta-\frac{1}{\sqrt2}\sqrt{K/I_{DC}}}
 $$
 
+*Zdroj: [IAS-OTA.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=5)*
+
 **Příklad** ($K = 1$ mA/V², $I_{DC} = 300$ µA):
 
 | $\Theta$ [V⁻¹] | $k'_{opt}/K$ |
@@ -99,6 +109,8 @@ $$
 I_{D1}+I_{D2} = 2K(U_{CM}-U_T)^2+\frac K2U_{in}^2
 $$
 
+*Vlastní odvození z: [IAS-OTA.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=6) (obr. 7)*
+
 Konstantní člen je $I_{DC}$ a u $U_{in}^2$ vychází přímo potřebné $k' = K/2$. Slabinou je potlačení souhlasného signálu: změna $U_{CM}$ mění klidový proud [2, s. 198].
 
 **Vylepšení s FVF [3]:** Ajayan a Bhat nahradili v páru s adaptivním napájením obyčejný sledovač obráceným sledovačem (flipped voltage follower) v technologii 130 nm. Podle abstraktu tím zlepšili linearitu, zkreslení i odolnost proti rozptylu prahového napětí.
@@ -106,6 +118,8 @@ Konstantní člen je $I_{DC}$ a u $U_{in}^2$ vychází přímo potřebné $k' = 
 ## Proudové konvejory
 
 ![CCII: symbol a model](magistr/B2M31IASA/img/ccii.svg)
+
+*Překresleno podle: [CM_FB-CCII.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)*
 
 | Typ | Kdo a kdy [5, s. 16] | Proud do Y |
 |---|---|---|
@@ -133,6 +147,8 @@ Konstantní člen je $I_{DC}$ a u $U_{in}^2$ vychází přímo potřebné $k' = 
 
 ![Flipped voltage follower](magistr/B2M31IASA/img/fvf.svg)
 
+*Podle: [CM_FB-CCII.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=3) (tranzistory M7–M9); [IAS-OTA.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=6)*
+
 Z grafu na sn. 33 odečteš asi 56 dBΩ pro základní zapojení a 33 dBΩ pro zapojení s FVF, tedy zhruba **600 Ω proti 45 Ω** (odečet, přibližně). Zisk smyčky ale s kmitočtem klesá, proto $|Z_X|$ od několika MHz roste a kolem 100 MHz se výhoda ztratí.
 
 ### Varianty
@@ -148,6 +164,8 @@ Z grafu na sn. 33 odečteš asi 56 dBΩ pro základní zapojení a 33 dBΩ pro z
 ## CDTA a proudový mód
 
 ![CDBA a CDTA](magistr/B2M31IASA/img/cdba_cdta.svg)
+
+*Podle: OTA_CCII.pdf, s. 38 (jen Moodle)*
 
 CDTA má dva proudové vstupy p a n na virtuální zemi. Jejich rozdíl teče ze svorky z do vnější impedance $Z$ a napětí na ní převede OTA zase na proud, $I_x = g_mZ(I_p-I_n)$ [4, kap. 4].
 

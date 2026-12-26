@@ -27,17 +27,25 @@ Platí jen se zápornou zpětnou vazbou a mimo saturaci.
 
 ![Invertující zesilovač](magistr/B2M31IASA/img/op_inv.svg)
 
+*Překresleno podle: [Obvody_OZ_CZ_new.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=9)*
+
 **Invertující:** v uzlu $-$ je 0 V. $I_1 = U_{in}/R_1$ nemůže téct do OZ, teče tedy přes $R_2$: $U_o = 0 - R_2 I_1 = -\frac{R_2}{R_1}U_{in}$.
 
 ![Neinvertující zesilovač](magistr/B2M31IASA/img/op_ninv.svg)
+
+*Překresleno podle: [Obvody_OZ_CZ_new.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=16)*
 
 **Neinvertující:** na $R_1$ je $U_{in}$, proud $U_{in}/R_1$ teče i přes $R_2$: $U_o = U_{in} + \frac{R_2}{R_1}U_{in}$.
 
 ![Rozdílový zesilovač](magistr/B2M31IASA/img/op_diff.svg)
 
+*Překresleno podle: [Obvody_OZ_CZ_new.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=18)*
+
 **Rozdílový (superpozice):** $U_o = -\frac{R_2}{R_1}U_1 + \left(1+\frac{R_2}{R_1}\right)\frac{R_2}{R_1+R_2}U_2 = \frac{R_2}{R_1}(U_2-U_1)$.
 
 ![Převodník napětí na proud](magistr/B2M31IASA/img/op_ui.svg)
+
+*Překresleno podle: [Obvody_OZ_CZ_new.pdf, s. 21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=21)*
 
 **Převodník U→I:** na $R$ je $U_{in}$, zátěží teče $I_o = U_{in}/R$ nezávisle na $Z_L$ (dokud OZ nesaturuje).
 
@@ -45,11 +53,15 @@ Platí jen se zápornou zpětnou vazbou a mimo saturaci.
 
 ![Invertující zesilovač s T-článkem](magistr/B2M31IASA/img/op_tclanek.svg)
 
+*Překresleno podle: [IAS_operacni_site_prezentace_CZ.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=10)*
+
 Nahradí velký zpětnovazební odpor malými. Uzel T-článku má napětí $U_T = -\frac{R_1}{R}U_{in}$. Z KCL v uzlu plyne $U_o = U_T\left(1+\frac{R_3}{R_1}+\frac{R_3}{R_2}\right)$, tedy
 
 $$
 G_I = -\frac{R_1 + R_3 + \frac{R_1R_3}{R_2}}{R}
 $$
+
+*Zdroj: [IAS_operacni_site_prezentace_CZ.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=10)*
 
 **Příklad:** $R = 100$ kΩ, $R_1 = R_3 = 100$ kΩ, $R_2 = 2{,}04$ kΩ → $R_{ekv} \approx 5{,}1$ MΩ, $G \approx -51$. Cena: roste šumový zisk, tedy i offset a šum na výstupu.
 
@@ -60,6 +72,8 @@ Pro lineární síť je napětí na vstupu OZ $u_d = \alpha u_s + \ldots - \beta
 $$
 \boxed{G = \frac{u_o}{u_s} = G_I\,\frac{\beta A}{1+\beta A}},\qquad G_I = \frac{\alpha}{\beta}
 $$
+
+*Zdroj: [IAS_operacni_site_prezentace_CZ.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=16)*
 
 Obecněji (s přímým průchodem $G_0$ při $A\to0$): $G = \dfrac{G_0 + G_I\,\beta A}{1+\beta A}$.
 
@@ -78,6 +92,8 @@ $$
 \varepsilon = \frac{G}{G_I} - 1 = \frac{\beta A}{1+\beta A}-1 = -\frac{1}{1+\beta A} \approx -\frac{1}{\beta A}
 $$
 
+*Zdroj: [IAS_operacni_site_prezentace_CZ.pdf, s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=23)*
+
 Statická chyba: $\varepsilon_0 \approx -1/(\beta A_0)$. **Příklad:** $A_0 = 10^5$, $1/\beta = 10$ → $\varepsilon_0 = -0{,}01$ %.
 
 ### Mezní kmitočet
@@ -89,6 +105,8 @@ G = G_I\frac{\beta A_0\omega_0}{p+\omega_0+\beta A_0\omega_0} \approx \frac{G_I}
 \boxed{f_c = f_0(1+\beta A_0) \approx \beta f_T}
 $$
 
+*Vlastní odvození z: [IAS_operacni_site_prezentace_CZ.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=16); [IAS_operacni_site_prezentace_CZ.pdf, s. 26–27](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=26)*
+
 **Příklad:** $f_T = 1$ MHz, zisk +10 → $f_c = 100$ kHz; zisk −10 ($1/\beta = 11$) → $f_c = 90{,}9$ kHz.
 
 Chyba **amplitudy** pro $f \ll f_c$: $|G|/|G_I| = 1/\sqrt{1+(f/f_c)^2} \approx 1 - \frac12\left(\frac{f}{f_c}\right)^2$, tedy
@@ -97,15 +115,21 @@ $$
 \varepsilon_A(f) \approx -\frac12\left(\frac{f}{f_c}\right)^2
 $$
 
+*Zdroj: [IAS_operacni_site_prezentace_CZ.pdf, s. 30](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=30)*
+
 Pro $f = f_c/10$ je to už −0,5 %. Pokles o 3 dB na $f_c$ je pro přesné obvody příliš optimistický údaj.
 
 ## Aditivní chyba (offset)
 
 ![Náhradní schéma pro offset a klidové proudy](magistr/B2M31IASA/img/op_offset.svg)
 
+*Vlastní schéma podle: [IAS_operacni_site_prezentace_CZ.pdf, s. 19](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=19); [IAS_operacni_site_prezentace_CZ.pdf, s. 22](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=22)*
+
 $$
 U_{o,os} = U_{os}\left(1+\frac{R_2}{R_1}\right) + I_B^- R_2 - I_B^+ R_3\left(1+\frac{R_2}{R_1}\right)
 $$
+
+*Zdroj: [IAS_operacni_site_prezentace_CZ.pdf, s. 19](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=19)*
 
 Odvození superpozicí: $U_{os}$ se zesiluje jako na neinvertujícím vstupu; $I_B^-$ teče jen přes $R_2$ (na $R_1$ je 0 V); $I_B^+$ vytvoří na $R_3$ úbytek, který se zesílí $(1+R_2/R_1)$krát.
 
@@ -115,17 +139,23 @@ $$
 \boxed{R_3 = \frac{R_1R_2}{R_1+R_2} = R_1\parallel R_2}
 $$
 
+*Zdroj: [IAS_operacni_site_prezentace_CZ.pdf, s. 20](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=20)*
+
 Zbude $I_{OS}R_2$. **Příklad:** $R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $U_{os} = 1$ mV, $I_B = 80$ nA, $I_{OS} = 20$ nA: příspěvek $U_{os}$ je 11 mV, $I_B$ bez kompenzace 8 mV, s $R_3 = 9{,}09$ kΩ jen 2 mV.
 
 ## Skutečný integrátor
 
 ![Integrátor](magistr/B2M31IASA/img/op_int.svg)
 
+*Překresleno podle: [Obvody_OZ_CZ_new.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=13)*
+
 Ideálně $G = -1/(p\tau_i)$, $\tau_i = RC$, $f_i = 1/(2\pi RC)$ (kmitočet jednotkového zisku). Se skutečným OZ vzniknou dva póly:
 
 $$
 G(p) \approx -\frac{A_0}{(1+pA_0\tau_i)(1+p/\omega_T)}
 $$
+
+*Vlastní odvození z: [IAS_operacni_site_prezentace_CZ.pdf, s. 29](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=29)*
 
 - pod $f_i/A_0$ je zisk konstantní ($A_0$), obvod už neintegruje,
 - nad $f_T$ přibude druhý pól a fáze se odchýlí od 90°.
@@ -140,6 +170,8 @@ $$
 t_s = \tau_c\ln\frac1\varepsilon = 2{,}303\,\tau_c\log\frac1\varepsilon
 $$
 
+*Zdroj: IAS-operacni_site.pdf, s. 20 (jen Moodle)*
+
 | $\varepsilon$ | 10 % | 1 % | 0,1 % | 0,01 % | 0,001 % |
 |---|---|---|---|---|---|
 | $t_s/\tau_c$ | 2,3 | 4,6 | 6,9 | 9,2 | 11,5 |
@@ -151,7 +183,11 @@ t_x = \frac{U_\infty}{S}-\tau_c,\qquad
 \boxed{t_s = \frac{U_\infty}{S}-\tau_c+\tau_c\ln\frac{S\tau_c}{\varepsilon U_\infty}}
 $$
 
+*Zdroj: IAS-operacni_site.pdf, s. 21–22 (jen Moodle)*
+
 ![Ustálení s omezenou rychlostí přeběhu](magistr/B2M31IASA/img/op_ustaleni.png)
+
+*Vlastní graf k příkladu z IAS-operacni_site.pdf, s. 21–22 (jen Moodle)*
 
 **Příklad (MAA748, G = 10, skok 1 V, ε = 0,01 %, $f_c$ = 700 kHz, S = 6 V/µs):**
 

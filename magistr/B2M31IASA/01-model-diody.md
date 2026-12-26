@@ -2,13 +2,15 @@
 
 > ⭐ = podtržené téma — **nejpravděpodobněji v testu** (vyučující: „některé z nich se v testu objeví“). <del>Přeškrtnuté</del> v testu nebude (šum, přenosová vedení).
 
-<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/Diode6.pdf" target="_blank" rel="noopener">Diode6.pdf</a></small></p>
+<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/Diode6.pdf#page=1" target="_blank" rel="noopener">Diode6.pdf</a></small></p>
 
 ## Shockleyův vztah pro proud přechodem PN, modifikace s emisním činitelem
 
 $$
 i_{1, Shockley}=I_S(e^{\frac{q_{e}v_{AC}}{kT}}-1)
 $$
+
+*Zdroj: [Diode6.pdf, s. 8](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=8)*
 
 $$
 v_t = \frac{kT}{q_e} \approx 25{,}9\ \mathrm{mV}\quad (T = 300\ \mathrm{K})
@@ -18,11 +20,16 @@ $$
 \boxed{i_{1, Shockley}=I_S(e^{\frac{v_{AC}}{nv_t}}-1)}
 $$
 
+*Zdroj: [Diode6.pdf, s. 8–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=8)*
+
 n je emisní koeficient.  $v_{ac}$ je napětí anoda-katoda.
 
 ## ⭐ <u>Linearizace ampérvoltové charakteristiky diody</u> (včetně Zenerova nedestruktivního průrazu, stačí znát obrázek)
 
 ![Linearizace diody se vším všudy](magistr/B2M31IASA/img/linearizace_diody.png)
+
+*Zdroj: [Diode6.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=11)*
+
 *Linearizace diody se vším všudy*
 
 Skutečná charakteristika je na obou koncích exponenciální, takže by iterační (Newtonův) algoritmus simulátoru mohl přetéct. Proto se křivka dělí na úseky (zleva doprava):
@@ -60,9 +67,14 @@ Fyzikálně je způsobena setrvačností nahromaděných nosičů náboje (elekt
 
 $$q_d=\tau_d i_1$$ $\tau_d$ je průletová doba – **průměrná doba, za kterou injektovaný minoritní nosič zrekombinuje**; $i_1$ je proud diodou ze Shockleyho vzorečku.
 
+*Zdroj: [Diode6.pdf, s. 16–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=16)*
+
 **Průletová doba $\tau_d$** (u BJT $\tau_F$) je průměrná doba, kterou injektovaný minoritní nosič „přežije“ v oblasti za přechodem, než zrekombinuje (u BJT: než projde bází do kolektoru). Čím déle tam nosiče vydrží, tím víc se jich při daném proudu nahromadí $\Rightarrow$ $Q_d = \tau_d\, i_1$ je větší $\Rightarrow$ větší difúzní kapacita a pomalejší dioda.
 
 ![Vznik difúzní kapacity: při propustném napětí se za přechodem hromadí minoritní nosiče (náboj Q_d). Kmitá-li napětí, musí se tento náboj dobíjet a vybíjet  kapacita C_d = dQ_d/dv_AC (ve wiki jako animace)](magistr/B2M31IASA/img/difuzni_kapacita.gif)
+
+*Vlastní animace podle: [Diode6.pdf, s. 16–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=16)*
+
 *Vznik difúzní kapacity: při propustném napětí se za přechodem hromadí minoritní nosiče (náboj $Q_d$). Kmitá-li napětí, musí se tento náboj dobíjet a vybíjet $\Rightarrow$ kapacita $C_d = dQ_d/dv_{AC}$ (ve wiki jako animace)*
 
 ## Fyzikální princip bariérové kapacity, matematický vztah, tři parametry modelu (v diferenciálním tvaru, komplikovaný integrální tvar uveden jen pro informaci)
@@ -81,6 +93,8 @@ $$
 c_b = \frac{C_{J0}}{\left(1 - \frac{v_{AC}}{\phi_0}\right)^m}
 $$
 
+*Zdroj: [Diode6.pdf, s. 18–19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=18)*
+
 **Tři parametry modelu:**
 
 - $C_{J0}$ – bariérová kapacita při nulovém napětí,
@@ -94,6 +108,9 @@ $$
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/Diode6.pdf#page=21" target="_blank" rel="noopener">Diode6.pdf, s. 21</a></small></p>
 
 ![Linearizace barierové kapacity](magistr/B2M31IASA/img/barierova_kapacita.png)
+
+*Zdroj: [Diode6.pdf, s. 21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=21)*
+
 *Linearizace barierové kapacity*
 
 Do napětí $F_C\phi_0$ (typicky $F_C = 0{,}5$) platí původní vzorec $c_b = C_{J0}/(1 - v_{AC}/\phi_0)^m$ (modře), od tohoto bodu se nahradí tečnou – přímkou (červeně), aby kapacita při $v_{AC} \to \phi_0$ nerostla do nekonečna.
@@ -128,5 +145,7 @@ Do napětí $F_C\phi_0$ (typicky $F_C = 0{,}5$) platí původní vzorec $c_b = C
 $$
 \overline{i_D^2} = \left(2qI_D + k_f \frac{I_D^{a_f}}{f}\right)\Delta f
 $$
+
+*Zdroj: [Diode6.pdf, s. 28](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=28)*
 
 Tepelný a výstřelový šum jsou **bílé** (nezávisí na kmitočtu), blikavý převládá na nízkých kmitočtech.

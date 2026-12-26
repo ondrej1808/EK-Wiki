@@ -6,6 +6,8 @@ Analogové obvody stojí na **poměrech** (zrcadla, SC, R–2R, translineární 
 
 ![Prokládání a společné těžiště](magistr/B2M31IASA/img/layout_parovani.svg)
 
+*Podle: Layout02.pdf, s. 14, 18 a 20 (jen Moodle)*
+
 | Technika | Co potlačí |
 |---|---|
 | **prsty** (fingers) | rozdělí široký tranzistor, zmenší odpor hradla a kapacitu drainu |
@@ -27,9 +29,15 @@ Analogové obvody stojí na **poměrech** (zrcadla, SC, R–2R, translineární 
 
 ![Layout zrcadel NMOS a PMOS s dummy, vrstvy podle gpdk180](magistr/B2M31IASA/img/cm_layout.svg)
 
+*Podle: [Current_Mirrors_EN.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18); vrstvy gpdk180 a dummy doplněné*
+
 ![Layout zrcadel NPN a PNP s dummy, obecný náčrtek](magistr/B2M31IASA/img/cm_layout_bjt.svg)
 
+*Podle: [Current_Mirrors_EN.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=4); dummy a PNP doplněné*
+
 ![Násobný výstup a poměr 3:2](magistr/B2M31IASA/img/cm_nasobne.svg)
+
+*Překresleno podle: [Current_Mirrors_EN.pdf, s. 19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=19); poměr [Current_Mirrors_EN.pdf, s. 21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=21)*
 
 **Poměr 3:2** se kreslí jako 3 a 2 stejné jednotkové tranzistory, nikdy jako jeden s 1,5násobnou šířkou. U zrcadel se nikdy nepoužívá různé $L$. Ve slabé inverzi zhoršují souběh okrajové parazitní kanály (hump effect): používají se jen paralelní jednotky, případně kruhové tranzistory.
 

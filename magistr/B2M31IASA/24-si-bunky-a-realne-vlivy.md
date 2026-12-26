@@ -1,12 +1,14 @@
 # 24 Obvody se spínanými proudy (SI) a reálné vlivy SC a SI
 
-*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf) (O. Šubrt, 30 s.; novější verze [`ADS-SInew1.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404974) se stejným pořadím stran), [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33) s. [33–48](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33). Zkouškové odpovědi: [otázky 29–31 a 39](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Kvantitativní vztahy pro injekci náboje a kT/C jsou doplněné mimo podklady (označeno).
+*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=1) (O. Šubrt, 30 s.; novější verze [`ADS-SInew1.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404974) se stejným pořadím stran), [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33) s. [33–48](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33). Zkouškové odpovědi: [otázky 29–31 a 39](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Kvantitativní vztahy pro injekci náboje a kT/C jsou doplněné mimo podklady (označeno).
 
 ## Princip SI
 
 Signál je **proud**. Pamatuje si ho napětí na parazitní kapacitě hradla $C_{gs}$ paměťového tranzistoru. Nepotřebuje lineární kondenzátory ani operační zesilovač, stačí běžná **digitální CMOS** technologie.
 
 ![Paměťové buňky SI](magistr/B2M31IASA/img/si_bunka.svg)
+
+*Podle: [scsi.pdf, s. 33](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33) (2. generace); [scsi.pdf, s. 38](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=38) (se zrcadlem)*
 
 **1. generace** (vzorkované zrcadlo): při φ₁ $M_2$ kopíruje, po rozpojení spínače drží $C_{gs}$ napětí. Chyba: nesouběh $M_1$, $M_2$.
 
@@ -19,7 +21,11 @@ $$
 i_o[n] = -i_{in}\left[n-\tfrac12\right]\quad\Rightarrow\quad H(z) = -z^{-1/2}
 $$
 
+*Zdroj: [scsi.pdf, s. 34](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=34)*
+
 ![Časový diagram paměťové buňky](magistr/B2M31IASA/img/si_bunka_cas.svg)
+
+*Překresleno podle: [scsi.pdf, s. 33](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33); průběhy [scsi.pdf, s. 39](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=39)*
 
 Nesouběh se neuplatní (jeden tranzistor). Dvě buňky za sebou dají zpoždění $z^{-1}$, se zpětnou vazbou vznikne integrátor $i_o(n) = i_o(n-1)+\alpha\,i_1(n-1)$, kde α je poměr W/L výstupního zrcadla; derivátor má $-\alpha(1-z^{-1})$.
 
@@ -43,6 +49,8 @@ Nesouběh se neuplatní (jeden tranzistor). Dvě buňky za sebou dají zpožděn
 
 ![Buňka S³I](magistr/B2M31IASA/img/s3i.svg)
 
+*Překresleno podle: [IAS-SIcells.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=12)*
+
 1. $\varphi_{1a}$: hrubá paměť N převezme vstupní proud. GGA drží uzel A na $U_{ref}$, takže P pracuje jako zdroj stálého proudu a vstupní odpor je malý.
 2. Při rozpojení hradla N vznikne injekcí náboje chyba $i_{err}$.
 3. $\varphi_{1b}$: jemná paměť P je zapojená jako dioda a zapamatuje si $i_{err}$.
@@ -62,6 +70,8 @@ Zůstane chyba druhého řádu: chyba 1 % se teoreticky zmenší na 0,01 %.
 ## Injekce náboje a průnik hodin
 
 ![Injekce náboje při vypnutí spínače](magistr/B2M31IASA/img/injekce_naboje.svg)
+
+*Vlastní schéma; jev popisuje: [IAS-SIcells.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6)*
 
 > [!warning] Mimo podklady
 >
@@ -105,6 +115,8 @@ $$
 C\ge\frac{12\,kT\,2^{2n}}{U_{FSR}^2}
 $$
 
+*Vlastní odvození, mimo přednášky*
+
 12 bitů, 1 V → 0,83 pF. **Každý další bit vyžaduje 4× větší kapacitu**, tedy asi 4× větší příkon.
 
 ## Další reálné vlivy v SC
@@ -129,5 +141,7 @@ $$
 ## Cyklický A/D převodník v SI (s. 17–25)
 
 ![Schéma a časový diagram](magistr/B2M31IASA/img/si_adc.svg)
+
+*Zjednodušeno podle: [IAS-SIcells.pdf, s. 19](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=19)*
 
 Čtyři fáze na bit: 1. proud → N1, 2. tentýž proud → N2, 3. součet $2i$ → PN1, 4. porovnání $2i-I_{ref}$ a uložení bitu. Násobení dvěma tak nezávisí na poměru kapacit. Výpočet příkladu viz [kapitola 19](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F19-ad-da-prevodniky.md).

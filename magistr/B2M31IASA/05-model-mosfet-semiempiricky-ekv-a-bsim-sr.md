@@ -2,13 +2,16 @@
 
 > ⭐ = podtržené téma — **nejpravděpodobněji v testu** (vyučující: „některé z nich se v testu objeví“). <del>Přeškrtnuté</del> v testu nebude (šum, přenosová vedení).
 
-<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf" target="_blank" rel="noopener">MOSFET6.pdf</a></small></p>
+<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=1" target="_blank" rel="noopener">MOSFET6.pdf</a></small></p>
 
 ## ⭐ Technologická struktura MOSFET (<u>příčný řez MOSFET</u> s vyznačenými geometrickými parametry) a technologické parametry modelu MOSFET
 
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=4" target="_blank" rel="noopener">MOSFET6.pdf, s. 4</a></small></p>
 
 ![Příčný řez MOSFET s geometrickými parametry](magistr/B2M31IASA/img/mosfet_rez.png)
+
+*Zdroj: [MOSFET6.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=4)*
+
 *Příčný řez MOSFET s geometrickými parametry*
 
 | Druh | Parametr | Význam |
@@ -30,6 +33,9 @@
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=3" target="_blank" rel="noopener">MOSFET6.pdf, s. 2–3</a></small></p>
 
 ![Model tranzistoru MOSFET a jeho základní parametry](magistr/B2M31IASA/img/mosfet_model.png)
+
+*Zdroj: [MOSFET6.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=2)*
+
 *Model tranzistoru MOSFET a jeho základní parametry*
 
 ## Dvojznačnost zadávání parametrů modelu MOSFET (dvojí) – jen princip, není třeba znát matematické vztahy (vědět jen, v čem může být problém při zadávání)
@@ -43,6 +49,9 @@
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=7" target="_blank" rel="noopener">MOSFET6.pdf, s. 7–8</a></small></p>
 
 ![Závislost prahového napětí na v_DS](magistr/B2M31IASA/img/mosfet_vt_vds.png)
+
+*Zdroj: [MOSFET6.pdf, s. 8](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=8)*
+
 *Závislost prahového napětí na $v_{\mathrm{DS}}$*
 
 - Prahové napětí **klesá s rostoucím $v_{\mathrm{DS}}$** (člen $-\sigma v_{\mathrm{DS}}$) – u krátkého kanálu drain snižuje potenciálovou bariéru (DIBL).
@@ -53,6 +62,9 @@
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=9" target="_blank" rel="noopener">MOSFET6.pdf, s. 9</a></small></p>
 
 ![Převodní charakteristika MOSFET s podprahovým režimem](magistr/B2M31IASA/img/mosfet_podprah.png)
+
+*Zdroj: [MOSFET6.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=9)*
+
 *Převodní charakteristika MOSFET s podprahovým režimem*
 
 *Poznámka ke slidu:* slovo „lineární“ je na slidu přeškrtnuté – transkonduktance nad $V_{\mathrm{on}}$ se považuje za **neexponenciální** (v nejjednodušším případě **kvadratickou**), ne lineární.
@@ -66,6 +78,9 @@
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=10" target="_blank" rel="noopener">MOSFET6.pdf, s. 10–11</a></small></p>
 
 ![Výstupní charakteristiky MOSFET](magistr/B2M31IASA/img/mosfet_vystupni.png)
+
+*Zdroj: [MOSFET6.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=11)*
+
 *Výstupní charakteristiky MOSFET*
 
 - **Lineární odporová oblast** (malé $v_{\mathrm{DS}}$): tranzistor se chová jako odpor řízený $v_{\mathrm{GS}}$.
@@ -84,6 +99,9 @@
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=12" target="_blank" rel="noopener">MOSFET6.pdf, s. 12</a></small></p>
 
 ![Bariérové kapacity MOSFET – dno a boční stěny](magistr/B2M31IASA/img/mosfet_bar_kap.png)
+
+*Zdroj: [MOSFET6.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=12)*
+
 *Bariérové kapacity MOSFET – dno a boční stěny*
 
 - Přechod bulk-drain (bulk-source) má **dno** (plocha $A_D$, parametr $C_J$) a **boční stěny** (obvod $P_D$, parametr $C_{JSW}$).
@@ -95,6 +113,9 @@
 <p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/MOSFET6.pdf#page=13" target="_blank" rel="noopener">MOSFET6.pdf, s. 13–14</a></small></p>
 
 ![Meyerův model – kapacity C_GB, C_GS, C_GD (normováno na C_ox)](magistr/B2M31IASA/img/mosfet_meyer.png)
+
+*Zdroj: [MOSFET6.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=14)*
+
 *Meyerův model – kapacity $C_{GB}$, $C_{GS}$, $C_{GD}$ (normováno na $C_{\mathrm{ox}}$)*
 
 - Gate se chová jako deskový kondenzátor $C_{\mathrm{ox}} = \frac{\varepsilon_{\mathrm{ox}}}{t_{\mathrm{ox}}} L_e W$, kapacity jsou ale vysoce nelineární v závislosti na $v_{\mathrm{GS}}$.
@@ -130,6 +151,9 @@ Novější BSIM (BSIM6, BSIM-CMG) už také přecházejí na nábojový přístu
 > **Odpověď:** Pinch-off napětí $V_P$ v EKV **není napětí mezi drainem a sourcem**, ale **potenciál kanálu** (vůči substrátu), při kterém se **hustota inverzního náboje vyrovná hustotě náboje ochuzené oblasti** (obrázek níže). Vyjadřuje, jak moc gate „otevřel“ kanál: $V_P \approx (V_G - V_{T0})/n$. Porovnáním $V_S$ a $V_D$ s $V_P$ model určí režim tranzistoru a díky tomu zůstává **symetrický** vůči source a drainu.
 
 ![Pinch-off napětí v EKV (schematicky, vlastní kresba): a) náboje podél kanálu – v bodě V_P se vyrovnají, b) V_P roste s napětím gatu se sklonem 1/n](magistr/B2M31IASA/img/pinchoff.png)
+
+*Vlastní graf podle: [EKVvsBSIMoverview26.pdf, s. 4–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=4)*
+
 *Pinch-off napětí v EKV (schematicky, vlastní kresba): a) náboje podél kanálu – v bodě $V_P$ se vyrovnají, b) $V_P$ roste s napětím gatu se sklonem $1/n$*
 
 - **Režimy:** $V_S < V_P$ $\Rightarrow$ kanál je u source otevřený, teče dopředný proud $I_F$; $V_D < V_P$ $\Rightarrow$ otevřený i u drainu (teče i $I_R$). Když $V_D$ stoupne nad $V_P$, kanál se u drainu zaškrtí, $I_R$ je zanedbatelný $\Rightarrow$ **saturace**, $V_{D,\mathrm{sat}} = V_P - V_S$.
@@ -151,6 +175,8 @@ Novější BSIM (BSIM6, BSIM-CMG) už také přecházejí na nábojový přístu
 $$
 i_f = \left[\ln\left(1 + e^{\frac{V_P - V_S}{2 U_T}}\right)\right]^2 ,
 $$
+
+*Zdroj: [EKVvsBSIMoverview26.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7)*
 
 která přechází **automaticky** do **exponenciální** závislosti ve slabé inverzi a do **kvadratické** v silné inverzi – **bez nespojitostí v transkonduktanci**, což je důležité pro analogový návrh.
 
