@@ -343,80 +343,80 @@
             { type: 'note', label: '⭐ Oficiální otázky, 2. část: 21–41', src: MG_IASA + '27b-otazky-2-cast-zkousky.md' },
             { type: 'audio', label: '🎧 Audio – BJT vs. MOSFET (saturace, Earlyho jev)', src: MG_IASA + 'audio/bjt-vs-mosfet-saturace.m4a' },
             { type: 'video', label: '🎬 Video – Zrádné slovo saturace u tranzistorů (BJT vs. MOSFET)', src: MG_IASA + 'video/bjt-vs-mosfet-saturace.mp4' },
-            { type: 'note', label: '1 – Model diody',                     src: MG_IASA + '01-model-diody.md' },
-            { type: 'note', label: '2 – Model bipolárního tranzistoru',   src: MG_IASA + '02-model-bipolarniho-tranzistoru.md' },
-            { type: 'note', label: '3 – Model JFET',                      src: MG_IASA + '03-model-jfet.md' },
-            { type: 'note', label: '4 – Model MESFET',                    src: MG_IASA + '04-model-mesfet.md' },
-            { type: 'note', label: '5 – Model MOSFET (EKV a BSIM)',       src: MG_IASA + '05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md' },
-            { type: 'note', label: '6 – Přesnost modelů',                 src: MG_IASA + '06-presnost-modelu-prakticke-charakterizace.md' },
-            { type: 'note', label: '7 – Modely přenosových vedení (nezkouší se)', src: MG_IASA + '07-modely-prenosovych-vedeni.md' },
-            { type: 'note', label: '8 – ⭐ Zkouška: model transimpedančního zesilovače', src: MG_IASA + '08-zkouska-model-transimpedancniho-zesilovace.md' },
-            { type: 'note', label: '9 – Zpětná vazba a stabilita', src: MG_IASA + '09-zpetna-vazba-a-stabilita.md' },
-            { type: 'note', label: '10 – Reálný operační zesilovač', src: MG_IASA + '10-operacni-zesilovac-realne-parametry.md' },
-            { type: 'note', label: '11 – Operační sítě', src: MG_IASA + '11-operacni-site.md' },
-            { type: 'note', label: '12 – Proudový mód', src: MG_IASA + '12-proudovy-mod.md' },
-            { type: 'note', label: '13 – Proudová zrcadla', src: MG_IASA + '13-proudova-zrcadla.md' },
-            { type: 'note', label: '14 – Translineární princip', src: MG_IASA + '14-translinearni-princip.md' },
-            { type: 'note', label: '15 – ⭐ CFA/TIA: odvození a srovnání', src: MG_IASA + '15-cfa-tia-odvozeni-a-srovnani.md' },
-            { type: 'note', label: '16 – Přidružená transformace', src: MG_IASA + '16-pridruzena-transformace.md' },
-            { type: 'note', label: '17 – OTA a gm-C filtry', src: MG_IASA + '17-ota-a-gm-c.md' },
-            { type: 'note', label: '18 – Konvejory, CDBA, CDTA, COA', src: MG_IASA + '18-proudove-konvejory-cdba-cdta-coa.md' },
-            { type: 'note', label: '19 – Převodníky A/D a D/A', src: MG_IASA + '19-ad-da-prevodniky.md' },
-            { type: 'note', label: '20 – Mikropříkon a reference', src: MG_IASA + '20-mikroprikonove-obvody-a-reference.md' },
-            { type: 'note', label: '21 – Nábojové pumpy', src: MG_IASA + '21-nabojove-pumpy.md' },
-            { type: 'note', label: '22 – Delta, ΣΔ, třída D', src: MG_IASA + '22-delta-sigma-delta-trida-d.md' },
-            { type: 'note', label: '23 – SC obvody a LTC1060', src: MG_IASA + '23-sc-obvody.md' },
-            { type: 'note', label: '24 – SI buňky a reálné vlivy', src: MG_IASA + '24-si-bunky-a-realne-vlivy.md' },
-            { type: 'note', label: '25 – Layout a párování', src: MG_IASA + '25-layout-parovani.md' },
-            { type: 'note', label: '28 – Výpisky: OTA a konvejory (podle prezentace)', src: MG_IASA + '28-vypisky-ota-konvejory.md' },
+            { type: 'note', label: '1 – Model diody',                     src: MG_IASA + '01-model-diody.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '2 – Model bipolárního tranzistoru',   src: MG_IASA + '02-model-bipolarniho-tranzistoru.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '3 – Model JFET',                      src: MG_IASA + '03-model-jfet.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '4 – Model MESFET',                    src: MG_IASA + '04-model-mesfet.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '5 – Model MOSFET (EKV a BSIM)',       src: MG_IASA + '05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '6 – Přesnost modelů',                 src: MG_IASA + '06-presnost-modelu-prakticke-charakterizace.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '7 – Modely přenosových vedení (nezkouší se)', src: MG_IASA + '07-modely-prenosovych-vedeni.md', dir: 'Poznámky/Modely prvků' },
+            { type: 'note', label: '8 – ⭐ Zkouška: model transimpedančního zesilovače', src: MG_IASA + '08-zkouska-model-transimpedancniho-zesilovace.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '9 – Zpětná vazba a stabilita', src: MG_IASA + '09-zpetna-vazba-a-stabilita.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '10 – Reálný operační zesilovač', src: MG_IASA + '10-operacni-zesilovac-realne-parametry.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '11 – Operační sítě', src: MG_IASA + '11-operacni-site.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '12 – Proudový mód', src: MG_IASA + '12-proudovy-mod.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '13 – Proudová zrcadla', src: MG_IASA + '13-proudova-zrcadla.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '14 – Translineární princip', src: MG_IASA + '14-translinearni-princip.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '15 – ⭐ CFA/TIA: odvození a srovnání', src: MG_IASA + '15-cfa-tia-odvozeni-a-srovnani.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '16 – Přidružená transformace', src: MG_IASA + '16-pridruzena-transformace.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '17 – OTA a gm-C filtry', src: MG_IASA + '17-ota-a-gm-c.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '18 – Konvejory, CDBA, CDTA, COA', src: MG_IASA + '18-proudove-konvejory-cdba-cdta-coa.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '19 – Převodníky A/D a D/A', src: MG_IASA + '19-ad-da-prevodniky.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '20 – Mikropříkon a reference', src: MG_IASA + '20-mikroprikonove-obvody-a-reference.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '21 – Nábojové pumpy', src: MG_IASA + '21-nabojove-pumpy.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '22 – Delta, ΣΔ, třída D', src: MG_IASA + '22-delta-sigma-delta-trida-d.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '23 – SC obvody a LTC1060', src: MG_IASA + '23-sc-obvody.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '24 – SI buňky a reálné vlivy', src: MG_IASA + '24-si-bunky-a-realne-vlivy.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '25 – Layout a párování', src: MG_IASA + '25-layout-parovani.md', dir: 'Poznámky/Obvody' },
+            { type: 'note', label: '28 – Výpisky: OTA a konvejory (podle prezentace)', src: MG_IASA + '28-vypisky-ota-konvejory.md', dir: 'Poznámky/Obvody' },
             { type: 'note', label: '26 – Cvičné otázky s řešením (AI)', src: MG_IASA + '26-cvicne-otazky.md' },
             { type: 'cards', label: 'Kartičky ⭐ (podtržené otázky)',      src: 'set=json/magistr-iasa.json&subject=IASA' },
             { type: 'cards', label: 'Kartičky – obvody a 41 otázek (118)', src: 'set=json/magistr-iasa-obvody.json&subject=IASA' },
             { type: 'pdf',  label: 'Témata 2026 – modely (zadání)',       src: MG_IASA + 'pdf/Temata2026modely.pdf' },
             { type: 'pdf',  label: 'Semestrální test – celé PDF',         src: MG_IASA + 'pdf/IASA_sem_test.pdf' },
             { type: 'pdf',  label: 'Studentský materiál 2 – Pavel (sem. test v1)', src: MG_IASA + 'pdf/PAVEL_IASAsemTest_v1.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Dioda',                  src: MG_IASA + 'pdf/Diode6.pdf' },
-            { type: 'pdf',  label: 'Prezentace – BJT',                    src: MG_IASA + 'pdf/BJT6.pdf' },
-            { type: 'pdf',  label: 'Prezentace – JFET',                   src: MG_IASA + 'pdf/JFET6.pdf' },
-            { type: 'pdf',  label: 'Prezentace – MESFET',                 src: MG_IASA + 'pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf' },
-            { type: 'pdf',  label: 'Prezentace – MOSFET',                 src: MG_IASA + 'pdf/MOSFET6.pdf' },
-            { type: 'pdf',  label: 'Kapitola 4 – MOSFET (kniha)',         src: MG_IASA + 'pdf/Kapitola4.MOSFET.pdf' },
-            { type: 'pdf',  label: 'EKV vs. BSIM (IASA)',                 src: MG_IASA + 'pdf/EKVvsBSIMiasa26.pdf' },
-            { type: 'pdf',  label: 'EKV vs. BSIM (přehled)',              src: MG_IASA + 'pdf/EKVvsBSIMoverview26.pdf' },
-            { type: 'pdf',  label: 'EKV v2.6',                            src: MG_IASA + 'pdf/ekv_v262.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Přenosová vedení',       src: MG_IASA + 'pdf/TransmissionLine6.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Optimalizace a parametry modelů (EN)', src: MG_IASA + 'pdf/optimizationIASAen26.p4.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Úvod do analogové techniky', src: MG_IASA + 'pdf/IAS_uvod_analog_CZ.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Dioda',                  src: MG_IASA + 'pdf/Diode6.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Prezentace – BJT',                    src: MG_IASA + 'pdf/BJT6.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Prezentace – JFET',                   src: MG_IASA + 'pdf/JFET6.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Prezentace – MESFET',                 src: MG_IASA + 'pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Prezentace – MOSFET',                 src: MG_IASA + 'pdf/MOSFET6.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Kapitola 4 – MOSFET (kniha)',         src: MG_IASA + 'pdf/Kapitola4.MOSFET.pdf', dir: 'Materiály/Texty' },
+            { type: 'pdf',  label: 'EKV vs. BSIM (IASA)',                 src: MG_IASA + 'pdf/EKVvsBSIMiasa26.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'EKV vs. BSIM (přehled)',              src: MG_IASA + 'pdf/EKVvsBSIMoverview26.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'EKV v2.6',                            src: MG_IASA + 'pdf/ekv_v262.pdf', dir: 'Materiály/Texty' },
+            { type: 'pdf',  label: 'Prezentace – Přenosová vedení',       src: MG_IASA + 'pdf/TransmissionLine6.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Prezentace – Optimalizace a parametry modelů (EN)', src: MG_IASA + 'pdf/optimizationIASAen26.p4.pdf', dir: 'Přednášky/Modely prvků' },
+            { type: 'pdf',  label: 'Prezentace – Úvod do analogové techniky', src: MG_IASA + 'pdf/IAS_uvod_analog_CZ.pdf', dir: 'Přednášky/Operační zesilovače a zpětná vazba' },
             { type: 'pdf',  label: 'Text – Současná analogová technika', src: MG_IASA + 'pdf/IAS-P1_uvod.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Zpětná vazba', src: MG_IASA + 'pdf/Zpetna_vazba_intro_CZ_new.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Obvody s OZ', src: MG_IASA + 'pdf/Obvody_OZ_CZ_new.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Zpětná vazba', src: MG_IASA + 'pdf/Zpetna_vazba_intro_CZ_new.pdf', dir: 'Přednášky/Operační zesilovače a zpětná vazba' },
+            { type: 'pdf',  label: 'Prezentace – Obvody s OZ', src: MG_IASA + 'pdf/Obvody_OZ_CZ_new.pdf', dir: 'Přednášky/Operační zesilovače a zpětná vazba' },
             { type: 'pdf',  label: 'Text – Operační zesilovače', src: MG_IASA + 'pdf/IAS-P1-OA_1b.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Operační sítě', src: MG_IASA + 'pdf/IAS_operacni_site_prezentace_CZ.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Operační sítě (EN)', src: MG_IASA + 'pdf/Operational_Circuits_Networks_EN.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Operační sítě', src: MG_IASA + 'pdf/IAS_operacni_site_prezentace_CZ.pdf', dir: 'Přednášky/Operační zesilovače a zpětná vazba' },
+            { type: 'pdf',  label: 'Prezentace – Operační sítě (EN)', src: MG_IASA + 'pdf/Operational_Circuits_Networks_EN.pdf', dir: 'Přednášky/Operační zesilovače a zpětná vazba' },
             { type: 'pdf',  label: 'Text – Obvody v proudovém módu', src: MG_IASA + 'pdf/IAS-P2_CM.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Proudová zrcadla (EN)', src: MG_IASA + 'pdf/Current_Mirrors_EN.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Proudová zrcadla (EN)', src: MG_IASA + 'pdf/Current_Mirrors_EN.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
             { type: 'pdf',  label: 'Text – Proudová zrcadla', src: MG_IASA + 'pdf/IAS-P2_CM_FB-PZ1.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Translineární obvody (EN)', src: MG_IASA + 'pdf/TranslinearCircuits_EN.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Translineární obvody (EN)', src: MG_IASA + 'pdf/TranslinearCircuits_EN.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
             { type: 'pdf',  label: 'Text – Translineární obvody', src: MG_IASA + 'pdf/IAS-P2_CM_FB-TLNB1.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Transimpedanční zesilovače CFOA/TIA', src: MG_IASA + 'pdf/TIA_ADS_1.0_present_cz.pdf' },
-            { type: 'pdf',  label: 'Prezentace – CFOA/TIA (EN)', src: MG_IASA + 'pdf/TIA_ADS_1.0_present_en.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Transimpedanční zesilovače CFOA/TIA', src: MG_IASA + 'pdf/TIA_ADS_1.0_present_cz.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
+            { type: 'pdf',  label: 'Prezentace – CFOA/TIA (EN)', src: MG_IASA + 'pdf/TIA_ADS_1.0_present_en.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
             { type: 'pdf',  label: 'Text – OZ s proudovou zpětnou vazbou', src: MG_IASA + 'pdf/IAS-P2_TIA_ADS.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Přidružená transformace', src: MG_IASA + 'pdf/Pridruzena_Transformace.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Přidružená transformace (EN)', src: MG_IASA + 'pdf/Adjoint_Transformation.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Přidružená transformace', src: MG_IASA + 'pdf/Pridruzena_Transformace.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
+            { type: 'pdf',  label: 'Prezentace – Přidružená transformace (EN)', src: MG_IASA + 'pdf/Adjoint_Transformation.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
             { type: 'pdf',  label: 'Text – Transkonduktanční zesilovač OTA', src: MG_IASA + 'pdf/IAS-OTA.pdf' },
             { type: 'pdf',  label: 'Text – Proudové konvejory', src: MG_IASA + 'pdf/CM_FB-CCII.pdf' },
             { type: 'pdf',  label: 'Text – Aktivní prvky', src: MG_IASA + 'pdf/Aktivni_prvky_v2.pdf' },
             { type: 'pdf',  label: 'Text – Operační režimy MOS', src: MG_IASA + 'pdf/MOSoperation.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Mikropříkonové obvody', src: MG_IASA + 'pdf/Micropower_circuits_lecture_1.2.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Mikropříkonové obvody', src: MG_IASA + 'pdf/Micropower_circuits_lecture_1.2.pdf', dir: 'Přednášky/Proudový mód a mikropříkon' },
             { type: 'pdf',  label: 'Text – Návrh OTA (EKV kalkulátor)', src: MG_IASA + 'pdf/NavrhOTA.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Nábojové pumpy (Charge Pump Designer)', src: MG_IASA + 'pdf/CPpresent_short.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Nábojové pumpy (Charge Pump Designer)', src: MG_IASA + 'pdf/CPpresent_short.pdf', dir: 'Přednášky/Spínané obvody a převodníky' },
             { type: 'pdf',  label: 'Text – Úvod k diskrétně pracujícím soustavám', src: MG_IASA + 'pdf/IAS_disAn_1.pdf' },
             { type: 'pdf',  label: 'Text – Transformace p–z', src: MG_IASA + 'pdf/IAS_Transf_p-z.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Diskrétní obvody, transformace s–z (EN)', src: MG_IASA + 'pdf/s-z.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Obvody SC a SI (EN)', src: MG_IASA + 'pdf/scsi.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Spínané proudy (SI)', src: MG_IASA + 'pdf/IAS-SIcells.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Architektury A/D převodníků (EN)', src: MG_IASA + 'pdf/ADCvPNGv5_school.pdf' },
-            { type: 'pdf',  label: 'Prezentace – Měření parametrů A/D převodníků', src: MG_IASA + 'pdf/ADCextraction_present_cz_rev2.pdf' },
+            { type: 'pdf',  label: 'Prezentace – Diskrétní obvody, transformace s–z (EN)', src: MG_IASA + 'pdf/s-z.pdf', dir: 'Přednášky/Spínané obvody a převodníky' },
+            { type: 'pdf',  label: 'Prezentace – Obvody SC a SI (EN)', src: MG_IASA + 'pdf/scsi.pdf', dir: 'Přednášky/Spínané obvody a převodníky' },
+            { type: 'pdf',  label: 'Prezentace – Spínané proudy (SI)', src: MG_IASA + 'pdf/IAS-SIcells.pdf', dir: 'Přednášky/Spínané obvody a převodníky' },
+            { type: 'pdf',  label: 'Prezentace – Architektury A/D převodníků (EN)', src: MG_IASA + 'pdf/ADCvPNGv5_school.pdf', dir: 'Přednášky/Spínané obvody a převodníky' },
+            { type: 'pdf',  label: 'Prezentace – Měření parametrů A/D převodníků', src: MG_IASA + 'pdf/ADCextraction_present_cz_rev2.pdf', dir: 'Přednášky/Spínané obvody a převodníky' },
             { type: 'pdf',  label: 'Text – Převodníky ΣΔ', src: MG_IASA + 'pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf' },
             { type: 'pdf',  label: 'Zadání semestrálních prací', src: MG_IASA + 'pdf/SemPrac_IAS.pdf' },
             { type: 'note', label: '© Autorská práva a použití materiálů', src: MG_IASA + 'autorska-prava.md' },
@@ -442,7 +442,7 @@
             { type: 'note', label: '14 – Typy ASIC a technologie', src: MG_NAIO + '14-asic-a-technologie.md' },
             { type: 'note', label: '15 – Assertions (PSL)', src: MG_NAIO + '15-assertions.md' },
             { type: 'note', label: '11 – Cvičný test s řešením (AI)', src: MG_NAIO + '11-cvicny-test.md' },
-            { type: 'note', label: '12 – Ústní otázky (AI)', src: MG_NAIO + '12-ustni-otazky.md' },
+            { type: 'note', label: '12 – Ústní otázky (AI)', src: MG_NAIO + '12-ustni-otazky.md', dir: '⭐ Ke zkoušce' },
             { type: 'pdf',  label: 'Přednáška 1 – Úvod, opakování', src: MG_NAIO + 'pdf/P01-uvod-opakovani.pdf' },
             { type: 'pdf',  label: 'Přednáška 2 – Postup návrhu, ASIC', src: MG_NAIO + 'pdf/P02-postup-navrhu.pdf' },
             { type: 'pdf',  label: 'Přednáška 3 – Proudová zrcadla, zesilovací stupně', src: MG_NAIO + 'pdf/P03-proudova-zrcadla.pdf' },
@@ -509,13 +509,13 @@
         {
           code: 'B2M34EPL', title: 'Elektronika pevných látek',
           resources: [
-            { type: 'note',  label: 'Otázky 1–50 (ověřené)',  src: MG_EPL + 'otazky.md' },
-            { type: 'note',  label: 'Otázky 51–87 (z přednášek)', src: MG_EPL + 'otazky-51-87.md' },
+            { type: 'note',  label: 'Otázky 1–50 (ověřené)',  src: MG_EPL + 'otazky.md', dir: '⭐ Ke zkoušce' },
+            { type: 'note',  label: 'Otázky 51–87 (z přednášek)', src: MG_EPL + 'otazky-51-87.md', dir: '⭐ Ke zkoušce' },
             { type: 'cards', label: 'Kartičky – semestrální test (1–50)', src: 'set=json/magistr-epl.json&subject=EPL' },
             { type: 'cards', label: 'Kartičky – kompletní (1–87)',        src: 'set=json/magistr-epl-komplet.json&subject=EPL' },
-            { type: 'note',  label: 'Applety, hystereze, literatura', src: MG_EPL + 'applety.md' },
+            { type: 'note',  label: 'Applety, hystereze, literatura', src: MG_EPL + 'applety.md', dir: 'Materiály' },
             { type: 'pdf',   label: '⭐ Vypracované otázky 1–87 (PDF)', src: MG_EPL + 'pdf/EPL-otazky-1-87.pdf' },
-            { type: 'pdf',   label: 'Zadání – seznam testových otázek 1–87', src: MG_EPL + 'pdf/otazky-zadani-1-87.pdf' },
+            { type: 'pdf',   label: 'Zadání – seznam testových otázek 1–87', src: MG_EPL + 'pdf/otazky-zadani-1-87.pdf', dir: '⭐ Ke zkoušce' },
             { type: 'pdf',   label: 'Přednáška 1 – Krystaly', src: MG_EPL + 'pdf/P01-krystaly.pdf' },
             { type: 'pdf',   label: 'Přednáška 2a – Vodík, kvantová jáma', src: MG_EPL + 'pdf/P02a-vodik-kvantova-jama.pdf' },
             { type: 'pdf',   label: 'Přednáška 2b – Vazby', src: MG_EPL + 'pdf/P02b-vazby.pdf' },
@@ -855,10 +855,6 @@
     return p.split('/').map(encodeURIComponent).join('/');
   }
 
-  function matches(s) {
-    return !filterText || s.toLowerCase().includes(filterText);
-  }
-
   /* resource type → display tag */
   const TYPE_TAG = {
     note: { label: MAGISTR ? 'MD' : 'SZZ', cls: 'tag-note' },
@@ -1120,6 +1116,7 @@
   }
 
   async function renderResourceInto(targets, label, src, type) {
+    targets.docBody.dataset.src = src;
     targets.docTitle.textContent = label;
     targets.docMeta.textContent  = src;
     if (type === 'pdf' || type === 'sim' || type === 'audio' || type === 'video') {
@@ -1197,6 +1194,7 @@
       targets.docBody.innerHTML = '';
       targets.docBody.appendChild(attachDocSearch(rendered));
       targets.docBody.appendChild(rendered);
+      skocNaCast(targets.docBody);
 
       // KaTeX fallback for any math that slipped through
       if (window.renderMathInElement) {
@@ -1279,83 +1277,368 @@
   function makeKey(code, src) { return `${code}|${src}`; }
 
   /* ═══════════════════════════════════════════════════════
-   *  Sidebar
+   *  Sidebar – strom: předmět → složky → soubor → kapitoly/otázky
+   *  Složky jsou jen v menu, soubory na disku zůstávají na místě.
    * ═══════════════════════════════════════════════════════ */
 
+  /** Pořadí hlavních složek; nejdůležitější je první a je zpočátku rozbalená. */
+  const SLOZKY = ['⭐ Ke zkoušce', 'Poznámky', 'Otázky a shrnutí', 'Přednášky', 'Cvičení', 'Procvičování', 'Simulace', 'Materiály'];
+  const IKONA_SLOZKY = '<svg class="tree-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5a1 1 0 0 1 1-1h3.6l1.5 1.7h5.9a1 1 0 0 1 1 1v7.3a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>';
+  const castiSouboru = new Map();   // src → kapitoly (strom), nebo Promise při načítání
+  let cekaCast = null;              // {src, i}: nadpis, na který se má po vykreslení skočit
+  let aktivniCast = '';             // id naposledy otevřené kapitoly ve stromu
+  let castiNacteny = false;         // kapitoly všech poznámek jsou načtené kvůli hledání
+
+  /** Určí složku zdroje v menu: ručně pole `dir`, jinak podle typu a popisku.
+   *  @param {{type:string, label:string, dir?:string}} r  zdroj
+   *  @returns {string} cesta složky, úrovně oddělené lomítkem */
+  function slozkaZdroje(r) {
+    if (r.dir) return r.dir;
+    const l = r.label;
+    if (r.type === 'cards') return 'Procvičování';
+    if (r.type === 'sim') return 'Simulace';
+    if (r.type === 'sum') return 'Otázky a shrnutí';
+    if (r.type === 'audio' || r.type === 'video') return 'Materiály/Audio a video';
+    if (!MAGISTR) return r.type === 'pdf' ? 'Materiály' : 'Poznámky';
+    if (l.startsWith('⭐')) return '⭐ Ke zkoušce';
+    if (/^(Přednáška|Prezentace) /.test(l)) return 'Přednášky';
+    if (/^(Cvičení \d|Lab \d|Doplňky ze cvičení)/.test(l)) return 'Cvičení';
+    if (/Cvičn|test|^Otázky|příklady/.test(l)) return 'Procvičování';
+    if (/^Text /.test(l)) return 'Materiály/Texty';
+    if (/^Doplněk /.test(l)) return 'Materiály/Doplňky';
+    if (l.startsWith('©')) return 'Materiály';
+    return r.type === 'note' ? 'Poznámky' : 'Materiály';
+  }
+
+  /** Převede text na podobu pro hledání (malá písmena bez diakritiky).
+   *  @param {string} s  text
+   *  @returns {string} normalizovaný text */
+  function norm(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  /** Vytáhne z markdownu nadpisy 1. až 3. úrovně jako strom. Používá stejné předzpracování
+   *  jako renderMarkdown, takže pořadí odpovídá nadpisům ve vykresleném dokumentu.
+   *  @param {string} raw  text souboru
+   *  @returns {{i:number, d:number, html:string, text:string, deti:Array}[]} kapitoly */
+  function kapitoly(raw) {
+    const { text, blocks } = extractMath(preprocessObsidian(raw));
+    const nadpisy = marked.lexer(text).filter(t => t.type === 'heading');
+    const koren = { d: 0, deti: [] };
+    const cesta = [koren];
+    nadpisy.forEach((t, i) => {
+      if (t.depth > 3 || (i === 0 && t.depth === 1)) return;   // hlavní nadpis = název souboru
+      const uzel = {
+        i, d: t.depth, deti: [],
+        html: restoreMath(marked.parseInline(t.text), blocks).replace(/<\/?a\b[^>]*>/g, ''),
+        text: t.text.replace(/\x00M(\d+)\x00/g, (_, n) => blocks[+n].math).replace(/[*`$\\{}]/g, ''),
+      };
+      while (cesta[cesta.length - 1].d >= t.depth) cesta.pop();
+      cesta[cesta.length - 1].deti.push(uzel);
+      cesta.push(uzel);
+    });
+    return koren.deti;
+  }
+
+  /** Načte kapitoly souboru do `castiSouboru` (jednou).
+   *  @param {string} src  cesta k .md
+   *  @returns {Promise<void>} nic; při chybě uloží prázdný seznam a soubor nepůjde rozbalit */
+  function nactiCasti(src) {
+    if (!castiSouboru.has(src)) {
+      castiSouboru.set(src, (async () => {
+        try {
+          const res = await fetch(encodePath(src), { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const raw = await res.text();
+          if (!window.katex) await waitFor(() => window.katex, 5000);
+          castiSouboru.set(src, kapitoly(raw));
+        } catch (e) { castiSouboru.set(src, []); }
+      })());
+    }
+    return Promise.resolve(castiSouboru.get(src)).then(() => {});
+  }
+
+  /** Načte kapitoly všech poznámek, aby je našlo hledání (jen magistr, šest souborů najednou).
+   *  @returns {Promise<void>} nic; po načtení překreslí strom */
+  async function nactiVsechnyCasti() {
+    if (castiNacteny || !MAGISTR) return;
+    castiNacteny = true;
+    const fronta = SECTIONS.flatMap(s => s.subjects).flatMap(s => s.resources).filter(r => r.type === 'note').map(r => r.src);
+    const pracuj = async () => { while (fronta.length) await nactiCasti(fronta.shift()); };
+    await Promise.all([1, 2, 3, 4, 5, 6].map(pracuj));
+    if (filterText) renderSidebar();
+  }
+
+  /** Je uzel stromu rozbalený?
+   *  @param {string} id  id uzlu
+   *  @param {boolean} [vychozi=false]  stav, dokud ho uživatel nezmění
+   *  @returns {boolean} */
+  function jeOtevreno(id, vychozi = false) {
+    return groupOpen[id] === undefined ? vychozi : groupOpen[id];
+  }
+
+  /** Uloží rozbalení uzlu a překreslí strom.
+   *  @param {string} id  id uzlu
+   *  @param {boolean} otevrit  nový stav
+   *  @returns {void} */
+  function nastavOtevreni(id, otevrit) {
+    groupOpen[id] = otevrit;
+    ulozOtevreni();
+    renderSidebar();
+  }
+
+  /** Uloží rozbalení stromu do prohlížeče.  @returns {void} */
+  function ulozOtevreni() {
+    try { localStorage.setItem(lsKey('wiki_group_open'), JSON.stringify(groupOpen)); } catch (e) { /* bez úložiště */ }
+  }
+
+  /** Sestaví strom předmětu z jeho zdrojů.
+   *  @param {{code:string, title:string, resources:Array}} subj  předmět
+   *  @returns {Object} uzel {id, druh, label, hledej, deti, …}; jediná složka se vynechá */
+  function stromPredmetu(subj) {
+    const koren = { id: subj.code, druh: 'predmet', label: subj.title, kod: subj.code, hledej: norm(subj.title + ' ' + subj.code), deti: [] };
+    for (const r of subj.resources) {
+      let uzel = koren, id = subj.code;
+      for (const cast of slozkaZdroje(r).split('/')) {
+        id += '/' + cast;
+        let s = uzel.deti.find(d => d.id === id);
+        if (!s) {
+          s = { id, druh: 'slozka', label: cast, hledej: norm(cast), deti: [], vychozi: cast === SLOZKY[0] || (!MAGISTR && cast !== 'Materiály') };
+          uzel.deti.push(s);
+        }
+        uzel = s;
+      }
+      const key = makeKey(subj.code, r.src);
+      uzel.deti.push({ id: key, druh: 'soubor', label: r.label, hledej: norm(r.label), r, deti: castiUzly(key, r) });
+    }
+    const poradi = u => { const i = SLOZKY.indexOf(u.label); return i < 0 ? SLOZKY.length : i; };
+    koren.deti.sort((a, b) => poradi(a) - poradi(b));
+    // podsložky před volné soubory, jako ve správci souborů
+    koren.deti.forEach(s => s.deti.sort((a, b) => (b.druh === 'slozka') - (a.druh === 'slozka')));
+    if (koren.deti.length === 1) koren.deti = koren.deti[0].deti;
+    return koren;
+  }
+
+  /** Uzly kapitol jednoho souboru.
+   *  @param {string} key  klíč souboru
+   *  @param {{src:string, type:string}} r  zdroj
+   *  @returns {Object[]|null} uzly; null = kapitoly ještě nejsou načtené (soubor jde rozbalit) */
+  function castiUzly(key, r) {
+    if (r.type !== 'note' && r.type !== 'sum') return [];
+    const casti = castiSouboru.get(r.src);
+    if (!Array.isArray(casti)) return null;
+    const uzel = c => ({ id: `${key}#${c.i}`, druh: 'cast', html: c.html, label: c.text, hledej: norm(c.text), r, key, i: c.i, deti: c.deti.map(uzel) });
+    return casti.map(uzel);
+  }
+
+  /** Vyfiltruje strom podle hledání; shoda ukáže uzel, jeho nadřazené i vnořené uzly.
+   *  @param {Object} u  uzel
+   *  @param {string} hledat  normalizovaný dotaz
+   *  @returns {Object|null} kopie uzlu s `nucene` = rozbalit kvůli shodě uvnitř; null = bez shody */
+  function filtruj(u, hledat) {
+    const uvnitr = (u.deti || []).map(d => filtruj(d, hledat)).filter(Boolean);
+    if (uvnitr.length) return { ...u, deti: u.hledej.includes(hledat) ? u.deti : uvnitr, nucene: true };
+    return u.hledej.includes(hledat) ? u : null;
+  }
+
+  /** Vykreslí uzel stromu i s rozbalenými potomky.
+   *  @param {Object} u  uzel ze stromPredmetu
+   *  @returns {HTMLElement} prvek větve */
+  function vetev(u) {
+    const lzeRozbalit = u.deti === null || u.deti.length > 0;
+    const otevreno = lzeRozbalit && (u.nucene || jeOtevreno(u.id, u.vychozi));
+    const el = document.createElement('div');
+    el.className = `tree-node tree-${u.druh}`;
+    const radek = document.createElement('div');
+    radek.className = 'tree-row';
+    const prepni = () => {
+      if (u.deti === null && !otevreno) nactiCasti(u.r.src).then(renderSidebar);
+      nastavOtevreni(u.id, !otevreno);
+    };
+
+    if (u.druh === 'predmet' || u.druh === 'slozka') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tree-folder';
+      btn.dataset.id = u.id;
+      btn.setAttribute('aria-expanded', String(otevreno));
+      btn.innerHTML = '<span class="arr">▶</span>' +
+        (u.druh === 'predmet' ? `<span class="subj-code">${esc(u.kod.length > 5 ? u.kod.slice(5) : u.kod)}</span>` : IKONA_SLOZKY) +
+        `<span class="tree-label">${esc(u.label)}</span>` +
+        (u.druh === 'slozka' ? `<span class="tree-count">${u.deti.length}</span>` : '');
+      btn.addEventListener('click', prepni);
+      radek.appendChild(btn);
+    } else {
+      const sipka = document.createElement('button');
+      sipka.type = 'button';
+      sipka.className = 'tree-chev';
+      sipka.innerHTML = '<span class="arr">▶</span>';
+      sipka.setAttribute('aria-expanded', String(otevreno));
+      sipka.setAttribute('aria-label', (otevreno ? 'Sbalit: ' : 'Rozbalit kapitoly: ') + u.label);
+      if (lzeRozbalit) sipka.addEventListener('click', prepni);
+      else sipka.style.visibility = 'hidden';
+      radek.appendChild(sipka);
+      if (u.druh === 'soubor') radek.appendChild(makeResourceBtn(u.id, u.r));
+      else {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'topic-btn cast-btn' + (u.id === aktivniCast ? ' active' : '');
+        btn.dataset.id = u.id;
+        btn.title = u.label;
+        btn.innerHTML = `<span class="res-label">${u.html}</span>`;
+        btn.addEventListener('click', () => otevriCast(u));
+        radek.appendChild(btn);
+      }
+    }
+    el.appendChild(radek);
+
+    if (otevreno) {
+      const deti = document.createElement('div');
+      deti.className = 'tree-children';
+      if (u.deti) u.deti.forEach(d => deti.appendChild(vetev(d)));
+      else {
+        deti.textContent = 'Načítám kapitoly…';
+        deti.classList.add('tree-wait');
+        nactiCasti(u.r.src).then(renderSidebar);   // rozbalené už z minula
+      }
+      el.appendChild(deti);
+    }
+    return el;
+  }
+
+  /** Překreslí celý strom v levém panelu; zachová posun i fokus.  @returns {void} */
   function renderSidebar() {
+    const posun = els.topicList.scrollTop;
+    const fokus = els.topicList.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+    const hledat = norm(filterText);
     els.topicList.innerHTML = '';
 
     /* Shared reference (jen SZZ) */
     if (!MAGISTR) {
-    const hexKey = makeKey('GLOBAL', HEX_COMPOST.src);
-    const hexBtn = makeResourceBtn(hexKey, HEX_COMPOST, 'GLOBAL');
-    const hexRow = document.createElement('div');
-    hexRow.style.cssText = 'padding:0 0 8px 0';
-    hexRow.appendChild(hexBtn);
-    els.topicList.appendChild(hexRow);
+      const hexRow = document.createElement('div');
+      hexRow.style.cssText = 'padding:0 0 8px 0';
+      hexRow.appendChild(makeResourceBtn(makeKey('GLOBAL', HEX_COMPOST.src), HEX_COMPOST));
+      els.topicList.appendChild(hexRow);
     }
 
     for (const sec of SECTIONS) {
-      /* Section separator */
-      const secHdr = document.createElement('div');
-      secHdr.className = 'section-hdr';
-      secHdr.textContent = sec.section;
-      secHdr.style.pointerEvents = 'none';
-      els.topicList.appendChild(secHdr);
-
-      for (const subj of sec.subjects) {
-        const visibleRes = visibleResources(subj.resources).filter(r =>
-          matches(r.label) || matches(subj.title) || matches(subj.code)
-        );
-        if (visibleRes.length === 0) continue;
-
-        const isOpen = groupOpen[subj.code] === true;
-        const groupDiv = document.createElement('div');
-        groupDiv.className = 'subject-group';
-
-        const hdr = document.createElement('button');
-        hdr.type = 'button';
-        hdr.className = 'subject-hdr' + (isOpen ? ' open' : '');
-        hdr.innerHTML =
-          `<span class="subj-code">${esc(subj.code.slice(5))}</span>` +
-          `<span class="subj-title">${esc(subj.title)}</span>` +
-          `<span class="arr">▶</span>`;
-        hdr.addEventListener('click', () => {
-          groupOpen[subj.code] = !isOpen;
-          try { localStorage.setItem(lsKey('wiki_group_open'), JSON.stringify(groupOpen)); } catch (e) { /* bez úložiště */ }
-          renderSidebar();
-        });
-
-        const notesDiv = document.createElement('div');
-        notesDiv.className = 'subject-notes' + (isOpen ? ' open' : '');
-
-        for (const r of visibleRes) {
-          const key = makeKey(subj.code, r.src);
-          notesDiv.appendChild(makeResourceBtn(key, r, subj.code));
-        }
-
-        groupDiv.appendChild(hdr);
-        groupDiv.appendChild(notesDiv);
-        els.topicList.appendChild(groupDiv);
+      const predmety = sec.subjects.map(stromPredmetu).map(p => hledat ? filtruj(p, hledat) : p).filter(Boolean);
+      if (!predmety.length) continue;
+      if (SECTIONS.length > 1) {
+        const secHdr = document.createElement('div');
+        secHdr.className = 'section-hdr';
+        secHdr.textContent = sec.section;
+        els.topicList.appendChild(secHdr);
       }
+      predmety.forEach(p => els.topicList.appendChild(vetev(p)));
+    }
+    if (hledat && !els.topicList.querySelector('.tree-node')) {
+      const nic = document.createElement('p');
+      nic.className = 'tree-wait';
+      nic.textContent = 'Nic takového tu není.';
+      els.topicList.appendChild(nic);
+    }
+    els.topicList.scrollTop = posun;
+    if (fokus) {
+      const b = [...els.topicList.querySelectorAll('[data-id]')].find(x => x.dataset.id === fokus);
+      if (b) b.focus({ preventScroll: true });
     }
   }
 
-  /** Filter resources for the sidebar. All types (note/pdf/sum/cards/sim)
-   *  are now browsable — summaries ('sum') were previously hidden. */
-  function visibleResources(resources) {
-    return resources;
+  /** Rozbalí složky nad otevřeným souborem a posune na něj strom.
+   *  @param {string} key  klíč souboru
+   *  @returns {void} */
+  function odkryjVeStromu(key) {
+    const [code, src] = [key.slice(0, key.indexOf('|')), key.slice(key.indexOf('|') + 1)];
+    const subj = SECTIONS.flatMap(s => s.subjects).find(s => s.code === code);
+    const r = subj && subj.resources.find(x => x.src === src);
+    if (!r) return;
+    let id = code;
+    groupOpen[id] = true;
+    for (const cast of slozkaZdroje(r).split('/')) { id += '/' + cast; groupOpen[id] = true; }
+    ulozOtevreni();
+    renderSidebar();
+    const b = els.topicList.querySelector('.topic-btn.active');
+    if (b) b.scrollIntoView({ block: 'center' });
   }
 
-  function makeResourceBtn(key, r, code) {
+  /** Sbalí celý strom.  @returns {void} */
+  function sbalVse() {
+    for (const id of Object.keys(groupOpen)) delete groupOpen[id];
+    for (const s of SECTIONS.flatMap(x => x.subjects)) groupOpen[s.code] = false;
+    ulozOtevreni();
+    renderSidebar();
+    els.topicList.scrollTop = 0;
+  }
+
+  /** Otevře soubor a posune ho na kapitolu nebo otázku.
+   *  @param {Object} u  uzel kapitoly (key, r, i)
+   *  @returns {Promise<void>} nic */
+  async function otevriCast(u) {
+    cekaCast = { src: u.r.src, i: u.i };
+    aktivniCast = u.id;
+    await openKey(u.key, u.r);
+    renderSidebar();
+    const panel = mcMode ? els.mcGrid.children[activePaneIdx] : null;
+    skocNaCast(panel ? panel.querySelector('.mc-pane-body') : els.docBody);
+  }
+
+  /** Posune vykreslený dokument na čekající nadpis. Při změně výšky textu
+   *  pozici opravuje; po 5 s přestane, nebo jakmile uživatel sám začne posouvat.
+   *  @param {HTMLElement} telo  obsah dokumentu
+   *  @returns {void} nic; když dokument ještě není hotový, zavolá ho renderResourceInto */
+  function skocNaCast(telo) {
+    if (!telo || !cekaCast || telo.dataset.src !== cekaCast.src) return;
+    const obsah = telo.querySelector('.doc-search + div');
+    const nadpis = obsah && [...obsah.children].filter(e => /^H[1-6]$/.test(e.tagName))[cekaCast.i];
+    if (!nadpis) return;
+    cekaCast = null;
+    // Obrázky a písma vzorců se donačítají a mění výšku textu nad nadpisem.
+    const hlidac = new ResizeObserver(() => nadpis.scrollIntoView({ block: 'start' }));
+    const stop = new AbortController();
+    const konec = () => { hlidac.disconnect(); stop.abort(); };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, konec, { signal: stop.signal, passive: true }));
+    setTimeout(konec, 5000);
+    hlidac.observe(obsah);   // první zavolání přijde hned a skočí na nadpis
+  }
+
+  /** Šipky ve stromu jako ve VS Code: ↑↓ pohyb, → rozbalit, ← sbalit nebo o úroveň výš.
+   *  @param {KeyboardEvent} e  stisk klávesy
+   *  @returns {void} */
+  function klavesyStromu(e) {
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const btn = e.target.closest('[data-id]');
+    if (!btn) return;
+    e.preventDefault();
+    const vse = [...els.topicList.querySelectorAll('[data-id]')];
+    const uzel = btn.closest('.tree-node');
+    const prepinac = uzel && uzel.querySelector('[aria-expanded]:not([style*="hidden"])');
+    const otevreno = prepinac && prepinac.getAttribute('aria-expanded') === 'true';
+    if (e.key === 'ArrowRight' && prepinac && !otevreno) { prepinac.click(); return; }
+    if (e.key === 'ArrowLeft') {
+      if (otevreno) { prepinac.click(); return; }
+      const nad = uzel && uzel.parentElement.closest('.tree-node');
+      if (nad) nad.querySelector('[data-id]').focus();
+      return;
+    }
+    const dalsi = vse[vse.indexOf(btn) + (e.key === 'ArrowUp' ? -1 : 1)];
+    if (dalsi) dalsi.focus();
+  }
+
+  /** Tlačítko souboru ve stromu; jde přetáhnout do panelu.
+   *  @param {string} key  klíč zdroje (kód|cesta)
+   *  @param {{label:string, src:string, type:string}} r  zdroj
+   *  @returns {HTMLButtonElement} tlačítko */
+  function makeResourceBtn(key, r) {
     const tag = TYPE_TAG[r.type] || TYPE_TAG.sum;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'topic-btn' + (key === activeKey ? ' active' : '');
+    btn.dataset.id = key;
     btn.innerHTML =
       `<span class="res-tag ${tag.cls}">${tag.label}</span>` +
       `<span class="res-label">${esc(r.label)}</span>`;
-    btn.addEventListener('click', () => openKey(key, r));
+    btn.addEventListener('click', () => { aktivniCast = ''; openKey(key, r); });
 
     /* Drag into a multi-content pane */
     btn.draggable = true;
@@ -1766,7 +2049,8 @@
       if (r) {
         const open = mcMode && Object.values(multiState.tabs).some(t => t.key === fromHash);
         if (!open) await openKey(fromHash, r);
-        else { activeKey = fromHash; renderSidebar(); }
+        else activeKey = fromHash;
+        odkryjVeStromu(fromHash);
         return;
       }
     }
@@ -1786,15 +2070,19 @@
 
   /* ── Events ── */
   els.topicFilter.addEventListener('input', () => {
-    filterText = els.topicFilter.value.trim().toLowerCase();
+    filterText = els.topicFilter.value.trim();
+    if (filterText.length > 1) void nactiVsechnyCasti();
     renderSidebar();
   });
+  els.topicList.addEventListener('keydown', klavesyStromu);
+  document.getElementById('treeCollapseBtn').addEventListener('click', sbalVse);
+  document.getElementById('treeRevealBtn').addEventListener('click', () => { if (activeKey) odkryjVeStromu(activeKey); });
 
   window.addEventListener('hashchange', () => {
     const key = getKeyFromHash();
     if (!key || key === activeKey) return;
     const r = resolveKey(key);
-    if (r) openKey(key, r);
+    if (r) { openKey(key, r); odkryjVeStromu(key); }
   });
 
   /* ── Mobile drawer ── */
