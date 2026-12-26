@@ -1,6 +1,6 @@
 # 6 – Kompenzace, stabilita a kompletní návrh OZ
 
-*Zdroj: přednášky [`05 OpAmp-pro` s. 12–27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=12) a [`06 OpAmp návrh II` s. 2–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=2) (Jakovenko; postup podle Allena a Holberga). Číslování tranzistorů je z přednášky: M1 (−) a M2 (+) pár, M3/M4 PMOS zrcadlo, M5 zdroj páru, M6 PMOS 2. stupně, M7 jeho zátěž, M8 reference.*
+*Zdroj: přednášky [`05 OpAmp-pro` s. 12–27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=12) a [`06 OpAmp návrh II` s. 2–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2) (Jakovenko; postup podle Allena a Holberga). Číslování tranzistorů je z přednášky: M1 (−) a M2 (+) pár, M3/M4 PMOS zrcadlo, M5 zdroj páru, M6 PMOS 2. stupně, M7 jeho zátěž, M8 reference.*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -34,26 +34,28 @@
 
 ## Proč kompenzovat
 
-Přednáška ([05 s. 12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=12)): $L(s)=-A(s)F(s)$, $\dfrac{V_{OUT}}{V_{IN}}=\dfrac{A}{1+AF}$. Stabilní je obvod, u kterého $\lvert L(j\omega_{0^\circ})\rvert<1$, neboli
+Přednáška ([05 s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=12)): $L(s)=-A(s)F(s)$, $\dfrac{V_{OUT}}{V_{IN}}=\dfrac{A}{1+AF}$. Stabilní je obvod, u kterého $\lvert L(j\omega_{0^\circ})\rvert<1$, neboli
 
 $$
 \Phi_M=\arg[-A(j\omega_{0dB})F(j\omega_{0dB})]>0^\circ
 $$
+
+*Zdroj: [05, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13)*
 
 Fáze $-AF$ začíná na **180°** a póly ji snižují; $\Phi_M$ je to, co zbude při zisku 0 dB. Běžný zápis $PM=180^\circ+\angle AF$ říká totéž.
 
 | PM | Chování |
 |---|---|
 | < 0° | osciluje |
-| 45° | minimum podle přednášky; překmit asi 23 % |
-| **60°** | doporučený cíl ([05 s. 14](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=14)); překmit asi 9 % |
+| 45° | minimum podle přednášky ([05, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=14)); překmit asi 23 % |
+| **60°** | doporučený cíl ([05 s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=14)); překmit asi 9 % |
 | ≥ 76° | prakticky bez překmitu |
 
-(Překmity: *mimo podklady*, ideální systém 2. řádu.) Nejhorší případ je **sledovač**, F = 1 ([05 s. 17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=17)).
+(Překmity: *mimo podklady*, ideální systém 2. řádu.) Nejhorší případ je **sledovač**, F = 1 ([05 s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17)).
 
 ## Nekompenzovaný OZ (05 s. 15–16)
 
-**📖 Slidy:** [05, s. 15](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=15)
+**📖 Slidy:** [05, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=15)
 
 | Uzel | Odpor | Kapacita | Pól |
 |---|---|---|---|
@@ -67,9 +69,11 @@ Dva uzly mají velkou impedanci, póly jsou blízko sebe a PM ≈ 0.
 
 ![Malosignálový model dvoustupňového OZ](magistr/B2M34NAIO/img/oz-maly-signal.svg)
 
+*Překresleno podle: [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); $R_Z$ je navíc*
+
 *Na obrázku $R_1,C_1$ = $R_I,C_I$ a $R_2,C_L$ = $R_{II},C_{II}$ z přednášky.*
 
-$C_C$ se Millerovým jevem tváří v uzlu I jako $C_C(1+g_{m6}R_{II})$. První pól klesne, druhý stoupne: **rozštěpení pólů**. Z uzlových rovnic ([05 s. 19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=19)):
+$C_C$ se Millerovým jevem tváří v uzlu I jako $C_C(1+g_{m6}R_{II})$. První pól klesne, druhý stoupne: **rozštěpení pólů**. Z uzlových rovnic ([05 s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)):
 
 $$
 A(s)=\frac{g_{m1}g_{m6}R_IR_{II}\left(1-\frac{sC_C}{g_{m6}}\right)}{1+as+bs^2}
@@ -83,9 +87,11 @@ $$
 b=R_IR_{II}\left[C_IC_{II}+C_C(C_I+C_{II})\right]
 $$
 
+*Zdroj: $A(s)$, $a$, $b$ [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19) (na slidu je v koeficientu $a$ překlep $C_I+C_{II}$ místo $C_I+C_C$)*
+
 Pro vzdálené póly $p_1\approx-1/a$, $p_2\approx-a/b$; platí-li $C_{II}>C_C>C_I$:
 
-| Veličina | Vztah ([05 s. 20–22](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20)) | Poznámka |
+| Veličina | Vztah ([05 s. 20–22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)) | Poznámka |
 |---|---|---|
 | Dominantní pól | $p_1\approx-\dfrac{1}{g_{m6}R_IR_{II}C_C}=-\dfrac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$ | Hz až kHz |
 | Druhý pól | $p_2\approx-\dfrac{g_{m6}}{C_L}$ | výstup |
@@ -103,43 +109,51 @@ $$
 \Phi_M=90^\circ-\arctan\frac{GB}{\lvert p_2\rvert}-\arctan\frac{GB}{z_1}
 $$
 
+*Vlastní rozepsání podmínek z [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26) a [06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10)*
+
 Chci 60° a nulu desetkrát nad GB ($g_{m6}=10g_{m1}$): $\arctan0{,}1=5{,}7^\circ$, na $p_2$ zbývá 24,3°, tedy $\lvert p_2\rvert\ge2{,}2\,GB$:
 
 $$
 \boxed{g_{m6}\ge2{,}2\,g_{m1}\frac{C_L}{C_C}}\qquad\text{a s }g_{m6}=10g_{m1}:\quad\boxed{C_C\ge0{,}22\,C_L}
 $$
 
+*Zdroj: [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)*
+
 Platí jen tehdy, když jsou ostatní póly nad 10 GB.
 
 ## Návrhový postup přednášky (06 s. 4–8)
 
-**📖 Slidy:** [06, s. 4](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=4)
+**📖 Slidy:** [06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)
 
 Vstup: $A_v$, GB, SR, $C_L$, ICMR, rozkmit výstupu, $P_{diss}$, VDD, VSS a parametry $K'$, $V_T$, $\lambda$. $S=W/L$.
 
-1. **L** podle $\lambda$ (stejné pro všechny; delší L = větší zisk).
-2. **$C_C>0{,}22C_L$**.
-3. **$I_5=SR\cdot C_C$** (nebo z doby ustálení $I_5\approx10\frac{V_{DD}+\lvert V_{SS}\rvert}{2T_s}C_C$, beru větší; na slidu s. 5 činitel $C_C$ chybí, bez něj nesedí jednotky).
-4. **$S_3=S_4=\dfrac{I_5}{K_3'\left[V_{DD}-V_{in(max)}-\lvert V_{T03}\rvert_{max}+V_{T1min}\right]^2}$** z max. ICMR.
-5. **Kontrola zrcadlového pólu:** $\dfrac{g_{m3}}{2C_{gs3}}>10\,GB$, $C_{gs3}\approx0{,}67W_3L_3C_{ox}$.
-6. **$g_{m1}=GB\cdot C_C$** (GB v rad/s!), $S_1=S_2=\dfrac{g_{m1}^2}{K_1'I_5}$.
+1. **L** podle $\lambda$ (stejné pro všechny; delší L = větší zisk) ([06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)).
+2. **$C_C>0{,}22C_L$** ([06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)).
+3. **$I_5=SR\cdot C_C$** (nebo z doby ustálení $I_5\approx10\frac{V_{DD}+\lvert V_{SS}\rvert}{2T_s}C_C$, beru větší; na [06, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5) činitel $C_C$ chybí, bez něj nesedí jednotky).
+4. **$S_3=S_4=\dfrac{I_5}{K_3'\left[V_{DD}-V_{in(max)}-\lvert V_{T03}\rvert_{max}+V_{T1min}\right]^2}$** z max. ICMR ([06, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6)).
+5. **Kontrola zrcadlového pólu:** $\dfrac{g_{m3}}{2C_{gs3}}>10\,GB$, $C_{gs3}\approx0{,}67W_3L_3C_{ox}$ ([06, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6)).
+6. **$g_{m1}=GB\cdot C_C$** (GB v rad/s!), $S_1=S_2=\dfrac{g_{m1}^2}{K_1'I_5}$ ([06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)).
 7. **M5** z min. ICMR: $V_{DS5(sat)}=V_{in(min)}-V_{SS}-\sqrt{\frac{I_5}{K_1'S_1}}-V_{T1max}$, má být aspoň 100 mV; $S_5=\dfrac{2I_5}{K_5'V_{DS5(sat)}^2}$.
 8. **M6:** $g_{m6}=\max\left(10g_{m1};\ 2{,}2g_{m1}\frac{C_L}{C_C}\right)$, $g_{m4}=\sqrt{2K_4'S_4\frac{I_5}2}$, $S_6=S_4\dfrac{g_{m6}}{g_{m4}}$ (z $V_{SG4}=V_{SG6}$).
-9. **$I_6=\dfrac{g_{m6}^2}{2K_6'S_6}$**; ověřím i max. výstup: $V_{DS6(sat)}=\sqrt{\frac{2I_6}{K_6'S_6}}$.
-10. **$S_7=\dfrac{I_6}{I_5}S_5$**; ověřím min. výstup.
+9. **$I_6=\dfrac{g_{m6}^2}{2K_6'S_6}$**; ověřím i max. výstup: $V_{DS6(sat)}=\sqrt{\frac{2I_6}{K_6'S_6}}$ ([06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)).
+10. **$S_7=\dfrac{I_6}{I_5}S_5$**; ověřím min. výstup ([06, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)).
 11. **Zisk a výkon:**
 
 $$
 A_v=\frac{2g_{m2}g_{m6}}{I_5(\lambda_2+\lambda_4)\,I_6(\lambda_6+\lambda_7)},\qquad P_{diss}=(I_5+I_6)(V_{DD}+\lvert V_{SS}\rvert)
 $$
 
+*Zdroj: [06, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8) (na slidu je překlep $\lambda_2+\lambda_3$)*
+
 12. **Malý zisk?** Zmenším $I_5$, $I_6$ nebo zvětším $S_2$, $S_6$ a kontroly zopakuji. Nakonec simulace.
 
 ## Příklad z přednášky (06 s. 9–15)
 
-**📖 Slidy:** [06, s. 9](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=9)
+**📖 Slidy:** [06, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)
 
 ![OZ s výslednými rozměry](magistr/B2M34NAIO/img/oz-prednaska.svg)
+
+*Zdroj: [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)*
 
 **Zadání:** $A_v$ > 3000, VDD = 2,5 V, VSS = −2,5 V, GB = 5 MHz, SR > 10 V/µs, $C_L$ = 10 pF, PM = 60°, výstup ±2 V, ICMR −1 až 2 V, $P_{diss}$ ≤ 2 mW, L = 1 µm. $K_N'$ = 110, $K_P'$ = 50 µA/V², $V_T$ = 0,55–0,85 V, $\lambda_N$ = 0,04, $\lambda_P$ = 0,05 V⁻¹.
 
@@ -161,15 +175,17 @@ $$
 | $P_{diss}$ | $5\cdot125$ µW | **0,625 mW** ✓ |
 | M8 | jako M5, $I_{ref}$ = 30 µA | **4,5** |
 
+*Zdroj: zadání [06, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9); $C_C$, $I_5$, $S_3$ [06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10); $g_{m1}$, $S_1$ [06, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11); $S_5$, $g_{m6}$, $S_6$ [06, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12); $I_6$, $P_{diss}$, $S_7$ [06, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=13); výstup dole, $A_v$ [06, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14)*
+
 **Moje kontrola:** GB = 31,4 Mrad/s, $p_2$ = 94 Mrad/s, $z_1$ = 314 Mrad/s → $\Phi_M=90-18{,}4-5{,}7$ = **66°** ✓. Podmínka offsetu: $\frac{S_6}{S_4}=6{,}27$, $\frac{2S_7}{S_5}=6{,}22$ ✓. S větví M8 je odběr 155 µA, tj. 0,775 mW.
 
 ### Chyby na slidech
 
 > [!warning] Ať tě nezmatou
 >
-> - **s. 10:** píše se, že nula má ležet desetkrát *níže* než GB. Musí být **výš** (tak je to i ve vzorcích).
-> - **s. 11:** $p_3$ je uveden 2,81·10⁹ rad/s (448 MHz). S $C_{ox}$ = 0,4 fF/µm² vychází 1,9·10¹⁰ rad/s (asi 3 GHz). Závěr $p_3\gg10\,GB$ platí v obou případech.
-> - **s. 14:** v zápisu zisku je 92,45 µS, výsledek 7697 ale odpovídá správným 94,25 µS.
+> - **[06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10):** píše se, že nula má ležet desetkrát *níže* než GB. Musí být **výš** (tak je to i ve vzorcích).
+> - **[06, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11):** $p_3$ je uveden 2,81·10⁹ rad/s (448 MHz). S $C_{ox}$ = 0,4 fF/µm² vychází 1,9·10¹⁰ rad/s (asi 3 GHz). Závěr $p_3\gg10\,GB$ platí v obou případech.
+> - **[06, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14):** v zápisu zisku je 92,45 µS, výsledek 7697 ale odpovídá správným 94,25 µS.
 > - Závěr „2×W a 2×L zvýší zisk asi 20×“ předpokládá, že $\lambda$ klesne až na 0,01. Při $\lambda\propto1/L$ vyjde jen 4× (*moje poznámka*).
 
 ## Nulovací odpor $R_Z$
@@ -181,6 +197,8 @@ V sérii s $C_C$ posune nulu na
 $$
 z=\frac{1}{C_C\left(\frac{1}{g_{m6}}-R_Z\right)}
 $$
+
+*Mimo přednášky: vlastní odvození z modelu na [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), když je $R_Z$ v sérii s $C_C$*
 
 - $R_Z=1/g_{m6}$ → nula v nekonečnu (zmizí).
 - $R_Z>1/g_{m6}$ → nula vlevo, **přidává fázi**.
@@ -195,6 +213,8 @@ $R_Z$ se dělá MOSFETem v triodové oblasti, který sleduje $g_{m6}$ přes PVT.
 $$
 SR=\frac{I_{TAIL}}{C_C}=\frac{2\cdot2\pi\,GBW}{(g_m/I_D)_1}
 $$
+
+*Vlastní odvození z [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*
 
 Pár ve slabé inverzi má největší $g_m$ na proud, ale **nejhorší SR při daném GBW**. Větší SR při stejném GBW dostanu jen menším $g_m/I_D$ páru (větší proud, větší $C_C$).
 
@@ -235,6 +255,8 @@ Model počítá s $C_1$ = 0,1 pF:
 
 ![Bodeho charakteristika](magistr/B2M34NAIO/img/oz-bode.svg)
 
+*Vlastní výpočet; průběh s kompenzací a bez ní je na [05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)*
+
 | Varianta | $f_T$ | PM |
 |---|---|---|
 | bez $C_C$ | 10,9 MHz | 1° |
@@ -254,6 +276,6 @@ Model počítá s $C_1$ = 0,1 pF:
 
 ## PSRR stručně
 
-*Mimo podklady; přednáška 05 (s. 7) PSRR jen definuje.*
+*Mimo podklady; [05, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=7) PSRR jen definuje.*
 
 U dvoustupňového OZ s PMOS M6 je zdroj M6 na VDD. $C_C$ na vyšších kmitočtech spojí drain a hradlo M6, z tranzistoru je dioda, a zvlnění **VDD prochází na výstup** skoro se ziskem 1 už od nízkých kmitočtů (kolem $p_1$ začíná PSRR⁺ klesat). Pomůže kaskódová kompenzace nebo filtrace napájení.

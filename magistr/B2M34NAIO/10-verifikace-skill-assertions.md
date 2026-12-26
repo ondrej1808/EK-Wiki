@@ -1,6 +1,6 @@
 # 10 – Verifikace, Cadence, SKILL a assertions
 
-*Zdroj: `001_CDN_SKILL_intro-1.pdf` s. 3–19; `008_BGR.pdf` s. 10–35; `009_Layout_CMs_OpAmp.pdf` s. 3–11, 40–54; řešení úkolu SKILL; `HW_09_-_OpAmp_Layout.pdf`; přednáška [`02 Postup návrhu` s. 21–29](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=21). Assertions mají vlastní [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
+*Zdroj: [cvičení 001, s. 3–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C01-skill.pdf&page=3); [cvičení 008, s. 10–35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=10); [cvičení 009, s. 3–11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=3), [cvičení 009, s. 40–54](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=40); řešení úkolu SKILL; `HW_09_-_OpAmp_Layout.pdf`; přednáška [`02 Postup návrhu` s. 21–29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=21). Assertions mají vlastní [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -47,7 +47,7 @@
 | **PEX / LPE** (Parasitic Extraction) | Jaké R a C přidaly spoje? | layout bez chyb LVS | pokles PM a GBW po layoutu |
 | **ERC** | Je elektricky smysluplný? | netlist | plovoucí hradlo nebo jáma |
 
-**Pět geometrických pravidel DRC ([02 s. 23](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=23))**, nauč se je nakreslit:
+**Pět geometrických pravidel DRC ([02 s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23))**, nauč se je nakreslit:
 
 | Pravidlo | Co hlídá |
 |---|---|
@@ -57,19 +57,19 @@
 | **overlap** | překryv dvou vrstev |
 | **extension** | přesah přes hranu, např. poly přes difúzi (jinak zkrat D–S) |
 
-**Nástroje na extrakci ([02 s. 25](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=25)):** Quantus, StarRC.
+**Nástroje na extrakci ([02 s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=25)):** Quantus, StarRC.
 
 **`PSUB_StampErrorMult`:** substrát je jeden uzel, ale dotýká se ho víc různých sítí, protože PTAP nejsou navzájem propojené. Oprava: všechny PTAP spojit kovem (u N-well totéž s NTAP).
 
-**LVS postup ([02 s. 24](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=24)):** rozpoznání součástek z vrstev → určení spojů → netlist z layoutu → porovnání se schématem včetně W/L, odporů a počtu prstů. VDD, VSS a vstupy/výstupy musí mít v layoutu popisky. **DRC clean neznamená LVS clean** a naopak. Dummy a anténní diody musí být i ve schématu, proto vzniká `schematic_be` (backend schéma).
+**LVS postup ([02 s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24)):** rozpoznání součástek z vrstev → určení spojů → netlist z layoutu → porovnání se schématem včetně W/L, odporů a počtu prstů. VDD, VSS a vstupy/výstupy musí mít v layoutu popisky. **DRC clean neznamená LVS clean** a naopak. Dummy a anténní diody musí být i ve schématu, proto vzniká `schematic_be` (backend schéma).
 
 **Po PEX** se opakují simulace. Nejčastěji se zhorší fázová bezpečnost, GBW, offset (nesymetrické odpory) a přeslechy.
 
-**Kontrola po layoutu ([06 s. 29](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=29)):** DRC, LVS, extrakce RC, potom AC a tran: póly, PM, SR nahoru i dolů, ustálení; PVT a statistika. Výsledek se zapíše do **téže tabulky** specifikace před layoutem a po něm.
+**Kontrola po layoutu ([06 s. 29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=29)):** DRC, LVS, extrakce RC, potom AC a tran: póly, PM, SR nahoru i dolů, ustálení; PVT a statistika. Výsledek se zapíše do **téže tabulky** specifikace před layoutem a po něm.
 
 ## Tape-out a testování (02 s. 27–29, 01 s. 48)
 
-**📖 Slidy:** [02, s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=27) · [01, s. 48](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=48)
+**📖 Slidy:** [02, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=27) · [01, s. 48](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=48)
 
 - **Tape-out:** odevzdání GDSII výrobci, následuje výroba masek.
 - **Test na waferu** hroty ještě **před pouzdřením**, aby se nepouzdřily vadné čipy; potom test v pouzdře.
@@ -84,7 +84,9 @@
 4. Floorplan, MODGEN (pole, vzor, dummy), tapy, kontakty hradel.
 5. Routing, DRC, LVS, PEX.
 
-**pCell** = parametrická buňka: layout se generuje z W, L, počtu prstů, volby bodytie a kontaktu hradla.
+*Zdroj: [cvičení 009, s. 3–11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=3); MODGEN [cvičení 009, s. 22–24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=22); DRC [cvičení 009, s. 45–46](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=45)*
+
+**pCell** = parametrická buňka: layout se generuje z W, L, počtu prstů, volby bodytie a kontaktu hradla ([cvičení 009, s. 20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=20)).
 
 ## Simulace a testbench
 
@@ -99,11 +101,11 @@
 
 **Open-loop AC u velkého zisku:** DC zpětnou vazbou přes velké R nebo L udržet pracovní bod, pro AC smyčku rozpojit velkým C.
 
-**PVT skriptem (Ocean):** `foreach` přes corners mění sekci modelu (`modelFile`), `paramAnalysis` rozmítá teplotu, `value(VT("/vbgr") 200u)` odečte ustálenou hodnotu, `peakToPeak` rozptyl. V domácím úkolu bylo pro sweep nutné spustit `paramRun()`, samotné `run()` ho neprovedlo. Proměnné rozlišují velikost písmen (`VDD` není `vdd`).
+**PVT skriptem (Ocean, [cvičení 008, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=26); [cvičení 008, s. 30](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=30)):** `foreach` přes corners mění sekci modelu (`modelFile`), `paramAnalysis` rozmítá teplotu, `value(VT("/vbgr") 200u)` odečte ustálenou hodnotu, `peakToPeak` rozptyl. V domácím úkolu bylo pro sweep nutné spustit `paramRun()`, samotné `run()` ho neprovedlo. Proměnné rozlišují velikost písmen (`VDD` není `vdd`).
 
 ## SKILL základy
 
-SKILL je skriptovací jazyk Cadence odvozený od Lispu. Příkazy se zadávají do **CIW** (Command Interpreter Window) nebo ze souboru `.il`.
+SKILL je skriptovací jazyk Cadence odvozený od Lispu. Příkazy se zadávají do **CIW** (Command Interpreter Window) nebo ze souboru `.il` ([cvičení 001, s. 7–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C01-skill.pdf&page=7)).
 
 | Příkaz | Význam |
 |---|---|
@@ -116,6 +118,8 @@ SKILL je skriptovací jazyk Cadence odvozený od Lispu. Příkazy se zadávají 
 | `hiGetCurrentWindow()` | aktuální okno |
 | `geGetEditCellView()` | právě editovaná buňka |
 
+*Zdroj: [cvičení 001, s. 12–13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C01-skill.pdf&page=12); [cvičení 001, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C01-skill.pdf&page=16); [cvičení 001, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C01-skill.pdf&page=18)*
+
 ```lisp
 ; Vybrane objekty prepne na Metal2 a nastavi aktivni vrstvu
 hiSetBindKey("Layout" "Meta<Key>2"
@@ -124,7 +128,7 @@ hiSetBindKey("Layout" "Meta<Key>2"
 
 > [!important] Chyták z úlohy 1
 >
-> Klávesa Alt se v bindkey jmenuje **Meta**, ne Alt (001 s. 19).
+> Klávesa Alt se v bindkey jmenuje **Meta**, ne Alt ([cvičení 001, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C01-skill.pdf&page=19)).
 
 ```lisp
 ; Secte sirky vybranych tranzistoru (hodnoty CDF jsou retezce, napr. "1.5u")

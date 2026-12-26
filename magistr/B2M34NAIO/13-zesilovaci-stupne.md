@@ -1,6 +1,6 @@
 # 13 – Základní zesilovací stupně CMOS
 
-*Zdroj: přednáška [`03 Proudové zrcadlo` s. 32–43](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=32) (Jakovenko). Značení: $r_{ds}=1/g_{ds}$, $g_s$ = vliv substrátu ($g_{mb}$).*
+*Zdroj: přednáška [`03 Proudové zrcadlo` s. 32–43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=32) (Jakovenko). Značení: $r_{ds}=1/g_{ds}$, $g_s$ = vliv substrátu ($g_{mb}$).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -21,6 +21,8 @@
 
 ![Tři zesilovací stupně](magistr/B2M34NAIO/img/zesilovaci-stupne.svg)
 
+*Zdroj: [03, s. 35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35); [03, s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38); [03, s. 42](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42)*
+
 ## Přehled
 
 | | CS (společný source) | CD (společný drain, sledovač) | CG (společný gate) |
@@ -31,15 +33,19 @@
 | Výstupní odpor | velký, $r_{ds1}\parallel r_{ds2}$ | **malý**, asi $\frac{1}{g_{m1}+g_{s1}}$ | velký |
 | Použití | hlavní zisk, 2. stupeň OZ | napěťový buffer, posun úrovně | zakončení vedení 50 Ω, proudový vstup, kaskoda |
 
+*Zdroj: CS [03, s. 33–36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); CD [03, s. 37–40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37); CG [03, s. 41–43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41)*
+
 ## Společný source a proč aktivní zátěž
 
-Motivace (s. 33): odpor 1 MΩ s proudem 100 µA by potřeboval úbytek $10^6\cdot10^{-4}$ = **100 V**. Tranzistor v saturaci dá velký dynamický odpor $r_{ds2}$ při úbytku jen $V_{DSAT}$.
+Motivace ([03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33)): odpor 1 MΩ s proudem 100 µA by potřeboval úbytek $10^6\cdot10^{-4}$ = **100 V**. Tranzistor v saturaci dá velký dynamický odpor $r_{ds2}$ při úbytku jen $V_{DSAT}$.
 
 **Odvození:** zdroj M1 i M2 je signálově na zemi, hradlo M2 má stálé napětí. Proud $g_{m1}v_{in}$ teče do $r_{ds1}\parallel r_{ds2}$:
 
 $$
 A_V=-g_{m1}(r_{ds1}\parallel r_{ds2})=-\frac{g_{m1}}{g_{ds1}+g_{ds2}}
 $$
+
+*Zdroj: [03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)*
 
 Protože $g_{m1}\propto\sqrt I$ a $r_{ds}\propto1/I$, zisk s proudem **klesá** jako $1/\sqrt I$. Oba tranzistory musí být v saturaci: rozkmit od $V_{DSAT1}$ do $V_{DD}-V_{DSAT2}$.
 
@@ -50,6 +56,8 @@ Protože $g_{m1}\propto\sqrt I$ a $r_{ds}\propto1/I$, zisk s proudem **klesá** 
 $$
 g_{m1}(v_{in}-v_{out})-g_{s1}v_{out}-(g_{ds1}+g_{ds2})v_{out}=0\ \Rightarrow\ A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}
 $$
+
+*Zdroj: [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)*
 
 - $g_{s1}$ je podle přednášky 5–10 % $g_{m1}$ a $g_{ds}$ asi desetina $g_{s1}$. **Hlavní důvod zisku pod 1 je tedy body effect.**
 - Výstup leží stejnosměrně o $V_{GS1}$ níž než vstup.
@@ -64,11 +72,15 @@ $$
 r_{in}=\frac{1+R_L/r_{ds1}}{g_{m1}+g_{s1}+g_{ds1}}\approx\frac{1}{g_{m1}+g_{s1}}\left(1+\frac{R_L}{r_{ds1}}\right)
 $$
 
+*Vlastní vyjádření ze jmenovatele zisku na [03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*
+
 Zisk od zdroje signálu s vodivostí $G_S$, $G_L=1/R_L$:
 
 $$
 A_V=\underbrace{\frac{G_S}{G_S+\dfrac{g_{m1}+g_{s1}+g_{ds1}}{1+g_{ds1}/G_L}}}_{\text{vstupní dělič}}\cdot\frac{g_{m1}+g_{s1}+g_{ds1}}{G_L+g_{ds1}}
 $$
+
+*Zdroj: [03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*
 
 > [!important] Chyták
 >

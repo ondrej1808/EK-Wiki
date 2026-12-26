@@ -1,6 +1,6 @@
 # 2 – Postup návrhu, PVT, corners, Monte Carlo a mismatch
 
-*Zdroj: `002_BGR_intro_ideal.pdf` s. 3 (PVT a rozptyly); `004_Current_mirror.pdf` s. 22 (postup); `008_BGR.pdf` s. 20–35 (corners); `009_Layout_CMs_OpAmp.pdf` s. 26–27, 37 (mismatch). Přednášky: [`02 Postup návrhu` s. 2–34](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=2), [`06` s. 16–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=16), 27.*
+*Zdroj: [cvičení 002, s. 3](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3) (PVT a rozptyly); [cvičení 004, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=22) (postup); [cvičení 008, s. 20–35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=20) (corners); [cvičení 009, s. 26–27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=26), [cvičení 009, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=37) (mismatch). Přednášky: [`02 Postup návrhu` s. 2–34](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=2), [`06` s. 16–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=16), [06, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=27).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -48,9 +48,11 @@
 
 ## Postup návrhu analogového bloku
 
-[Přednáška 02 (s. 6)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=6) má **osm kroků**. Tohle pořadí se nauč:
+[Přednáška 02 (s. 6)](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6) má **osm kroků**. Tohle pořadí se nauč:
 
 ![Postup návrhu](magistr/B2M34NAIO/img/postup-navrhu.svg)
+
+*Zdroj: [02, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6)*
 
 1. **Specifikace:** zisk, GB, PM, SR, ICMR, rozkmit výstupu, zátěž, napájení, spotřeba, plocha.
 2. **Návrh zapojení a simulace:** technologii popisuje **PDK** (modely BSIM, pravidla, pCell). Ruční návrh, potom DC, AC, tran, noise, corners a Monte Carlo.
@@ -65,7 +67,7 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 
 ### Proč je analogový návrh těžší než číslicový (02 s. 2–5)
 
-**📖 Slidy:** [02, s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=2)
+**📖 Slidy:** [02, s. 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=2)
 
 | | Číslicový | Analogový |
 |---|---|---|
@@ -77,7 +79,7 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 
 ### Požadavek → tranzistor (02 s. 7)
 
-**📖 Slidy:** [02, s. 7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=7)
+**📖 Slidy:** [02, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7)
 
 Číslování přednášky, schéma je v [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).
 
@@ -91,7 +93,7 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 | min. výstup | M7 |
 | PM 60° | $C_C\gtrsim0{,}2\,C_L$ |
 
-**Šest kroků na slidech cvičení (gm/ID):** přečíst specifikaci → vykreslit $V_{DSAT}$ a $g_m/I_D$ vs. IC → zvolit $I_D$ → zvolit IC → zvolit L → dopočítat W.
+**Šest kroků na slidech cvičení (gm/ID, [cvičení 004, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=22)):** přečíst specifikaci → vykreslit $V_{DSAT}$ a $g_m/I_D$ vs. IC → zvolit $I_D$ → zvolit IC → zvolit L → dopočítat W.
 
 ### Co se s čím vyměňuje
 
@@ -105,7 +107,7 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 
 ### Co proměnné návrhu dělají s OZ (06 s. 16–17)
 
-**📖 Slidy:** [06, s. 16](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=16)
+**📖 Slidy:** [06, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=16)
 
 | Chci | Udělám |
 |---|---|
@@ -121,7 +123,7 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 
 **P**rocess, **V**oltage, **T**emperature. Obvod musí splnit specifikaci ve všech kombinacích.
 
-| Veličina | Typický rozptyl (002, s. 3) |
+| Veličina | Typický rozptyl ([cvičení 002, s. 3](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3)) |
 |---|---|
 | $\beta$ BJT | ±30 % |
 | $\mu$ MOS / $V_{TH}$ | ±10 % / ±100 mV |
@@ -132,13 +134,15 @@ Volba technologie a architektury patří v tomto členění do kroků 1 a 2.
 >
 > **Absolutní** hodnota prvku na čipu je nepřesná (desítky %), **poměr** dvou shodných prvků vedle sebe je přesný (pod 1 %). Proto analogový návrh stojí na poměrech: zrcadla, $R_1/R_2$ v bandgapu, zpětná vazba.
 
-**Tolerance podle přednášky 02 (s. 5):** polykřemíkový rezistor absolutně ±25 %, shoda 2,5 %·µm; přesný difúzní rezistor ±10 %, shoda 0,5 %·µm. Cvičení uvádí obecně ±20 %; rozdíl je v typu rezistoru, ne v principu.
+**Tolerance podle přednášky ([02, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=5)):** polykřemíkový rezistor absolutně ±25 %, shoda 2,5 %·µm; přesný difúzní rezistor ±10 %, shoda 0,5 %·µm. Cvičení uvádí obecně ±20 %; rozdíl je v typu rezistoru, ne v principu.
 
-**Rozsah corner analýzy v přednášce ([02 s. 9](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=9)):** T −30 až 125 °C, VDD 2,4–4,8 V, zátěžový proud 1–25 µA, tranzistory a navíc tolerance R a C.
+**Rozsah corner analýzy v přednášce ([02 s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9)):** T −30 až 125 °C, VDD 2,4–4,8 V, zátěžový proud 1–25 µA, tranzistory a navíc tolerance R a C.
 
 ## Process corners
 
 ![Corners a Monte Carlo](magistr/B2M34NAIO/img/corners.svg)
+
+*Vlastní obrázek k [02, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9) a [02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10)*
 
 První písmeno = NMOS, druhé = PMOS.
 
@@ -152,9 +156,9 @@ První písmeno = NMOS, druhé = PMOS.
 
 **Nejhorší kombinace:** pro rychlost obvykle SS + nízké VDD + vysoká teplota (klesne pohyblivost); pro svod FF + vysoké VDD + 125 °C. Pro napěťovou rezervu bývá kritická SS + nízké VDD + −40 °C, protože $\lvert V_{TH}\rvert$ s klesající teplotou roste (asi 1 až 2 mV/°C, *mimo podklady*).
 
-**Ukázka ze cvičení 008:** 5 corners × 4 napětí × 20 teplot = 400 simulací jedním Ocean skriptem. Bandgap se mezi corners lišil o méně než 15 µV, protože $V_{BGR}$ určuje $V_{BE}$ a poměr odporů, ne MOSFETy. Pozor: corners MOSFETů neříkají nic o rozptylu BJT a rezistorů ani o mismatchi.
+**Ukázka ze cvičení 008 ([cvičení 008, s. 29–30](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=29); [cvičení 008, s. 33–34](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=33)):** 5 corners × 4 napětí × 20 teplot = 400 simulací jedním Ocean skriptem. Bandgap se mezi corners lišil o méně než 15 µV, protože $V_{BGR}$ určuje $V_{BE}$ a poměr odporů, ne MOSFETy. Pozor: corners MOSFETů neříkají nic o rozptylu BJT a rezistorů ani o mismatchi.
 
-**Ukázka z přednášky 06 (s. 18–19), výsledky OZ přes corners:**
+**Ukázka z přednášky ([06, s. 18–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=18)), výsledky OZ přes corners:**
 
 | Případ | Podmínky | $A_v$ | GB | PM | GM |
 |---|---|---|---|---|---|
@@ -173,7 +177,7 @@ Poučení: každý parametr má **jiný** nejhorší corner a typický výsledek
 | Výsledek | pevné krajní případy | rozdělení: střední hodnota, $\sigma$, výtěžnost |
 | Hodí se na | rychlost, spotřebu, funkčnost | offset, chybu zrcadla, přesnost reference |
 
-Corners **neukážou offset**: oba tranzistory páru se v nich změní stejně.
+Corners **neukážou offset**: oba tranzistory páru se v nich změní stejně. Srovnání vychází z [02, s. 9–10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9), druhy mismatche z [cvičení 009, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27).
 
 **Výtěžnost:** meze ±1σ obsahují 68,3 %, ±2σ 95,4 %, ±3σ 99,7 % kusů.
 
@@ -182,11 +186,13 @@ Corners **neukážou offset**: oba tranzistory páru se v nich změní stejně.
 
 ### Pelgromův zákon
 
-*Přednáška [02 s. 10](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10) a 14, [06 s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=27) a 36–39.*
+*Přednáška [02 s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10) a [02, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14), [06 s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=27) a [06, s. 36–39](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36).*
 
 $$
 \sigma^2(\Delta P)=\frac{A_P^2}{WL}+S_P^2D^2
 $$
+
+*Zdroj: [02, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14); [06, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=27)*
 
 První člen je náhodný (plocha), druhý systematický: $D$ je **vzdálenost** prvků, $S_P$ citlivost na gradient. Proto shodné tranzistory dělám velké **a** blízko sebe. Pro sousední prvky zůstane
 
@@ -194,11 +200,13 @@ $$
 \sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}},\qquad \sigma\!\left(\frac{\Delta\beta}{\beta}\right)=\frac{A_\beta}{\sqrt{WL}}
 $$
 
+*Zdroj: [06, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37); [02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10)*
+
 > [!important] Rozdíl dvojice, nebo jeden tranzistor?
 >
-> $A_{VT}/\sqrt{WL}$ je rozptyl **rozdílu dvojice**. Jednomu tranzistoru přísluší $A_{VT}/\sqrt{2WL}$ ([02 s. 10](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10)).
+> $A_{VT}/\sqrt{WL}$ je rozptyl **rozdílu dvojice**. Jednomu tranzistoru přísluší $A_{VT}/\sqrt{2WL}$ ([02 s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10)).
 
-**Příklad z přednášky ([06 s. 38](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=38)):** PMOS 18,6/0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\beta$ = 1,19 %·µm. Plocha 11,9 µm² → $\sigma^2_{VT}$ = 3,49 mV², $\sigma$ = **1,87 mV**; $\sigma_\beta$ = **0,34 %**.
+**Příklad z přednášky ([06 s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)):** PMOS 18,6/0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\beta$ = 1,19 %·µm. Plocha 11,9 µm² → $\sigma^2_{VT}$ = 3,49 mV², $\sigma$ = **1,87 mV**; $\sigma_\beta$ = **0,34 %**.
 
 Pro 180nm uzel bývá $A_{VT}$ řádově 3–5 mV·µm (zhruba 1 mV·µm na 1 nm oxidu, *mimo podklady*); příklady níže počítají s 5 mV·µm a 1 %·µm jako s předpokladem.
 
@@ -209,10 +217,12 @@ $$
 \sigma^2(V_{OS})=\sigma^2(\Delta V_{TH})+\frac{\sigma^2(\Delta\beta/\beta)}{(g_m/I_D)^2}
 $$
 
+*Vlastní odvození z [06, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37)*
+
 **Důsledek, který si zapamatuj:** zrcadlo chce **malé** $g_m/I_D$ (silnou inverzi), diferenční pár chce **velké** $g_m/I_D$ (slabou inverzi).
 
 **Vlastní příklad 1 (zrcadlo).** pCM 4,7/10 µm, $g_m/I_D$ = 9,3 V⁻¹, $A_{VT}$ = 5 mV·µm, $A_\beta$ = 1 %·µm.
 - $\sqrt{WL}=\sqrt{47}=6{,}86$ µm → $\sigma(\Delta V_{TH})=0{,}73$ mV, $\sigma(\Delta\beta/\beta)=0{,}15$ %
 - $\sigma(\Delta I/I)=\sqrt{(9{,}3\cdot0{,}73\cdot10^{-3})^2+(0{,}0015)^2}=0{,}69$ %, tedy 3σ ≈ 2,1 %.
 
-**Vlastní příklad 2 (plocha).** Chci poloviční σ → plocha musí být **4× větší**. Cíl ze slidu (< 0,1 % chyby) proto pouhou plochou vyjde velmi draze.
+**Vlastní příklad 2 (plocha).** Chci poloviční σ → plocha musí být **4× větší**. Cíl ze slidu (< 0,1 % chyby, [cvičení 009, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=26)) proto pouhou plochou vyjde velmi draze.

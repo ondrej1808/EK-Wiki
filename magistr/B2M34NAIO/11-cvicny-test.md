@@ -38,7 +38,7 @@
 
 ### Řešení 1 – kroky návrhu, DRC a LVS
 
-**📖 Slidy:** [02, s. 6 – postup](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=6) · [02, s. 23 – DRC](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=23) · [02, s. 24 – LVS](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=24)
+**📖 Slidy:** [02, s. 6 – postup](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6) · [02, s. 23 – DRC](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23) · [02, s. 24 – LVS](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24)
 
 > **⚡ Rychlá odpověď**
 >
@@ -54,7 +54,7 @@ Specifikace → zapojení a simulace → layout (floorplan, umístění, propoje
 
 ### Řešení 2 – proudové zrcadlo 1 : 5 a kaskoda
 
-**📖 Slidy:** [03, s. 8 – jednoduché zrcadlo](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=8) · [03, s. 17 – výpočet W](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=17) · [03, s. 23 – kaskoda](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=23) · [03, s. 29 – odpor kaskody](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=29)
+**📖 Slidy:** [03, s. 8 – jednoduché zrcadlo](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8) · [03, s. 17 – výpočet W](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=17) · [03, s. 23 – kaskoda](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23) · [03, s. 29 – odpor kaskody](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=29)
 
 > **⚡ Rychlá odpověď**
 >
@@ -71,7 +71,7 @@ $W_2=\frac{2\cdot1\cdot50}{200\cdot0{,}04}$ = **12,5 µm**, $W_1$ = **2,5 µm**.
 
 ### Řešení 3 – diferenční pár a OTA
 
-**📖 Slidy:** [04, s. 6 – zisk](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=6) · [04, s. 8 – CMRR](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=8) · [04, s. 15 – OTA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=15) · [05, s. 26 – vzorce](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=26)
+**📖 Slidy:** [04, s. 6 – zisk](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6) · [04, s. 8 – CMRR](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8) · [04, s. 15 – OTA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15) · [05, s. 26 – vzorce](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
 
 > **⚡ Rychlá odpověď**
 >
@@ -88,7 +88,7 @@ Odvození v [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md
 
 ### Řešení 4 – návrh dvoustupňového OZ
 
-**📖 Slidy:** [06, s. 4 – postup](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=4) · [06, s. 9 – vzorový příklad](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=9) · [06, s. 15 – výsledný obvod](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=15) · [05, s. 25 – offset](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25)
+**📖 Slidy:** [06, s. 4 – postup](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4) · [06, s. 9 – vzorový příklad](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9) · [06, s. 15 – výsledný obvod](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15) · [05, s. 25 – offset](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
 
 > **⚡ Rychlá odpověď**
 >
@@ -120,7 +120,7 @@ $A_v=\frac{2\cdot62{,}8\cdot628}{20\cdot0{,}09\cdot116\cdot0{,}09}$ ≈ **4200**
 
 ### Řešení 5 – póly, nula a rozštěpení
 
-**📖 Slidy:** [05, s. 19 – přenos](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=19) · [05, s. 20 – póly](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20) · [05, s. 21 – šířka pásma](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=21)
+**📖 Slidy:** [05, s. 19 – přenos](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19) · [05, s. 20 – póly](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20) · [05, s. 21 – šířka pásma](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)
 
 > **⚡ Rychlá odpověď**
 >
@@ -136,7 +136,7 @@ $p_1=-\frac{1}{g_{m6}R_IR_{II}C_C}$, $p_2=-\frac{g_{m6}}{C_L}$, $z_1=+\frac{g_{m
 
 ### Řešení 6 – typy ASIC a bod zvratu
 
-**📖 Slidy:** [02, s. 35 – typy ASIC](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=35) · [02, s. 73 – jak vybrat](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=73)
+**📖 Slidy:** [02, s. 35 – typy ASIC](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35) · [02, s. 73 – jak vybrat](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)
 
 > **⚡ Rychlá odpověď**
 >
@@ -150,7 +150,7 @@ Tabulka v [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie
 
 ### Řešení 7 – assertion a PSL
 
-**📖 Slidy:** [Šťastný, s. 10 – black a white box](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=10) · [Šťastný, s. 23 – PSL](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=23) · [Šťastný, s. 27 – sekvence](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=27)
+**📖 Slidy:** [Šťastný, s. 10 – black a white box](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10) · [Šťastný, s. 23 – PSL](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23) · [Šťastný, s. 27 – sekvence](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=27)
 
 > **⚡ Rychlá odpověď**
 >
@@ -166,7 +166,7 @@ Assertion: vždy platné tvrzení uvnitř návrhu, nesyntetizuje se, hlásí chy
 
 ### Řešení 8 – Pelgromův vztah
 
-**📖 Slidy:** [02, s. 10 – Monte Carlo](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10) · [06, s. 37 – Pelgrom](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=37) · [06, s. 38 – příklad](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=38)
+**📖 Slidy:** [02, s. 10 – Monte Carlo](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10) · [06, s. 37 – Pelgrom](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37) · [06, s. 38 – příklad](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)
 
 > **⚡ Rychlá odpověď**
 >
@@ -195,6 +195,8 @@ $\sigma^2=\frac{A_{VT}^2}{WL}+S_{VT}^2D^2$. $WL=6{,}45^2$ = 41,6 µm² → W = *
 
 $IC=\frac{2}{0{,}3883\cdot10}=0{,}515$ → střední inverze. $\frac{g_m}{I_D}=28{,}55\cdot\frac{2}{1+1{,}749}=20{,}8$ V⁻¹ → $g_m$ = **41,5 µS**. $V_{DSAT}=25{,}85(2\cdot0{,}875+3)$ = **123 mV**. $r_o=18/2\,\mu$ = **9 MΩ**. $A_i=374$ = **51,5 dB**.
 
+*Vlastní úloha; vztah pro IC [cvičení 003, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16), $r_o$ [cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*
+
 ### Řešení D2 – Brokawova buňka
 
 > **⚡ Rychlá odpověď**
@@ -205,7 +207,7 @@ $IC=\frac{2}{0{,}3883\cdot10}=0{,}515$ → střední inverze. $\frac{g_m}{I_D}=2
 
 **📝 Vysvětlení**
 
-Odvození v [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md). $\Delta V_{BE}=25{,}85\cdot\ln10$ = 59,5 mV → $R_2$ = **14,9 kΩ**. TC = 0,1985 mV/K → $M=2/0{,}1985=10{,}08$ → $R_1=M R_2/2$ = **75,0 kΩ**. $V_{BGR}=0{,}60+10{,}08\cdot0{,}0595$ = **1,200 V**.
+Podle [cvičení 002, s. 14–18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14). Odvození v [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md). $\Delta V_{BE}=25{,}85\cdot\ln10$ = 59,5 mV → $R_2$ = **14,9 kΩ**. TC = 0,1985 mV/K → $M=2/0{,}1985=10{,}08$ → $R_1=M R_2/2$ = **75,0 kΩ**. $V_{BGR}=0{,}60+10{,}08\cdot0{,}0595$ = **1,200 V**.
 
 ### Řešení D3 – zrcadlo 1 : 4, WPE a STI
 
@@ -218,3 +220,5 @@ Odvození v [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md). $\De
 **📝 Vysvětlení**
 
 `DUM O O R O O DUM`. WPE: dotace navíc u hrany jámy posune $V_{TH}$ → odstup ≥ 3 µm (CM), ≥ 5 µm (DP). STI/LOD: tlak oxidu, $I_{D}$ NMOS klesá, PMOS roste → souvislá difúze s dummy, ≥ 2,5 µm.
+
+*Vlastní úloha podle [cvičení 009, s. 29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29); [cvičení 009, s. 32–36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32)*

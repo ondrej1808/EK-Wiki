@@ -1,6 +1,6 @@
 # 4 – Diferenční pár
 
-*Zdroj: `005_Differential_pair.pdf` s. 7–28; `006_OpAmp_60dB.pdf` s. 3–28; `IAS-OTA.pdf` s. 2–4 (IASA). **Hlavní zdroj:** přednáška [`04 Diferenční pár` s. 2–17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=2), ICMR a SR [`05` s. 25–27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25).*
+*Zdroj: [cvičení 005, s. 7–28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=7); `006_OpAmp_60dB.pdf` s. 3–28; [IAS-OTA (IASA), s. 2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2) (IASA). **Hlavní zdroj:** přednáška [`04 Diferenční pár` s. 2–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=2), ICMR a SR [`05` s. 25–27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -37,16 +37,18 @@
 
 ![Diferenční pár s aktivní zátěží](magistr/B2M34NAIO/img/diferencni-par.svg)
 
+*Zdroj: [04, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)*
+
 - **M5** dodává konstantní $I_{TAIL}$, pár **M1/M2** ho dělí podle $V_{ID}=V_{IN+}-V_{IN-}$.
 - V klidu teče každou větví $I_{TAIL}/2$.
 - **M3/M4** převrátí proud levé větve doprava, takže se na výstupu **sečtou obě poloviny** signálu a výstup je jednoduchý (single-ended).
 - Souhlasný signál jen posouvá společný zdroj, proud se nemění, proto se potlačí.
 
-**Proč ne jednoduchý zesilovač ([04 s. 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=2), 9):** jednoduchý stupeň zesílí i rušení na vstupu a z napájení. Diferenční pár má velký CMRR a PSRR, stejný zisk jako jednoduchý stupeň a stálý odběr. Nevýhoda: víc součástek a nutná shoda, nehodí se pro diskrétní stavbu.
+**Proč ne jednoduchý zesilovač ([04 s. 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=2), 9):** jednoduchý stupeň zesílí i rušení na vstupu a z napájení. Diferenční pár má velký CMRR a PSRR, stejný zisk jako jednoduchý stupeň a stálý odběr. Nevýhoda: víc součástek a nutná shoda, nehodí se pro diskrétní stavbu.
 
 ## Odvození z přednášky: pár s odpory (04 s. 4–10)
 
-**📖 Slidy:** [04, s. 4](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=4)
+**📖 Slidy:** [04, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4)
 
 Vstupy $V_{1,2}=V_{cm}\pm\frac{V_{id}}2$, společný zdroj $V_c$, $I_D=k_0\frac WL(V_{GS}-V_t)^2$, $k_0=\frac{\mu C_{ox}}2$, zdroj proudu $2I_d$.
 
@@ -56,18 +58,22 @@ $$
 \Delta V_o=R\,\Delta I=2Rk_0\frac WL(V_{cm}-V_c-V_t)V_{id}
 $$
 
-2. Protože $g_m=2k_0\frac WL(V_{GS}-V_t)=2\sqrt{k_0\frac WLI_d}$, vyjde **$G=R\,g_m$** (diferenční výstup).
+*Zdroj: [04, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=5)*
+
+2. Protože $g_m=2k_0\frac WL(V_{GS}-V_t)=2\sqrt{k_0\frac WLI_d}$, vyjde **$G=R\,g_m$** (diferenční výstup, [04, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6)).
 3. **Souhlasný signál:** oba tranzistory jdou spolu, zdroj má odpor $R_{ss}$ a každá polovina „vidí“ $2R_{ss}$:
 
 $$
 \frac{v_o}{v_{cm}}=\frac{R\,g_m}{1+2g_mR_{ss}}\approx\frac{R}{2R_{ss}},\qquad \boxed{CMRR\approx2g_mR_{ss}}
 $$
 
-**Příklad (s. 10):** $g_m$ = 1 mS, R = 10 kΩ → G = 10. S aktivní zátěží místo odporů vyjde 100 i víc (s. 11), CMRR snadno 1000 (60 dB).
+*Zdroj: [04, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*
+
+**Příklad ([04, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=10)):** $g_m$ = 1 mS, R = 10 kΩ → G = 10. S aktivní zátěží místo odporů vyjde 100 i víc ([04, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=11)), CMRR snadno 1000 (60 dB).
 
 ### Druhy zátěže (04 s. 12)
 
-**📖 Slidy:** [04, s. 12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=12)
+**📖 Slidy:** [04, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12)
 
 | Zátěž | Výstup | Vlastnost |
 |---|---|---|
@@ -80,13 +86,17 @@ $$
 
 ![Převodní charakteristika páru](magistr/B2M34NAIO/img/dif-par-prevod.svg)
 
-V silné inverzi (`IAS-OTA.pdf`, rov. 2; tady pro $K=\frac12\mu C_{ox}\frac WL$):
+*Překresleno podle: [IAS-OTA (IASA), s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2) (obr. 3b); mimo přednášky NAIO*
+
+V silné inverzi ([IAS-OTA (IASA), s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2), rov. 2; tady pro $K=\frac12\mu C_{ox}\frac WL$):
 
 $$
 I_{D1}-I_{D2}=\sqrt{2I_{TAIL}K}\;V_{ID}\sqrt{1-\frac{K}{2I_{TAIL}}V_{ID}^2}
 $$
 
-Celý proud se překlopí při $\lvert V_{ID}\rvert=\sqrt{I_{TAIL}/K}=\sqrt2\,V_{OV}$. Zkreslení je hlavně 3. harmonická. Linearitu zlepší **degenerační odpory** ve zdrojích: $g_m'=\frac{g_m}{1+g_mR}$.
+*Zdroj: [IAS-OTA (IASA), s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2), rov. 2*
+
+Celý proud se překlopí při $\lvert V_{ID}\rvert=\sqrt{I_{TAIL}/K}=\sqrt2\,V_{OV}$. Zkreslení je hlavně 3. harmonická ([IAS-OTA (IASA), s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3)). Linearitu zlepší **degenerační odpory** ve zdrojích: $g_m'=\frac{g_m}{1+g_mR}$ ([IAS-OTA (IASA), s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=4)).
 
 Ve slabé inverzi je to $\tanh\!\left(\frac{V_{ID}}{2nU_T}\right)$, překlopení stačí asi 100–150 mV (*mimo podklady*).
 
@@ -96,9 +106,11 @@ $$
 A_{V1}=g_{m1}\,(r_{o2}\parallel r_{o4})=\left(\frac{g_m}{I_D}\right)_1I_D\,(r_{o2}\parallel r_{o4})
 $$
 
+*Zdroj: [04, s. 13–15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*
+
 **Odvození:** při vstupu $\pm v_{id}/2$ je společný zdroj střídavá zem. M2 dá do výstupu proud $g_{m2}\frac{v_{id}}{2}$ a M1 přes zrcadlo M3/M4 stejně velký proud ve stejném smyslu. Součet $g_mv_{id}$ teče do $r_{o2}\parallel r_{o4}$.
 
-**Dvě cesty signálu** (cvičení 006 s. 28): krátká přímo přes M2, dlouhá přes M1, diodu M3 a M4. Dlouhá cesta má zisk $g_{m1}\left(\frac{1}{g_{m3}}\parallel r_{o1}\right)\cdot g_{m4}(r_{o2}\parallel r_{o4})\approx g_{m1}(r_{o2}\parallel r_{o4})$, tedy stejný. Každá nese polovinu diferenčního vstupu, **zisky se nesčítají na dvojnásobek**.
+**Dvě cesty signálu** ([cvičení 007, s. 10–11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=10); cvičení 006 s. 28): krátká přímo přes M2, dlouhá přes M1, diodu M3 a M4. Dlouhá cesta má zisk $g_{m1}\left(\frac{1}{g_{m3}}\parallel r_{o1}\right)\cdot g_{m4}(r_{o2}\parallel r_{o4})\approx g_{m1}(r_{o2}\parallel r_{o4})$, tedy stejný. Každá nese polovinu diferenčního vstupu, **zisky se nesčítají na dvojnásobek**.
 
 > [!note] Překlep na slidu 006 s. 28 (a 007 s. 11)
 >
@@ -106,17 +118,21 @@ $$
 
 ## Pracovní body a rozsahy
 
-**Rozsah souhlasného vstupu (ICMR), NMOS pár.** [Přednáška 05 (s. 27)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=27) s krajními hodnotami prahu:
+**Rozsah souhlasného vstupu (ICMR), NMOS pár.** [Přednáška 05 (s. 27)](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27) s krajními hodnotami prahu:
 
 $$
 V_{in(min)}=V_{SS}+\sqrt{\frac{I_5}{\beta_1}}+V_{T1max}+V_{DS5(sat)},\qquad V_{in(max)}=V_{DD}-\sqrt{\frac{I_5}{\beta_3}}-\lvert V_{T03}\rvert_{max}+V_{T1min}
 $$
+
+*Zdroj: [05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)*
 
 $\beta=K'S$; $\sqrt{I_5/\beta_1}$ je $V_{DSAT}$ jednoho tranzistoru páru, protože jím teče $I_5/2$. Totéž obecně:
 
 $$
 V_{ICM,min}=V_{SS}+V_{DSAT5}+V_{GS1},\qquad V_{ICM,max}=V_{DD}-\lvert V_{GS3}\rvert-V_{DSAT1}+V_{GS1}
 $$
+
+*Vlastní zobecnění vztahů z [05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)*
 
 Dole vypadne ze saturace zdroj M5, nahoře M1. NMOS pár tedy **nezpracuje signál u země**, PMOS pár u VDD. Oba kraje pokryje jen dvojice komplementárních párů (rail-to-rail vstup).
 
@@ -126,22 +142,26 @@ $$
 \lvert A_{CM}\rvert\approx\frac{1}{2g_{m3}r_{o5}},\qquad CMRR=\frac{A_{DM}}{A_{CM}}\approx2g_{m1}(r_{o2}\parallel r_{o4})\,g_{m3}r_{o5}
 $$
 
+*Mimo přednášky: vlastní odvození, základ $2g_mR_{ss}$ je na [04, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*
+
 Proti výsledku přednášky $2g_mR_{ss}$ je navíc činitel $g_{m3}(r_{o2}\parallel r_{o4})$: zrcadlo souhlasné proudy na výstupu ještě odečte. U zkoušky uveď nejdřív $2g_mR_{ss}$. Zlepším ho velkým $r_{o5}$ (dlouhé L, kaskóda) a symetrií páru. Na vyšších kmitočtech klesá, protože $r_{o5}$ přemostí kapacita společného uzlu.
 
-**Vstupní offset** (přednáška [06 s. 40–41](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=40) má tentýž princip pro kaskódový OTA, viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md)):
+**Vstupní offset** (přednáška [06 s. 40–41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=40) má tentýž princip pro kaskódový OTA, viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md)):
 
 $$
 V_{OS}\approx\Delta V_{TH1,2}+\frac{g_{m3}}{g_{m1}}\Delta V_{TH3,4}+\frac{1}{(g_m/I_D)_1}\left[\left(\frac{\Delta\beta}{\beta}\right)_{1,2}+\left(\frac{\Delta\beta}{\beta}\right)_{3,4}\right]
 $$
 
+*Vlastní odvození, stejný princip jako [06, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=41)*
+
 - **Náhodný:** velká plocha M1/M2, $g_{m3}\ll g_{m1}$ (pár ve WI, zátěž v SI).
 - **Systematický:** vznikne, když $V_{DS4}\ne V_{DS3}$. U dvoustupňového OZ se ruší poměrem rozměrů, viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).
 
-**Rychlost přeběhu:** při velkém vstupu teče celý $I_{TAIL}$ do kapacity na výstupu: $SR=I_{TAIL}/C_L$.
+**Rychlost přeběhu:** při velkém vstupu teče celý $I_{TAIL}$ do kapacity na výstupu: $SR=I_{TAIL}/C_L$ (obdoba [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)).
 
 **Šířka pásma:** $GBW=\dfrac{g_{m1}}{2\pi C_L}$, dominantní pól $\dfrac{1}{2\pi(r_{o2}\parallel r_{o4})C_L}$, vedlejší zrcadlový pól asi $\dfrac{g_{m3}}{2\pi\cdot2C_{gs3}}$ s nulou na dvojnásobném kmitočtu.
 
-**[Přednáška 04 (s. 13–17)](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=13):** $r_{out}$ bývá 50–500 kΩ; $g_m$ = 1 mS a 500 kΩ dá G = 500. Obvod má jeden dominantní pól $\frac{1}{r_{out}C_L}$ a jednotkový zisk na $\omega_T=\frac{g_m}{C_L}$, proto je ve zpětné vazbě **stabilní**. (Na s. 16 je zapsáno $g_m^{-1}C$, to je odpovídající časová konstanta.) Se zpětnou vazbou klesne výstupní odpor na $\frac{r_{out}}{\beta G}$: 500 kΩ, G = 500, $\beta$ = 0,1 → 10 kΩ. OTA se proto hodí na **kapacitní** zátěž (filtry se spínanými kapacitory), ne na odporovou.
+**[Přednáška 04 (s. 13–17)](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13):** $r_{out}$ bývá 50–500 kΩ; $g_m$ = 1 mS a 500 kΩ dá G = 500. Obvod má jeden dominantní pól $\frac{1}{r_{out}C_L}$ a jednotkový zisk na $\omega_T=\frac{g_m}{C_L}$, proto je ve zpětné vazbě **stabilní**. (Na s. 16 je zapsáno $g_m^{-1}C$, to je odpovídající časová konstanta.) Se zpětnou vazbou klesne výstupní odpor na $\frac{r_{out}}{\beta G}$: 500 kΩ, G = 500, $\beta$ = 0,1 → 10 kΩ. OTA se proto hodí na **kapacitní** zátěž (filtry se spínanými kapacitory), ne na odporovou.
 
 ## NMOS, nebo PMOS vstup
 
@@ -162,7 +182,9 @@ $$
 | $I_D$ | $I_{TAIL}/2$ z rozpočtu ICC | určuje $g_m$, GBW a SR |
 | L | 0,4 → 1,6–2 µm | $r_o$ vs. rychlost |
 
-**Vliv L při pevném W = 14 µm, $I_D$ = 1,4 µA** (006 s. 17):
+*Zdroj: [cvičení 005, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=8); [cvičení 005, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=15); [cvičení 007, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4)*
+
+**Vliv L při pevném W = 14 µm, $I_D$ = 1,4 µA** ([cvičení 007, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9); cvičení 006 s. 17):
 
 | $L$ (µm) | IC | $g_m/I_D$ (V⁻¹) | $r_{out}$ (MΩ) | $A_{V1}$ |
 |---|---|---|---|---|

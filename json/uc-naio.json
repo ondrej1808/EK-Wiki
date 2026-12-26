@@ -16,7 +16,7 @@
      ],
      "proc": "Stejné $V_{GS}$ dá v saturaci stejnou proudovou hustotu. $V_T$ a $K'$ se v poměru vykrátí.",
      "obrazek": "magistr/B2M34NAIO/img/proudova-zrcadla.svg",
-     "zdroj": "Přednáška 03, s. 4–7"
+     "zdroj": "[03, s. 4–7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4)"
     },
     {
      "id": "zrcadlo-saturace",
@@ -24,7 +24,7 @@
      "otazka": "Proč je diodově zapojený tranzistor M1 v zrcadle vždy v saturaci?",
      "jadro": "Má $V_{DS}=V_{GS}$. Podmínka saturace $V_{DS}\\ge V_{GS}-V_T$ je tak splněná vždy, když tranzistorem teče proud ($V_T>0$).",
      "proc": "Drain je o celé $V_T$ výš, než vyžaduje hranice saturace.",
-     "zdroj": "Přednáška 03, s. 4–5"
+     "zdroj": "[03, s. 4–5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4)"
     },
     {
      "id": "zrcadlo-rout-min",
@@ -32,7 +32,7 @@
      "otazka": "Napiš výstupní odpor a minimální výstupní napětí jednoduchého zrcadla.",
      "jadro": "$r_{out}=r_{ds2}=\\frac{1}{\\lambda I_{OUT}}$, $V_{OUT(min)}=V_{ON}=\\sqrt{\\frac{2I_{OUT}}{K'(W/L)}}$",
      "proc": "Pod $V_{ON}$ přejde výstupní tranzistor do triody a přestane být zdrojem proudu.",
-     "zdroj": "Přednáška 03, s. 8, 13–14"
+     "zdroj": "[03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), 13–14"
     },
     {
      "id": "zrcadlo-vypocet-w",
@@ -43,7 +43,7 @@
       "z $I=\\frac{K'}{2}\\frac{W}{L}V_{ON}^2$ vyjádřím W",
       "reference 10 µA má při stejném $V_{ON}$ pětkrát menší W, tedy 2,5 µm"
      ],
-     "zdroj": "Vlastní příklad podle přednášky 03, s. 15–17"
+     "zdroj": "Vlastní; [03, s. 15–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15)"
     },
     {
      "id": "zrcadlo-chyba-lambda",
@@ -51,7 +51,7 @@
      "otazka": "Zrcadlo 50 µA má $\\lambda$ = 0,02 V⁻¹. Jaký je výstupní odpor a chyba proudu při rozdílu $V_{DS}$ 1 V?",
      "jadro": "$r_{out}=\\frac{1}{0{,}02\\cdot50\\,\\mathrm{\\mu A}}$ = **1 MΩ**, chyba $\\lambda\\,\\Delta V_{DS}$ = **2 %** (1 µA)",
      "proc": "S rostoucím $V_{DS}$ se zkracuje efektivní kanál, proto proud v saturaci mírně roste.",
-     "zdroj": "Vlastní příklad podle přednášky 03, s. 7–8"
+     "zdroj": "Vlastní; [03, s. 7–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7)"
     }
    ]
   },
@@ -69,7 +69,7 @@
      ],
      "proc": "M4 drží drain M2 na stálém napětí, takže se změna $V_{OUT}$ na M2 skoro nepřenese.",
      "obrazek": "magistr/B2M34NAIO/img/proudova-zrcadla.svg",
-     "zdroj": "Přednáška 03, s. 21–24"
+     "zdroj": "[03, s. 21–24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21)"
     },
     {
      "id": "kaskoda-rout",
@@ -77,7 +77,7 @@
      "otazka": "Kolikrát větší výstupní odpor má kaskoda proti jednoduchému zrcadlu? Napiš vzorec.",
      "jadro": "$r_{out}\\approx g_{m4}r_{ds4}r_{ds2}$, tedy asi $g_mr_{ds}$krát větší. Přednáška uvádí 10–100krát.",
      "proc": "Když výstupní proud vzroste, zvýší se napětí na source M4, klesne jeho $V_{GS}$ a přírůstek se potlačí.",
-     "zdroj": "Přednáška 03, s. 21–23"
+     "zdroj": "[03, s. 21–23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21)"
     },
     {
      "id": "kaskoda-min",
@@ -90,14 +90,14 @@
       "odtud $2V_T+2V_{ON}-V_T$"
      ],
      "proc": "Drain M2 leží na $V_T+V_{ON}$, i když by mu stačilo $V_{ON}$. Jedno $V_T$ se ztrácí.",
-     "zdroj": "Přednáška 03, s. 23"
+     "zdroj": "[03, s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)"
     },
     {
      "id": "kaskoda-cisla",
      "typ": "odhad",
      "otazka": "Kaskoda: 50 µA, $V_{ON}$ = 0,2 V, $V_T$ = 0,5 V, $r_{ds}$ = 1 MΩ. Odhadni $r_{out}$ a $V_{OUT(min)}$.",
      "jadro": "$g_m=\\frac{2I}{V_{ON}}$ = 500 µS, $r_{out}\\approx g_mr_{ds}^2$ = **500 MΩ**, $V_{OUT(min)}=0{,}5+2\\cdot0{,}2$ = **0,9 V**",
-     "zdroj": "Vlastní příklad podle přednášky 03, s. 23–29"
+     "zdroj": "Vlastní; [03, s. 23–29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)"
     },
     {
      "id": "wilson-schema",
@@ -111,7 +111,7 @@
      ],
      "proc": "Záporná zpětná vazba zvětší výstupní odpor na řád kaskody.",
      "obrazek": "magistr/B2M34NAIO/img/zrcadla-dalsi.svg",
-     "zdroj": "Přednáška 03, s. 30"
+     "zdroj": "[Current Mirrors (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23); 03, s. 30"
     },
     {
      "id": "wilson-min",
@@ -123,7 +123,7 @@
       "zmiň, že tabulka na s. 31 uvádí $2V_{ON}$"
      ],
      "proc": "Dioda M2 leží v sérii s výstupem, proto na ní zůstane celé $V_{GS}$.",
-     "zdroj": "Přednáška 03, s. 30–31; odvození vlastní"
+     "zdroj": "[03, s. 30–31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30); odvození vlastní"
     }
    ]
   },
@@ -141,7 +141,7 @@
       "od prahu: $\\frac{2\\Delta V_T}{V_{GS}-V_T}$"
      ],
      "proc": "První potlačí delší L nebo kaskoda, další dvě větší plocha a dobrý layout.",
-     "zdroj": "Přednáška 03, s. 7"
+     "zdroj": "[03, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7)"
     },
     {
      "id": "zrcadlo-pomer-jednotky",
@@ -150,14 +150,14 @@
      "jadro": "Skutečné rozměry se od nakreslených liší o konstantu a $V_T$ závisí na L. Proto použiju stejné jednotky: jednu v referenci, dvě paralelně na výstupu.",
      "proc": "U stejných jednotek jsou $\\Delta W$ i $\\Delta L$ stejné a v poměru se vykrátí.",
      "obrazek": "magistr/B2M34NAIO/img/zrcadla-pomery.svg",
-     "zdroj": "Current_Mirrors_EN.pdf (IASA), s. 22; přednáška 03, s. 10–12"
+     "zdroj": "[Current Mirrors (IASA), s. 22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22); 03, s. 10–12"
     },
     {
      "id": "zrcadlo-pomer-l-cislo",
      "typ": "odhad",
      "otazka": "Kreslené L je 1 µm a 2 µm, obě se výrobou zkrátí o 0,1 µm. Jaký poměr proudů vyjde místo 2?",
      "jadro": "$\\frac{2-0{,}1}{1-0{,}1}=\\frac{1{,}9}{0{,}9}$ = **2,11**, tedy chyba asi 5,5 %",
-     "zdroj": "Vlastní příklad; Current_Mirrors_EN.pdf (IASA), s. 22"
+     "zdroj": "Vlastní; [Current Mirrors (IASA), s. 22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22)"
     },
     {
      "id": "zrcadlo-pulka",
@@ -170,7 +170,7 @@
      ],
      "proc": "Jednotky zůstanou stejné, proto je shoda lepší než u jednoho tranzistoru s jinou délkou.",
      "obrazek": "magistr/B2M34NAIO/img/zrcadla-pomery.svg",
-     "zdroj": "Kap. 3, Poměry a násobitel m"
+     "zdroj": "[cvičení 004, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10); kap. 3"
     },
     {
      "id": "zrcadlo-reference-vdd",
@@ -178,7 +178,7 @@
      "otazka": "Reference je odpor z $V_{DD}$ = 2,5 V, $V_{GS}$ = 0,7 V. O kolik vzroste proud, když $V_{DD}$ stoupne o 10 %?",
      "jadro": "$I_{REF}=\\frac{V_{DD}-V_{GS}}{R}$, citlivost $\\frac{2{,}5}{2{,}5-0{,}7}$ = 1,39, proud vzroste asi o **14 %**.",
      "proc": "$V_{GS}$ se skoro nemění, celá změna napájení padne na odpor. Proto se používá reference typu bandgap.",
-     "zdroj": "Přednáška 03, s. 8; číselný příklad vlastní"
+     "zdroj": "[03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8); číselný příklad vlastní"
     },
     {
      "id": "zrcadlo-inverze",
@@ -191,7 +191,7 @@
       "1 mV při 25 V⁻¹ dá 2,5 %, při 8 V⁻¹ jen 0,8 %"
      ],
      "proc": "Cena silné inverze je větší $V_{DSAT}$, tedy menší rozkmit.",
-     "zdroj": "Přednáška 06, s. 36–39"
+     "zdroj": "[06, s. 36–39](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36)"
     }
    ]
   },
@@ -209,7 +209,7 @@
       "v klidu teče každou větví $I_5/2$"
      ],
      "obrazek": "magistr/B2M34NAIO/img/diferencni-par.svg",
-     "zdroj": "Přednáška 04, s. 13–14"
+     "zdroj": "[04, s. 13–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)"
     },
     {
      "id": "par-odpory-zisk",
@@ -217,7 +217,7 @@
      "otazka": "Jaký je diferenční zisk páru s odporovou zátěží R při diferenčním výstupu?",
      "jadro": "$G=g_mR$, kde $g_m=\\sqrt{2K'\\frac{W}{L}I_D}$ a $I_D$ je proud jedné větve.",
      "proc": "Vstup $\\pm v_{id}/2$ změní proudy opačně o $g_mv_{id}/2$. Rozdíl výstupních napětí je $g_mRv_{id}$.",
-     "zdroj": "Přednáška 04, s. 4–6"
+     "zdroj": "[04, s. 4–6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4)"
     },
     {
      "id": "par-zrcadlo-soucet",
@@ -225,7 +225,7 @@
      "otazka": "Jak získá OTA s jedním výstupem plný zisk páru, ne jen poloviční?",
      "jadro": "M2 dá do výstupu $g_m\\frac{v_{id}}{2}$. Proud M1 převrátí zrcadlo M3/M4 a do výstupu přidá stejně velký příspěvek. Součet je $g_mv_{id}$.",
      "proc": "Bez zrcadla by signál z větve M1 skončil v napájení a využila by se jen polovina.",
-     "zdroj": "Přednáška 04, s. 11–13"
+     "zdroj": "[04, s. 11–13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=11)"
     },
     {
      "id": "par-ota-zisk",
@@ -233,14 +233,14 @@
      "otazka": "Napiš zisk pětitranzistorového OTA pomocí odporů i pomocí proudu $I_5$.",
      "jadro": "$A_v=g_{m1}(r_{ds2}\\parallel r_{ds4})=\\frac{2g_{m1}}{I_5(\\lambda_2+\\lambda_4)}$",
      "proc": "Ve větvi teče $I_5/2$, proto $g_{ds}=\\lambda\\frac{I_5}{2}$ a dvojka přejde do čitatele.",
-     "zdroj": "Přednáška 04, s. 15; přednáška 05, s. 26"
+     "zdroj": "[04, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15); 05, s. 26"
     },
     {
      "id": "par-ota-cisla",
      "typ": "odhad",
      "otazka": "OTA: $S_1$ = 10, $K_N'$ = 110 µA/V², $I_5$ = 40 µA, $\\lambda_2+\\lambda_4$ = 0,09 V⁻¹. Spočítej $g_{m1}$ a zisk.",
      "jadro": "$g_{m1}=\\sqrt{K'S_1I_5}=\\sqrt{110\\cdot10\\cdot40}$ = **210 µS**, $r_{out}=\\frac{1}{20\\,\\mathrm{\\mu A}\\cdot0{,}09}$ = 556 kΩ, $A_v$ = **117** (41 dB)",
-     "zdroj": "Vlastní příklad podle přednášky 05, s. 26"
+     "zdroj": "Vlastní; [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)"
     },
     {
      "id": "par-prevodni",
@@ -249,7 +249,7 @@
      "jadro": "Dvě křivky, které se kříží v nule na $I_5/2$. Celý proud teče jednou větví při $\\lvert V_{ID}\\rvert=\\sqrt2\\,V_{OV}$, kde $V_{OV}$ je klidové překročení prahu.",
      "proc": "Za touto mezí už další vstup proud nezmění. Tehdy výstup přebíhá rychlostí danou zdrojem $I_5$.",
      "obrazek": "magistr/B2M34NAIO/img/dif-par-prevod.svg",
-     "zdroj": "IAS-OTA.pdf (IASA), s. 2–4"
+     "zdroj": "[IAS-OTA (IASA), s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2); mimo NAIO"
     }
    ]
   },
@@ -262,7 +262,7 @@
      "otazka": "Jak se zdroj proudu s odporem $R_{ss}$ projeví v jedné polovině páru pro souhlasný signál?",
      "jadro": "Každá polovina ho vidí jako $2R_{ss}$. Zisk souhlasného signálu je proto $\\frac{Rg_m}{1+2g_mR_{ss}}\\approx\\frac{R}{2R_{ss}}$.",
      "proc": "Odporem tečou změny proudů obou větví, úbytek na něm je proto dvojnásobný.",
-     "zdroj": "Přednáška 04, s. 7–8"
+     "zdroj": "[04, s. 7–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7)"
     },
     {
      "id": "par-cmrr",
@@ -275,14 +275,14 @@
       "s kmitočtem klesá"
      ],
      "proc": "Na vysokých kmitočtech přemostí $R_{ss}$ parazitní kapacita společného uzlu.",
-     "zdroj": "Přednáška 04, s. 8"
+     "zdroj": "[04, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)"
     },
     {
      "id": "par-cmrr-cislo",
      "typ": "odhad",
      "otazka": "Zdroj M5: 40 µA, $\\lambda$ = 0,04 V⁻¹, pár má $g_m$ = 210 µS. Odhadni CMRR.",
      "jadro": "$R_{ss}=\\frac{1}{0{,}04\\cdot40\\,\\mathrm{\\mu A}}$ = 625 kΩ, $CMRR\\approx2\\cdot210\\,\\mathrm{\\mu S}\\cdot625\\,\\mathrm{k\\Omega}$ = **262** (48 dB)",
-     "zdroj": "Vlastní příklad podle přednášky 04, s. 8"
+     "zdroj": "Vlastní; [04, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)"
     },
     {
      "id": "par-icmr-dole",
@@ -290,7 +290,7 @@
      "otazka": "Co omezuje souhlasné vstupní napětí NMOS páru zdola? Napiš vztah.",
      "jadro": "Saturace zdroje M5: $V_{in(min)}=V_{SS}+V_{DS5(sat)}+V_{GS1}$. Pro nejhorší případ dosadím $V_{T1max}$.",
      "proc": "Source páru leží o $V_{GS1}$ pod vstupem. Když klesne moc, na M5 nezbude saturační napětí.",
-     "zdroj": "Přednáška 05, s. 27"
+     "zdroj": "[05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)"
     },
     {
      "id": "par-icmr-nahore",
@@ -298,7 +298,7 @@
      "otazka": "Co omezuje souhlasné vstupní napětí NMOS páru shora? Napiš vztah.",
      "jadro": "Saturace M1: $V_{in(max)}=V_{DD}-\\lvert V_{GS3}\\rvert+V_{T1}$. Nejhorší případ: $\\lvert V_{T3}\\rvert_{max}$ a $V_{T1min}$.",
      "proc": "Drain M1 leží na $V_{DD}-\\lvert V_{GS3}\\rvert$ a hradlo M1 smí být nejvýš o $V_{T1}$ nad ním.",
-     "zdroj": "Přednáška 05, s. 27"
+     "zdroj": "[05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)"
     },
     {
      "id": "par-icmr-zem",
@@ -306,7 +306,7 @@
      "otazka": "Vstupní signál má souhlasnou úroveň blízko záporného napájení. Který pár zvolíš a proč?",
      "jadro": "PMOS pár. NMOS pár potřebuje nad $V_{SS}$ aspoň $V_{GS1}+V_{DS5(sat)}$, jinak zdroj M5 vypadne ze saturace.",
      "proc": "PMOS pár má zdroj proudu nahoře, omezený je proto naopak u kladného napájení.",
-     "zdroj": "Přednáška 05, s. 27; volba PMOS páru je mimo podklady"
+     "zdroj": "[05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27); volba PMOS páru je mimo podklady"
     }
    ]
   },
@@ -319,7 +319,7 @@
      "otazka": "Kde má pětitranzistorový OTA dominantní pól a proč nepotřebuje kompenzační kapacitu?",
      "jadro": "Na výstupu: $\\omega_{p1}=\\frac{1}{r_{out}C_L}$. Výstup je jediný uzel s velkou impedancí, ostatní póly leží mnohem výš.",
      "proc": "Uzel diody M3 má malý odpor $1/g_{m3}$, takže jeho pól vyjde na vysokém kmitočtu.",
-     "zdroj": "Přednáška 04, s. 16–17"
+     "zdroj": "[04, s. 16–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)"
     },
     {
      "id": "ota-gb-sr",
@@ -327,7 +327,7 @@
      "otazka": "Napiš šířku pásma GB a rychlost přeběhu SR jednostupňového OTA.",
      "jadro": "$GB=\\frac{g_{m1}}{C_L}$ (rad/s), $SR=\\frac{I_5}{C_L}$",
      "proc": "GB je součin $g_{m1}r_{out}$ a pólu $\\frac{1}{r_{out}C_L}$. Při přeběhu nabíjí $C_L$ celý proud $I_5$.",
-     "zdroj": "Přednáška 04, s. 16; SR podle přednášky 05, s. 26"
+     "zdroj": "[04, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16); SR podle 05, s. 26"
     },
     {
      "id": "ota-gb-cislo",
@@ -337,7 +337,7 @@
      "body": [
       "rad/s převedu na Hz dělením $2\\pi$"
      ],
-     "zdroj": "Vlastní příklad podle přednášky 04, s. 16"
+     "zdroj": "Vlastní; [04, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)"
     },
     {
      "id": "ota-vetsi-cl",
@@ -345,7 +345,7 @@
      "otazka": "Zátěž $C_L$ jednostupňového OTA zdvojnásobíš. Co se stane s GB a fázovou bezpečností?",
      "jadro": "GB klesne na polovinu, fázová bezpečnost se zlepší.",
      "proc": "Dominantní pól je právě na $C_L$. Průchod nulou se posune níž, dál od vedlejších pólů.",
-     "zdroj": "Přednáška 04, s. 16–17"
+     "zdroj": "[04, s. 16–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)"
     },
     {
      "id": "ota-odporova-zatez",
@@ -353,7 +353,7 @@
      "otazka": "Proč se samotný OTA nehodí pro zátěž s malým odporem?",
      "jadro": "Malý $R_L$ je paralelně k velkému $r_{out}$ a zisk spadne na $g_mR_L$. OTA se hodí pro kapacitní zátěž, třeba spínané kapacitory.",
      "proc": "I se zpětnou vazbou zůstane výstupní odpor $\\frac{r_{out}}{\\beta G}$: 500 kΩ při G = 500 a $\\beta$ = 0,1 dá 10 kΩ.",
-     "zdroj": "Přednáška 04, s. 17"
+     "zdroj": "[04, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=17)"
     },
     {
      "id": "cmfb",
@@ -361,7 +361,7 @@
      "otazka": "Kdy potřebuje zesilovač obvod CMFB a co ten obvod dělá?",
      "jadro": "U plně diferenčního výstupu se zátěží z proudových zdrojů. Změří průměr obou výstupů, porovná ho s referencí a doladí proud zátěže.",
      "proc": "Horní a dolní zdroj se nikdy přesně neshodnou. Rozdíl teče do velkého $r_{out}$ a oba výstupy skončí u napájení.",
-     "zdroj": "Přednáška 04, s. 12; přednáška 06, s. 39"
+     "zdroj": "[04, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12); 06, s. 39"
     }
    ]
   },
@@ -374,7 +374,7 @@
      "otazka": "Nakresli stupeň se společným sourcem s aktivní zátěží.",
      "jadro": "NMOS M1 má vstup na hradle a source na zemi. Zátěž je PMOS M2 se stálým napětím na hradle. Výstup je společný drain.",
      "obrazek": "magistr/B2M34NAIO/img/zesilovaci-stupne.svg",
-     "zdroj": "Přednáška 03, s. 33–35"
+     "zdroj": "[03, s. 33–35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33)"
     },
     {
      "id": "cs-zisk",
@@ -382,7 +382,7 @@
      "otazka": "Napiš zisk stupně CS s aktivní zátěží a vysvětli znaménko.",
      "jadro": "$A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})=-\\frac{g_{m1}}{g_{ds1}+g_{ds2}}$",
      "proc": "Vyšší vstup zvětší proud M1, ten stáhne výstup dolů, proto je znaménko záporné.",
-     "zdroj": "Přednáška 03, s. 36"
+     "zdroj": "[03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)"
     },
     {
      "id": "aktivni-zatez",
@@ -390,7 +390,7 @@
      "otazka": "Proč se místo odporu používá jako zátěž tranzistor? Ukaž to na 1 MΩ a 100 µA.",
      "jadro": "Odpor by potřeboval úbytek $10^6\\cdot10^{-4}$ = **100 V**. Tranzistor v saturaci má velké $r_{ds}=\\frac{1}{\\lambda I}$ už při úbytku $V_{DSAT}$.",
      "proc": "Pro signál rozhoduje sklon charakteristiky, ne podíl stejnosměrného napětí a proudu.",
-     "zdroj": "Přednáška 03, s. 33"
+     "zdroj": "[03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33)"
     },
     {
      "id": "cs-proud",
@@ -402,14 +402,14 @@
       "$r_{ds}\\propto\\frac1I$ klesne 4krát"
      ],
      "proc": "Zisk je součin obou, tedy $A_V\\propto\\frac{1}{\\sqrt I}$.",
-     "zdroj": "Přednáška 03, s. 33–36; číselný příklad vlastní"
+     "zdroj": "[03, s. 33–36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); číselný příklad vlastní"
     },
     {
      "id": "cs-rozkmit",
      "typ": "vzorec",
      "otazka": "V jakém rozsahu se smí pohybovat výstup stupně CS s aktivní zátěží?",
      "jadro": "Od $V_{DSAT1}$ do $V_{DD}-\\lvert V_{DSAT2}\\rvert$. Mimo tyto meze vypadne M1 nebo M2 ze saturace a zisk prudce klesne.",
-     "zdroj": "Přednáška 03, s. 36; kap. 13"
+     "zdroj": "[03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36); kap. 13"
     }
    ]
   },
@@ -422,7 +422,7 @@
      "otazka": "Napiš napěťový zisk sledovače s aktivní zátěží.",
      "jadro": "$A_V=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1$, kde $g_s$ popisuje vliv substrátu.",
      "obrazek": "magistr/B2M34NAIO/img/zesilovaci-stupne.svg",
-     "zdroj": "Přednáška 03, s. 39–40"
+     "zdroj": "[03, s. 39–40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39)"
     },
     {
      "id": "cd-body",
@@ -435,14 +435,14 @@
       "tranzistor se přivírá, výstup za vstupem zaostává"
      ],
      "proc": "Bulk spojený se source by jev odstranil. Jde to jen v oddělené jámě (mimo podklady).",
-     "zdroj": "Přednáška 03, s. 40"
+     "zdroj": "[03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)"
     },
     {
      "id": "cd-cislo",
      "typ": "odhad",
      "otazka": "Sledovač: $g_{m1}$ = 1 mS, $g_{s1}$ = 0,1 mS, obě $g_{ds}$ = 0,01 mS. Jaký má zisk a výstupní odpor?",
      "jadro": "$A_V=\\frac{1}{1+0{,}1+0{,}02}$ = **0,89**, $r_{out}\\approx\\frac{1}{g_{m1}+g_{s1}}$ = **0,9 kΩ**",
-     "zdroj": "Vlastní příklad podle přednášky 03, s. 39–40"
+     "zdroj": "Vlastní; [03, s. 39–40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39)"
     },
     {
      "id": "cg-pouziti",
@@ -450,7 +450,7 @@
      "otazka": "Kam se připojuje vstup u stupně se společným gatem a k čemu se stupeň hodí?",
      "jadro": "Vstup je source, výstup drain, zisk je kladný. Vstupní odpor je malý, řádu $\\frac{1}{g_m}$. Použití: zakončení vedení 50 Ω, proudový vstup, kaskoda.",
      "obrazek": "magistr/B2M34NAIO/img/zesilovaci-stupne.svg",
-     "zdroj": "Přednáška 03, s. 41–42"
+     "zdroj": "[03, s. 41–42](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41)"
     },
     {
      "id": "cg-rin",
@@ -458,7 +458,7 @@
      "otazka": "„Vstupní odpor společného gatu je vždy $1/g_m$.“ Co je na tom špatně?",
      "jadro": "Závisí na zátěži: $r_{in}\\approx\\frac{1}{g_m+g_s}\\left(1+\\frac{R_L}{r_{ds}}\\right)$. S aktivní zátěží $R_L\\approx r_{ds}$ je dvojnásobný, asi $\\frac{2}{g_m}$.",
      "proc": "Část vstupního proudu se z výstupu vrací přes $r_{ds}$, a to víc při větším $R_L$.",
-     "zdroj": "Přednáška 03, s. 43; kap. 13"
+     "zdroj": "[03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43); kap. 13"
     },
     {
      "id": "stupne-prehled",
@@ -470,7 +470,7 @@
       "**CD:** zisk pod 1, vstupní odpor velmi velký, výstupní malý",
       "**CG:** velký kladný zisk, vstupní odpor malý, výstupní velký"
      ],
-     "zdroj": "Přednáška 03, s. 32–43"
+     "zdroj": "[03, s. 32–43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=32)"
     }
    ]
   },
@@ -489,7 +489,7 @@
       "$C_L$ na výstupu"
      ],
      "obrazek": "magistr/B2M34NAIO/img/oz-prednaska.svg",
-     "zdroj": "Přednáška 05, s. 24; přednáška 06, s. 15"
+     "zdroj": "[05, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24); 06, s. 15"
     },
     {
      "id": "oz-dva-stupne",
@@ -497,7 +497,7 @@
      "otazka": "Proč má OZ dva stupně a čím se za to platí?",
      "jadro": "Zisky stupňů se násobí a 2. stupeň přidá velký výstupní rozkmit. Cena: dva póly na nízkých kmitočtech, proto je nutná kompenzace.",
      "proc": "Kaskoda by zisk zvětšila v jednom stupni, ale při malém napájení ubere rozkmit.",
-     "zdroj": "Přednáška 05, s. 8, 15"
+     "zdroj": "[05, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=8), 15"
     },
     {
      "id": "oz-zisk",
@@ -507,7 +507,7 @@
      "body": [
       "bez znamének, oba stupně obracejí fázi"
      ],
-     "zdroj": "Přednáška 05, s. 26; přednáška 06, s. 8"
+     "zdroj": "[05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); 06, s. 8"
     },
     {
      "id": "oz-neinvertujici",
@@ -521,7 +521,7 @@
      ],
      "proc": "Mezi M2 a výstupem jsou dvě inverze. U samotného OTA bez 2. stupně je M2 naopak invertující.",
      "obrazek": "magistr/B2M34NAIO/img/oz-prednaska.svg",
-     "zdroj": "Přednáška 05, s. 24–25"
+     "zdroj": "[05, s. 24–25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)"
     },
     {
      "id": "oz-offset-podminka",
@@ -534,7 +534,7 @@
       "položím $I_6=I_7$"
      ],
      "proc": "Když se proudy M6 a M7 v klidu nerovnají, výstup bez zpětné vazby skončí u napájení.",
-     "zdroj": "Přednáška 05, s. 25"
+     "zdroj": "[05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)"
     },
     {
      "id": "oz-offset-druhy",
@@ -545,7 +545,7 @@
       "systematický: opravím poměry rozměrů",
       "náhodný: větší plocha, vstupní pár ve slabé inverzi, dobrý layout"
      ],
-     "zdroj": "Přednáška 05, s. 25; přednáška 06, s. 36–37"
+     "zdroj": "[05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25); 06, s. 36–37"
     }
    ]
   },
@@ -558,7 +558,7 @@
      "otazka": "Proč je dvoustupňový OZ bez kompenzace ve zpětné vazbě nestabilní?",
      "jadro": "Má dva uzly s velkým odporem: výstup 1. a výstup 2. stupně. Jejich póly leží blízko sebe a fázová bezpečnost je skoro nulová.",
      "proc": "Každý pól ubere až 90°. Do průchodu ziskem 0 dB se uplatní oba, dohromady skoro 180°.",
-     "zdroj": "Přednáška 05, s. 15–17"
+     "zdroj": "[05, s. 15–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=15)"
     },
     {
      "id": "komp-model",
@@ -571,21 +571,21 @@
       "$R_Z$ v obrázku je volitelný a je mimo podklady"
      ],
      "obrazek": "magistr/B2M34NAIO/img/oz-maly-signal.svg",
-     "zdroj": "Přednáška 05, s. 18–19"
+     "zdroj": "[05, s. 18–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18)"
     },
     {
      "id": "komp-poly",
      "typ": "vzorec",
      "otazka": "Napiš oba póly a nulu dvoustupňového OZ s Millerovou kapacitou.",
      "jadro": "$p_1\\approx-\\frac{1}{g_{m6}R_IR_{II}C_C}$, $p_2\\approx-\\frac{g_{m6}}{C_L}$, $z_1=+\\frac{g_{m6}}{C_C}$",
-     "zdroj": "Přednáška 05, s. 19–20"
+     "zdroj": "[05, s. 19–20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)"
     },
     {
      "id": "komp-stepeni",
      "typ": "vysvetli",
      "otazka": "Vysvětli rozštěpení pólů: proč jeden pól klesne a druhý stoupne?",
      "jadro": "V uzlu 1. stupně se $C_C$ projeví jako $C_C(1+g_{m6}R_{II})$, proto $p_1$ klesne. Na vysokých kmitočtech $C_C$ spojí drain a hradlo M6, výstup má odpor $\\frac{1}{g_{m6}}$ a $p_2$ stoupne.",
-     "zdroj": "Přednáška 05, s. 18–20"
+     "zdroj": "[05, s. 18–20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18)"
     },
     {
      "id": "komp-gb",
@@ -593,7 +593,7 @@
      "otazka": "Odvoď šířku pásma GB dvoustupňového OZ z jeho zisku a dominantního pólu.",
      "jadro": "$GB=A_v\\lvert p_1\\rvert=g_{m1}R_Ig_{m6}R_{II}\\cdot\\frac{1}{g_{m6}R_IR_{II}C_C}=\\frac{g_{m1}}{C_C}$ (rad/s)",
      "proc": "Odpory i $g_{m6}$ se vykrátí. GB proto určuje jen vstupní pár a kompenzační kapacita.",
-     "zdroj": "Přednáška 05, s. 21"
+     "zdroj": "[05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)"
     },
     {
      "id": "komp-nula",
@@ -605,7 +605,7 @@
       "nebo odpor $R_Z=1/g_{m6}$ v sérii s $C_C$ (mimo podklady)"
      ],
      "proc": "Signál projde přes $C_C$ přímo na výstup proti proudu M6. Na kmitočtu nuly se oba proudy vyrovnají.",
-     "zdroj": "Přednáška 05, s. 19–21; přednáška 06, s. 10"
+     "zdroj": "[05, s. 19–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); 06, s. 10"
     }
    ]
   },
@@ -618,7 +618,7 @@
      "otazka": "Co je fázová bezpečnost a jakou hodnotu při návrhu OZ chceš?",
      "jadro": "Je to fáze, která zbývá do −180° na kmitočtu, kde má otevřená smyčka zisk 0 dB. Cíl je **60°**, minimum 45°.",
      "proc": "Čím menší rezerva, tím víc odezva na skok překmitává. Pod 0° obvod osciluje.",
-     "zdroj": "Přednáška 05, s. 12–14"
+     "zdroj": "[05, s. 12–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=12)"
     },
     {
      "id": "pm-nejhorsi",
@@ -626,7 +626,7 @@
      "otazka": "Který neinvertující zesilovač s OZ je na stabilitu nejhorší: se ziskem 10, nebo sledovač?",
      "jadro": "Sledovač. Zpětnovazební přenos je F = 1, zisk smyčky je největší a protne 0 dB na nejvyšším kmitočtu.",
      "proc": "Na vyšším kmitočtu už víc ubírá fázi druhý pól $p_2$. Proto se OZ kompenzuje pro F = 1.",
-     "zdroj": "Přednáška 05, s. 17"
+     "zdroj": "[05, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17)"
     },
     {
      "id": "pm-vzorec",
@@ -634,7 +634,7 @@
      "otazka": "Napiš fázovou bezpečnost OZ se dvěma póly a nulou v pravé polorovině.",
      "jadro": "$\\Phi_M\\approx90^\\circ-\\arctan\\frac{GB}{\\lvert p_2\\rvert}-\\arctan\\frac{GB}{z_1}$",
      "proc": "Dominantní pól ubere skoro celých 90°. Druhý pól i nula vpravo fázi dál snižují.",
-     "zdroj": "Přednáška 05, s. 17, 21; přednáška 06, s. 10"
+     "zdroj": "[05, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17), 21; 06, s. 10"
     },
     {
      "id": "pm-cc-mez",
@@ -646,7 +646,7 @@
       "na $p_2$ zbývá 24,3°, tedy $\\lvert p_2\\rvert\\ge2{,}2\\,GB$",
       "$\\frac{g_{m6}}{C_L}\\ge2{,}2\\frac{g_{m1}}{C_C}$ dá $C_C\\ge0{,}22C_L$"
      ],
-     "zdroj": "Přednáška 06, s. 10"
+     "zdroj": "[06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10)"
     },
     {
      "id": "komp-vetsi-cl",
@@ -654,7 +654,7 @@
      "otazka": "Zátěž $C_L$ dvoustupňového OZ zdvojnásobíš. Co se stane s $p_2$, GB a PM?",
      "jadro": "$p_2$ klesne na polovinu, GB se skoro nezmění, PM klesne. Oprava: větší $C_C$ nebo $g_{m6}$.",
      "proc": "$GB=\\frac{g_{m1}}{C_C}$ na $C_L$ nezávisí, ale $p_2=-\\frac{g_{m6}}{C_L}$ se k němu přiblíží. U jednostupňového OTA je to naopak.",
-     "zdroj": "Přednáška 05, s. 20–21"
+     "zdroj": "[05, s. 20–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)"
     },
     {
      "id": "komp-vetsi-cc",
@@ -662,7 +662,7 @@
      "otazka": "Fázová bezpečnost je malá, a tak zdvojnásobíš $C_C$. Co tím pokazíš?",
      "jadro": "GB i SR klesnou na polovinu a vzroste plocha. $GB=\\frac{g_{m1}}{C_C}$, $SR=\\frac{I_5}{C_C}$.",
      "proc": "Abych GB a SR vrátil, musel bych zvětšit $g_{m1}$ i $I_5$, tedy spotřebu.",
-     "zdroj": "Přednáška 05, s. 21, 26; přednáška 06, s. 17"
+     "zdroj": "[05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21), 26; 06, s. 17"
     }
    ]
   },
@@ -678,7 +678,7 @@
       "maximální výstup → M6",
       "minimální výstup → M7"
      ],
-     "zdroj": "Přednáška 02, s. 7; přednáška 06, s. 4–8"
+     "zdroj": "[02, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7); 06, s. 4–8"
     },
     {
      "id": "navrh-poradi",
@@ -692,7 +692,7 @@
       "rozměry podle ICMR a GB",
       "kontroly, pak simulace"
      ],
-     "zdroj": "Přednáška 06, s. 4–8"
+     "zdroj": "[06, s. 4–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)"
     },
     {
      "id": "navrh-cc-i5",
@@ -700,7 +700,7 @@
      "otazka": "Zadání: $C_L$ = 10 pF, SR = 10 V/µs. Zvol $C_C$ a spočítej $I_5$.",
      "jadro": "$C_C>0{,}22\\cdot10$ = 2,2 pF, volím **3 pF**. $I_5=10^7\\cdot3\\cdot10^{-12}$ = **30 µA**",
      "proc": "Při přeběhu nabíjí $C_C$ celý proud $I_5$, proto $SR=\\frac{I_5}{C_C}$.",
-     "zdroj": "Přednáška 06, s. 9–10"
+     "zdroj": "[06, s. 9–10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)"
     },
     {
      "id": "navrh-gm1",
@@ -710,7 +710,7 @@
      "body": [
       "pozor: GB dosazuji v rad/s, ne v Hz"
      ],
-     "zdroj": "Přednáška 06, s. 7, 11"
+     "zdroj": "[06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), 11"
     },
     {
      "id": "navrh-m3",
@@ -718,7 +718,7 @@
      "otazka": "Napiš vztah pro rozměr M3 a M4 z maximálního vstupního napětí.",
      "jadro": "$S_3=\\frac{I_5}{K_P'\\left[V_{DD}-V_{in(max)}-\\lvert V_{T3}\\rvert_{max}+V_{T1min}\\right]^2}$",
      "proc": "Závorka je překročení prahu M3, které zbude při nejvyšším vstupu. Větší S ho zmenší a M1 zůstane v saturaci.",
-     "zdroj": "Přednáška 06, s. 6"
+     "zdroj": "[06, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6)"
     },
     {
      "id": "navrh-m5",
@@ -729,7 +729,7 @@
       "$V_{DS5(sat)}$ má vyjít aspoň 100 mV",
       "když vyjde méně, zvětším $S_1$"
      ],
-     "zdroj": "Přednáška 06, s. 7"
+     "zdroj": "[06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)"
     }
    ]
   },
@@ -745,7 +745,7 @@
       "první podmínka hlídá nulu $z_1$",
       "druhá hlídá pól $p_2$"
      ],
-     "zdroj": "Přednáška 06, s. 7, 12"
+     "zdroj": "[06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), 12"
     },
     {
      "id": "navrh-s6",
@@ -753,7 +753,7 @@
      "otazka": "$S_4$ = 15, $I_5$ = 30 µA, $K_P'$ = 50 µA/V², $g_{m6}$ = 942,5 µS. Spočítej $S_6$ a $I_6$.",
      "jadro": "$g_{m4}=\\sqrt{K_P'S_4I_5}$ = 150 µS, $S_6=S_4\\frac{g_{m6}}{g_{m4}}$ = **94**, $I_6=\\frac{g_{m6}^2}{2K_P'S_6}$ = **95 µA**",
      "proc": "V klidu má M6 stejné $V_{SG}$ jako M4, proto je $g_m$ úměrné S.",
-     "zdroj": "Přednáška 06, s. 7, 12–13"
+     "zdroj": "[06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), 12–13"
     },
     {
      "id": "navrh-s7",
@@ -761,7 +761,7 @@
      "otazka": "$S_5$ = 4,5, $I_5$ = 30 µA, $I_6$ = 95 µA, $K_N'$ = 110 µA/V². Spočítej $S_7$ a jeho saturační napětí.",
      "jadro": "$S_7=S_5\\frac{I_6}{I_5}$ = 14,25 → **14**, $V_{DS7(sat)}=\\sqrt{\\frac{2\\cdot95}{110\\cdot14}}$ = **0,35 V**",
      "proc": "M7 a M5 mají stejné $V_{GS}$, proud se dělí v poměru rozměrů. $V_{DS7(sat)}$ určuje nejnižší výstup.",
-     "zdroj": "Přednáška 06, s. 8, 14"
+     "zdroj": "[06, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), 14"
     },
     {
      "id": "navrh-zisk-vykon",
@@ -771,7 +771,7 @@
      "body": [
       "výkon je bez větve reference M8"
      ],
-     "zdroj": "Přednáška 06, s. 8, 14"
+     "zdroj": "[06, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), 14"
     },
     {
      "id": "navrh-vetsi-zisk",
@@ -784,7 +784,7 @@
       "kaskoda: menší rozkmit"
      ],
      "proc": "Při pevných rozměrech je $g_m\\propto\\sqrt I$ a $r_{ds}\\propto\\frac1I$, takže zisk dvou stupňů jde jako $\\frac1I$.",
-     "zdroj": "Přednáška 06, s. 8, 16–17, 31–35"
+     "zdroj": "[06, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), 16–17, 31–35"
     }
    ]
   },
@@ -797,7 +797,7 @@
      "otazka": "2. stupeň OZ má budit $R_L$ = 100 kΩ, jeho $r_{ds}$ jsou v MΩ. Pomůže prodloužit L?",
      "jadro": "Skoro ne. $A_{v2}=g_{m6}(r_{ds6}\\parallel r_{ds7}\\parallel R_L)\\approx g_{m6}R_L$. Pomůže větší $g_{m6}$, tedy proud, nebo výstupní sledovač.",
      "proc": "V paralelním spojení rozhoduje nejmenší odpor a tím je $R_L$.",
-     "zdroj": "Cvičení hw05; kap. 5"
+     "zdroj": "[cvičení 007, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=14); hw05"
     },
     {
      "id": "oz-i5-polovina",
@@ -805,7 +805,7 @@
      "otazka": "Proud $I_5$ klesne na polovinu, rozměry i $C_C$ zůstanou. Jak se změní SR, GB a zisk 1. stupně?",
      "jadro": "SR klesne na 1/2, GB klesne asi na 0,71 a zisk 1. stupně vzroste asi 1,41krát.",
      "proc": "$SR\\propto I_5$, $GB\\propto g_{m1}\\propto\\sqrt{I_5}$, $A_{v1}\\propto\\frac{g_{m1}}{I_5}\\propto\\frac{1}{\\sqrt{I_5}}$. Platí v silné inverzi.",
-     "zdroj": "Přednáška 06, s. 16–17; čísla vlastní"
+     "zdroj": "[06, s. 16–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=16); čísla vlastní"
     },
     {
      "id": "oz-gb-hz",
@@ -813,7 +813,7 @@
      "otazka": "Student spočítal $g_{m1}=GB\\cdot C_C=5\\cdot10^6\\cdot3\\cdot10^{-12}$ = 15 µS. Kde je chyba?",
      "jadro": "GB dosadil v Hz. Patří tam $2\\pi\\cdot5\\cdot10^6$ rad/s, správně vyjde **94 µS**.",
      "proc": "Vztah $GB=\\frac{g_{m1}}{C_C}$ vychází z impedance kapacity, a ta obsahuje úhlový kmitočet.",
-     "zdroj": "Přednáška 06, s. 7, 11"
+     "zdroj": "[06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), 11"
     },
     {
      "id": "oz-nula-slide",
@@ -821,7 +821,7 @@
      "otazka": "Na slidu 06 s. 10 stojí, že nula má ležet desetkrát níž než GB. Je to správně?",
      "jadro": "Není. Nula v pravé polorovině musí ležet desetkrát **výš** než GB, tedy $z_1\\ge10\\,GB$ a $g_{m6}\\ge10g_{m1}$.",
      "proc": "Na $10\\,GB$ ubere z fáze jen 5,7°. Kdyby ležela pod GB, ubrala by přes 45°.",
-     "zdroj": "Přednáška 06, s. 10; oprava podle vzorců na s. 12"
+     "zdroj": "[06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10); oprava podle vzorců na s. 12"
     },
     {
      "id": "oz-kaskoda-schema",
@@ -834,7 +834,7 @@
       "výstup je třeba posunout na úroveň vhodnou pro 2. stupeň"
      ],
      "obrazek": "magistr/B2M34NAIO/img/oz-kaskoda.svg",
-     "zdroj": "Přednáška 06, s. 31–34"
+     "zdroj": "[06, s. 31–34](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31)"
     }
    ]
   },
@@ -851,14 +851,14 @@
      ],
      "proc": "Když kontrola nevyjde, vracím se tam, kde chyba vznikla. Po GDSII už se platí nové masky.",
      "obrazek": "magistr/B2M34NAIO/img/postup-navrhu.svg",
-     "zdroj": "Přednáška 02, s. 6"
+     "zdroj": "[02, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6)"
     },
     {
      "id": "postup-navrat",
      "typ": "co-kdyz",
      "otazka": "Post-layout simulace ukáže fázovou bezpečnost 40° místo 60°. Kam se v postupu vrátíš?",
      "jadro": "K layoutu, když jde parazitní kapacita zmenšit. Jinak k zapojení, kde zvětším rezervu. Pak znovu DRC, LVS, extrakce a simulace.",
-     "zdroj": "Přednáška 02, s. 6; přednáška 06, s. 29"
+     "zdroj": "[02, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6); 06, s. 29"
     },
     {
      "id": "postup-postlayout",
@@ -869,7 +869,7 @@
       "zopakuju AC: póly, zisk, PM",
       "zopakuju tran: SR nahoru i dolů, ustálení"
      ],
-     "zdroj": "Přednáška 02, s. 26; přednáška 06, s. 29"
+     "zdroj": "[02, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=26); 06, s. 29"
     },
     {
      "id": "postup-analog-vs-cislo",
@@ -882,7 +882,7 @@
       "rozkmit proti přesnosti"
      ],
      "proc": "Neexistuje jedno číslo, které by šlo optimalizovat. Při změně technologie se analog navrhuje znovu.",
-     "zdroj": "Přednáška 02, s. 2–5"
+     "zdroj": "[02, s. 2–5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=2)"
     },
     {
      "id": "test-wafer",
@@ -894,7 +894,7 @@
       "test musí být rychlý, čas testeru je v ceně",
       "charakterizace = podrobné měření několika kusů"
      ],
-     "zdroj": "Přednáška 02, s. 27–29; přednáška 01, s. 48"
+     "zdroj": "[02, s. 27–29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=27); 01, s. 48"
     }
    ]
   },
@@ -907,14 +907,14 @@
      "otazka": "Čím se liší analýza v corners a Monte Carlo a k čemu je která?",
      "jadro": "Corners posunou všechny tranzistory stejného typu stejně a hledají krajní případy. Monte Carlo mění každý prvek zvlášť a dá rozdělení, tedy offset a výtěžnost.",
      "obrazek": "magistr/B2M34NAIO/img/corners.svg",
-     "zdroj": "Přednáška 02, s. 9–10; přednáška 06, s. 18–19"
+     "zdroj": "[02, s. 9–10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9); 06, s. 18–19"
     },
     {
      "id": "corners-offset",
      "typ": "co-kdyz",
      "otazka": "OZ prošel všemi corners s nulovým offsetem. Můžeš tvrdit, že vyrobené kusy offset mít nebudou?",
      "jadro": "Nemůžu. Corner změní oba tranzistory páru stejně, rozdíl mezi nimi zůstane nulový. Offset ukáže až Monte Carlo s mismatchem.",
-     "zdroj": "Přednáška 02, s. 10; přednáška 06, s. 36"
+     "zdroj": "[02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10); 06, s. 36"
     },
     {
      "id": "corners-nejhorsi",
@@ -925,7 +925,7 @@
       "zisk klesl ze 101,5 na 52,7 dB",
       "PM klesla na 26,4°"
      ],
-     "zdroj": "Přednáška 06, s. 19"
+     "zdroj": "[06, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=19)"
     },
     {
      "id": "pelgrom-vzorec",
@@ -936,7 +936,7 @@
       "první člen: náhodný, klesá s plochou",
       "druhý člen: gradient, roste se vzdáleností"
      ],
-     "zdroj": "Přednáška 02, s. 10; přednáška 06, s. 37"
+     "zdroj": "[02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10); 06, s. 37"
     },
     {
      "id": "pelgrom-cislo",
@@ -944,7 +944,7 @@
      "otazka": "Pár má mít $\\sigma(\\Delta V_T)$ = 1 mV, $A_{VT}$ = 6,45 mV·µm, L = 1 µm. Jaké W? A co pro 0,5 mV?",
      "jadro": "$WL=\\left(\\frac{6{,}45}{1}\\right)^2$ = 41,6 µm², tedy **W = 41,6 µm**. Pro 0,5 mV **čtyřnásobek**.",
      "proc": "$\\sigma$ klesá jen s odmocninou plochy, poloviční chyba proto stojí čtyřikrát větší plochu.",
-     "zdroj": "Vlastní příklad podle přednášky 06, s. 37–38"
+     "zdroj": "Vlastní; [06, s. 37–38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37)"
     }
    ]
   },
@@ -963,14 +963,14 @@
       "overlap: překryv dvou vrstev",
       "extension: přesah, třeba poly přes difúzi"
      ],
-     "zdroj": "Přednáška 02, s. 23"
+     "zdroj": "[02, s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)"
     },
     {
      "id": "drc-poruseni",
      "typ": "co-kdyz",
      "otazka": "Co se může stát, když porušíš width, space nebo extension hradla?",
      "jadro": "Width: vodič se přeruší. Space: dva vodiče se zkratují. Extension: poly nezakryje celou šířku kanálu a drain se zkratuje se source.",
-     "zdroj": "Přednáška 02, s. 23; kap. 10"
+     "zdroj": "[02, s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23); kap. 10"
     },
     {
      "id": "drc-lvs-rozdil",
@@ -980,7 +980,7 @@
      "body": [
       "LVS: stejné součástky, spoje i rozměry"
      ],
-     "zdroj": "Přednáška 02, s. 23–24"
+     "zdroj": "[02, s. 23–24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)"
     },
     {
      "id": "lvs-selze",
@@ -993,7 +993,7 @@
       "dummy nebo anténní dioda chybí ve schématu",
       "chybí popisek pinu"
      ],
-     "zdroj": "Přednáška 02, s. 24; cvičení 009"
+     "zdroj": "[02, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24); cvičení 009"
     }
    ]
   },
@@ -1010,7 +1010,7 @@
       "polohy B: 1 + 2 = 3"
      ],
      "obrazek": "magistr/B2M34NAIO/img/matching.svg",
-     "zdroj": "Přednáška 06, s. 21; cvičení 009, s. 26–28"
+     "zdroj": "[06, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21); 009, s. 29"
     },
     {
      "id": "abba-meze",
@@ -1018,7 +1018,7 @@
      "otazka": "Pár je v uspořádání ABBA. Které chyby shody v něm přesto zůstanou?",
      "jadro": "Náhodný mismatch a gradienty vyššího řádu. Kvadratický: $0^2+3^2=9$ proti $1^2+2^2=5$.",
      "proc": "Náhodnou chybu zmenší jen plocha: $\\sigma=\\frac{A_{VT}}{\\sqrt{WL}}$.",
-     "zdroj": "Cvičení 009, s. 26–28; přednáška 02, s. 10"
+     "zdroj": "[cvičení 009, s. 29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29); 02, s. 14"
     },
     {
      "id": "dummy",
@@ -1030,7 +1030,7 @@
       "cena: plocha a parazitní kapacita"
      ],
      "proc": "Krajní prst se jinak leptá a STI v něm vytváří jiné mechanické napětí. Připojení zajistí, že dummy nevede a neplave.",
-     "zdroj": "Cvičení 009, s. 28; přednáška 06, s. 21"
+     "zdroj": "[cvičení 009, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28); 06, s. 21"
     },
     {
      "id": "wpe",
@@ -1038,7 +1038,7 @@
      "otazka": "Co je WPE, jak se proti němu bránit a proč vadí víc páru?",
      "jadro": "U hrany jámy je víc dotace a posune se $V_T$. Obrana je odstup: ve cvičení aspoň 3 µm pro zrcadla a 5 µm pro pár.",
      "proc": "Ionty se při implantaci jámy odrážejí od hrany rezistu. U páru jde rozdíl $V_T$ přímo do vstupního offsetu.",
-     "zdroj": "Cvičení 009, s. 33, 35"
+     "zdroj": "[cvičení 009, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=33); 009, s. 32"
     },
     {
      "id": "zrcadlo-1-4",
@@ -1049,7 +1049,7 @@
       "poloha R je 2",
       "průměr poloh O: (0 + 1 + 3 + 4) / 4 = 2"
      ],
-     "zdroj": "Vlastní příklad podle cvičení 009 a přednášky 06, s. 22"
+     "zdroj": "Vlastní; [cvičení 009, s. 29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29)"
     }
    ]
   },
@@ -1065,7 +1065,7 @@
       "kontroluje se poměr plochy kovu k ploše hradla"
      ],
      "obrazek": "magistr/B2M34NAIO/img/antenna.svg",
-     "zdroj": "Cvičení 009; kap. 9"
+     "zdroj": "[cvičení 009, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13); děj mimo"
     },
     {
      "id": "antena-oprava",
@@ -1077,7 +1077,7 @@
       "dioda: odvede náboj do substrátu, v provozu je v závěru"
      ],
      "obrazek": "magistr/B2M34NAIO/img/antenna.svg",
-     "zdroj": "Cvičení 009; kap. 9"
+     "zdroj": "[cvičení 009, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13); děj mimo"
     },
     {
      "id": "latch-up",
@@ -1091,14 +1091,14 @@
      ],
      "proc": "Úbytek na odporu jámy nebo substrátu otevře parazitní bipolární tranzistor a ten otevře druhý.",
      "obrazek": "magistr/B2M34NAIO/img/latch-up.svg",
-     "zdroj": "Přednáška 01, s. 58 (jen zmínka); podrobnosti mimo podklady"
+     "zdroj": "[01, s. 58](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58) (zmínka); jinak mimo"
     },
     {
      "id": "sti-lod",
      "typ": "vysvetli",
      "otazka": "Co způsobuje STI/LOD a jak se proti tomu layoutuje?",
      "jadro": "Oxid příkopu tlačí na aktivní oblast a mění pohyblivost: proud NMOS klesá, PMOS roste. Obrana: souvislá difúze s dummy prsty, hradlo aspoň 2,5 µm od STI.",
-     "zdroj": "Cvičení 009; kap. 9"
+     "zdroj": "[cvičení 009, s. 34–35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34)"
     }
    ]
   },
@@ -1110,7 +1110,7 @@
      "typ": "vysvetli",
      "otazka": "Vyjmenuj čtyři způsoby realizace ASIC a pro jak velkou sérii se který hodí.",
      "jadro": "Plně zákaznický: analog a obří série. Standardní buňky: velké série. Hradlové pole: střední série. FPGA: malé série a prototyp.",
-     "zdroj": "Přednáška 02, s. 35–73"
+     "zdroj": "[02, s. 35–73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35)"
     },
     {
      "id": "asic-masky",
@@ -1118,7 +1118,7 @@
      "otazka": "Kolik masek se vyrábí na míru u jednotlivých typů ASIC?",
      "jadro": "Plně zákaznický a standardní buňky: všechny. Hradlové pole: jen kovy. FPGA: žádná.",
      "proc": "Méně vlastních masek znamená levnější a rychlejší návrh, ale horší využití plochy a pomalejší čip.",
-     "zdroj": "Přednáška 02, s. 36–47, 68"
+     "zdroj": "[02, s. 36–47](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36), 68"
     },
     {
      "id": "asic-zvrat",
@@ -1126,7 +1126,7 @@
      "otazka": "ASIC: fixní náklady 600 000 Kč a 10 Kč/ks. FPGA: 10 000 Kč a 250 Kč/ks. Od kolika kusů se vyplatí ASIC?",
      "jadro": "$n=\\frac{600\\,000-10\\,000}{250-10}$ = 2458,3, tedy od **2459 kusů**",
      "obrazek": "magistr/B2M34NAIO/img/asic-naklady.svg",
-     "zdroj": "Vlastní příklad podle přednášky 02, s. 73"
+     "zdroj": "Vlastní; [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)"
     },
     {
      "id": "fpga-pomalejsi",
@@ -1134,7 +1134,7 @@
      "otazka": "Proč je stejná logika v FPGA pomalejší a má větší spotřebu než ve standardních buňkách?",
      "jadro": "Spoje vedou přes programovatelné spínače, které mají větší odpor a kapacitu.",
      "proc": "Zpoždění spoje je úměrné RC. Větší kapacita se navíc při každém přepnutí nabíjí a zvyšuje spotřebu.",
-     "zdroj": "Přednáška 02, s. 68–72"
+     "zdroj": "[02, s. 68–72](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68)"
     }
    ]
   },
@@ -1147,14 +1147,14 @@
      "otazka": "Čím se liší PLA, PAL a PROM?",
      "jadro": "Tím, která matice je programovatelná. **PLA:** AND i OR. **PAL:** jen AND. **PROM:** jen OR.",
      "proc": "Logická funkce se realizuje jako součet součinů: matice AND a za ní matice OR.",
-     "zdroj": "Přednáška 02, s. 53–67"
+     "zdroj": "[02, s. 53–67](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53)"
     },
     {
      "id": "plovouci-hradlo",
      "typ": "vysvetli",
      "otazka": "Jak je uložený bit v tranzistoru s plovoucím hradlem?",
      "jadro": "Nábojem na izolovaném hradle. Přidané elektrony zvednou $V_T$ a tranzistor při čtecím napětí nevede.",
-     "zdroj": "Přednáška 02, s. 55–56"
+     "zdroj": "[02, s. 55–56](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=55)"
     },
     {
      "id": "eeprom-dva",
@@ -1162,7 +1162,7 @@
      "otazka": "Proč má buňka EEPROM dva tranzistory?",
      "jadro": "$V_T$ se po tunelování špatně hlídá. Druhý, výběrový tranzistor buňku odpojí, když se nečte.",
      "proc": "Při mazání se může odebrat moc náboje. Buňka by pak vedla stále a zkazila čtení celého sloupce.",
-     "zdroj": "Přednáška 02, s. 57–58; přemazání je mimo podklady"
+     "zdroj": "[02, s. 57–58](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=57); přemazání je mimo podklady"
     },
     {
      "id": "soi",
@@ -1174,7 +1174,7 @@
       "provoz až do 250 °C",
       "odolnost proti záření"
      ],
-     "zdroj": "Přednáška 01, s. 58"
+     "zdroj": "[01, s. 58](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58)"
     },
     {
      "id": "opc-psm",
@@ -1185,7 +1185,7 @@
       "další krok je EUV s vlnovou délkou 13,5 nm"
      ],
      "proc": "Kreslené tvary jsou menší než vlnová délka světla, proto difrakce zakulacuje rohy a zkracuje čáry.",
-     "zdroj": "Přednáška 01, s. 55–56"
+     "zdroj": "[01, s. 55–56](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55)"
     }
    ]
   },
@@ -1201,7 +1201,7 @@
       "nepřidá logiku ani plochu",
       "zpomalí simulaci nejvýš o 15–30 %"
      ],
-     "zdroj": "Přednáška Šťastný, s. 12–15, 32"
+     "zdroj": "[Šťastný, s. 12–15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=12), 32"
     },
     {
      "id": "psl-fifo",
@@ -1213,7 +1213,7 @@
       "**never**: nesmí nastat nikdy",
       "**@rising_edge(clk)**: vzorkuje se na hraně hodin"
      ],
-     "zdroj": "Vlastní příklad podle přednášky Šťastný, s. 23–26"
+     "zdroj": "Vlastní; [Šťastný, s. 23–26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23)"
     },
     {
      "id": "black-white",
@@ -1221,7 +1221,7 @@
      "otazka": "Čím se liší black box a white box verifikace?",
      "jadro": "Black box sleduje jen výstupy bloku. White box kontroluje i vnitřní stavy, třeba pomocí assertions.",
      "proc": "Vnitřní chyba se na výstup může dostat pozdě nebo vůbec. Kontrola uvnitř ji ukáže tam, kde vznikla.",
-     "zdroj": "Přednáška Šťastný, s. 9–10"
+     "zdroj": "[Šťastný, s. 9–10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=9)"
     },
     {
      "id": "assert-assume-cover",
@@ -1232,14 +1232,14 @@
       "FIFO: assert hlídá zákaz zápisu do plné",
       "FIFO: cover ověří, že stav „plno“ vůbec nastal"
      ],
-     "zdroj": "Přednáška Šťastný, s. 17–26; kap. 15"
+     "zdroj": "[Šťastný, s. 17–26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=17); kap. 15"
     },
     {
      "id": "psl-sekvence",
      "typ": "vysvetli",
      "otazka": "Co v PSL znamená `req[->2]`?",
      "jadro": "Sekvenci, která končí **druhým výskytem** `req`. Mezi výskyty mohou být takty, kdy `req` neplatí.",
-     "zdroj": "Přednáška Šťastný, s. 27–28; kap. 15"
+     "zdroj": "[Šťastný, s. 27–28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=27); kap. 15"
     }
    ]
   },
@@ -1252,14 +1252,14 @@
      "otazka": "Testy dosáhly 100 % code coverage. Je tím návrh správně?",
      "jadro": "Není. Coverage říká jen, že se kód vykonal, ne že dělá, co má. Chybějící funkci neodhalí.",
      "proc": "Nástroj počítá pokrytí z napsaného kódu. O tom, co v něm podle specifikace chybí, neví.",
-     "zdroj": "Přednáška Šťastný, s. 42–45"
+     "zdroj": "[Šťastný, s. 42–45](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=42)"
     },
     {
      "id": "coverage-funkcni",
      "typ": "vysvetli",
      "otazka": "Čím se liší funkční pokrytí od code coverage?",
      "jadro": "Funkční pokrytí píše verifikátor ručně podle specifikace a ptá se, zda nastaly důležité situace. Code coverage počítá nástroj sám z kódu.",
-     "zdroj": "Přednáška Šťastný, s. 42–45"
+     "zdroj": "[Šťastný, s. 42–45](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=42)"
     },
     {
      "id": "crv",
@@ -1273,14 +1273,14 @@
       "funkční pokrytí"
      ],
      "proc": "Ručně psaný test ověří jen to, co verifikátora napadlo. Náhodný test najde i nečekané případy.",
-     "zdroj": "Přednáška Šťastný, s. 37–41"
+     "zdroj": "[Šťastný, s. 37–41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=37)"
     },
     {
      "id": "crv-opakovani",
      "typ": "co-kdyz",
      "otazka": "Náhodný test našel chybu po hodině běhu. Jak ji zopakuješ po opravě?",
      "jadro": "Spustím ho se stejným **semínkem** (seed), generátor vytvoří stejnou posloupnost stimulů. Semínko se proto ukládá do logu.",
-     "zdroj": "Přednáška Šťastný, s. 41"
+     "zdroj": "[Šťastný, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=41)"
     }
    ]
   },
@@ -1296,7 +1296,7 @@
       "$\\lvert A_V\\rvert=\\frac{g_m}{I_D}\\cdot I_Dr_{out}$",
       "první činitel volí IC, druhý délka L"
      ],
-     "zdroj": "Cvičení 003, s. 8–24"
+     "zdroj": "[cvičení 003, s. 12–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)"
     },
     {
      "id": "gmid-postup",
@@ -1306,7 +1306,7 @@
      "body": [
       "$I_\\square$ je technologický proud pro W/L = 1"
      ],
-     "zdroj": "Cvičení 003, s. 8–24; cvičení 004, s. 19"
+     "zdroj": "[cvičení 004, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=22); 004, s. 19"
     },
     {
      "id": "gmid-graf",
@@ -1314,7 +1314,7 @@
      "otazka": "Nakresli závislost $g_m/I_D$ a $V_{DSAT}$ na inverzním koeficientu IC. Kde pracuje pár a kde zrcadla?",
      "jadro": "$g_m/I_D$ je ve slabé inverzi stálé a k silné klesá, $V_{DSAT}$ naopak roste. Pár leží u IC ≈ 0,1, zrcadla u IC 10–25.",
      "obrazek": "magistr/B2M34NAIO/img/gmid-ic.svg",
-     "zdroj": "Cvičení 004, s. 2–7; křivky z modelu EKV jsou vlastní výpočet"
+     "zdroj": "[cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15); křivky EKV vlastní"
     },
     {
      "id": "gmid-max",
@@ -1322,14 +1322,14 @@
      "otazka": "Jaké je největší $g_m/I_D$ MOSFETu s n = 1,355 při 300 K? Porovnej s bipolárním tranzistorem.",
      "jadro": "$\\frac{1}{nU_T}=\\frac{1}{1{,}355\\cdot25{,}85\\,\\mathrm{mV}}$ = **28,5 V⁻¹**, bipolární $\\frac{1}{U_T}$ = 38,7 V⁻¹",
      "proc": "Ve slabé inverzi je proud exponenciální, ale hradlo řídí povrchový potenciál jen z části $\\frac1n$ přes kapacitní dělič.",
-     "zdroj": "Cvičení 004, s. 2–7"
+     "zdroj": "[cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15); 004, s. 4"
     },
     {
      "id": "gmid-priklad",
      "typ": "odhad",
      "otazka": "$I_\\square$ = 388 nA, W/L = 20/2 µm, $I_D$ = 2 µA, max. $g_m/I_D$ = 28,55 V⁻¹. Urči IC, oblast a $g_m$.",
      "jadro": "$IC=\\frac{2}{0{,}388\\cdot10}$ = **0,515**, střední inverze. $\\frac{g_m}{I_D}=28{,}55\\frac{2}{1+\\sqrt{1+4IC}}$ = 20,8 V⁻¹, $g_m$ = **41,5 µS**",
-     "zdroj": "Vlastní příklad; konstanty cvičení 004, s. 4, vztah EKV je mimo podklady"
+     "zdroj": "[cvičení 004, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4) (konstanty); EKV mimo"
     }
    ]
   },
@@ -1344,21 +1344,21 @@
      "body": [
       "vstupní pár bývá ve slabé inverzi a zároveň v saturaci"
      ],
-     "zdroj": "Cvičení 004, s. 2–7"
+     "zdroj": "[cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15); 03, s. 6"
     },
     {
      "id": "vdsat-velikost",
      "typ": "odhad",
      "otazka": "Jak velké je přibližně $V_{DSAT}$ ve slabé inverzi a jak velké v silné?",
      "jadro": "Ve slabé asi $4U_T\\approx$ **100 mV** a s proudem se skoro nemění. V silné zhruba $V_{OV}$, u zrcadel 200–300 mV.",
-     "zdroj": "Cvičení 004, s. 2–7"
+     "zdroj": "[cvičení 004, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=13); 004, s. 17"
     },
     {
      "id": "vlastni-zisk",
      "typ": "vzorec",
      "otazka": "Napiš vlastní zisk tranzistoru a řekni, čím ho zvětšíš.",
      "jadro": "$A_i=g_mr_o=\\frac{g_m}{I_D}V_A$. Zvětší ho delší L, protože $V_A\\propto L$, a posun ke slabé inverzi.",
-     "zdroj": "Kap. 1, malosignálový model"
+     "zdroj": "[cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18); 003, s. 12"
     },
     {
      "id": "vlastni-zisk-proud",
@@ -1366,7 +1366,7 @@
      "otazka": "Proud tranzistoru vzroste čtyřikrát. Co udělá vlastní zisk při stálém IC a co při stálém W/L v silné inverzi?",
      "jadro": "Při stálém IC (W/L taky čtyřikrát větší) se nezmění. Při stálém W/L klesne na polovinu.",
      "proc": "Při stálém W/L je $g_m\\propto\\sqrt I$ a $r_o\\propto\\frac1I$. Při stálém IC je $g_m\\propto I$ a proud se vykrátí.",
-     "zdroj": "Kap. 1; číselný příklad vlastní"
+     "zdroj": "[cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18); čísla vlastní"
     },
     {
      "id": "mosfet-model",
@@ -1378,7 +1378,7 @@
       "$r_o=\\frac{1}{\\lambda I_D}$"
      ],
      "obrazek": "magistr/B2M34NAIO/img/mosfet-maly-signal.svg",
-     "zdroj": "Přednáška 03, s. 13, 39; kapacity kap. 1"
+     "zdroj": "[03, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13); 03, s. 39"
     }
    ]
   },
@@ -1390,7 +1390,7 @@
      "typ": "vysvetli",
      "otazka": "Jak vznikne v bandgapu napětí, které skoro nezávisí na teplotě?",
      "jadro": "Sečte se $V_{BE}$, které s teplotou klesá asi o 2 mV/°C (CTAT), a násobek $\\Delta V_{BE}=U_T\\ln N$, který roste (PTAT). Sklony se vyruší.",
-     "zdroj": "Cvičení 002, s. 3–23"
+     "zdroj": "[cvičení 002, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10)"
     },
     {
      "id": "bgr-brokaw",
@@ -1403,7 +1403,7 @@
       "vstup „+“ OZ patří na kolektor Q1"
      ],
      "obrazek": "magistr/B2M34NAIO/img/brokaw.svg",
-     "zdroj": "Cvičení 002, s. 3–23"
+     "zdroj": "[cvičení 002, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12)"
     },
     {
      "id": "bgr-vzorec",
@@ -1415,14 +1415,14 @@
       "větví teče $I=\\frac{\\Delta V_{BE}}{R_2}$",
       "odporem $R_1$ teče $2I$"
      ],
-     "zdroj": "Cvičení 002, s. 3–23"
+     "zdroj": "[cvičení 002, s. 14–16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)"
     },
     {
      "id": "bgr-12v",
      "typ": "vysvetli",
      "otazka": "Proč vychází napětí bandgapu z křemíku vždy asi 1,2 V?",
      "jadro": "$V_{BE}$ extrapolované k 0 K míří k $E_g/q$. PTAT člen přidá právě to, co s teplotou ubylo, proto součet vyjde $\\frac{E_g}{q}$ plus malý člen s $U_T$.",
-     "zdroj": "Cvičení 002, s. 3–23; přesný vztah je mimo podklady"
+     "zdroj": "[cvičení 002, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10); vztah mimo podklady"
     },
     {
      "id": "bgr-cislo",
@@ -1432,7 +1432,7 @@
      "body": [
       "sklon $\\Delta V_{BE}$ je $\\frac{59{,}5\\,\\mathrm{mV}}{300\\,\\mathrm{K}}$ = 0,1985 mV/K"
      ],
-     "zdroj": "Vlastní příklad podle cvičení 002"
+     "zdroj": "Vlastní příklad; [cvičení 002, s. 16–18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16)"
     }
    ]
   },
@@ -1445,7 +1445,7 @@
      "otazka": "Co dělá operační zesilovač v bandgapu a jak se projeví jeho offset?",
      "jadro": "Vyrovná napětí kolektorů. Se stejnými kolektorovými odpory tak vyrovná i proudy, jinak by neplatilo $\\Delta V_{BE}=U_T\\ln N$.",
      "proc": "Offset OZ proudy obou větví rozváží a chyba přejde do výstupního napětí.",
-     "zdroj": "Cvičení 002, s. 3–23"
+     "zdroj": "[cvičení 002, s. 12–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12)"
     },
     {
      "id": "bgr-startup",
@@ -1458,7 +1458,7 @@
      ],
      "proc": "Bez proudu jsou obě větve stejné, OZ vidí nulový rozdíl a nic ho nenutí reagovat.",
      "obrazek": "magistr/B2M34NAIO/img/bgr-startup.svg",
-     "zdroj": "Kap. 7; startovací obvod je mimo podklady"
+     "zdroj": "[cvičení 008, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=18); obvod je mimo podklady"
     },
     {
      "id": "bgr-odpory",
@@ -1466,7 +1466,7 @@
      "otazka": "Všechny odpory bandgapu vyjdou o 20 % větší. Co se stane s výstupním napětím?",
      "jadro": "Skoro nic, záleží na poměru $R_1/R_2$. Proud klesne o 17 % a $V_{BE}$ jen o $U_T\\ln1{,}2\\approx$ **4,7 mV**.",
      "proc": "Oba odpory se složí ze stejných jednotek, takže se odchylka technologie v poměru vykrátí.",
-     "zdroj": "Cvičení 002, s. 3–23; číselný odhad vlastní"
+     "zdroj": "[cvičení 002, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14); číslo vlastní"
     },
     {
      "id": "bgr-parabola",
@@ -1477,7 +1477,7 @@
       "ve cvičení: vrchol 38 °C, změna 2,5 mV od −40 do 125 °C"
      ],
      "obrazek": "magistr/B2M34NAIO/img/bgr-teplota.svg",
-     "zdroj": "Cvičení 008, s. 7–35; člen T ln T je mimo podklady"
+     "zdroj": "[cvičení 008, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=17); T ln T mimo"
     },
     {
      "id": "bgr-sklon",
@@ -1485,7 +1485,7 @@
      "otazka": "Napětí bandgapu v celém rozsahu s teplotou klesá. Jak změníš $R_1$?",
      "jadro": "Zvětším ho. Převažuje CTAT, větší $R_1$ přidá rostoucí člen PTAT.",
      "proc": "PTAT člen je $2\\frac{R_1}{R_2}U_T\\ln N$, tedy přímo úměrný $R_1$.",
-     "zdroj": "Kap. 7; cvičení 008"
+     "zdroj": "[cvičení 008, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=17); kap. 7"
     }
    ]
   },
@@ -1499,7 +1499,7 @@
      "jadro": "Na nízkých kmitočtech klesá blikavý šum 1/f, výš je stálý tepelný šum. Kříží se na lomovém kmitočtu $f_c$.",
      "proc": "Blikavý šum souvisí se záchytem nosičů na rozhraní křemíku a oxidu, tepelný s náhodným pohybem nosičů v kanálu.",
      "obrazek": "magistr/B2M34NAIO/img/sum-spektrum.svg",
-     "zdroj": "Mimo podklady (kap. 8)"
+     "zdroj": "[Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23); mimo NAIO"
     },
     {
      "id": "sum-blikavy",
@@ -1510,7 +1510,7 @@
       "PMOS mívá menší $K_f$",
       "chopper přesune signál na vyšší kmitočet a potlačí i offset"
      ],
-     "zdroj": "Mimo podklady (kap. 8)"
+     "zdroj": "[Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23); mimo NAIO"
     },
     {
      "id": "sum-proud",
@@ -1518,7 +1518,7 @@
      "otazka": "Zvětšíš proud vstupního páru při stejných rozměrech. Který druh vstupního šumu klesne?",
      "jadro": "Tepelný, protože roste $g_m$. Blikavý se v prvním přiblížení nezmění, ten závisí na ploše WL.",
      "proc": "Hustota tepelného šumu přepočteného na vstup je $\\frac{4kT\\gamma}{g_m}$.",
-     "zdroj": "Mimo podklady (kap. 8)"
+     "zdroj": "[Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23); mimo NAIO"
     }
    ]
   }

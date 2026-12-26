@@ -1,6 +1,6 @@
 # 14 – Typy ASIC a technologie
 
-*Zdroj: přednáška [`02 Postup návrhu` s. 30–73](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=30) (úrovně abstrakce, typy ASIC, PLD, FPGA); [`01 Úvod-opakování` s. 13–64](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=13) (technologie, spoje, spotřeba).*
+*Zdroj: přednáška [`02 Postup návrhu` s. 30–73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=30) (úrovně abstrakce, typy ASIC, PLD, FPGA); [`01 Úvod-opakování` s. 13–64](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=13) (technologie, spoje, spotřeba).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -50,7 +50,7 @@
 | **TSV** | svislý průchod křemíkem (Through-Silicon Via) |
 | **ESD** | elektrostatický výboj |
 
-V náplni předmětu ([01 s. 3](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=3)) jsou typy ASIC a jejich **porovnání** výslovně uvedené. Čekej otázku typu „porovnej a vyber“.
+V náplni předmětu ([01 s. 3](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=3)) jsou typy ASIC a jejich **porovnání** výslovně uvedené. Čekej otázku typu „porovnej a vyber“.
 
 ## Porovnání typů ASIC
 
@@ -63,6 +63,8 @@ V náplni předmětu ([01 s. 3](https://moodle.fel.cvut.cz/mod/resource/view.php
 | Vyplatí se | velmi velké série, analog | velké série | střední série | malé série, prototyp |
 | Typicky | analog, µP, paměti, převodníky | číslicové bloky | 100 až 1 M hradel, ne RAM/ALU | číslicové systémy |
 
+*Zdroj: [02, s. 35–73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35)*
+
 - **Standardní buňka:** jednotná **výška** (napájení na sebe navazuje), knihovna s datasheetem: funkce, plocha, zpoždění, zátěž. Proti hradlovému poli asi **1 : 4** menší plocha.
 - **Makrobuňky:** kombinace plně zákaznických bloků (RAM) a standardních buněk; krátký návrh, výroba všech vrstev.
 - **Hradlové pole (gate array):** řady tranzistorů a mezi nimi propojovací **kanály**. Dvoufázová výroba: 1. předvyrobené čipy na sklad až po metalizaci, 2. zákaznická metalizace a pouzdření.
@@ -70,23 +72,27 @@ V náplni předmětu ([01 s. 3](https://moodle.fel.cvut.cz/mod/resource/view.php
 
 > [!note] Úloha ze slidů (02 s. 44–46)
 >
-> Dokreslit metalizaci dvou NANDů a klopného obvodu D do pole tranzistorů. Pomůcka: u NAND jsou **NMOS v sérii** (výstup – A – B – VSS) a **PMOS paralelně** (společný výstup uprostřed, oba kraje na VDD). Zkus si to nakreslit.
+> [02, s. 44–46](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=44): dokreslit metalizaci dvou NANDů a klopného obvodu D do pole tranzistorů. Pomůcka: u NAND jsou **NMOS v sérii** (výstup – A – B – VSS) a **PMOS paralelně** (společný výstup uprostřed, oba kraje na VDD). Zkus si to nakreslit.
 
 ### Ekonomika (02 s. 73)
 
-**📖 Slidy:** [02, s. 73](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=73)
+**📖 Slidy:** [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)
 
 ![Celkové náklady podle počtu kusů](magistr/B2M34NAIO/img/asic-naklady.svg)
+
+*Zdroj: [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)*
 
 $$
 N_{celk}(n)=N_{fix}+n\,c,\qquad n_{zvrat}=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}
 $$
 
+*Vlastní zápis grafu z [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)*
+
 $N_{fix}$ jsou jednorázové náklady (NRE: návrh, masky), $c$ cena kusu. Příklad (vlastní čísla): ASIC 400 000 + 8 Kč/ks, FPGA 5 000 + 200 Kč/ks → $n=\frac{395\,000}{192}\approx$ **2060 kusů**.
 
 ## Programovatelné obvody (02 s. 53–72)
 
-**📖 Slidy:** [02, s. 53](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=53)
+**📖 Slidy:** [02, s. 53](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53)
 
 Základ je matice AND následovaná maticí OR (součet součinů).
 
@@ -110,7 +116,7 @@ Základ je matice AND následovaná maticí OR (součet součinů).
 
 ## Úrovně abstrakce (02 s. 31–34)
 
-**📖 Slidy:** [02, s. 31](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=31)
+**📖 Slidy:** [02, s. 31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=31)
 
 Systém → modul → hradlo → obvod → součástka. Na každé úrovni se popisuje **funkce, struktura a geometrie** (Gajskiho diagram Y):
 
@@ -124,20 +130,20 @@ Systém → modul → hradlo → obvod → součástka. Na každé úrovni se po
 
 ## Technologie výroby (01 s. 53–56)
 
-**📖 Slidy:** [01, s. 53](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=53)
+**📖 Slidy:** [01, s. 53](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=53)
 
 **Základní operace:** příprava monokrystalu a substrátu, litografie, leptání, termická oxidace, difúze, implantace, nanášení vrstev (PVD, CVD), epitaxe, pouzdření.
 
 **Fotolitografický cyklus:** oxidace (vrstva) → nanesení fotorezistu → expozice přes masku → vyvolání → leptání → odstranění rezistu → mytí a sušení → další krok.
 
-**Zlepšení rozlišení (s. 55):**
+**Zlepšení rozlišení ([01, s. 55](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55)):**
 - **OPC** (Optical Proximity Correction): maska se záměrně předkreslí (rohy, konce čar), aby po difrakci vyšel správný tvar. Od 130 nm.
 - **PSM** (Phase Shift Mask; na slidu omylem „Margin“): sousední otvory mají fázi 0° a 180°, světlo se mezi nimi vyruší. Od 90 nm.
 - **EUV:** vlnová délka **13,5 nm**, vše ve vakuu, protože záření se pohlcuje; místo čoček zrcadla z vrstev Mo/Si, reflexní maska.
 
 ## Tranzistory po planárním MOSFETu (01 s. 30–37, 58–60)
 
-**📖 Slidy:** [01, s. 30](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=30)
+**📖 Slidy:** [01, s. 30](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=30)
 
 | Řešení | Podstata | Přínos |
 |---|---|---|
@@ -149,9 +155,9 @@ Systém → modul → hradlo → obvod → součástka. Na každé úrovni se po
 
 ## Spoje a spotřeba
 
-- **Zpoždění spojů** při zmenšování roste (menší průřez, větší R; menší mezera, větší C), zpoždění hradel klesá. Kolem 0,25 µm se kříží (s. 41). Pomáhá měď místo hliníku a dielektrikum s malým $\kappa$.
+- **Zpoždění spojů** při zmenšování roste (menší průřez, větší R; menší mezera, větší C), zpoždění hradel klesá. Kolem 0,25 µm se kříží ([01, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=41)). Pomáhá měď místo hliníku a dielektrikum s malým $\kappa$.
 - **Snížení dynamické spotřeby** ($P=\alpha CV^2f$): vypínání hodin (clock gating), nižší napětí pro pomalé bloky.
-- **Snížení statické spotřeby:** víc prahů $V_{TH}$ (nízký = rychlý, ale až 40× větší svod; dát jen do kritických cest), odpojení napájení celých bloků (s. 38).
-- **Pouzdření (s. 50):** čip (die) na lead frame, plošky (pady) spojené drátky; na padech ochrana **ESD**.
+- **Snížení statické spotřeby:** víc prahů $V_{TH}$ (nízký = rychlý, ale až 40× větší svod; dát jen do kritických cest), odpojení napájení celých bloků ([01, s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=38)).
+- **Pouzdření** ([01, s. 50](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=50))**:** čip (die) na lead frame, plošky (pady) spojené drátky; na padech ochrana **ESD**.
 
-**Historie v datech (s. 14–18):** 1947 tranzistor (Bardeen, Brattain, Shockley), 1958 integrovaný obvod (Kilby, Noyce), 1971 Intel 4004: 2 300 tranzistorů, 108 kHz. Dnes 3 nm a kolem 300 milionů tranzistorů na mm².
+**Historie v datech ([01, s. 14–18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=14)):** 1947 tranzistor (Bardeen, Brattain, Shockley), 1958 integrovaný obvod (Kilby, Noyce), 1971 Intel 4004: 2 300 tranzistorů, 108 kHz. Dnes 3 nm a kolem 300 milionů tranzistorů na mm².

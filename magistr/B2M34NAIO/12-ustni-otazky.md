@@ -10,7 +10,7 @@
 
 ### Projdi kroky návrhu analogového IO.
 
-**📖 Slidy:** [02, s. 6 – postup návrhu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=6) · [02, s. 13 – layout](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=13) · [02, s. 26 – post-layout simulace](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=26) · [02, s. 27 – GDSII](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=27)
+**📖 Slidy:** [02, s. 6 – postup návrhu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6) · [02, s. 13 – layout](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=13) · [02, s. 26 – post-layout simulace](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=26) · [02, s. 27 – GDSII](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=27)
 
 > **⚡ Rychlá odpověď**
 >
@@ -25,11 +25,11 @@
 - Post-layout simulace se porovnává se **stejnou tabulkou** specifikace jako simulace schématu.
 - Čím později se chyba najde, tím je dražší. Po GDSII se platí nové masky.
 
-*Zdroj: [02 s. 6](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=6), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
+*Zdroj: [02 s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
 
 ### Proč se analogový návrh nedá automatizovat jako číslicový?
 
-**📖 Slidy:** [02, s. 2 – analog a číslicové](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=2) · [02, s. 3 – rozdíly](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=3) · [02, s. 5 – výzvy](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=5)
+**📖 Slidy:** [02, s. 2 – analog a číslicové](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=2) · [02, s. 3 – rozdíly](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=3) · [02, s. 5 – výzvy](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=5)
 
 > **⚡ Rychlá odpověď**
 >
@@ -43,11 +43,11 @@
 - V analogu se vyměňuje zisk za šířku pásma, šum za plochu a rozkmit za přesnost. Neexistuje jedno číslo, které by šlo optimalizovat.
 - Do nové technologie se číslicový blok přeloží znovu, analogový se musí navrhnout znovu.
 
-*Zdroj: [02 s. 2–5](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=2), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
+*Zdroj: [02 s. 2–5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=2), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
 
 ### Které typy ASIC znáš a kdy který zvolíš?
 
-**📖 Slidy:** [02, s. 35 – přehled ASIC](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=35) · [02, s. 38 – hradlové pole](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=38) · [02, s. 47 – standardní buňky](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=47) · [02, s. 68 – FPGA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=68) · [02, s. 73 – jak vybrat](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=73)
+**📖 Slidy:** [02, s. 35 – přehled ASIC](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35) · [02, s. 38 – hradlové pole](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38) · [02, s. 47 – standardní buňky](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47) · [02, s. 68 – FPGA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68) · [02, s. 73 – jak vybrat](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)
 
 > **⚡ Rychlá odpověď**
 >
@@ -66,11 +66,11 @@
 - Ve stejném pořadí klesá čas a cena návrhu, ale zhoršuje se využití plochy a rychlost.
 - FPGA má programovatelné spoje s větším R a C, proto je pomalejší a má větší spotřebu.
 
-*Zdroj: [02 s. 30–73](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=30), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
+*Zdroj: [02 s. 30–73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=30), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
 
 ### Rozdíl PLA, PAL, PROM?
 
-**📖 Slidy:** [02, s. 53 – PLD](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=53) · [02, s. 62 – PLA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=62) · [02, s. 65 – PROM](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=65) · [02, s. 67 – PAL](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=67)
+**📖 Slidy:** [02, s. 53 – PLD](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53) · [02, s. 62 – PLA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=62) · [02, s. 65 – PROM](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65) · [02, s. 67 – PAL](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67)
 
 > **⚡ Rychlá odpověď**
 >
@@ -82,11 +82,11 @@
 
 Základ je vždy součet součinů, tedy matice AND a za ní matice OR. PROM má v AND pevný úplný dekodér (všechny kombinace vstupů) a programuje se, které se sečtou. PAL má pevné OR, takže každý výstup má daný počet součinů.
 
-*Zdroj: [02 s. 53–72](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=53), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
+*Zdroj: [02 s. 53–72](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
 
 ### Proč má EEPROM dva tranzistory na bit?
 
-**📖 Slidy:** [02, s. 57 – struktura EEPROM](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=57) · [02, s. 58 – buňka se dvěma tranzistory](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=58)
+**📖 Slidy:** [02, s. 57 – struktura EEPROM](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=57) · [02, s. 58 – buňka se dvěma tranzistory](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=58)
 
 > **⚡ Rychlá odpověď**
 >
@@ -100,11 +100,11 @@ Základ je vždy součet součinů, tedy matice AND a za ní matice OR. PROM má
 - Při mazání tunelováním se může odebrat moc náboje. Tranzistor pak vede i nevybraný a zkazil by čtení celého sloupce.
 - EPROM stačí jeden tranzistor, maže se ale celá UV zářením.
 
-*Zdroj: [02 s. 53–72](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=53), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md); přemazání buňky je mimo podklady.*
+*Zdroj: [02 s. 53–72](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md); přemazání buňky je mimo podklady.*
 
 ### Co přináší SOI?
 
-**📖 Slidy:** [01, s. 58 – SOI](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=58)
+**📖 Slidy:** [01, s. 58 – SOI](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58)
 
 > **⚡ Rychlá odpověď**
 >
@@ -116,11 +116,11 @@ Základ je vždy součet součinů, tedy matice AND a za ní matice OR. PROM má
 
 Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, zmenší se svod a nevznikne parazitní tyristor PNPN. Přednáška uvádí výkon o 25–35 % vyšší, provoz až do 250 °C a odolnost proti záření.
 
-*Zdroj: [01 s. 58](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=58), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
+*Zdroj: [01 s. 58](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
 
 ### K čemu je OPC a PSM?
 
-**📖 Slidy:** [01, s. 55 – OPC a PSM](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=55) · [01, s. 56 – EUV](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=56)
+**📖 Slidy:** [01, s. 55 – OPC a PSM](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55) · [01, s. 56 – EUV](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=56)
 
 > **⚡ Rychlá odpověď**
 >
@@ -134,13 +134,13 @@ Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, z
 - U PSM mají sousední otvory fázi 0° a 180° a světlo se mezi nimi vyruší (od 90 nm).
 - Další krok je EUV s vlnovou délkou 13,5 nm.
 
-*Zdroj: [01 s. 55](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=55), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
+*Zdroj: [01 s. 55](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55), [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).*
 
 ## Zesilovací stupně (přednáška 03)
 
 ### Proč aktivní zátěž?
 
-**📖 Slidy:** [03, s. 33 – stupeň CS](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=33) · [03, s. 35 – aktivní zátěž](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=35) · [03, s. 36 – malý signál](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=36)
+**📖 Slidy:** [03, s. 33 – stupeň CS](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33) · [03, s. 35 – aktivní zátěž](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35) · [03, s. 36 – malý signál](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)
 
 > **⚡ Rychlá odpověď**
 >
@@ -152,11 +152,11 @@ Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, z
 
 Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$, ale stejnosměrně mu stačí $V_{DSAT}$. Zisk stupně CS je pak $-\frac{g_{m1}}{g_{ds1}+g_{ds2}}$. Cena: rozkmit je omezený z obou stran a zisk s proudem klesá jako $1/\sqrt I$.
 
-*Zdroj: [03 s. 33](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=33), [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
+*Zdroj: [03 s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33), [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
 
 ### Proč má sledovač zisk pod 1?
 
-**📖 Slidy:** [03, s. 37 – sledovač](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=37) · [03, s. 39 – malý signál](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=39) · [03, s. 40 – zisk a body effect](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=40)
+**📖 Slidy:** [03, s. 37 – sledovač](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37) · [03, s. 39 – malý signál](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39) · [03, s. 40 – zisk a body effect](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
 
 > **⚡ Rychlá odpověď**
 >
@@ -171,11 +171,11 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$, ale s
 - $g_{s1}$ je 5–10 % $g_{m1}$, $g_{ds}$ ještě asi desetkrát menší.
 - S $g_{s1}=0{,}1g_{m1}$ vyjde zisk asi 0,9. Pomůže spojit bulk se source v oddělené jámě (*mimo podklady*).
 
-*Zdroj: [03 s. 32–43](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=32), [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
+*Zdroj: [03 s. 32–43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=32), [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
 
 ### K čemu je stupeň se společným gatem?
 
-**📖 Slidy:** [03, s. 41 – malý vstupní odpor](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=41) · [03, s. 43 – malý signál a zisk](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=43)
+**📖 Slidy:** [03, s. 41 – malý vstupní odpor](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41) · [03, s. 43 – malý signál a zisk](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)
 
 > **⚡ Rychlá odpověď**
 >
@@ -187,7 +187,7 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$, ale s
 
 Signál vstupuje do source, výstup je na drainu, zisk je kladný. **Chyták:** vstupní odpor závisí na zátěži, $r_{in}\approx\frac{1}{g_m+g_s}\left(1+\frac{R_L}{r_{ds}}\right)$. S aktivní zátěží $R_L\approx r_{ds}$ je dvojnásobný, asi $2/g_m$.
 
-*Zdroj: [03 s. 32–43](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=32), [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
+*Zdroj: [03 s. 32–43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=32), [kap. 13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).*
 
 ## MOSFET a gm/ID
 
@@ -205,7 +205,7 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný. **Chyták:** 
 - Postup: $I_D$ z rozpočtu, IC podle funkce, L podle zisku, potom $W=\frac{I_DL}{I_\square IC}$.
 - Přednášky počítají kvadratickým zákonem ($g_m=\sqrt{2K'SI_D}$), metoda gm/ID je ze cvičení. Umět oboje.
 
-*Zdroj: cvičení 003 s. 8–24, [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).*
+*Zdroj: [cvičení 003, s. 12–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12), [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).*
 
 ### Jaké je maximum $g_m/I_D$ a proč?
 
@@ -219,7 +219,7 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný. **Chyták:** 
 
 Ve slabé inverzi je proud exponenciální jako u BJT, ale hradlo ovládá povrchový potenciál jen z části ($1/n$), protože tvoří kapacitní dělič s ochuzenou vrstvou. Proto $g_m=\frac{I_D}{nU_T}$. V silné inverzi už jen $\frac{g_m}{I_D}=\frac{2}{V_{OV}}$, tedy 6–10 V⁻¹.
 
-*Zdroj: cvičení 004 s. 2–7, [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).*
+*Zdroj: [cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15); [cvičení 004, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4), [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).*
 
 ### Závisí vlastní zisk na proudu?
 
@@ -233,7 +233,7 @@ Ve slabé inverzi je proud exponenciální jako u BJT, ale hradlo ovládá povrc
 
 $A_i=g_mr_o$ a $r_o=V_A/I_D$. Při stálém IC je $g_m\propto I_D$ a proud se vykrátí. Při stálém W/L v silné inverzi je $g_m\propto\sqrt{I_D}$, takže zisk klesá jako $1/\sqrt{I_D}$. Větší zisk dá delší L, protože $V_A\propto L$.
 
-*Zdroj: [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md), tabulka malosignálových parametrů.*
+*Zdroj: [cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18); [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md), tabulka malosignálových parametrů.*
 
 ### Rozdíl mezi saturací a silnou inverzí?
 
@@ -247,13 +247,13 @@ $A_i=g_mr_o$ a $r_o=V_A/I_D$. Při stálém IC je $g_m\propto I_D$ a proud se vy
 
 Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **slabé inverzi a zároveň v saturaci**. Ve slabé inverzi je $V_{DSAT}\approx4U_T\approx100$ mV, v silné zhruba $V_{OV}$, tedy 200–300 mV.
 
-*Zdroj: cvičení 004 s. 2–7, [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).*
+*Zdroj: [03, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6); [cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [kap. 1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).*
 
 ## Proudová zrcadla
 
 ### Proč zrcadlo v silné inverzi a pár ve slabé?
 
-**📖 Slidy:** [03, s. 7 – chyby zrcadla](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=7) · [06, s. 38 – výpočet rozptylu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=38)
+**📖 Slidy:** [03, s. 7 – chyby zrcadla](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7) · [06, s. 38 – výpočet rozptylu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)
 
 > **⚡ Rychlá odpověď**
 >
@@ -267,11 +267,11 @@ Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **sla
 - U páru se chyba přepočítává na vstupní napětí. Navíc velké $g_m/I_D$ dá největší zisk na proud.
 - Cena silné inverze: větší $V_{DSAT}$, tedy menší napěťová rezerva.
 
-*Zdroj: [06 s. 36–39](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=36), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
+*Zdroj: [06 s. 36–39](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
 
 ### Proč poměr nedělat délkou L?
 
-**📖 Slidy:** [03, s. 11 – vliv layoutu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=11) · [03, s. 12 – poměr 1 : 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=12) · [06, s. 20 – zrcadlo 5 : 1](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=20)
+**📖 Slidy:** [03, s. 11 – vliv layoutu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11) · [03, s. 12 – poměr 1 : 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=12) · [06, s. 20 – zrcadlo 5 : 1](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=20)
 
 > **⚡ Rychlá odpověď**
 >
@@ -287,7 +287,7 @@ Skutečný rozměr je $L-\Delta L$. Pro L = 1 a 2 µm a $\Delta L$ = 0,1 µm vyj
 
 ### Co se stane, když $V_{OUT}$ zrcadla klesne pod minimum?
 
-**📖 Slidy:** [03, s. 8 – minimum výstupu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=8) · [03, s. 23 – kaskoda](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=23)
+**📖 Slidy:** [03, s. 8 – minimum výstupu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8) · [03, s. 23 – kaskoda](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)
 
 > **⚡ Rychlá odpověď**
 >
@@ -299,11 +299,11 @@ Skutečný rozměr je $L-\Delta L$. Pro L = 1 a 2 µm a $\Delta L$ = 0,1 µm vyj
 
 Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$, kaskody $V_T+2V_{ON}$. U kaskody nejdřív vypadne horní tranzistor. Zrcadlo se pak chová jako jednoduché, a teprve při dalším poklesu proud výrazně spadne.
 
-*Zdroj: [03 s. 13–14](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=13) a 20–31, [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md).*
+*Zdroj: [03 s. 13–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13); [03, s. 20–31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20), [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md).*
 
 ### Porovnej jednoduché, kaskódové a Wilsonovo zrcadlo.
 
-**📖 Slidy:** [03, s. 31 – srovnání](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=31) · [03, s. 21 – kaskoda](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=21) · [03, s. 30 – Wilson](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=30)
+**📖 Slidy:** [03, s. 31 – srovnání](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31) · [03, s. 21 – kaskoda](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21) · [03, s. 30 – Wilson](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)
 
 > **⚡ Rychlá odpověď**
 >
@@ -321,11 +321,11 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$, kaskody $V_
 - Wilson dosahuje velkého odporu zápornou zpětnou vazbou: dioda M2 snímá výstupní proud a řídí M1.
 - Na zdroji výstupního tranzistoru Wilsona leží celé $V_{GS2}=V_T+V_{ON}$, proto ze zapojení plyne $V_T+2V_{ON}$. U zkoušky ukaž odvození a zmiň i hodnotu z tabulky.
 
-*Zdroj: [03 s. 20–31](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=20), [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md).*
+*Zdroj: [03 s. 20–31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20), [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md).*
 
 ### Co se stane s proudem reference z odporu, když VDD vzroste o 10 %?
 
-**📖 Slidy:** [03, s. 8 – proud reference](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=8)
+**📖 Slidy:** [03, s. 8 – proud reference](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)
 
 > **⚡ Rychlá odpověď**
 >
@@ -337,7 +337,7 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$, kaskody $V_
 
 $I_{REF}=\frac{V_{DD}-V_{GS}}{R}$. Protože se $V_{GS}$ skoro nemění, je skutečná citlivost dokonce $\frac{V_{DD}}{V_{DD}-V_{GS}}$, tedy o něco **větší** než 1. Pro 2,5 V a $V_{GS}$ = 0,7 V vyjde asi 14 %. K tomu se přidá rozptyl odporu ±20 %.
 
-*Zdroj: [03 s. 8](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=8), [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md); číselný příklad je vlastní.*
+*Zdroj: [03 s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md); číselný příklad je vlastní.*
 
 ### Jak vznikne poměr 1 : 0,5?
 
@@ -349,13 +349,13 @@ $I_{REF}=\frac{V_{DD}-V_{GS}}{R}$. Protože se $V_{GS}$ skoro nemění, je skute
 
 Dolní tranzistor je v triodě, horní v saturaci a dohromady mají $W/(2L)$, tedy poloviční proud. Zůstávají přitom stejné jednotky, takže shoda je dobrá. Druhá možnost: dvě jednotky v referenci a jedna na výstupu, ta ale stojí dvojnásobný proud reference.
 
-*Zdroj: [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md), část Poměry a násobitel m.*
+*Zdroj: [cvičení 004, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10); [kap. 3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md), část Poměry a násobitel m.*
 
 ## Diferenční pár a OZ
 
 ### Odkud se bere plný zisk $g_mr_{out}$ u jednoduchého výstupu?
 
-**📖 Slidy:** [04, s. 13 – rozdíl proudů](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=13) · [04, s. 15 – zisk OTA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=15) · [05, s. 26 – vzorce](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=26)
+**📖 Slidy:** [04, s. 13 – rozdíl proudů](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13) · [04, s. 15 – zisk OTA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15) · [05, s. 26 – vzorce](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
 
 > **⚡ Rychlá odpověď**
 >
@@ -371,11 +371,11 @@ $$
 A_v=g_{m1}(r_{ds2}\parallel r_{ds4})=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)}
 $$
 
-*Zdroj: [04 s. 11–13](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=11), [05 s. 26](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=26), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
+*Zdroj: [04 s. 11–13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=11), [05 s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
 
 ### Co omezuje ICMR?
 
-**📖 Slidy:** [05, s. 27 – ICMR](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=27)
+**📖 Slidy:** [05, s. 27 – ICMR](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)
 
 > **⚡ Rychlá odpověď**
 >
@@ -391,11 +391,11 @@ $$
 
 Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rvert_{max}$ a $V_{T1min}$. NMOS pár proto nezpracuje signál u země, PMOS pár u VDD.
 
-*Zdroj: [05 s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=27), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
+*Zdroj: [05 s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
 
 ### Odvoď CMRR.
 
-**📖 Slidy:** [04, s. 6 – diferenční zisk](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=6) · [04, s. 7 – souhlasný signál](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=7) · [04, s. 8 – CMRR](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=8)
+**📖 Slidy:** [04, s. 6 – diferenční zisk](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6) · [04, s. 7 – souhlasný signál](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7) · [04, s. 8 – CMRR](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)
 
 > **⚡ Rychlá odpověď**
 >
@@ -410,11 +410,11 @@ Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rver
 - Diferenční signál společným zdrojem nehýbe, $R_{ss}$ se tam neuplatní.
 - Zlepší ho větší odpor zdroje (delší L, kaskoda) a symetrie. Na vyšších kmitočtech klesá, protože zdroj přemostí parazitní kapacita.
 
-*Zdroj: [04 s. 4–10](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=4), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
+*Zdroj: [04 s. 4–10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
 
 ### Proč je pětitranzistorový OTA stabilní bez kompenzace?
 
-**📖 Slidy:** [04, s. 14 – OTA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=14) · [04, s. 16 – dominantní pól](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=16) · [04, s. 17 – zpětná vazba](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=17)
+**📖 Slidy:** [04, s. 14 – OTA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14) · [04, s. 16 – dominantní pól](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16) · [04, s. 17 – zpětná vazba](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=17)
 
 > **⚡ Rychlá odpověď**
 >
@@ -426,11 +426,11 @@ Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rver
 
 Dominantní pól je $\frac{1}{r_{out}C_L}$ a jednotkový zisk leží na $\omega_T=\frac{g_m}{C_L}$. Zrcadlový pól $\frac{g_{m3}}{2C_{gs3}}$ je mnohem výš, protože dioda M3 má malý odpor $1/g_{m3}$. Větší $C_L$ tedy stabilitu zlepší.
 
-*Zdroj: [04 s. 13–17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=13), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
+*Zdroj: [04 s. 13–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13), [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).*
 
 ### Kdy potřebuji CMFB?
 
-**📖 Slidy:** [04, s. 12 – typy zátěže](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=12) · [06, s. 39 – plně diferenční OTA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=39)
+**📖 Slidy:** [04, s. 12 – typy zátěže](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12) · [06, s. 39 – plně diferenční OTA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=39)
 
 > **⚡ Rychlá odpověď**
 >
@@ -442,11 +442,11 @@ Dominantní pól je $\frac{1}{r_{out}C_L}$ a jednotkový zisk leží na $\omega_
 
 Horní a dolní proudové zdroje se nikdy přesně neshodnou. Rozdíl teče do velkého $r_{out}$ a oba výstupy odplavou k napájení. CMFB změří průměr výstupů, porovná ho s referencí a doladí proud zátěže. Diodová nebo zrcadlová zátěž si úroveň nastaví sama.
 
-*Zdroj: [04 s. 12](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=12), [06 s. 30–41](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=30), [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).*
+*Zdroj: [04 s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12), [06 s. 30–41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30), [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).*
 
 ### Proč se 2. stupeň s malým $R_L$ nedá zachránit délkou L?
 
-**📖 Slidy:** [05, s. 26 – zisk 2. stupně](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=26) · [04, s. 17 – OTA a odporová zátěž](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=17)
+**📖 Slidy:** [05, s. 26 – zisk 2. stupně](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26) · [04, s. 17 – OTA a odporová zátěž](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=17)
 
 > **⚡ Rychlá odpověď**
 >
@@ -462,7 +462,7 @@ $A_{v2}=g_{m6}(r_{ds6}\parallel r_{ds7}\parallel R_L)$ a nejmenší odpor rozhod
 
 ### Jak vznikne systematický offset?
 
-**📖 Slidy:** [05, s. 25 – rovnovážná podmínka](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25)
+**📖 Slidy:** [05, s. 25 – rovnovážná podmínka](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
 
 > **⚡ Rychlá odpověď**
 >
@@ -475,11 +475,11 @@ $A_{v2}=g_{m6}(r_{ds6}\parallel r_{ds7}\parallel R_L)$ a nejmenší odpor rozhod
 
 V klidu má být $V_{SG6}=V_{SG4}$. Pak je $I_6=\frac{S_6}{S_4}\cdot\frac{I_5}{2}$ a zároveň $I_7=\frac{S_7}{S_5}I_5$. Z rovnosti $I_6=I_7$ plyne podmínka. Když neplatí, výstup bez zpětné vazby se přilepí k napájení. Vzniká i bez mismatche, na rozdíl od náhodného offsetu.
 
-*Zdroj: [05 s. 25](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25), [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).*
+*Zdroj: [05 s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25), [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).*
 
 ### Kde je na OZ neinvertující vstup?
 
-**📖 Slidy:** [05, s. 24 – schéma OZ](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=24) · [05, s. 25 – stejnosměrné podmínky](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25)
+**📖 Slidy:** [05, s. 24 – schéma OZ](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24) · [05, s. 25 – stejnosměrné podmínky](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
 
 > **⚡ Rychlá odpověď**
 >
@@ -491,11 +491,11 @@ V klidu má být $V_{SG6}=V_{SG4}$. Pak je $I_6=\frac{S_6}{S_4}\cdot\frac{I_5}{2
 
 Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → výstup stoupne. **Pozor:** u samotného OTA bez druhého stupně je to naopak, neinvertující je strana diody (M1).
 
-*Zdroj: [05 s. 25–27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=25), [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).*
+*Zdroj: [05 s. 25–27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25), [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).*
 
 ### Který požadavek určuje který tranzistor?
 
-**📖 Slidy:** [02, s. 7 – specifikace](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=7) · [06, s. 4 – začátek postupu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=4) · [06, s. 6 – M3 z ICMR](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=6) · [06, s. 7 – M1, M2, M5, M6](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=7) · [06, s. 8 – M7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=8)
+**📖 Slidy:** [02, s. 7 – specifikace](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7) · [06, s. 4 – začátek postupu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4) · [06, s. 6 – M3 z ICMR](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6) · [06, s. 7 – M1, M2, M5, M6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) · [06, s. 8 – M7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)
 
 > **⚡ Rychlá odpověď**
 >
@@ -514,11 +514,11 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 - $C_C>0{,}22C_L$ a $g_{m6}=10g_{m1}$ zajistí PM 60°.
 - $S_6=S_4\frac{g_{m6}}{g_{m4}}$ a $S_7=\frac{I_6}{I_5}S_5$ drží nulový systematický offset.
 
-*Zdroj: [02 s. 7](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=7), [06 s. 4–8](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=4), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: [02 s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7), [06 s. 4–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 ### Jak zvětšíš zisk, aniž bys přidal stupeň?
 
-**📖 Slidy:** [06, s. 17 – vliv proudů a rozměrů](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=17) · [06, s. 31 – kaskoda 1. stupně](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=31) · [06, s. 35 – kaskoda 2. stupně](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=35)
+**📖 Slidy:** [06, s. 17 – vliv proudů a rozměrů](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17) · [06, s. 31 – kaskoda 1. stupně](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31) · [06, s. 35 – kaskoda 2. stupně](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=35)
 
 > **⚡ Rychlá odpověď**
 >
@@ -534,13 +534,13 @@ $$
 
 Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$. Menší proud ale sníží GB ($\propto\sqrt I$) i SR ($\propto I$). Delší L zmenší $\lambda$, přidá však kapacity. Kaskoda ubere rozkmit.
 
-*Zdroj: [06 s. 16–17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=16) a 30–35, [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: [06 s. 16–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=16); [06, s. 30–35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 ## Kompenzace
 
 ### Vysvětli rozštěpení pólů.
 
-**📖 Slidy:** [05, s. 15 – bez kompenzace](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=15) · [05, s. 18 – Millerova kapacita](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=18) · [05, s. 19 – přenos](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=19) · [05, s. 20 – póly](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20)
+**📖 Slidy:** [05, s. 15 – bez kompenzace](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=15) · [05, s. 18 – Millerova kapacita](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18) · [05, s. 19 – přenos](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19) · [05, s. 20 – póly](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)
 
 > **⚡ Rychlá odpověď**
 >
@@ -555,11 +555,11 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$. Men
 - V uzlu I se $C_C$ jeví jako $C_C(1+g_{m6}R_{II})$.
 - Po rozštěpení je do průchodu nulou jen jeden pól a $GB=A_v\lvert p_1\rvert=\frac{g_{m1}}{C_C}$.
 
-*Zdroj: [05 s. 15–22](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=15), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: [05 s. 15–22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=15), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 ### Proč vadí nula v pravé polorovině?
 
-**📖 Slidy:** [05, s. 19 – přenos s nulou](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=19) · [05, s. 21 – kompenzace](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=21) · [06, s. 10 – volba polohy nuly](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=10)
+**📖 Slidy:** [05, s. 19 – přenos s nulou](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19) · [05, s. 21 – kompenzace](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21) · [06, s. 10 – volba polohy nuly](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10)
 
 > **⚡ Rychlá odpověď**
 >
@@ -571,11 +571,11 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$. Men
 
 Vzniká přímou cestou signálu přes $C_C$ dopředu, která jde proti invertujícímu M6. Na kmitočtu nuly se oba proudy vyrovnají. Obrana podle přednášky: $g_{m6}=10g_{m1}$, nula je pak desetkrát nad GB a ubere jen 5,7°. Běžně se přidá i odpor $R_Z=1/g_{m6}$ v sérii s $C_C$ (*mimo podklady*).
 
-*Zdroj: [05 s. 20–24](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: [05 s. 20–24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 ### Co udělá větší $C_L$ s jednostupňovým a dvoustupňovým OZ?
 
-**📖 Slidy:** [04, s. 16 – jednostupňový OTA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=16) · [05, s. 20 – druhý pól](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20)
+**📖 Slidy:** [04, s. 16 – jednostupňový OTA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16) · [05, s. 20 – druhý pól](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)
 
 > **⚡ Rychlá odpověď**
 >
@@ -588,11 +588,11 @@ Vzniká přímou cestou signálu přes $C_C$ dopředu, která jde proti invertuj
 
 U jednostupňového je $GB=\frac{g_{m1}}{C_L}$, takže se průchod nulou vzdálí od vedlejších pólů. U dvoustupňového je $GB=\frac{g_{m1}}{C_C}$ a na $C_L$ skoro nezávisí, ale $p_2=-\frac{g_{m6}}{C_L}$ se k němu přiblíží. Oprava: větší $C_C$ nebo $g_{m6}$.
 
-*Zdroj: [04 s. 13–17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434541&redirect=1#page=13), [05 s. 20–22](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=20), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: [04 s. 13–17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13), [05 s. 20–22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 ### Proč ne prostě větší $C_C$?
 
-**📖 Slidy:** [05, s. 21 – šířka pásma](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=21) · [05, s. 26 – doba přeběhu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434542&redirect=1#page=26) · [06, s. 17 – vliv kapacity](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=17)
+**📖 Slidy:** [05, s. 21 – šířka pásma](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21) · [05, s. 26 – doba přeběhu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26) · [06, s. 17 – vliv kapacity](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17)
 
 > **⚡ Rychlá odpověď**
 >
@@ -604,7 +604,7 @@ U jednostupňového je $GB=\frac{g_{m1}}{C_L}$, takže se průchod nulou vzdál�
 
 $GB=\frac{g_{m1}}{C_C}$ a $SR=\frac{I_5}{C_C}$. Abych je udržel, musím zvětšit $g_{m1}$ i $I_5$, tedy spotřebu. Proto volím $C_C$ těsně nad mezí $0{,}22C_L$ s rezervou na parazity.
 
-*Zdroj: [06 s. 4–8](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=4), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
+*Zdroj: [06 s. 4–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).*
 
 ## Bandgap (cvičení)
 
@@ -620,7 +620,7 @@ $GB=\frac{g_{m1}}{C_C}$ a $SR=\frac{I_5}{C_C}$. Abych je udržel, musím zvětš
 
 $V_{REF}=V_{BE}+M\,U_T$. $V_{BE}$ klesá asi o 2 mV/°C a při extrapolaci k 0 K míří k $E_g/q$. PTAT člen přidá přesně tolik, kolik ubylo, takže součet zůstane u hodnoty pro 0 K. Vychází $V_{REF}\approx\frac{E_g}{q}+(4+m)U_T\approx1{,}2$ V (*vztah je mimo podklady*).
 
-*Zdroj: cvičení 002 s. 3–23, [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md).*
+*Zdroj: [cvičení 002, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10), [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md).*
 
 ### Co dělá OZ v bandgapu?
 
@@ -634,7 +634,7 @@ $V_{REF}=V_{BE}+M\,U_T$. $V_{BE}$ klesá asi o 2 mV/°C a při extrapolaci k 0 K
 
 Se stejnými odpory $R_3=R_4$ znamená stejné kolektorové napětí stejné proudy. Potom platí $\Delta V_{BE}=U_T\ln N$ a tohle napětí leží na $R_2$. Vstup „+“ patří na kolektor Q1 (menší plocha), jinak by vazba byla kladná. Offset OZ proudy rozváží a přejde do výstupu.
 
-*Zdroj: cvičení 002 s. 3–23, [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md).*
+*Zdroj: [cvičení 002, s. 12–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12), [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md).*
 
 ### K čemu je startup?
 
@@ -648,7 +648,7 @@ Se stejnými odpory $R_3=R_4$ znamená stejné kolektorové napětí stejné pro
 
 Bez proudu jsou obě větve stejné, OZ vidí nulový rozdíl a nic ho nenutí se pohnout. Ve cvičení se náběh řešil jen počáteční podmínkou v simulaci, což rozběh skutečného čipu **neprokazuje**. Ověřuje se rampou VDD bez počáteční podmínky, pomalou i rychlou, ve všech corners.
 
-*Zdroj: [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md), startovací obvod je mimo podklady.*
+*Zdroj: [cvičení 008, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=18) (náběh jen v simulaci); [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md), startovací obvod je mimo podklady.*
 
 ### Závisí výstup na absolutní hodnotě odporů?
 
@@ -666,7 +666,7 @@ $$
 
 Změna všech odporů o +20 % sníží proud o 17 %, a $V_{BE}$ tedy klesne o $U_T\ln1{,}2\approx4{,}7$ mV. Odpory se skládají ze stejných jednotek, aby seděl poměr.
 
-*Zdroj: cvičení 002 s. 3–23, [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md); číselný odhad je vlastní.*
+*Zdroj: [cvičení 002, s. 14–16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14), [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md); číselný odhad je vlastní.*
 
 ### Proč je teplotní křivka bandgapu parabola?
 
@@ -680,13 +680,13 @@ Změna všech odporů o +20 % sníží proud o 17 %, a $V_{BE}$ tedy klesne o $U
 
 Vrchol leží tam, kde se sklony CTAT a PTAT právě rovnají. Ve cvičení vyšel u 38 °C se změnou 2,5 mV přes −40 až 125 °C, tedy 12,6 ppm/°C. Když vrchol není uprostřed: výstup s teplotou klesá → zvětšit $R_1$, roste → zmenšit $R_1$.
 
-*Zdroj: cvičení 008 s. 7–35 a hw08, [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md); člen $T\ln T$ je mimo podklady.*
+*Zdroj: [cvičení 008, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=17) a hw08, [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md); člen $T\ln T$ je mimo podklady.*
 
 ## Šum, layout, verifikace
 
 ### Jak snížit 1/f šum?
 
-**📖 Slidy:** [06, s. 2 – šum MOS OZ](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=2)
+**📖 Slidy:** [06, s. 2 – šum MOS OZ](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2)
 
 > **⚡ Rychlá odpověď**
 >
@@ -702,7 +702,7 @@ Hustota je $\frac{K_f}{C_{ox}WL}\cdot\frac1f$, takže rozhoduje **plocha**, ne p
 
 ### Co ABBA neodstraní?
 
-**📖 Slidy:** [02, s. 14 – systematická odchylka](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=14) · [06, s. 21 – ABBA](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=21) · [06, s. 27 – minimalizace rozptylu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=27)
+**📖 Slidy:** [02, s. 14 – systematická odchylka](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14) · [06, s. 21 – ABBA](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21) · [06, s. 27 – minimalizace rozptylu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=27)
 
 > **⚡ Rychlá odpověď**
 >
@@ -714,11 +714,11 @@ Hustota je $\frac{K_f}{C_{ox}WL}\cdot\frac1f$, takže rozhoduje **plocha**, ne p
 
 ABBA má shodná těžiště, takže se vyruší lineární gradient: pozice A = 0 + 3, B = 1 + 2. Kvadratický gradient už ne ($0+9\ne1+4$). Náhodný mismatch klesá jen s plochou, $\sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}}$: poloviční σ stojí čtyřnásobnou plochu.
 
-*Zdroj: cvičení 009 s. 26–28, [02 s. 10](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10), [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
+*Zdroj: [cvičení 009, s. 27–29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27), [02 s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10), [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
 
 ### Proč dummy a kam připojit?
 
-**📖 Slidy:** [06, s. 21 – pár s dummy](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=21) · [03, s. 12 – zrcadlo 1 : 2](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432985&redirect=1#page=12)
+**📖 Slidy:** [06, s. 21 – pár s dummy](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21) · [03, s. 12 – zrcadlo 1 : 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=12)
 
 > **⚡ Rychlá odpověď**
 >
@@ -730,7 +730,7 @@ ABBA má shodná těžiště, takže se vyruší lineární gradient: pozice A =
 
 Krajní prst se jinak leptá a má jiné mechanické napětí od STI. Dummy tuhle roli převezme. NMOS dummy má všechny vývody na VSSA, PMOS na VDDA. Musí být i ve schématu, jinak neprojde LVS. Cena je plocha a trocha parazitní kapacity.
 
-*Zdroj: cvičení 009 s. 28, [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
+*Zdroj: [cvičení 009, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28), [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
 
 ### Kde je u anténního efektu chyba a jak ji opravíš?
 
@@ -742,7 +742,7 @@ Krajní prst se jinak leptá a má jiné mechanické napětí od STI. Dummy tuhl
 
 Při plazmovém leptání sbírá kov náboj a ten projde tenkým oxidem. Kontroluje se poměr plochy kovu k ploše hradla. Přeskok pomůže proto, že v době leptání nižšího kovu ještě dlouhá část k hradlu připojená není. Dioda je v provozu v závěru a náboj odvede do substrátu.
 
-*Zdroj: cvičení 009, [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
+*Zdroj: [cvičení 009, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13) (pravidlo), [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
 
 ### Co je WPE a proč víc vadí páru?
 
@@ -756,11 +756,11 @@ Při plazmovém leptání sbírá kov náboj a ten projde tenkým oxidem. Kontro
 
 Ionty se při implantaci jámy odrazí od hrany rezistu a přidají dotaci u kraje. Ve vzdálenosti 0,2 µm je posun až asi 50 mV, nad 3 µm skoro nula. Ve cvičení proto zrcadla drží odstup aspoň 3 µm a diferenční pár 5 µm.
 
-*Zdroj: cvičení 009 s. 33 a 35, [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
+*Zdroj: [cvičení 009, s. 32–33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [kap. 9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).*
 
 ### DRC je čisté, LVS ne. Co to znamená?
 
-**📖 Slidy:** [02, s. 23 – DRC](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=23) · [02, s. 24 – LVS](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=24)
+**📖 Slidy:** [02, s. 23 – DRC](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23) · [02, s. 24 – LVS](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24)
 
 > **⚡ Rychlá odpověď**
 >
@@ -772,11 +772,11 @@ Ionty se při implantaci jámy odrazí od hrany rezistu a přidají dotaci u kra
 
 DRC zná jen geometrii, schéma nevidí. LVS rozpozná součástky z vrstev, sestaví netlist a porovná ho se schématem včetně W/L a počtu prstů. Častá příčina je dummy nebo anténní dioda, která ve schématu chybí, a chybějící popisek pinu.
 
-*Zdroj: [02 s. 23–24](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=23), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
+*Zdroj: [02 s. 23–24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
 
 ### Co ti ukáže post-layout simulace?
 
-**📖 Slidy:** [02, s. 25 – extrakce](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=25) · [02, s. 26 – post-layout simulace](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=26) · [06, s. 29 – ověření po layoutu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=29)
+**📖 Slidy:** [02, s. 25 – extrakce](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=25) · [02, s. 26 – post-layout simulace](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=26) · [06, s. 29 – ověření po layoutu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=29)
 
 > **⚡ Rychlá odpověď**
 >
@@ -788,11 +788,11 @@ DRC zná jen geometrii, schéma nevidí. LVS rozpozná součástky z vrstev, ses
 
 Kapacita na výstupu 1. stupně a na výstupu OZ posune póly, nesymetrické odpory v přívodech source přidají offset. Opakuje se AC i tran: póly, PM, SR nahoru i dolů, ustálení. Výsledek se zapíše do stejné tabulky jako před layoutem.
 
-*Zdroj: [06 s. 29](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=29), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
+*Zdroj: [06 s. 29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=29), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
 
 ### Corners, nebo Monte Carlo?
 
-**📖 Slidy:** [02, s. 9 – corners](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=9) · [02, s. 10 – Monte Carlo](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=10) · [06, s. 19 – nejhorší případy](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=19)
+**📖 Slidy:** [02, s. 9 – corners](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9) · [02, s. 10 – Monte Carlo](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10) · [06, s. 19 – nejhorší případy](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=19)
 
 > **⚡ Rychlá odpověď**
 >
@@ -806,11 +806,11 @@ Kapacita na výstupu 1. stupně a na výstupu OZ posune póly, nesymetrické odp
 - Monte Carlo mění každý prvek zvlášť a dá rozdělení: ±3σ obsahuje 99,7 % kusů.
 - Každý parametr má jiný nejhorší corner. V přednášce klesl zisk ze 101,5 na 52,7 dB při −30 °C, 2,4 V a FS, zatímco nejmenší PM 26,4° vyšla při 125 °C a SS.
 
-*Zdroj: [06 s. 18–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434543&redirect=1#page=18), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
+*Zdroj: [06 s. 18–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=18), [kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md).*
 
 ### Pět pravidel DRC?
 
-**📖 Slidy:** [02, s. 23 – DRC](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=23)
+**📖 Slidy:** [02, s. 23 – DRC](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)
 
 > **⚡ Rychlá odpověď**
 >
@@ -826,11 +826,11 @@ Kapacita na výstupu 1. stupně a na výstupu OZ posune póly, nesymetrické odp
 - **overlap:** překryv dvou vrstev
 - **extension:** poly přesahuje přes difúzi, jinak zkrat drain–source
 
-*Zdroj: [02 s. 23](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=23), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
+*Zdroj: [02 s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
 
 ### Proč se testuje už na waferu?
 
-**📖 Slidy:** [02, s. 28 – testování](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=28) · [02, s. 29 – test na waferu](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=29) · [01, s. 48 – testování čipů](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=48)
+**📖 Slidy:** [02, s. 28 – testování](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=28) · [02, s. 29 – test na waferu](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=29) · [01, s. 48 – testování čipů](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=48)
 
 > **⚡ Rychlá odpověď**
 >
@@ -840,13 +840,13 @@ Kapacita na výstupu 1. stupně a na výstupu OZ posune póly, nesymetrické odp
 
 Měří se hroty na testovacích ploškách, dobré čipy se po zapouzdření testují znovu. Test se navrhuje současně s čipem a musí být rychlý, protože čas testeru je součást ceny. Charakterizace je něco jiného: podrobné měření několika kusů přes teplotu a napájení.
 
-*Zdroj: [02 s. 27–29](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432984&redirect=1#page=27), [01 s. 48](https://moodle.fel.cvut.cz/mod/resource/view.php?id=432983&redirect=1#page=48), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
+*Zdroj: [02 s. 27–29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=27), [01 s. 48](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=48), [kap. 10](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F10-verifikace-skill-assertions.md).*
 
 ## Assertions (přednáška Šťastný)
 
 ### Co je assertion a co s ní udělá syntéza?
 
-**📖 Slidy:** [Šťastný, s. 12 – assertion](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=12) · [Šťastný, s. 23 – zápis v PSL](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=23) · [Šťastný, s. 32 – nevýhody](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=32)
+**📖 Slidy:** [Šťastný, s. 12 – assertion](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=12) · [Šťastný, s. 23 – zápis v PSL](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23) · [Šťastný, s. 32 – nevýhody](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=32)
 
 > **⚡ Rychlá odpověď**
 >
@@ -858,11 +858,11 @@ Měří se hroty na testovacích ploškách, dobré čipy se po zapouzdření te
 
 Zachycuje vlastnost ze specifikace ve spustitelné podobě a hlásí porušení hned u zdroje (*fail fast*). Příklad v PSL: `-- psl assert never (write='1' and full='1') @rising_edge(clk);`. Nepřidá žádnou logiku ani plochu, jen zpomalí simulaci nejvýš o 15–30 %.
 
-*Zdroj: [Šťastný s. 5–26](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=5), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
+*Zdroj: [Šťastný s. 5–26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=5), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
 ### Black box proti white box?
 
-**📖 Slidy:** [Šťastný, s. 9 – problém propagace](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=9) · [Šťastný, s. 10 – white box](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=10)
+**📖 Slidy:** [Šťastný, s. 9 – problém propagace](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=9) · [Šťastný, s. 10 – white box](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10)
 
 > **⚡ Rychlá odpověď**
 >
@@ -872,11 +872,11 @@ Zachycuje vlastnost ze specifikace ve spustitelné podobě a hlásí porušení 
 
 Chyba uvnitř se na výstup může dostat pozdě nebo vůbec, a potom se musí zpětně trasovat. Některé se na funkci neprojeví nikdy, třeba nefunkční vypínání hodin. White box zlepší pozorovatelnost a řiditelnost.
 
-*Zdroj: [Šťastný s. 5–19](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=5), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
+*Zdroj: [Šťastný s. 5–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=5), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
 ### Jaký je rozdíl mezi `assert`, `assume` a `cover`?
 
-**📖 Slidy:** [Šťastný, s. 23 – anatomie PSL](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=23) · [Šťastný, s. 19 – příklady assert a cover](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=19)
+**📖 Slidy:** [Šťastný, s. 23 – anatomie PSL](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23) · [Šťastný, s. 19 – příklady assert a cover](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=19)
 
 > **⚡ Rychlá odpověď**
 >
@@ -890,11 +890,11 @@ Chyba uvnitř se na výstup může dostat pozdě nebo vůbec, a potom se musí z
 
 U FIFO: `assert` hlídá, že se nezapisuje do plné; `assume` řekne formálnímu nástroji, že okolí takový zápis nepošle; `cover` ověří, že stav „plno“ vůbec nastal. Bez `cover` může assertion projít jen proto, že se nikdy nespustila.
 
-*Zdroj: [Šťastný s. 17–26](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=17), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
+*Zdroj: [Šťastný s. 17–26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=17), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
 ### Je 100 % code coverage důkaz správnosti?
 
-**📖 Slidy:** [Šťastný, s. 42 – metriky](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=42) · [Šťastný, s. 43 – toggle coverage](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=43) · [Šťastný, s. 45 – pokrytí v simulátoru](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=45)
+**📖 Slidy:** [Šťastný, s. 42 – metriky](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=42) · [Šťastný, s. 43 – toggle coverage](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=43) · [Šťastný, s. 45 – pokrytí v simulátoru](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=45)
 
 > **⚡ Rychlá odpověď**
 >
@@ -906,11 +906,11 @@ U FIFO: `assert` hlídá, že se nezapisuje do plné; `assume` řekne formální
 
 Code, FSM, expression a toggle coverage měří **implementaci** a nástroj je spočítá sám. Funkční pokrytí se píše ručně podle specifikace a ptá se, zda nastaly všechny důležité situace. Vykonaný řádek navíc nemusel nikdo zkontrolovat.
 
-*Zdroj: [Šťastný s. 42–45](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=42), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
+*Zdroj: [Šťastný s. 42–45](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=42), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
 ### Co je constrained random verification?
 
-**📖 Slidy:** [Šťastný, s. 37 – náhodný scénář](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=37) · [Šťastný, s. 38 – model a porovnání](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=38) · [Šťastný, s. 40 – nevýhody](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=40) · [Šťastný, s. 41 – semínko](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=41)
+**📖 Slidy:** [Šťastný, s. 37 – náhodný scénář](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=37) · [Šťastný, s. 38 – model a porovnání](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=38) · [Šťastný, s. 40 – nevýhody](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=40) · [Šťastný, s. 41 – semínko](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=41)
 
 > **⚡ Rychlá odpověď**
 >
@@ -920,7 +920,7 @@ Code, FSM, expression a toggle coverage měří **implementaci** a nástroj je s
 
 Deterministický test ověří jen to, co verifikátora napadlo. Náhodné stimuly najdou i nečekané okrajové případy. Pokrytí řekne, co se ještě nevyzkoušelo; pak přidám běhy, upravím omezení nebo dopíšu ruční test. Nevýhoda je složitější prostředí a větší počáteční investice.
 
-*Zdroj: [Šťastný s. 36–41](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=36), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
+*Zdroj: [Šťastný s. 36–41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=36), [kap. 15](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F15-assertions.md).*
 
 ## Kreslení z paměti (samokontrola)
 

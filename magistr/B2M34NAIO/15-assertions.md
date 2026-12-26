@@ -1,6 +1,6 @@
 # 15 – Assertions a verifikace číslicových obvodů
 
-*Zdroj: přednáška `Přednáška Šťastný` (Ing. Jakub Šťastný, ASICentrum), s. 5–54. Hostující přednáška z 9. 11., do zkoušky očekávej jednu pojmovou otázku nebo čtení krátkého zápisu PSL (odhad).*
+*Zdroj: přednáška [Šťastný, s. 5–54](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=5) (Ing. Jakub Šťastný, ASICentrum). Hostující přednáška z 9. 11., do zkoušky očekávej jednu pojmovou otázku nebo čtení krátkého zápisu PSL (odhad).*
 
 > **⚡ Rychlé shrnutí**
 >
@@ -30,7 +30,7 @@
 ## Proč se verifikuje
 
 - Návrh číslicového bloku: asi **30 % RTL, 70 % verifikace** (dnes až 80 %).
-- Cena opravy chyby ve specifikaci : návrhu : kvalifikaci : hotovém produktu = **1 : 10 : 100 : 1000**.
+- Cena opravy chyby ve specifikaci : návrhu : kvalifikaci : hotovém produktu = **1 : 10 : 100 : 1000** ([Šťastný, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=5)).
 - Závěr: chyby hledat co nejdřív a co nejvíc → **design for verification**.
 
 | Dynamická verifikace | Statická (formální) |
@@ -38,23 +38,23 @@
 | simulace RTL nebo hradel s konkrétními stimuly | matematický důkaz bez stimulů |
 | najde jen to, co stimuly vyvolají | ekvivalence (RTL proti netlistu), funkční formální verifikace |
 
-**Testbench:** generátor hodin, resetu a stimulů → DUT a vedle něj **model** → porovnání výstupů → OK/FAIL. Self-checking test se vyhodnotí sám.
+**Testbench:** generátor hodin, resetu a stimulů → DUT a vedle něj **model** → porovnání výstupů → OK/FAIL. Self-checking test se vyhodnotí sám ([Šťastný, s. 6–7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=6)).
 
 ## Black box, white box a assertion
 
-**Black box:** sleduji jen výstupy. Chyba uvnitř se musí nejdřív **zpropagovat** na výstup, což trvá dlouho nebo se nestane; potom ji zpětně trasuji. Některé vlastnosti se na funkci neprojeví vůbec (např. nefunkční vypínání hodin).
+**Black box:** sleduji jen výstupy. Chyba uvnitř se musí nejdřív **zpropagovat** na výstup, což trvá dlouho nebo se nestane; potom ji zpětně trasuji. Některé vlastnosti se na funkci neprojeví vůbec (např. nefunkční vypínání hodin; [Šťastný, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=9)).
 
-**White/gray box:** kontroly přímo uvnitř bloku, lepší **pozorovatelnost** a **řiditelnost**.
+**White/gray box:** kontroly přímo uvnitř bloku, lepší **pozorovatelnost** a **řiditelnost** ([Šťastný, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10)).
 
 > [!important] Definice
 >
-> **Assertion** je tvrzení (predikát) umístěné v návrhu, které musí být v daném místě vždy pravdivé. Zachycuje vlastnost ze specifikace ve spustitelné podobě. **Nesyntetizuje se**, nepřidá žádnou logiku. Princip *fail fast*: ohlásí chybu u zdroje a hned.
+> **Assertion** je tvrzení (predikát) umístěné v návrhu, které musí být v daném místě vždy pravdivé. Zachycuje vlastnost ze specifikace ve spustitelné podobě. **Nesyntetizuje se**, nepřidá žádnou logiku. Princip *fail fast*: ohlásí chybu u zdroje a hned ([Šťastný, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=12)).
 
-**Co se změní v práci:** log řekne místo a čas chyby, odpadne propagace a trasování. Často ji opraví sám návrhář dřív, než se zapojí verifikátor, nebo ji objeví už při psaní.
+**Co se změní v práci:** log řekne místo a čas chyby, odpadne propagace a trasování. Často ji opraví sám návrhář dřív, než se zapojí verifikátor, nebo ji objeví už při psaní ([Šťastný, s. 13–15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=13)).
 
 ## Zápis
 
-**Čisté VHDL**, sběrnice v kódu 1 z N (vlastní zápis podle myšlenky ze s. 11):
+**Čisté VHDL**, sběrnice v kódu 1 z N (vlastní zápis podle [Šťastný, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=11)):
 
 ```vhdl
 -- pragma synthesis_off
@@ -72,7 +72,7 @@ end process;
 -- pragma synthesis_on
 ```
 
-**PSL** totéž na jeden řádek: `-- psl assert always onehot(sel) @rising_edge(clk);`
+**PSL** totéž na jeden řádek: `-- psl assert always onehot(sel) @rising_edge(clk);` ([Šťastný, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=22))
 
 | Jazyk | Vlastnosti |
 |---|---|
@@ -80,9 +80,11 @@ end process;
 | **PSL** (IEEE 1850) | píše se do komentářů `-- psl`, nástroj bez podpory je přeskočí; součást VHDL-2008 |
 | **SVA** (SystemVerilog Assertions) | součást SystemVerilogu |
 
+*Zdroj: [Šťastný, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=21)*
+
 ### Anatomie PSL (s. 23–26)
 
-**📖 Slidy:** [Šťastný, s. 23](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=23)
+**📖 Slidy:** [Šťastný, s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23)
 
 ```vhdl
 -- psl plny_zapis : assert never (write='1' and full='1')
@@ -100,11 +102,11 @@ end process;
 
 **De Morgan:** `never (a and b)` = `always (not a or not b)`.
 
-**Kvíz ze slidu 26:** `assert always (write='1' -> next empty='0')`. Po zápisu nesmí být FIFO v dalším taktu prázdná.
+**Kvíz ([Šťastný, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=26)):** `assert always (write='1' -> next empty='0')`. Po zápisu nesmí být FIFO v dalším taktu prázdná.
 
 ### Sekvence a opakování (s. 27–28)
 
-**📖 Slidy:** [Šťastný, s. 27](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=27)
+**📖 Slidy:** [Šťastný, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=27)
 
 | Zápis | Význam |
 |---|---|
@@ -125,11 +127,11 @@ Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover`.
 
 > [!warning] Mimo podklady: totéž v SVA a vacuous pass
 >
-> `assert property (@(posedge clk) req |-> ##[1:3] ack);`: po `req` přijde `ack` do 1 až 3 taktů. Když `req` nikdy nenastane, implikace „projde“ naprázdno (*vacuous pass*). Proto se přidává `cover`; stejný smysl má poznámka na s. 45, že nespuštěná assertion může znamenat problém.
+> `assert property (@(posedge clk) req |-> ##[1:3] ack);`: po `req` přijde `ack` do 1 až 3 taktů. Když `req` nikdy nenastane, implikace „projde“ naprázdno (*vacuous pass*). Proto se přidává `cover`; stejný smysl má poznámka na [Šťastný, s. 45](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=45), že nespuštěná assertion může znamenat problém.
 
 ## Příklad: kde co hlídat (blok SRC, s. 17–19)
 
-**📖 Slidy:** [Šťastný, s. 17](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=17)
+**📖 Slidy:** [Šťastný, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=17)
 
 | Část | assert | cover |
 |---|---|---|
@@ -146,13 +148,15 @@ Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover`.
 | slouží jako spustitelná dokumentace, putují s IP blokem | zpomalí simulaci nejvýš o 15–30 % |
 | odhalí nejasnosti ve specifikaci | ve VHDL neohrabané |
 
+*Zdroj: výhody [Šťastný, s. 29–31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=29); nevýhody [Šťastný, s. 32](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=32)*
+
 **IP reuse:** cizí blok hlídá assertion na rozhraní, že ho správně integruji (protokol, reset).
 
-**Kde začít:** komentáře typu „tady nikdy nenastane…“ přepsat na assertion. Neopisovat RTL (`x <= x+1` nekontroluj).
+**Kde začít** ([Šťastný, s. 50](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=50))**:** komentáře typu „tady nikdy nenastane…“ přepsat na assertion. Neopisovat RTL (`x <= x+1` nekontroluj).
 
 ## Constrained random verification (s. 36–41)
 
-**📖 Slidy:** [Šťastný, s. 36](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=36)
+**📖 Slidy:** [Šťastný, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=36)
 
 Deterministický test ověří jen to, co verifikátora napadlo („klapky na očích“). CRV:
 
@@ -165,7 +169,7 @@ Výhoda: velký stavový prostor, nečekané okrajové případy. Nevýhoda: slo
 
 ## Kdy je hotovo: metriky pokrytí (s. 42–45)
 
-**📖 Slidy:** [Šťastný, s. 42](https://moodle.fel.cvut.cz/mod/resource/view.php?id=434544&redirect=1#page=42)
+**📖 Slidy:** [Šťastný, s. 42](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=42)
 
 | Metrika | Otázka | Druh |
 |---|---|---|
