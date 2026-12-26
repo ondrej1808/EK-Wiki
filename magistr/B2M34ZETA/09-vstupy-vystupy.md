@@ -6,7 +6,7 @@
 
 > **⚡ Rychlá odpověď**
 >
-> - **Digitální vstup od svorky:** TVS → ferit → sériový $R_2$ → $C_1$ (dolní propust) → diody na GND a do uzlu $V_{CL}$; $R_1$ definuje klid.
+> - **Digitální vstup od svorky:** ferit → TVS/ESD dioda na GND → sériový $R_2$ → $C_1$ (dolní propust) → diody na GND a do uzlu $V_{CL}$; $R_1$ definuje klid.
 > - **Proč $V_{CL}$ a ne VCC:** proud poruchy by zvedl napájení celé desky; $V_{CL}$ ho pohltí kondenzátorem a Zenerovou diodou.
 > - **Optron:** emitor na **GND**, signál z **kolektoru** s $R_C$ na napájení. Rušení přes vazební kapacitu odteče do GND.
 > - **Low-side** = otevřený kolektor/drain = **sink**, zátěž mezi +PWR a výstupem.
@@ -24,8 +24,8 @@ Pin procesoru **nikdy** nepřipojuj přímo na svorku.
 
 | Součástka | K čemu je |
 |---|---|
-| **TVS / ESD dioda** hned u svorky | svede výboj do GND dřív, než vstoupí na desku |
 | **Ferit (FB)** | tlumí VF, stejnosměrně nevadí (např. 110 Ω při 100 MHz, 20 mΩ) |
+| **TVS / ESD dioda** hned za feritem, u svorky | svede výboj do GND dřív, než vstoupí na desku |
 | $R_2$ | omezí proud do diod |
 | $R_1$ | definuje klid (pull-down nebo pull-up) |
 | $C_1$ | s $R_2$ tvoří dolní propust |

@@ -755,7 +755,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "TVS hned u svorky, ferit, sériový R, pull-down, RC filtr, diody na GND a pomocný uzel $V_{CL}$ (kondenzátor, Zenerka, 1 kΩ z VCC).",
+     "text": "Ferit a za ním TVS hned u svorky, sériový R, pull-down, RC filtr, diody na GND a pomocný uzel $V_{CL}$ (kondenzátor, Zenerka, 1 kΩ z VCC).",
      "image": {
       "src": "magistr/B2M34ZETA/img/vstup_ochrana.png"
      }

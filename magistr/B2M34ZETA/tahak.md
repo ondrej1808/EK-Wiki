@@ -56,7 +56,7 @@ $$L_{max}=\frac{t_r}{2t_{pd}}\qquad\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}\qquad f\approx
 
 ## 6. IO, HID, převodníky, světlo
 
-- Vstup: TVS u konektoru → ferit → R → RC → diody do uzlu **$V_{CL}$** (ne do VCC). Optron: **emitor na GND, signál z kolektoru**.
+- Vstup: ferit → TVS (obojí u konektoru) → R → RC → diody do uzlu **$V_{CL}$** (ne do VCC). Optron: **emitor na GND, signál z kolektoru**.
 - **Low-side = sink = OC/OD. High-side = source.** Push-pull obojí.
 - TFT: VDD → data → podsvícení, vypnout opačně. Nové LED svítí od 0,1 mA → matice prosvítá.
 - PGA: přepínač ke vstupu OZ, $R_{ON}$ nevadí. LSB = $FS/2^N$, SNR = 6,02N + 1,76 dB.
