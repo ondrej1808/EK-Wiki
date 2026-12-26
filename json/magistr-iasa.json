@@ -15,6 +15,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/linearizace_diody.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Diode6.pdf, s. 16–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=16)"
     }
    ]
   },
@@ -32,6 +36,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/barierova_kapacita.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Diode6.pdf, s. 21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=21)"
     }
    ]
   },
@@ -49,6 +57,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bjt_lnIB_lnIC.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[BJT6.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=10) · [BJT6.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=12)"
     }
    ]
   },
@@ -66,6 +78,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bjt_ln_beta.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[BJT6.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=11)"
     }
    ]
   },
@@ -83,6 +99,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bjt_vystupni_early.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[BJT6.pdf, s. 14](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=14)"
     }
    ]
   },
@@ -100,6 +120,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bjt_rb_iB.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[BJT6.pdf, s. 15–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=15)"
     }
    ]
   },
@@ -117,6 +141,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bjt_tauf_if.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[BJT6.pdf, s. 23–24](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=23)"
     }
    ]
   },
@@ -134,6 +162,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/jfet_vystupni.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[JFET6.pdf, s. 5–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/JFET6.pdf&page=5)"
     }
    ]
   },
@@ -149,6 +181,10 @@
      "title": "",
      "text": "S teplotou se mění dvě věci, které působí **proti sobě**: 1) klesá **pohyblivost** nosičů → proud **klesá**; 2) zužuje se vyprázdněná oblast gatu, kanál je **širší** (posun $V_T$) → proud **roste**. Oba vlivy se z velké části vyruší, a dokonce existuje pracovní bod, kde je proud na teplotě téměř nezávislý.",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[JFET6.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/JFET6.pdf&page=14)"
     }
    ]
   },
@@ -166,6 +202,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/mesfet_disperze.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[MESFET-Delay-Dispersion-B2M31IASA26.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=3)"
     }
    ]
   },
@@ -183,6 +223,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/mesfet_kapacity.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[MESFET-Delay-Dispersion-B2M31IASA26.pdf, s. 8–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=8)"
     }
    ]
   },
@@ -200,6 +244,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/mosfet_rez.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[MOSFET6.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=4)"
     }
    ]
   },
@@ -217,6 +265,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/mosfet_podprah.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[MOSFET6.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=9)"
     }
    ]
   },
@@ -234,6 +286,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/mosfet_vystupni.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[MOSFET6.pdf, s. 10–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSFET6.pdf&page=10)"
     }
    ]
   },
@@ -249,6 +305,10 @@
      "title": "",
      "text": "**EKV** je **nábojový** model (charge-based) – rovnice vychází z náboje v kanálu, napětí se vztahují k **substrátu**, takže je přirozeně **symetrický** vůči source a drain. **BSIM** je založený na **prahovém napětí** (threshold-voltage based), napětí vztahuje k **source** a používá mnoho korekčních (fitting) funkcí – může mít problémy se symetrií (např. při $V_{DS}=0$).",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[EKVvsBSIMoverview26.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=2)"
     }
    ]
   },
@@ -264,6 +324,10 @@
      "title": "",
      "text": "**EKV**: moderní **analogové** a low-power obvody – přesný ve **slabé a střední inverzi**. **BSIM**: průmyslový standard pro **číslicové (rychlé spínací)** obvody a hluboký submikron – přesný v **silné inverzi**.",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[EKVvsBSIMoverview26.pdf, s. 2–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=2)"
     }
    ]
   },
@@ -279,6 +343,10 @@
      "title": "",
      "text": "**EKV** má **jedinou spojitou rovnici** od slabé po silnou inverzi i od lineární oblasti po saturaci; derivace (např. $g_m$) jsou hladké. **BSIM** (starší verze BSIM3, BSIM4) má **rovnice pro různé oblasti** propojené vyhlazovacími funkcemi – nespojitosti vyšších derivací.",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[EKVvsBSIMoverview26.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=3)"
     }
    ]
   },
@@ -294,6 +362,10 @@
      "title": "",
      "text": "**EKV**: kompaktní, řádově **desítky parametrů**, snadno se určí z měření. **BSIM**: **stovky až tisíce parametrů** (i geometrické koeficienty), extrakce je velmi náročná.",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[EKVvsBSIMoverview26.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=3)"
     }
    ]
   },
@@ -309,6 +381,10 @@
      "title": "",
      "text": "$V_P$ **není napětí mezi drainem a sourcem**, ale **potenciál kanálu** (vůči substrátu), při kterém se **hustota inverzního náboje vyrovná hustotě náboje ochuzené oblasti**. Vyjadřuje, jak moc gate otevřel kanál: $V_P \\approx (V_G - V_{T0})/n$. Když $V_D > V_P$, kanál se u drainu zaškrtí → saturace ($V_{D,sat} = V_P - V_S$).",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[EKVvsBSIMoverview26.pdf, s. 4–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=4)"
     }
    ]
   },
@@ -324,6 +400,10 @@
      "title": "",
      "text": "Proud je (podobně jako u BJT) **rozdíl dopředného a zpětného proudu**: $I_D = I_F - I_R$. V rovnici pro $I_F$ je **interpolační funkce s ln a exp**, která sama přejde ve **slabé inverzi do exponenciály** a v **silné inverzi do kvadratické závislosti** – hladce, **bez nespojitostí v transkonduktanci** (důležité pro analogový návrh).",
      "image": null
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[EKVvsBSIMoverview26.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=6)"
     }
    ]
   }

@@ -15,6 +15,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_model.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 5–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=5)\n[Aktivni_prvky_v2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)"
     }
    ]
   },
@@ -29,6 +33,10 @@
     {
      "title": "",
      "text": "$$f_c = \\frac{1}{2\\pi(R_2+GR_x)C_T}$$ Pro $R_2\\gg GR_x$ pásmo **nezávisí na zisku**, určuje ho $R_2$. Pro $GR_x\\gg R_2$ se CFA chová jako běžný OZ."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 16–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=16)"
     }
    ]
   },
@@ -46,6 +54,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 14–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)"
     }
    ]
   },
@@ -63,6 +75,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_struktura.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 3–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=3)\n[Aktivni_prvky_v2.pdf, s. 3–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)"
     }
    ]
   },
@@ -80,6 +96,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_sirka.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 12–13](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=12) · [TIA_ADS_1.0_present_cz.pdf, s. 16–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=16)"
     }
    ]
   },
@@ -94,6 +114,10 @@
     {
      "title": "",
      "text": "Smyčkový přenos je $Z_T/(R_2+GR_x)$. Zmenší-li se impedance zpětné vazby, vzroste a uplatní se další póly → kmitání. I sledovač potřebuje $R_2$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 16–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=16)"
     }
    ]
   },
@@ -108,6 +132,10 @@
     {
      "title": "",
      "text": "$R_e = 1000+500 = 1500$ Ω, $f_c = \\frac{1}{2\\pi\\cdot1500\\cdot5\\cdot10^{-12}} = 21{,}2$ MHz."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=16)\nČíselný příklad je doplněný."
     }
    ]
   },
@@ -122,6 +150,10 @@
     {
      "title": "",
      "text": "Proud nabíjející $C_T$ není omezen klidovým proudem diferenčního páru. Dodává ho vstupní sledovač a je úměrný odchylce, takže strmost roste s velikostí skoku."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=7) · [TIA_ADS_1.0_present_cz.pdf, s. 17](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=17)"
     }
    ]
   },
@@ -136,6 +168,10 @@
     {
      "title": "",
      "text": "$I_{B+}$ a $I_{B-}$ tečou do různých obvodů, nesouvisí spolu velikostí ani znaménkem."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf, s. 10–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=10)\n[IAS_operacni_site_prezentace_CZ.pdf, s. 19–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=19)"
     }
    ]
   },
@@ -153,6 +189,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/fb_blok.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Zpetna_vazba_intro_CZ_new.pdf, s. 4–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)"
     }
    ]
   },
@@ -167,6 +207,10 @@
     {
      "title": "",
      "text": "Vše se zlepší činitelem $1+\\beta K$: $\\frac{\\Delta K'}{K'} = \\frac{1}{1+\\beta K}\\frac{\\Delta K}{K}$, pásmo se rozšíří $(1+\\beta K)$krát, zkreslení klesne. Cenou je menší zisk."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Zpetna_vazba_intro_CZ_new.pdf, s. 15–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=15)"
     }
    ]
   },
@@ -184,6 +228,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/fb_typy.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Zpetna_vazba_intro_CZ_new.pdf, s. 6–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=6) · [Zpetna_vazba_intro_CZ_new.pdf, s. 19–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=19)"
     }
    ]
   },
@@ -201,6 +249,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/fb_bode.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Zpetna_vazba_intro_CZ_new.pdf, s. 13–14](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=13)\nDefinice bezpečností jsou mimo podklady."
     }
    ]
   },
@@ -218,6 +270,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/fb_nyquist.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Zpetna_vazba_intro_CZ_new.pdf, s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=13)"
     }
    ]
   },
@@ -235,6 +291,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/oz_model.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1-OA_1b.pdf, s. 1–2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=1)\n[Obvody_OZ_CZ_new.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=5)\n[IAS_operacni_site_prezentace_CZ.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=18)"
     }
    ]
   },
@@ -252,6 +312,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ina3.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1-OA_1b.pdf, s. 6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=6)\n[Obvody_OZ_CZ_new.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=18)\nRozbor CMRR je doplněný."
     }
    ]
   },
@@ -269,6 +333,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/chopper.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1-OA_1b.pdf, s. 6–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=6)\nPodrobný popis modulace je doplněný."
     }
    ]
   },
@@ -283,6 +351,10 @@
     {
      "title": "",
      "text": "$f_P = \\frac{S}{2\\pi U_m}$: nejvyšší kmitočet, kdy sinus amplitudy $U_m$ není omezen rychlostí přeběhu."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1-OA_1b.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=1)\nVztah pro f_P je doplněný."
     }
    ]
   },
@@ -300,6 +372,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_offset.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf, s. 18–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=18)"
     }
    ]
   },
@@ -317,6 +393,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_inv.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf, s. 26–28](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=26)\nČíselný příklad je doplněný."
     }
    ]
   },
@@ -334,6 +414,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_ustaleni.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "IAS-operacni_site.pdf, s. 20–22 (Moodle)\n[IAS-P1-OA_1b.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=1)"
     }
    ]
   },
@@ -351,6 +435,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_int.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=12) · [IAS_operacni_site_prezentace_CZ.pdf, s. 29](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=29)\nDůvod přidání odporu je doplněný."
     }
    ]
   },
@@ -368,6 +456,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_diff.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Obvody_OZ_CZ_new.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=18)\nVztah pro CMRR je mimo podklady."
     }
    ]
   },
@@ -382,6 +474,10 @@
     {
      "title": "",
      "text": "Informaci nese **proud**, uzly mají malou impedanci. Malé změny napětí v uzlech → velká rychlost, nízké napájení, snadné sčítání proudů (uzel)."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1_uvod.pdf, s. 4–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=4)\n[IAS_uvod_analog_CZ.pdf, s. 8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=8) · [IAS_uvod_analog_CZ.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=12) · [IAS_uvod_analog_CZ.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=18)"
     }
    ]
   },
@@ -399,6 +495,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_zakladni.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P2_CM_FB-PZ1.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1)\n[Current_Mirrors_EN.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3)"
     }
    ]
   },
@@ -423,6 +523,10 @@
      "image": {
       "src": "magistr/B2M34NAIO/img/wilson.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Current_Mirrors_EN.pdf, s. 11–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11)\n[IAS-P2_CM_FB-PZ1.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1)"
     }
    ]
   },
@@ -440,6 +544,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_kaskoda.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Current_Mirrors_EN.pdf, s. 24](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=24)\n[IAS-P2_CM_FB-PZ1.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=4)\nVztah pro výstupní odpor je doplněný."
     }
    ]
   },
@@ -454,6 +562,10 @@
     {
      "title": "",
      "text": "Konečné β (BJT), konečný výstupní odpor (Earlyho jev, λ), nesouběh ($I_S$, $U_T$, β), teplotní gradienty."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Current_Mirrors_EN.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=4) · [Current_Mirrors_EN.pdf, s. 18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18)\n[IAS-P2_CM_FB-PZ1.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1)"
     }
    ]
   },
@@ -471,6 +583,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_widlar.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Mimo podklady, obecné znalosti."
     }
    ]
   },
@@ -488,6 +604,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/tl_smycka.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TranslinearCircuits_EN.pdf, s. 2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=2)\n[IAS-P2_CM_FB-TLNB1.pdf, s. 1–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1)"
     }
    ]
   },
@@ -505,6 +625,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/tl_kvadrator.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TranslinearCircuits_EN.pdf, s. 15–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=15)\n[IAS-P2_CM_FB-TLNB1.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=5)"
     }
    ]
   },
@@ -522,6 +646,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/tl_gilbert.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TranslinearCircuits_EN.pdf, s. 13–14](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=13)\n[IAS-P2_CM_FB-TLNB1.pdf, s. 4–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=4)"
     }
    ]
   },
@@ -539,6 +667,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/rms_blok.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Mimo podklady; semestrální práce RMS–DC a Toumazou, kap. 2."
     }
    ]
   },
@@ -553,6 +685,10 @@
     {
      "title": "",
      "text": "Nesouběh ploch, konečné β (bázové proudy), sériové odpory $r_b$, $r_e$ při velkých proudech, Earlyho jev, rozdíl teplot."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TranslinearCircuits_EN.pdf, s. 12](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=12)\nZčásti doplněné."
     }
    ]
   },
@@ -570,6 +706,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adj_rc.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Pridruzena_Transformace.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2) · [Pridruzena_Transformace.pdf, s. 10–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=10)"
     }
    ]
   },
@@ -584,6 +724,10 @@
     {
      "title": "",
      "text": "R, L, C beze změny. Zdroj napětí → zkrat, jehož proud je výstup; napěťový výstup → zdroj proudu. VCVS ↔ CCCS (prohozené brány), VCCS → VCCS a CCVS → CCVS (také s prohozenými branami), nulátor ↔ norátor."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Pridruzena_Transformace.pdf, s. 12–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12)"
     }
    ]
   },
@@ -601,6 +745,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adj_neinv.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Pridruzena_Transformace.pdf, s. 20–21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20)"
     }
    ]
   },
@@ -618,6 +766,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_model.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 2–3 (Moodle)\n[IAS-OTA.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)"
     }
    ]
   },
@@ -635,6 +787,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_par.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 14–16 (Moodle)\n[IAS-OTA.pdf, s. 1–2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)"
     }
    ]
   },
@@ -652,6 +808,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_integrator.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 9 (Moodle)"
     }
    ]
   },
@@ -669,6 +829,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_gyrator.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 8 (Moodle)\nČíselný příklad je doplněný."
     }
    ]
   },
@@ -686,6 +850,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_biquad.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 10–11 (Moodle)\nLadění je doplněné."
     }
    ]
   },
@@ -703,6 +871,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_linearizace.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 20–25 (Moodle)\n[IAS-OTA.pdf, s. 4–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=4)"
     }
    ]
   },
@@ -720,6 +892,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ccii.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Aktivni_prvky_v2.pdf, s. 1–2](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1)\n[CM_FB-CCII.pdf, s. 1](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)\nOTA_CCII.pdf, s. 27 (Moodle)"
     }
    ]
   },
@@ -737,6 +913,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ccii_aplikace.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf, s. 33–34 (Moodle)"
     }
    ]
   },
@@ -751,6 +931,10 @@
     {
      "title": "",
      "text": "CFA = **CCII+ následovaný napěťovým sledovačem** (+IN = Y, −IN = X, vnitřní uzel = Z)."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Aktivni_prvky_v2.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)"
     }
    ]
   },
@@ -768,6 +952,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cdba_cdta.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Nove_obvodove_prvky-ER04.pdf, s. 1, 3–4 (Moodle)\nLV-LP_CMOS_CDBA.pdf, s. 1–2 (Moodle)\nOTA_CCII.pdf, s. 38–40 (Moodle)"
     }
    ]
   },
@@ -785,6 +973,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/fvf.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "The_Flipped_Voltage_Follower.pdf, s. 1–3 (Moodle)\n[CM_FB-CCII.pdf, s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=3)"
     }
    ]
   },
@@ -802,6 +994,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/dac_inl_dnl.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf, s. 4](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4)\n[ADCextraction_present_cz_rev2.pdf, s. 4–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=4)"
     }
    ]
   },
@@ -816,6 +1012,10 @@
     {
      "title": "",
      "text": "Když $S(i+1)>S(i)$ pro všechna i, tedy $DNL>-1$. Postačuje $\\lvert INL\\rvert\\le0{,}5$ LSB."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf, s. 5](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=5)"
     }
    ]
   },
@@ -833,6 +1033,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/kvantizace.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2)\nOdvození q²/12 je doplněné."
     }
    ]
   },
@@ -850,6 +1054,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/dac_r2r.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11)"
     }
    ]
   },
@@ -867,6 +1075,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_flash.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "ADC_DAC_souhrnna2026_v01.pdf (Moodle, strana neověřena)"
     }
    ]
   },
@@ -884,6 +1096,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_sar.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf, s. 10–20](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10)\nADC_DAC_souhrnna2026_v01.pdf, s. 28–36 (Moodle)"
     }
    ]
   },
@@ -901,6 +1117,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_dual.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "ADC_DAC_souhrnna2026_v01.pdf (Moodle, strana neověřena)\nOdvození je doplněné."
     }
    ]
   },
@@ -918,6 +1138,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_pipeline.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf, s. 17–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17)\n[ADCvPNGv5_school.pdf, s. 21–23](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21)\nADC_DAC_souhrnna2026_v01.pdf (Moodle, strana neověřena)"
     }
    ]
   },
@@ -935,6 +1159,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/slaba_inverze.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf, s. 11–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=11)\nWeak-inversion_in_analog_design.pdf, s. 2–7 (Moodle)"
     }
    ]
   },
@@ -952,6 +1180,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ref_ptat.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf, s. 30](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)\nRozdíl napětí ΔV_EB je z přednášky, zdroj PTAT je mimo podklady."
     }
    ]
   },
@@ -969,6 +1201,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bandgap_blok.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf, s. 27–33](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27)"
     }
    ]
   },
@@ -986,6 +1222,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/np_dickson.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Charge_pumps.PDF, s. 2–3 (Moodle)"
     }
    ]
   },
@@ -1003,6 +1243,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/np_zdvojovac.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Charge_pumps.PDF, s. 1, 5–6 (Moodle)\nVýstupní odpor je doplněný."
     }
    ]
   },
@@ -1017,6 +1261,10 @@
     {
      "title": "",
      "text": "Hradla přenosových tranzistorů se bootstrapem zvednou nad výstupní napětí, takže zmizí úbytek $U_{Tn}$ (zvětšený substrátovým jevem) na každém stupni."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[CPpresent_short.pdf, s. 2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=2)"
     }
    ]
   },
@@ -1034,6 +1282,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/delta_mod.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Sigma-Delta_1.pdf, s. 1–2 (Moodle)\nSigma-Delta_Dolivka.pdf, s. 2 (Moodle)\nPodmínka přetížení je doplněná."
     }
    ]
   },
@@ -1051,6 +1303,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/sd_mod.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Sigma-Delta_1.pdf, s. 3–6 (Moodle)\nSigma-Delta_Dolivka.pdf, s. 4 (Moodle)\nSigma-Delta_SP_Kafka.pdf, s. 1–2 (Moodle)"
     }
    ]
   },
@@ -1068,6 +1324,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/sd_tvarovani.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Sigma-Delta_Dolivka.pdf, s. 3 (Moodle)\nSigma-Delta_1.pdf, s. 5 (Moodle)\n[31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 2–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2)"
     }
    ]
   },
@@ -1085,6 +1345,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/trida_d.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Mimo podklady, obecné znalosti."
     }
    ]
   },
@@ -1102,6 +1366,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/sc_odpor.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[scsi.pdf, s. 2–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2)\nSC-prehled.pdf, s. 2 (Moodle)"
     }
    ]
   },
@@ -1116,6 +1384,10 @@
     {
      "title": "",
      "text": "Časová konstanta $\\tau = \\frac{C_2}{C_1}T$ závisí na **poměru** kapacit (0,1 %) a na hodinách, ne na absolutních hodnotách."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[scsi.pdf, s. 3–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=3)\nSC-prehled.pdf, s. 4–5 (Moodle)"
     }
    ]
   },
@@ -1133,6 +1405,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/sc_int_necitlivy.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[s-z.pdf, s. 5–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) · [s-z.pdf, s. 23–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=23)\nSC-prehled.pdf, s. 7–15 (Moodle)"
     }
    ]
   },
@@ -1147,6 +1423,10 @@
     {
      "title": "",
      "text": "FE: může být nestabilní. BE: přidá tlumení. LDI: $\\omega_a = \\frac2T\\sin\\frac{\\omega T}{2}$. Bilineární: $\\omega_a = \\frac2T\\tan\\frac{\\omega T}{2}$, zachová stabilitu, celá osa jω na kružnici."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[s-z.pdf, s. 12–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=12)\n[IAS_Transf_p-z.pdf, s. 2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_Transf_p-z.pdf&page=2)"
     }
    ]
   },
@@ -1164,6 +1444,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ltc1060_mod3.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "ltc_23.pdf, s. 1–2 (Moodle)"
     }
    ]
   },
@@ -1181,6 +1465,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/si_bunka.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf, s. 1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=1)\n[scsi.pdf, s. 33–38](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33)"
     }
    ]
   },
@@ -1195,6 +1483,10 @@
     {
      "title": "",
      "text": "Zápis ve dvou krocích: hrubá paměť zapíše signál, jemná její chybu. Ve φ₂ se chyba odečte, zůstane chyba druhého řádu."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf, s. 7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7) · [IAS-SIcells.pdf, s. 12–14](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=12)"
     }
    ]
   },
@@ -1212,6 +1504,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/injekce_naboje.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf, s. 6–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6)\nDummy spínač a odhad náboje jsou doplněné."
     }
    ]
   },
@@ -1226,6 +1522,10 @@
     {
      "title": "",
      "text": "$4kTR\\cdot\\frac{1}{4RC} = \\frac{kT}{C}$, nezávisí na R. 1 pF → 64 µV. (Odvození je doplněné.)"
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Mimo podklady, obecné znalosti."
     }
    ]
   },
@@ -1240,6 +1540,10 @@
     {
      "title": "",
      "text": "SC: napětí, lineární kapacity, OZ, přesnější. SI: proud, $C_{gs}$, bez OZ, běžná digitální CMOS, nízké napájení, nižší přesnost."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf, s. 26](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=26)\n[scsi.pdf, s. 2–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2) · [scsi.pdf, s. 33](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33)\nZčásti doplněné."
     }
    ]
   },
@@ -1257,6 +1561,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/layout_parovani.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Layout02.pdf, s. 8–21 (Moodle)\n[Current_Mirrors_EN.pdf, s. 4–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=4) · [Current_Mirrors_EN.pdf, s. 18–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18)"
     }
    ]
   },
@@ -1274,6 +1582,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_vs_stupen.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1_uvod.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2) s. [2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2), [IAS-P2_CM_FB-PZ1.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) s. [1–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) (poměry $A$ a $W/L$), [IAS_uvod_analog_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=7) s. [7–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=7), [18](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=18)."
     }
    ]
   },
@@ -1291,6 +1603,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/inf_system.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_uvod_analog_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=3) s. [3–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=3), [IAS-P1_uvod.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2) s. [2–3](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=2)."
     }
    ]
   },
@@ -1315,6 +1631,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_smiseny.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-P1_uvod.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=6) s. [6–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=6), [IAS_uvod_analog_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=12) s. [12–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=12)."
     }
    ]
   },
@@ -1332,6 +1652,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/tellegen.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Pridruzena_Transformace.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2) s. [2–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2), [18–19](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=18). Maticový důkaz a číselné příklady jsou doplněné."
     }
    ]
   },
@@ -1349,6 +1673,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adj_rc.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Pridruzena_Transformace.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12) s. [12–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12)."
     }
    ]
   },
@@ -1366,6 +1694,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adj_neinv.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Pridruzena_Transformace.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20) s. [20–21](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20)."
     }
    ]
   },
@@ -1383,6 +1715,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/tl_smycka.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TranslinearCircuits_EN.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1) s. [1–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1), [IAS-P2_CM_FB-TLNB1.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1); vztah pro silnou inverzi je doplněný."
     }
    ]
   },
@@ -1407,6 +1743,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/tl_gilbert.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TranslinearCircuits_EN.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1), [IAS-P2_CM_FB-TLNB1.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1), Toumazou kap. 2."
     }
    ]
   },
@@ -1431,6 +1771,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_nasobne.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Current_Mirrors_EN.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3) s. [3–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3), [18–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18), [25](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25)."
     }
    ]
   },
@@ -1462,6 +1806,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cm_kaskoda.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Current_Mirrors_EN.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11) s. [11–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11), [23–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23), [IAS-P2_CM_FB-PZ1.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1); vztah pro MOS kaskodu je doplněný."
     }
    ]
   },
@@ -1486,6 +1834,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_int_der.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=2) s. [2–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=2), IAS-operacni_site.pdf. Snímek 11 uvádí vstupní impedanci derivátoru jako $pC$, to je ale admitance."
     }
    ]
   },
@@ -1503,6 +1855,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_makro.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=13) s. [13–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=13), [Zpetna_vazba_intro_CZ_new.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4) s. [4–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)."
     }
    ]
   },
@@ -1520,6 +1876,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/op_vyvazeni.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=17) s. [17–23](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=17), [30](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=30)."
     }
    ]
   },
@@ -1537,6 +1897,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/oz_asymptoty.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_operacni_site_prezentace_CZ.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=24) s. [24–28](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=24)."
     }
    ]
   },
@@ -1554,6 +1918,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ccii.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf s. 27–38, [CM_FB-CCII.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1) s. [1–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1). Rok CCIII a slovní popis impedance Y u CCI a CCIII jsou doplněné."
     }
    ]
   },
@@ -1578,6 +1946,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2) s. [2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2), [14–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)."
     }
    ]
   },
@@ -1595,6 +1967,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_sirka.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=12) s. [12–17](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=12)."
     }
    ]
   },
@@ -1619,6 +1995,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_casovy.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[TIA_ADS_1.0_present_cz.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=5) s. [5–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=5)."
     }
    ]
   },
@@ -1643,6 +2023,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_linearizace.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf s. 2–4, 13–26, [IAS-OTA.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)."
     }
    ]
   },
@@ -1660,6 +2044,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_bloky.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "OTA_CCII.pdf s. 5–8, 10–14, [IAS-OTA.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)."
     }
    ]
   },
@@ -1677,6 +2065,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/slaba_inverze.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=5) s. [5–14](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=5), Weak-inversion_in_analog_design.pdf s. 2–7, 13, 16, [MOSoperation.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=1)."
     }
    ]
   },
@@ -1694,6 +2086,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/ota_par.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15) s. [15–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), Weak-inversion_in_analog_design.pdf s. 17. Číslo 15 % je přepočet pro $n$ = 1,3."
     }
    ]
   },
@@ -1711,6 +2107,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/oz_miller.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19) s. [19–26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19), [NavrhOTA.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/NavrhOTA.pdf&page=1). GBW $= g_{m1}/C_c$, přesný vztah pro šum a výstupní limit $SR$ jsou doplněné."
     }
    ]
   },
@@ -1728,6 +2128,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bandgap_blok.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27) s. [27–30](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27). Číselný výpočet $K$ je doplněný."
     }
    ]
   },
@@ -1745,6 +2149,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/bandgap_cmos.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31) s. [31–33](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31). Vliv offsetu, PSRR a šumu je doplněný."
     }
    ]
   },
@@ -1762,6 +2170,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/disk_retez.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS_disAn_1.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1) s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), [IAS_Transf_p-z.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_Transf_p-z.pdf&page=1), [scsi.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5) s. [5–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [30](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=30)."
     }
    ]
   },
@@ -1779,6 +2191,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/sc_odpor.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[scsi.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2) s. [2–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2), SC-prehled.pdf s. 1–4."
     }
    ]
   },
@@ -1803,6 +2219,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/sc_prubeh.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[scsi.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=11) s. [11–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=11), [32](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32), SC-prehled.pdf s. 7–15, [s-z.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) s. [5–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5). V [scsi.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32) s. [32](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32) chybí u $K^{eo}$ znaménko minus, [s-z.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) s. [5](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5) ho má správně."
     }
    ]
   },
@@ -1820,6 +2240,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/si_bunka_cas.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=1) s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=1), [scsi.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33) s. [33](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33), [38–48](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=38), [IAS_disAn_1.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1) s. [1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1)."
     }
    ]
   },
@@ -1837,6 +2261,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/injekce_naboje.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3) s. [3–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3), [15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15)."
     }
    ]
   },
@@ -1854,6 +2282,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/s3i.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7) s. [7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7), [12–15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=12). Poznámka o zbytkové chybě je doplněná."
     }
    ]
   },
@@ -1871,6 +2303,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/np_zdvojovac.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Charge_pumps.PDF s. 1–2, 5–7. Porovnání integrované a diskrétní verze a vztah pro zvlnění zdvojovače jsou doplněné."
     }
    ]
   },
@@ -1895,6 +2331,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/np_dickson_mos.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Charge_pumps.PDF s. 2–4 (obr. 3–8)."
     }
    ]
   },
@@ -1912,6 +2352,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/np_4faze.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[CPpresent_short.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=2) s. [2–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=2), Charge_pumps.PDF s. 2–4. Číselné porovnání je přepočet pro ideální spínač."
     }
    ]
   },
@@ -1929,6 +2373,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_sar.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9) s. [9–20](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9), ADC_DAC_souhrnna2026_v01.pdf s. 28–36. Typické počty bitů a závěr jsou doplněné."
     }
    ]
   },
@@ -1960,6 +2408,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/dac_w2w.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11) s. [11–12](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11), ADC_DAC_souhrnna2026_v01.pdf. Napěťový mód není v přednášce rozkreslen, je doplněný z obecných znalostí."
     }
    ]
   },
@@ -1977,6 +2429,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/dac_sc.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCvPNGv5_school.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13) s. [13–20](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13). Na s. 15 je první zbytek uveden jako 0,31, graf na s. 19 i výpočet dávají 0,21. Vztahy s $C_p$, $kT/C$ a rozdělené pole jsou doplněné."
     }
    ]
   },
@@ -2001,6 +2457,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_pipeline.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "ADC_DAC_souhrnna2026_v01.pdf s. 28–36, [ADCvPNGv5_school.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9) s. [9–28](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=9). Typické hodnoty bitů jsou doplněné."
     }
    ]
   },
@@ -2025,6 +2485,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/si_adc.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[IAS-SIcells.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17) s. [17–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17). Schéma je zjednodušené (paměťové buňky bez GGA a kaskod)."
     }
    ]
   },
@@ -2042,6 +2506,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_inl.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCextraction_present_cz_rev2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=4) s. [4–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=4), [ADCvPNGv5_school.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4) s. [4–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [32–33](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32), [31OTE_-_Sigma_Delta_ADC3u2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) s. [2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) (ENOB). Vztah pro jitter a THD jsou doplněné."
     }
    ]
   },
@@ -2066,6 +2534,10 @@
      "image": {
       "src": "magistr/B2M31IASA/img/adc_histogram.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[ADCextraction_present_cz_rev2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=7) s. [7–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=7), [ADCvPNGv5_school.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=33) s. [33–39](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=33). Řádek o nárocích a slabinách je zčásti doplněný."
     }
    ]
   }
