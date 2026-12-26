@@ -50,7 +50,11 @@ Priorita je odhad podle rozsahu slidů a početních příkladů v nich, **ne in
 
 $$\vartheta_j=\vartheta_a+P\sum R_{TH}\qquad U_{buck}=DU_1\qquad U_{boost}=\frac{U_1}{1-D}\qquad L_{max}=\frac{t_r}{2t_{pd}}$$
 
+*Zdroj: [Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37) (teplo); [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) (délka); měniče Power seminář Würth 2015, s. 74 a 76 (PDF, není na wiki)*
+
 $$R_S=Z_0-R_i\qquad R_{p,max}=\frac{t_r}{0{,}8473C_b}\qquad R_{LED}=\frac{U-U_F}{I}\qquad P_{LDO}=(U_1-U_2)I$$
+
+*Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14) (pull-up). Vlastní odvození ze zapojení: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) ($R_S$); [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5) (LED); [Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49) (LDO)*
 
 ## Chyby nalezené ve slidech
 

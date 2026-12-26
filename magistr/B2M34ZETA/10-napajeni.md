@@ -21,11 +21,13 @@
 > - **PoE:** detekce **25,5 kΩ** → klasifikace → zapnutí, provoz 44–57 V, 15,4 W (PoE+ 30 W).
 > - **X** = L–N, rozdílové rušení, při průrazu vypadne pojistka. **Y** = k PE, souhlasné rušení, průraz ohrozí člověka.
 
-Zdroj: `10_ZET_PWR.pdf`, slidy 3–69; `Power_Seminar_2015EN.pdf` (dále „PS“ + číslo strany PDF).
+Zdroj: [10_ZET_PWR.pdf, slidy 3–69](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=3); `Power_Seminar_2015EN.pdf` (dále „PS“ + číslo strany PDF).
 
 ## 1. Topologie
 
 ![Buck a boost se smyčkami proudu](magistr/B2M34ZETA/img/menice.png)
+
+*Překresleno podle: [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13) (buck); [Přednáška 10, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7) (boost)*
 
 | Topologie | $U_2$ (ideální) | Oddělení | Kdy | Účinnost v podkladech |
 |---|---|---|---|---|
@@ -35,6 +37,8 @@ Zdroj: `10_ZET_PWR.pdf`, slidy 3–69; `Power_Seminar_2015EN.pdf` (dále „PS�
 | **Buck-boost** | nahoru i dolů | ne | Li-Ion 3,0–4,2 V → 3,3 V | – |
 | **Flyback** | $\frac{D}{n(1-D)}U_1$ | **ano** | síť, víc výstupů, do ≈ 200 W | – |
 | **Push-pull** (SN6505) | podle převodu trafa | **ano** | malé izolované napájení | ≈ 80 % (10/35) |
+
+*Zdroj vztahů: flyback [Přednáška 10, s. 31](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=31); buck a boost Power seminář Würth 2015, s. 74 a 76 (PDF, není na wiki); LDO vlastní odvození*
 
 **Synchronní** měnič má místo diody tranzistor, ubude ztráta $U_F I$. V měření: s diodou 90–92 %, synchronní 94–95 % (10/24–26).
 
@@ -47,6 +51,8 @@ Zdroj: `10_ZET_PWR.pdf`, slidy 3–69; `Power_Seminar_2015EN.pdf` (dále „PS�
 Příklad z přednášky: z ≈ 24 V na 9 V, 100 mA: lineární ztratí **1,5 W**, spínaný ≈ **0,3 W**. Lineární pak kvůli chlazení zabere větší plochu.
 
 $$P_{LDO}=(U_1-U_2)I\qquad P_{SMPS}=P_{out}\left(\frac1\eta-1\right)$$
+
+*Vlastní odvození z příkladu [Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49); účinnost měřená [Přednáška 10, s. 25](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=25)*
 
 Správně navržený step-down ruší málo, problém dělá špatný layout.
 
@@ -67,15 +73,23 @@ Správně navržený step-down ruší málo, problém dělá špatný layout.
 
 $$\text{buck: } D=\frac{U_2}{U_1},\quad L=\frac{(U_1-U_2)D}{f\,\Delta I},\quad I_{L,max}=I_2+\frac{\Delta I}{2}$$
 
+*Mimo přednášky: Power seminář Würth 2015, s. 74 a 80 (PDF, není na wiki); zapojení [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)*
+
 $$\text{boost: } D=1-\frac{U_1}{U_2},\quad I_L=\frac{I_2}{1-D},\quad L=\frac{U_1D}{f\,\Delta I}$$
+
+*Mimo přednášky: Power seminář Würth 2015, s. 76 (PDF, není na wiki), vztah pro L upraven; zapojení [Přednáška 10, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7)*
 
 Zvlnění $\Delta I=r\,I$, volí se $r$ = 0,2–0,5 (PS 74). Saturační proud cívky musí být větší než $I_{L,max}$ i při náběhu. Pokles L o 10 % je hranice saturace podle Würthu (PS 81).
 
 **Napětí z děliče:** $U_2=U_{REF}\left(1+\frac{R_1}{R_2}\right)$. TPS54540 ($U_{REF}$ 0,8 V) s 16k/5k1 → **3,31 V** (10/20).
 
+*Vlastní odvození z zapojení děliče [Přednáška 10, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=20)*
+
 ## 5. Zapínání, spínače a sekvence (10/39–46)
 
 ![Sekvence napájení](magistr/B2M34ZETA/img/sekvence.png)
+
+*Vlastní schéma; zapínací sekvence [Přednáška 10, s. 41](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=41), řízené vypínání [Přednáška 10, s. 46](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=46)*
 
 | Řešení | Hodnocení |
 |---|---|
@@ -97,6 +111,8 @@ Náběhový proud (PS 43): 12 V / (0,05 + 0,5) Ω ≈ **22 A** dokáže zničit 
 Test (PS 31): nasaď na kabel feritovou klapku. Pomohla → rušení je souhlasné.
 
 $$A=20\log\frac{Z_A+Z_F+Z_B}{Z_A+Z_B}\ [\text{dB}]\qquad f_0=\frac{1}{2\pi\sqrt{LC}}\approx\frac{f_{sw}}{10}$$
+
+*Mimo přednášky: Power seminář Würth 2015, s. 35 a 57 (PDF, není na wiki); vstupní filtr [Přednáška 10, s. 38](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=38)*
 
 Příklad PS 38: $Z_A+Z_B$ = 20 Ω, chci 22 dB → ferit ≈ 220 Ω. Topologie: **L patří k nízké impedanci, C k vysoké** (PS 42). V přednášce vstupní filtr snížil rušení o **30 dB** (10/38).
 
@@ -121,6 +137,8 @@ Rychlé IO: přívod přes ferit a **100 nF ke každému napájecímu pinu** (10
 ## 8. Síťový filtr, kondenzátory X a Y (10/65–69)
 
 ![Síťový odrušovací filtr](magistr/B2M34ZETA/img/sitovy_filtr.png)
+
+*Překresleno podle: [Přednáška 10, s. 65](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=65); třídy X a Y [Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)*
 
 | | **X** | **Y** |
 |---|---|---|

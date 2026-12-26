@@ -13,7 +13,7 @@
 > - **BOM, kondenzátor:** hodnota, **napětí, dielektrikum, tolerance**, pouzdro. **Rezistor:** hodnota, tolerance, výkon, pouzdro. **IO:** úplné objednací číslo.
 > - **ODB++, IPC-2581:** vrstvy, netlist i součástky v jednom; Gerber je obraz jedné vrstvy.
 
-Zdroj: `03_ZET_dokumentace.pdf`, slidy 2–26; `PCB_Editor_221_navod.pdf` a `viewmate_navod.pdf` (návody).
+Zdroj: [03_ZET_dokumentace.pdf, slidy 2–26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=2); `PCB_Editor_221_navod.pdf` a `viewmate_navod.pdf` (návody).
 
 ## Kdo co dostane (03/10–26)
 

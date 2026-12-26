@@ -8,6 +8,8 @@
 >
 > $$f_{hrany}\approx\frac1{\pi t_r}\qquad L_{max}=\frac{t_r}{2\,t_{pd}}\qquad Z_0=\sqrt{\frac LC}\qquad\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
 >
+> *Zdroj: [Přednáška 6, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=7) (hrana); [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) (délka); [Přednáška 6, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19) (impedance). Mimo přednášky: Γ, obecná teorie vedení*
+>
 > - **Spoj je vedení**, když je delší než $L_{max}$. Rozhoduje strmost hrany, ne frekvence. (Vzorec pro Γ je mimo podklady.)
 > - **Microstrip** 56 ps/cm, 50 Ω při w = 2h; **stripline** 71 ps/cm, 50 Ω při w = h/3. $Z_0$ roste s užším spojem, větším h a menším $\varepsilon_r$.
 > - **Terminace:** sériová $R_S=Z_0-R_i$ u vysílače · paralelní $R=Z_0$ na konci · Theveninova $R_1\parallel R_2=Z_0$ · RC · diody · kombinovaná.
@@ -16,11 +18,13 @@
 > - **USB** 90 Ω, **LVDS a Ethernet** 100 Ω. Ethernet: PHY → trafo → RJ45, kostra oddělená, pod trafem žádná plocha.
 > - **DDR3:** fly-by s $V_{TT}$ na konci, 1,5 V, $V_{REF}$ = 0,75 V, min. 4 vrstvy, mezery 2w ve třídě a 3w mezi třídami.
 
-Zdroj: `06_ZET_High_Speed.pdf`, slidy 7–78.
+Zdroj: [06_ZET_High_Speed.pdf, slidy 7–78](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=7).
 
 ## 1. Rozhoduje hrana, ne frekvence (06/7, 17–18)
 
 $$f_{hrany}\approx\frac{1}{\pi t_r}\qquad L_{max}=\frac{t_S}{2\,t'_{pd}}$$
+
+*Zdroj: [Přednáška 6, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=7) (hrana); [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) (délka)*
 
 Hrana 3,5 ns (HCMOS) odpovídá ≈ **91 MHz**. Když je spoj delší než $L_{max}$, odraz se vrátí až po skončení hrany a je vidět. Pak je nutné přizpůsobení.
 
@@ -36,15 +40,23 @@ Hrana 3,5 ns (HCMOS) odpovídá ≈ **91 MHz**. Když je spoj delší než $L_{m
 
 $$Z_0=\sqrt{\frac{L}{C}}\qquad v=\frac{c}{\sqrt{\varepsilon_r}}\qquad t'_{pd}=t_{pd}\sqrt{1+\frac{C_d}{C}}$$
 
+*Zdroj: [Přednáška 6, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19)*
+
 ![Geometrie microstrip a stripline](magistr/B2M34ZETA/img/geometrie.png)
+
+*Překresleno podle: [Přednáška 6, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20); hodnoty [Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)*
 
 **Microstrip:**
 
 $$Z_0=\frac{60}{\sqrt{0{,}475\,\varepsilon_r+0{,}67}}\ln\frac{4h}{0{,}67(0{,}8w+t)}\qquad Z_{diff}=2Z_0\left(1-0{,}48\,e^{-0{,}96\,s/h}\right)$$
 
+*Zdroj: [Přednáška 6, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20); koeficient 0,475 [Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)*
+
 **Stripline:**
 
 $$Z_0=\frac{60}{\sqrt{\varepsilon_r}}\ln\frac{4h}{0{,}67\pi(0{,}8w+t)}\qquad Z_{diff}=2Z_0\left(1-0{,}374\,e^{-2{,}9\,s/h}\right)$$
+
+*Zdroj: [Přednáška 6, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)*
 
 ($h$ u stripline = vzdálenost obou ploch, na slidu značená $b$.)
 
@@ -67,13 +79,19 @@ Zpoždění se liší, proto **související spoje patří do stejné vrstvy**. 
 
 $$\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
 
+*Mimo přednášky: obecná teorie vedení; podmínka přizpůsobení [Přednáška 6, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17)*
+
 > [!warning] Mimo podklady
 >
 > Vzorec pro Γ na slidech není, přednáška uvádí jen podmínku $Z_S=Z_0=Z_L$. Otevřený konec Γ = +1, zkrat Γ = −1, přizpůsobení Γ = 0.
 
 ![Odrazy na nepřizpůsobeném spoji](magistr/B2M34ZETA/img/odrazy.png)
 
+*Vlastní výpočet průběhu; zákmity a podmínka přizpůsobení [Přednáška 6, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17)*
+
 ![Terminace vedení](magistr/B2M34ZETA/img/terminace.png)
+
+*Překresleno podle: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*
 
 | Terminace | Hodnota | Plus | Minus |
 |---|---|---|---|
@@ -84,9 +102,13 @@ $$\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
 | **Diody** | na Vcc a GND | není nutné znát $Z_0$ | jen ořeže překmity |
 | **Kombinovaná** | místa pro R, C | doladí se měřením | víc součástek |
 
+*Zapojení: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); hodnoty odporů jsou vlastní odvození z podmínky přizpůsobení [Přednáška 6, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17)*
+
 ## 4. Skladba vrstev (06/8–16)
 
 ![Skladby vrstev](magistr/B2M34ZETA/img/vrstvy.png)
+
+*Překresleno podle: [Přednáška 6, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8); 2 a 4 vrstvy [Přednáška 6, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9)*
 
 - **Každá signálová vrstva sousedí s plochou GND nebo napájení.** Špatně je například S1 S2 G P S3 S4: S1 a S4 nemají plochu.
 - Plocha sníží indukčnost spojů asi o 50 % (06/8), 4vrstvá deska vyzařuje výrazně méně než 2vrstvá (06/10).

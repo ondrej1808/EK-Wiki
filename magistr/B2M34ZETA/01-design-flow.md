@@ -13,11 +13,13 @@
 > - **Specifikace, 11 bodů:** vstupy a výstupy, mechanika a design, napájení, ovládání, prostředí, cílová skupina (cena), EMC, bezpečnost, spolehlivost, testovatelnost, balení.
 > - **EMC a testovatelnost hned na začátku:** cena opravy s fází roste a volnost řešení klesá; na hotové DPS už není místo na testovací body.
 
-Zdroj: `01_ZET_design_flow.pdf`, slidy 2–10; graf nákladů na EMC `Power_Seminar_2015EN.pdf`, strana s číslem slidu 13. Čísla v závorkách níže = přednáška/slide.
+Zdroj: [01_ZET_design_flow.pdf, slidy 2–10](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P01-design-flow.pdf&page=2); graf nákladů na EMC `Power_Seminar_2015EN.pdf`, strana s číslem slidu 13. Čísla v závorkách níže = přednáška/slide.
 
 ## Fáze
 
 ![Fáze vývoje výrobku](magistr/B2M34ZETA/img/design_flow.png)
+
+*Překresleno podle: [Přednáška 1, s. 2](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P01-design-flow.pdf&page=2)*
 
 | Fáze | Smysl | Na co se kouká |
 |---|---|---|

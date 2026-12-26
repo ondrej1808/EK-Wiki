@@ -12,12 +12,14 @@
 >
 > $$R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\qquad R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}$$
 >
+> *Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)*
+>
 > - **RS485:** diferenční A, B; 1200 m při 100 kb/s; rychlost × délka ≈ 10⁸ bit/s·m.
 > - **CAN:** diferenční; dominantní = 0 = H 3,5 V a L 1,5 V, recesivní = 1 = obě 2,5 V; 40 m při 1 Mb/s.
 > - **120 Ω** u RS485 i CAN na **obou fyzických koncích** sběrnice, nikam jinam.
 > - **Plocha smyčky** signál–návratový proud je anténa: signál veď těsně nad souvislou GND a nekřiž mezery.
 
-Zdroj: `05_ZET_sbernice.pdf`, slidy 1–31.
+Zdroj: [05_ZET_sbernice.pdf, slidy 1–31](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1).
 
 ## Srovnání (05/4–30)
 
@@ -58,9 +60,13 @@ Pozor, logika je **obrácená**. Převodník (MAX3232) si vyrobí ± napětí **
 
 ![I2C sběrnice a převodník úrovní s NMOS](magistr/B2M34ZETA/img/i2c.png)
 
+*Překresleno podle: [Přednáška 5, s. 11](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=11) (sběrnice); [Přednáška 5, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=13) (převodník)*
+
 Výstupy umí jen stáhnout k zemi, nahoru táhne $R_p$. Nahoru se tedy nabíjí RC:
 
 $$R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\qquad R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}$$
+
+*Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)*
 
 $I_{OL}$ = 3 mA (Standard, Fast), 20 mA (Fast Plus). Kapacita spoje ≈ 40 pF/m plus vstupy, celkem **do 400 pF**.
 
@@ -84,6 +90,8 @@ Blízká GND trojnásobí vazbu do země, takže vazba mezi spoji relativně kle
 ## RS485 a RS422 (05/20–25)
 
 ![Terminace diferenční sběrnice a úrovně CAN](magistr/B2M34ZETA/img/diferencni_sbernice.png)
+
+*Překresleno podle: [Přednáška 5, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=26) (terminace); [Přednáška 5, s. 27](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=27) (úrovně CAN)*
 
 - Pravidlo z přednášky: **rychlost × délka ≈ 10⁸ bit/s·m**. Pro 2 Mb/s vyjde asi 50 m (AI).
 - RS422: jeden vysílač, 100–120 Ω jen u posledního přijímače. RS485: 120 Ω na **obou** koncích.

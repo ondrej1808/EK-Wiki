@@ -12,7 +12,7 @@
 > - **Digitální potenciometr:** MAX5400 SPI, 256 kroků; MCP4018 I²C, 128 kroků. Použití: nastavení proudu laserového budiče.
 > - **ADC (mimo podklady):** $LSB=\frac{FS}{2^N}$, $SNR=6{,}02N+1{,}76$ dB, $f_s>2f_{max}$. Flash nejrychlejší, SAR střed, sigma-delta nejpřesnější a pomalý.
 
-Zdroj: `08_ZET_ADDA.pdf`, slidy 1–6. **Slidy navzdory názvu neobsahují vlastní AD/DA převodníky**, ty jsou doplněné níže a označené.
+Zdroj: [08_ZET_ADDA.pdf, slidy 1–6](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P08-adda.pdf&page=1). **Slidy navzdory názvu neobsahují vlastní AD/DA převodníky**, ty jsou doplněné níže a označené.
 
 ## Analogové přepínače (08/2–4)
 
@@ -33,6 +33,8 @@ Další: ADG725 = dvojitý 16kanálový multiplexor ovládaný přes SPI.
 Dělič 90k / 5k / 4k / 1k (celkem 100 kΩ) ve zpětné vazbě neinvertujícího zesilovače:
 
 $$A=\frac{R_{celk}}{R_{odbočka\to GND}}\ \Rightarrow\ \frac{100}{100}=1,\quad\frac{100}{10}=10,\quad\frac{100}{5}=20,\quad\frac{100}{1}=100$$
+
+*Zdroj: [Přednáška 8, s. 3](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P08-adda.pdf&page=3)*
 
 Přepínač je zapojený v sérii se **vstupem OZ, kudy neteče proud**, proto se $R_{ON}$ neuplatní a přesnost určují jen odpory.
 
@@ -58,6 +60,8 @@ Použití ze slidu: nastavení proudu laserového budiče (vstup ISET, iC-WJB, v
 > Celá tato část je doplněná z obecné znalosti, na slidech není.
 
 $$LSB=\frac{FS}{2^N}\qquad SNR_{max}=6{,}02N+1{,}76\ \text{dB}\qquad f_s>2f_{max}$$
+
+*Mimo přednášky: obecná teorie A/D převodu*
 
 12 bitů, FS 3,3 V → LSB **0,81 mV**, SNR **74 dB**.
 

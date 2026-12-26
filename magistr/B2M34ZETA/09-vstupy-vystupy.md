@@ -14,13 +14,15 @@
 > - **Push-pull** = oba směry proudu.
 > - **Ochrany výstupu:** proudová, přepěťová (u indukční zátěže nulová dioda nebo TVS), ESD, teplotní (doplněk AI).
 
-Zdroj: `09_ZET_IO.pdf`, slidy 3–14.
+Zdroj: [09_ZET_IO.pdf, slidy 3–14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=3).
 
 ## Digitální vstup (09/4–5)
 
 Pin procesoru **nikdy** nepřipojuj přímo na svorku.
 
 ![Chráněný vstup s clamp uzlem](magistr/B2M34ZETA/img/vstup_ochrana.png)
+
+*Překresleno podle: [Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)*
 
 | Součástka | K čemu je |
 |---|---|
@@ -53,6 +55,8 @@ Vstup: 1 nF → ferit → R → BAT54S na napájení → RC → sledovač. Výst
 
 ![Vhodné a nevhodné zapojení optronu](magistr/B2M34ZETA/img/optron.png)
 
+*Překresleno podle: [Přednáška 9, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)*
+
 - **Vhodně:** emitor na GND, výstup z **kolektoru** s $R_C$. Rušení přes vazební kapacitu odteče do GND.
 - **Nevhodně:** výstup z emitoru, rušení jde rovnou do procesoru.
 - Sériové diody na vstupu zvýší prahové napětí (odolnost proti zbytkovému napětí).
@@ -69,6 +73,8 @@ Vstup: 1 nF → ferit → R → BAT54S na napájení → RC → sledovač. Výst
 ## Výstupy (09/12–14)
 
 ![Low-side, high-side a push-pull](magistr/B2M34ZETA/img/vystupy.png)
+
+*Překresleno podle: [Přednáška 9, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)*
 
 | | Low-side (LSS) | High-side (HSS) | Push-pull |
 |---|---|---|---|

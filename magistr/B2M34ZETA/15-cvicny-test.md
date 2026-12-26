@@ -93,6 +93,8 @@ Formát 3.4 = 3 celá a 4 desetinná místa: `0025400` → 2,5400 a `0010000` �
 
 Odrazy vznikají na koncích vedení, prostřední uzly jsou jen krátké odbočky. Terminace v každém uzlu by budič zbytečně zatížila.
 
+*Zdroj: [Přednáška 5, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=20)*
+
 ### 8. Pull-up I²C
 
 **Zadání:** I²C: 3,3 V, 400 kb/s ($t_r$ 300 ns), 100 pF, $V_{OL}$ 0,4 V, 3 mA. Urči rozsah $R_p$.
@@ -104,6 +106,8 @@ Odrazy vznikají na koncích vedení, prostřední uzly jsou jen krátké odboč
 **📝 Vysvětlení**
 
 Minimum plyne z proudu, který výstup dokáže stáhnout: $R_{p,min}=(V_{DD}-V_{OL})/I_{OL}$. Maximum plyne z doby náběhu: $R_{p,max}=t_r/(0{,}8473\,C_b)$. Menší odpor v rozsahu dá strmější hranu, ale větší spotřebu.
+
+*Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)*
 
 ### 9. Skladba 4 vrstev
 
@@ -117,6 +121,8 @@ Minimum plyne z proudu, který výstup dokáže stáhnout: $R_{p,min}=(V_{DD}-V_
 
 Vnější signály jsou microstrip nad GND nebo PWR. Návratový proud teče plochou přímo pod spojem, proto je smyčka malá. Skladba je navíc symetrická, deska se neprohne ([06](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F06-high-speed.md)).
 
+*Zdroj: [Přednáška 6, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8); [Přednáška 6, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9)*
+
 ### 10. Kritická délka
 
 **Zadání:** Hrana 1 ns, microstrip 56 ps/cm. Od jaké délky přizpůsobovat?
@@ -128,6 +134,8 @@ Vnější signály jsou microstrip nad GND nebo PWR. Návratový proud teče plo
 **📝 Vysvětlení**
 
 $L_{max}=t_r/(2t_{pd})$. Dvojka je za cestu tam a zpět: u kratšího spoje se odraz vrátí ještě během hrany a není vidět.
+
+*Zdroj: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*
 
 ### 11. Terminace bod–bod
 
@@ -141,6 +149,8 @@ $L_{max}=t_r/(2t_{pd})$. Dvojka je za cestu tam a zpět: u kratšího spoje se o
 
 Vztah $R_S=Z_0-R_i$. Budič s odporem má dohromady 50 Ω, takže vlna odražená na otevřeném konci se u vysílače pohltí. Pro bod–bod je sériová nejlepší, protože nemá trvalou spotřebu.
 
+*Zapojení: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); hodnota je vlastní odvození z podmínky přizpůsobení [Přednáška 6, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17)*
+
 ### 12. Diferenční impedance
 
 **Zadání:** $Z_{diff}$ USB 2.0, Ethernetu a LVDS?
@@ -148,6 +158,8 @@ Vztah $R_S=Z_0-R_i$. Budič s odporem má dohromady 50 Ω, takže vlna odražen�
 > **⚡ Rychlá odpověď**
 >
 > 90 Ω, 100 Ω, 100 Ω.
+
+*Zdroj: [Přednáška 6, s. 41](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=41) (USB); [Přednáška 6, s. 55](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=55) (Ethernet); [Přednáška 6, s. 22](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=22) (LVDS)*
 
 ### 13. LED matice
 
@@ -161,6 +173,8 @@ Vztah $R_S=Z_0-R_i$. Budič s odporem má dohromady 50 Ω, takže vlna odražen�
 
 V matici je LED připojená na společný řádek a sloupec, svodový proud tranzistorů a diod tedy teče i přes neaktivní větve. Staré LED potřebovaly ≥ 1 mA, proto to nevadilo ([07](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F07-hid.md)).
 
+*Zdroj: [Přednáška 7, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7)*
+
 ### 14. Omezovací diody
 
 **Zadání:** Proč se vstupní omezovací diody nepřipojují přímo na VCC?
@@ -172,6 +186,8 @@ V matici je LED připojená na společný řádek a sloupec, svodový proud tran
 **📝 Vysvětlení**
 
 Stabilizátor umí proud jen dodávat, ne odebírat. Vnucený proud tedy nabíjí VCC a může zničit ostatní obvody.
+
+*Zdroj: [Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)*
 
 ### 15. Optron
 
@@ -185,6 +201,8 @@ Stabilizátor umí proud jen dodávat, ne odebírat. Vnucený proud tedy nabíj�
 
 Vazební kapacitou mezi LED a tranzistorem prochází rušení. S emitorem na GND odteče do země, při výstupu z emitoru by šlo rovnou do procesoru.
 
+*Zdroj: [Přednáška 9, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)*
+
 ### 16. Buck
 
 **Zadání:** Buck 24 V → 5 V, 1 A, 400 kHz, ΔI = 0,3 A. Urči D, L a špičku proudu.
@@ -196,6 +214,8 @@ Vazební kapacitou mezi LED a tranzistorem prochází rušení. S emitorem na GN
 **📝 Vysvětlení**
 
 $D=U_2/U_1$, $L=(U_1-U_2)D/(f\,\Delta I)$, $I_{max}=I_2+\Delta I/2$ = 1 + 0,15 A. Cívka musí mít saturační proud vyšší než tato špička.
+
+*Mimo přednášky: Power seminář Würth 2015, s. 74 a 80 (PDF, není na wiki); zapojení [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)*
 
 ### 17. Kondenzátory X a Y
 
@@ -209,6 +229,8 @@ $D=U_2/U_1$, $L=(U_1-U_2)D/(f\,\Delta I)$, $I_{max}=I_2+\Delta I/2$ = 1 + 0,15 A
 
 X tlumí rozdílové rušení, Y souhlasné. Kapacita Y je malá (jednotky nF), protože omezuje unikající proud do PE.
 
+*Zdroj: [Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)*
+
 ### 18. Teplota čipu
 
 **Zadání:** D2PAK s 60 K/W, 1,2 W, okolí 45 °C. Teplota čipu? Vyhoví pro 125 °C?
@@ -220,6 +242,8 @@ X tlumí rozdílové rušení, Y souhlasné. Kapacita Y je malá (jednotky nF), 
 **📝 Vysvětlení**
 
 $\vartheta_j=\vartheta_a+P\,R_{THja}$, oteplení je 1,2 · 60 = 72 K. $R_{THja}$ platí jen pro plochu mědi z datasheetu.
+
+*Zdroj: [Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36); pouzdra [Přednáška 11, s. 35](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35)*
 
 ### 19. Výběr chladiče
 
@@ -233,6 +257,8 @@ $\vartheta_j=\vartheta_a+P\,R_{THja}$, oteplení je 1,2 · 60 = 72 K. $R_{THja}$
 
 $R_{sa}\le(\vartheta_{j,max}-\vartheta_a)/P-R_{jc}-R_{cs}$. Dovolené oteplení 80 K při 8 W dá celkem 10 K/W, z toho 2 K/W spotřebuje pouzdro a rozhraní.
 
+*Zdroj: [Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)*
+
 ### 20. APC laseru
 
 **Zadání:** Co je APC a proč se používá u laseru?
@@ -244,3 +270,5 @@ $R_{sa}\le(\vartheta_{j,max}-\vartheta_a)/P-R_{jc}-R_{cs}$. Dovolené oteplení 
 **📝 Vysvětlení**
 
 S teplotou roste $I_{th}$, při stálém proudu by tedy výkon klesal a po ochlazení vzrostl nad mez. Při poruše fotodiody by regulace přidávala proud, proto je nutný jeho limit.
+
+*Zdroj: [Přednáška 13, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16); charakteristika [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9)*

@@ -14,7 +14,7 @@
 > - **Tlačítko:** ESD dioda, sériový R, RC 10 kΩ + 100 nF ($\tau$ = 1 ms), stínění na GND, síla ne do pájených plošek.
 > - **Kapacitní dotyk:** prst zvýší kapacitu elektrody; pod ní jen **mřížkovaná** GND, kolem zemní lem, ESD ochrana.
 
-Zdroj: `07_ZET_HID.pdf`, slidy 2–34.
+Zdroj: [07_ZET_HID.pdf, slidy 2–34](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=2).
 
 ## Displeje
 
@@ -41,6 +41,8 @@ Pravidlo: **nejdřív logika a data, světlo nakonec.** Jinak je vidět šum, p�
 ## LED z mikrokontroléru (07/5–8)
 
 $$R=\frac{U_{CC}-U_F-U_{sw}}{I}$$
+
+*Vlastní odvození z zapojení LED [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5)*
 
 | Zapojení | Kdy |
 |---|---|
@@ -79,6 +81,8 @@ BGA řadiče dotyku (07/31): ploška 250 µm, spoj a mezera mezi kuličkami 80/8
 
 - Digitální mikrofon MP34DT01: výstup **PDM** (hustota pulsů), stačí hodiny a data.
 - Zesilovač SA58637 v můstku (**BTL**): dvojnásobný rozkmit na zátěži, zisk $2R_2/R_1$, bez vazebního kondenzátoru.
+
+*Zdroj: [Přednáška 7, s. 34](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=34)*
 
 ## Typické chyby
 

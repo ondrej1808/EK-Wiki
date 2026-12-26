@@ -15,13 +15,15 @@
 >   - lineární zdroj $I=(U_B-U_{BE})/R_E$: stálý proud, neruší, ztráty
 >   - spínaný budič $I=U_{SENSE}/R_{SENSE}$: účinný, ale cívka a EMC
 
-Zdroj: `13_ZET_laser_led_drv.pdf`, slidy 2–25.
+Zdroj: [13_ZET_laser_led_drv.pdf, slidy 2–25](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=2).
 
 ## Laserová dioda (13/2–15)
 
 Pod prahem $I_{th}$ svítí jen jako LED, nad prahem výkon roste strmě a lineárně:
 
 $$P_{opt}=\eta_d\,(I-I_{th})$$
+
+*Vlastní odvození z charakteristiky [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9) a strmosti [Přednáška 13, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=8)*
 
 | Typ | λ | $I_{th}$ / $I_{op}$ | $U_{op}$ | Strmost η |
 |---|---|---|---|---|
@@ -37,6 +39,8 @@ $$P_{opt}=\eta_d\,(I-I_{th})$$
 
 ![Teplotní závislost laseru a regulace APC](magistr/B2M34ZETA/img/laser_apc.png)
 
+*Překresleno podle: [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9) (charakteristika); regulace zjednodušená z [Přednáška 13, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=19)*
+
 | | ACC (konstantní proud) | **APC (konstantní výkon)** |
 |---|---|---|
 | Reguluje | $I_{LD}$ | $I_{MD}$, tedy světlo |
@@ -44,6 +48,8 @@ $$P_{opt}=\eta_d\,(I-I_{th})$$
 | Riziko | při ochlazení výkon **vzroste** a může zničit zrcadla | při poruše MD roste proud, nutný **limit proudu** |
 
 Odpor $R_M$ u fotodiody nastaví výkon: $I_{MD}=U_{REF}/R_M$.
+
+*Vlastní odvození z zapojení [Přednáška 13, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=19)*
 
 ## Požadavky na budič (13/16)
 
@@ -59,6 +65,8 @@ Příklady iC-Haus (13/17–21): iC-WJB ($R_{SET}$, $C_I$ 470 nF, hlídání, m�
 
 ![Tři způsoby buzení LED](magistr/B2M34ZETA/img/led_buzeni.png)
 
+*Překresleno podle: [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5) (a); [Přednáška 13, s. 23](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=23) (c). Mimo přednášky: (b) obecné zapojení zdroje proudu*
+
 LED se budí **proudem**: malá změna napětí udělá velkou změnu proudu a $U_F$ s teplotou klesá.
 
 | Způsob | Vztah | Plus | Minus |
@@ -66,6 +74,8 @@ LED se budí **proudem**: malá změna napětí udělá velkou změnu proudu a $
 | Předřadný odpor | $I=(U_{CC}-U_F)/R$ | nejlevnější | proud závisí na $U_{CC}$, ztráty |
 | Lineární zdroj proudu | $I=(U_B-U_{BE})/R_E$ | stálý proud, neruší | ztráty na tranzistoru |
 | **Spínaný budič** | $I=U_{SENSE}/R_{SENSE}$ | účinný, výkonové LED | cívka, EMC |
+
+*Vlastní odvození ze zapojení: odpor [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5); spínaný budič [Přednáška 13, s. 23](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=23). Mimo přednášky: zdroj proudu s tranzistorem*
 
 | Obvod | Topologie | Hodnoty ze slidu |
 |---|---|---|

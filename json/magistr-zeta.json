@@ -15,6 +15,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/design_flow.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 1, s. 2](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P01-design-flow.pdf&page=2)"
     }
    ]
   },
@@ -312,6 +316,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/i2c.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); zapojení [Přednáška 5, s. 11](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=11)"
     }
    ]
   },
@@ -343,6 +351,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/i2c.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 5, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=13)"
     }
    ]
   },
@@ -360,6 +372,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/diferencni_sbernice.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 5, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=20); [Přednáška 5, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=26)"
     }
    ]
   },
@@ -391,6 +407,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/diferencni_sbernice.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 5, s. 27](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=27)"
     }
    ]
   },
@@ -433,6 +453,10 @@
     {
      "title": "",
      "text": "Když je delší než $L_{max}=t_r/(2t_{pd})$. Pro 500 ps a microstrip 56 ps/cm je to ≈ 4,5 cm. Rozhoduje strmost hrany, ne kmitočet hodin."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); zpoždění [Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)"
     }
    ]
   },
@@ -450,6 +474,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/geometrie.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)"
     }
    ]
   },
@@ -467,6 +495,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/terminace.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); hodnoty vlastní odvození"
     }
    ]
   },
@@ -484,6 +516,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/odrazy.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)"
     }
    ]
   },
@@ -501,6 +537,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/odrazy.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Vlastní výpočet; zapojení [Přednáška 6, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17)"
     }
    ]
   },
@@ -518,6 +558,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/vrstvy.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8)"
     }
    ]
   },
@@ -602,6 +646,10 @@
     {
      "title": "",
      "text": "Adresy a hodiny vedou postupně kolem všech čipů a končí odporem na $V_{TT}$ = 0,75 V. Nemá dlouhé odbočky jako strom u DDR2."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 56](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56); napětí [Přednáška 6, s. 68](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=68)"
     }
    ]
   },
@@ -759,6 +807,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/vstup_ochrana.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)"
     }
    ]
   },
@@ -776,6 +828,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/vstup_ochrana.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)"
     }
    ]
   },
@@ -793,6 +849,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/optron.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 9, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)"
     }
    ]
   },
@@ -810,6 +870,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/vystupy.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 9, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)"
     }
    ]
   },
@@ -841,6 +905,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/menice.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Zapojení [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13); vztah: Power seminář Würth 2015, s. 74 (mimo přednášky)"
     }
    ]
   },
@@ -858,6 +926,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/menice.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Zapojení [Přednáška 10, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7); vypnutý měnič [Přednáška 10, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=9); vztah: Power seminář Würth 2015, s. 76 (mimo přednášky)"
     }
    ]
   },
@@ -875,6 +947,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/menice.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 10, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=14); [Přednáška 10, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=8)"
     }
    ]
   },
@@ -903,6 +979,10 @@
     {
      "title": "",
      "text": "D = 0,275; $L=(12-3{,}3)\\cdot0{,}275/(500\\text{k}\\cdot0{,}6)$ = **8 µH** → 10 µH, saturace ≥ 3 A."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Mimo přednášky: Power seminář Würth 2015, s. 74; výpočet (AI)"
     }
    ]
   },
@@ -917,6 +997,10 @@
     {
      "title": "",
      "text": "Izolovaný buck-boost, energie se ukládá do magnetizační indukčnosti trafa. Do ≈ 200 W, síťové a víceúrovňové zdroje. $U_2=\\frac{D}{n(1-D)}U_1$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 10, s. 27](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=27); vztah [Přednáška 10, s. 31](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=31)"
     }
    ]
   },
@@ -934,6 +1018,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/sekvence.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 10, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=42); [Přednáška 10, s. 46](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=46)"
     }
    ]
   },
@@ -965,6 +1053,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/sitovy_filtr.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67); filtr [Přednáška 10, s. 65](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=65)"
     }
    ]
   },
@@ -993,6 +1085,10 @@
     {
      "title": "",
      "text": "$C=I\\Delta t/\\Delta U$: 0,5 A, 20 ns, 0,1 V → **100 nF**. Nad rezonancí rozhoduje indukčnost přívodu, proto krátce k pinu."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Vlastní odvození z definice kapacity [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12)"
     }
    ]
   },
@@ -1010,6 +1106,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/tepelny_model.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)"
     }
    ]
   },
@@ -1027,6 +1127,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/tepelny_model.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)"
     }
    ]
   },
@@ -1055,6 +1159,10 @@
     {
      "title": "",
      "text": "Cauer: uzly odpovídají vrstvám, lze připojit chladič. Foster: proložení křivky $\\sum R_i(1-e^{-t/\\tau_i})$, uzly bez významu, spojovat nelze."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 11, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26); vztah [Přednáška 11, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17)"
     }
    ]
   },
@@ -1069,6 +1177,10 @@
     {
      "title": "",
      "text": "Při krátkých impulzech, kdy se teplo nestačí rozšířit z čipu: $P_{DM}=\\Delta\\vartheta/Z_{THjc}$. Povolený výkon je pak mnohem větší."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 11, s. 46](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=46)"
     }
    ]
   },
@@ -1100,6 +1212,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/laser_apc.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 13, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16); charakteristika [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9)"
     }
    ]
   },
@@ -1131,6 +1247,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/laser_apc.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Vlastní odvození z [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9); hodnoty [Přednáška 13, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=8)"
     }
    ]
   },
@@ -1148,6 +1268,10 @@
      "image": {
       "src": "magistr/B2M34ZETA/img/led_buzeni.png"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Odpor [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5); spínaný budič [Přednáška 13, s. 23](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=23); zdroj proudu mimo přednášky"
     }
    ]
   },

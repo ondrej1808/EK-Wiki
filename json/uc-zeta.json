@@ -16,7 +16,7 @@
      ],
      "proc": "Celý ztrátový výkon teče postupně všemi třemi odpory, proto se jejich oteplení sčítají.",
      "obrazek": "magistr/B2M34ZETA/img/tepelny_model.png",
-     "zdroj": "Přednáška 11, slidy 3–50"
+     "zdroj": "[Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)"
     },
     {
      "id": "teplo-rja",
@@ -28,7 +28,7 @@
       "záleží na ploše mědi, pro kterou je hodnota v datasheetu udaná"
      ],
      "proc": "Malé pouzdro má malou plochu, kterou předává teplo do okolí a do desky.",
-     "zdroj": "Přednáška 11, slide 35"
+     "zdroj": "[Přednáška 11, s. 35](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35)"
     },
     {
      "id": "teplo-bez-chladice",
@@ -36,7 +36,7 @@
      "otazka": "Součástka ztrácí 1,5 W, okolí 30 °C, bez chladiče. Jak horký bude čip v TO220 (50 K/W) a v SOT223 (100 K/W)?",
      "jadro": "$\\vartheta_j=\\vartheta_a+P\\,R_{THja}$. TO220: 30 + 1,5·50 = **105 °C**, vyhoví. SOT223: 30 + 1,5·100 = **180 °C**, nevyhoví.",
      "proc": "Dvojnásobný tepelný odpor znamená při stejném výkonu dvojnásobné oteplení.",
-     "zdroj": "Přednáška 11, slide 36"
+     "zdroj": "[Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)"
     },
     {
      "id": "teplo-chladic",
@@ -48,7 +48,7 @@
       "děleno výkonem: celkem 7,5 K/W",
       "odečti čip–pouzdro a pastu"
      ],
-     "zdroj": "Přednáška 11, slide 42 (v čitateli má být 50, slide má překlep 5)"
+     "zdroj": "[Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42); slide: 5 místo 50"
     },
     {
      "id": "teplo-podlozka",
@@ -56,7 +56,7 @@
      "otazka": "Pastu (0,1 K/W) nahradíš teflonovou podložkou (1 K/W), ztráta je 10 W. O kolik se ohřeje čip?",
      "jadro": "$\\Delta\\vartheta=P\\,\\Delta R_{cs}$ = 10·(1 − 0,1) = **o 9 K víc**. Chladič pak musí mít o 0,9 K/W méně.",
      "proc": "Podložka elektricky izoluje, ale vede teplo hůř než tenká vrstva pasty.",
-     "zdroj": "Výpočet (AI), hodnoty z přednášky 11, slide 39"
+     "zdroj": "[Přednáška 11, s. 39](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=39); (AI)"
     }
    ]
   },
@@ -71,7 +71,7 @@
      "body": [
       "u sálání teploty v kelvinech"
      ],
-     "zdroj": "Přednáška 11, slidy 4–8 a 32–33"
+     "zdroj": "[Přednáška 11, s. 31](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=31)"
     },
     {
      "id": "teplo-cerny",
@@ -79,7 +79,7 @@
      "otazka": "Proč se hliníkové chladiče eloxují černě?",
      "jadro": "Kvůli **sálání**. Emisivita $\\varepsilon$ černěného povrchu je **0,85**, leštěného hliníku jen **0,05**.",
      "proc": "Vyzářený výkon je úměrný emisivitě, takže stejně teplý černý povrch vyzáří asi 17krát víc.",
-     "zdroj": "Přednáška 11, slidy 32–33"
+     "zdroj": "[Přednáška 11, s. 32](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=32)"
     },
     {
      "id": "teplo-impulz",
@@ -90,7 +90,7 @@
       "příklad: 70 K a 30 mK/W dá asi 2,3 kW po dobu 100 µs"
      ],
      "proc": "Krátký impulz stihne ohřát jen tepelnou kapacitu čipu, pouzdro zůstane téměř studené.",
-     "zdroj": "Přednáška 11, slidy 46–48"
+     "zdroj": "[Přednáška 11, s. 46](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=46)"
     },
     {
      "id": "teplo-cauer",
@@ -102,7 +102,7 @@
       "další díl, např. chladič, **lze připojit**"
      ],
      "proc": "Teplo uložené ve vrstvě závisí na její teplotě proti okolí, proto kapacita vede k zemi.",
-     "zdroj": "Přednáška 11, slidy 17–28"
+     "zdroj": "[Přednáška 11, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26)"
     },
     {
      "id": "teplo-foster",
@@ -110,7 +110,7 @@
      "otazka": "Čím se Fosterův model liší od Cauerova?",
      "jadro": "Je to **řada paralelních článků RC za sebou**, proložená změřenou křivkou: $Z_{TH}(t)=\\sum R_i(1-e^{-t/\\tau_i})$. Uzly nemají fyzikální význam a **chladič k němu připojit nelze**.",
      "proc": "Prvky vznikly jen proložením křivky, vnitřní uzly neodpovídají teplotám vrstev.",
-     "zdroj": "Přednáška 11, slidy 17–28"
+     "zdroj": "[Přednáška 11, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17)"
     }
    ]
   },
@@ -128,7 +128,7 @@
      ],
      "proc": "V ustáleném stavu je střední napětí na cívce nulové, proto se výstup rovná střední hodnotě uzlu SW.",
      "obrazek": "magistr/B2M34ZETA/img/menice.png",
-     "zdroj": "Přednáška 10, slidy 3–26"
+     "zdroj": "[Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13); vztah: Power sem."
     },
     {
      "id": "buck-smycka",
@@ -144,7 +144,7 @@
      "otazka": "Buck 12 V → 3,3 V, 500 kHz, zvlnění proudu 0,6 A. Jakou indukčnost zvolíš?",
      "jadro": "$D$ = 3,3/12 = 0,275. $$L=\\frac{(U_1-U_2)\\,D}{f\\,\\Delta I}$$ 8,7·0,275/(500 k·0,6) = **8,0 µH**, zvolím 10 µH.",
      "proc": "Při sepnutém spínači je na cívce napětí U1 − U2 po dobu D/f, z toho plyne nárůst proudu.",
-     "zdroj": "Výpočet (AI), k přednášce 10"
+     "zdroj": "Mimo přednášky: Power seminář Würth 2015, s. 74; výpočet (AI)"
     },
     {
      "id": "buck-imax",
@@ -152,7 +152,7 @@
      "otazka": "Buck má výstupní proud 2 A a zvlnění proudu cívky 0,48 A. Na jaký proud vybereš cívku?",
      "jadro": "$I_{L,max}=I_2+\\frac{\\Delta I}{2}$ = 2 + 0,24 = **2,24 A**. Saturační proud musí být větší, zvolím **aspoň 3 A**.",
      "proc": "V saturaci klesne indukčnost, proud začne růst rychleji a může zničit spínač.",
-     "zdroj": "Výpočet (AI), k přednášce 10"
+     "zdroj": "Mimo přednášky: Power seminář Würth 2015, s. 80; výpočet (AI)"
     }
    ]
   },
@@ -169,7 +169,7 @@
       "S rozepnutý: cívka ji předá přes D1 na výstup"
      ],
      "obrazek": "magistr/B2M34ZETA/img/menice.png",
-     "zdroj": "Přednáška 10, slidy 3–26"
+     "zdroj": "[Přednáška 10, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7); vztah: Power sem."
     },
     {
      "id": "boost-proud",
@@ -181,14 +181,14 @@
       "cívku a spínač nedimenzuj na 0,3 A"
      ],
      "proc": "Cívkou teče vstupní proud. Při stejném výkonu a nižším napětí je větší než výstupní.",
-     "zdroj": "Výpočet (AI), k přednášce 10"
+     "zdroj": "Mimo přednášky: Power seminář Würth 2015, s. 76; výpočet (AI)"
     },
     {
      "id": "boost-vypnuty",
      "typ": "co-kdyz",
      "otazka": "Co je na výstupu boostu, když vypneš jeho řízení?",
      "jadro": "Výstup **zůstane spojený se vstupem** přes L1 a D1, napětí je asi $U_1$ bez úbytku diody. Pro odpojení je nutný **sériový spínač**.",
-     "zdroj": "Přednáška 10, slide 9"
+     "zdroj": "[Přednáška 10, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=9)"
     },
     {
      "id": "boost-smycka",
@@ -208,7 +208,7 @@
       "galvanické oddělení, víc výstupů, do asi 200 W",
       "nevýhody: větší trafo, zvlnění, rušení"
      ],
-     "zdroj": "Přednáška 10, slidy 27–31"
+     "zdroj": "[Přednáška 10, s. 31](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=31)"
     }
    ]
   },
@@ -224,14 +224,14 @@
       "vhodný při malém úbytku a proudu nebo když je potřeba nízký šum"
      ],
      "proc": "Stejný proud teče vstupem i výstupem, celý rozdíl napětí zůstane na tranzistoru.",
-     "zdroj": "Přednáška 10, slidy 47–50"
+     "zdroj": "Odvozeno: [Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)"
     },
     {
      "id": "ldo-teplota",
      "typ": "odhad",
      "otazka": "LDO v SOT223 (100 K/W) dělá z 5 V 3,3 V při 0,5 A, okolí 50 °C. Vyhoví pro čip max. 125 °C?",
      "jadro": "$P$ = 1,7·0,5 = 0,85 W. Čip: 50 + 0,85·100 = **135 °C, nevyhoví**. Největší proud je 75/100/1,7 = **0,44 A**.",
-     "zdroj": "Výpočet (AI), k přednáškám 10 a 11"
+     "zdroj": "[Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36); výpočet (AI)"
     },
     {
      "id": "ldo-buck",
@@ -243,7 +243,7 @@
       "vstupní proud bucku je 0,31 A"
      ],
      "proc": "Buck střídavě ukládá a vydává energii cívky, spínač je buď sepnutý, nebo rozepnutý.",
-     "zdroj": "Výpočet (AI), k přednášce 10"
+     "zdroj": "[Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49); výpočet (AI)"
     },
     {
      "id": "delic-fb",
@@ -254,7 +254,7 @@
       "$R_1$ vede z výstupu do FB, $R_2$ z FB na GND"
      ],
      "proc": "Regulátor drží na vývodu FB napětí rovné referenci.",
-     "zdroj": "Přednáška 10, slide 20 (vztah), výpočet (AI)"
+     "zdroj": "Odvozeno: [Přednáška 10, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=20)"
     }
    ]
   },
@@ -269,7 +269,7 @@
      "body": [
       "proto malé smyčky a krátká společná GND"
      ],
-     "zdroj": "Přednáška 10, slidy 7–8 a 13–14"
+     "zdroj": "[Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)"
     },
     {
      "id": "layout-fb",
@@ -277,7 +277,7 @@
      "otazka": "Spoj zpětné vazby FB vede od cívky pod uzlem SW. Co je špatně a jak to opravit?",
      "jadro": "FB se odebírá **z výstupního kondenzátoru** a vede stranou od uzlu SW a cívky. Uzel SW má mít malou plochu.",
      "proc": "Uzel SW mění napětí asi 1000 V/µs a kapacitně ruší citlivý vstup FB.",
-     "zdroj": "Přednáška 10, slidy 7–8 a 13–14"
+     "zdroj": "[Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)"
     },
     {
      "id": "blokovani",
@@ -288,7 +288,7 @@
       "krátké spoje, malé pouzdro"
      ],
      "proc": "Nad vlastní rezonancí určuje impedanci indukčnost přívodů, větší kapacita už nepomůže.",
-     "zdroj": "Výpočet (AI), k přednáškám 06 a 10"
+     "zdroj": "Odvozeno: [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12); (AI)"
     },
     {
      "id": "sekvence",
@@ -299,7 +299,7 @@
       "PG prvního zdroje do EN druhého je lepší, ale u měkkého zdroje PG kmitá"
      ],
      "obrazek": "magistr/B2M34ZETA/img/sekvence.png",
-     "zdroj": "Přednáška 10, slidy 39–46"
+     "zdroj": "[Přednáška 10, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=42)"
     }
    ]
   },
@@ -311,7 +311,7 @@
      "typ": "vysvetli",
      "otazka": "Rozliš rozdílové a souhlasné rušení. Čím se které tlumí?",
      "jadro": "**Rozdílové:** jedním vodičem tam, druhým zpět; tlumí ho kondenzátor X a LC filtr. **Souhlasné:** oběma vodiči stejným směrem, zpět zemí; tlumí ho proudově kompenzovaná tlumivka a kondenzátory Y.",
-     "zdroj": "Přednáška 10, slidy 65–69; Power seminář, s. 31"
+     "zdroj": "[Přednáška 10, s. 65](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=65); Power sem. s. 31"
     },
     {
      "id": "kond-x",
@@ -323,7 +323,7 @@
       "třída X2 snese impulz 2,5 kV"
      ],
      "obrazek": "magistr/B2M34ZETA/img/sitovy_filtr.png",
-     "zdroj": "Přednáška 10, slidy 65–69"
+     "zdroj": "[Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)"
     },
     {
      "id": "kond-y",
@@ -336,7 +336,7 @@
      ],
      "proc": "Kapacitou Y teče trvale proud do PE, proto se její velikost omezuje.",
      "obrazek": "magistr/B2M34ZETA/img/sitovy_filtr.png",
-     "zdroj": "Přednáška 10, slidy 65–69"
+     "zdroj": "[Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)"
     },
     {
      "id": "poe",
@@ -348,7 +348,7 @@
       "PSE napájí, PD odebírá"
      ],
      "proc": "Bez správného odporu se plné napětí nepřipojí, běžné zařízení se nepoškodí.",
-     "zdroj": "Přednáška 10, slidy 52–64"
+     "zdroj": "[Přednáška 10, s. 55](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=55)"
     }
    ]
   },
@@ -364,7 +364,7 @@
       "kmitočet hrany $f\\approx\\frac{1}{\\pi t_r}$"
      ],
      "proc": "Při delším spoji se odraz vrátí až po skončení hrany a je v signálu vidět.",
-     "zdroj": "Přednáška 06, slidy 7 a 17–18"
+     "zdroj": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)"
     },
     {
      "id": "lmax-vypocet",
@@ -372,7 +372,7 @@
      "otazka": "Hrana trvá 500 ps, spoj je microstrip (56 ps/cm) dlouhý 10 cm. Je nutné přizpůsobení?",
      "jadro": "$L_{max}$ = 500/(2·56) = **4,5 cm**. Spoj 10 cm je delší, **přizpůsobení je nutné**.",
      "proc": "Kapacita připojených vstupů zpoždění ještě zvětší, mezní délka se zkrátí.",
-     "zdroj": "Výpočet (AI), k přednášce 06"
+     "zdroj": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); výpočet (AI)"
     },
     {
      "id": "microstrip",
@@ -385,7 +385,7 @@
      ],
      "proc": "U microstripu je část pole ve vzduchu, proto je vlna rychlejší.",
      "obrazek": "magistr/B2M34ZETA/img/geometrie.png",
-     "zdroj": "Přednáška 06, slidy 19–29"
+     "zdroj": "[Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)"
     },
     {
      "id": "z0",
@@ -397,7 +397,7 @@
       "$L$ a $C$ jsou na jednotku délky"
      ],
      "proc": "Užší spoj má menší kapacitu vůči ploše a větší indukčnost.",
-     "zdroj": "Přednáška 06, slidy 19–20 a 29"
+     "zdroj": "[Přednáška 6, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19)"
     }
    ]
   },
@@ -423,7 +423,7 @@
      ],
      "proc": "Po vedení jde poloviční napětí, na otevřeném konci se zdvojnásobí. Odraz se pohltí u vysílače.",
      "obrazek": "magistr/B2M34ZETA/img/terminace.png",
-     "zdroj": "Přednáška 06, slidy 17–18; výpočet (AI)"
+     "zdroj": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); výpočet (AI)"
     },
     {
      "id": "term-paralelni",
@@ -435,7 +435,7 @@
       "minus: velký trvalý proud"
      ],
      "obrazek": "magistr/B2M34ZETA/img/terminace.png",
-     "zdroj": "Přednáška 06, slidy 17–18; výpočet (AI)"
+     "zdroj": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); výpočet (AI)"
     },
     {
      "id": "term-ostatni",
@@ -447,7 +447,7 @@
       "u RC kondenzátor zatěžuje hranu"
      ],
      "obrazek": "magistr/B2M34ZETA/img/terminace.png",
-     "zdroj": "Přednáška 06, slidy 17–18"
+     "zdroj": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)"
     }
    ]
   },
@@ -464,7 +464,7 @@
      ],
      "proc": "Návratový proud teče těsně pod spojem, smyčka i její indukčnost jsou malé.",
      "obrazek": "magistr/B2M34ZETA/img/vrstvy.png",
-     "zdroj": "Přednáška 06, slidy 8–16"
+     "zdroj": "[Přednáška 6, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8)"
     },
     {
      "id": "vrstvy-syr",
@@ -472,7 +472,7 @@
      "otazka": "Řada prokovů přerušila GND pod rychlým spojem. Co se stane?",
      "jadro": "Návratový proud musí **obejít mezeru**, zvětší se smyčka, indukčnost a vyzařování. Prokovy rozestup tak, aby mezi nimi zůstala měď.",
      "proc": "Vysokofrekvenční proud se vrací cestou nejmenší indukčnosti, tedy přímo pod spojem.",
-     "zdroj": "Přednáška 06, slide 16"
+     "zdroj": "[Přednáška 6, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)"
     },
     {
      "id": "vrstvy-20h",
@@ -482,7 +482,7 @@
      "body": [
       "jiná možnost: okraj olemovat GND s prokovy"
      ],
-     "zdroj": "Přednáška 06, slide 16"
+     "zdroj": "[Přednáška 6, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)"
     }
    ]
   },
@@ -510,7 +510,7 @@
       "odpory 49,9 Ω u PHY"
      ],
      "proc": "Plocha pod trafem by kapacitně spojila obě strany a rušení by obešlo oddělení.",
-     "zdroj": "Přednáška 06, slidy 48–55"
+     "zdroj": "[Přednáška 6, s. 48](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=48)"
     },
     {
      "id": "ddr3-flyby",
@@ -521,7 +521,7 @@
       "řadič musí vyrovnat různé zpoždění k čipům (mimo podklady)"
      ],
      "proc": "Vedení nemá dlouhé odbočky, proto na něm vzniká méně odrazů.",
-     "zdroj": "Přednáška 06, slidy 56–73"
+     "zdroj": "[Přednáška 6, s. 56](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56)"
     },
     {
      "id": "ddr3-cisla",
@@ -532,7 +532,7 @@
       "w = šířka spoje",
       "každý vývod napájení a GND má vlastní prokov"
      ],
-     "zdroj": "Přednáška 06, slidy 56–73"
+     "zdroj": "[Přednáška 6, s. 68](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=68); vrstvy s. 61"
     }
    ]
   },
@@ -550,7 +550,7 @@
      ],
      "proc": "Dva vysílače se nezkratují: žádný nedodává proud z napájení.",
      "obrazek": "magistr/B2M34ZETA/img/i2c.png",
-     "zdroj": "Přednáška 05, slidy 11–19"
+     "zdroj": "[Přednáška 5, s. 11](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=11)"
     },
     {
      "id": "i2c-rmax",
@@ -558,7 +558,7 @@
      "otazka": "Napiš největší pull-up I²C. Spočítej ho pro náběh 300 ns a kapacitu 200 pF.",
      "jadro": "$$R_{p,max}=\\frac{t_r}{0{,}8473\\,C_b}$$ 300 n/(0,8473·200 p) = **1,77 kΩ**.",
      "proc": "Odpor nabíjí kapacitu sběrnice. Koeficient odpovídá náběhu z 30 % na 70 % napájení.",
-     "zdroj": "Přednáška 05, slidy 11–19; výpočet (AI)"
+     "zdroj": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); výpočet (AI)"
     },
     {
      "id": "i2c-rmin",
@@ -566,14 +566,14 @@
      "otazka": "Napiš nejmenší pull-up I²C. Spočítej ho pro 3,3 V, $V_{OL}$ = 0,4 V a 3 mA.",
      "jadro": "$$R_{p,min}=\\frac{V_{DD}-V_{OL}}{I_{OL}}$$ 2,9 V/3 mA = **967 Ω**.",
      "proc": "Při menším odporu by výstup neudržel dost nízkou úroveň 0.",
-     "zdroj": "Přednáška 05, slidy 11–19; výpočet (AI)"
+     "zdroj": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); výpočet (AI)"
     },
     {
      "id": "i2c-400pf",
      "typ": "co-kdyz",
      "otazka": "I²C na 3,3 V a 400 kb/s má kapacitu 400 pF. Proč nejde zvolit pull-up a co s tím?",
      "jadro": "$R_{p,max}$ = 300 n/(0,8473·400 p) = **885 Ω** je pod minimem **967 Ω**. Pomůže nižší rychlost, repeater nebo silnější výstup.",
-     "zdroj": "Výpočet (AI), k přednášce 05"
+     "zdroj": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); výpočet (AI)"
     }
    ]
   },
@@ -591,7 +591,7 @@
      ],
      "proc": "Odpor se rovná impedanci vedení, vlna se na konci neodrazí.",
      "obrazek": "magistr/B2M34ZETA/img/diferencni_sbernice.png",
-     "zdroj": "Přednáška 05, slidy 20–30"
+     "zdroj": "[Přednáška 5, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=20)"
     },
     {
      "id": "diferencni",
@@ -603,7 +603,7 @@
       "1200 m při 100 kb/s",
       "velký rozdíl zemí řeší izolovaný převodník"
      ],
-     "zdroj": "Přednáška 05, slidy 20–25"
+     "zdroj": "[Přednáška 5, s. 21](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=21)"
     },
     {
      "id": "can-urovne",
@@ -612,7 +612,7 @@
      "jadro": "**Dominantní = 0:** CAN_H 3,5 V, CAN_L 1,5 V. **Recesivní = 1:** oba vodiče 2,5 V.",
      "proc": "V recesivním stavu budiče nespínají, proto dominantní uzel vždy převáží (mimo podklady).",
      "obrazek": "magistr/B2M34ZETA/img/diferencni_sbernice.png",
-     "zdroj": "Přednáška 05, slidy 26–30"
+     "zdroj": "[Přednáška 5, s. 27](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=27)"
     },
     {
      "id": "can-delka",
@@ -620,7 +620,7 @@
      "otazka": "Jak dlouhý smí být CAN při 1 Mb/s a při 125 kb/s? Proč délka závisí na rychlosti?",
      "jadro": "**40 m při 1 Mb/s**, 560 m při 125 kb/s. Důvod je arbitráž.",
      "proc": "Vysílač musí během jednoho bitu zjistit i stav nejvzdálenějšího uzlu, signál tedy musí stihnout cestu tam a zpět.",
-     "zdroj": "Přednáška 05, slidy 26–30; důvod mimo podklady"
+     "zdroj": "[Přednáška 5, s. 28](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=28); důvod mimo"
     }
    ]
   },
@@ -637,7 +637,7 @@
       "2,5 m při 115 200 b/s"
      ],
      "proc": "Převodník, např. MAX3232, vyrobí obě napětí nábojovou pumpou.",
-     "zdroj": "Přednáška 05, slidy 4–5"
+     "zdroj": "[Přednáška 5, s. 4](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=4)"
     },
     {
      "id": "spi",
@@ -648,7 +648,7 @@
       "hodiny 10–100 MHz, asi 20 cm bez přizpůsobení"
      ],
      "proc": "MISO je společný. Dva aktivní výstupy s opačnou úrovní by se zkratovaly.",
-     "zdroj": "Přednáška 05, slidy 6–10"
+     "zdroj": "[Přednáška 5, s. 6](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=6)"
     },
     {
      "id": "smycka",
@@ -656,7 +656,7 @@
      "otazka": "Co je u sběrnic hlavní zdroj rušení a jak ho zmenšíš návrhem desky?",
      "jadro": "**Plocha smyčky** mezi signálem a návratovým proudem. Signál veď **těsně nad souvislou GND** a nekřiž mezery v ploše.",
      "proc": "Smyčka s proudem se chová jako anténa: s její plochou roste vyzařování i příjem rušení.",
-     "zdroj": "Přednáška 05, slide 1"
+     "zdroj": "[Přednáška 5, s. 1](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1)"
     }
    ]
   },
@@ -773,7 +773,7 @@
      "otazka": "Vyjmenuj fáze vývoje výrobku ve správném pořadí.",
      "jadro": "Specifikace → návrh prototypu → **prototyp → vzorky** → finální návrh → **pokusná série** → sériová výroba → technická podpora.",
      "obrazek": "magistr/B2M34ZETA/img/design_flow.png",
-     "zdroj": "Přednáška 01, slidy 3–10"
+     "zdroj": "[Přednáška 1, s. 2](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P01-design-flow.pdf&page=2)"
     },
     {
      "id": "prototyp-vzorky",
@@ -819,7 +819,7 @@
       "$R_2$ a $C_1$ tvoří dolní propust"
      ],
      "obrazek": "magistr/B2M34ZETA/img/vstup_ochrana.png",
-     "zdroj": "Přednáška 09, slidy 4–5"
+     "zdroj": "[Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)"
     },
     {
      "id": "vcl",
@@ -831,7 +831,7 @@
      ],
      "proc": "Stabilizátor umí proud jen dodávat, přebytečný proud do něj odtéct nemůže.",
      "obrazek": "magistr/B2M34ZETA/img/vstup_ochrana.png",
-     "zdroj": "Přednáška 09, slide 5"
+     "zdroj": "[Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)"
     },
     {
      "id": "optron",
@@ -843,7 +843,7 @@
      ],
      "proc": "Rušivý proud přes vazební kapacitu odteče emitorem do GND a nevytvoří úbytek na signálu.",
      "obrazek": "magistr/B2M34ZETA/img/optron.png",
-     "zdroj": "Přednáška 09, slidy 8–9"
+     "zdroj": "[Přednáška 9, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)"
     },
     {
      "id": "sink-source",
@@ -855,7 +855,7 @@
       "push-pull umí oba směry proudu"
      ],
      "obrazek": "magistr/B2M34ZETA/img/vystupy.png",
-     "zdroj": "Přednáška 09, slidy 12–14"
+     "zdroj": "[Přednáška 9, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)"
     },
     {
      "id": "rele",
@@ -866,7 +866,7 @@
       "v ustáleném stavu je dioda polarizovaná závěrně"
      ],
      "proc": "Proud cívkou se nemůže změnit skokem, $u=L\\frac{di}{dt}$. Diodou proud po vypnutí doteče.",
-     "zdroj": "Přednáška 09, slidy 12–14"
+     "zdroj": "Mimo přednášky: obecná teorie; slide 09/12 žádá jen přepěťovou ochranu"
     }
    ]
   },
@@ -879,7 +879,7 @@
      "otazka": "Červená LED 1,8 V, 20 mA, napájení 5 V. Jaký odpor? Proč modrou nenapájet z 3,3 V?",
      "jadro": "$R=\\frac{U-U_F}{I}$ = 3,2/0,02 = **160 Ω**. Modrá má $U_F$ asi 3 V, na odporu by zbylo jen asi 0,3 V.",
      "proc": "Při malém napětí na odporu změní malý rozptyl napětí LED proud velmi výrazně.",
-     "zdroj": "Přednášky 07 a 13; výpočet (AI)"
+     "zdroj": "[Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5); výpočet (AI)"
     },
     {
      "id": "led-matice",
@@ -889,7 +889,7 @@
      "body": [
       "staré LED potřebovaly aspoň 1 mA"
      ],
-     "zdroj": "Přednáška 07, slidy 7–8"
+     "zdroj": "[Přednáška 7, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7)"
     },
     {
      "id": "tft",
@@ -897,7 +897,7 @@
      "otazka": "V jakém pořadí se zapíná a vypíná TFT displej?",
      "jadro": "**Napájení logiky VDD → data → podsvícení** (aspoň 200 ms po datech). Vypíná se opačně.",
      "proc": "Podsvícený panel bez platných dat ukazuje náhodný obraz a může se poškodit.",
-     "zdroj": "Přednáška 07, slidy 17–22"
+     "zdroj": "[Přednáška 7, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=19)"
     },
     {
      "id": "laser-li",
@@ -908,7 +908,7 @@
       "pod prahem svítí jen slabě jako LED"
      ],
      "obrazek": "magistr/B2M34ZETA/img/laser_apc.png",
-     "zdroj": "Přednáška 13, slidy 2–15; výpočet (AI)"
+     "zdroj": "Odvozeno: [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9); (AI)"
     },
     {
      "id": "apc",
@@ -919,7 +919,7 @@
       "budič má i omezení proudu, pomalý náběh a ESD ochranu"
      ],
      "obrazek": "magistr/B2M34ZETA/img/laser_apc.png",
-     "zdroj": "Přednáška 13, slidy 2–16"
+     "zdroj": "[Přednáška 13, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16)"
     }
    ]
   }

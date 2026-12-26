@@ -15,7 +15,7 @@
 > - **Kritéria (mimo podklady):** A bez zhoršení, B zhoršení se samo obnoví, C nutný zásah obsluhy nebo restart.
 > - **RoHS:** Pb, Hg, Cd, Cr(VI), PBB, PBDE. **ISO 9001** kvalita, **ISO 14001** životní prostředí (certifikuje se firma, ne výrobek).
 
-Zdroj: `02_ZET_certifikace.pdf`, slidy 3–40. Meze rušení: `Power_Seminar_2015EN.pdf`, čísla natištěná na slidech 5, 11 a 12.
+Zdroj: [02_ZET_certifikace.pdf, slidy 3–40](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=3). Meze rušení: `Power_Seminar_2015EN.pdf`, čísla natištěná na slidech 5, 11 a 12.
 
 ## Pojmy a povinnosti (02/4–10)
 

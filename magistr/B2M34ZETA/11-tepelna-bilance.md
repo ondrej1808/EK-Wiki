@@ -8,13 +8,15 @@
 >
 > $$\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})\qquad R_{THsa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{THjc}-R_{THcs}$$
 >
+> *Zdroj: [Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37); výběr chladiče [Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)*
+>
 > - **Bez chladiče:** $\vartheta_j=\vartheta_a+P\,R_{THja}$; TO220 50, SO8 100, SOT223 100, SOT23 400 K/W.
 > - **Analogie:** výkon = proud, rozdíl teplot = napětí, $R_{TH}$ = odpor, $C_{TH}$ = kapacita.
 > - **Šíření tepla:** vedení $R_{TH}=\frac{l}{\lambda S}$, proudění $P=hA\,\Delta T$, sálání $P=\varepsilon\sigma A(T_s^4-T_a^4)$ v kelvinech. Černý chladič má ε 0,85, leštěný 0,05.
 > - **Impulz:** místo $R_{THjc}$ se dosadí $Z_{THjc}(t_p,D)$ z datasheetu, $P_{DM}=\frac{\vartheta_j-\vartheta_c}{Z_{THjc}}$.
 > - **Cauer** = kapacity k zemi, uzly jsou skutečné vrstvy, chladič lze připojit. **Foster** = RC články v sérii, proložení křivky $Z_{TH}$, spojovat nelze.
 
-Zdroj: `11_ZET_Tepelna_bilance.pdf`, slidy 3–50.
+Zdroj: [11_ZET_Tepelna_bilance.pdf, slidy 3–50](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=3).
 
 ## Analogie
 
@@ -27,7 +29,11 @@ Zdroj: `11_ZET_Tepelna_bilance.pdf`, slidy 3–50.
 
 ![Tepelný model s chladičem](magistr/B2M34ZETA/img/tepelny_model.png)
 
+*Překresleno podle: [Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)*
+
 $$\boxed{\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})}\qquad\text{bez chladiče: }\vartheta_j=\vartheta_a+P\,R_{THja}$$
+
+*Zdroj: [Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37); bez chladiče [Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)*
 
 ## Šíření tepla (11/4–8, 32–33)
 
@@ -37,9 +43,13 @@ $$\boxed{\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})}\qquad\text{bez
 | **Proudění** | $P=hA\,\Delta T$ | svislá plocha: $R_{TH}\cdot A$ ≈ 500–550 K·cm²/W; vodorovně o ≈ 30 % horší |
 | **Sálání** | $P=\varepsilon\sigma A(T_s^4-T_a^4)$ | σ = 5,67·10⁻⁸, teploty v **kelvinech** |
 
+*Zdroj: vedení [Přednáška 11, s. 33](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=33); proudění [Přednáška 11, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=5); sálání [Přednáška 11, s. 32](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=32)*
+
 **Emisivita:** leštěný Al 0,05, oxidovaný 0,25, **černěný 0,85**. Proto se chladiče eloxují černě.
 
 $$C_{TH}=c\,\rho\,V$$
+
+*Zdroj: [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12)*
 
 ## Typické hodnoty
 
@@ -72,11 +82,15 @@ $P$ = 10 W, okolí 50 °C, čip max. 125 °C, TO220 ($R_{jc}$ = 1, pasta 0,1):
 
 $$R_{celk}=\frac{125-50}{10}=7{,}5\qquad R_{THsa}\le7{,}5-1-0{,}1=\mathbf{6{,}4\ K/W}$$
 
+*Zdroj: [Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)*
+
 Vyhoví SK409 délky 50,8 mm (6,2 K/W). Na slidu je v čitateli překlep „125 − 5“, výsledek odpovídá 125 − **50**.
 
 ## Desková plocha jako chladič (11/41)
 
 $$R_{THsa}=\frac{3{,}3}{\sqrt{\lambda d}}\,C^{0{,}25}+\frac{650}{A}\,C$$
+
+*Zdroj: [Přednáška 11, s. 41](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=41)*
 
 λ ve **W/(K·cm)** (Al 2,1; Cu 3,8), d v mm, A v cm². C: vodorovně čistý 1, svisle čistý 0,85, vodorovně černý 0,5, svisle černý 0,43.
 
@@ -86,11 +100,15 @@ Al 2 mm, 100 cm², svisle, černý → **4,1 K/W**; vodorovně čistý → 8,1 K
 
 $R_{THsaF}=\alpha R_{THsa}$: 1 m/s ≈ 0,65, 2 m/s ≈ 0,45, 3 m/s ≈ 0,32 (odečteno z grafu). Přírodní povrch +10–15 %, vodorovná poloha +15–20 %.
 
+*Zdroj: [Přednáška 11, s. 43](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=43)*
+
 ## Impulzní zatížení (11/46–48)
 
 Krátký impulz ohřeje jen čip. Místo $R_{THjc}$ se dosadí **přechodová impedance** $Z_{THjc}(t_p, D)$ z grafu v datasheetu:
 
 $$P_{DM}=\frac{\vartheta_j-\vartheta_c}{Z_{THjc}}$$
+
+*Zdroj: [Přednáška 11, s. 46](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=46); příklad [Přednáška 11, s. 48](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=48)*
 
 SPB80P06P, 100 µs, 30 mK/W, 70 K → **2333 W**; s $R_{DS}$ = 33 mΩ je $I=\sqrt{P/R}$ ≈ **266 A** (slide 265 A).
 
@@ -102,6 +120,8 @@ SPB80P06P, 100 µs, 30 mK/W, 70 K → **2333 W**; s $R_{DS}$ = 33 mΩ je $I=\sqr
 | Získání | z materiálů a rozměrů | proložením změřené křivky $Z_{TH}$ |
 | Napojit další díl (chladič) | **ano** | **ne** |
 | Vzorec | není jednoduchý | $Z_{TH}(t)=\sum R_i\left(1-e^{-t/\tau_i}\right)$ |
+
+*Zdroj: [Přednáška 11, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17); srovnání [Přednáška 11, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26)*
 
 ## DPS jako chladič (11/49–50)
 

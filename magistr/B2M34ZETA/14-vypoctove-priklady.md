@@ -12,6 +12,8 @@
 >
 > $$R_{THsa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{jc}-R_{cs}=\mathbf{15{,}9\ K/W}$$
 >
+> *Zdroj: [Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)*
+>
 > Bez chladiče by čip měl 290 °C. S rezervou 10 K/W vyjde **95,5 °C**.
 
 **📝 Vysvětlení**
@@ -19,6 +21,8 @@
 Dovolené oteplení 125 − 40 = 85 K vydělíme výkonem a dostaneme největší celkový odpor. Od něj odečteme přechod čip–pouzdro a pastu, zbytek smí mít chladič.
 
 $$R_{THsa}\le\frac{125-40}{5}-1-0{,}1=17-1{,}1=\mathbf{15{,}9\ K/W}$$
+
+*Zdroj: [Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42); bez chladiče [Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)*
 
 Bez chladiče: 40 + 5·50 = 290 °C, tedy nutný. Vezmi rezervu, např. 10 K/W → čip 40 + 5·11,1 = **95,5 °C**.
 
@@ -35,6 +39,8 @@ Bez chladiče: 40 + 5·50 = 290 °C, tedy nutný. Vezmi rezervu, např. 10 K/W �
 Na lineárním stabilizátoru zůstane rozdíl napětí, protéká jím celý výstupní proud. Největší proud dostaneme obráceně: dovolené oteplení 75 K / 100 K/W dá výkon 0,75 W a ten dělíme úbytkem 1,7 V.
 
 $P$ = 1,7·0,5 = **0,85 W** → $\vartheta_j$ = 50 + 85 = **135 °C**. Pro mez 125 °C nevyhoví. Největší proud pro 125 °C: 75/100/1,7 = **0,44 A**. Pomůže víc mědi pod pouzdrem.
+
+*Zdroj: [Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36); ztráta LDO vlastní odvození*
 
 ## 3. LDO × buck (10)
 
@@ -57,6 +63,8 @@ Vstupní proud LDO se rovná výstupnímu. U bucku vyjde z výkonu: 3,3 W / (0,8
 | Vstupní proud | 1 A | **0,31 A** |
 | Chladič (50 → 125 °C, TO220) | ≤ 7,5 K/W | stačí DPS |
 
+*Vlastní odvození z příkladu [Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)*
+
 ## 4. Impedance spoje (06)
 
 **Zadání:** microstrip w = 0,2 mm, h = 0,125 mm, t = 35 µm, $\varepsilon_r$ = 4,5, mezera páru s = 0,4 mm.
@@ -66,6 +74,8 @@ Vstupní proud LDO se rovná výstupnímu. U bucku vyjde z výkonu: 3,3 W / (0,8
 > $$Z_0=\frac{60}{\sqrt{0{,}475\,\varepsilon_r+0{,}67}}\ln\frac{4h}{0{,}67(0{,}8w+t)}=\mathbf{48\ \Omega}$$
 >
 > $$Z_{diff}=2Z_0\left(1-0{,}48\,e^{-0{,}96\,s/h}\right)=\mathbf{94\ \Omega}$$
+>
+> *Zdroj: [Přednáška 6, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20); koeficient 0,475 [Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)*
 
 **📝 Vysvětlení**
 
@@ -74,6 +84,8 @@ Všechny rozměry dosadíme v mm: 0,8w = 0,16 a t = 0,035. Pro pár použijeme v
 $$Z_0=\frac{60}{\sqrt{0{,}475\cdot4{,}5+0{,}67}}\ln\frac{4\cdot0{,}125}{0{,}67(0{,}16+0{,}035)}=\mathbf{48\ \Omega}$$
 
 $$Z_{diff}=2\cdot48(1-0{,}48\,e^{-0{,}96\cdot0{,}4/0{,}125})=\mathbf{94\ \Omega}$$
+
+*Zdroj: [Přednáška 6, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20); koeficient 0,475 [Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)*
 
 Stripline w = 0,1, h = 0,3 (mezi plochami), t = 18 µm: **49,8 Ω**.
 
@@ -92,6 +104,8 @@ Stripline w = 0,1, h = 0,3 (mezi plochami), t = 18 µm: **49,8 Ω**.
 - Bez zátěže: $L_{max}$ = 500/(2·56) = **4,5 cm** → 10 cm je vedení.
 - Kapacita vedení: $C=t_{pd}/Z_0$ = 56 ps / 50 Ω = 1,12 pF/cm. Zátěž $C_d$ = 20 pF/10 cm = 2 pF/cm.
 - $\sqrt{1+2/1{,}12}$ = 1,67 → $t'_{pd}$ = **93 ps/cm**, $Z'_0$ = 50/1,67 = **30 Ω**, $L_{max}$ = **2,7 cm**.
+
+*Zdroj: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); vliv zátěže [Přednáška 6, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19)*
 
 **Závěr:** vstupy vedení zpomalí a sníží jeho impedanci, terminace má odpovídat nižší hodnotě.
 
@@ -118,6 +132,8 @@ Výstupní odpor budiče a vedení tvoří dělič. Otevřený konec má Γ = +1
 | Paralelní na GND (ideální budič) | 50 Ω | **66 mA** |
 | Theveninova 100 Ω + 100 Ω | $R_1\parallel R_2$ = 50 Ω | budič 33 mA, **klidový** odběr děliče 16,5 mA |
 
+*Zapojení: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18). Mimo přednášky: činitel odrazu*
+
 ## 7. Buck (10)
 
 **Zadání:** 12 V → 3,3 V, 2 A, 500 kHz, zvlnění 30 %.
@@ -138,6 +154,8 @@ Zvlnění 30 % z 2 A je 0,6 A. Po zaokrouhlení L nahoru se zvlnění zmenší, 
 4. $\Delta U=\frac{\Delta I}{8fC}$: 22 µF → 5,4 mV; k tomu ESR 10 mΩ → 4,8 mV
 5. Dioda 0,45 V: $(1-D)\cdot2\cdot0{,}45$ = **0,65 W**; synchronní tranzistor 20 mΩ: jen 0,06 W
 
+*Mimo přednášky: Power seminář Würth 2015, s. 74 a 80 (PDF, není na wiki), zvlnění na C obecný vztah; zapojení [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)*
+
 ## 8. Boost (10)
 
 **Zadání:** 3,3 V → 12 V, 0,3 A, 500 kHz, zvlnění 30 %.
@@ -153,6 +171,8 @@ Zvlnění 30 % z 2 A je 0,6 A. Po zaokrouhlení L nahoru se zvlnění zmenší, 
 Cívkou boostu teče vstupní proud, zvlnění 30 % se proto bere z 1,09 A (0,327 A).
 
 $D$ = 1 − 3,3/12 = **0,725**; $I_L$ = 0,3/0,275 = **1,09 A** (s účinností 85 % asi 1,28 A); $L=\frac{3{,}3\cdot0{,}725}{500\text{k}\cdot0{,}327}$ = **14,6 µH** → 15 µH; špička ≈ 1,25 A ideálně. **Past:** cívku a spínač dimenzuj na vstupní proud, ne na 0,3 A.
+
+*Mimo přednášky: Power seminář Würth 2015, s. 76 (PDF, není na wiki); zapojení [Přednáška 10, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7)*
 
 ## 9. LED (07, 13)
 
@@ -172,6 +192,8 @@ $D$ = 1 − 3,3/12 = **0,725**; $I_L$ = 0,3/0,275 = **1,09 A** (s účinností 8
 | modrá z 3,3 V přes 330 Ω | (3,3 − 3,1)/330 | jen **0,6 mA**, silně kolísá |
 | zdroj proudu s NPN, $U_B$ = 1,3 V, 20 mA | (1,3 − 0,65)/0,02 | $R_E$ = **32,5 Ω** |
 
+*Vlastní odvození z zapojení [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5). Mimo přednášky: zdroj proudu*
+
 **Výkonová větev:** 5 LED po 3,1 V v sérii, 0,3 A, z 24 V.
 - Odpor: 8,5 V/0,3 A = 28,3 Ω, ztráta **2,55 W**, účinnost **65 %**.
 - Spínaný budič 90 %: ztráta **0,52 W**.
@@ -181,6 +203,8 @@ $D$ = 1 − 3,3/12 = **0,725**; $I_L$ = 0,3/0,275 = **1,09 A** (s účinností 8
 > **⚡ Rychlá odpověď**
 >
 > $$I=I_{th}+\frac{P_{opt}}{\eta_d}=\mathbf{46{,}7\ mA}$$
+>
+> *Vlastní odvození z [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9); hodnoty [Přednáška 13, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=8)*
 
 **📝 Vysvětlení**
 
@@ -196,6 +220,8 @@ SLD1121VS: $I_{th}$ = 40 mA, η = 0,45 mW/mA, požadavek 3 mW: $I$ = 40 + 3/0,45
 >
 > $$C=\frac{I\,\Delta t}{\Delta U}=\mathbf{100\ nF}$$
 >
+> *Vlastní odvození z definice kapacity [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12)*
+>
 > Nad rezonancí $f_0=\frac{1}{2\pi\sqrt{LC}}$ rozhoduje indukčnost přívodu, proto krátké spoje a malé pouzdro.
 
 **📝 Vysvětlení**
@@ -203,6 +229,8 @@ SLD1121VS: $I_{th}$ = 40 mA, η = 0,45 mW/mA, požadavek 3 mW: $I$ = 40 + 3/0,45
 Kondenzátor musí po dobu skoku dodat náboj $I\,\Delta t$ = 10 nC a napětí přitom smí klesnout jen o $\Delta U$.
 
 $$C=\frac{I\,\Delta t}{\Delta U}=\frac{0{,}5\cdot20\text{n}}{0{,}1}=\mathbf{100\ nF}$$
+
+*Vlastní odvození z definice kapacity [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12)*
 
 Vliv přívodu (100 nF):
 
@@ -234,17 +262,23 @@ Nad rezonancí rozhoduje **indukčnost, ne kapacita**. Proto krátké spoje a ma
 
 Úbytek: 5 cm × 0,8 mm × 35 µm: $R=\rho l/S$ = **31 mΩ** (čtverec mědi ≈ 0,5 mΩ), při 2 A **61 mV** a 0,12 W.
 
+*Zdroj: odpor vodiče [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12)*
+
 ## 13. Dělič zpětné vazby (10/20)
 
 > **⚡ Rychlá odpověď**
 >
 > $$R_2=\frac{R_1}{U_2/U_{REF}-1}=\mathbf{3{,}05\ k\Omega}$$
+>
+> *Vlastní odvození z zapojení děliče [Přednáška 10, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=20)*
 
 **📝 Vysvětlení**
 
 Vychází se z $U_2=U_{REF}(1+R_1/R_2)$, odkud se vyjádří $R_2$.
 
 $U_{REF}$ = 0,8 V, chci 5 V, $R_1$ = 16 kΩ: $R_2=\frac{16}{5/0{,}8-1}$ = **3,05 kΩ**. Slide to skládá z 3,3k ∥ 39k = 3,04k → 5,01 V.
+
+*Vlastní odvození z zapojení děliče [Přednáška 10, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=20)*
 
 ## 14. Ferit a LC filtr (Power seminář, strany PDF 38 a 57)
 
@@ -260,6 +294,8 @@ Ferit zvětší impedanci smyčky z 20 na 240 Ω. Mezní kmitočet LC filtru vol
 - $Z_A+Z_B$ = 20 Ω, ferit 220 Ω: $A=20\log(240/20)$ = **21,6 dB**.
 - $f_{sw}$ = 1,6 MHz → $f_0$ = 160 kHz, C = 1 µF: $L=\frac{1}{(2\pi f_0)^2C}$ = **0,99 µH**.
 
+*Mimo přednášky: Power seminář Würth 2015, s. 35, 38 a 57 (PDF, není na wiki)*
+
 ## 15. Pull-up I²C
 
 > **⚡ Rychlá odpověď**
@@ -272,3 +308,5 @@ Ferit zvětší impedanci smyčky z 20 na 240 Ω. Mezní kmitočet LC filtru vol
 Minimum: (3,3 − 0,4) V / 3 mA. Maximum: 300 ns / (0,8473 · 200 pF). Zdola omezuje proud výstupu, shora doba náběhu.
 
 Viz [05](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F05-sbernice.md): 3,3 V, 400 kb/s, 200 pF → 967 Ω až 1,77 kΩ. Při 400 pF na 400 kb/s by $R_{p,max}$ kleslo na 885 Ω, tedy **pod minimum**: nutný silnější výstup, repeater nebo nižší rychlost.
+
+*Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)*

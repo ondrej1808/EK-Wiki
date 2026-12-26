@@ -17,7 +17,7 @@
 >   4. Ethernet: 100 Ω, oddělená kostra
 >   5. rádio: 50 Ω, pod anténou žádná měď
 
-Zdroj: `04_ZET_Emb.pdf`, slidy 2–10.
+Zdroj: [04_ZET_Emb.pdf, slidy 2–10](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P04-vestavene-systemy.pdf&page=2).
 
 ## Dřív a dnes (04/2)
 
