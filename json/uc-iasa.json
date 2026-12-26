@@ -974,7 +974,7 @@
      "zkouska": "16",
      "obrazek": "magistr/B2M31IASA/img/cfa_struktura.svg",
      "otazka": "Nakresli vnitřní strukturu transimpedančního zesilovače od vstupu po výstup.",
-     "jadro": "Vstupní tranzistory T1, T2 se zdroji $I_B$ → komplementární sledovač T3, T4 → proudová zrcadla PNP a NPN → uzel A s $R_T \\parallel C_C$ → výstupní sledovač.",
+     "jadro": "T1, T2 jako diody se zdroji $I_B$ (spojené emitory = +IN) → komplementární sledovač T3, T4 → proudová zrcadla PNP a NPN → uzel A s $R_T \\parallel C_C$ → výstupní sledovač.",
      "body": [
       "spojené emitory T3 a T4 tvoří svorku −IN",
       "$R_T$: transimpedance, $C_C$: kompenzační kapacita"

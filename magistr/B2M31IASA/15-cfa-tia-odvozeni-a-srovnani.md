@@ -14,7 +14,7 @@
 
 | Blok | Funkce |
 |---|---|
-| T1, T2 | emitorové sledovače, posunou napětí +IN o $\pm U_{BE}$ |
+| T1, T2 | zapojené jako diody, posunou napětí +IN (spojené emitory) o $\pm U_{BE}$ na báze T3 a T4 |
 | T3, T4 | komplementární výstup sledovače; jejich emitory jsou vstup **−IN** (malý odpor $R_x$) |
 | zrcadla PNP a NPN | zkopírují kolektorové proudy T3 a T4 do uzlu A (Z) |
 | $R_T \parallel C_C$ | transimpedance: převede rozdílový proud na napětí |

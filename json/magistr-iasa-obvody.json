@@ -71,7 +71,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "T1, T2: emitorové sledovače. T3, T4: komplementární sledovač, spojené emitory = vstup −IN. Dvě proudová zrcadla přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu Z ($R_T$, $C_C$). Výstupní sledovač.",
+     "text": "T1, T2: zapojené jako diody, spojené emitory = vstup +IN, posun o $\\pm U_{BE}$. T3, T4: komplementární sledovač, spojené emitory = vstup −IN. Dvě proudová zrcadla přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu Z ($R_T$, $C_C$). Výstupní sledovač.",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_struktura.svg"
      }

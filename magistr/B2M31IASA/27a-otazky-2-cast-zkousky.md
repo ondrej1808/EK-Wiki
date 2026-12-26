@@ -791,7 +791,7 @@ CCII+ a sledovač napětí = transimpedanční zesilovač (AD844).
 >
 > **Koncepce:** proudová zpětná vazba. Mezi vstupy je sledovač napětí (+IN velká, −IN malá impedance), chybovou veličinou je proud $I_-$ svorkou −IN. Zrcadla ho zkopírují do uzlu s velkou impedancí $Z_T = R_T\parallel C_C$: $U_o = Z_TI_-$.
 >
-> **Nakresli:** vstupní tranzistory T1, T2 se zdroji $I_B$ → komplementární sledovač T3, T4 (spojené emitory = −IN) → zrcadla PNP a NPN → uzel A s $R_T\parallel C_C$ → výstupní sledovač.
+> **Nakresli:** T1, T2 jako diody se zdroji $I_B$ (spojené emitory = +IN) → báze na báze komplementární sledovač T3, T4 (spojené emitory = −IN) → zrcadla PNP a NPN → uzel A s $R_T\parallel C_C$ → výstupní sledovač.
 >
 > ![](magistr/B2M31IASA/img/cfa_struktura.svg)
 >
@@ -799,17 +799,17 @@ CCII+ a sledovač napětí = transimpedanční zesilovač (AD844).
 
 **📝 Vysvětlení**
 
-**Koncepce:** zesilovač s **proudovou zpětnou vazbou**. Mezi vstupy je napěťový sledovač: +IN má velkou, −IN malou impedanci. Chybovou veličinou je **proud** $I_-$ tekoucí svorkou −IN. Zrcadla ho zkopírují do vysokoimpedančního uzlu A a na $Z_T$ z něj vznikne výstupní napětí.
+**Koncepce:** zesilovač s **proudovou zpětnou vazbou**: chybovou veličinou je **proud** $I_-$ tekoucí svorkou −IN, z něhož na $Z_T$ v uzlu A vznikne výstupní napětí.
 
-**T1, T2:** vstupní tranzistory s proudy $I_B$, posouvají napětí o $\pm U_{BE}$. **T3, T4:** komplementární emitorový sledovač, spojené emitory = −IN. **Zrcadla PNP a NPN** přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu A s transimpedancí $R_T\parallel C_C$, za ním je výstupní **sledovač**.
+**T1, T2:** zapojené jako diody, posunou napětí +IN o $\pm U_{BE}$ na báze T3 a T4 (T1 s T3 tvoří zrcadlo N, T2 s T4 zrcadlo P). **T3, T4:** od bází **emitorový sledovač** (velká impedance +IN), od emitorů **společná báze** (malá impedance −IN). **Zrcadla PNP a NPN** (PZP a PZN) přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu A s transimpedancí $R_T\parallel C_C$, za ním je výstupní **sledovač**.
 
-$\boxed{U_o = Z_T\,I_-}$, $\quad Z_T = \dfrac{R_T}{1+j\omega R_TC_C}\ [\Omega]$
+$\boxed{U_o = Z_T\,I_-}$, $\quad Z_T = \dfrac{R_T}{1+j\omega R_TC_C}\ [\Omega]$. $I_-$ teče **ven** z −IN; snímek 3 má šipku $I_{IN-}$ dovnitř, pro ni je $U_o = -Z_TI_{IN-}$.
 
 | Neinvertující zapojení | Rovnice |
 |---|---|
-| Zapojení: ![Zpětnovazební obvod s CFOA v neinvertujícím zapojení, odpory R1 a R2](magistr/B2M31IASA/img/cfa_neinv.svg) | Uzel X: $I_x+\dfrac{U_o-U_x}{R_2} = \dfrac{U_x}{R_1}$. Sledovač: $U_x = U_{in}-R_xI_x$. Transimpedance: $I_x = \dfrac{U_o}{Z_T}$. Vyloučením $U_x$ a $I_x$: $\boxed{\dfrac{U_o}{U_{in}} = \dfrac{G}{1+\frac{R_2+GR_x}{Z_T}}}$, kde $G = 1+\dfrac{R_2}{R_1}$ |
+| Zapojení: ![Zpětnovazební obvod s CFOA v neinvertujícím zapojení, odpory R1 a R2](magistr/B2M31IASA/img/cfa_neinv.svg) | Uzel X: $I_x+\dfrac{U_o-U_x}{R_2} = \dfrac{U_x}{R_1}$. Sledovač: $U_x = U_{in}-R_xI_x$. Transimpedance: $I_x = \dfrac{U_o}{Z_T}$. Vyloučením $U_x$ a $I_x$: $\boxed{\dfrac{U_o}{U_{in}} = \dfrac{G}{1+\frac{R_2+GR_x}{Z_T}}}$, $G = 1+\dfrac{R_2}{R_1}$ |
 
-Pro $Z_T\to\infty$ je zisk $G$, stejný jako u běžného OZ. **Mezní kmitočet:** $\boxed{f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}}$
+Pro $Z_T\to\infty$ je zisk $G$ jako u běžného OZ. **Mezní kmitočet:** $\boxed{f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}}$
 
 *Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2) s. [2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2), [14–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14). Kapitoly: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
 
