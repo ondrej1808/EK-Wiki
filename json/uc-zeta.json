@@ -1,0 +1,927 @@
+{
+ "predmet": "ZETA",
+ "davky": [
+  {
+   "nazev": "Teplo: teplota čipu a chladič",
+   "karty": [
+    {
+     "id": "teplo-ohm",
+     "typ": "vzorec",
+     "otazka": "Napiš vztah pro teplotu čipu s chladičem.",
+     "jadro": "$$\\vartheta_j=\\vartheta_a+P\\,(R_{jc}+R_{cs}+R_{sa})$$",
+     "body": [
+      "$R_{jc}$: čip–pouzdro",
+      "$R_{cs}$: pouzdro–chladič (pasta, podložka)",
+      "$R_{sa}$: chladič–okolí"
+     ],
+     "proc": "Celý ztrátový výkon teče postupně všemi třemi odpory, proto se jejich oteplení sčítají.",
+     "obrazek": "magistr/B2M34ZETA/img/tepelny_model.png",
+     "zdroj": "Přednáška 11, slidy 3–50"
+    },
+    {
+     "id": "teplo-rja",
+     "typ": "vysvetli",
+     "otazka": "Jaké typické $R_{THja}$ mají pouzdra TO220, SO8, SOT223 a SOT23?",
+     "jadro": "**TO220 50 K/W**, SO8 100, SOT223 100, SOT23 400 K/W.",
+     "body": [
+      "platí bez chladiče",
+      "záleží na ploše mědi, pro kterou je hodnota v datasheetu udaná"
+     ],
+     "proc": "Malé pouzdro má malou plochu, kterou předává teplo do okolí a do desky.",
+     "zdroj": "Přednáška 11, slide 35"
+    },
+    {
+     "id": "teplo-bez-chladice",
+     "typ": "odhad",
+     "otazka": "Součástka ztrácí 1,5 W, okolí 30 °C, bez chladiče. Jak horký bude čip v TO220 (50 K/W) a v SOT223 (100 K/W)?",
+     "jadro": "$\\vartheta_j=\\vartheta_a+P\\,R_{THja}$. TO220: 30 + 1,5·50 = **105 °C**, vyhoví. SOT223: 30 + 1,5·100 = **180 °C**, nevyhoví.",
+     "proc": "Dvojnásobný tepelný odpor znamená při stejném výkonu dvojnásobné oteplení.",
+     "zdroj": "Přednáška 11, slide 36"
+    },
+    {
+     "id": "teplo-chladic",
+     "typ": "odhad",
+     "otazka": "Ztráta 10 W, okolí 50 °C, čip max. 125 °C, $R_{jc}$ = 1 a pasta 0,1 K/W. Jaký chladič potřebuješ?",
+     "jadro": "$$R_{sa}\\le\\frac{\\vartheta_{j,max}-\\vartheta_a}{P}-R_{jc}-R_{cs}$$ (125 − 50)/10 − 1 − 0,1 = **6,4 K/W** nebo méně.",
+     "body": [
+      "dovolené oteplení 75 K",
+      "děleno výkonem: celkem 7,5 K/W",
+      "odečti čip–pouzdro a pastu"
+     ],
+     "zdroj": "Přednáška 11, slide 42 (v čitateli má být 50, slide má překlep 5)"
+    },
+    {
+     "id": "teplo-podlozka",
+     "typ": "co-kdyz",
+     "otazka": "Pastu (0,1 K/W) nahradíš teflonovou podložkou (1 K/W), ztráta je 10 W. O kolik se ohřeje čip?",
+     "jadro": "$\\Delta\\vartheta=P\\,\\Delta R_{cs}$ = 10·(1 − 0,1) = **o 9 K víc**. Chladič pak musí mít o 0,9 K/W méně.",
+     "proc": "Podložka elektricky izoluje, ale vede teplo hůř než tenká vrstva pasty.",
+     "zdroj": "Výpočet (AI), hodnoty z přednášky 11, slide 39"
+    }
+   ]
+  },
+  {
+   "nazev": "Teplo: šíření a impulzy",
+   "karty": [
+    {
+     "id": "teplo-sireni",
+     "typ": "vysvetli",
+     "otazka": "Jmenuj tři způsoby šíření tepla a napiš jejich vztahy.",
+     "jadro": "**Vedení** $R_{TH}=\\frac{l}{\\lambda S}$, **proudění** $P=hA\\,\\Delta T$, **sálání** $P=\\varepsilon\\sigma A(T_s^4-T_a^4)$.",
+     "body": [
+      "u sálání teploty v kelvinech"
+     ],
+     "zdroj": "Přednáška 11, slidy 4–8 a 32–33"
+    },
+    {
+     "id": "teplo-cerny",
+     "typ": "vysvetli",
+     "otazka": "Proč se hliníkové chladiče eloxují černě?",
+     "jadro": "Kvůli **sálání**. Emisivita $\\varepsilon$ černěného povrchu je **0,85**, leštěného hliníku jen **0,05**.",
+     "proc": "Vyzářený výkon je úměrný emisivitě, takže stejně teplý černý povrch vyzáří asi 17krát víc.",
+     "zdroj": "Přednáška 11, slidy 32–33"
+    },
+    {
+     "id": "teplo-impulz",
+     "typ": "vzorec",
+     "otazka": "Jak spočítáš dovolený výkon krátkého jednorázového nebo opakovaného impulzu?",
+     "jadro": "$$P_{DM}=\\frac{\\vartheta_j-\\vartheta_c}{Z_{THjc}(t_p,D)}$$ $Z_{THjc}$ se odečte z grafu v datasheetu.",
+     "body": [
+      "příklad: 70 K a 30 mK/W dá asi 2,3 kW po dobu 100 µs"
+     ],
+     "proc": "Krátký impulz stihne ohřát jen tepelnou kapacitu čipu, pouzdro zůstane téměř studené.",
+     "zdroj": "Přednáška 11, slidy 46–48"
+    },
+    {
+     "id": "teplo-cauer",
+     "typ": "nakresli",
+     "otazka": "Nakresli Cauerův tepelný model a řekni, co znamenají jeho uzly.",
+     "jadro": "Odpory jsou za sebou od čipu k okolí, **z každého uzlu vede kapacita k zemi**. Uzly odpovídají skutečným vrstvám.",
+     "body": [
+      "parametry z materiálů a rozměrů",
+      "další díl, např. chladič, **lze připojit**"
+     ],
+     "proc": "Teplo uložené ve vrstvě závisí na její teplotě proti okolí, proto kapacita vede k zemi.",
+     "zdroj": "Přednáška 11, slidy 17–28"
+    },
+    {
+     "id": "teplo-foster",
+     "typ": "vysvetli",
+     "otazka": "Čím se Fosterův model liší od Cauerova?",
+     "jadro": "Je to **řada paralelních článků RC za sebou**, proložená změřenou křivkou: $Z_{TH}(t)=\\sum R_i(1-e^{-t/\\tau_i})$. Uzly nemají fyzikální význam a **chladič k němu připojit nelze**.",
+     "proc": "Prvky vznikly jen proložením křivky, vnitřní uzly neodpovídají teplotám vrstev.",
+     "zdroj": "Přednáška 11, slidy 17–28"
+    }
+   ]
+  },
+  {
+   "nazev": "Buck",
+   "karty": [
+    {
+     "id": "buck-schema",
+     "typ": "nakresli",
+     "otazka": "Nakresli buck a napiš vztah pro výstupní napětí.",
+     "jadro": "Spínač S v sérii od $U_1$ do uzlu SW, dioda D1 z GND do SW, cívka L1 ze SW na výstup, kondenzátory C1 a C2. **$U_2=D\\,U_1$**.",
+     "body": [
+      "S sepnutý: proud cívky roste",
+      "S rozepnutý: proud cívky teče přes D1"
+     ],
+     "proc": "V ustáleném stavu je střední napětí na cívce nulové, proto se výstup rovná střední hodnotě uzlu SW.",
+     "obrazek": "magistr/B2M34ZETA/img/menice.png",
+     "zdroj": "Přednáška 10, slidy 3–26"
+    },
+    {
+     "id": "buck-smycka",
+     "typ": "vysvetli",
+     "otazka": "Která proudová smyčka bucku musí být na desce nejmenší?",
+     "jadro": "**C1 – spínač – D1.** Vstupní kondenzátor patří těsně ke spínači a diodě.",
+     "proc": "Proud cívkou je spojitý. Skokem se mění jen proud smyčkou bez cívky a na její indukčnosti vzniká špička napětí.",
+     "zdroj": "Mimo podklady (slidy vypisují smyčky s cívkou), viz wiki kap. 10"
+    },
+    {
+     "id": "buck-l",
+     "typ": "odhad",
+     "otazka": "Buck 12 V → 3,3 V, 500 kHz, zvlnění proudu 0,6 A. Jakou indukčnost zvolíš?",
+     "jadro": "$D$ = 3,3/12 = 0,275. $$L=\\frac{(U_1-U_2)\\,D}{f\\,\\Delta I}$$ 8,7·0,275/(500 k·0,6) = **8,0 µH**, zvolím 10 µH.",
+     "proc": "Při sepnutém spínači je na cívce napětí U1 − U2 po dobu D/f, z toho plyne nárůst proudu.",
+     "zdroj": "Výpočet (AI), k přednášce 10"
+    },
+    {
+     "id": "buck-imax",
+     "typ": "odhad",
+     "otazka": "Buck má výstupní proud 2 A a zvlnění proudu cívky 0,48 A. Na jaký proud vybereš cívku?",
+     "jadro": "$I_{L,max}=I_2+\\frac{\\Delta I}{2}$ = 2 + 0,24 = **2,24 A**. Saturační proud musí být větší, zvolím **aspoň 3 A**.",
+     "proc": "V saturaci klesne indukčnost, proud začne růst rychleji a může zničit spínač.",
+     "zdroj": "Výpočet (AI), k přednášce 10"
+    }
+   ]
+  },
+  {
+   "nazev": "Boost a flyback",
+   "karty": [
+    {
+     "id": "boost-schema",
+     "typ": "nakresli",
+     "otazka": "Nakresli boost a napiš vztah pro výstupní napětí.",
+     "jadro": "Cívka L1 od $U_1$ do uzlu SW, spínač S ze SW na GND, dioda D1 ze SW na výstup, kondenzátory C1 a C2. $$U_2=\\frac{U_1}{1-D}$$",
+     "body": [
+      "S sepnutý: cívka ukládá energii",
+      "S rozepnutý: cívka ji předá přes D1 na výstup"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/menice.png",
+     "zdroj": "Přednáška 10, slidy 3–26"
+    },
+    {
+     "id": "boost-proud",
+     "typ": "odhad",
+     "otazka": "Boost 3,3 V → 12 V dává na výstupu 0,3 A. Jaký střední proud teče cívkou bez ztrát?",
+     "jadro": "$D$ = 1 − 3,3/12 = 0,725. $I_L=\\frac{I_2}{1-D}$ = 0,3/0,275 = **1,09 A**.",
+     "body": [
+      "špička je ještě o polovinu zvlnění vyšší",
+      "cívku a spínač nedimenzuj na 0,3 A"
+     ],
+     "proc": "Cívkou teče vstupní proud. Při stejném výkonu a nižším napětí je větší než výstupní.",
+     "zdroj": "Výpočet (AI), k přednášce 10"
+    },
+    {
+     "id": "boost-vypnuty",
+     "typ": "co-kdyz",
+     "otazka": "Co je na výstupu boostu, když vypneš jeho řízení?",
+     "jadro": "Výstup **zůstane spojený se vstupem** přes L1 a D1, napětí je asi $U_1$ bez úbytku diody. Pro odpojení je nutný **sériový spínač**.",
+     "zdroj": "Přednáška 10, slide 9"
+    },
+    {
+     "id": "boost-smycka",
+     "typ": "vysvetli",
+     "otazka": "Která proudová smyčka boostu musí být na desce nejmenší?",
+     "jadro": "**Spínač – D1 – C2.** Výstupní kondenzátor patří těsně k diodě a spínači.",
+     "proc": "Proud diodou se skokově zapíná a vypíná, vstupní proud cívkou je spojitý.",
+     "zdroj": "Mimo podklady (slidy vypisují smyčky s cívkou), viz wiki kap. 10"
+    },
+    {
+     "id": "flyback",
+     "typ": "vysvetli",
+     "otazka": "Popiš flyback: princip, vztah pro výstup a kdy ho použít.",
+     "jadro": "Izolovaný buck-boost. Energie se uloží do **magnetizační indukčnosti** transformátoru a potom předá na výstup. $$U_2=\\frac{D}{n(1-D)}U_1$$",
+     "body": [
+      "$n$ = počet závitů primáru ku sekundáru",
+      "galvanické oddělení, víc výstupů, do asi 200 W",
+      "nevýhody: větší trafo, zvlnění, rušení"
+     ],
+     "zdroj": "Přednáška 10, slidy 27–31"
+    }
+   ]
+  },
+  {
+   "nazev": "LDO a zpětná vazba",
+   "karty": [
+    {
+     "id": "ldo-ucinnost",
+     "typ": "vzorec",
+     "otazka": "Napiš ztrátový výkon a účinnost lineárního stabilizátoru.",
+     "jadro": "$$P=(U_1-U_2)\\,I\\qquad\\eta\\approx\\frac{U_2}{U_1}$$",
+     "body": [
+      "vhodný při malém úbytku a proudu nebo když je potřeba nízký šum"
+     ],
+     "proc": "Stejný proud teče vstupem i výstupem, celý rozdíl napětí zůstane na tranzistoru.",
+     "zdroj": "Přednáška 10, slidy 47–50"
+    },
+    {
+     "id": "ldo-teplota",
+     "typ": "odhad",
+     "otazka": "LDO v SOT223 (100 K/W) dělá z 5 V 3,3 V při 0,5 A, okolí 50 °C. Vyhoví pro čip max. 125 °C?",
+     "jadro": "$P$ = 1,7·0,5 = 0,85 W. Čip: 50 + 0,85·100 = **135 °C, nevyhoví**. Největší proud je 75/100/1,7 = **0,44 A**.",
+     "zdroj": "Výpočet (AI), k přednáškám 10 a 11"
+    },
+    {
+     "id": "ldo-buck",
+     "typ": "odhad",
+     "otazka": "12 V → 3,3 V, 1 A. Porovnej ztráty LDO a bucku s účinností 89 %.",
+     "jadro": "LDO: 8,7·1 = **8,7 W**. Buck: $P_{out}\\left(\\frac1\\eta-1\\right)$ = 3,3·(1/0,89 − 1) = **0,41 W**.",
+     "body": [
+      "LDO má účinnost jen 27,5 % a potřebuje chladič",
+      "vstupní proud bucku je 0,31 A"
+     ],
+     "proc": "Buck střídavě ukládá a vydává energii cívky, spínač je buď sepnutý, nebo rozepnutý.",
+     "zdroj": "Výpočet (AI), k přednášce 10"
+    },
+    {
+     "id": "delic-fb",
+     "typ": "odhad",
+     "otazka": "Napiš vztah pro výstupní napětí z děliče FB. Jaké $R_2$ dá 5 V při $U_{REF}$ = 0,8 V a $R_1$ = 16 kΩ?",
+     "jadro": "$$U_2=U_{REF}\\left(1+\\frac{R_1}{R_2}\\right)$$ $R_2$ = 16/(5/0,8 − 1) = **3,05 kΩ**.",
+     "body": [
+      "$R_1$ vede z výstupu do FB, $R_2$ z FB na GND"
+     ],
+     "proc": "Regulátor drží na vývodu FB napětí rovné referenci.",
+     "zdroj": "Přednáška 10, slide 20 (vztah), výpočet (AI)"
+    }
+   ]
+  },
+  {
+   "nazev": "Layout zdrojů a pořadí napájení",
+   "karty": [
+    {
+     "id": "layout-1cm",
+     "typ": "odhad",
+     "otazka": "Jaká napěťová špička vznikne na 1 cm spoje při změně proudu 100 A/µs?",
+     "jadro": "Spoj má asi **10 nH/cm**. $U=L\\frac{di}{dt}$ = 10 nH · 100 A/µs = **1 V**.",
+     "body": [
+      "proto malé smyčky a krátká společná GND"
+     ],
+     "zdroj": "Přednáška 10, slidy 7–8 a 13–14"
+    },
+    {
+     "id": "layout-fb",
+     "typ": "chyba",
+     "otazka": "Spoj zpětné vazby FB vede od cívky pod uzlem SW. Co je špatně a jak to opravit?",
+     "jadro": "FB se odebírá **z výstupního kondenzátoru** a vede stranou od uzlu SW a cívky. Uzel SW má mít malou plochu.",
+     "proc": "Uzel SW mění napětí asi 1000 V/µs a kapacitně ruší citlivý vstup FB.",
+     "zdroj": "Přednáška 10, slidy 7–8 a 13–14"
+    },
+    {
+     "id": "blokovani",
+     "typ": "odhad",
+     "otazka": "Odběr IO skočí o 0,5 A na 20 ns, napětí smí klesnout o 0,1 V. Jaký blokovací kondenzátor?",
+     "jadro": "$C=\\frac{I\\,\\Delta t}{\\Delta U}$ = 0,5·20 n/0,1 = **100 nF**, co nejblíž napájecímu pinu.",
+     "body": [
+      "krátké spoje, malé pouzdro"
+     ],
+     "proc": "Nad vlastní rezonancí určuje impedanci indukčnost přívodů, větší kapacita už nepomůže.",
+     "zdroj": "Výpočet (AI), k přednáškám 06 a 10"
+    },
+    {
+     "id": "sekvence",
+     "typ": "chyba",
+     "otazka": "Pořadí napájení řeší RC článek na vstupu EN. Proč je to špatně a co použít?",
+     "jadro": "RC **neřeší vypínání** a u měkkého zdroje se pořadí může změnit. Správně je **sekvencer** nebo integrovaný **PMIC**; vypíná se v opačném pořadí.",
+     "body": [
+      "PG prvního zdroje do EN druhého je lepší, ale u měkkého zdroje PG kmitá"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/sekvence.png",
+     "zdroj": "Přednáška 10, slidy 39–46"
+    }
+   ]
+  },
+  {
+   "nazev": "Síťový filtr a PoE",
+   "karty": [
+    {
+     "id": "dm-cm",
+     "typ": "vysvetli",
+     "otazka": "Rozliš rozdílové a souhlasné rušení. Čím se které tlumí?",
+     "jadro": "**Rozdílové:** jedním vodičem tam, druhým zpět; tlumí ho kondenzátor X a LC filtr. **Souhlasné:** oběma vodiči stejným směrem, zpět zemí; tlumí ho proudově kompenzovaná tlumivka a kondenzátory Y.",
+     "zdroj": "Přednáška 10, slidy 65–69; Power seminář, s. 31"
+    },
+    {
+     "id": "kond-x",
+     "typ": "vysvetli",
+     "otazka": "Kam se zapojuje kondenzátor X a co se stane při jeho průrazu?",
+     "jadro": "Mezi **L a N**, tlumí rozdílové rušení. Průraz je zkrat mezi L a N, **vypadne pojistka**.",
+     "body": [
+      "typicky 100 nF",
+      "třída X2 snese impulz 2,5 kV"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/sitovy_filtr.png",
+     "zdroj": "Přednáška 10, slidy 65–69"
+    },
+    {
+     "id": "kond-y",
+     "typ": "vysvetli",
+     "otazka": "Kam se zapojuje kondenzátor Y a proč má přísnější požadavky než X?",
+     "jadro": "Mezi **L nebo N a PE**, tlumí souhlasné rušení. Při průrazu se síťové napětí dostane na kostru, **hrozí úraz**.",
+     "body": [
+      "jen jednotky nF",
+      "třída Y2 snese impulz 5 kV"
+     ],
+     "proc": "Kapacitou Y teče trvale proud do PE, proto se její velikost omezuje.",
+     "obrazek": "magistr/B2M34ZETA/img/sitovy_filtr.png",
+     "zdroj": "Přednáška 10, slidy 65–69"
+    },
+    {
+     "id": "poe",
+     "typ": "postup",
+     "otazka": "Jak zdroj PoE pozná zařízení a jaké napětí a výkon mu dá?",
+     "jadro": "Při 2,8–10 V naměří detekční odpor **25,5 kΩ**, potom určí třídu a teprve pak zapne **44–57 V**.",
+     "body": [
+      "PoE 15,4 W, PoE+ 30 W",
+      "PSE napájí, PD odebírá"
+     ],
+     "proc": "Bez správného odporu se plné napětí nepřipojí, běžné zařízení se nepoškodí.",
+     "zdroj": "Přednáška 10, slidy 52–64"
+    }
+   ]
+  },
+  {
+   "nazev": "Kdy je spoj vedení",
+   "karty": [
+    {
+     "id": "lmax",
+     "typ": "vzorec",
+     "otazka": "Kdy musíš spoj považovat za vedení? Napiš mezní délku.",
+     "jadro": "Když je delší než $$L_{max}=\\frac{t_r}{2\\,t_{pd}}$$ Rozhoduje **doba hrany** $t_r$, ne kmitočet hodin.",
+     "body": [
+      "kmitočet hrany $f\\approx\\frac{1}{\\pi t_r}$"
+     ],
+     "proc": "Při delším spoji se odraz vrátí až po skončení hrany a je v signálu vidět.",
+     "zdroj": "Přednáška 06, slidy 7 a 17–18"
+    },
+    {
+     "id": "lmax-vypocet",
+     "typ": "odhad",
+     "otazka": "Hrana trvá 500 ps, spoj je microstrip (56 ps/cm) dlouhý 10 cm. Je nutné přizpůsobení?",
+     "jadro": "$L_{max}$ = 500/(2·56) = **4,5 cm**. Spoj 10 cm je delší, **přizpůsobení je nutné**.",
+     "proc": "Kapacita připojených vstupů zpoždění ještě zvětší, mezní délka se zkrátí.",
+     "zdroj": "Výpočet (AI), k přednášce 06"
+    },
+    {
+     "id": "microstrip",
+     "typ": "nakresli",
+     "otazka": "Nakresli microstrip a stripline. Uveď zpoždění a šířku pro 50 Ω na FR4.",
+     "jadro": "**Microstrip:** spoj na vnější vrstvě nad plochou, 56 ps/cm, **w = 2h**. **Stripline:** spoj mezi dvěma plochami, 71 ps/cm, **w = h/3**.",
+     "body": [
+      "h u stripline = vzdálenost obou ploch",
+      "související spoje patří do stejné vrstvy"
+     ],
+     "proc": "U microstripu je část pole ve vzduchu, proto je vlna rychlejší.",
+     "obrazek": "magistr/B2M34ZETA/img/geometrie.png",
+     "zdroj": "Přednáška 06, slidy 19–29"
+    },
+    {
+     "id": "z0",
+     "typ": "co-kdyz",
+     "otazka": "Napiš vztah pro $Z_0$ bezeztrátového vedení. Jak se změní, když spoj zúžíš?",
+     "jadro": "$$Z_0=\\sqrt{\\frac{L}{C}}$$ Užší spoj má **větší** $Z_0$.",
+     "body": [
+      "$Z_0$ zvětší i větší $h$ nebo menší $\\varepsilon_r$",
+      "$L$ a $C$ jsou na jednotku délky"
+     ],
+     "proc": "Užší spoj má menší kapacitu vůči ploše a větší indukčnost.",
+     "zdroj": "Přednáška 06, slidy 19–20 a 29"
+    }
+   ]
+  },
+  {
+   "nazev": "Odrazy a terminace",
+   "karty": [
+    {
+     "id": "gama",
+     "typ": "vzorec",
+     "otazka": "Napiš činitel odrazu na konci vedení. Jaký je pro otevřený konec, zkrat a přizpůsobení?",
+     "jadro": "$$\\Gamma=\\frac{Z_L-Z_0}{Z_L+Z_0}$$ Otevřený konec **+1**, zkrat **−1**, přizpůsobení **0**.",
+     "proc": "Zátěž musí splnit poměr napětí a proudu. Když je jiný než Z0, rozdíl vytvoří odražená vlna.",
+     "zdroj": "Mimo podklady (slidy uvádějí jen podmínku přizpůsobení)"
+    },
+    {
+     "id": "term-seriova",
+     "typ": "odhad",
+     "otazka": "Budič má výstupní odpor 17 Ω, vedení 50 Ω. Navrhni sériovou terminaci.",
+     "jadro": "$R_S=Z_0-R_i$ = 50 − 17 = **33 Ω**, hned **u vysílače**.",
+     "body": [
+      "nemá trvalou spotřebu",
+      "hodí se jen pro spojení bod–bod"
+     ],
+     "proc": "Po vedení jde poloviční napětí, na otevřeném konci se zdvojnásobí. Odraz se pohltí u vysílače.",
+     "obrazek": "magistr/B2M34ZETA/img/terminace.png",
+     "zdroj": "Přednáška 06, slidy 17–18; výpočet (AI)"
+    },
+    {
+     "id": "term-paralelni",
+     "typ": "odhad",
+     "otazka": "Vedení 50 Ω zakončíš paralelně na GND. Jaký odpor a jaký proud při úrovni 3,3 V?",
+     "jadro": "$R=Z_0$ = **50 Ω na konci** vedení. Trvalý proud 3,3/50 = **66 mA**.",
+     "body": [
+      "plus: čistý signál po celé délce",
+      "minus: velký trvalý proud"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/terminace.png",
+     "zdroj": "Přednáška 06, slidy 17–18; výpočet (AI)"
+    },
+    {
+     "id": "term-ostatni",
+     "typ": "nakresli",
+     "otazka": "Nakresli Theveninovu a RC terminaci. Co je jejich výhoda?",
+     "jadro": "**Theveninova:** $R_1$ na VCC, $R_2$ na GND, $R_1\\parallel R_2=Z_0$; menší proud budiče. **RC:** $R=Z_0$ v sérii s C na GND; neteče stejnosměrný proud.",
+     "body": [
+      "Theveninova má trvalý odběr z napájení",
+      "u RC kondenzátor zatěžuje hranu"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/terminace.png",
+     "zdroj": "Přednáška 06, slidy 17–18"
+    }
+   ]
+  },
+  {
+   "nazev": "Skladba vrstev",
+   "karty": [
+    {
+     "id": "vrstvy-4",
+     "typ": "nakresli",
+     "otazka": "Nakresli skladbu čtyřvrstvé desky a zdůvodni ji.",
+     "jadro": "**Signál – GND – napájení – signál.** Každá signálová vrstva sousedí s plochou.",
+     "body": [
+      "skladba i hustota mědi symetrická, jinak se deska prohne"
+     ],
+     "proc": "Návratový proud teče těsně pod spojem, smyčka i její indukčnost jsou malé.",
+     "obrazek": "magistr/B2M34ZETA/img/vrstvy.png",
+     "zdroj": "Přednáška 06, slidy 8–16"
+    },
+    {
+     "id": "vrstvy-syr",
+     "typ": "chyba",
+     "otazka": "Řada prokovů přerušila GND pod rychlým spojem. Co se stane?",
+     "jadro": "Návratový proud musí **obejít mezeru**, zvětší se smyčka, indukčnost a vyzařování. Prokovy rozestup tak, aby mezi nimi zůstala měď.",
+     "proc": "Vysokofrekvenční proud se vrací cestou nejmenší indukčnosti, tedy přímo pod spojem.",
+     "zdroj": "Přednáška 06, slide 16"
+    },
+    {
+     "id": "vrstvy-20h",
+     "typ": "vysvetli",
+     "otazka": "Co říká pravidlo 20H?",
+     "jadro": "Napájecí plocha končí o **20násobek vzdálenosti ploch** dřív než GND. Omezí se vyzařování z okraje desky.",
+     "body": [
+      "jiná možnost: okraj olemovat GND s prokovy"
+     ],
+     "zdroj": "Přednáška 06, slide 16"
+    }
+   ]
+  },
+  {
+   "nazev": "Rychlá rozhraní",
+   "karty": [
+    {
+     "id": "zdiff",
+     "typ": "vysvetli",
+     "otazka": "Jakou diferenční impedanci mají USB, LVDS a Ethernet?",
+     "jadro": "**USB 90 Ω**, **LVDS 100 Ω**, **Ethernet 100 Ω**.",
+     "body": [
+      "oba vodiče páru stejně dlouhé a ve stejné vrstvě"
+     ],
+     "proc": "Rozdílná délka posune hrany P a N proti sobě a část signálu se změní na souhlasné rušení.",
+     "zdroj": "Přednáška 06, slidy 30–44"
+    },
+    {
+     "id": "ethernet",
+     "typ": "nakresli",
+     "otazka": "Nakresli cestu Ethernetu od procesoru ke konektoru. Co platí pro zem?",
+     "jadro": "MAC → **PHY → transformátor → RJ45**. Digitální GND a kostra jsou oddělené, **pod transformátorem není žádná plocha**.",
+     "body": [
+      "kostra a GND spojené přes 1 nF/2 kV a 1 MΩ",
+      "odpory 49,9 Ω u PHY"
+     ],
+     "proc": "Plocha pod trafem by kapacitně spojila obě strany a rušení by obešlo oddělení.",
+     "zdroj": "Přednáška 06, slidy 48–55"
+    },
+    {
+     "id": "ddr3-flyby",
+     "typ": "vysvetli",
+     "otazka": "Jak se u DDR3 vedou adresy a hodiny a čím to vedení končí?",
+     "jadro": "**Fly-by:** postupně od čipu k čipu, na konci terminace na $V_{TT}$. DDR2 používala vyvážený strom.",
+     "body": [
+      "řadič musí vyrovnat různé zpoždění k čipům (mimo podklady)"
+     ],
+     "proc": "Vedení nemá dlouhé odbočky, proto na něm vzniká méně odrazů.",
+     "zdroj": "Přednáška 06, slidy 56–73"
+    },
+    {
+     "id": "ddr3-cisla",
+     "typ": "vysvetli",
+     "otazka": "Uveď u DDR3 napájecí a referenční napětí, minimální počet vrstev a rozestupy spojů.",
+     "jadro": "Napájení **1,5 V**, $V_{REF}=V_{TT}$ = **0,75 V**, aspoň **4 vrstvy**. Rozestup **2w** uvnitř třídy signálů a **3w** mezi třídami.",
+     "body": [
+      "w = šířka spoje",
+      "každý vývod napájení a GND má vlastní prokov"
+     ],
+     "zdroj": "Přednáška 06, slidy 56–73"
+    }
+   ]
+  },
+  {
+   "nazev": "I²C",
+   "karty": [
+    {
+     "id": "i2c-pullup",
+     "typ": "vysvetli",
+     "otazka": "Proč I²C potřebuje pull-up odpory?",
+     "jadro": "Výstupy mají **otevřený kolektor**, umějí sběrnici jen stáhnout k zemi. Úroveň 1 vytvoří až **odpor na napájení**.",
+     "body": [
+      "SCL a SDA, 7bitová adresa",
+      "díky tomu může mít sběrnice víc masterů"
+     ],
+     "proc": "Dva vysílače se nezkratují: žádný nedodává proud z napájení.",
+     "obrazek": "magistr/B2M34ZETA/img/i2c.png",
+     "zdroj": "Přednáška 05, slidy 11–19"
+    },
+    {
+     "id": "i2c-rmax",
+     "typ": "odhad",
+     "otazka": "Napiš největší pull-up I²C. Spočítej ho pro náběh 300 ns a kapacitu 200 pF.",
+     "jadro": "$$R_{p,max}=\\frac{t_r}{0{,}8473\\,C_b}$$ 300 n/(0,8473·200 p) = **1,77 kΩ**.",
+     "proc": "Odpor nabíjí kapacitu sběrnice. Koeficient odpovídá náběhu z 30 % na 70 % napájení.",
+     "zdroj": "Přednáška 05, slidy 11–19; výpočet (AI)"
+    },
+    {
+     "id": "i2c-rmin",
+     "typ": "odhad",
+     "otazka": "Napiš nejmenší pull-up I²C. Spočítej ho pro 3,3 V, $V_{OL}$ = 0,4 V a 3 mA.",
+     "jadro": "$$R_{p,min}=\\frac{V_{DD}-V_{OL}}{I_{OL}}$$ 2,9 V/3 mA = **967 Ω**.",
+     "proc": "Při menším odporu by výstup neudržel dost nízkou úroveň 0.",
+     "zdroj": "Přednáška 05, slidy 11–19; výpočet (AI)"
+    },
+    {
+     "id": "i2c-400pf",
+     "typ": "co-kdyz",
+     "otazka": "I²C na 3,3 V a 400 kb/s má kapacitu 400 pF. Proč nejde zvolit pull-up a co s tím?",
+     "jadro": "$R_{p,max}$ = 300 n/(0,8473·400 p) = **885 Ω** je pod minimem **967 Ω**. Pomůže nižší rychlost, repeater nebo silnější výstup.",
+     "zdroj": "Výpočet (AI), k přednášce 05"
+    }
+   ]
+  },
+  {
+   "nazev": "RS485 a CAN",
+   "karty": [
+    {
+     "id": "terminace-120",
+     "typ": "nakresli",
+     "otazka": "Nakresli sběrnici RS485 nebo CAN se správnou terminací.",
+     "jadro": "**120 Ω mezi vodiči na obou fyzických koncích**, nikde jinde. Uzly se připojují krátkými odbočkami.",
+     "body": [
+      "ne hvězda",
+      "ne odpor v každém uzlu"
+     ],
+     "proc": "Odpor se rovná impedanci vedení, vlna se na konci neodrazí.",
+     "obrazek": "magistr/B2M34ZETA/img/diferencni_sbernice.png",
+     "zdroj": "Přednáška 05, slidy 20–30"
+    },
+    {
+     "id": "diferencni",
+     "typ": "vysvetli",
+     "otazka": "Proč je diferenční sběrnice odolná proti rušení?",
+     "jadro": "Rušení se naváže **na oba vodiče stejně** a přijímač vyhodnocuje **jen jejich rozdíl**.",
+     "body": [
+      "RS485: rychlost × délka asi $10^8$ bit/s·m",
+      "1200 m při 100 kb/s",
+      "velký rozdíl zemí řeší izolovaný převodník"
+     ],
+     "zdroj": "Přednáška 05, slidy 20–25"
+    },
+    {
+     "id": "can-urovne",
+     "typ": "vysvetli",
+     "otazka": "Uveď logickou hodnotu a napětí dominantního a recesivního stavu CAN.",
+     "jadro": "**Dominantní = 0:** CAN_H 3,5 V, CAN_L 1,5 V. **Recesivní = 1:** oba vodiče 2,5 V.",
+     "proc": "V recesivním stavu budiče nespínají, proto dominantní uzel vždy převáží (mimo podklady).",
+     "obrazek": "magistr/B2M34ZETA/img/diferencni_sbernice.png",
+     "zdroj": "Přednáška 05, slidy 26–30"
+    },
+    {
+     "id": "can-delka",
+     "typ": "vysvetli",
+     "otazka": "Jak dlouhý smí být CAN při 1 Mb/s a při 125 kb/s? Proč délka závisí na rychlosti?",
+     "jadro": "**40 m při 1 Mb/s**, 560 m při 125 kb/s. Důvod je arbitráž.",
+     "proc": "Vysílač musí během jednoho bitu zjistit i stav nejvzdálenějšího uzlu, signál tedy musí stihnout cestu tam a zpět.",
+     "zdroj": "Přednáška 05, slidy 26–30; důvod mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "RS232, SPI a smyčka",
+   "karty": [
+    {
+     "id": "rs232",
+     "typ": "vysvetli",
+     "otazka": "Jaká napětí má vysílač RS232 pro log. 1 a log. 0?",
+     "jadro": "**Log. 1 = −5 až −15 V**, log. 0 = +5 až +15 V. Přijímač rozhoduje od ±3 V.",
+     "body": [
+      "spojení bod–bod: TxD, RxD, GND",
+      "2,5 m při 115 200 b/s"
+     ],
+     "proc": "Převodník, např. MAX3232, vyrobí obě napětí nábojovou pumpou.",
+     "zdroj": "Přednáška 05, slidy 4–5"
+    },
+    {
+     "id": "spi",
+     "typ": "co-kdyz",
+     "otazka": "Vyjmenuj vodiče SPI. Co musí udělat výstup slave, když je jeho SS = 1?",
+     "jadro": "**SCK, MISO, MOSI** a vlastní **SS** pro každý slave. Při SS = 1 musí MISO přejít do **vysoké impedance**.",
+     "body": [
+      "hodiny 10–100 MHz, asi 20 cm bez přizpůsobení"
+     ],
+     "proc": "MISO je společný. Dva aktivní výstupy s opačnou úrovní by se zkratovaly.",
+     "zdroj": "Přednáška 05, slidy 6–10"
+    },
+    {
+     "id": "smycka",
+     "typ": "vysvetli",
+     "otazka": "Co je u sběrnic hlavní zdroj rušení a jak ho zmenšíš návrhem desky?",
+     "jadro": "**Plocha smyčky** mezi signálem a návratovým proudem. Signál veď **těsně nad souvislou GND** a nekřiž mezery v ploše.",
+     "proc": "Smyčka s proudem se chová jako anténa: s její plochou roste vyzařování i příjem rušení.",
+     "zdroj": "Přednáška 05, slide 1"
+    }
+   ]
+  },
+  {
+   "nazev": "CE a EMC",
+   "karty": [
+    {
+     "id": "ce-povinnosti",
+     "typ": "postup",
+     "otazka": "Co musí výrobce udělat, než uvede výrobek na trh?",
+     "jadro": "Posoudit shodu, mít **technickou dokumentaci**, vydat **prohlášení o shodě** a umístit **CE**. Doklady uchová **10 let**.",
+     "body": [
+      "identifikovat výrobek a výrobce",
+      "prokázat shodu dozoru (ČOI)",
+      "při neshodě náprava nebo stažení"
+     ],
+     "proc": "Za shodu odpovídá výrobce, ne zkušebna. CE není značka kvality.",
+     "zdroj": "Přednáška 02, slidy 4–10"
+    },
+    {
+     "id": "emi-ems",
+     "typ": "vysvetli",
+     "otazka": "Vysvětli pojmy EMC, EMI a EMS.",
+     "jadro": "**EMI** = kolik zařízení ruší. **EMS** = kolik rušení vydrží. **EMC** = obojí současně: funguje ve svém prostředí a neruší ostatní.",
+     "body": [
+      "mez odolnosti je vyšší než mez rušení, mezi nimi je rezerva"
+     ],
+     "zdroj": "Přednáška 02, slidy 12–18"
+    },
+    {
+     "id": "en61000",
+     "typ": "vysvetli",
+     "otazka": "Co zkoušejí normy EN 61000-4-2, -3, -4, -5, -6 a -11?",
+     "jadro": "**2** ESD, **3** vyzařované VF pole, **4** burst, **5** surge, **6** VF po vedení, **11** poklesy a výpadky sítě.",
+     "body": [
+      "ESD v protokolu: 4 kV kontakt, 8 kV vzduch"
+     ],
+     "zdroj": "Přednáška 02, slidy 21–32"
+    },
+    {
+     "id": "burst-surge",
+     "typ": "vysvetli",
+     "otazka": "Jaký je rozdíl mezi zkouškou burst a surge?",
+     "jadro": "**Burst:** série rychlých pulzů 5/50 **ns**, malá energie. **Surge:** jednotlivý pomalý puls 1,2/50 **µs**, velká energie.",
+     "proc": "Burst obsahuje vysoké kmitočty a proniká kapacitními vazbami, surge součástky přetíží energií.",
+     "zdroj": "Přednáška 02, slidy 21–32"
+    },
+    {
+     "id": "kriteria",
+     "typ": "vysvetli",
+     "otazka": "Co znamenají kritéria A, B a C při zkouškách odolnosti?",
+     "jadro": "**A:** funguje bez zhoršení. **B:** dočasné zhoršení, samo se obnoví. **C:** nutný zásah obsluhy nebo restart.",
+     "zdroj": "Mimo podklady (protokol na slidech 21–32 kritéria jen používá)"
+    }
+   ]
+  },
+  {
+   "nazev": "Výrobní dokumentace",
+   "karty": [
+    {
+     "id": "data-dps",
+     "typ": "postup",
+     "otazka": "Co pošleš výrobci holé desky plošných spojů?",
+     "jadro": "**Gerber** vrstev, masky a potisku, vrtání **Excellon**, obrys a frézování, skladbu a **technické zadání**.",
+     "body": [
+      "zadání: počet, materiál, tloušťka, Cu, maska, povrch, termín",
+      "jednotky a formát čísel",
+      "průměr otvoru: vrták, nebo konečný"
+     ],
+     "zdroj": "Přednáška 03, slidy 10–26"
+    },
+    {
+     "id": "data-osazeni",
+     "typ": "postup",
+     "otazka": "Co pošleš firmě, která desku osadí?",
+     "jadro": "**BOM**, **souřadnice** součástek, data pro **šablonu pasty**, výkres osazení a případně body lepidla.",
+     "body": [
+      "souřadnice: označení, hodnota, pouzdro, X, Y, natočení, strana",
+      "na desce fiducials pro zaměření automatu a šablony"
+     ],
+     "zdroj": "Přednáška 03, slidy 13–18"
+    },
+    {
+     "id": "bom",
+     "typ": "chyba",
+     "otazka": "V BOM je kondenzátor zapsaný jen „100n“. Co chybí?",
+     "jadro": "**Napětí, dielektrikum, tolerance a pouzdro.** Správně např. 100 nF / 50 V / X7R / 10 % / 0603.",
+     "body": [
+      "rezistor: hodnota, tolerance, výkon, pouzdro",
+      "IO: úplné objednací číslo"
+     ],
+     "proc": "U keramiky s velkou permitivitou kapacita klesá s přiloženým napětím (mimo podklady).",
+     "zdroj": "Přednáška 03, slidy 13–18; příklad (AI)"
+    },
+    {
+     "id": "gerber",
+     "typ": "vysvetli",
+     "otazka": "Co v Gerberu znamenají D01, D02 a D03?",
+     "jadro": "**D01** kresli, **D02** přesuň se bez kreslení, **D03** blikni, tedy nakresli plošku.",
+     "body": [
+      "`X0018348` ve formátu 3.4 je 1,8348",
+      "RS-274X má definice clon uvnitř souboru"
+     ],
+     "zdroj": "Přednáška 03, slide 12"
+    }
+   ]
+  },
+  {
+   "nazev": "Vývoj výrobku a předpisy",
+   "karty": [
+    {
+     "id": "faze",
+     "typ": "postup",
+     "otazka": "Vyjmenuj fáze vývoje výrobku ve správném pořadí.",
+     "jadro": "Specifikace → návrh prototypu → **prototyp → vzorky** → finální návrh → **pokusná série** → sériová výroba → technická podpora.",
+     "obrazek": "magistr/B2M34ZETA/img/design_flow.png",
+     "zdroj": "Přednáška 01, slidy 3–10"
+    },
+    {
+     "id": "prototyp-vzorky",
+     "typ": "vysvetli",
+     "otazka": "Co se ověřuje na prototypu, na vzorcích a v pokusné sérii?",
+     "jadro": "**Prototyp:** funguje to? **Vzorky:** funguje to vždy, tedy rozptyl parametrů, zátěž, spolehlivost a **certifikace**. **Pokusná série:** zvládne to výroba?",
+     "body": [
+      "EMC a testovatelnost řeš hned od specifikace, pozdější oprava je dražší"
+     ],
+     "zdroj": "Přednáška 01, slidy 5–8"
+    },
+    {
+     "id": "rohs",
+     "typ": "vysvetli",
+     "otazka": "Které látky omezuje RoHS podle přednášky a jaký je limit?",
+     "jadro": "**Pb, Hg, Cd, Cr(VI), PBB, PBDE.** Limit je 0,1 % hmotnosti homogenního materiálu, pro **kadmium 0,01 %**.",
+     "body": [
+      "dnes navíc 4 ftaláty (mimo podklady)"
+     ],
+     "zdroj": "Přednáška 02, slidy 33–40; limit Cd mimo podklady (slide 33 má 0,1 %)"
+    },
+    {
+     "id": "iso",
+     "typ": "vysvetli",
+     "otazka": "Co řeší ISO 9001 a co ISO 14001? Co se certifikuje?",
+     "jadro": "**9001** systém řízení **kvality**, **14001** dopad na **životní prostředí**. Certifikuje se **firma a její procesy**, ne výrobek.",
+     "zdroj": "Přednáška 02, slidy 33–40"
+    }
+   ]
+  },
+  {
+   "nazev": "Vstupy a výstupy",
+   "karty": [
+    {
+     "id": "vstup",
+     "typ": "nakresli",
+     "otazka": "Nakresli chráněný digitální vstup od svorky k procesoru.",
+     "jadro": "Ferit → ESD dioda na GND → sériový $R_2$ → $R_1$ a $C_1$ na GND → diody na GND a do uzlu $V_{CL}$ → procesor.",
+     "body": [
+      "ESD dioda svede výboj hned u svorky",
+      "$R_2$ omezí proud do diod",
+      "$R_1$ určí klidovou úroveň",
+      "$R_2$ a $C_1$ tvoří dolní propust"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/vstup_ochrana.png",
+     "zdroj": "Přednáška 09, slidy 4–5"
+    },
+    {
+     "id": "vcl",
+     "typ": "co-kdyz",
+     "otazka": "Co se stane, když ochranné diody vstupu vedou přímo na VCC?",
+     "jadro": "Velký rušivý proud **zvedne VCC celé desky** a může zničit ostatní obvody. Proto vedou do uzlu $V_{CL}$ s kondenzátorem a Zenerovou diodou.",
+     "body": [
+      "$V_{CL}$ je z VCC napájený přes 1 kΩ"
+     ],
+     "proc": "Stabilizátor umí proud jen dodávat, přebytečný proud do něj odtéct nemůže.",
+     "obrazek": "magistr/B2M34ZETA/img/vstup_ochrana.png",
+     "zdroj": "Přednáška 09, slide 5"
+    },
+    {
+     "id": "optron",
+     "typ": "nakresli",
+     "otazka": "Nakresli výstup optronu odolný proti rušení.",
+     "jadro": "**Emitor na GND, signál z kolektoru**, kolektorový odpor $R_C$ na napájení.",
+     "body": [
+      "výstup z emitoru je nevhodný"
+     ],
+     "proc": "Rušivý proud přes vazební kapacitu odteče emitorem do GND a nevytvoří úbytek na signálu.",
+     "obrazek": "magistr/B2M34ZETA/img/optron.png",
+     "zdroj": "Přednáška 09, slidy 8–9"
+    },
+    {
+     "id": "sink-source",
+     "typ": "nakresli",
+     "otazka": "Nakresli low-side a high-side spínač se zátěží. Který je sink a který source?",
+     "jadro": "**Low-side:** zátěž mezi napájením a výstupem, spínač na GND, **sink**. **High-side:** spínač na napájení, zátěž mezi výstupem a GND, **source**.",
+     "body": [
+      "low-side = otevřený kolektor nebo drain",
+      "push-pull umí oba směry proudu"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/vystupy.png",
+     "zdroj": "Přednáška 09, slidy 12–14"
+    },
+    {
+     "id": "rele",
+     "typ": "co-kdyz",
+     "otazka": "Tranzistor vypíná cívku relé. Co hrozí a jak ho ochráníš?",
+     "jadro": "Vznikne **přepětí**, které může tranzistor prorazit. Paralelně k cívce patří **nulová dioda**, nebo se použije TVS.",
+     "body": [
+      "v ustáleném stavu je dioda polarizovaná závěrně"
+     ],
+     "proc": "Proud cívkou se nemůže změnit skokem, $u=L\\frac{di}{dt}$. Diodou proud po vypnutí doteče.",
+     "zdroj": "Přednáška 09, slidy 12–14"
+    }
+   ]
+  },
+  {
+   "nazev": "LED, displej a laser",
+   "karty": [
+    {
+     "id": "led-odpor",
+     "typ": "odhad",
+     "otazka": "Červená LED 1,8 V, 20 mA, napájení 5 V. Jaký odpor? Proč modrou nenapájet z 3,3 V?",
+     "jadro": "$R=\\frac{U-U_F}{I}$ = 3,2/0,02 = **160 Ω**. Modrá má $U_F$ asi 3 V, na odporu by zbylo jen asi 0,3 V.",
+     "proc": "Při malém napětí na odporu změní malý rozptyl napětí LED proud velmi výrazně.",
+     "zdroj": "Přednášky 07 a 13; výpočet (AI)"
+    },
+    {
+     "id": "led-matice",
+     "typ": "co-kdyz",
+     "otazka": "V matici LED slabě svítí i zhasnuté diody. Proč a co pomůže?",
+     "jadro": "Nové LED svítí už od **0,1 mA**, stačí svodový nebo závěrný proud. Řešení z přednášky: **vlastní výstup expandéru pro každou LED**.",
+     "body": [
+      "staré LED potřebovaly aspoň 1 mA"
+     ],
+     "zdroj": "Přednáška 07, slidy 7–8"
+    },
+    {
+     "id": "tft",
+     "typ": "postup",
+     "otazka": "V jakém pořadí se zapíná a vypíná TFT displej?",
+     "jadro": "**Napájení logiky VDD → data → podsvícení** (aspoň 200 ms po datech). Vypíná se opačně.",
+     "proc": "Podsvícený panel bez platných dat ukazuje náhodný obraz a může se poškodit.",
+     "zdroj": "Přednáška 07, slidy 17–22"
+    },
+    {
+     "id": "laser-li",
+     "typ": "odhad",
+     "otazka": "Napiš výkon laserové diody nad prahem. Jaký proud dá 3 mW při prahu 40 mA a strmosti 0,45 mW/mA?",
+     "jadro": "$$P_{opt}=\\eta_d\\,(I-I_{th})$$ $I$ = 40 + 3/0,45 = **46,7 mA**.",
+     "body": [
+      "pod prahem svítí jen slabě jako LED"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/laser_apc.png",
+     "zdroj": "Přednáška 13, slidy 2–15; výpočet (AI)"
+    },
+    {
+     "id": "apc",
+     "typ": "vysvetli",
+     "otazka": "Proč se u laseru reguluje světelný výkon (APC), a ne jen proud?",
+     "jadro": "S teplotou roste prahový proud $I_{th}$. Při stálém proudu výkon kolísá a **po ochlazení může laser zničit**. APC řídí proud podle **monitorovací fotodiody**.",
+     "body": [
+      "budič má i omezení proudu, pomalý náběh a ESD ochranu"
+     ],
+     "obrazek": "magistr/B2M34ZETA/img/laser_apc.png",
+     "zdroj": "Přednáška 13, slidy 2–16"
+    }
+   ]
+  }
+ ]
+}

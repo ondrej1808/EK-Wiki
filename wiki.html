@@ -11,7 +11,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations()
-        .then(rs => { if (rs.length) { rs.forEach(r => r.unregister()); } })
+        .then(rs => { if (rs.length) { rs.filter(r => !r.scope.endsWith('/uc/')).forEach(r => r.unregister()); } })
         .catch(() => {});
     }
   </script>
