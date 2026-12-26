@@ -192,7 +192,7 @@
       "příklady (mimo podklady): Fe při pokojové teplotě, W, Na"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-6fc764f1da897bc1cfc6870654444108df53e5ba.jpg",
-     "zdroj": "P01, s. 51–53"
+     "zdroj": "P01, s. 51–53; obrázek mimo podklady"
     },
     {
      "id": "fcc",
@@ -207,7 +207,7 @@
       "příklady (mimo podklady): Cu, Al, Au, Ni"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-dee695d61a53964a8fbae8d72a0808aa3377e826.jpg",
-     "zdroj": "P01, s. 51–54"
+     "zdroj": "P01, s. 51–54; obrázek mimo podklady"
     },
     {
      "id": "ws-definice",
@@ -601,7 +601,7 @@
       "křivky: tání, sytá pára, sublimace"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-67c573f4f11f3211fa7bf24dd6f102f61962ca38.jpg",
-     "zdroj": "P05a, s. 20–22"
+     "zdroj": "P05a, s. 20–22; obrázek Wikimedia Commons"
     },
     {
      "id": "pt-body",
@@ -792,7 +792,7 @@
       "konec ingotu se odřízne",
       "opakováním čistota roste"
      ],
-     "zdroj": "P05b, s. 6"
+     "zdroj": "P05b, s. 5–6"
     },
     {
      "id": "zona-segregace",
@@ -804,7 +804,7 @@
       "$c_S$ = koncentrace v pevné látce, $c_L$ = v tavenině",
       "$k < 1$: nečistota zůstává raději v tavenině"
      ],
-     "zdroj": "P05b, s. 6; definice doplněna"
+     "zdroj": "P05b, s. 5"
     },
     {
      "id": "zona-cisla",
@@ -898,7 +898,7 @@
       "dislokační čára = čára, podél které je mřížka porušená"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-1803dd649a7386a6530e04ad2d33ec4358681c59.jpg",
-     "zdroj": "P06a, s. 20–22"
+     "zdroj": "P06a, s. 17 a 20–22"
     },
     {
      "id": "skluz",
@@ -913,7 +913,7 @@
      ],
      "proc": "V každém kroku se přeruší jen jedna řada vazeb, proto stačí malé napětí.",
      "obrazek": "magistr/B2M34EPL/img/dislokace-pohyb.svg",
-     "zdroj": "P06a, s. 19"
+     "zdroj": "P06a, s. 17 a 19"
     },
     {
      "id": "splhani",
@@ -1016,7 +1016,7 @@
      ],
      "proc": "Dráha navíc je $d\\sin\\theta$ při dopadu a stejně při odrazu.",
      "obrazek": "magistr/B2M34EPL/img/paste-5447988e4c584842bdba31634e54aa154fe8cb76.jpg",
-     "zdroj": "P03, s. 12"
+     "zdroj": "P03, s. 12; obrázek Encyclopædia Britannica"
     },
     {
      "id": "bragg-pocet",
@@ -1054,7 +1054,7 @@
       "směr odraženého svazku: $\\vec k' = \\vec k + \\vec G$"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-ccff5c5d6e29623f1e78110fd48103557e7995f4.jpg",
-     "zdroj": "P03, s. 26–27"
+     "zdroj": "P03, s. 26–27; obrázek mimo podklady"
     },
     {
      "id": "ewald-dalsi-body",
@@ -1182,7 +1182,7 @@
       "plyne z $\\lambda = h/p$ a $E = p^2/2m_e$",
       "$h$ = Planckova konstanta, $m_e$ = hmotnost elektronu"
      ],
-     "zdroj": "P03, s. 31; dosazení dopočítané"
+     "zdroj": "P03, s. 31 a 66; dosazení dopočítané"
     },
     {
      "id": "bz-co",
@@ -1304,7 +1304,7 @@
       "grafen má navíc π, její elektrony vedou proud"
      ],
      "obrazek": "magistr/B2M34EPL/img/vazby-c-c.svg",
-     "zdroj": "P02b, s. 19–23; příklady částečně mimo podklady"
+     "zdroj": "P02b, s. 19–24; příklady částečně mimo podklady"
     }
    ]
   },
@@ -1407,7 +1407,7 @@
      ],
      "proc": "Čtyři stejné orbitaly se odpuzují a rozmístí se co nejdál od sebe.",
      "obrazek": "magistr/B2M34EPL/img/paste-cf9365a83f66c37a3b93c19e698909a84f0e3b54.jpg",
-     "zdroj": "P02b, s. 22"
+     "zdroj": "P02b, s. 22; obrázek mimo podklady"
     },
     {
      "id": "hybridizace-sp2",
@@ -1421,7 +1421,7 @@
       "příklady: grafit, grafen"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-cc235ec1bc49869d37dff61887b2a762f5794d2a.jpg",
-     "zdroj": "P02b, s. 22–23"
+     "zdroj": "P02b, s. 23; obrázek mimo podklady"
     },
     {
      "id": "hybridizace-sp",
@@ -1434,7 +1434,7 @@
       "příklady: acetylen, CO₂"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-da85349811b5efd035f4423d390552f5a42efccd.jpg",
-     "zdroj": "P02b, s. 22–23; příklady doplněny"
+     "zdroj": "Mimo podklady; princip P02b, s. 21"
     },
     {
      "id": "vazba-gaas",
@@ -1533,7 +1533,7 @@
       "$\\hbar\\,\\dfrac{dk}{dt} = -e\\mathcal E$, kde $\\mathcal E$ je intenzita pole",
       "rychlost $v = \\dfrac1\\hbar\\dfrac{dE}{dk}$ přitom mění znaménko"
      ],
-     "zdroj": "P07, s. 18 a 26; samotné oscilace doplněny"
+     "zdroj": "P07, s. 18 a 28; samotné oscilace doplněny"
     },
     {
      "id": "bloch-perioda",
@@ -1545,7 +1545,7 @@
       "Si při poli 10 kV/cm: asi 8 ps, srážky přicházejí po desetinách ps",
       "v supermřížce je perioda $a$ větší, $T_B$ kratší a jev je vidět"
      ],
-     "zdroj": "Mimo podklady; vychází z P07, s. 26"
+     "zdroj": "Mimo podklady; vychází z P07, s. 28"
     },
     {
      "id": "bloch-funkce",
@@ -1572,7 +1572,7 @@
       "řeší se Schrödingerova rovnice"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-495e2e59fad604ab7fcd627a8dc2d0ef25d03711.jpg",
-     "zdroj": "P07, s. 41–42"
+     "zdroj": "P07, s. 41–42; obrázek mimo podklady"
     }
    ]
   },
@@ -1616,7 +1616,7 @@
       "Si: 1,17 eV při 0 K, 1,12 eV při 300 K"
      ],
      "proc": "Atomy víc kmitají a mřížka se roztáhne, tím se pásy posunou k sobě.",
-     "zdroj": "P07, s. 46; hodnoty pro Si mimo podklady"
+     "zdroj": "P07, s. 46"
     },
     {
      "id": "landau-co",
@@ -1894,7 +1894,7 @@
      ],
      "proc": "Musí se potkat tři nosiče, proto rychlost roste se třetí mocninou koncentrace.",
      "obrazek": "magistr/B2M34EPL/img/slide-auger.png",
-     "zdroj": "P10, s. 22–23"
+     "zdroj": "P10, s. 22–24"
     },
     {
      "id": "povrchova-rekombinace",
@@ -2020,7 +2020,7 @@
       "**orientační:** natočí se stálé dipóly (např. H₂O)"
      ],
      "obrazek": "magistr/B2M34EPL/img/slide-2026-mechanizmy-polarizace.png",
-     "zdroj": "P11, s. 13–17"
+     "zdroj": "P11, s. 12–17"
     },
     {
      "id": "polarizace-teplota",
@@ -2033,7 +2033,7 @@
       "$p_0$ = velikost stálého dipólu"
      ],
      "proc": "Tepelný pohyb natočené dipóly rozhazuje. Iontová a elektronová na něm skoro nezávisí.",
-     "zdroj": "P11, s. 17"
+     "zdroj": "P11, s. 17 a 19"
     },
     {
      "id": "polarizace-frekvence",
@@ -2105,7 +2105,7 @@
       "piezoelektrické jsou křemen, BaTiO₃, PZT",
       "křemík má střed symetrie, piezoelektrický není"
      ],
-     "zdroj": "P11, s. 32; Si mimo podklady"
+     "zdroj": "P11, s. 24 a 32; Si mimo podklady"
     },
     {
      "id": "pruraz",
@@ -2139,7 +2139,7 @@
       "$L = \\dfrac{\\pi^2}{3}\\left(\\dfrac{k_B}{e}\\right)^2$ = Lorenzovo číslo"
      ],
      "proc": "Náboj i teplo přenášejí v kovu tytéž volné elektrony.",
-     "zdroj": "P12, s. 6–7"
+     "zdroj": "P12, s. 5–7"
     },
     {
      "id": "wiedemann-cu",
@@ -2150,7 +2150,7 @@
      "body": [
       "tabulková hodnota je asi 400 W/(m·K)"
      ],
-     "zdroj": "Vztah P12, s. 7; hodnoty mědi mimo podklady"
+     "zdroj": "Vztah P12, s. 5; hodnoty mědi mimo podklady"
     },
     {
      "id": "harrison",
@@ -2225,7 +2225,7 @@
       "**supervýměna:** přes nemagnetický iont, např. O²⁻ v MnO",
       "**RKKY:** přes vodivostní elektrony (vzácné zeminy)"
      ],
-     "zdroj": "P12, s. 49–51"
+     "zdroj": "P12, s. 48–51"
     },
     {
      "id": "steny",
