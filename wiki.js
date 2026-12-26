@@ -338,9 +338,9 @@
           code: 'B2M31IASA', title: 'Implementace analogových soustav',
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce, tahák, plán', src: MG_IASA + '00-prehled-zkouska.md' },
-            { type: 'pdf',  label: '⭐ Vypracované otázky 1–41 (PDF)', src: MG_IASA + 'pdf/IASA-otazky-1-41.pdf' },
-            { type: 'note', label: '⭐ Oficiální otázky, 2. část: 1–20', src: MG_IASA + '27a-otazky-2-cast-zkousky.md' },
-            { type: 'note', label: '⭐ Oficiální otázky, 2. část: 21–41', src: MG_IASA + '27b-otazky-2-cast-zkousky.md' },
+            { type: 'pdf',  label: '⭐ Vypracované otázky 1–41', src: MG_IASA + 'pdf/IASA-otazky-1-41.pdf' },
+            { type: 'note', label: '⭐ Vypracované otázky 1–20', src: MG_IASA + '27a-otazky-2-cast-zkousky.md' },
+            { type: 'note', label: '⭐ Vypracované otázky 21–41', src: MG_IASA + '27b-otazky-2-cast-zkousky.md' },
             { type: 'audio', label: '🎧 Audio – BJT vs. MOSFET (saturace, Earlyho jev)', src: MG_IASA + 'audio/bjt-vs-mosfet-saturace.m4a' },
             { type: 'video', label: '🎬 Video – Zrádné slovo saturace u tranzistorů (BJT vs. MOSFET)', src: MG_IASA + 'video/bjt-vs-mosfet-saturace.mp4' },
             { type: 'note', label: '1 – Model diody',                     src: MG_IASA + '01-model-diody.md', dir: 'Poznámky/Modely prvků' },
@@ -426,7 +426,7 @@
           code: 'B2M34NAIO', title: 'Návrh analogových integrovaných obvodů',
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce, tahák, plán', src: MG_NAIO + '00-prehled-zkouska.md' },
-            { type: 'pdf',  label: '⭐ Příprava ke zkoušce (PDF)', src: MG_NAIO + 'pdf/NAIO-priprava-ke-zkousce.pdf' },
+            { type: 'pdf',  label: '⭐ Všechny poznámky 0–15', src: MG_NAIO + 'pdf/NAIO-priprava-ke-zkousce.pdf' },
             { type: 'cards', label: 'Kartičky (100)', src: 'set=json/magistr-naio.json&subject=NAIO' },
             { type: 'note', label: '1 – MOSFET a gm/ID', src: MG_NAIO + '01-mosfet-gm-id.md' },
             { type: 'note', label: '2 – Postup návrhu, PVT, mismatch', src: MG_NAIO + '02-postup-navrhu-pvt-mismatch.md' },
@@ -464,7 +464,7 @@
           code: 'B2M34ZETA', title: 'Návrh zakázkové elektroniky',
           resources: [
             { type: 'note', label: '⭐ Přehled a plán k testu', src: MG_ZETA + '00-prehled-zkouska.md' },
-            { type: 'pdf',  label: '⭐ Příprava k testu (PDF)', src: MG_ZETA + 'pdf/ZETA-priprava-k-testu.pdf' },
+            { type: 'pdf',  label: '⭐ Všechny poznámky a tahák', src: MG_ZETA + 'pdf/ZETA-priprava-k-testu.pdf' },
             { type: 'cards', label: 'Kartičky (78)', src: 'set=json/magistr-zeta.json&subject=ZETA' },
             { type: 'note', label: '⭐ Tahák (30 min před testem)', src: MG_ZETA + 'tahak.md' },
             { type: 'note', label: '01 – Design flow', src: MG_ZETA + '01-design-flow.md' },
@@ -509,12 +509,12 @@
         {
           code: 'B2M34EPL', title: 'Elektronika pevných látek',
           resources: [
-            { type: 'note',  label: 'Otázky 1–50 (ověřené)',  src: MG_EPL + 'otazky.md', dir: '⭐ Ke zkoušce' },
-            { type: 'note',  label: 'Otázky 51–87 (z přednášek)', src: MG_EPL + 'otazky-51-87.md', dir: '⭐ Ke zkoušce' },
+            { type: 'note',  label: '⭐ Vypracované otázky 1–50',  src: MG_EPL + 'otazky.md', dir: '⭐ Ke zkoušce' },
+            { type: 'note',  label: '⭐ Vypracované otázky 51–87', src: MG_EPL + 'otazky-51-87.md', dir: '⭐ Ke zkoušce' },
             { type: 'cards', label: 'Kartičky – semestrální test (1–50)', src: 'set=json/magistr-epl.json&subject=EPL' },
             { type: 'cards', label: 'Kartičky – kompletní (1–87)',        src: 'set=json/magistr-epl-komplet.json&subject=EPL' },
             { type: 'note',  label: 'Applety, hystereze, literatura', src: MG_EPL + 'applety.md', dir: 'Materiály' },
-            { type: 'pdf',   label: '⭐ Vypracované otázky 1–87 (PDF)', src: MG_EPL + 'pdf/EPL-otazky-1-87.pdf' },
+            { type: 'pdf',   label: '⭐ Vypracované otázky 1–87', src: MG_EPL + 'pdf/EPL-otazky-1-87.pdf' },
             { type: 'pdf',   label: 'Zadání – seznam testových otázek 1–87', src: MG_EPL + 'pdf/otazky-zadani-1-87.pdf', dir: '⭐ Ke zkoušce' },
             { type: 'pdf',   label: 'Přednáška 1 – Krystaly', src: MG_EPL + 'pdf/P01-krystaly.pdf' },
             { type: 'pdf',   label: 'Přednáška 2a – Vodík, kvantová jáma', src: MG_EPL + 'pdf/P02a-vodik-kvantova-jama.pdf' },
@@ -550,10 +550,10 @@
           code: 'B2M37AMP', title: 'Aplikace mikroprocesorů',
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce (forma, tahák, plán)', src: MG_AMP + '00-prehled-zkouska.md' },
-            { type: 'pdf',  label: '⭐ Příklady a otázky (PDF)', src: MG_AMP + 'pdf/AMP-priklady-a-otazky.pdf' },
-            { type: 'pdf',  label: '⭐ Teorie, 381 kontrolních otázek (PDF)', src: MG_AMP + 'pdf/AMP-teorie-kontrolni-otazky.pdf' },
+            { type: 'pdf',  label: '⭐ Praktické příklady a otázky', src: MG_AMP + 'pdf/AMP-priklady-a-otazky.pdf' },
+            { type: 'pdf',  label: '⭐ Teorie: 381 kontrolních otázek', src: MG_AMP + 'pdf/AMP-teorie-kontrolni-otazky.pdf' },
             { type: 'cards', label: 'Kartičky – teorie (141)', src: 'set=json/magistr-amp.json&subject=AMP' },
-            { type: 'note', label: '⭐ Praktické příklady ze zkoušky – řešení', src: MG_AMP + 'prakticke-priklady.md' },
+            { type: 'note', label: '⭐ Praktické příklady', src: MG_AMP + 'prakticke-priklady.md' },
             { type: 'note', label: 'Cvičné praktické příklady (AI)', src: MG_AMP + 'cvicne-priklady.md' },
             { type: 'note', label: 'Otázky MAM 2025 (registry, paměti, čísla)', src: MG_AMP + 'mam-2025-otazky.md' },
             { type: 'note', label: 'Otázky k zamyšlení ze cvičení (cw, 22)', src: MG_AMP + 'otazky-cviceni-cw.md' },
@@ -580,9 +580,9 @@
             { type: 'note', label: 'Lab 07 – DMA a správa bufferů (ping-pong)',                src: MG_AMP + '07-dma-buffery.md' },
             { type: 'note', label: 'Lab 08 – RTOS, plánování, PendSV a synchronizace',         src: MG_AMP + '08-rtos-planovani.md' },
             { type: 'note', label: 'Lab 09 – FreeRTOS, DSP/FFT, Watchdog a nízká spotřeba',    src: MG_AMP + '09-freertos-dsp-lowpower.md' },
-            { type: 'note', label: 'Semestrální test 2026 – kompletní (Var. B + A)',           src: MG_AMP + 'semestralni-test.md' },
-            { type: 'pdf',  label: 'Otázky podle cvičení Lab 01–09 + test 2026 (PDF)',         src: MG_AMP + 'pdf/amp_cviceni_01_09_otazky.pdf' },
-            { type: 'pdf',  label: 'Semestrální test 2026 – Varianta B + A (PDF)',             src: MG_AMP + 'pdf/amp_test_otazky.pdf' },
+            { type: 'note', label: 'Semestrální test 2026 (varianty B a A)',           src: MG_AMP + 'semestralni-test.md' },
+            { type: 'pdf',  label: 'Otázky podle cvičení Lab 01–09 a test 2026',         src: MG_AMP + 'pdf/amp_cviceni_01_09_otazky.pdf' },
+            { type: 'pdf',  label: 'Semestrální test 2026 (varianty B a A)',             src: MG_AMP + 'pdf/amp_test_otazky.pdf' },
             { type: 'pdf',  label: 'Skripta – Aplikace mikroprocesorů (Vítek 2026)',           src: MG_AMP + 'pdf/amp-skripta-2026.pdf' },
             { type: 'pdf',  label: 'Přednáška 1 – Úvod: od logických obvodů k MCU',            src: MG_AMP + 'pdf/amp-lec01-2026.pdf' },
             { type: 'pdf',  label: 'Přednáška 2 – Čas, hodiny a periferie',                    src: MG_AMP + 'pdf/amp-lec02-2026.pdf' },
@@ -1126,7 +1126,6 @@
 
     if (type === 'pdf') {
       /* PDF: show iframe + new-tab link */
-      const enc = encodePath(src);
       targets.docBody.classList.remove('status');
       targets.docBody.innerHTML =
         `<iframe class="pdf-frame" title="${esc(label)}"></iframe>`;
@@ -1136,7 +1135,9 @@
       (function setSrc() {
         if ((!frame.isConnected || !frame.clientWidth) && tries++ < 40) return setTimeout(setSrc, 50);
         // vlastní prohlížeč (pdf.js) — pamatuje si stránku a zoom po refreshi
-        frame.src = 'pdfviewer.html?file=' + encodeURIComponent(enc);
+        const skok = cekaCast && cekaCast.strana && cekaCast.src === src ? cekaCast.strana : 0;
+        if (skok) cekaCast = null;
+        frame.src = adresaPdf(src, skok);
       })();
       return;
     }
@@ -1285,8 +1286,9 @@
   const SLOZKY = ['⭐ Ke zkoušce', 'Poznámky', 'Otázky a shrnutí', 'Přednášky', 'Cvičení', 'Procvičování', 'Simulace', 'Materiály'];
   const IKONA_SLOZKY = '<svg class="tree-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5a1 1 0 0 1 1-1h3.6l1.5 1.7h5.9a1 1 0 0 1 1 1v7.3a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>';
   const castiSouboru = new Map();   // src → kapitoly (strom), nebo Promise při načítání
-  let cekaCast = null;              // {src, i}: nadpis, na který se má po vykreslení skočit
+  let cekaCast = null;              // {src, i} nebo {src, strana}: nadpis nebo strana PDF, na kterou se má po vykreslení skočit
   let aktivniCast = '';             // id naposledy otevřené kapitoly ve stromu
+  const kapitolyPdf = {};           // kód předmětu → {soubor.pdf: [[strana, název, podkapitoly?]]}
   let castiNacteny = false;         // kapitoly všech poznámek jsou načtené kvůli hledání
 
   /** Určí složku zdroje v menu: ručně pole `dir`, jinak podle typu a popisku.
@@ -1358,6 +1360,21 @@
     return Promise.resolve(castiSouboru.get(src)).then(() => {});
   }
 
+  /** Načte seznamy kapitol PDF (json/kapitoly/<kód>.json) a překreslí strom.
+   *  @returns {Promise<void>} nic; předmět bez seznamu se přeskočí */
+  async function nactiKapitolyPdf() {
+    if (!MAGISTR) return;
+    await Promise.all(SECTIONS.flatMap(s => s.subjects).map(async s => {
+      try {
+        const res = await fetch(`json/kapitoly/${s.code}.json`, { cache: 'no-cache' });
+        if (!res.ok) return;
+        const d = await res.json();
+        kapitolyPdf[s.code] = { ...d.auto, ...d.rucne };
+      } catch (e) { /* bez kapitol jde PDF jen otevřít */ }
+    }));
+    renderSidebar();
+  }
+
   /** Načte kapitoly všech poznámek, aby je našlo hledání (jen magistr, šest souborů najednou).
    *  @returns {Promise<void>} nic; po načtení překreslí strom */
   async function nactiVsechnyCasti() {
@@ -1424,6 +1441,14 @@
    *  @param {{src:string, type:string}} r  zdroj
    *  @returns {Object[]|null} uzly; null = kapitoly ještě nejsou načtené (soubor jde rozbalit) */
   function castiUzly(key, r) {
+    if (r.type === 'pdf') {
+      const seznam = (kapitolyPdf[key.slice(0, key.indexOf('|'))] || {})[r.src.split('/').pop()] || [];
+      let n = 0;
+      const uzelPdf = ([strana, nazev, deti]) => ({
+        id: `${key}#p${n++}`, druh: 'cast', html: esc(nazev), label: nazev, hledej: norm(nazev), r, key, strana, deti: (deti || []).map(uzelPdf),
+      });
+      return seznam.map(uzelPdf);
+    }
     if (r.type !== 'note' && r.type !== 'sum') return [];
     const casti = castiSouboru.get(r.src);
     if (!Array.isArray(casti)) return null;
@@ -1485,7 +1510,7 @@
         btn.className = 'topic-btn cast-btn' + (u.id === aktivniCast ? ' active' : '');
         btn.dataset.id = u.id;
         btn.title = u.label;
-        btn.innerHTML = `<span class="res-label">${u.html}</span>`;
+        btn.innerHTML = `<span class="res-label">${u.html}</span>` + (u.strana ? `<span class="tree-count">${u.strana}</span>` : '');
         btn.addEventListener('click', () => otevriCast(u));
         radek.appendChild(btn);
       }
@@ -1575,12 +1600,20 @@
    *  @param {Object} u  uzel kapitoly (key, r, i)
    *  @returns {Promise<void>} nic */
   async function otevriCast(u) {
-    cekaCast = { src: u.r.src, i: u.i };
+    cekaCast = { src: u.r.src, i: u.i, strana: u.strana };
     aktivniCast = u.id;
     await openKey(u.key, u.r);
     renderSidebar();
     const panel = mcMode ? els.mcGrid.children[activePaneIdx] : null;
     skocNaCast(panel ? panel.querySelector('.mc-pane-body') : els.docBody);
+  }
+
+  /** Adresa prohlížeče PDF.
+   *  @param {string} src  cesta k PDF
+   *  @param {number} [strana]  strana od 1; bez ní se otevře naposledy čtená
+   *  @returns {string} adresa pro iframe */
+  function adresaPdf(src, strana) {
+    return 'pdfviewer.html?file=' + encodeURIComponent(encodePath(src)) + (strana ? '&page=' + strana : '');
   }
 
   /** Posune vykreslený dokument na čekající nadpis. Při změně výšky textu
@@ -1589,6 +1622,14 @@
    *  @returns {void} nic; když dokument ještě není hotový, zavolá ho renderResourceInto */
   function skocNaCast(telo) {
     if (!telo || !cekaCast || telo.dataset.src !== cekaCast.src) return;
+    if (cekaCast.strana) {
+      const ram = telo.querySelector('.pdf-frame');
+      if (!ram || !ram.getAttribute('src')) return;   // stranu si vezme renderResourceInto
+      if (ram.contentWindow.naStranu) ram.contentWindow.naStranu(cekaCast.strana);
+      else ram.src = adresaPdf(cekaCast.src, cekaCast.strana);
+      cekaCast = null;
+      return;
+    }
     const obsah = telo.querySelector('.doc-search + div');
     const nadpis = obsah && [...obsah.children].filter(e => /^H[1-6]$/.test(e.tagName))[cekaCast.i];
     if (!nadpis) return;
@@ -2075,6 +2116,12 @@
     renderSidebar();
   });
   els.topicList.addEventListener('keydown', klavesyStromu);
+  void nactiKapitolyPdf();
+  // Ctrl +/−/0 zoomuje PDF, nad kterým je myš, i když se do něj předtím nekliklo
+  window.addEventListener('keydown', e => {
+    const ram = document.querySelector('.pdf-frame:hover');
+    if (ram && ram.contentWindow.klavesaZoomu) ram.contentWindow.klavesaZoomu(e);
+  });
   document.getElementById('treeCollapseBtn').addEventListener('click', sbalVse);
   document.getElementById('treeRevealBtn').addEventListener('click', () => { if (activeKey) odkryjVeStromu(activeKey); });
 

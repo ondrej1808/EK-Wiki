@@ -65,9 +65,47 @@ eventBus.on('pagesinit', () => {
   viewer.currentScaleValue = (pos && pos.scale) || params.get('zoom') || 'page-width';
   const page = parseInt(params.get('page') || (pos && pos.page) || 1, 10);
   if (page > 1) viewer.currentPageNumber = Math.min(page, viewer.pagesCount);
+  $('pageNum').value = viewer.currentPageNumber;   // u strany 1 událost pagechanging nepřijde
 });
 eventBus.on('pagechanging', e => { $('pageNum').value = e.pageNumber; savePos(); });
 eventBus.on('scalechanging', e => { $('zoomVal').textContent = Math.round(e.scale * 100) + ' %'; savePos(); });
+
+/** Skočí na stranu; volá ji strom kapitol z wiki.
+ *  @param {number} n  strana od 1
+ *  @returns {void} nic; než se PDF načte, stranu si zapamatuje */
+window.naStranu = n => {
+  if (viewer.pagesCount) viewer.currentPageNumber = Math.min(n, viewer.pagesCount);
+  else params.set('page', n);
+};
+
+/** Změní zoom tak, aby místo pod kurzorem zůstalo na místě.
+ *  @param {number} nasobek  kolikrát zvětšit (pod 1 = zmenšit)
+ *  @param {number[]} [stred]  [x, y] v okně; bez něj střed okna
+ *  @returns {void} nic */
+function zoomuj(nasobek, stred) {
+  if (!viewer.pagesCount) return;
+  const r = viewer.container.getBoundingClientRect();
+  viewer.updateScale({ drawingDelay: 300, scaleFactor: nasobek, origin: stred || [r.left + r.width / 2, r.top + r.height / 2] });
+}
+// Ctrl + kolečko (i gesto dvěma prsty na touchpadu); bez preventDefault by zoomoval celou stránku prohlížeč
+window.addEventListener('wheel', e => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  const px = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  zoomuj(Math.exp(-Math.max(-100, Math.min(100, px)) / 500), [e.clientX, e.clientY]);
+}, { passive: false });
+/** Klávesy Ctrl +, Ctrl − a Ctrl 0 (na šířku).
+ *  @param {KeyboardEvent} e  stisk; volá ho i wiki, když má fokus ona
+ *  @returns {void} nic */
+window.klavesaZoomu = e => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') zoomuj(1.1);
+  else if (e.key === '-' || e.code === 'NumpadSubtract') zoomuj(1 / 1.1);
+  else if (e.code === 'Digit0' || e.code === 'Numpad0') viewer.currentScaleValue = 'page-width';
+  else return;
+  e.preventDefault();
+};
+window.addEventListener('keydown', window.klavesaZoomu);
 
 $('prev').onclick = () => viewer.previousPage();
 $('next').onclick = () => viewer.nextPage();

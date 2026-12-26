@@ -1,0 +1,12 @@
+{
+"auto": {
+"01_machinelearning101.pdf": [[1, "Deep Learning Essentials"], [2, "Motivating example: House price prediction"], [7, "Model validation"], [10, "What can go wrong?"], [16, "Do humans overfit?"], [17, "What can go wrong?"], [21, "Is regression model always the best choice?"], [22, "Classification models"], [24, "Competencies gained for the test"]],
+"02_linearclassifier.pdf": [[1, "Deep Learning Essentials"], [2, "Image Classification"], [4, "Linear Classifier"], [8, "Loss Function"], [11, "Training pipeline"], [12, "PyTorch implementation"], [13, "Training pipeline"], [14, "Linear Classifier"], [18, "Why is it hard?"], [23, "Binary Classification"], [31, "Linear Classification"], [33, "Training a Linear Classifier"], [36, "Non-linear Classification"], [41, "Competencies gained for the test"]],
+"03_maximumlikelihoodkldivergence.pdf": [[1, "Deep Learning Essentials"], [2, "Motivating example: Fair coin"], [3, "Maximum Likelihood Estimation"], [8, "Mean and Average"], [12, "KL-divergence"], [15, "Where does loss function come from?"], [21, "Robust regression"], [25, "Where does loss function come from?"], [26, "What causes overfitting?"], [37, "Reducing overfitting"], [43, "Competencies gained for the test"]],
+"04_neuralnetworks.pdf": [[1, "Deep Learning Essentials"], [2, "Computational graph"], [3, "Biological neuron"], [5, "Perceptron"], [8, "Backpropagation"], [9, "Training pipeline (Lecture 02)"], [10, "Backpropagation"], [22, "Backpropagation for vectors"], [24, "Multi-layer perceptron (MLP)"], [30, "Jacobian matrix"], [31, "Chain rule for Jacobians"], [33, "Multi-layer perceptron (MLP)"], [34, "Vector-Jacobian Product"], [40, "Autograd"], [42, "Summary"], [44, "Competencies gained for the test"]],
+"05_cnns.pdf": [[1, "Deep Learning Essentials"], [2, "Multi-layer perceptron (MLP)"], [4, "Hubel and Wiesel"], [7, "Topological mapping"], [9, "Translation equivariance"], [12, "Convolution"], [20, "Output Size"], [26, "Stride"], [33, "Padding"], [40, "Convolution Examples"], [43, "Multi-channel convolution"], [48, "Convolutional Layer"], [50, "Backward Pass"], [56, "Activation Function Layers"], [57, "Max pooling layer"], [58, "Simple CNN"], [59, "Simple CNN with mini-batches"], [60, "Convolutional Neural Networks (CNNs)"], [61, "LeNet [1989-1998]"], [62, "AlexNet [2012]"], [63, "ImageNet challenge"], [64, "Adversarial attacks"], [67, "Competencies gained for the test"]]
+},
+"rucne": {
+
+}
+}

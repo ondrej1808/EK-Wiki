@@ -4,6 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>EK Viki – SZZ</title>
+  <!-- náhled odkazu (Discord, Messenger, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EK Wiki" />
+  <meta property="og:title" content="EK Wiki – příprava na zkoušky" />
+  <meta property="og:description" content="Vypracované otázky, poznámky, přednášky a kartičky. Magistr: IASA, NAIO, ZETA, DPL, EPL, AMP. Bakalář: otázky ke státnicím." />
+  <meta property="og:url" content="https://ondrej1808.github.io/EK-Wiki/wiki.html" />
+  <meta property="og:image" content="https://ondrej1808.github.io/EK-Wiki/assets/nahled.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2563eb" />
 
   <!-- Cross-origin isolation is NOT needed (tikzjax beta24 nemá SharedArrayBuffer).
        Odregistruj případný starý coi-serviceworker, který by COEP politikou
@@ -92,6 +103,7 @@
     .topic-btn:hover{background:#f1f5f9}
     .topic-btn.active{background:#dbeafe;border-color:#93c5fd}
     .cast-btn .res-label{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .cast-btn .res-label{flex:1}
     .cast-btn .katex{font-size:1em}
     .doc-search + div :is(h1,h2,h3){scroll-margin-top:60px}
     .res-tag{font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;
