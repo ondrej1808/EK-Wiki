@@ -1,6 +1,6 @@
 # 14 Translineární princip
 
-*Zdroj:* `TranslinearCircuits_EN.pdf` (s. 1–18), `IAS-P2_CM_FB-TLNB1.pdf` (s. 1–6), `IAS-P2_CM.pdf` (s. 2–4), Toumazou a kol., kap. 2 (B. Gilbert), s. 10–91, vlastní semestrální práce `rms_converter.pdf`.
+*Zdroj:* [`TranslinearCircuits_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1) (s. [1–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=1)), [`IAS-P2_CM_FB-TLNB1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1) (s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=1)), [`IAS-P2_CM.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=2) (s. [2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=2)), Toumazou a kol., kap. 2 (B. Gilbert), s. 10–91, vlastní semestrální práce `rms_converter.pdf`.
 
 ## Proč „translineární“
 

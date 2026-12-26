@@ -1,6 +1,6 @@
 # 22 Modulátory delta a sigma-delta, třída D
 
-*Zdroj:* `Sigma-Delta_1.pdf` (rukopis, 6 s.), `Sigma-Delta_Dolivka.pdf` (7 s.), `Sigma-Delta_SP_Kafka.pdf` (10 s.), `31OTE_-_Sigma_Delta_ADC3u2.pdf` (8 s.), `ADC_DAC_souhrnna2026_v01.pdf` (s. 19–20). Třída D v podkladech není, je označená níže.
+*Zdroj:* [`Sigma-Delta_1.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (rukopis, 6 s.), [`Sigma-Delta_Dolivka.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (7 s.), [`Sigma-Delta_SP_Kafka.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948) (10 s.), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf) (8 s.), [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=19) (s. [19–20](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=19)). Třída D v podkladech není, je označená níže.
 
 Mezi 41 otázkami ke 2. části toto téma **samostatně není** (jen zmínka u převzorkování).
 

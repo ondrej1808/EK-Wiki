@@ -4,7 +4,7 @@
 >
 > Podle poznámky v kapitole 8 bude u zkoušky základní model transimpedančního zesilovače a vztah pro mezní kmitočet. Tady je odvození krok za krokem. Naučte se nakreslit schéma, napsat tři rovnice a dojít k $f_c$.
 
-*Zdroj:* `TIA_ADS_1.0_present_cz.pdf` (s. 3–18), `IAS-P2_TIA_ADS.pdf` (s. 1–8), `Aktivni_prvky_v2.pdf` (s. 3–4), Toumazou a kol., kap. 16 (D. F. Bowers), s. 580–584. Shrnutí ze zkoušky: [kapitola 8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
+*Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=3) (s. [3–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=3)), [`IAS-P2_TIA_ADS.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_TIA_ADS.pdf&page=1) (s. [1–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_TIA_ADS.pdf&page=1)), [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3) (s. [3–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)), Toumazou a kol., kap. 16 (D. F. Bowers), s. 580–584. Shrnutí ze zkoušky: [kapitola 8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
 
 **Názvy:** TIA (transimpedance amplifier), CFA nebo CFOA (current feedback operational amplifier) = zesilovač s proudovou zpětnou vazbou. V tomto předmětu jde o totéž. (Pozor: v optoelektronice „TIA“ znamená převodník I→U s fotodiodou.)
 
@@ -20,10 +20,10 @@
 | $R_T \parallel C_C$ | transimpedance: převede rozdílový proud na napětí |
 | výstupní sledovač | oddělí uzel A od zátěže |
 
-> [!warning] Chyby na snímku 3 (`TIA_ADS_1.0_present_cz.pdf`)
+> [!warning] Chyby na snímku 3 ([`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf))
 > - **T2 a T4 jsou nakreslené jako NPN, správně jsou PNP.** T2 jako NPN by měl bázi spojenou s emitorem, tedy $U_{BE} = 0$, a nevedl by. T4 by měl na −IN kolektor a nebyl by sledovačem.
 > - **Proud $I_{IN-}$ má šipku dovnitř**, vztah $U_o = Z_TI_-$ ale platí pro proud ven z −IN.
-> - Správně je to v `Aktivni_prvky_v2.pdf` (s. 3, obr. 3.5). Snímek 4 sám mluví o T1, T3 jako o zrcadle N a o T2, T4 jako o zrcadle P. Pomůcka: všechny čtyři emitory míří do středu, na +IN a −IN.
+> - Správně je to v [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3) (s. [3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3), obr. 3.5). Snímek 4 sám mluví o T1, T3 jako o zrcadle N a o T2, T4 jako o zrcadle P. Pomůcka: všechny čtyři emitory míří do středu, na +IN a −IN.
 
 Princip: v klidu $I_{C3} = I_{C4}$ a do uzlu A neteče nic. Když z −IN vytéká proud $I_-$, je $I_{C3}-I_{C4} = I_-$, zrcadla tento rozdíl přivedou do uzlu A a výstup roste:
 

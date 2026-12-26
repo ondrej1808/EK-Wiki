@@ -71,7 +71,7 @@ $$
 \beta = \frac{i_C}{i_B} = \frac{i_f}{i_f/\beta_F + i_e} = \frac{\beta_F}{1 + \dfrac{i_e}{i_f/\beta_F}}
 $$
 
-**Odvození z čísel v prezentaci** (BJT6.pdf, s. 9; poslední dva sloupce dopočítány):
+**Odvození z čísel v prezentaci** ([BJT6.pdf, s. 9](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=9); poslední dva sloupce dopočítány):
 
 | $v_{\mathrm{be}}$ | $i_f/\beta_F$ | $i_e$ | $i_e/(i_f/\beta_F)$ | $\beta/\beta_F$ |
 |---|---|---|---|---|
@@ -91,8 +91,8 @@ $$
 
 > **Odpověď:** Při velkém proudu kolektoru (nad zlomovým proudem $I_{KF}$) nastává **vysoká injekce** – v bázi je tolik injektovaných nosičů jako příměsí. Kolektorový proud pak roste s napětím $v_{\mathrm{BE}}$ pomaleji: v grafu (obrázek níže) se směrnice $\ln i_C$ zlomí z **1 na $\frac12$**, kdežto bázový proud roste dál se směrnicí 1. Přímky $\ln i_C$ a $\ln i_B$ se sbližují, a protože jejich vzdálenost je $\ln\beta$, **zesílení $\beta = i_C/i_B$ klesá**.
 
-![Závislost logaritmu bázového a kolektorového proudu na v_BE/v_T (BJT6.pdf, s. 10)](magistr/B2M31IASA/img/bjt_lnIB_lnIC.png)
-*Závislost logaritmu bázového a kolektorového proudu na $v_{\mathrm{BE}}/v_T$ (BJT6.pdf, s. 10)*
+![Závislost logaritmu bázového a kolektorového proudu na v_BE/v_T ([BJT6.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=10))](magistr/B2M31IASA/img/bjt_lnIB_lnIC.png)
+*Závislost logaritmu bázového a kolektorového proudu na $v_{\mathrm{BE}}/v_T$ ([BJT6.pdf, s. 10](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=10))*
 
 Graf ukazuje logaritmus bázového a kolektorového proudu v závislosti na $v_{\mathrm{BE}}/v_T$. Exponenciála $e^{v_{\mathrm{BE}}/(n v_T)}$ je v něm přímka se směrnicí $1/n$ ($n$ = emisní koeficient složky proudu, která právě převládá), a svislá vzdálenost přímek $i_C$ a $i_B$ odpovídá $\ln\beta$.
 
@@ -120,8 +120,8 @@ Dokud je elektronů v bázi málo, každý přírůstek napětí jde celý na el
 >
 > - **velké $i_C$** (nad $I_{KF}$) – zesílení **klesá** se směrnicí $-\frac{n_K}{1-n_K} \approx \boldsymbol{-1}$; vysoká injekce (2.4).
 
-![Závislost logaritmu proudového zesílení na logaritmu kolektorového proudu (BJT6.pdf, s. 11)](magistr/B2M31IASA/img/bjt_ln_beta.png)
-*Závislost logaritmu proudového zesílení na logaritmu kolektorového proudu (BJT6.pdf, s. 11)*
+![Závislost logaritmu proudového zesílení na logaritmu kolektorového proudu ([BJT6.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=11))](magistr/B2M31IASA/img/bjt_ln_beta.png)
+*Závislost logaritmu proudového zesílení na logaritmu kolektorového proudu ([BJT6.pdf, s. 11](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=11))*
 
 ## ⭐ <u>Výstupní charakteristiky tranzistoru</u>, Earlyho napětí, detail počátku (kde charakteristiky začínají?)
 

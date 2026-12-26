@@ -1,6 +1,6 @@
 # 10 Operační zesilovač: reálné parametry a typy
 
-*Zdroj:* `IAS-P1-OA_1b.pdf` (s. 1–8), `Obvody_OZ_CZ_new.pdf` (s. 3–6).
+*Zdroj:* [`IAS-P1-OA_1b.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=1) (s. [1–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=1)), [`Obvody_OZ_CZ_new.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=3) (s. [3–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=3)).
 
 ## Ideální a skutečný OZ
 
@@ -76,7 +76,7 @@ $$
 
 **Příklad:** $R_1 = 25$ kΩ, $R_G = 505$ Ω, $R_3 = R_5$ → $A = 100$.
 
-Integrované verze v proudovém módu (např. AD8237) převádějí vstupní i zpětnovazební rozdíl na proudy a porovnávají je. CMRR pak **nezávisí na souběhu odporů**, ale na výstupních impedancích proudových zdrojů (`IAS-P1-OA_1b.pdf`, s. 7; Toumazou, kap. 16, s. 588–592).
+Integrované verze v proudovém módu (např. AD8237) převádějí vstupní i zpětnovazební rozdíl na proudy a porovnávají je. CMRR pak **nezávisí na souběhu odporů**, ale na výstupních impedancích proudových zdrojů ([`IAS-P1-OA_1b.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=7), s. [7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=7); Toumazou, kap. 16, s. 588–592).
 
 ## Potlačení nesymetrie a šumu 1/f
 

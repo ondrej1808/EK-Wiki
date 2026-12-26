@@ -1,6 +1,6 @@
 # 16 Přidružená (adjungovaná) transformace
 
-*Zdroj:* `Pridruzena_Transformace.pdf` (22 snímků), `IAS-P2_CM.pdf` (s. 1).
+*Zdroj:* [`Pridruzena_Transformace.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf) (22 snímků), [`IAS-P2_CM.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1) (s. [1](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1)).
 
 ## K čemu slouží
 

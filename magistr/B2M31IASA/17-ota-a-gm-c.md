@@ -1,6 +1,6 @@
 # 17 OTA a filtry gm-C
 
-*Zdroj:* `IAS-OTA.pdf` (s. 1–6), `OTA_CCII.pdf` (s. 3–25), Toumazou a kol., kap. 5 (Dupuie, Ismail), s. 181–205.
+*Zdroj:* [`IAS-OTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1) (s. [1–6](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)), [`OTA_CCII.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=3) (s. [3–25](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=3)), Toumazou a kol., kap. 5 (Dupuie, Ismail), s. 181–205.
 
 ## Model
 

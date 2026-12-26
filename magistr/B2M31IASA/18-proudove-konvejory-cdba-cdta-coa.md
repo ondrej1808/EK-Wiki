@@ -1,6 +1,6 @@
 # 18 Proudové konvejory, CDBA, CDTA, COA, FVF
 
-*Zdroj:* `CM_FB-CCII.pdf` (s. 1–5), `OTA_CCII.pdf` (s. 26–42), `Aktivni_prvky_v2.pdf` (s. 1–8), `Nove_obvodove_prvky-ER04.pdf`, `LV-LP_CMOS_CDBA.pdf`, `Low_Voltage_Current_Differencing_Transconductance_Amplifier.pdf`, `The_Flipped_Voltage_Follower.pdf` (s. 1–3).
+*Zdroj:* [`CM_FB-CCII.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1) (s. [1–5](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1)), [`OTA_CCII.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=26) (s. [26–42](https://moodle.fel.cvut.cz/pluginfile.php/584319/mod_resource/content/2/Prednasky/4._tyden/OTA_CCII.pdf#page=26)), [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1) (s. [1–8](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=1)), `Nove_obvodove_prvky-ER04.pdf`, `LV-LP_CMOS_CDBA.pdf`, `Low_Voltage_Current_Differencing_Transconductance_Amplifier.pdf`, `The_Flipped_Voltage_Follower.pdf` (s. 1–3).
 
 ## Proudový konvejor
 

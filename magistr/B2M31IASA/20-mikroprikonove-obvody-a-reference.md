@@ -1,6 +1,6 @@
 # 20 Mikropříkonové obvody, slabá inverze, napěťové reference
 
-*Zdroj:* `Micropower_circuits_lecture_1.2.pdf` (O. Šubrt, 36 s.; verze 1.1 má stejné stránkování), `Weak-inversion_in_analog_design.pdf` (EM Marin, 28 s.), `MOSoperation.pdf` (6 s.), `NavrhOTA.pdf`, `IAS-P1-OA_1b.pdf` (s. 8). PTAT zrcadlo a beta multiplier: Toumazou kap. 2 a obecné znalosti.
+*Zdroj:* [`Micropower_circuits_lecture_1.2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf) (O. Šubrt, 36 s.; verze 1.1 má stejné stránkování), [`Weak-inversion_in_analog_design.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf) (EM Marin, 28 s.), [`MOSoperation.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf) (6 s.), [`NavrhOTA.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/NavrhOTA.pdf), [`IAS-P1-OA_1b.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8) (s. [8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8)). PTAT zrcadlo a beta multiplier: Toumazou kap. 2 a obecné znalosti.
 
 **Značení (podle přednášky):** $U_{T0}$ prahové napětí, $U_T = kT/q$ = 25,9 mV teplotní napětí, $n = 1+C_d/C_{ox}$ (1,2–1,6) strmostní činitel, $\beta = \mu C_{ox}W/L$ (proudový činitel tranzistoru, ne zesílení BJT).
 
@@ -93,7 +93,7 @@ Převodní charakteristika páru:
 
 Podrobný rozbor, příklad a postup návrhu: [otázka 23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
 
-**Zásady mikropříkonového návrhu:** málo proudových větví, velké odpory nahradit tranzistory nebo SC, spínat bloky jen na dobu měření, třída AB na výstupu, adaptivní předpětí kvůli malému $SR$. Mikropříkonové OZ mají příkon 10 µW až jednotky mW a $f_T$ 0,2–10 kHz (`IAS-P1-OA_1b.pdf`, s. 8).
+**Zásady mikropříkonového návrhu:** málo proudových větví, velké odpory nahradit tranzistory nebo SC, spínat bloky jen na dobu měření, třída AB na výstupu, adaptivní předpětí kvůli malému $SR$. Mikropříkonové OZ mají příkon 10 µW až jednotky mW a $f_T$ 0,2–10 kHz ([`IAS-P1-OA_1b.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8), s. [8](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=8)).
 
 ## Referenční zdroj band-gap
 

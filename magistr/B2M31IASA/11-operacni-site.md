@@ -1,6 +1,6 @@
 # 11 Operační sítě: základní zapojení a chyby
 
-*Zdroj:* `IAS_operacni_site_prezentace_CZ.pdf` (s. 1–31), `IAS-operacni_site.pdf` (s. 1–23, tj. knižní s. 23–47), `Obvody_OZ_CZ_new.pdf` (s. 8–23).
+*Zdroj:* [`IAS_operacni_site_prezentace_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=1) (s. [1–31](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=1)), [`IAS-operacni_site.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=1) (s. [1–23](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=1), tj. knižní s. 23–47), [`Obvody_OZ_CZ_new.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=8) (s. [8–23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=8)).
 
 ## Ideální prvek: nulor
 

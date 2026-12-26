@@ -83,4 +83,4 @@ $$
 \Phi(s) = \frac{3\omega_0^2}{s^2 + 3\omega_0 s + 3\omega_0^2}
 $$
 
-Besselova aproximace se volí proto, že má **maximálně plochou skupinovou dobu zpoždění** (téměř konstantní zpoždění, malé zkreslení tvaru impulzu). Zpoždění na nízkých kmitočtech je $1/\omega_0$. Stejná funkce je i u BJT, tam ve vztahu pro proud (BJT6.pdf).
+Besselova aproximace se volí proto, že má **maximálně plochou skupinovou dobu zpoždění** (téměř konstantní zpoždění, malé zkreslení tvaru impulzu). Zpoždění na nízkých kmitočtech je $1/\omega_0$. Stejná funkce je i u BJT, tam ve vztahu pro proud ([BJT6.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf)).

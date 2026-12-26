@@ -1,6 +1,6 @@
 # 21 Nábojové pumpy
 
-*Zdroj:* `Charge_pumps.PDF` (Pylarinos, 7 s.), `CPpresent_short.pdf` (ASICentrum, 7 s.). Číselné příklady a účinnost jsou doplněné.
+*Zdroj:* [`Charge_pumps.PDF`](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF) (Pylarinos, 7 s.), [`CPpresent_short.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf) (ASICentrum, 7 s.). Číselné příklady a účinnost jsou doplněné.
 
 Zkouškové odpovědi: [otázky 32–34](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
 

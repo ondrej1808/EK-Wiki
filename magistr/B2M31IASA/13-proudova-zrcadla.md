@@ -1,6 +1,6 @@
 # 13 Proudová zrcadla
 
-*Zdroj:* `Current_Mirrors_EN.pdf` (26 snímků), `IAS-P2_CM_FB-PZ1.pdf` (s. 1–4). Widlarův zdroj a MOS kaskoda jsou doplněné mimo podklady.
+*Zdroj:* [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf) (26 snímků), [`IAS-P2_CM_FB-PZ1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) (s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1)). Widlarův zdroj a MOS kaskoda jsou doplněné mimo podklady.
 
 ## Základní bipolární zrcadlo
 

@@ -43,7 +43,7 @@ $$
 
 Modelujeme diodu pomocí přímého a zpětného proudu. Přímý proud $i_{1F}$ se skládá ze Shockleyova proudu a z **generačně-rekombinačního** proudu. Zpětný proud $i_{1R}$ je daný vztahy **lavinové ionizace** (průraz).
 
-Pro představu (složité vztahy se podle osnovy znát nemusí, Diode6.pdf, s. 13–14):
+Pro představu (složité vztahy se podle osnovy znát nemusí, [Diode6.pdf, s. 13–14](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=13)):
 
 $$
 i_{1F} = k_i\, i_1' + k_g\, i_r, \qquad

@@ -1,6 +1,6 @@
 # 23 Obvody se spínanými kapacitory (SC) a LTC1060
 
-*Zdroj:* `scsi.pdf` (J. Hospodka, 61 s.), `s-z.pdf` (35 s.), `SC-prehled.pdf` (skripta s. 82–96), `IAS_Transf_p-z.pdf`, `CZS_bilinear.pdf`, `IAS_disAn_1.pdf`; laboratoř: `SC_mereni_s.pptx` (18 snímků), `ltc_23.pdf` (s. 1–2), model `LTC1060_HALF.sub`.
+*Zdroj:* [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf) (J. Hospodka, 61 s.), [`s-z.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf) (35 s.), [`SC-prehled.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf) (skripta s. 82–96), [`IAS_Transf_p-z.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_Transf_p-z.pdf), [`CZS_bilinear.pdf`](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404993), [`IAS_disAn_1.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf); laboratoř: [`SC_mereni_s.pptx`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404960) (18 snímků), `ltc_23.pdf` (s. 1–2), model `LTC1060_HALF.sub`.
 
 Zkouškové odpovědi: [otázky 26–28](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
 
@@ -104,7 +104,7 @@ $$
 
 ## SC bikvad
 
-Univerzální strukturou je bikvad **Fleischer–Laker** (`s-z.pdf`, s. 26–28). Dvě integrační smyčky: jeden integrátor **neinvertující se zpožděním**, druhý **invertující bez zpoždění** (celkové zpoždění smyčky jeden takt → LDI, žádná přídavná fáze). S poměry kapacit $K_1$, $K_2$ a tlumicí kapacitou s poměrem $K_3$ platí pro $\omega_0T\ll1$:
+Univerzální strukturou je bikvad **Fleischer–Laker** ([`s-z.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=26), s. [26–28](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=26)). Dvě integrační smyčky: jeden integrátor **neinvertující se zpožděním**, druhý **invertující bez zpoždění** (celkové zpoždění smyčky jeden takt → LDI, žádná přídavná fáze). S poměry kapacit $K_1$, $K_2$ a tlumicí kapacitou s poměrem $K_3$ platí pro $\omega_0T\ll1$:
 
 $$
 \omega_0\approx f_s\sqrt{K_1K_2},\qquad Q\approx\frac{\sqrt{K_1K_2}}{K_3}

@@ -1,6 +1,6 @@
 # 25 Layout a párování prvků
 
-*Zdroj:* `Layout02.pdf` (F. Maloberti, 38 s.), `Current_Mirrors_EN.pdf` (s. 4–10, 18–22), `Weak-inversion_in_analog_design.pdf` (s. 17, 22–26). Zkoušková odpověď: [otázka 9](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27a-otazky-2-cast-zkousky.md).
+*Zdroj:* [`Layout02.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006) (F. Maloberti, 38 s.), [`Current_Mirrors_EN.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=4) (s. [4–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=4), [18–22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=18)), [`Weak-inversion_in_analog_design.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=17) (s. [17](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=17), [22–26](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=22)). Zkoušková odpověď: [otázka 9](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27a-otazky-2-cast-zkousky.md).
 
 Analogové obvody stojí na **poměrech** (zrcadla, SC, R–2R, translineární smyčky). Absolutní hodnoty se mění o ±20 %, poměry lze dodržet na 0,1–1 %.
 

@@ -1,6 +1,6 @@
 # 12 Přesnost analogového zpracování a proudový mód
 
-*Zdroj:* `IAS_uvod_analog_CZ.pdf` (s. 1–20), `IAS-P1_uvod.pdf` (s. 1–7), `IAS-P2_CM.pdf` (s. 1–4).
+*Zdroj:* [`IAS_uvod_analog_CZ.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=1) (s. [1–20](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=1)), [`IAS-P1_uvod.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=1) (s. [1–7](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1_uvod.pdf&page=1)), [`IAS-P2_CM.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1) (s. [1–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM.pdf&page=1)).
 
 ## Přesnost a rozlišení
 

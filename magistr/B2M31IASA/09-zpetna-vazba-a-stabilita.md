@@ -1,6 +1,6 @@
 # 9 Zpětná vazba a stabilita
 
-*Zdroj:* `Zpetna_vazba_intro_CZ_new.pdf` (s. 4–26). Fázová bezpečnost je doplněná mimo podklady (označeno).
+*Zdroj:* [`Zpetna_vazba_intro_CZ_new.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4) (s. [4–26](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)). Fázová bezpečnost je doplněná mimo podklady (označeno).
 
 ## Základní vztah
 

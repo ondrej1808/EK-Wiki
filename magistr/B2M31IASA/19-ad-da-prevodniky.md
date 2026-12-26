@@ -1,6 +1,6 @@
 # 19 Převodníky D/A a A/D
 
-*Zdroj:* `ADC_DAC_souhrnna2026_v01.pdf` (37 snímků), `IAS_DACz2017.pdf` (14 snímků), `IAS-SIcells.pdf` (s. 17–25), `ADCvPNGv5_school.pdf` (43 s.), `ADCextraction_present_cz_rev2.pdf` (24 s.), `31OTE_-_Sigma_Delta_ADC3u2.pdf` (s. 2, SNR a ENOB). Odvození SNR a jitter jsou doplněné (označeno). Zkouškové odpovědi: [otázky 35–41](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
+*Zdroj:* [`ADC_DAC_souhrnna2026_v01.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf) (37 snímků), [`IAS_DACz2017.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945) (14 snímků), [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17) (s. [17–25](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17)), [`ADCvPNGv5_school.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf) (43 s.), [`ADCextraction_present_cz_rev2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf) (24 s.), [`31OTE_-_Sigma_Delta_ADC3u2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) (s. [2](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), SNR a ENOB). Odvození SNR a jitter jsou doplněné (označeno). Zkouškové odpovědi: [otázky 35–41](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md).
 
 ## Kvantování a dynamické parametry
 
@@ -213,7 +213,7 @@ V každém stupni: je-li $U_x\ge U_{ref}/2$, bit $b = 1$, jinak 0; zbytek $\boxe
 - Zesílení ×2 musí být přesné na zbývající počet bitů.
 - **Redundance (1,5 b, RSD):** dva prahy $\pm U_{ref}/4$, tedy tři číslice $D\in\{-1,0,1\}$, zbytek $U_{x+1} = 2U_x-D\,U_{ref}$. Chybu komparátoru do $\pm U_{ref}/4$ opraví číslicová logika. Příklad $U_{in} = 0{,}29\,U_{ref}$: zbytky −0,42; 0,16; 0,32; −0,36; 0,28; −0,44; 0,12.
 
-**Příklad cyklického převodníku v SI technice** (`IAS-SIcells.pdf`, s. 24): $i_{in}$ = 100 µA, $i_{ref}$ = 127,66 µA → kód 11001000 (200 z 256), zpětně $\frac{200}{256}127{,}66 = 99{,}7$ µA ✓.
+**Příklad cyklického převodníku v SI technice** ([`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=24), s. [24](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=24)): $i_{in}$ = 100 µA, $i_{ref}$ = 127,66 µA → kód 11001000 (200 z 256), zpětně $\frac{200}{256}127{,}66 = 99{,}7$ µA ✓.
 
 > [!important] Rychlá volba
 >

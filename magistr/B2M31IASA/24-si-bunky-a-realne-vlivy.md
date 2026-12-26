@@ -1,6 +1,6 @@
 # 24 Obvody se spínanými proudy (SI) a reálné vlivy SC a SI
 
-*Zdroj:* `IAS-SIcells.pdf` (O. Šubrt, 30 s.; novější verze `ADS-SInew1.pdf` se stejným pořadím stran), `scsi.pdf` s. 33–48. Zkouškové odpovědi: [otázky 29–31 a 39](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Kvantitativní vztahy pro injekci náboje a kT/C jsou doplněné mimo podklady (označeno).
+*Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf) (O. Šubrt, 30 s.; novější verze [`ADS-SInew1.pdf`](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404974) se stejným pořadím stran), [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33) s. [33–48](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33). Zkouškové odpovědi: [otázky 29–31 a 39](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Kvantitativní vztahy pro injekci náboje a kT/C jsou doplněné mimo podklady (označeno).
 
 ## Princip SI
 
