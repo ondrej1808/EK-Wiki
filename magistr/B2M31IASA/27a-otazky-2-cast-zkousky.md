@@ -141,11 +141,11 @@ Metoda 1 dá po odečtení $U_{DS}/2$ asi 0,47 V, metoda 2 dá 0,45 V a metoda 3
 >
 > **Nakresli řetězec:** měnič (senzor) → analogové předzpracování (zesílení, antialiasingový filtr, vzorkování) → **A/D** → digitální zpracování → **D/A** → analogové dokončení (rekonstrukční filtr, výkon) → měnič (aktuátor); ke všem částem napájecí zdroje.
 >
+> ![](magistr/B2M31IASA/img/inf_system.svg)
+>
 > **Omezení analogem:** chyba vzniklá před A/D se už digitálně neopraví. Šum, offset, zkreslení a nesouběh omezí skutečný počet bitů (12 bitů = 72 dB, 1 LSB je $1/2^{12}$ = 0,025 % rozsahu), pásmo a doba ustálení rychlost, jitter a aliasing vzorkování, nízké napájení dynamiku. Výkonnost určuje nejhorší analogový blok, většinou A/D převodník.
 
 **📝 Vysvětlení**
-
-![Blokové schéma informatického systému](magistr/B2M31IASA/img/inf_system.svg)
 
 1. **Měnič na vstupu** (mikrofon, senzor): neelektrická veličina → elektrický signál.
 2. **Analogové předzpracování:** zesílení na rozsah převodníku, antialiasingový filtr, vzorkování a **A/D převod**.
@@ -182,6 +182,10 @@ Celkové rozlišení a rychlost proto určuje nejhorší analogový blok, větš
 >
 > **Nakresli:** zdroj $I_g$ s $Y_g$ → dvojbran ($Z_{inK}$, řízený zdroj $P_{IK}I_1$, $Z_{outK}$) → zátěž $Z_L$. V celé soustavě: převodníky U→I → jádro v proudovém módu → převodník I→U.
 >
+> ![Linearizovaný dvojbran mezi zdrojem a zátěží](magistr/B2M31IASA/img/cm_dvojbran.svg)
+>
+> ![Celá soustava s převodníky na vstupu a výstupu](magistr/B2M31IASA/img/cm_smiseny.svg)
+>
 > $P_I = \frac{I_L}{I_g} = \beta_K\cdot\frac{1}{1+Y_gZ_{inK}}\cdot\frac{1}{1+Y_{outK}Z_L}$, ideálně $Z_{inK} = 0$, $Z_{outK} = \infty$ → $P_I = \beta_K$.
 >
 > **Výhodnější může být:** šířka pásma, rychlost přeběhu, minimální napájení a příkon, dynamický rozsah při nízkém napájení, linearita velkého signálu, složitost a plocha, slučitelnost s CMOS.
@@ -189,8 +193,6 @@ Celkové rozlišení a rychlost proto určuje nejhorší analogový blok, větš
 **📝 Vysvětlení**
 
 **Linearizovaný dvojbran:**
-
-![](magistr/B2M31IASA/img/cm_dvojbran.svg)
 
 $Z_{inK}$ je vstupní impedance, $Z_{outK}$ výstupní impedance, $P_{IK}$ proudový přenos nakrátko: $P_{IK} = \left.\dfrac{I_2}{I_1}\right|_{U_2=0} = \beta_K$.
 
@@ -202,9 +204,7 @@ $$
 
 Ideál: $Z_{inK} = 0$, $Z_{outK} = \infty$, pak $P_I = \beta_K$ a nezáleží na zdroji ani zátěži.
 
-**Celá soustava (smíšený mód):**
-
-![](magistr/B2M31IASA/img/cm_smiseny.svg)
+### Celá soustava (smíšený mód) a výhody
 
 Okolí pracuje většinou s napětím. Proto jsou na vstupu převodníky U→I, uvnitř jádro v čistě proudovém módu a na výstupu převodník I→U. Příklad: transimpedanční zesilovač (vstup i výstup napěťový, uvnitř proudový).
 
@@ -328,6 +328,8 @@ Znaménka závisí na zvolených směrech. Pravidla jsou ze snímků, vysvětlen
 > - **napěťový:** $U_{in}$ na vstup +, dělič $R_F$ (z výstupu na −) a $R_G$ (z − na zem),
 > - **proudový:** proudový OZ (COA), $I_{in}$ do jeho vstupu, $R_F$ ze vstupu na svorku −, $R_G$ z ní na zem, svorka + zkratovaná na zem, zkratem teče $I_o$.
 >
+> ![](magistr/B2M31IASA/img/adj_neinv.svg)
+>
 > $$
 > A_u = \frac{U_o}{U_{in}} = 1+\frac{R_F}{R_G},\qquad A_i = \frac{I_o}{I_{in}} = 1+\frac{R_F}{R_G}
 > $$
@@ -335,8 +337,6 @@ Znaménka závisí na zvolených směrech. Pravidla jsou ze snímků, vysvětlen
 > Zesílení je stejné. Napěťový má velký vstupní a malý výstupní odpor, proudový naopak.
 
 **📝 Vysvětlení**
-
-![](magistr/B2M31IASA/img/adj_neinv.svg)
 
 **Napěťový režim (vlevo).** Ideální OZ: $U_- = U_{in}$, do vstupu neteče proud, takže $U_{in} = U_o\dfrac{R_G}{R_G+R_F}$ a
 
@@ -447,6 +447,12 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 >
 > **Nakresli:** T1 (M1) jako dioda se vstupem $I_1$, společná báze (hradlo) s T2 (M2), emitory (sourcy) na zem. **Layout:** dva stejné tranzistory vedle sebe, stejná orientace, společný pás báze (hradla) a emitoru (sourcu), spoj C1–B (D1–G), na krajích dummy.
 >
+> | Bipolární | Unipolární |
+> |---|---|
+> | ![Základní bipolární zrcadlo se dvěma tranzistory NPN](magistr/B2M31IASA/img/cm_zakladni.svg) | ![Základní unipolární zrcadlo se dvěma tranzistory NMOS](magistr/B2M31IASA/img/cm_mos.svg) |
+>
+> ![Layout MOS zrcadel s dummy tranzistory a legendou vrstev](magistr/B2M31IASA/img/cm_layout.svg)
+>
 > - Bipolární: $\frac{I_2}{I_1} = \frac{A_2}{A_1}\cdot\frac{1}{1+(1+A_2/A_1)/\beta}$. Unipolární: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$, bez chyby od β.
 > - **Násobný výstup:** další tranzistory na stejnou bázi (hradlo), kolektory oddělené; bipolárně $\frac{I_i}{I_0} = \frac{1}{1+(n+1)/\beta}$.
 > - **Racionální poměr** $p/q$: $q$ stejných jednotkových tranzistorů paralelně na vstupu, $p$ na výstupu (např. 3:2). $L$ se nemění.
@@ -455,7 +461,6 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 
 | Bipolární | Unipolární |
 |---|---|
-| ![Základní bipolární zrcadlo se dvěma tranzistory NPN](magistr/B2M31IASA/img/cm_zakladni.svg) | ![Základní unipolární zrcadlo se dvěma tranzistory NMOS](magistr/B2M31IASA/img/cm_mos.svg) |
 | $\dfrac{I_2}{I_1} = \dfrac{A_2}{A_1}\cdot\dfrac{1}{1+(1+A_2/A_1)/\beta}$ | $\dfrac{I_2}{I_1} = \dfrac{(W/L)_2}{(W/L)_1}$ |
 | stejná plocha: $\dfrac{1}{1+2/\beta}$ | hradlem neteče proud, chyba od β není |
 | $R_{in} = U_T/I_1$, $R_{out} = r_{CE}$ | $R_{in} = 1/g_m$ (asi 10× větší), $R_{out} = r_{ds}$ |
@@ -470,11 +475,7 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 
 ### Layout zrcadel
 
-**MOS** (vrstvy pojmenované jako v gpdk180):
-
-![Layout zrcadel NMOS a PMOS s dummy tranzistory a legendou vrstev](magistr/B2M31IASA/img/cm_layout.svg)
-
-Kanál je tam, kde Poly kříží Oxide: $L$ = šířka Poly, $W$ = výška Oxide. Spoj $D_1$–G je diodové zapojení T1.
+**MOS** (obrázek je v rychlé odpovědi, vrstvy jsou pojmenované jako v gpdk180): kanál je tam, kde Poly kříží Oxide: $L$ = šířka Poly, $W$ = výška Oxide. Spoj $D_1$–G je diodové zapojení T1.
 
 **Bipolární** (obecný náčrtek, ne gpdk180):
 
@@ -498,6 +499,10 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 > - **Wilson:** T2 jako dioda, T1 s ní tvoří zrcadlo, v sérii s T2 je T3; báze T3 je na kolektoru T1 (vstup $I_1$), kolektor T3 = $I_2$.
 > - **Kaskoda:** dvě zrcadla nad sebou, T1 a T3 jako diody, výstup z kolektoru T4.
 >
+> | <span style="display:inline-block;width:110px"></span> | Wilson | Kaskoda |
+> |---|---|---|
+> | ![Wilson](magistr/B2M34NAIO/img/wilson.svg) | ![Wilsonovo zrcadlo se třemi tranzistory, T2 zapojený jako dioda](magistr/B2M31IASA/img/cm_wilson.svg) | ![Kaskodové zrcadlo se čtyřmi tranzistory, T1 a T3 jako diody](magistr/B2M31IASA/img/cm_kaskoda.svg) |
+>
 > **Zlepšení proti základnímu zrcadlu:**
 > - **Wilson:** chyba od β z $2/\beta$ na asi $2/\beta^2$, $R_{out}\approx\frac\beta2r_{CE}$, menší vliv Earlyho jevu.
 > - **Kaskoda:** jen výstupní odpor ($\frac\beta2r_{CE}$, u MOS $g_mr_{ds}^2$) a Earlyho jev; chyba od β je naopak asi $4/\beta$.
@@ -506,9 +511,8 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 
 **📝 Vysvětlení**
 
-| <span style="display:inline-block;width:110px"></span> | Wilson | Kaskoda |
+| | Wilson | Kaskoda |
 |---|---|---|
-| schéma ![Wilson](magistr/B2M34NAIO/img/wilson.svg) | Zapojení: ![Wilsonovo zrcadlo se třemi tranzistory, T2 zapojený jako dioda](magistr/B2M31IASA/img/cm_wilson.svg) | Zapojení: ![Kaskodové zrcadlo se čtyřmi tranzistory, T1 a T3 jako diody](magistr/B2M31IASA/img/cm_kaskoda.svg) |
 | přenos | $M = \dfrac{I_2}{I_1} = 1-\dfrac{2}{\beta^2+2\beta+2}$ | $M = \dfrac{1}{1+\frac4\beta+\frac2{\beta^2}}$ |
 | chyba od β (základní $2/\beta$) | asi $2/\beta^2$; pro β = 50 klesne z 3,85 % na 0,077 % | asi $4/\beta$, **nezlepší se**; u MOS odpadá |
 | $R_{out}$ (základní $r_{CE}$) | $\frac\beta2r_{CE}$ | $\frac\beta2r_{CE}$; u MOS $g_{m4}r_{ds4}r_{ds2}$ |
@@ -532,6 +536,8 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 > - **Ideální OZ:** $A\to\infty$, $R_{in}\to\infty$, $R_{out} = 0$, nekonečné pásmo, bez offsetu a šumu → $u_d = 0$, $i_{in} = 0$.
 > - **Nulorová dvojice** je model ideálního OZ: **nulátor** na vstupu ($u = 0$ i $i = 0$), **norátor** na výstupu ($u$, $i$ libovolné).
 > - **Nakresli:** invertující OZ, vstup + na zemi. Integrátor: $R$ na vstupu, $C$ ve zpětné vazbě, $G_I = -\frac{1}{pRC}$. Derivátor: $C$ na vstupu, $R$ ve zpětné vazbě, $G_I = -pRC$.
+>
+> ![](magistr/B2M31IASA/img/op_int_der.svg)
 
 **📝 Vysvětlení**
 
@@ -543,9 +549,7 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 |---|---|
 | Zapojení: ![Nulátor, norátor a model ideálního operačního zesilovače z nich složený](magistr/B2M31IASA/img/nulor.svg) | Přesně popisuje ideální OZ. **Nulátor** na vstupu: $u_1 = 0$ a zároveň $i_1 = 0$ (dvě rovnice, „přeurčený“ prvek). **Norátor** na výstupu: $u_2$ i $i_2$ libovolné (žádná rovnice, „nedourčený“), určí je okolní obvod. Vždy ve dvojici, aby počet rovnic souhlasil s počtem neznámých. |
 
-| Základní zapojení | Vlastnosti |
-|---|---|
-| Zapojení: ![Základní integrátor a derivátor s invertujícím operačním zesilovačem](magistr/B2M31IASA/img/op_int_der.svg) | Obecně $G_I(p) = -\dfrac{Z_2(p)}{Z_1(p)}$ (virtuální zem, stejný proud oběma impedancemi). Vstupní impedance je $R$ u integrátoru a $1/(pC)$ u derivátoru. **Potíže:** integrátor integruje offset → saturace (reset nebo odpor paralelně k $C$); derivátor zesiluje šum a kmitá (malý odpor v sérii s $C$). |
+**Základní zapojení:** Obecně $G_I(p) = -\dfrac{Z_2(p)}{Z_1(p)}$ (virtuální zem, stejný proud oběma impedancemi). Vstupní impedance je $R$ u integrátoru a $1/(pC)$ u derivátoru. **Potíže:** integrátor integruje offset → saturace (reset nebo odpor paralelně k $C$); derivátor zesiluje šum a kmitá (malý odpor v sérii s $C$).
 
 | | Integrátor | Derivátor |
 |---|---|---|
@@ -609,6 +613,8 @@ $$
 > - **Aditivní** chyby nezávisí na signálu (offset, vstupní proudy, šum), omezují dynamiku zdola. **Multiplikativní** závisí na signálu (konečné $A$, $Z_{in}$, $Z_{out}$, nepřesné odpory): $E\approx-\frac{1}{\beta A}$. Obě mají statickou a dynamickou složku.
 > - **Vyvážení. Nakresli:** invertující zesilovač $R_1$, $R_2$ a mezi vstupem + a zemí odpor $R_3 = R_1\parallel R_2$.
 > - **Proč:** oba vstupy vidí stejný odpor, vstupní proudy vytvoří stejné úbytky a jejich vliv se odečte. Místo $I_bR_2$ zbude jen $I_{os}R_2$ a zesílený offset $U_{os}\left(1+\frac{R_2}{R_1}\right)$.
+>
+> ![](magistr/B2M31IASA/img/op_vyvazeni.svg)
 
 **📝 Vysvětlení**
 
@@ -620,8 +626,6 @@ $$
 Obě mají **statickou** složku (stejnosměrnou) a **dynamickou** (závislou na kmitočtu, čase). Multiplikativní pro $f\ll f_c$: amplitudová $E_A\approx-\frac12(f/f_c)^2$, fázová $\varphi\approx-f/f_c$. V časové oblasti: doba ustálení, rychlost přeběhu.
 
 **Odporové vyvážení invertujícího zesilovače:**
-
-![](magistr/B2M31IASA/img/op_vyvazeni.svg)
 
 Vstupní proudy bipolárního OZ tečou odpory a tvoří chybové napětí. Superpozicí při $U_{in} = 0$:
 
@@ -741,13 +745,13 @@ CCII+ a sledovač napětí = transimpedanční zesilovač (AD844).
 >
 > **Nakresli:** vstupní tranzistory T1, T2 se zdroji $I_B$ → komplementární sledovač T3, T4 (spojené emitory = −IN) → zrcadla PNP a NPN → uzel A s $R_T\parallel C_C$ → výstupní sledovač.
 >
+> ![](magistr/B2M31IASA/img/cfa_struktura.svg)
+>
 > **Zesílení (neinvertující):** $\dfrac{U_o}{U_{in}} = \dfrac{G}{1+\frac{R_2+GR_x}{Z_T}}\to G = 1+\dfrac{R_2}{R_1}$, $\qquad f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}$
 
 **📝 Vysvětlení**
 
 **Koncepce:** zesilovač s **proudovou zpětnou vazbou**. Mezi vstupy je napěťový sledovač: +IN má velkou, −IN malou impedanci. Chybovou veličinou je **proud** $I_-$ tekoucí svorkou −IN. Zrcadla ho zkopírují do vysokoimpedančního uzlu A a na $Z_T$ z něj vznikne výstupní napětí.
-
-![](magistr/B2M31IASA/img/cfa_struktura.svg)
 
 **T1, T2:** vstupní tranzistory s proudy $I_B$, posouvají napětí o $\pm U_{BE}$. **T3, T4:** komplementární emitorový sledovač, spojené emitory = −IN. **Zrcadla PNP a NPN** přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu A s transimpedancí $R_T\parallel C_C$, za ním je výstupní **sledovač**.
 
@@ -810,6 +814,10 @@ $$
 > - **Kmitočtový model. Nakresli:** sledovač ×1, za ním $R_x$ a svorka −IN; řízený zdroj $I_-$ do $R_T\parallel C_C$; výstupní sledovač $A_b$. $U_o = A_b\frac{R_T}{1+j\omega R_TC_C}I_-$.
 > - **Časový model:** proudový integrátor, $\frac{du_A}{dt} = \frac{I_-}{C_C}$, $u_o = A_bu_A$.
 > - **Rychlost přeběhu:** proud $I_-$ nabíjející $C_C$ není omezen klidovým proudem, roste s velikostí skoku. U běžného OZ je pevně $SR = I_0/C_C$.
+>
+> | Kmitočtový model | Časový model |
+> |---|---|
+> | ![Kmitočtový model transimpedančního zesilovače se sledovačem, odporem Rx a transimpedancí](magistr/B2M31IASA/img/cfa_model.svg) | ![Časový model transimpedančního zesilovače jako proudový integrátor](magistr/B2M31IASA/img/cfa_casovy.svg) |
 
 **📝 Vysvětlení**
 
@@ -821,13 +829,9 @@ $$
 
 **ITIA není totéž co ideální OZ:** má jeden vstup nízkoimpedanční a mezi vstupy sledovač napětí. Ideální OZ má oba vstupy vysokoimpedanční. Ideální zisk sítě ale vyjde stejný, protože zpětná vazba vynuluje $I_-$.
 
-| Kmitočtový model | Vlastnosti |
-|---|---|
-| Zapojení: ![Kmitočtový model transimpedančního zesilovače se sledovačem, odporem Rx a transimpedancí](magistr/B2M31IASA/img/cfa_model.svg) | $U_o = A_b\dfrac{R_T}{1+j\omega R_TC_C}\,I_-$. Zahrnuje $R_x$ (= $R_{INV}$), zesílení 1. řádu ($R_T\parallel C_C$) a zisk výstupního sledovače $A_b$. Popisuje pásmo při malých i velkých ziscích, neřeší offset, drift, limitaci a rychlost přeběhu. |
+**Kmitočtový model:** $U_o = A_b\dfrac{R_T}{1+j\omega R_TC_C}\,I_-$. Zahrnuje $R_x$ (= $R_{INV}$), zesílení 1. řádu ($R_T\parallel C_C$) a zisk výstupního sledovače $A_b$. Popisuje pásmo při malých i velkých ziscích, neřeší offset, drift, limitaci a rychlost přeběhu.
 
-| Časový model | Proudový integrátor |
-|---|---|
-| Zapojení: ![Časový model transimpedančního zesilovače jako proudový integrátor](magistr/B2M31IASA/img/cfa_casovy.svg) | $\dfrac{du_A}{dt} = \dfrac{I_-(t)}{C_C}$, $\quad u_o = A_b\,u_A$ |
+**Časový model (proudový integrátor):** $\dfrac{du_A}{dt} = \dfrac{I_-(t)}{C_C}$, $\quad u_o = A_b\,u_A$
 
 **Proč je rychlost přeběhu vysoká:** proud, který nabíjí $C_C$, **není omezený klidovým proudem** rozdílového stupně. Při skoku dodá T3 nebo T4 (třída AB) proud úměrný odchylce:
 
@@ -845,19 +849,19 @@ Odezva je exponenciála bez přeběhu, v modelu $SR\to\infty$. Ve skutečnosti j
 
 > **⚡ Rychlá odpověď**
 >
-> $I_o = g_m(U_+-U_-)$: zdroj proudu řízený napětím.
+> **OTA** = *Operational Transconductance Amplifier*, operační transkonduktanční zesilovač: $I_o = g_m(U_+-U_-)$, zdroj proudu řízený napětím. Transkonduktance $g_m$ (strmost) = změna výstupního proudu na změnu vstupního napětí; běžný OZ má na výstupu napětí.
 >
 > - **Vlastnosti:** velká vstupní i výstupní impedance, $g_m$ laditelné klidovým proudem, práce bez zpětné vazby, velké pásmo, malé napájení; lineární jen pro malý vstup.
 > - **Nakresli model:** zdroj $g_mU_d$, paralelně $r_o$ a $C_o$. **Obvod:** rozdílový pár M1, M2 se zdrojem $I_0$ a zrcadlo M3, M4, výstup $I_o = I_1-I_2$.
 > - **Linearizace:** degenerační odpory ($g_m' = \frac{g_m}{1+g_mR}$), křížově vázané páry (zruší se 3. harmonická), adaptivní napájení (klidový proud roste s $U_{in}^2$).
+>
+> | Symbol a malosignálový model | Jednoduché obvodové řešení |
+> |---|---|
+> | ![Symbol OTA a jeho malosignálový model se zdrojem proudu, r a C](magistr/B2M31IASA/img/ota_model.svg) | ![Obvod OTA: rozdílový pár M1, M2, zrcadlo M3, M4 a zdroj proudu](magistr/B2M31IASA/img/ota_obvod.svg) |
 
 **📝 Vysvětlení**
 
 **Vlastnosti:** $\boxed{I_o = g_m(U_+-U_-)}$, zdroj proudu řízený napětím; velká vstupní i **výstupní** impedance; $g_m$ **se ladí klidovým proudem**; $A_0 = g_mr_o$ = $10^2$–$10^4$; pracuje většinou **bez zpětné vazby**, proto má velké pásmo (omezuje ho hlavně kapacita na výstupu); vhodný pro malé napětí a příkon. Hlavní slabina: linearita jen pro malý vstup.
-
-| Symbol a malosignálový model | Jednoduché obvodové řešení |
-|---|---|
-| Zapojení: ![Symbol OTA a jeho malosignálový model se zdrojem proudu, r a C](magistr/B2M31IASA/img/ota_model.svg) | Zapojení: ![Obvod OTA: rozdílový pár M1, M2, zrcadlo M3, M4 a zdroj proudu](magistr/B2M31IASA/img/ota_obvod.svg) |
 
 Pár M1, M2 převede napětí na rozdíl proudů, zrcadlo M3, M4 ho odečte na výstupu: $I_o = I_1-I_2$.
 
@@ -890,11 +894,11 @@ Pár M1, M2 převede napětí na rozdíl proudů, zrcadlo M3, M4 ho odečte na v
 > - **sumátor:** spojené výstupy dvou OTA, zátěž je třetí OTA s výstupem na vstupu −, $U_o = \frac{g_{m1}U_1+g_{m2}U_2}{g_m}$,
 > - **integrátor:** $C$ na výstupu, $U_o/U_{in} = \frac{g_m}{pC}$.
 >
+> ![](magistr/B2M31IASA/img/ota_bloky.svg)
+>
 > **+** ladění proudem, bez zpětné vazby → velké pásmo, bez odporů, malý příkon. **−** malý lineární rozsah, $g_m$ závisí na teplotě a technologii, zisk závisí na zátěži, ztrátový integrátor kvůli $r_o$.
 
 **📝 Vysvětlení**
-
-![](magistr/B2M31IASA/img/ota_bloky.svg)
 
 **Odvození:** a) $I_o = g_mU_{in}$ teče do $R$ → $\frac{U_o}{U_{in}} = g_mR$. b) $U_R = RI_{in}$, $I_o = g_mU_R$ → $\frac{I_o}{I_{in}} = g_mR$. c) $g_{m1}U_1+g_{m2}U_2 = g_mU_o$ → $U_o = \frac{g_{m1}U_1+g_{m2}U_2}{g_m}$. d) $g_mU_{in} = pCU_o$ → $\frac{U_o}{U_{in}} = \frac{g_m}{pC}$.
 

@@ -93,6 +93,8 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 >
 > **Nakresli:** 1. stupeň = pár M1, M2 se zrcadlem M3, M4 a zdrojem $I_0$ (Mb1); 2. stupeň = M5 se společným sourcem a zátěží Mb2; $C_c$ mezi výstupem a hradlem M5, na výstupu $C_L$.
 >
+> ![](magistr/B2M31IASA/img/oz_miller.svg)
+>
 > - **BW:** $GBW = \frac{g_{m1}}{2\pi C_c}$ (pár, $C_c$); druhý pól $\frac{g_{m5}}{2\pi C_L}$ musí být výš.
 > - **$A_0$:** $\frac{g_{m1}}{g_{ds2}+g_{ds4}}\cdot\frac{g_{m5}}{g_{ds5}+g_{dsb2}}$ ($g_m$ a délky kanálů).
 > - **SR:** $\frac{I_0}{C_c}$. **Šum:** velké $g_{m1}$, malé $g_{m3}$, velká plocha pro 1/f.
@@ -100,9 +102,9 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 
 **📝 Vysvětlení**
 
-| Schéma | Popis |
-|---|---|
-| Zapojení: ![Dvoustupňový operační zesilovač s Millerovou kompenzací a zdroji klidových proudů](magistr/B2M31IASA/img/oz_miller.svg) | **1. stupeň** = OTA (pár M1, M2 a zrcadlo M3, M4), **2. stupeň** = M5 se společným sourcem a aktivní zátěží Mb2. $C_c$ je **Millerova kompenzace** mezi výstupem a vstupem 2. stupně. Zrcadlo Mb, Mb1, Mb2 nastavuje klidové proudy z $I_{bias}$. **Režimy:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum); M3, M4 a Mb silná inverze (přesné zrcadlo, malý šum, malá parazitní kapacita). **Kompenzace:** $C_c$ sníží první pól, druhý posune výš („pole splitting“) a vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi; odstraní ji odpor $1/g_{m5}$ v sérii s $C_c$. Stabilita: $f_2\ge$ asi 2 až 3 $GBW$. |
+**1. stupeň** = OTA (pár M1, M2 a zrcadlo M3, M4), **2. stupeň** = M5 se společným sourcem a aktivní zátěží Mb2. $C_c$ je **Millerova kompenzace** mezi výstupem a vstupem 2. stupně. Zrcadlo Mb, Mb1, Mb2 nastavuje klidové proudy z $I_{bias}$. **Režimy:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum); M3, M4 a Mb silná inverze (přesné zrcadlo, malý šum, malá parazitní kapacita). **Kompenzace:** $C_c$ sníží první pól, druhý posune výš („pole splitting“) a vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi; odstraní ji odpor $1/g_{m5}$ v sérii s $C_c$. Stabilita: $f_2\ge$ asi 2 až 3 $GBW$.
+
+### Parametry a rozhodující prvky
 
 | Parametr | Vztah | Rozhodující prvky |
 |---|---|---|
@@ -128,13 +130,13 @@ Poměr $g_m/I_D$ je největší ve slabé inverzi ($1/nU_T\approx30$ V⁻¹) a v
 >
 > **Nakresli:** zdroj $U_{EB}$ a zdroj $\Delta U_{EB}$ násobený $K$ → součet → $U_{REF} = U_{EB}+K\,\Delta U_{EB}$.
 >
+> ![](magistr/B2M31IASA/img/bandgap_blok.svg)
+>
 > - $U_{EB} = U_T\ln\frac{I_C}{I_S}\approx0{,}65$ V, s teplotou **klesá** asi −2 mV/K (CTAT).
 > - $\Delta U_{EB} = \frac{kT}{q}\ln\frac{J_1}{J_2}$, s teplotou **roste** (PTAT); pro $J_1/J_2 = 10$ asi +0,2 mV/K.
 > - **Kompenzace:** $\frac{dU_{EB}}{dT}+K\frac kq\ln\frac{J_1}{J_2} = 0$ → $K\approx10$, $U_{REF}\approx1{,}25$ V, blízko napětí zakázaného pásu $U_{G0}$ = 1,205 V. Zbude mírné parabolické zakřivení.
 
 **📝 Vysvětlení**
-
-![](magistr/B2M31IASA/img/bandgap_blok.svg)
 
 **Princip:** sečtou se dvě napětí s **opačnou teplotní závislostí** tak, aby se závislosti vyrušily.
 
@@ -182,6 +184,8 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 >
 > **Nakresli:** z výstupu OZ dvě větve: $R_1$–T1 a $R_3$–$R_2$–T2 (větší plocha). T1, T2 jsou PNP s bází a kolektorem na zemi. Vstup + na emitor T1, vstup − mezi $R_3$ a $R_2$.
 >
+> ![](magistr/B2M31IASA/img/bandgap_cmos.svg)
+>
 > $$
 > U_{REF} = U_{EB1}+\frac{R_3}{R_2}\Delta U_{EB}\approx1{,}25\ \text V,\qquad \Delta U_{EB} = U_T\ln\left(\frac{R_3}{R_1}\cdot\frac{A_2}{A_1}\right)
 > $$
@@ -190,9 +194,7 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 
 **📝 Vysvětlení**
 
-| CMOS realizace | Funkce |
-|---|---|
-| Zapojení: ![Zapojení band-gap reference s operačním zesilovačem a dvěma tranzistory PNP](magistr/B2M31IASA/img/bandgap_cmos.svg) | OZ se zápornou zpětnou vazbou udržuje oba vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát), T2 má větší plochu. Vstupy OZ: $U_{EB1} = I_{C2}R_2+U_{EB2}$. Na $R_2$ je tedy $\Delta U_{EB} = U_{EB1}-U_{EB2}$ a proud $I_{C2} = \Delta U_{EB}/R_2$ (PTAT). Tentýž proud teče přes $R_3$, výstup je $U_{REF} = U_{EB1}+I_{C2}R_3$: |
+**Funkce:** OZ se zápornou zpětnou vazbou udržuje oba vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát), T2 má větší plochu. Vstupy OZ: $U_{EB1} = I_{C2}R_2+U_{EB2}$. Na $R_2$ je tedy $\Delta U_{EB} = U_{EB1}-U_{EB2}$ a proud $I_{C2} = \Delta U_{EB}/R_2$ (PTAT). Tentýž proud teče přes $R_3$, výstup je $U_{REF} = U_{EB1}+I_{C2}R_3$:
 
 $$
 \boxed{U_{REF} = U_{EB1}+\frac{R_3}{R_2}\,\Delta U_{EB}},\qquad \Delta U_{EB} = U_T\ln\left(\frac{I_{C1}}{I_{C2}}\cdot\frac{A_2}{A_1}\right),\qquad \frac{I_{C1}}{I_{C2}} = \frac{R_3}{R_1}
@@ -268,6 +270,8 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 >
 > **Nakresli:** spínač φ₁ od $U_1$, kondenzátor $C$ na zem, spínač φ₂ k $U_2$; pod tím nepřekrývající se hodiny.
 >
+> ![](magistr/B2M31IASA/img/sc_odpor.svg)
+>
 > **Odvození:** za periodu se přenese $\Delta Q = C(U_1-U_2)$, $\bar I = \Delta Q/T_c$, proto $R_{ekv} = \dfrac{T_c}{C} = \dfrac{1}{f_cC}$ (1 pF, 100 kHz → 10 MΩ).
 >
 > - **Podmínky:** nepřekrývající se hodiny, $f_c\gg f_{sig}$, úplné nabití (5–10 $R_{on}C$), malé svody.
@@ -276,8 +280,6 @@ Zesílení $K = R_3/R_2$ je **poměr odporů**. **Příklad:** $R_1 = R_3$, $A_2
 **📝 Vysvětlení**
 
 **Princip:** kondenzátor přepínaný mezi dvěma uzly přenáší za každou periodu stejnou dávku náboje. Střední proud je pak úměrný napětí jako u odporu. Místo velkého odporu stačí malá kapacita a spínače MOS.
-
-![](magistr/B2M31IASA/img/sc_odpor.svg)
 
 **Odvození:**
 
@@ -296,14 +298,12 @@ $$
 - hodiny se **nesmějí překrývat** (nikdy nesepnou oba spínače),
 - $f_c\gg f_{sig}$ (náhrada odporem platí jen přibližně, pro pomalé signály),
 - úplné nabití: doba sepnutí aspoň 5–10 $R_{on}C$,
-- $U_1$, $U_2$ se během fáze skoro nemění, zdroje mají malou impedanci,
-- zanedbatelné svody (omezují nejnižší $f_c$) a dostatečné $R_{off}$.
+- $U_1$, $U_2$ se během fáze skoro nemění, zdroje mají malou impedanci, zanedbatelné svody (omezují nejnižší $f_c$) a dostatečné $R_{off}$.
 
 **Významné vlastnosti SC obvodů:**
 
 - časová konstanta $\tau = R_{ekv}C_2 = \dfrac{C_2}{C_1}\cdot\dfrac{1}{f_c}$ závisí na **poměru kapacit** (přesnost asi 0,2 %) a na hodinách,
-- **ladění změnou $f_c$**,
-- celé v CMOS, malá plocha, malý příkon, žádné přesné odpory,
+- **ladění změnou $f_c$**, celé v CMOS, malá plocha, malý příkon, žádné přesné odpory,
 - nevýhody: aliasing (nutné vstupní a výstupní filtry), průnik hodin a injekce náboje, šum $kT/C$, vliv parazitních kapacit, nároky na ustálení OZ, omezený kmitočet.
 
 *Zdroj:* [`scsi.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2) s. [2–10](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2), [`SC-prehled.pdf`](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1) s. [1–4](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1). Kapitola: [23](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md).
@@ -316,6 +316,8 @@ $$
 >
 > **Nakresli:** $U_{in}$ – spínač φ₁ – uzel s $C_1$ na zem – spínač φ₂ – vstup − OZ; $C_2$ ve zpětné vazbě, vstup + na zemi.
 >
+> ![](magistr/B2M31IASA/img/sc_int_citlivy.svg)
+>
 > **Proč více přenosů:** perioda má dvě fáze a vstup i výstup lze vzorkovat v kterékoli z nich → čtyři přenosy $K^{ee}$, $K^{eo}$, $K^{oe}$, $K^{oo}$ (e = φ₁, o = φ₂):
 >
 > $$
@@ -326,9 +328,7 @@ $$
 
 **📝 Vysvětlení**
 
-| Základní SC integrátor | Funkce |
-|---|---|
-| Zapojení: ![Základní SC integrátor: spínač φ₁, kondenzátor C1, spínač φ₂, OZ a C2](magistr/B2M31IASA/img/sc_int_citlivy.svg) | φ₁: $C_1$ se nabije na $U_{in}$. φ₂: náboj přejde do virtuální země, tedy do $C_2$: $C_2\left(U_o[n]-U_o[n-1]\right) = -C_1U_{in}[n-1]$. Zapojení je citlivé na parazitní kapacitu uzlu s $C_1$, ta se k $C_1$ přičítá. |
+**Funkce:** φ₁: $C_1$ se nabije na $U_{in}$. φ₂: náboj přejde do virtuální země, tedy do $C_2$: $C_2\left(U_o[n]-U_o[n-1]\right) = -C_1U_{in}[n-1]$. Zapojení je citlivé na parazitní kapacitu uzlu s $C_1$, ta se k $C_1$ přičítá.
 
 **Proč více přenosových funkcí:** perioda má dvě fáze a každou lze brát jako samostatný vzorkovaný signál: **sudé** (S, *even* e, zde φ₁) a **liché** vzorky (L, *odd* o, zde φ₂). Vstup i výstup lze sledovat v kterékoli fázi, a tak existují **čtyři přenosy** $K^{ee}$, $K^{eo}$, $K^{oe}$, $K^{oo}$.
 
@@ -360,14 +360,14 @@ Je-li na vstupu vzorkovač s pamětí (hodnota se nemění celou periodu), přen
 >
 > **Nakresli:** M1 s $C_{gs}$, zdroj $J$ do drainu, spínač φ₁ na vstupu a mezi drainem a hradlem, spínač φ₂ na výstupu. **Časový diagram:** φ₁ a φ₂ protifázové, $u_{GS}$ se ustálí ve φ₁ a ve φ₂ drží, $i_o$ teče ve φ₂.
 >
+> ![](magistr/B2M31IASA/img/si_bunka_cas.svg)
+>
 > - **φ₁ (zápis):** M1 je dioda, vede $J+i_{in}$, na $C_{gs}$ se uloží $u_{GS}$.
 > - **φ₂ (čtení):** hradlo odpojené, M1 dál vede $J+i_{in}$, takže $i_o = -i_{in}$, $H(z) = -z^{-1/2}$.
 >
 > **Motivace:** SC potřebují lineární kondenzátory a OZ, které běžná digitální CMOS nemá. SI stačí tranzistory, malé napájení a plocha. Cena: menší přesnost a větší šum.
 
 **📝 Vysvětlení**
-
-![Paměťová buňka a časový diagram](magistr/B2M31IASA/img/si_bunka_cas.svg)
 
 **Princip:** proud se zapamatuje jako napětí na kapacitě $C_{gs}$ hradla. Nevadí, že kapacita je nelineární, protože tentýž tranzistor napětí zpět převede na proud.
 
@@ -435,6 +435,8 @@ Schéma buňky: [otázka 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2
 >
 > **Nakresli:** mezi $U_{DD}$ a zemí v sérii P (jemná paměť) a N (hrubá paměť), každý s kapacitou u hradla; společný uzel A se vstupem (φ₁) a výstupem (φ₂); zesilovač GGA z uzlu A na hradlo N ($\varphi_{1a}$).
 >
+> ![](magistr/B2M31IASA/img/s3i.svg)
+>
 > 1. **$\varphi_{1a}$:** N uloží $i_{in}$, P je zdroj klidového proudu.
 > 2. **$\varphi_{1b}$:** N po vypnutí drží $i_{in}+i_{err}$, P (dioda) uloží rozdíl $i_{err}$.
 > 3. **φ₂:** $i_{out} = (i_{in}+i_{err})-i_{err} = i_{in}$.
@@ -442,8 +444,6 @@ Schéma buňky: [otázka 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2
 > **Kompenzuje:** injekci náboje, konečný vstupní odpor (GGA drží uzel A na stálém napětí, tím i vliv $g_{ds}$ a $C_{dg}$), zčásti neúplné ustálení; verze s kaskodami i výstupní odpor.
 
 **📝 Vysvětlení**
-
-![](magistr/B2M31IASA/img/s3i.svg)
 
 **Prvky:** N = **hrubá paměť** (coarse, NMOS), P = **jemná paměť** (fine, PMOS), dvě paměťové kapacity C, zesilovač **GGA** (zesilovač se společným hradlem) mezi uzlem A a hradlem N. Zápisová fáze φ₁ se dělí na $\varphi_{1a}$ a $\varphi_{1b}$.
 
@@ -474,6 +474,8 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 >
 > **Nakresli zdvojovač:** φ₁ nabije $C_1$ mezi $U_{in}$ a zemí, φ₂ připojí spodek $C_1$ na $U_{in}$ a vršek na $C_L$:
 >
+> ![](magistr/B2M31IASA/img/np_zdvojovac.svg)
+>
 > $$
 > U_o = 2U_{in}-\frac{I_o}{fC_1},\qquad R_o = \frac{1}{fC_1}
 > $$
@@ -485,8 +487,6 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 **Princip:** měnič napětí jen z kondenzátorů a spínačů (bez cívky). V první fázi se kondenzátor nabije ze zdroje. Ve druhé se jeho spodní elektroda zvedne o rozkmit hodin; protože se napětí na kondenzátoru nemůže změnit skokem, horní elektroda vystoupí nad napájení a předá náboj dál. Spínače (diody, MOS) dovolí tok náboje jen jedním směrem.
 
 **Vybrané zapojení: zdvojovač napětí**
-
-![](magistr/B2M31IASA/img/np_zdvojovac.svg)
 
 1. φ₁: $C_1$ se nabije na $U_{in}$.
 2. φ₂: spodní elektroda se připojí na $U_{in}$, horní má $2U_{in}$ a nabíjí $C_L$.
@@ -519,6 +519,10 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 >
 > **Nakresli:** řetězec diod $D_1$–$D_{N+1}$ od $U_{in}$ k $U_o$, z každého vnitřního uzlu kondenzátor $C$ střídavě na φ₁ a φ₂ (protifáze), na výstupu $C_{out}$. **S tranzistory:** místo diod NMOS s hradlem spojeným s drainem.
 >
+> ![S diodami](magistr/B2M31IASA/img/np_dickson.svg)
+>
+> ![S tranzistory](magistr/B2M31IASA/img/np_dickson_mos.svg)
+>
 > $$
 > U_o = U_{in}-U_D+N(\Delta U-U_D),\qquad \Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)}
 > $$
@@ -527,11 +531,9 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 
 **📝 Vysvětlení**
 
-![](magistr/B2M31IASA/img/np_dickson.svg)
-
-![](magistr/B2M31IASA/img/np_dickson_mos.svg)
-
 **Činnost:** φ₁ a φ₂ jsou protifázové. Při φ₁ = 1 se uzly s lichým číslem zvednou o $\Delta U$ a předají náboj doprava; při φ₂ = 1 sudé uzly. Zpětnému toku brání dioda. Kondenzátory jsou zapojené **paralelně k hodinám** (každý přímo na sběrnici), proto na rozdíl od Cockcroftova–Waltonova násobiče nevadí parazitní kapacity a počet stupňů může být velký.
+
+### Výstupní napětí a porovnání diod s tranzistory
 
 Přírůstek napětí v uzlu (parazitní kapacita $C_s$, odběr $I_o$) a výstupní napětí:
 
@@ -639,12 +641,14 @@ Proto je kapacitní SAR dnes nejběžnější úsporný převodník pro 8–14 b
 > - **Proudový mód:** $U_{ref}$ na začátek žebříku, proud se v každém uzlu půlí, přepínače ho vedou do virtuální země OZ nebo do země: $I_o = \frac{U_{ref}}{R}\cdot\frac{D}{2^n}$, $U_o = -R_FI_o$. Proudy se při přepínání nemění → rychlý.
 > - **Napěťový mód:** vstup a výstup prohozené, přepínače připojují $2R$ na $U_{ref}$ nebo zem, výstup je uzel u MSB (sledovač): $U_o = U_{ref}\frac{D}{2^n}$, $R_{out} = R$.
 > - **W–2W:** $R$ → tranzistor $2W/L$, $2R$ → tranzistor $W/L$, proudy $I_{ref}$, $I_{ref}/2$, $I_{ref}/4$, …
+>
+> ![R–2R v proudovém módu](magistr/B2M31IASA/img/dac_r2r.svg)
+>
+> ![R–2R v napěťovém módu](magistr/B2M31IASA/img/dac_r2r_u.svg)
 
 **📝 Vysvětlení**
 
 **Proudový mód:**
-
-![](magistr/B2M31IASA/img/dac_r2r.svg)
 
 Vidět z kteréhokoli uzlu dál je vždy odpor $2R$, paralelně s příčným $2R$, proud se tedy v každém uzlu **dělí na polovinu**. Přepínače vedou proud větve buď do virtuální země, nebo do země, proto se proudy při přepínání nemění:
 
@@ -654,9 +658,7 @@ $$
 
 ### Napěťový mód R–2R a žebřík W–2W
 
-| Schéma | Prohozený vstup a výstup |
-|---|---|
-| Zapojení: ![R–2R v napěťovém módu, větve 2R přepínané mezi referencí a zemí, na výstupu sledovač](magistr/B2M31IASA/img/dac_r2r_u.svg) | Přepínače připojují větve $2R$ na $U_{ref}$ nebo na zem. Podle Théveninovy věty každý uzel napětí od nižších bitů půlí: $\boxed{U_o = U_{ref}\dfrac{D}{2^n}}$, $R_{out} = R$ (nezávisí na kódu) |
+**Napěťový mód:** Přepínače připojují větve $2R$ na $U_{ref}$ nebo na zem. Podle Théveninovy věty každý uzel napětí od nižších bitů půlí: $\boxed{U_o = U_{ref}\dfrac{D}{2^n}}$, $R_{out} = R$ (nezávisí na kódu)
 
 | | Proudový mód | Napěťový mód |
 |---|---|---|
@@ -686,13 +688,13 @@ Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výs
 >
 > **Nakresli:** kondenzátory $C_U, 2C_U,\ldots,2^{n-1}C_U$ a zakončovací $C_U$ se společnou horní elektrodou (výstup a spínač reset na zem); spodní elektrody přepínané na $U_{ref}$ nebo zem.
 >
+> ![](magistr/B2M31IASA/img/dac_sc.svg)
+>
 > **Princip:** po resetu horní uzel plave a jeho náboj se zachová. Připojením spodních elektrod na $U_{ref}$ se náboj přerozdělí (kapacitní dělič): $U_o = U_{ref}\dfrac{D}{2^n}$.
 >
 > **Skutečné vlastnosti:** přesnost podle souběhu kapacit (asi 0,1 %, 10 bitů), plocha roste s $2^n$, parazitní kapacita horního uzlu = chyba zisku, injekce náboje = offset, šum $kT/C$, svod, nutný oddělovací stupeň. Výhoda: téměř nulový statický příkon, funguje i jako vzorkovač.
 
 **📝 Vysvětlení**
-
-![](magistr/B2M31IASA/img/dac_sc.svg)
 
 **Zapojení:** binárně vážené kondenzátory $C_U, 2C_U,\ldots,2^{n-1}C_U$ a jeden zakončovací $C_U$. Horní elektrody jsou společné (výstup), spodní se přepínají na $U_{ref}$ nebo zem. Celkem $C_{tot} = 2^nC_U$.
 
@@ -704,6 +706,8 @@ Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výs
 $$
 \sum_{b_i=1}C_i(U_o-U_{ref})+\sum_{\text{ostatní}}C_iU_o = 0\ \Rightarrow\ \boxed{U_o = U_{ref}\frac{\sum b_i2^iC_U}{2^nC_U} = U_{ref}\frac{D}{2^n}}
 $$
+
+### Použití v SAR a skutečné vlastnosti
 
 **Použití v SAR:** pole nejdřív navzorkuje $U_{in}$, pak se zkouší bity a komparátor sleduje jen znaménko zbytku na horním uzlu. Příklad ($U_{in} = 0{,}29\,U_{ref}$): zbytky 0,21; −0,04; 0,085; 0,0225; −0,009; 0,007; −0,001 → kód **0100101** (0,289).
 
@@ -770,10 +774,14 @@ $$
 > - **porovnání:** fáze 4, znaménko $2i-I_{ref}$ určí bit,
 > - **odečtení:** spojení proudů v uzlu, spínač $I_{ref}$ řídí bit,
 > - **paměť:** PN1 drží $2i$ do dalšího cyklu.
+>
+> ![Schéma a časový diagram cyklického převodníku SI](magistr/B2M31IASA/img/si_adc.svg)
 
 **📝 Vysvětlení**
 
-**Algoritmus** (1 bit na cyklus, od MSB):
+**Proč funguje:** násobení dvěma posune binární číslo o jedno místo doleva, porovnání zjistí bit, který „přetekl“.
+
+### Algoritmus (1 bit na cyklus, od MSB)
 
 ![Vývojový diagram](magistr/B2M31IASA/img/alg_2x.svg)
 
@@ -783,11 +791,7 @@ $$
 \boxed{i_{k+1} = 2i_k-b_kI_{ref}}
 $$
 
-**Proč funguje:** násobení dvěma posune binární číslo o jedno místo doleva, porovnání zjistí bit, který „přetekl“.
-
 ### Realizace technikou spínaných proudů
-
-![Schéma a časový diagram cyklického převodníku SI](magistr/B2M31IASA/img/si_adc.svg)
 
 | Operace | Realizace |
 |---|---|
@@ -859,12 +863,14 @@ $$
 >
 > - **Servosmyčka. Nakresli kruh:** integrátor → ADC → číslicový komparátor s kódem $C_{REG}$ → 1bitový DAC → integrátor; na vstupu ADC voltmetr. Vstup se ustálí **kolem kódové hrany** a voltmetr ji změří. Přesná, statické chyby, pomalá pro mnoho bitů; laboratoř a simulace.
 > - **Histogram. Nakresli řetězec:** generátor (sinus, trojúhelník) → filtr → ADC → histogram → výpočet. Širší kód zachytí víc vzorků: $DNL(c) = \frac{h(c)}{h_{ref}(c)}-1$, $INL(c) = \sum_{k<c}DNL(k)$. Rychlý, i dynamické chyby, ale velký soubor dat, čistý signál a neodhalí nemonotónnost; výrobní testování.
+>
+> ![Servosmyčka](magistr/B2M31IASA/img/adc_servo.svg)
+>
+> ![Histogramová metoda](magistr/B2M31IASA/img/adc_histogram.svg)
 
 **📝 Vysvětlení**
 
 **Servosmyčka (uzavřená smyčka, IEEE 1241)**
-
-![](magistr/B2M31IASA/img/adc_servo.svg)
 
 1. Do registru se zapíše hledaný kód $C_{REG}$.
 2. Číslicový komparátor porovná výstup převodníku: pro $C_{ADC}\ge C_{REG}$ je výsledek 0 a integrátor klesá, jinak 1 a integrátor roste.
@@ -874,8 +880,6 @@ $$
 **Vylepšená verze:** diskrétní integrátor s proměnným krokem a řídicí logikou, počáteční hodnota z kalibračního DAC, detekce chybějících kódů. Krok se s každou iterací zmenšuje, rozlišení po $N$ krocích je $\varepsilon^{N-1}$ LSB. Pro 1 mLSB stačí asi 18 kroků ($\varepsilon = 2/3$) místo 1000.
 
 ### Histogramová metoda (otevřená smyčka)
-
-![](magistr/B2M31IASA/img/adc_histogram.svg)
 
 1. Generátor (a filtr) dodá čistý signál známého průběhu, který mírně přesahuje rozsah.
 2. Zaznamená se velký počet vzorků a spočítá četnost $h(c)$ každého kódu.
