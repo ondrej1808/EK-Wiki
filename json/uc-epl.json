@@ -1,0 +1,2319 @@
+{
+ "predmet": "EPL",
+ "davky": [
+  {
+   "nazev": "Roviny a Millerovy indexy (1–4)",
+   "karty": [
+    {
+     "id": "miller-postup",
+     "typ": "postup",
+     "zkouska": "1",
+     "otazka": "Máš indexy roviny $(hkl)$. Jak rovinu nakreslíš do krychle?",
+     "jadro": "Úseky roviny na osách jsou **převrácené hodnoty indexů**: $1/h$, $1/k$, $1/l$ v násobcích hrany $a$.",
+     "body": [
+      "nakresli krychli, počátek a osy $x, y, z$",
+      "spočítej úseky $1/h, 1/k, 1/l$",
+      "vynes je na osy a body spoj",
+      "index 0 = úsek $\\infty$, rovina je s osou rovnoběžná",
+      "záporný index: počátek dej do sousedního vrcholu"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-postup-311.svg",
+     "zdroj": "P01, s. 65–69"
+    },
+    {
+     "id": "miller-100-311",
+     "typ": "nakresli",
+     "zkouska": "1",
+     "otazka": "Nakresli do krychle roviny (100) a (311).",
+     "jadro": "**(100)** je stěna krychle kolmá na osu $x$. **(311)** je trojúhelník.",
+     "body": [
+      "(100): úseky $1, \\infty, \\infty$",
+      "(311): úseky $1/3, 1, 1$"
+     ],
+     "proc": "Větší index znamená kratší úsek na dané ose.",
+     "obrazek": "magistr/B2M34EPL/img/millerovy-roviny.svg",
+     "zdroj": "P01, s. 65–69"
+    },
+    {
+     "id": "miller-111-210",
+     "typ": "nakresli",
+     "zkouska": "2",
+     "otazka": "Nakresli do krychle roviny (111) a (210).",
+     "jadro": "**(111)** je trojúhelník přes tři vrcholy. **(210)** je obdélník rovnoběžný s osou $z$.",
+     "body": [
+      "(111): úseky $1, 1, 1$",
+      "(210): úseky $1/2, 1, \\infty$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/millerovy-roviny.svg",
+     "zdroj": "P01, s. 65–69"
+    },
+    {
+     "id": "miller-100-221",
+     "typ": "nakresli",
+     "zkouska": "3",
+     "otazka": "Nakresli do krychle roviny (100) a (221).",
+     "jadro": "**(100)** je stěna krychle kolmá na osu $x$. **(221)** je trojúhelník.",
+     "body": [
+      "(100): úseky $1, \\infty, \\infty$",
+      "(221): úseky $1/2, 1/2, 1$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/millerovy-roviny.svg",
+     "zdroj": "P01, s. 65–69"
+    },
+    {
+     "id": "miller-110-121",
+     "typ": "nakresli",
+     "zkouska": "4",
+     "otazka": "Nakresli do krychle roviny (110) a (121).",
+     "jadro": "**(110)** je úhlopříčná rovina rovnoběžná s osou $z$. **(121)** je trojúhelník.",
+     "body": [
+      "(110): úseky $1, 1, \\infty$",
+      "(121): úseky $1, 1/2, 1$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/millerovy-roviny.svg",
+     "zdroj": "P01, s. 65–69"
+    },
+    {
+     "id": "miller-vzdalenost",
+     "typ": "vzorec",
+     "zkouska": "1",
+     "otazka": "Jaká je vzdálenost sousedních rovin $(hkl)$ v kubickém krystalu? Spočítej ji pro Si (111), $a = 0{,}543$ nm.",
+     "jadro": "$d = \\dfrac{a}{\\sqrt{h^2 + k^2 + l^2}}$, pro Si (111) $d = 0{,}543/\\sqrt3 = 0{,}314$ nm.",
+     "body": [
+      "$a$ = hrana krychle (mřížková konstanta)",
+      "směr $[hkl]$ je v kubickém krystalu kolmý na rovinu $(hkl)$"
+     ],
+     "proc": "Vzdálenost $d$ určuje, pod jakým úhlem rovina odrazí rentgenové záření (Braggova rovnice).",
+     "zdroj": "P01, s. 69"
+    }
+   ]
+  },
+  {
+   "nazev": "Symetrie a krystalové soustavy (5–6)",
+   "karty": [
+    {
+     "id": "symetrie-bodove",
+     "typ": "vysvetli",
+     "zkouska": "5",
+     "otazka": "Co je operace symetrie a které jsou bodové?",
+     "jadro": "Operace symetrie je pohyb, po kterém krystal vypadá **stejně jako předtím**. U bodových zůstává aspoň jeden bod na místě.",
+     "body": [
+      "identita",
+      "rotace o $360°/n$, kde $n = 1, 2, 3, 4, 6$",
+      "reflexe = zrcadlení v rovině",
+      "inverze = symetrie přes bod",
+      "rotační inverze = rotace + inverze"
+     ],
+     "zdroj": "P01, s. 21–24"
+    },
+    {
+     "id": "symetrie-s-posunem",
+     "typ": "vysvetli",
+     "zkouska": "5",
+     "otazka": "Které operace symetrie krystalu obsahují posun?",
+     "jadro": "Translace a dvě operace, které posun kombinují s rotací nebo zrcadlením.",
+     "body": [
+      "**translace:** posun o mřížkový vektor",
+      "**šroubová osa:** rotace + posun podél osy",
+      "**skluzová rovina:** zrcadlení + posun podél roviny"
+     ],
+     "zdroj": "P01, s. 25–28"
+    },
+    {
+     "id": "symetrie-petka",
+     "typ": "co-kdyz",
+     "zkouska": "5",
+     "otazka": "Může mít krystal pětičetnou rotační osu? Zdůvodni.",
+     "jadro": "Ne. Otočení musí převést mřížku samu na sebe, a to jde jen pro $n = 1, 2, 3, 4, 6$.",
+     "body": [
+      "podmínka: $2\\cos\\varphi$ musí být celé číslo",
+      "vyjde $\\varphi$ = 60°, 90°, 120°, 180° a 360°"
+     ],
+     "proc": "Pro 72° je $2\\cos\\varphi = 0{,}62$, takže otočená mřížka se s původní nekryje.",
+     "zdroj": "P01, s. 21; zdůvodnění mimo podklady"
+    },
+    {
+     "id": "soustava-kubicka",
+     "typ": "vysvetli",
+     "zkouska": "6",
+     "otazka": "Popiš kubickou soustavu: hrany, úhly, symetrie a typy mřížek.",
+     "jadro": "$a = b = c$ a $\\alpha = \\beta = \\gamma = 90°$. Základní buňka je krychle.",
+     "body": [
+      "4 trojčetné osy podél tělesových úhlopříček",
+      "má nejvyšší symetrii ze všech soustav",
+      "mřížky: prostá (P), prostorově centrovaná (BCC), plošně centrovaná (FCC)"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-kubicka.svg",
+     "zdroj": "P01, s. 34"
+    },
+    {
+     "id": "soustavy-prehled",
+     "typ": "nakresli",
+     "zkouska": "6",
+     "otazka": "Kolik je krystalových soustav a čím se liší tetragonální, hexagonální a ortorombická?",
+     "jadro": "Soustav je **7**. Liší se délkami hran a úhly základní buňky.",
+     "body": [
+      "tetragonální: $a = b \\neq c$, všechny úhly 90°",
+      "ortorombická: $a \\neq b \\neq c$, všechny úhly 90°",
+      "hexagonální: $a = b \\neq c$, úhly 90°, 90°, 120°"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-soustavy.svg",
+     "zdroj": "P01, s. 34–38"
+    }
+   ]
+  },
+  {
+   "nazev": "Kubické mřížky a nejtěsnější uspořádání (7–10)",
+   "karty": [
+    {
+     "id": "nejtesnejsi",
+     "typ": "vysvetli",
+     "zkouska": "7",
+     "otazka": "Která dvě uspořádání stejných koulí jsou nejtěsnější a čím se liší?",
+     "jadro": "Hexagonální (**hcp**) a kubické (**fcc**). Liší se pořadím vrstev.",
+     "body": [
+      "hcp: vrstvy ABAB, třetí leží přesně nad první",
+      "fcc: vrstvy ABCABC, opakuje se až čtvrtá",
+      "obě: zaplnění 74 % a 12 nejbližších sousedů"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-nejtesnejsi.svg",
+     "zdroj": "P01, s. 52 a 62"
+    },
+    {
+     "id": "bcc",
+     "typ": "nakresli",
+     "zkouska": "8",
+     "otazka": "Nakresli buňku kubické prostorově centrované mřížky. Kolik má atomů a sousedů?",
+     "jadro": "**BCC:** atomy ve všech vrcholech krychle a jeden uprostřed.",
+     "body": [
+      "atomů na buňku: $8 \\cdot 1/8 + 1 = 2$",
+      "nejbližších sousedů: 8",
+      "zaplnění 68 %",
+      "příklady (mimo podklady): Fe při pokojové teplotě, W, Na"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-6fc764f1da897bc1cfc6870654444108df53e5ba.jpg",
+     "zdroj": "P01, s. 51–53"
+    },
+    {
+     "id": "fcc",
+     "typ": "nakresli",
+     "zkouska": "9",
+     "otazka": "Nakresli buňku kubické plošně centrované mřížky. Kolik má atomů a sousedů?",
+     "jadro": "**FCC:** atomy ve všech vrcholech krychle a uprostřed každé stěny.",
+     "body": [
+      "atomů na buňku: $8 \\cdot 1/8 + 6 \\cdot 1/2 = 4$",
+      "nejbližších sousedů: 12",
+      "zaplnění 74 %",
+      "příklady (mimo podklady): Cu, Al, Au, Ni"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-dee695d61a53964a8fbae8d72a0808aa3377e826.jpg",
+     "zdroj": "P01, s. 51–54"
+    },
+    {
+     "id": "ws-definice",
+     "typ": "vysvetli",
+     "zkouska": "10",
+     "otazka": "Co je Wignerova-Seitzova buňka?",
+     "jadro": "Množina všech bodů, které jsou k danému bodu mřížky **blíž než ke kterémukoli jinému**.",
+     "body": [
+      "obsahuje právě jeden bod mřížky, je tedy primitivní",
+      "posouváním vyplní celý prostor bez mezer"
+     ],
+     "zdroj": "P01, s. 49"
+    },
+    {
+     "id": "ws-nakresli",
+     "typ": "nakresli",
+     "zkouska": "10",
+     "otazka": "Nakresli Wignerovu-Seitzovu buňku pro 2D mřížku.",
+     "jadro": "Buňka je plocha uvnitř kolmic vedených v půlce spojnic se sousedy.",
+     "body": [
+      "spoj vybraný bod se sousedními body",
+      "v půlce každé spojnice veď kolmici",
+      "vyšrafuj nejmenší plochu kolem bodu",
+      "čtvercová mřížka dá čtverec, hexagonální šestiúhelník"
+     ],
+     "proc": "Na kolmici v půlce je to k oběma bodům stejně daleko.",
+     "obrazek": "magistr/B2M34EPL/img/ws-postup.svg",
+     "zdroj": "P01, s. 49–50"
+    }
+   ]
+  },
+  {
+   "nazev": "Sfaleritová a diamantová mřížka (11–12)",
+   "karty": [
+    {
+     "id": "sfalerit-vznik",
+     "typ": "vysvetli",
+     "zkouska": "11",
+     "otazka": "Jak vznikne sfaleritová mřížka?",
+     "jadro": "Ze dvou FCC mřížek posunutých o $\\tfrac14$ tělesové úhlopříčky. Každá je z **jiného prvku**.",
+     "body": [
+      "příklady: GaAs, InP, ZnS",
+      "nejbližší sousedé jsou vždy atomy druhého prvku"
+     ],
+     "zdroj": "P01, s. 56–57"
+    },
+    {
+     "id": "sfalerit-nakresli",
+     "typ": "nakresli",
+     "zkouska": "11",
+     "otazka": "Nakresli atom Ga v GaAs s jeho nejbližšími sousedy.",
+     "jadro": "Atom Ga je uprostřed, 4 atomy As jsou v rozích čtyřstěnu. Vazby svírají **109,5°**.",
+     "body": [
+      "krychle o hraně $a/2$, Ga doprostřed",
+      "dva As dole na jedné úhlopříčce",
+      "dva As nahoře na té druhé úhlopříčce",
+      "spoj je se středem a popiš atomy a úhel"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-sfalerit-postup.svg",
+     "zdroj": "P01, s. 57"
+    },
+    {
+     "id": "diamant-vznik",
+     "typ": "vysvetli",
+     "zkouska": "12",
+     "otazka": "Jak vznikne diamantová mřížka a čím se liší od sfaleritové?",
+     "jadro": "Ze dvou FCC mřížek ze **stejných atomů** posunutých o $\\tfrac14$ tělesové úhlopříčky. Sfaleritová má stejnou geometrii, ale dva různé prvky.",
+     "body": [
+      "příklady: Si, Ge, diamant",
+      "8 atomů na kubickou buňku"
+     ],
+     "zdroj": "P01, s. 56–57"
+    },
+    {
+     "id": "diamant-nakresli",
+     "typ": "nakresli",
+     "zkouska": "12",
+     "otazka": "Nakresli atom Si v krystalu křemíku s jeho nejbližšími sousedy.",
+     "jadro": "Atom Si je uprostřed, 4 atomy Si jsou v rozích čtyřstěnu. Vazby svírají **109,5°**.",
+     "body": [
+      "krychle o hraně $a/2$, Si doprostřed",
+      "dole dva sousedé na jedné úhlopříčce",
+      "nahoře dva na té druhé"
+     ],
+     "proc": "Úhel 120° sem nepatří, ten má rovinná hybridizace sp² (grafen).",
+     "obrazek": "magistr/B2M34EPL/img/tikz-diamant-postup.svg",
+     "zdroj": "P01, s. 57"
+    },
+    {
+     "id": "diamant-vazba",
+     "typ": "vzorec",
+     "zkouska": "12",
+     "otazka": "Jak dlouhá je vazba v diamantové mřížce? Spočítej ji pro Si, $a = 0{,}543$ nm.",
+     "jadro": "$d = \\dfrac{a\\sqrt3}{4}$, pro Si $d \\approx 0{,}235$ nm.",
+     "body": [
+      "$a\\sqrt3$ = tělesová úhlopříčka krychle",
+      "vazba je její čtvrtina"
+     ],
+     "zdroj": "P01, s. 56–57"
+    }
+   ]
+  },
+  {
+   "nazev": "Akustické fonony (13)",
+   "karty": [
+    {
+     "id": "fonon-co-je",
+     "typ": "vysvetli",
+     "zkouska": "13",
+     "otazka": "Co je fonon?",
+     "jadro": "**Kvantum kmitů krystalové mřížky.** Kmit s úhlovou frekvencí $\\omega$ přijímá a odevzdává energii jen po dávkách $\\hbar\\omega$.",
+     "body": [
+      "$E = \\hbar\\omega$ je energie jednoho fononu",
+      "vyšší teplota = víc fononů"
+     ],
+     "zdroj": "P04, s. 8–9"
+    },
+    {
+     "id": "fonon-q",
+     "typ": "vysvetli",
+     "zkouska": "13",
+     "otazka": "Co říká závislost $E(q)$ a co je $q$?",
+     "jadro": "$E(q)$ udává, jakou energii má kmit s danou vlnovou délkou. Vlnové číslo $q = 2\\pi/\\lambda$ říká, jak hustá vlna je.",
+     "body": [
+      "malé $q$ = dlouhá vlna, velké $q$ = krátká vlna",
+      "sklon křivky je rychlost šíření: $v = \\dfrac1\\hbar\\dfrac{dE}{dq}$"
+     ],
+     "zdroj": "P04, s. 6–8"
+    },
+    {
+     "id": "akusticke-co",
+     "typ": "vysvetli",
+     "zkouska": "13",
+     "otazka": "Co jsou akustické fonony a kolik větví tvoří v 3D krystalu?",
+     "jadro": "Kvanta kmitů, při kterých se sousední atomy pohybují **stejným směrem (ve fázi)**. Tak se krystalem šíří zvuk.",
+     "body": [
+      "akustické větve jsou vždy 3",
+      "1 podélná (LA) a 2 příčné (TA)"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/fonon-kmity.gif",
+     "zdroj": "P04, s. 9–10"
+    },
+    {
+     "id": "akusticke-nakresli",
+     "typ": "nakresli",
+     "zkouska": "13",
+     "otazka": "Nakresli $E(q)$ pro akustickou větev od $q = 0$ do hranice Brillouinovy zóny.",
+     "jadro": "Křivka začíná **v nule**, pro malá $q$ roste lineárně a na hranici $q = \\pi/a$ má maximum s vodorovnou tečnou.",
+     "body": [
+      "začátek: $E = \\hbar v_s q$, kde $v_s$ je rychlost zvuku",
+      "svislá osa $E$, vodorovná osa $q$"
+     ],
+     "proc": "Při $q = 0$ se celý krystal jen posune, vazby se nenatáhnou a energie je nulová.",
+     "obrazek": "magistr/B2M34EPL/img/fonon-akusticka.svg",
+     "zdroj": "P04, s. 8"
+    },
+    {
+     "id": "fonon-zona",
+     "typ": "vysvetli",
+     "zkouska": "13",
+     "otazka": "Proč se $E(q)$ kreslí jen do $q = \\pi/a$?",
+     "jadro": "Vlny s $q$ a $q + 2\\pi/a$ posunou všechny atomy stejně, takže je to **tentýž kmit**. Stačí rozsah $-\\pi/a$ až $\\pi/a$, tedy 1. Brillouinova zóna.",
+     "body": [
+      "na hranici je $\\lambda = 2a$",
+      "sousední buňky tam kmitají proti sobě a vlna jen stojí"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/fonon-zona.svg",
+     "zdroj": "P04, s. 6"
+    }
+   ]
+  },
+  {
+   "nazev": "Optické fonony (14)",
+   "karty": [
+    {
+     "id": "opticke-co",
+     "typ": "vysvetli",
+     "zkouska": "14",
+     "otazka": "Co jsou optické fonony?",
+     "jadro": "Kvanta kmitů, při kterých se sousední atomy v buňce pohybují **proti sobě (v protifázi)**.",
+     "body": [
+      "u iontových krystalů kmitá kladný iont proti zápornému"
+     ],
+     "proc": "Kmitající ionty tvoří elektrický dipól. Rozkmitá ho infračervené světlo, odtud název optické.",
+     "obrazek": "magistr/B2M34EPL/img/fonon-kmity.gif",
+     "zdroj": "P04, s. 8–9"
+    },
+    {
+     "id": "opticke-nakresli",
+     "typ": "nakresli",
+     "zkouska": "14",
+     "otazka": "Nakresli $E(q)$ pro optickou větev a dokresli k ní akustickou.",
+     "jadro": "Optická větev leží **nahoře**: v $q = 0$ má nenulové maximum a k hranici $q = \\pi/a$ mírně klesá. Akustická začíná v nule.",
+     "body": [
+      "mezi větvemi je na hranici zóny mezera"
+     ],
+     "proc": "Sousedé jdou proti sobě i při $q = 0$, vazby se napínají vždy, energie proto není nulová.",
+     "obrazek": "magistr/B2M34EPL/img/fonon-opticka.svg",
+     "zdroj": "P04, s. 8"
+    },
+    {
+     "id": "opticke-chyba",
+     "typ": "chyba",
+     "zkouska": "14",
+     "otazka": "„Při $q = 0$ mají akustická i optická větev nulovou energii, protože se krystal jen posune.“ Co je špatně?",
+     "jadro": "Platí to jen pro **akustickou** větev. Optická má při $q = 0$ svou **nejvyšší** energii.",
+     "body": [
+      "akustická: všechny atomy jdou stejně, vazby se nenapínají",
+      "optická: sousedé jdou proti sobě, vazby se napínají"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/fonon-kmity.svg",
+     "zdroj": "P04, s. 6–8"
+    },
+    {
+     "id": "opticke-pocet",
+     "typ": "co-kdyz",
+     "zkouska": "14",
+     "otazka": "Krystal má v primitivní buňce $p$ atomů. Kolik má akustických a kolik optických větví? Co když $p = 1$?",
+     "jadro": "Celkem $3p$ větví: **3 akustické** a **$3(p-1)$ optických**. Pro $p = 1$ optické větve neexistují.",
+     "body": [
+      "Si a GaAs: $p = 2$, tedy 3 akustické a 3 optické",
+      "Cu: $p = 1$, jen 3 akustické"
+     ],
+     "proc": "Aby se atomy v buňce mohly pohybovat proti sobě, musí tam být aspoň dva.",
+     "zdroj": "P04, s. 10; přiřazení látek mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Měrné teplo krystalu (15)",
+   "karty": [
+    {
+     "id": "teplo-co",
+     "typ": "vysvetli",
+     "zkouska": "15",
+     "otazka": "Co je měrné teplo krystalu a jak souvisí s fonony?",
+     "jadro": "$C_V$ je energie potřebná k ohřátí krystalu o 1 K: $C_V = dE/dT$. Teplo se ukládá do kmitů mřížky, tedy **jako fonony**.",
+     "body": [
+      "krystal z $N$ atomů má $3N$ nezávislých kmitů (módů)",
+      "mód s $\\hbar\\omega \\ll k_BT$ je plně aktivní a přispívá $k_B$",
+      "mód s $\\hbar\\omega \\gg k_BT$ skoro nepřispívá"
+     ],
+     "zdroj": "P04, s. 20–21; slovní výklad doplněn"
+    },
+    {
+     "id": "teplo-einstein",
+     "typ": "vysvetli",
+     "zkouska": "15",
+     "otazka": "Co předpokládá Einsteinův model a jak podle něj $C_V$ klesá u nízkých teplot?",
+     "jadro": "Všechny kmity mají **stejnou frekvenci $\\omega_E$**. Pro nízké $T$ klesá $C_V$ exponenciálně: $C_V \\sim e^{-\\hbar\\omega_E/k_BT}$.",
+     "body": [
+      "to je rychlejší pokles, než se měří",
+      "hodí se na optické větve, protože jsou skoro ploché"
+     ],
+     "proc": "Všechny kmity mají stejnou energii, takže při ochlazení přestanou přispívat najednou.",
+     "zdroj": "P04, s. 20"
+    },
+    {
+     "id": "teplo-debye",
+     "typ": "vysvetli",
+     "zkouska": "15",
+     "otazka": "Co předpokládá Debyeův model a jak podle něj $C_V$ závisí na $T$ u nízkých teplot?",
+     "jadro": "Kmity jsou zvukové vlny $\\omega = vq$ s frekvencemi od 0 do $\\omega_D$. Pro nízké $T$ vyjde **$C_V \\sim T^3$**, což souhlasí s měřením.",
+     "body": [
+      "$v$ = rychlost zvuku",
+      "hodí se na akustické větve"
+     ],
+     "proc": "Dlouhé vlny mají $\\hbar\\omega$ skoro nulové, takže část kmitů je aktivní při každé teplotě.",
+     "zdroj": "P04, s. 21–27"
+    },
+    {
+     "id": "teplo-graf",
+     "typ": "nakresli",
+     "zkouska": "15",
+     "otazka": "Nakresli $C_V(T)$ podle Einsteina a Debye. Kde se modely shodnou?",
+     "jadro": "Obě křivky začínají v nule a blíží se k **$3Nk_B$** (Dulongův–Petitův zákon). U nízkých teplot leží Debye nad Einsteinem.",
+     "body": [
+      "$N$ = počet atomů, $k_B$ = Boltzmannova konstanta"
+     ],
+     "proc": "Při vysoké teplotě jsou aktivní všechny kmity a na jejich frekvencích už nezáleží.",
+     "obrazek": "magistr/B2M34EPL/img/teplo-einstein-debye.svg",
+     "zdroj": "P04, s. 20–26"
+    },
+    {
+     "id": "teplo-debyeova-teplota",
+     "typ": "vysvetli",
+     "zkouska": "15",
+     "otazka": "Podle čeho poznáš, že je teplota pro daný krystal nízká nebo vysoká?",
+     "jadro": "Podle Debyeovy teploty **$\\Theta_D = \\hbar\\omega_D/k_B$**. Zákon $T^3$ platí zhruba pod $\\Theta_D/10$, hodnota $3Nk_B$ zhruba nad $\\Theta_D$.",
+     "body": [
+      "$\\omega_D$ = nejvyšší frekvence kmitů",
+      "Si: $\\Theta_D$ = 625 K, zákon $T^3$ platí asi do 60 K"
+     ],
+     "zdroj": "P04, s. 21–27"
+    },
+    {
+     "id": "teplo-300k",
+     "typ": "odhad",
+     "zkouska": "15",
+     "otazka": "Které látky mají při 300 K měrné teplo blízko $3Nk_B$: diamant ($\\Theta_D$ = 1860 K), Si (625 K), nebo Na (150 K)?",
+     "jadro": "**Sodík**, asi 99 %. Křemík má asi 81 % a diamant jen 25 %.",
+     "body": [
+      "pro Na je 300 K vysoká teplota",
+      "pro diamant je 300 K nízká teplota"
+     ],
+     "proc": "Rozhoduje poměr $T/\\Theta_D$: Na 2, Si 0,48, diamant 0,16.",
+     "zdroj": "P04, s. 21–27; podíly spočtené z Debyeova modelu"
+    }
+   ]
+  },
+  {
+   "nazev": "Roztažnost a Gibbsův zákon (16–17)",
+   "karty": [
+    {
+     "id": "roztaznost-proc",
+     "typ": "vysvetli",
+     "zkouska": "16",
+     "otazka": "S jakým jevem souvisí teplotní roztažnost krystalu?",
+     "jadro": "S **anharmonickými kmity** mřížky. Potenciál mezi atomy je nesymetrický: odpuzování je strmější než přitahování.",
+     "body": [
+      "při větších kmitech se střední vzdálenost atomů posune k větším hodnotám",
+      "anharmonicita způsobuje i konečnou tepelnou vodivost"
+     ],
+     "zdroj": "P04, s. 43–45"
+    },
+    {
+     "id": "roztaznost-harmonicka",
+     "typ": "co-kdyz",
+     "zkouska": "16",
+     "otazka": "Jak by se krystal roztahoval, kdyby byl potenciál mezi atomy přesně parabolický?",
+     "jadro": "**Vůbec.** Parabola je symetrická, takže střední vzdálenost atomů by se s teplotou neměnila.",
+     "body": [
+      "kmity by se jen zvětšovaly kolem stejného středu",
+      "takovému přiblížení se říká harmonické"
+     ],
+     "zdroj": "P04, s. 43–45"
+    },
+    {
+     "id": "roztaznost-vzorec",
+     "typ": "vzorec",
+     "zkouska": "16",
+     "otazka": "Napiš vztah pro teplotní roztažnost a odhadni prodloužení 100 mm křemíku při ohřátí o 100 K.",
+     "jadro": "$\\dfrac{\\Delta l}{l_0} = \\alpha\\,\\Delta T$. Pro Si s $\\alpha \\approx 2{,}6\\cdot10^{-6}$ K⁻¹ je to asi **26 µm**.",
+     "body": [
+      "$l_0$ = původní délka, $\\Delta T$ = změna teploty",
+      "$\\alpha$ = koeficient teplotní roztažnosti (1/K)"
+     ],
+     "zdroj": "P04, s. 43; hodnota pro Si mimo podklady"
+    },
+    {
+     "id": "gibbs-zakon",
+     "typ": "vzorec",
+     "zkouska": "17",
+     "otazka": "Napiš Gibbsův fázový zákon a řekni, co vyjadřuje.",
+     "jadro": "**$v = k - f + 2$**. Udává, kolik stavových veličin (teplota, tlak, složení) lze nezávisle měnit, aniž se změní počet fází.",
+     "body": [
+      "$v$ = počet stupňů volnosti",
+      "$k$ = počet složek",
+      "$f$ = počet fází, které jsou spolu v rovnováze",
+      "2 = teplota a tlak"
+     ],
+     "zdroj": "P05a, s. 15–17"
+    },
+    {
+     "id": "gibbs-voda",
+     "typ": "vzorec",
+     "zkouska": "17",
+     "otazka": "Kolik stupňů volnosti má čistá voda: a) jen kapalina, b) led a voda, c) led, voda a pára?",
+     "jadro": "Složka je jedna, tedy $v = 3 - f$: a) **2**, b) **1**, c) **0**.",
+     "body": [
+      "b) zvolíme tlak a teplota tání je tím daná",
+      "c) trojný bod: jen 0 °C a 610 Pa"
+     ],
+     "zdroj": "P05a, s. 15–22"
+    }
+   ]
+  },
+  {
+   "nazev": "Diagram p,T (18)",
+   "karty": [
+    {
+     "id": "pt-nakresli",
+     "typ": "nakresli",
+     "zkouska": "18",
+     "otazka": "Nakresli p,T diagram jednosložkové soustavy a označ plochy.",
+     "jadro": "Osa $T$ vodorovně, $p$ svisle. Tři křivky vycházejí z trojného bodu a oddělují tři plochy.",
+     "body": [
+      "pevná látka vlevo",
+      "kapalina nahoře uprostřed",
+      "pára (plyn) vpravo dole",
+      "křivky: tání, sytá pára, sublimace"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-67c573f4f11f3211fa7bf24dd6f102f61962ca38.jpg",
+     "zdroj": "P05a, s. 20–22"
+    },
+    {
+     "id": "pt-body",
+     "typ": "vysvetli",
+     "zkouska": "18",
+     "otazka": "Co je trojný bod a co kritický bod?",
+     "jadro": "**Trojný bod:** v rovnováze je pevná látka, kapalina i pára. **Kritický bod:** konec křivky syté páry, nad ním zmizí rozdíl mezi kapalinou a plynem.",
+     "body": [
+      "voda, trojný bod: 0 °C a 610 Pa",
+      "voda, kritický bod: 374 °C a 22,13 MPa"
+     ],
+     "zdroj": "P05a, s. 21–22"
+    },
+    {
+     "id": "pt-co2",
+     "typ": "co-kdyz",
+     "zkouska": "18",
+     "otazka": "Trojný bod CO₂ je při −57 °C a 518 kPa. Co udělá suchý led při ohřevu na vzduchu?",
+     "jadro": "**Sublimuje**, přejde rovnou v plyn, a to při −78 °C.",
+     "body": [
+      "atmosférický tlak 101 kPa leží pod trojným bodem",
+      "kapalina pod tlakem trojného bodu neexistuje",
+      "vodní led taje, protože 101 kPa je nad 610 Pa"
+     ],
+     "zdroj": "Hodnoty pro CO₂ mimo podklady; princip P05a, s. 22"
+    }
+   ]
+  },
+  {
+   "nazev": "Úplná mísitelnost a kongruentní krystalizace (19–20)",
+   "karty": [
+    {
+     "id": "xt-nakresli",
+     "typ": "nakresli",
+     "zkouska": "19",
+     "otazka": "Nakresli x,T diagram dvou složek úplně mísitelných v kapalném i tuhém stavu.",
+     "jadro": "Dvě křivky spojují teploty tání čistých složek $T_A$ a $T_B$. Horní je **likvidus**, dolní **solidus**.",
+     "body": [
+      "nad likvidem: tavenina L",
+      "mezi křivkami: L + $\\alpha$",
+      "pod solidem: tuhý roztok $\\alpha$",
+      "osa $x$ = složení, svislá osa = teplota"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-misitelne.svg",
+     "zdroj": "P05a, s. 52"
+    },
+    {
+     "id": "xt-konoda",
+     "typ": "postup",
+     "zkouska": "19",
+     "otazka": "Jak z x,T diagramu odečteš složení taveniny a krystalu při dané teplotě?",
+     "jadro": "Při dané teplotě veď **vodorovnou přímku (konodu)** oblastí mezi křivkami.",
+     "body": [
+      "průsečík s likvidem = složení taveniny $x_L$",
+      "průsečík se solidem = složení krystalu $x_S$",
+      "podíl krystalu: $\\dfrac{x - x_L}{x_S - x_L}$ (pákové pravidlo)",
+      "$x$ = celkové složení"
+     ],
+     "zdroj": "P05a, s. 52"
+    },
+    {
+     "id": "xt-gesi",
+     "typ": "vzorec",
+     "zkouska": "19",
+     "otazka": "Slitina Ge–Si se 70 % Si má při 1545 K taveninu s 51 % Si a krystal se 79 % Si. Jaký podíl ztuhl?",
+     "jadro": "$\\dfrac{0{,}70 - 0{,}51}{0{,}79 - 0{,}51} \\approx$ **68 %**.",
+     "body": [
+      "Ge taje při 1211 K, Si při 1687 K",
+      "první krystaly jsou bohatší na Si než tavenina",
+      "krystal proto mění složení po délce"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-ge-si.png",
+     "zdroj": "P05a, s. 52 (hodnoty odečtené z grafu)"
+    },
+    {
+     "id": "kongruentni-co",
+     "typ": "vysvetli",
+     "zkouska": "20",
+     "otazka": "Co je kongruentní krystalizace?",
+     "jadro": "Krystalizace, při které má krystal **stejné složení jako tavenina**.",
+     "body": [
+      "probíhá při konstantní teplotě jako u čisté látky",
+      "v x,T diagramu se v tom bodě dotýká likvidus a solidus"
+     ],
+     "zdroj": "P05a, s. 53"
+    },
+    {
+     "id": "kongruentni-priklad",
+     "typ": "vysvetli",
+     "zkouska": "20",
+     "otazka": "Uveď příklad kongruentní krystalizace a příklad, kdy kongruentní není.",
+     "jadro": "Kongruentně tuhne **Cs–Rb** ve společném minimu křivek (asi 45 % Rb, 283 K) a **GaAs** 1 : 1 při 1238 °C. Ge–Si kongruentně netuhne.",
+     "body": [
+      "z taveniny Ge–Si se 70 % Si rostou krystaly s 87 % Si"
+     ],
+     "proc": "Proto jde GaAs táhnout z taveniny: složení krystalu se během růstu nemění.",
+     "obrazek": "magistr/B2M34EPL/img/slide-cs-rb.png",
+     "zdroj": "P05a, s. 52–53; teplota GaAs mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Eutektikum a tuhé roztoky (21–22)",
+   "karty": [
+    {
+     "id": "eut-nakresli",
+     "typ": "nakresli",
+     "zkouska": "21",
+     "otazka": "Nakresli x,T diagram eutektické slitiny omezeně mísitelné v tuhém stavu a popiš plochy.",
+     "jadro": "Likvidus klesá z obou stran do eutektického bodu E, vodorovná čára je teplota $T_E$.",
+     "body": [
+      "nahoře: tavenina L",
+      "mezi likvidem a solidem: L + $\\alpha$ a L + $\\beta$",
+      "u kraje A: tuhý roztok $\\alpha$, u kraje B: $\\beta$",
+      "pod $T_E$ uprostřed: směs $\\alpha + \\beta$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-eutektikum.svg",
+     "zdroj": "P05a, s. 55–59"
+    },
+    {
+     "id": "eut-premena",
+     "typ": "vysvetli",
+     "zkouska": "21",
+     "otazka": "Co se stane v eutektickém bodě?",
+     "jadro": "Tavenina se při **jediné teplotě $T_E$** změní na směs dvou tuhých roztoků: $L \\to \\alpha + \\beta$.",
+     "body": [
+      "$\\alpha$ = A s trochou B",
+      "$\\beta$ = B s trochou A",
+      "v rovnováze jsou 3 fáze"
+     ],
+     "proc": "Podle Gibbse $v = 2 - 3 + 2 = 1$. Při pevném tlaku nezbývá žádná volnost, proto je teplota pevná.",
+     "zdroj": "P05a, s. 59"
+    },
+    {
+     "id": "eut-priklad",
+     "typ": "vysvetli",
+     "zkouska": "21",
+     "otazka": "Proč se eutektické slitiny používají jako pájky? Uveď příklad s teplotami.",
+     "jadro": "Tají níž než obě čisté složky a ztuhnou naráz. Ag–Cu se 40 % Cu taje asi při **1050 K**, čisté Ag při 1235 K a Cu při 1358 K.",
+     "body": [
+      "Sn–Pb: 183 °C, čisté Sn 232 °C a Pb 327 °C",
+      "Au–Si: 363 °C, připájení čipu na pouzdro"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-ag-cu.png",
+     "zdroj": "P05a, s. 59; Sn–Pb a Au–Si mimo podklady"
+    },
+    {
+     "id": "roztok-podminky",
+     "typ": "vysvetli",
+     "zkouska": "22",
+     "otazka": "Co je substituční tuhý roztok a za jakých podmínek vznikne?",
+     "jadro": "Atomy příměsi nahrazují původní atomy **v uzlech mřížky**. Platí Humeova-Rotheryho pravidla.",
+     "body": [
+      "rozdíl atomových poloměrů pod 15 %",
+      "podobná elektronegativita",
+      "stejná krystalová struktura složek",
+      "stejná valence"
+     ],
+     "zdroj": "P06a, s. 32"
+    },
+    {
+     "id": "roztok-priklady",
+     "typ": "co-kdyz",
+     "zkouska": "22",
+     "otazka": "Bude se Cu úplně mísit s Ni? A co uhlík v železe? Poloměry: Cu 128 pm, Ni 125 pm.",
+     "jadro": "**Cu–Ni ano:** rozdíl poloměrů asi 3 %, obě FCC. **Uhlík v Fe ne:** je moc malý a usadí se mezi atomy, vznikne intersticiální roztok (ocel).",
+     "body": [
+      "Si–Ge se mísí úplně, mřížky se liší asi o 4 %",
+      "Ag–Cu se liší asi o 12 % a mísí se jen omezeně"
+     ],
+     "zdroj": "Pravidla P06a, s. 32; poloměry a příklady mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Zonální čištění a bodové poruchy (23–25)",
+   "karty": [
+    {
+     "id": "zona-postup",
+     "typ": "postup",
+     "zkouska": "23",
+     "otazka": "Popiš zonální čištění krystalu.",
+     "jadro": "Po ingotu se pomalu posouvá úzká **roztavená zóna** a nečistoty odnáší s sebou na konec.",
+     "body": [
+      "cívka indukcí lokálně roztaví úzký pás ingotu",
+      "cívka se pomalu posouvá od jednoho konce",
+      "nečistoty zůstávají v tavenině",
+      "konec ingotu se odřízne",
+      "opakováním čistota roste"
+     ],
+     "zdroj": "P05b, s. 6"
+    },
+    {
+     "id": "zona-segregace",
+     "typ": "vzorec",
+     "zkouska": "23",
+     "otazka": "Co je segregační koeficient a jaký musí být, aby zonální čištění fungovalo?",
+     "jadro": "$k = c_S/c_L$, poměr koncentrace nečistoty v krystalu a v tavenině. Musí být **$k < 1$**.",
+     "body": [
+      "$c_S$ = koncentrace v pevné látce, $c_L$ = v tavenině",
+      "$k < 1$: nečistota zůstává raději v tavenině"
+     ],
+     "zdroj": "P05b, s. 6; definice doplněna"
+    },
+    {
+     "id": "zona-cisla",
+     "typ": "odhad",
+     "zkouska": "23",
+     "otazka": "Železo má v Si $k \\approx 10^{-5}$, bor $k \\approx 0{,}8$. Kterou nečistotu zonální čištění odstraní hůř?",
+     "jadro": "**Bor.** Na začátku ingotu ho po prvním průchodu zůstane asi 80 %, železa jen asi tisícina procenta.",
+     "body": [
+      "P: $k \\approx 0{,}35$, zůstane asi 35 %"
+     ],
+     "proc": "Čím je $k$ blíž k 1, tím méně se koncentrace v krystalu a tavenině liší.",
+     "zdroj": "Mimo podklady (tabulkové hodnoty)"
+    },
+    {
+     "id": "poruchy-typy",
+     "typ": "nakresli",
+     "zkouska": "24",
+     "otazka": "Nakresli a pojmenuj čtyři typy bodových poruch.",
+     "jadro": "Nakresli čtvercovou mřížku a v ní čtyři místa:",
+     "body": [
+      "**vakance:** v uzlu chybí atom",
+      "**intersticiál:** vlastní atom mimo uzel",
+      "**substituční příměs:** cizí atom v uzlu",
+      "**intersticiální příměs:** cizí atom mezi uzly"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-2a857e4566e512654553149f2a7e2a029f4dea78.jpg",
+     "zdroj": "P06a, s. 4"
+    },
+    {
+     "id": "vakance-vzorec",
+     "typ": "vzorec",
+     "zkouska": "25",
+     "otazka": "Jak závisí koncentrace vakancí na teplotě?",
+     "jadro": "Roste exponenciálně: $\\dfrac nN = \\exp\\left(-\\dfrac{E_f}{k_BT}\\right)$.",
+     "body": [
+      "$n$ = počet vakancí, $N$ = počet atomů",
+      "$E_f$ = energie vzniku jedné vakance",
+      "$k_B$ = Boltzmannova konstanta"
+     ],
+     "proc": "Vakance zvyšují neuspořádanost (entropii). Jejich malý počet je proto výhodný i při dodání energie $E_f$.",
+     "zdroj": "P06a, s. 6–7"
+    },
+    {
+     "id": "vakance-cisla",
+     "typ": "odhad",
+     "zkouska": "25",
+     "otazka": "Energie vzniku vakance je 1 eV. Jaký podíl uzlů je prázdný při 300 K a při 1000 K? Stačí řád.",
+     "jadro": "Při 300 K asi **$10^{-17}$**, při 1000 K asi **$10^{-5}$**.",
+     "body": [
+      "300 K: $k_BT = 0{,}026$ eV, exponent $-39$",
+      "1000 K: $k_BT = 0{,}086$ eV, exponent $-11{,}6$"
+     ],
+     "zdroj": "Vzorec P06a, s. 7; výpočet mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Páry poruch a dislokace (26–28)",
+   "karty": [
+    {
+     "id": "frenkel",
+     "typ": "vysvetli",
+     "zkouska": "26",
+     "otazka": "Co je Frenkelova a co Schottkyho porucha?",
+     "jadro": "**Frenkelova:** iont se přesunul z uzlu mezi uzly, vznikl pár vakance + intersticiál. **Schottkyho:** chybí kationt i aniont, je to pár vakancí.",
+     "body": [
+      "obě zachovávají elektrickou neutralitu krystalu"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-5cd0ef8e88a6b20fb17a93708eb5c5f8fc194c0f.jpg",
+     "zdroj": "P06a, s. 11"
+    },
+    {
+     "id": "schottky-hustota",
+     "typ": "co-kdyz",
+     "zkouska": "26",
+     "otazka": "Která z poruch, Frenkelova nebo Schottkyho, sníží hustotu krystalu?",
+     "jadro": "**Schottkyho.** Ionty se přesunou na povrch, krystal má víc míst a stejnou hmotnost.",
+     "body": [
+      "u Frenkelovy zůstávají všechny ionty uvnitř"
+     ],
+     "zdroj": "Mimo podklady; definice P06a, s. 11"
+    },
+    {
+     "id": "burgers",
+     "typ": "vysvetli",
+     "zkouska": "27",
+     "otazka": "Jak je Burgersův vektor natočený u hranové a u šroubové dislokace?",
+     "jadro": "**Hranová:** kolmo k dislokační čáře. **Šroubová:** rovnoběžně s ní.",
+     "body": [
+      "Burgersův vektor = velikost a směr posunutí mřížky kolem dislokace",
+      "dislokační čára = čára, podél které je mřížka porušená"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-1803dd649a7386a6530e04ad2d33ec4358681c59.jpg",
+     "zdroj": "P06a, s. 20–22"
+    },
+    {
+     "id": "skluz",
+     "typ": "vysvetli",
+     "zkouska": "28",
+     "otazka": "Popiš skluz dislokace.",
+     "jadro": "Dislokace se pohybuje **ve skluzové rovině**. Vazby se postupně přepojují na sousední sloupec atomů.",
+     "body": [
+      "stačí smykové napětí, není potřeba difúze",
+      "počet atomů u dislokace se nemění",
+      "takto se plasticky deformují kovy"
+     ],
+     "proc": "V každém kroku se přeruší jen jedna řada vazeb, proto stačí malé napětí.",
+     "obrazek": "magistr/B2M34EPL/img/dislokace-pohyb.svg",
+     "zdroj": "P06a, s. 19"
+    },
+    {
+     "id": "splhani",
+     "typ": "vysvetli",
+     "zkouska": "28",
+     "otazka": "Popiš šplhání dislokace.",
+     "jadro": "Dislokace se pohybuje **kolmo ke skluzové rovině**. Nadbytečná polorovina atomů se zkracuje nebo prodlužuje.",
+     "body": [
+      "nahoru: polorovina pohltí vakanci a zkrátí se",
+      "dolů: vznikne nová vakance a polorovina se prodlouží"
+     ],
+     "proc": "Vakance se k dislokaci musí dostat difúzí, proto šplhání roste s teplotou.",
+     "obrazek": "magistr/B2M34EPL/img/dislokace-pohyb.svg",
+     "zdroj": "P06a, s. 25"
+    },
+    {
+     "id": "skluz-splhani",
+     "typ": "chyba",
+     "zkouska": "28",
+     "otazka": "„Šplhání stačí vyvolat smykovým napětím i při teplotě blízké 0 K.“ Co je špatně?",
+     "jadro": "To platí pro **skluz**. Šplhání potřebuje difúzi vakancí, a ta se u 0 K zastaví.",
+     "body": [
+      "skluz: ve skluzové rovině, bez difúze",
+      "šplhání: kolmo k ní, s vakancemi"
+     ],
+     "zdroj": "P06a, s. 19 a 25"
+    }
+   ]
+  },
+  {
+   "nazev": "Rekonstrukce povrchu a reciproká mřížka (29–30)",
+   "karty": [
+    {
+     "id": "rekonstrukce-matice",
+     "typ": "vzorec",
+     "zkouska": "29",
+     "otazka": "Co je rekonstrukce povrchu a co říká její maticový zápis?",
+     "jadro": "Atomy na povrchu se přeskupí do jiné mřížky než uvnitř. Matice $M$ vyjadřuje nové vektory $\\vec b_1, \\vec b_2$ pomocí původních $\\vec a_1, \\vec a_2$.",
+     "body": [
+      "$\\vec b_1 = m_{11}\\vec a_1 + m_{12}\\vec a_2$",
+      "$\\vec b_2 = m_{21}\\vec a_1 + m_{22}\\vec a_2$"
+     ],
+     "proc": "Atomům na povrchu chybí sousedé, přeskupením se sníží počet volných vazeb.",
+     "zdroj": "P06a, s. 35"
+    },
+    {
+     "id": "rekonstrukce-priklad",
+     "typ": "vzorec",
+     "zkouska": "29",
+     "otazka": "Napiš matici $M$ pro rekonstrukci $(2\\times2)$ a pro Si(100) $(2\\times1)$.",
+     "jadro": "$(2\\times2)$: $M = \\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$, $(2\\times1)$: $M = \\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$.",
+     "body": [
+      "$(2\\times1)$: v jednom směru je perioda dvojnásobná",
+      "na Si(100) se sousední atomy spojují do dvojic (dimerů)"
+     ],
+     "zdroj": "P06a, s. 35–36; Si(100) mimo podklady"
+    },
+    {
+     "id": "reciproka-definice",
+     "typ": "vzorec",
+     "zkouska": "30",
+     "otazka": "Napiš definici vektoru reciproké mřížky $\\vec G_{hkl}$ a vektoru $\\vec b_1$.",
+     "jadro": "$\\vec G_{hkl} = h\\vec b_1 + k\\vec b_2 + l\\vec b_3$, kde $\\vec b_1 = 2\\pi\\dfrac{\\vec a_2\\times\\vec a_3}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)}$.",
+     "body": [
+      "$\\vec b_2, \\vec b_3$ cyklickou záměnou",
+      "$\\vec a_i$ = vektory mřížky krystalu",
+      "jmenovatel = objem buňky",
+      "$\\vec a_i\\cdot\\vec b_j = 2\\pi$ pro $i = j$, jinak 0"
+     ],
+     "zdroj": "P03, s. 1"
+    },
+    {
+     "id": "reciproka-vlastnosti",
+     "typ": "vysvetli",
+     "zkouska": "30",
+     "otazka": "Jaký směr a jakou délku má $\\vec G_{hkl}$?",
+     "jadro": "Je **kolmý na rovinu $(hkl)$** a má délku **$2\\pi/d_{hkl}$**.",
+     "body": [
+      "$d_{hkl}$ = vzdálenost sousedních rovin",
+      "Si (111): $d = 0{,}314$ nm, $|\\vec G| \\approx 20$ nm⁻¹"
+     ],
+     "proc": "Jeden bod reciproké mřížky zastupuje celou soustavu rovnoběžných rovin.",
+     "zdroj": "P03, s. 1; číslo pro Si dopočítané"
+    }
+   ]
+  },
+  {
+   "nazev": "Braggova rovnice a Ewaldova konstrukce (31–32)",
+   "karty": [
+    {
+     "id": "bragg-odvozeni",
+     "typ": "nakresli",
+     "zkouska": "31",
+     "otazka": "Nakresli obrázek k Braggově rovnici a odvoď ji.",
+     "jadro": "Dva paprsky dopadají na sousední roviny pod úhlem $\\theta$. Spodní urazí navíc $2d\\sin\\theta$. Zesílí se, když **$2d\\sin\\theta = n\\lambda$**.",
+     "body": [
+      "$d$ = vzdálenost rovin",
+      "$\\theta$ = úhel mezi paprskem a rovinou, ne kolmicí",
+      "$n$ = celé číslo (řád)"
+     ],
+     "proc": "Dráha navíc je $d\\sin\\theta$ při dopadu a stejně při odrazu.",
+     "obrazek": "magistr/B2M34EPL/img/paste-5447988e4c584842bdba31634e54aa154fe8cb76.jpg",
+     "zdroj": "P03, s. 12"
+    },
+    {
+     "id": "bragg-pocet",
+     "typ": "vzorec",
+     "zkouska": "31",
+     "otazka": "Pod jakým úhlem $\\theta$ odrazí roviny Si (111) záření $\\lambda = 0{,}154$ nm? Vzdálenost rovin je 0,314 nm, $n = 1$.",
+     "jadro": "$\\sin\\theta = \\dfrac{\\lambda}{2d} = 0{,}245$, tedy **$\\theta \\approx 14{,}2°$**.",
+     "body": [
+      "0,154 nm je běžná rentgenka s mědí"
+     ],
+     "zdroj": "P03, s. 12; příklad mimo podklady"
+    },
+    {
+     "id": "bragg-dlouha",
+     "typ": "co-kdyz",
+     "zkouska": "31",
+     "otazka": "Proč nejde krystalovou mřížku měřit difrakcí viditelného světla?",
+     "jadro": "Z $2d\\sin\\theta = n\\lambda$ plyne podmínka **$\\lambda \\le 2d$**. Viditelné světlo má 400–700 nm, ale $2d$ je jen asi 0,6 nm.",
+     "body": [
+      "použitelné je rentgenové záření, elektrony a neutrony"
+     ],
+     "proc": "Sinus nemůže být větší než 1.",
+     "zdroj": "Úvaha z P03, s. 12 a 31"
+    },
+    {
+     "id": "ewald",
+     "typ": "postup",
+     "zkouska": "32",
+     "otazka": "Popiš Ewaldovu konstrukci.",
+     "jadro": "Grafický způsob, jak najít směry difrakce v reciproké mřížce.",
+     "body": [
+      "zakresli $\\vec k$ dopadající vlny tak, aby končil v počátku mřížky",
+      "z jeho začátku opiš kouli o poloměru $2\\pi/\\lambda$",
+      "difrakce nastane pro body, které leží **na povrchu koule**",
+      "směr odraženého svazku: $\\vec k' = \\vec k + \\vec G$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-ccff5c5d6e29623f1e78110fd48103557e7995f4.jpg",
+     "zdroj": "P03, s. 26–27"
+    },
+    {
+     "id": "ewald-dalsi-body",
+     "typ": "co-kdyz",
+     "zkouska": "32",
+     "otazka": "Na Ewaldově kouli neleží žádný bod reciproké mřížky. Jak difrakci vyvoláš?",
+     "jadro": "Buď **otočit krystal**, nebo **změnit vlnovou délku**.",
+     "body": [
+      "s krystalem se otáčí i reciproká mřížka",
+      "změna $\\lambda$ změní poloměr koule $2\\pi/\\lambda$",
+      "na tom stojí metoda rotujícího krystalu a Laueho metoda"
+     ],
+     "zdroj": "P03, s. 26–29"
+    }
+   ]
+  },
+  {
+   "nazev": "Rentgenové metody a strukturní faktor (33–34)",
+   "karty": [
+    {
+     "id": "rtg-prehled",
+     "typ": "vysvetli",
+     "zkouska": "33",
+     "otazka": "Vyjmenuj čtyři rentgenové difrakční metody a řekni, čím se liší záření a vzorek.",
+     "jadro": "Liší se tím, co se mění, aby byla splněna Braggova podmínka.",
+     "body": [
+      "**Laueho:** celé spektrum, nehybný monokrystal",
+      "**rotující krystal:** jedna $\\lambda$, monokrystal se otáčí",
+      "**Weissenbergova:** totéž a navíc se posouvá film",
+      "**prášková:** jedna $\\lambda$, prášek (polykrystal)"
+     ],
+     "zdroj": "P03, s. 46–55"
+    },
+    {
+     "id": "rtg-laue",
+     "typ": "nakresli",
+     "zkouska": "33",
+     "otazka": "Nakresli uspořádání Laueho metody. K čemu slouží?",
+     "jadro": "Svazek s celým spektrem dopadá na nehybný monokrystal, před ním a za ním je rovinný film. Určuje se **orientace a symetrie** krystalu.",
+     "body": [
+      "každá stopa patří jedné soustavě rovin",
+      "rovina si ze spektra vybere $\\lambda = 2d\\sin\\theta$",
+      "Si (100) dá 4četný obrazec, Si (111) 3četný"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/rtg-laue.svg",
+     "zdroj": "P03, s. 47–50"
+    },
+    {
+     "id": "rtg-prasek",
+     "typ": "nakresli",
+     "zkouska": "33",
+     "otazka": "Nakresli práškovou metodu. Proč na filmu vzniknou oblouky?",
+     "jadro": "Svazek s jednou $\\lambda$ dopadá na prášek uprostřed kruhového filmu. Paprsky vytvoří **kužely** s vrcholovým úhlem $4\\theta$, které film protnou v obloucích.",
+     "body": [
+      "určují se vzdálenosti rovin a struktura"
+     ],
+     "proc": "Zrnka jsou natočená náhodně. Vždy se najdou taková, která splní Braggovu podmínku pro dané $d$.",
+     "obrazek": "magistr/B2M34EPL/img/rtg-prasek.svg",
+     "zdroj": "P03, s. 55–57"
+    },
+    {
+     "id": "rtg-weissenberg",
+     "typ": "vysvetli",
+     "zkouska": "33",
+     "otazka": "Čím se Weissenbergova metoda liší od metody rotujícího krystalu a co tím získá?",
+     "jadro": "Clona propustí jen jednu vrstevnici stop a **film se posouvá souběžně s otáčením** krystalu. Stopy se rozvinou do plochy a nepřekrývají se.",
+     "body": [
+      "výsledkem je obraz jedné vrstvy reciproké mřížky"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/rtg-weissenberg.svg",
+     "zdroj": "P03, s. 52–54"
+    },
+    {
+     "id": "strukturni-faktor",
+     "typ": "vysvetli",
+     "zkouska": "34",
+     "otazka": "Co je strukturní faktor a jak se projeví v difrakčním obraze?",
+     "jadro": "Součet vln rozptýlených všemi atomy buňky: $F = \\sum_j f_j\\,e^{-i\\vec G\\cdot\\vec r_j}$. Určuje **intenzitu** maxim, $I \\sim |F|^2$.",
+     "body": [
+      "$f_j$ = jak silně rozptyluje atom $j$",
+      "$\\vec r_j$ = jeho poloha v buňce",
+      "když $F = 0$, maximum zmizí, i když Braggova podmínka platí"
+     ],
+     "zdroj": "P03, s. 20–21"
+    },
+    {
+     "id": "strukturni-bcc-fcc",
+     "typ": "co-kdyz",
+     "zkouska": "34",
+     "otazka": "Které reflexe (hkl) chybí u mřížky BCC a které u FCC? Rozhodni pro (100), (110) a (111).",
+     "jadro": "**BCC:** chybí reflexe s lichým součtem $h+k+l$. **FCC:** zůstanou jen indexy všechny liché nebo všechny sudé.",
+     "body": [
+      "(100): chybí u obou",
+      "(110): BCC ano, FCC ne",
+      "(111): BCC ne, FCC ano"
+     ],
+     "proc": "Podle toho, co chybí, se pozná typ mřížky.",
+     "zdroj": "P03, s. 23–24"
+    }
+   ]
+  },
+  {
+   "nazev": "Elektronová difrakce a Brillouinova zóna (35–36)",
+   "karty": [
+    {
+     "id": "elektrony-energie",
+     "typ": "odhad",
+     "zkouska": "35",
+     "otazka": "Jakou energii mají mít elektrony pro difrakci na krystalu a proč?",
+     "jadro": "Řádově **100–300 eV**. Jejich vlnová délka pak vyjde kolem 1 Å, tedy jako vzdálenost atomů.",
+     "body": [
+      "1 Å = 0,1 nm",
+      "typický rozsah 10 eV až 1 keV",
+      "slid s. 66 uvádí 40 eV, to odpovídá vlnové délce 2 Å"
+     ],
+     "zdroj": "P03, s. 31 a 66"
+    },
+    {
+     "id": "elektrony-vzorec",
+     "typ": "vzorec",
+     "zkouska": "35",
+     "otazka": "Jak z vlnové délky elektronu spočítáš jeho energii? Dosaď $\\lambda = 1$ Å.",
+     "jadro": "$E = \\dfrac{h^2}{2m_e\\lambda^2}$, pro 1 Å vyjde asi **150 eV**.",
+     "body": [
+      "plyne z $\\lambda = h/p$ a $E = p^2/2m_e$",
+      "$h$ = Planckova konstanta, $m_e$ = hmotnost elektronu"
+     ],
+     "zdroj": "P03, s. 31; dosazení dopočítané"
+    },
+    {
+     "id": "bz-co",
+     "typ": "vysvetli",
+     "zkouska": "36",
+     "otazka": "Co je 1. Brillouinova zóna?",
+     "jadro": "Oblast vlnových vektorů $\\vec k$ kolem počátku reciproké mřížky, která obsahuje **všechny navzájem různé stavy** elektronů a fononů.",
+     "body": [
+      "v 1D je to interval $-\\pi/a$ až $\\pi/a$",
+      "není to místo v krystalu, jednotka je 1/m"
+     ],
+     "zdroj": "P03, s. 2–6"
+    },
+    {
+     "id": "bz-vznik",
+     "typ": "nakresli",
+     "zkouska": "36",
+     "otazka": "Nakresli, jak vznikne 1. Brillouinova zóna pro 2D mřížku.",
+     "jadro": "Je to oblast uvnitř kolmic vedených v půlce spojnic počátku se sousedními body **reciproké** mřížky.",
+     "body": [
+      "z krystalu udělej reciprokou mřížku s roztečemi $2\\pi/a$ a $2\\pi/b$",
+      "spoj počátek se sousedy",
+      "v půlce veď kolmice (ve 3D roviny)",
+      "vyšrafuj oblast kolem počátku"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/bz-vznik.svg",
+     "zdroj": "P03, s. 2"
+    },
+    {
+     "id": "bz-proc",
+     "typ": "vysvetli",
+     "zkouska": "36",
+     "otazka": "Proč se 1. Brillouinova zóna zavádí?",
+     "jadro": "Energie se v reciprokém prostoru opakuje: **$E(\\vec k + \\vec G) = E(\\vec k)$**. Stačí ji proto popsat v jedné zóně.",
+     "body": [
+      "$\\vec G$ = vektor reciproké mřížky",
+      "totéž platí pro fonony, $\\omega(\\vec q)$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/bz-pasy.svg",
+     "zdroj": "P03, s. 6; P07, s. 18"
+    },
+    {
+     "id": "bz-hranice",
+     "typ": "co-kdyz",
+     "zkouska": "36",
+     "otazka": "Co se stane s elektronem, jehož $k$ dosáhne hranice zóny $\\pi/a$?",
+     "jadro": "Má vlnovou délku $\\lambda = 2a$ a splní Braggovu podmínku. Vlna se odráží od atomových rovin a vznikne **zakázaný pás**.",
+     "body": [
+      "$2a\\sin 90° = \\lambda$"
+     ],
+     "zdroj": "P07, s. 18; spojení s Braggem doplněno"
+    }
+   ]
+  },
+  {
+   "nazev": "Iontová vazba, σ a π (37–38)",
+   "karty": [
+    {
+     "id": "madelung-co",
+     "typ": "vysvetli",
+     "zkouska": "37",
+     "otazka": "Co je Madelungova konstanta?",
+     "jadro": "Bezrozměrné číslo, které vznikne sečtením **Coulombových interakcí jednoho iontu se všemi ostatními** v krystalu. Závisí jen na typu struktury.",
+     "body": [
+      "NaCl: 1,748",
+      "CsCl: 1,763",
+      "ZnS (sfalerit): 1,638"
+     ],
+     "zdroj": "P02b, s. 6–8"
+    },
+    {
+     "id": "madelung-vzorec",
+     "typ": "vzorec",
+     "zkouska": "37",
+     "otazka": "Napiš Coulombovu energii iontu v krystalu s Madelungovou konstantou $\\alpha$.",
+     "jadro": "$U = -\\alpha\\dfrac{e^2}{4\\pi\\varepsilon_0 R}$",
+     "body": [
+      "$R$ = vzdálenost nejbližších iontů",
+      "$e$ = náboj iontu (pro Na⁺ a Cl⁻)",
+      "NaCl: $R = 0{,}282$ nm, $U \\approx -8{,}9$ eV"
+     ],
+     "proc": "Záporné znaménko znamená, že přitahování převažuje a krystal drží pohromadě.",
+     "zdroj": "P02b, s. 6; číslo pro NaCl dopočítané"
+    },
+    {
+     "id": "sigma-pi",
+     "typ": "vysvetli",
+     "zkouska": "38",
+     "otazka": "Charakterizuj vazbu σ a vazbu π.",
+     "jadro": "**σ:** orbitaly se překrývají čelně, elektrony jsou hlavně **na spojnici** jader. **π:** orbitaly p se překrývají bočně, elektrony jsou **mimo spojnici**.",
+     "body": [
+      "σ je pevnější",
+      "π vzniká jen navíc k σ, v násobných vazbách"
+     ],
+     "proc": "Boční překryv je menší než čelní, proto je π slabší.",
+     "zdroj": "P02b, s. 19–20"
+    },
+    {
+     "id": "ethen",
+     "typ": "nakresli",
+     "zkouska": "38",
+     "otazka": "Nakresli vzorec ethenu C₂H₄ a označ, které vazby jsou σ a které π.",
+     "jadro": "Mezi uhlíky je dvojná vazba: **1 σ + 1 π**. Všechny čtyři vazby C–H jsou σ.",
+     "body": [
+      "σ leží mezi jádry",
+      "π má dvě části, nad spojnicí a pod ní"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/vazby-ethen.svg",
+     "zdroj": "P02b, s. 19–20; příklad mimo podklady"
+    },
+    {
+     "id": "vazby-pocet",
+     "typ": "vysvetli",
+     "zkouska": "38",
+     "otazka": "Kolik vazeb σ a π tvoří jednoduchou, dvojnou a trojnou vazbu?",
+     "jadro": "Jednoduchá **1 σ**, dvojná **1 σ + 1 π**, trojná **1 σ + 2 π**.",
+     "body": [
+      "Si a diamant mají jen vazby σ",
+      "grafen má navíc π, její elektrony vedou proud"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/vazby-c-c.svg",
+     "zdroj": "P02b, s. 19–23; příklady částečně mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Elektronegativita a vlastnosti krystalů (39–40)",
+   "karty": [
+    {
+     "id": "eln-co",
+     "typ": "vysvetli",
+     "zkouska": "39",
+     "otazka": "Co je elektronegativita?",
+     "jadro": "Schopnost atomu ve vazbě **přitahovat vazebné elektrony**. Je to číslo bez jednotky.",
+     "body": [
+      "nejmenší má Fr 0,7, největší F 4,0",
+      "v tabulce roste doprava a nahoru"
+     ],
+     "proc": "Doprava roste náboj jádra, nahoru jsou vazebné elektrony blíž k jádru.",
+     "zdroj": "P02b, s. 26; zdůvodnění doplněno"
+    },
+    {
+     "id": "eln-vazba",
+     "typ": "vysvetli",
+     "zkouska": "39",
+     "otazka": "Jak souvisí rozdíl elektronegativit s typem vazby?",
+     "jadro": "Čím větší je rozdíl $\\Delta X$, tím víc jsou elektrony posunuté k jednomu atomu a tím je vazba iontovější.",
+     "body": [
+      "$\\Delta X < 0{,}4$: nepolární kovalentní",
+      "$\\Delta X$ od 0,4 do 1,7: polární kovalentní",
+      "$\\Delta X \\ge 1{,}7$: iontová"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/elektronegativita.svg",
+     "zdroj": "P02b, s. 28–29"
+    },
+    {
+     "id": "eln-priklady",
+     "typ": "co-kdyz",
+     "zkouska": "39",
+     "otazka": "Urči typ vazby Si–Si, Ga–As a Na–Cl. Elektronegativity: Si 1,8; Ga 1,6; As 2,0; Na 0,9; Cl 3,0.",
+     "jadro": "Si–Si: $\\Delta X = 0$, **nepolární**. Ga–As: 0,4, **slabě polární**. Na–Cl: 2,1, **iontová**.",
+     "body": [
+      "u NaCl přejde elektron k Cl, vznikne Na⁺ a Cl⁻"
+     ],
+     "zdroj": "P02b, s. 28–32"
+    },
+    {
+     "id": "vlastnosti-krystalu",
+     "typ": "vysvetli",
+     "zkouska": "40",
+     "otazka": "Jaké vlastnosti mají iontové, kovalentní, kovové a molekulové krystaly? Ke každému uveď příklad.",
+     "jadro": "Vlastnosti určuje pevnost vazby a to, zda se elektrony mohou volně pohybovat.",
+     "body": [
+      "**iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé",
+      "**kovalentní** (diamant, Si): tvrdé, vysoký bod tání, většinou nevodivé",
+      "**kovové** (Cu, Fe): kujné, vodivé, různý bod tání",
+      "**molekulové** (Ar): měkké, nízký bod tání, nevodivé"
+     ],
+     "zdroj": "P02b, s. 53"
+    },
+    {
+     "id": "vlastnosti-energie",
+     "typ": "odhad",
+     "zkouska": "40",
+     "otazka": "Seřaď vazby podle energie: kovová, van der Waalsova, kovalentní, vodíková. O kolik se liší krajní dvě?",
+     "jadro": "**Kovalentní > kovová > vodíková > van der Waalsova.** Krajní se liší asi stokrát.",
+     "body": [
+      "kovalentní 400–600 kJ/mol",
+      "kovová i iontová 200–400 kJ/mol",
+      "vodíková 20–30 kJ/mol",
+      "van der Waalsova 4–8 kJ/mol"
+     ],
+     "proc": "Tepelná energie při 300 K je asi 2,5 kJ/mol, proto slabě vázané krystaly tají při nízké teplotě.",
+     "zdroj": "P02b, s. 52"
+    }
+   ]
+  },
+  {
+   "nazev": "Hybridizace a vazby v GaAs a Si (41–43)",
+   "karty": [
+    {
+     "id": "hybridizace-co",
+     "typ": "vysvetli",
+     "zkouska": "41",
+     "otazka": "Co je hybridizace orbitalů?",
+     "jadro": "Orbitaly s a p **jednoho atomu** se zkombinují a vzniknou nové, navzájem rovnocenné orbitaly.",
+     "body": [
+      "počet orbitalů se zachová: 1 s + 3 p dá 4 orbitaly sp³"
+     ],
+     "proc": "Rovnocenné orbitaly míří do různých směrů a dovolí atomu vytvořit víc pevných vazeb.",
+     "zdroj": "P02b, s. 21"
+    },
+    {
+     "id": "hybridizace-sp3",
+     "typ": "nakresli",
+     "zkouska": "41",
+     "otazka": "Nakresli hybridizaci sp³. Uveď úhel mezi orbitaly a příklad.",
+     "jadro": "Čtyři orbitaly míří do rohů **čtyřstěnu** a svírají **109,5°**.",
+     "body": [
+      "složení: 1 orbital s + 3 orbitaly p",
+      "příklady: diamant, Si, CH₄"
+     ],
+     "proc": "Čtyři stejné orbitaly se odpuzují a rozmístí se co nejdál od sebe.",
+     "obrazek": "magistr/B2M34EPL/img/paste-cf9365a83f66c37a3b93c19e698909a84f0e3b54.jpg",
+     "zdroj": "P02b, s. 22"
+    },
+    {
+     "id": "hybridizace-sp2",
+     "typ": "nakresli",
+     "zkouska": "41",
+     "otazka": "Nakresli hybridizaci sp². Uveď úhel mezi orbitaly a příklad.",
+     "jadro": "Tři orbitaly leží **v jedné rovině** a svírají **120°**.",
+     "body": [
+      "složení: 1 orbital s + 2 orbitaly p",
+      "třetí orbital p zůstane kolmo k rovině a tvoří vazbu π",
+      "příklady: grafit, grafen"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-cc235ec1bc49869d37dff61887b2a762f5794d2a.jpg",
+     "zdroj": "P02b, s. 22–23"
+    },
+    {
+     "id": "hybridizace-sp",
+     "typ": "nakresli",
+     "zkouska": "41",
+     "otazka": "Nakresli hybridizaci sp. Uveď úhel mezi orbitaly a příklad.",
+     "jadro": "Dva orbitaly leží **na přímce** a svírají **180°**.",
+     "body": [
+      "složení: 1 orbital s + 1 orbital p",
+      "příklady: acetylen, CO₂"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-da85349811b5efd035f4423d390552f5a42efccd.jpg",
+     "zdroj": "P02b, s. 22–23; příklady doplněny"
+    },
+    {
+     "id": "vazba-gaas",
+     "typ": "vysvetli",
+     "zkouska": "42",
+     "otazka": "Jaká vazba je v krystalu GaAs a proč?",
+     "jadro": "Převážně **kovalentní s částečně iontovým charakterem** (polární).",
+     "body": [
+      "elektronegativity Ga 1,6 a As 2,0, rozdíl 0,4",
+      "elektrony jsou trochu posunuté k As",
+      "hybridizace sp³, sfaleritová mřížka"
+     ],
+     "zdroj": "P02b, s. 28 a 32"
+    },
+    {
+     "id": "vazba-si",
+     "typ": "vysvetli",
+     "zkouska": "43",
+     "otazka": "Jaká vazba je v krystalu Si a proč?",
+     "jadro": "**Čistě kovalentní.** Všechny atomy jsou stejné, rozdíl elektronegativit je nulový.",
+     "body": [
+      "hybridizace sp³",
+      "4 sousedé v rozích čtyřstěnu",
+      "diamantová mřížka"
+     ],
+     "zdroj": "P02b, s. 22 a 32"
+    }
+   ]
+  },
+  {
+   "nazev": "Van der Waalsova vazba a hustota stavů (44–45)",
+   "karty": [
+    {
+     "id": "vdw-vznik",
+     "typ": "vysvetli",
+     "zkouska": "44",
+     "otazka": "Jak vzniká van der Waalsova vazba?",
+     "jadro": "Elektronový obal se náhodně vychýlí a vznikne **okamžitý dipól**. Ten **indukuje dipól** v sousedním atomu a oba se slabě přitahují.",
+     "body": [
+      "dipól = oddělený kladný a záporný náboj",
+      "drží krystaly inertních plynů: Ar, Kr, Xe"
+     ],
+     "zdroj": "P02b, s. 40–44"
+    },
+    {
+     "id": "vdw-potencial",
+     "typ": "vzorec",
+     "zkouska": "44",
+     "otazka": "Jak závisí energie van der Waalsovy vazby na vzdálenosti $R$? Co brání atomům se dotknout?",
+     "jadro": "Přitahování $U \\sim -\\dfrac{1}{R^6}$. Na krátkou vzdálenost převládne **odpuzování** překrytých obalů, přibližně $\\dfrac{1}{R^{12}}$.",
+     "body": [
+      "součet je Lennardův-Jonesův potenciál",
+      "rovnováha je v minimu součtu",
+      "vazba je slabá, řádově 0,01–0,1 eV"
+     ],
+     "zdroj": "P02b, s. 40–41"
+    },
+    {
+     "id": "hustota-co",
+     "typ": "vysvetli",
+     "zkouska": "45",
+     "otazka": "Co vyjadřuje hustota stavů $g(E)$?",
+     "jadro": "Kolik **dovolených stavů** pro elektrony připadá na jednotkový interval energie a jednotkový objem krystalu.",
+     "body": [
+      "říká jen, kolik míst existuje, ne kolik je obsazených",
+      "obsazení udává Fermiho-Diracova funkce"
+     ],
+     "zdroj": "P07, s. 22–23"
+    },
+    {
+     "id": "hustota-nakresli",
+     "typ": "nakresli",
+     "zkouska": "45",
+     "otazka": "Nakresli hustotu stavů v objemovém polovodiči.",
+     "jadro": "Dvě odmocninové větve od hran pásů: $g_c \\sim \\sqrt{E - E_c}$ nahoru a $g_v \\sim \\sqrt{E_v - E}$ dolů. V zakázaném pásu je $g = 0$.",
+     "body": [
+      "$E_c$ = dno vodivostního pásu",
+      "$E_v$ = vrchol valenčního pásu",
+      "větší efektivní hmotnost = strmější větev"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-hustota-stavu.svg",
+     "zdroj": "P07, s. 22–23"
+    }
+   ]
+  },
+  {
+   "nazev": "Elektron v periodickém potenciálu (46–48)",
+   "karty": [
+    {
+     "id": "bloch-oscilace",
+     "typ": "vysvetli",
+     "zkouska": "46",
+     "otazka": "Co jsou Blochovy oscilace a jak vznikají?",
+     "jadro": "Elektron v krystalu ve stálém elektrickém poli **kmitá**. Jeho $k$ roste rovnoměrně, na hranici zóny $\\pi/a$ se objeví v $-\\pi/a$ a vše se opakuje.",
+     "body": [
+      "$\\hbar\\,\\dfrac{dk}{dt} = -e\\mathcal E$, kde $\\mathcal E$ je intenzita pole",
+      "rychlost $v = \\dfrac1\\hbar\\dfrac{dE}{dk}$ přitom mění znaménko"
+     ],
+     "zdroj": "P07, s. 18 a 26; samotné oscilace doplněny"
+    },
+    {
+     "id": "bloch-perioda",
+     "typ": "vzorec",
+     "zkouska": "46",
+     "otazka": "Jaká je perioda Blochových oscilací a proč je v běžném krystalu nepozorujeme?",
+     "jadro": "$T_B = \\dfrac{2\\pi\\hbar}{e\\mathcal E a}$. Elektron se **srazí dřív**, než jednu periodu dokončí.",
+     "body": [
+      "Si při poli 10 kV/cm: asi 8 ps, srážky přicházejí po desetinách ps",
+      "v supermřížce je perioda $a$ větší, $T_B$ kratší a jev je vidět"
+     ],
+     "zdroj": "Mimo podklady; vychází z P07, s. 26"
+    },
+    {
+     "id": "bloch-funkce",
+     "typ": "vzorec",
+     "zkouska": "47",
+     "otazka": "Napiš Blochovu funkci a řekni, z čeho vyplývá.",
+     "jadro": "$\\psi_{\\vec k}(\\vec r) = u_{\\vec k}(\\vec r)\\,e^{i\\vec k\\cdot\\vec r}$. Je to řešení Schrödingerovy rovnice v **periodickém potenciálu** krystalu.",
+     "body": [
+      "$u_{\\vec k}$ má stejnou periodu jako mřížka",
+      "$e^{i\\vec k\\cdot\\vec r}$ je rovinná vlna",
+      "vyplývá z translační symetrie krystalu"
+     ],
+     "zdroj": "P07, s. 15–16"
+    },
+    {
+     "id": "kronig-penney",
+     "typ": "vysvetli",
+     "zkouska": "48",
+     "otazka": "Co je Kronigův-Penneyho model a co z něj vychází?",
+     "jadro": "Potenciál krystalu nahradí **periodickou řadou pravoúhlých jam a bariér**. Vyjdou dovolené pásy energie oddělené zakázanými pásy.",
+     "body": [
+      "jáma šířky $a$",
+      "bariéra šířky $b$ a výšky $V_0$",
+      "řeší se Schrödingerova rovnice"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/paste-495e2e59fad604ab7fcd627a8dc2d0ef25d03711.jpg",
+     "zdroj": "P07, s. 41–42"
+    }
+   ]
+  },
+  {
+   "nazev": "Vnější vlivy na pásovou strukturu (49–51)",
+   "karty": [
+    {
+     "id": "tlak-pasy",
+     "typ": "vysvetli",
+     "zkouska": "49",
+     "otazka": "Jak působí tlak na pásovou strukturu polovodiče?",
+     "jadro": "Změní **mřížkovou konstantu**, a tím překryv orbitalů a polohu pásů.",
+     "body": [
+      "mění se šířka zakázaného pásu $E_g$",
+      "jednosměrné napětí rozštěpí pásy lehkých a těžkých děr",
+      "mění se efektivní hmotnosti",
+      "GaAs: všestranný tlak $E_g$ zvětšuje (mimo podklady)"
+     ],
+     "zdroj": "P07, s. 47"
+    },
+    {
+     "id": "tlak-cmos",
+     "typ": "vysvetli",
+     "zkouska": "49",
+     "otazka": "K čemu se v CMOS využívá pnutý křemík?",
+     "jadro": "Pnutí mění efektivní hmotnost, takže nosiče jsou pohyblivější. **Tah zrychlí elektrony v NMOS, tlak zrychlí díry v PMOS.**",
+     "body": [
+      "díry jsou bez pnutí 2–3× pomalejší než elektrony",
+      "PMOS proto musel být širší než NMOS"
+     ],
+     "zdroj": "P07, s. 47; přiřazení tahu a tlaku doplněno"
+    },
+    {
+     "id": "teplota-pasy",
+     "typ": "vzorec",
+     "zkouska": "50",
+     "otazka": "Jak se $E_g$ mění s teplotou? Uveď hodnoty pro Si.",
+     "jadro": "S rostoucí teplotou **klesá**: $E_g(T) = E_g(0) - \\dfrac{\\alpha T^2}{T + \\beta}$ (Varshniho vztah).",
+     "body": [
+      "$\\alpha, \\beta$ = konstanty materiálu",
+      "Si: 1,17 eV při 0 K, 1,12 eV při 300 K"
+     ],
+     "proc": "Atomy víc kmitají a mřížka se roztáhne, tím se pásy posunou k sobě.",
+     "zdroj": "P07, s. 46; hodnoty pro Si mimo podklady"
+    },
+    {
+     "id": "landau-co",
+     "typ": "vzorec",
+     "zkouska": "51",
+     "otazka": "Kdy vznikají Landauovy hladiny a jakou mají energii?",
+     "jadro": "V **silném magnetickém poli** při nízké teplotě. Obíhání elektronu kolmo k poli se kvantuje: $E_n = (n + \\tfrac12)\\hbar\\omega_c + \\dfrac{\\hbar^2k_z^2}{2m^*}$.",
+     "body": [
+      "cyklotronová frekvence $\\omega_c = \\dfrac{eB}{m^*}$",
+      "$m^*$ = efektivní hmotnost, $n = 0, 1, 2, \\dots$",
+      "podél pole ($k_z$) zůstává pohyb volný"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-landau.png",
+     "zdroj": "P07, s. 48"
+    },
+    {
+     "id": "landau-podminka",
+     "typ": "co-kdyz",
+     "zkouska": "51",
+     "otazka": "GaAs v poli 10 T má $\\hbar\\omega_c \\approx 17$ meV. Budou hladiny zřetelné při 300 K a při 4 K?",
+     "jadro": "Při **4 K ano** ($k_BT = 0{,}34$ meV), při **300 K ne** ($k_BT = 26$ meV).",
+     "body": [
+      "podmínka 1: $\\hbar\\omega_c \\gg k_BT$",
+      "podmínka 2: $\\omega_c\\tau \\gg 1$, elektron stihne oběhnout mezi srážkami"
+     ],
+     "proc": "Je-li $k_BT$ větší než rozestup hladin, tepelný pohyb je zamaže.",
+     "zdroj": "Mimo podklady; jev P07, s. 48"
+    }
+   ]
+  },
+  {
+   "nazev": "Hallův jev a závislosti E(k) (52–55)",
+   "karty": [
+    {
+     "id": "hall-vznik",
+     "typ": "vysvetli",
+     "zkouska": "52",
+     "otazka": "Popiš, jak vzniká Hallovo napětí.",
+     "jadro": "Vzorkem teče proud a kolmo na něj působí magnetické pole. **Lorentzova síla** hromadí nosiče na jedné straně, a tak vznikne příčné napětí.",
+     "body": [
+      "hromadění skončí, když se elektrická a magnetická síla vyrovnají",
+      "$q E_y = q v_x B_z$"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-hall.png",
+     "zdroj": "P12, s. 10"
+    },
+    {
+     "id": "hall-vzorec",
+     "typ": "vzorec",
+     "zkouska": "52",
+     "otazka": "Napiš vztah pro Hallovo napětí. Co se z něj dá zjistit?",
+     "jadro": "$U_H = \\dfrac{IB}{qnt}$, Hallova konstanta $R_H = \\dfrac{1}{qn}$.",
+     "body": [
+      "$t$ = tloušťka vzorku, $n$ = koncentrace nosičů",
+      "znaménko: typ nosičů (elektrony, díry)",
+      "velikost: koncentrace $n$",
+      "spolu s vodivostí $\\sigma$: pohyblivost $\\mu = |R_H|\\sigma$"
+     ],
+     "zdroj": "P12, s. 10; P09, s. 58–60"
+    },
+    {
+     "id": "ek-si",
+     "typ": "nakresli",
+     "zkouska": "53",
+     "otazka": "Nakresli $E(k)$ pro elektrony a díry v Si. Kde leží minimum a maximum?",
+     "jadro": "Si je **nepřímý** polovodič, $E_g \\approx 1{,}12$ eV. Maximum valenčního pásu je v $\\Gamma$ ($k = 0$), minimum vodivostního **mimo $\\Gamma$**, blízko bodu $X$.",
+     "body": [
+      "valenční pás: větev těžkých a lehkých děr",
+      "minim je 6, ve směrech typu [100]"
+     ],
+     "proc": "Při přechodu se musí změnit i $k$, proto je potřeba fonon a Si špatně svítí.",
+     "obrazek": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png",
+     "zdroj": "P07, s. 44; P08, s. 3"
+    },
+    {
+     "id": "ek-gaas",
+     "typ": "nakresli",
+     "zkouska": "54",
+     "otazka": "Nakresli $E(k)$ pro elektrony a díry v GaAs. Kde leží minimum a maximum?",
+     "jadro": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}42$ eV. Minimum vodivostního i maximum valenčního pásu jsou v bodě **$\\Gamma$** ($k = 0$).",
+     "body": [
+      "valenční pás: těžké a lehké díry",
+      "výš leží boční minima $L$ (asi o 0,3 eV) a $X$"
+     ],
+     "proc": "Elektron může přejít bez změny $k$, proto se GaAs hodí na LED a lasery.",
+     "obrazek": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png",
+     "zdroj": "P07, s. 44; P08, s. 3"
+    },
+    {
+     "id": "ek-vlastnosti",
+     "typ": "vzorec",
+     "zkouska": "55",
+     "otazka": "Které vlastnosti elektronu se dají odečíst z $E(k)$ ve vodivostním pásu a jak?",
+     "jadro": "**Rychlost** ze sklonu: $v = \\dfrac1\\hbar\\dfrac{dE}{dk}$. **Efektivní hmotnost** ze zakřivení: $\\dfrac{1}{m^*} = \\dfrac{1}{\\hbar^2}\\dfrac{d^2E}{dk^2}$.",
+     "body": [
+      "odezva na sílu: $\\hbar\\,\\dfrac{dk}{dt} = F$",
+      "poloha a počet minim: přímý nebo nepřímý polovodič",
+      "úzké (hodně zakřivené) minimum = malá hmotnost"
+     ],
+     "zdroj": "P07, s. 25–29"
+    }
+   ]
+  },
+  {
+   "nazev": "Rozdělovací funkce (56–58)",
+   "karty": [
+    {
+     "id": "mb-nakresli",
+     "typ": "nakresli",
+     "zkouska": "56",
+     "otazka": "Nakresli Maxwellovu-Boltzmannovu funkci pro 300 K a napiš její vzorec.",
+     "jadro": "$f_{MB} = \\exp\\left(-\\dfrac{E - E_F}{k_BT}\\right)$, klesající exponenciála. V $E = E_F$ má hodnotu 1.",
+     "body": [
+      "při 300 K je $k_BT \\approx 26$ meV",
+      "$E_F$ = Fermiho hladina",
+      "v logaritmickém měřítku je to přímka"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-FD-MB.png",
+     "zdroj": "P08, s. 6–8"
+    },
+    {
+     "id": "mb-platnost",
+     "typ": "co-kdyz",
+     "zkouska": "56",
+     "otazka": "Kdy smíš Fermiho-Diracovu funkci nahradit Maxwellovou-Boltzmannovou? Vyčísli pro 300 K.",
+     "jadro": "Když $E - E_F > 3k_BT$, tedy při 300 K asi **78 meV** nad Fermiho hladinou.",
+     "body": [
+      "platí to v nedegenerovaném polovodiči",
+      "pod $E_F$ by funkce vyšla větší než 1, a to pravděpodobnost být nemůže"
+     ],
+     "proc": "Jednička ve jmenovateli $1 + e^x$ je pak proti $e^x$ zanedbatelná.",
+     "zdroj": "P08, s. 6–8"
+    },
+    {
+     "id": "fd-nakresli",
+     "typ": "nakresli",
+     "zkouska": "57",
+     "otazka": "Nakresli Fermiho-Diracovu funkci pro 0 K a 300 K a napiš její vzorec.",
+     "jadro": "$f = \\dfrac{1}{1 + \\exp\\left(\\frac{E - E_F}{k_BT}\\right)}$. Při **0 K** je to schod z 1 na 0 v $E_F$, při **300 K** je schod rozmazaný.",
+     "body": [
+      "vždy $f(E_F) = 1/2$",
+      "rozmazání je široké několik $k_BT$, asi 0,1 eV"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-rozdelovaci-funkce.png",
+     "zdroj": "P08, s. 7–8"
+    },
+    {
+     "id": "fd-co",
+     "typ": "vysvetli",
+     "zkouska": "58",
+     "otazka": "Co určuje Fermiho-Diracova funkce?",
+     "jadro": "**Pravděpodobnost, že stav s energií $E$ je obsazen elektronem** v tepelné rovnováze při teplotě $T$.",
+     "body": [
+      "pravděpodobnost díry je $1 - f(E)$",
+      "koncentrace elektronů: $n = \\int g_c(E)\\,f(E)\\,dE$",
+      "platí pro částice s Pauliho principem"
+     ],
+     "zdroj": "P08, s. 5–8"
+    }
+   ]
+  },
+  {
+   "nazev": "Proud, náboj a Fermiho hladiny (59–62)",
+   "karty": [
+    {
+     "id": "proud-elektrony",
+     "typ": "vzorec",
+     "zkouska": "59",
+     "otazka": "Napiš rovnici proudové hustoty elektronů a pojmenuj její členy.",
+     "jadro": "$\\vec j_n = e\\,n\\,\\mu_n\\vec E + e\\,D_n\\nabla n$. První člen je **drift**, druhý **difúze**.",
+     "body": [
+      "drift: pohyb v elektrickém poli $\\vec E$",
+      "difúze: pohyb kvůli gradientu koncentrace $\\nabla n$",
+      "$\\mu_n$ = pohyblivost, $D_n$ = difúzní koeficient",
+      "Einsteinův vztah: $D_n = \\mu_nk_BT/e$"
+     ],
+     "zdroj": "P09, s. 40"
+    },
+    {
+     "id": "poisson",
+     "typ": "vzorec",
+     "zkouska": "60",
+     "otazka": "Napiš Poissonovu rovnici pro polovodič. Co vyjadřuje?",
+     "jadro": "$\\nabla\\cdot(\\varepsilon\\nabla\\psi) = -e\\,(p - n + N_D^+ - N_A^-)$. Spojuje **rozložení náboje** s **elektrostatickým potenciálem** $\\psi$.",
+     "body": [
+      "$p, n$ = koncentrace děr a elektronů",
+      "$N_D^+, N_A^-$ = ionizované donory a akceptory",
+      "$\\varepsilon$ = permitivita, pole $\\vec E = -\\nabla\\psi$"
+     ],
+     "zdroj": "P09, s. 33–34"
+    },
+    {
+     "id": "fermi-vlastni",
+     "typ": "vzorec",
+     "zkouska": "61",
+     "otazka": "Kde leží Fermiho hladina ve vlastním polovodiči a co ji určuje?",
+     "jadro": "Skoro **uprostřed zakázaného pásu**. Určuje ji podmínka $n = p$: $E_F = \\dfrac{E_c + E_v}{2} + \\dfrac34k_BT\\ln\\dfrac{m_p^*}{m_n^*}$.",
+     "body": [
+      "posun od středu závisí na poměru efektivních hmotností a na teplotě",
+      "při 300 K jde o jednotky až desítky meV"
+     ],
+     "proc": "Jsou-li díry těžší, je u valenčního pásu víc stavů a hladina se posune výš, aby zůstalo $n = p$.",
+     "zdroj": "P08, s. 13; velikost posunu dopočítaná"
+    },
+    {
+     "id": "kvazifermi",
+     "typ": "vysvetli",
+     "zkouska": "62",
+     "otazka": "Co jsou kvazifermiho hladiny a kdy se zavádějí?",
+     "jadro": "Dvě oddělené hladiny, $E_{Fn}$ pro elektrony a $E_{Fp}$ pro díry. Zavádějí se **mimo rovnováhu**, např. při osvětlení nebo přiloženém napětí.",
+     "body": [
+      "$np = n_i^2\\exp\\dfrac{E_{Fn} - E_{Fp}}{k_BT}$",
+      "v rovnováze splynou v jednu $E_F$"
+     ],
+     "proc": "Uvnitř pásu se nosiče ustálí rychle, mezi pásy pomalu. Každý pás má proto svou hladinu.",
+     "zdroj": "P08, s. 33"
+    }
+   ]
+  },
+  {
+   "nazev": "Difúze a rekombinace (63–67)",
+   "karty": [
+    {
+     "id": "difuzni-rovnice",
+     "typ": "vzorec",
+     "zkouska": "63",
+     "otazka": "Napiš difúzní rovnici pro nadbytečné elektrony v polovodiči typu P.",
+     "jadro": "$\\dfrac{\\partial\\Delta n}{\\partial t} = D_n\\dfrac{\\partial^2\\Delta n}{\\partial x^2} - \\dfrac{\\Delta n}{\\tau_n} + G$. Členy vpravo: **difúze, rekombinace, generace**.",
+     "body": [
+      "$\\Delta n$ = elektrony navíc proti rovnováze",
+      "$\\tau_n$ = doba života",
+      "ustálený stav: $\\Delta n = \\Delta n(0)\\,e^{-x/L_n}$",
+      "difúzní délka $L_n = \\sqrt{D_n\\tau_n}$"
+     ],
+     "zdroj": "P10, s. 48–49"
+    },
+    {
+     "id": "srh-p",
+     "typ": "vzorec",
+     "zkouska": "64",
+     "otazka": "Na čem závisí rychlost fononové rekombinace elektronů v polovodiči typu P?",
+     "jadro": "Na záchytu **menšinových elektronů** na centrech: $R = \\dfrac{\\Delta n}{\\tau_n}$, kde $\\tau_n = \\dfrac{1}{\\sigma_nv_{th}N_t}$.",
+     "body": [
+      "$N_t$ = koncentrace rekombinačních center",
+      "$\\sigma_n$ = záchytný průřez centra pro elektrony",
+      "$v_{th}$ = tepelná rychlost",
+      "nejúčinnější jsou centra u středu zakázaného pásu"
+     ],
+     "proc": "Děr je v typu P dost, čeká se jen na záchyt elektronu.",
+     "zdroj": "P10, s. 12–13"
+    },
+    {
+     "id": "pasti-centra",
+     "typ": "vysvetli",
+     "zkouska": "65",
+     "otazka": "Jak se liší past a rekombinační centrum?",
+     "jadro": "**Past** nosič zachytí a po čase ho **vrátí** do stejného pásu. **Rekombinační centrum** zachytí elektron i díru a **pár zanikne**.",
+     "body": [
+      "past: typicky mělká hladina u okraje pásu, jen zdržuje",
+      "centrum: hluboká hladina u středu pásu, zkracuje dobu života"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-pasti-centra.png",
+     "zdroj": "P10, s. 9–10"
+    },
+    {
+     "id": "auger",
+     "typ": "vysvetli",
+     "zkouska": "66",
+     "otazka": "Co je Augerova rekombinace a kdy se uplatní?",
+     "jadro": "Elektron rekombinuje s dírou a uvolněnou energii předá **třetímu nosiči**. Uplatní se při **silné dotaci nebo injekci**.",
+     "body": [
+      "$R = C_nn^2p + C_pnp^2$",
+      "$C_n, C_p$ = Augerovy koeficienty",
+      "opačný děj je nárazová ionizace"
+     ],
+     "proc": "Musí se potkat tři nosiče, proto rychlost roste se třetí mocninou koncentrace.",
+     "obrazek": "magistr/B2M34EPL/img/slide-auger.png",
+     "zdroj": "P10, s. 22–23"
+    },
+    {
+     "id": "povrchova-rekombinace",
+     "typ": "vysvetli",
+     "zkouska": "67",
+     "otazka": "Proč dochází k povrchové rekombinaci a jak se potlačí?",
+     "jadro": "Na povrchu končí mřížka a zůstanou **nenasycené vazby**. Ty vytvoří hladiny v zakázaném pásu, které působí jako rekombinační centra.",
+     "body": [
+      "popisuje ji rychlost povrchové rekombinace $s$ (cm/s)",
+      "potlačí se pasivací, např. vrstvou SiO₂"
+     ],
+     "zdroj": "P10, s. 20–21; pasivace doplněna"
+    }
+   ]
+  },
+  {
+   "nazev": "Koncentrace nosičů, pohyblivost, degenerace (68–71)",
+   "karty": [
+    {
+     "id": "np-vztah",
+     "typ": "vzorec",
+     "zkouska": "68",
+     "otazka": "Jaký vztah platí mezi koncentrací elektronů a děr v nedegenerovaném polovodiči a proč?",
+     "jadro": "$n_0p_0 = n_i^2 = N_cN_v\\exp\\left(-\\dfrac{E_g}{k_BT}\\right)$. Součin **nezávisí na dotaci**, jen na materiálu a teplotě.",
+     "body": [
+      "$n_i$ = vlastní koncentrace",
+      "$N_c, N_v$ = efektivní hustoty stavů",
+      "platí jen v rovnováze"
+     ],
+     "proc": "V exponentu $n_0$ a $p_0$ má $E_F$ opačné znaménko, v součinu se vykrátí.",
+     "zdroj": "P08, s. 19"
+    },
+    {
+     "id": "np-priklad",
+     "typ": "vzorec",
+     "zkouska": "68",
+     "otazka": "Si má $n_i \\approx 10^{10}$ cm⁻³. Kolik je děr, když ho dotuješ $10^{16}$ donory na cm³?",
+     "jadro": "$p_0 = \\dfrac{n_i^2}{n_0} = \\dfrac{10^{20}}{10^{16}} =$ **$10^4$ cm⁻³**.",
+     "body": [
+      "všechny donory jsou při 300 K ionizované, $n_0 = 10^{16}$ cm⁻³"
+     ],
+     "zdroj": "Vztah P08, s. 19; příklad mimo podklady"
+    },
+    {
+     "id": "pohyblivost-dotace",
+     "typ": "nakresli",
+     "zkouska": "69",
+     "otazka": "Nakresli, jak pohyblivost elektronů v Si při 300 K závisí na koncentraci příměsí.",
+     "jadro": "Do asi $10^{15}$ cm⁻³ konstantní, kolem **1400 cm²/Vs**. Nad $10^{16}$ cm⁻³ klesá, při $10^{19}$ až $10^{20}$ na **70–90 cm²/Vs**.",
+     "body": [
+      "vodorovná osa je logaritmická",
+      "malá dotace: rozptyl na kmitech mřížky",
+      "velká dotace: rozptyl na ionizovaných příměsích"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-2026-pohyblivost-dotace.png",
+     "zdroj": "P09, s. 47–48"
+    },
+    {
+     "id": "srh-n",
+     "typ": "vzorec",
+     "zkouska": "70",
+     "otazka": "Jak se změní vzorec pro rychlost fononové rekombinace, když místo typu P máš typ N?",
+     "jadro": "Rozhodují **menšinové díry**: $R = \\dfrac{\\Delta p}{\\tau_p}$, kde $\\tau_p = \\dfrac{1}{\\sigma_pv_{th}N_t}$.",
+     "body": [
+      "$\\sigma_p$ = záchytný průřez centra pro díry",
+      "$N_t$ = koncentrace center, $v_{th}$ = tepelná rychlost"
+     ],
+     "proc": "Centra jsou v typu N skoro stále obsazená elektrony, čeká se na záchyt díry.",
+     "zdroj": "P10, s. 12–13"
+    },
+    {
+     "id": "degenerovany",
+     "typ": "vysvetli",
+     "zkouska": "71",
+     "otazka": "Čím se liší nedegenerovaný a degenerovaný polovodič?",
+     "jadro": "**Nedegenerovaný:** $E_F$ je v zakázaném pásu, dál než $3k_BT$ od okrajů. **Degenerovaný:** $E_F$ je u okraje pásu nebo přímo v pásu.",
+     "body": [
+      "$3k_BT$ je při 300 K asi 78 meV",
+      "nedegenerovaný: stačí Maxwellova-Boltzmannova funkce",
+      "degenerovaný: dotace asi od $10^{19}$ cm⁻³, nutná Fermiho-Diracova",
+      "degenerovaný se chová skoro jako kov"
+     ],
+     "zdroj": "P08, s. 10 a 20"
+    }
+   ]
+  },
+  {
+   "nazev": "Rychlost v GaAs a polarizace dielektrik (72–74)",
+   "karty": [
+    {
+     "id": "rychlost-gaas",
+     "typ": "nakresli",
+     "zkouska": "72",
+     "otazka": "Nakresli, jak rychlost elektronů v GaAs závisí na intenzitě elektrického pole.",
+     "jadro": "Nejdřív lineární růst $v = \\mu E$, **maximum asi $2\\cdot10^7$ cm/s** při 3–4 kV/cm, pak pokles a ustálení kolem $10^7$ cm/s.",
+     "body": [
+      "Si pro srovnání maximum nemá, roste až do ustálení"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-2026-rychlost-GaAs.png",
+     "zdroj": "P09, s. 52"
+    },
+    {
+     "id": "rychlost-gaas-proc",
+     "typ": "vysvetli",
+     "zkouska": "72",
+     "otazka": "Co se stane s elektrony v GaAs, když pole překročí asi 4 kV/cm, a jak to změní jejich rychlost?",
+     "jadro": "Rychlost **klesne**. Elektrony získají energii a přejdou z minima $\\Gamma$ do **bočních minim $L$**, kde mají mnohem větší efektivní hmotnost a malou pohyblivost.",
+     "body": [
+      "oblast poklesu = záporná diferenciální pohyblivost",
+      "využívá ji Gunnova dioda (mimo podklady)"
+     ],
+     "zdroj": "P09, s. 52"
+    },
+    {
+     "id": "polarizace-mechanismy",
+     "typ": "vysvetli",
+     "zkouska": "73",
+     "otazka": "Jaké jsou mechanismy polarizace dielektrika?",
+     "jadro": "Polarizace je posun nebo natočení vázaných nábojů v elektrickém poli.",
+     "body": [
+      "**elektronová:** obal se posune vůči jádru",
+      "**iontová:** kationty se posunou proti aniontům",
+      "**orientační:** natočí se stálé dipóly (např. H₂O)"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-2026-mechanizmy-polarizace.png",
+     "zdroj": "P11, s. 13–17"
+    },
+    {
+     "id": "polarizace-teplota",
+     "typ": "vysvetli",
+     "zkouska": "73",
+     "otazka": "Který mechanismus polarizace silně závisí na teplotě a jak?",
+     "jadro": "**Orientační:** $\\alpha_o = \\dfrac{p_0^2}{3k_BT}$, s rostoucí teplotou klesá.",
+     "body": [
+      "$\\alpha_o$ = polarizovatelnost",
+      "$p_0$ = velikost stálého dipólu"
+     ],
+     "proc": "Tepelný pohyb natočené dipóly rozhazuje. Iontová a elektronová na něm skoro nezávisí.",
+     "zdroj": "P11, s. 17"
+    },
+    {
+     "id": "polarizace-frekvence",
+     "typ": "nakresli",
+     "zkouska": "74",
+     "otazka": "Nakresli, jak polarizace závisí na frekvenci pole. V jakém pořadí mechanismy vypadnou?",
+     "jadro": "Klesá **schodovitě**, protože pomalejší mechanismy přestanou stíhat změny pole.",
+     "body": [
+      "nejdřív orientační (MHz až GHz)",
+      "pak iontová (infračervená oblast, asi $10^{13}$ Hz)",
+      "nakonec elektronová (ultrafialová, asi $10^{15}$ Hz)"
+     ],
+     "proc": "Celé dipóly nebo ionty jsou těžší než elektrony, proto reagují pomaleji.",
+     "obrazek": "magistr/B2M34EPL/img/slide-2026-polarizace-frekvence.png",
+     "zdroj": "P11, s. 20; frekvence částečně doplněny"
+    }
+   ]
+  },
+  {
+   "nazev": "Feroelektrika, piezoelektřina a průraz (75–77)",
+   "karty": [
+    {
+     "id": "hystereze",
+     "typ": "nakresli",
+     "zkouska": "75",
+     "otazka": "Nakresli hysterezní křivku feroelektrika a vyznač tři významné hodnoty.",
+     "jadro": "Smyčka polarizace $P$ v závislosti na poli $E$.",
+     "body": [
+      "**$P_s$:** saturační polarizace, všechny dipóly srovnané",
+      "**$P_r$:** remanentní polarizace, zůstane při $E = 0$",
+      "**$E_c$:** koercitivní pole, při něm je $P = 0$",
+      "z počátku vychází panenská křivka"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/tikz-hystereze.svg",
+     "zdroj": "P11, s. 30"
+    },
+    {
+     "id": "hystereze-teplota",
+     "typ": "co-kdyz",
+     "zkouska": "75",
+     "otazka": "Co se stane s hysterezní smyčkou nad Curieovou teplotou a co znamená její plocha?",
+     "jadro": "Smyčka **zanikne**, z feroelektrika se stane paraelektrikum. Plocha smyčky udává **ztráty energie** na jeden cyklus.",
+     "body": [
+      "příklady feroelektrik: BaTiO₃, PZT"
+     ],
+     "proc": "Nad Curieovou teplotou tepelný pohyb zruší samovolné uspořádání dipólů.",
+     "zdroj": "P11, s. 25–31"
+    },
+    {
+     "id": "piezo",
+     "typ": "vysvetli",
+     "zkouska": "76",
+     "otazka": "Popiš přímý a nepřímý piezoelektrický jev.",
+     "jadro": "**Přímý:** mechanické namáhání vytvoří polarizaci a náboj na plochách, $P = d\\cdot\\sigma$. **Nepřímý:** elektrické pole krystal zdeformuje.",
+     "body": [
+      "$d$ = piezoelektrický koeficient",
+      "$\\sigma$ = mechanické napětí",
+      "přímý: senzory tlaku; nepřímý: aktuátory a ultrazvuk"
+     ],
+     "zdroj": "P11, s. 32–33; využití doplněno"
+    },
+    {
+     "id": "piezo-symetrie",
+     "typ": "co-kdyz",
+     "zkouska": "76",
+     "otazka": "Může být piezoelektrický krystal, který má střed symetrie?",
+     "jadro": "**Ne.** Kladné a záporné náboje se při stlačení posunou souměrně a dipól nevznikne.",
+     "body": [
+      "piezoelektrické jsou křemen, BaTiO₃, PZT",
+      "křemík má střed symetrie, piezoelektrický není"
+     ],
+     "zdroj": "P11, s. 32; Si mimo podklady"
+    },
+    {
+     "id": "pruraz",
+     "typ": "vysvetli",
+     "zkouska": "77",
+     "otazka": "Vyjmenuj mechanismy průrazu dielektrika a řekni, co se při nich děje.",
+     "jadro": "Při velké intenzitě pole se izolant stane vodivým. Mechanismů je pět.",
+     "body": [
+      "**tepelný:** ztráty hřejí, vodivost roste a hřeje se ještě víc",
+      "**lavinový:** urychlené elektrony uvolňují další",
+      "**výbojový:** výboje v dutinách narušují materiál",
+      "**elektrolytický:** ionty a vlhkost vytvoří vodivé cesty",
+      "**elektromechanický:** přitažlivost elektrod izolant stlačí"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-2026-prurazy.png",
+     "zdroj": "P11, s. 43–45"
+    }
+   ]
+  },
+  {
+   "nazev": "Kovy a diamagnetismus (78–80)",
+   "karty": [
+    {
+     "id": "wiedemann-franz",
+     "typ": "vzorec",
+     "zkouska": "78",
+     "otazka": "Jaký je vztah mezi elektrickou a tepelnou vodivostí kovů a proč?",
+     "jadro": "Wiedemannův-Franzův zákon: $\\dfrac{\\kappa}{\\sigma} = L\\,T$, kde $L \\approx 2{,}45\\cdot10^{-8}$ WΩK⁻².",
+     "body": [
+      "$\\kappa$ = tepelná vodivost, $\\sigma$ = elektrická vodivost",
+      "$L = \\dfrac{\\pi^2}{3}\\left(\\dfrac{k_B}{e}\\right)^2$ = Lorenzovo číslo"
+     ],
+     "proc": "Náboj i teplo přenášejí v kovu tytéž volné elektrony.",
+     "zdroj": "P12, s. 6–7"
+    },
+    {
+     "id": "wiedemann-cu",
+     "typ": "vzorec",
+     "zkouska": "78",
+     "otazka": "Odhadni tepelnou vodivost mědi při 300 K z její elektrické vodivosti $6\\cdot10^7$ S/m.",
+     "jadro": "$\\kappa = L\\,T\\,\\sigma = 2{,}45\\cdot10^{-8}\\cdot300\\cdot6\\cdot10^7 \\approx$ **440 W/(m·K)**.",
+     "body": [
+      "tabulková hodnota je asi 400 W/(m·K)"
+     ],
+     "zdroj": "Vztah P12, s. 7; hodnoty mědi mimo podklady"
+    },
+    {
+     "id": "harrison",
+     "typ": "postup",
+     "zkouska": "79",
+     "otazka": "Popiš Harrisonovu konstrukci Fermiho ploch.",
+     "jadro": "Fermiho plocha odděluje v $k$-prostoru obsazené a prázdné stavy. Konstrukce platí pro skoro volné elektrony.",
+     "body": [
+      "kolem každého bodu reciproké mřížky opiš Fermiho kouli",
+      "její poloměr je $k_F = (3\\pi^2n)^{1/3}$, $n$ = koncentrace elektronů",
+      "místa uvnitř aspoň jedné koule: obsazeno v 1. zóně",
+      "uvnitř aspoň dvou koulí: ve 2. zóně, a tak dál",
+      "výsledek překresli do 1. Brillouinovy zóny"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-harrison.png",
+     "zdroj": "P12, s. 13–14"
+    },
+    {
+     "id": "langevin-odvozeni",
+     "typ": "postup",
+     "zkouska": "80",
+     "otazka": "Naznač odvození diamagnetické susceptibility podle Langevina.",
+     "jadro": "Magnetické pole roztočí elektrony atomu, a tím vznikne moment **proti poli**.",
+     "body": [
+      "precese s Larmorovou frekvencí $\\omega_L = \\dfrac{eB}{2m}$",
+      "$Z$ elektronů tvoří proud $I = -Ze\\dfrac{\\omega_L}{2\\pi}$",
+      "moment smyčky $\\mu = I\\pi\\langle\\rho^2\\rangle$, kde $\\langle\\rho^2\\rangle = \\tfrac23\\langle r^2\\rangle$",
+      "susceptibilita pro $N$ atomů v objemu: $\\chi = \\dfrac{\\mu_0N\\mu}{B}$"
+     ],
+     "zdroj": "P12, s. 27"
+    },
+    {
+     "id": "langevin-vysledek",
+     "typ": "vzorec",
+     "zkouska": "80",
+     "otazka": "Napiš výsledný Langevinův vztah pro diamagnetickou susceptibilitu. Jaké má znaménko a závisí na teplotě?",
+     "jadro": "$\\chi = -\\dfrac{\\mu_0NZe^2}{6m}\\langle r^2\\rangle$. Je **záporná**, malá a **na teplotě nezávisí**.",
+     "body": [
+      "$N$ = počet atomů v objemu, $Z$ = počet elektronů atomu",
+      "$\\langle r^2\\rangle$ = střední kvadrát vzdálenosti elektronu od jádra",
+      "řádově $10^{-6}$ až $10^{-5}$"
+     ],
+     "zdroj": "P12, s. 27; velikost doplněna"
+    }
+   ]
+  },
+  {
+   "nazev": "Magnetické látky (81–83)",
+   "karty": [
+    {
+     "id": "curie",
+     "typ": "vzorec",
+     "zkouska": "81",
+     "otazka": "Napiš Curieův zákon a vysvětli ho.",
+     "jadro": "**$\\chi = \\dfrac CT$**. Susceptibilita paramagnetika je kladná a s rostoucí teplotou klesá.",
+     "body": [
+      "$\\chi$ = susceptibilita",
+      "$C$ = Curieova konstanta materiálu",
+      "feromagnetikum nad $T_C$: $\\chi = \\dfrac{C}{T - T_C}$"
+     ],
+     "proc": "Pole natáčí stálé magnetické momenty do svého směru, tepelný pohyb je rozhazuje.",
+     "zdroj": "P12, s. 40"
+    },
+    {
+     "id": "vymenna",
+     "typ": "vysvetli",
+     "zkouska": "82",
+     "otazka": "Co je výměnná interakce a jaké má mechanismy?",
+     "jadro": "Kvantová interakce, která srovnává **spiny sousedních atomů**. Mechanismy jsou tři:",
+     "body": [
+      "**přímá:** překryv vlnových funkcí sousedů (Fe, Co, Ni)",
+      "**supervýměna:** přes nemagnetický iont, např. O²⁻ v MnO",
+      "**RKKY:** přes vodivostní elektrony (vzácné zeminy)"
+     ],
+     "zdroj": "P12, s. 49–51"
+    },
+    {
+     "id": "steny",
+     "typ": "vysvetli",
+     "zkouska": "83",
+     "otazka": "Co je doménová stěna a jaké dva typy znáš?",
+     "jadro": "Přechodová vrstva mezi doménami, ve které se směr magnetizace postupně stáčí.",
+     "body": [
+      "**Blochova:** stáčí se v rovině stěny, objemové materiály",
+      "**Néelova:** stáčí se v rovině kolmé ke stěně, tenké vrstvy"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-domenove-steny.png",
+     "zdroj": "P12, s. 56; výskyt doplněn"
+    }
+   ]
+  },
+  {
+   "nazev": "Supravodivost (84–87)",
+   "karty": [
+    {
+     "id": "supravodic-znaky",
+     "typ": "vysvetli",
+     "zkouska": "84",
+     "otazka": "Jaké jsou dva základní znaky supravodivého stavu?",
+     "jadro": "Pod kritickou teplotou $T_c$: **nulový elektrický odpor** a **ideální diamagnetismus** ($\\chi = -1$, Meissnerův jev).",
+     "body": [
+      "Meissnerův jev: pole je vytlačeno z objemu supravodiče",
+      "proud nesou Cooperovy páry elektronů",
+      "energetická mezera $2\\Delta$"
+     ],
+     "zdroj": "P13, s. 3 a 12"
+    },
+    {
+     "id": "supravodic-meze",
+     "typ": "vysvetli",
+     "zkouska": "85",
+     "otazka": "Které tři veličiny rozhodují, zda bude materiál supravodivý?",
+     "jadro": "**Teplota, magnetické pole a proudová hustota.** Žádná nesmí překročit svou kritickou hodnotu.",
+     "body": [
+      "$T < T_c$",
+      "$B < B_c(T) = B_c(0)\\left[1 - (T/T_c)^2\\right]$",
+      "$J < J_c$",
+      "Pb: $T_c$ = 7,2 K, Hg: 4,15 K"
+     ],
+     "zdroj": "P13, s. 8 a 16–17"
+    },
+    {
+     "id": "supravodic-druhy",
+     "typ": "vysvetli",
+     "zkouska": "86",
+     "otazka": "Porovnej supravodiče 1. a 2. druhu.",
+     "jadro": "**1. druh:** jedno nízké kritické pole $H_c$, nad ním skokem normální stav. **2. druh:** dvě pole, mezi $H_{c1}$ a $H_{c2}$ je **smíšený stav**.",
+     "body": [
+      "smíšený stav: pole proniká dovnitř v úzkých vírech",
+      "1. druh: Hg, Pb, Al; prakticky se nevyužívají",
+      "2. druh: NbTi, Nb₃Sn; silné magnety"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-supravodice-I-II.png",
+     "zdroj": "P13, s. 8, 18 a 21; některé příklady doplněny"
+    },
+    {
+     "id": "josephson-dc",
+     "typ": "vysvetli",
+     "zkouska": "87",
+     "otazka": "Popiš stejnosměrný Josephsonův jev.",
+     "jadro": "Dva supravodiče odděluje tenká bariéra. Cooperovy páry jí tunelují a **bez napětí** teče proud $I = I_c\\sin\\varphi$.",
+     "body": [
+      "$I_c$ = kritický (nejvyšší) proud přechodu",
+      "$\\varphi$ = rozdíl fází vlnových funkcí obou supravodičů",
+      "bariéra je silná asi 1 nm"
+     ],
+     "obrazek": "magistr/B2M34EPL/img/slide-josephson-dc.png",
+     "zdroj": "P13, s. 55"
+    },
+    {
+     "id": "josephson-ac",
+     "typ": "vzorec",
+     "zkouska": "87",
+     "otazka": "Popiš střídavý Josephsonův jev. Jaká frekvence odpovídá napětí 1 µV?",
+     "jadro": "Při **stálém napětí** $V$ proud kmitá s frekvencí $f = \\dfrac{2eV}{h}$. Pro 1 µV je to asi **484 MHz**.",
+     "body": [
+      "$2e$ = náboj Cooperova páru",
+      "využití: napěťový etalon",
+      "slid uvádí 483,5 MHz pro 1 mV, správně je to pro 1 µV"
+     ],
+     "zdroj": "P13, s. 56; výpočet opravuje jednotku na slidu"
+    }
+   ]
+  }
+ ]
+}

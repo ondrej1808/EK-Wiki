@@ -1,0 +1,1379 @@
+{
+ "predmet": "AMP",
+ "davky": [
+  {
+   "nazev": "Praktický příklad: společný základ",
+   "karty": [
+    {
+     "id": "zaklad-postup",
+     "typ": "postup",
+     "otazka": "Dostaneš MCU a neznámé obvody 74xx. V jakém pořadí budeš řešit zapojení?",
+     "jadro": "Nejdřív roztřídit vývody a zapsat polaritu, potom kreslit. Pseudokód má pořadí: inicializace, funkce zápisu a čtení, smyčka.",
+     "body": [
+      "data, adresy, zápis, povolení výstupu, reset",
+      "u řídicích vstupů: aktivní v 0, nebo v 1; hrana, nebo úroveň",
+      "nepoužité řídicí vstupy připojit na VCC nebo GND",
+      "ověřit, že sběrnici budí vždy jen jeden výstup"
+     ],
+     "zdroj": "prakticke-priklady.md; datové listy 74HC"
+    },
+    {
+     "id": "zaklad-hrana-uroven",
+     "typ": "vysvetli",
+     "otazka": "Kdy se zapíší data do 74273, 74374 a 74373?",
+     "jadro": "74273 a 74374 jsou registry: zapíší data **náběžnou hranou** CP. 74373 je latch: při LE = 1 výstup kopíruje vstup, při přechodu LE 1→0 se hodnota podrží.",
+     "proc": "Registr reaguje jen na hranu, u latche se každá změna dat během LE = 1 hned objeví na výstupu.",
+     "zdroj": "prakticke-priklady.md; datové listy 74HC"
+    },
+    {
+     "id": "zaklad-oe",
+     "typ": "co-kdyz",
+     "otazka": "Co se stane s výstupy a s uloženými daty, když je u 74374 `/OE` = 1?",
+     "jadro": "Výstupy přejdou do stavu vysoké impedance (Hi-Z). Obsah registru se nemění a po `/OE` = 0 se znovu objeví na výstupu.",
+     "proc": "`/OE` odpojuje jen výstupní budiče. Klopné obvody pracují dál, proto lze zapisovat i s vypnutým výstupem.",
+     "zdroj": "prakticke-priklady.md; datové listy 74HC"
+    },
+    {
+     "id": "zaklad-klid",
+     "typ": "postup",
+     "otazka": "V jakém pořadí nastavíš řídicí pin MCU, aby po startu nevznikl nežádoucí pulz?",
+     "jadro": "Nejdřív klidovou úroveň do `ODR` nebo `BSRR`, teprve potom směr výstup v `MODER`.",
+     "proc": "V opačném pořadí pin začne budit hodnotu, která byla v `ODR` po resetu (0). Vstup aktivní v nule by se tím sepnul.",
+     "zdroj": "prakticke-priklady.md; datové listy 74HC"
+    },
+    {
+     "id": "zaklad-casy",
+     "typ": "odhad",
+     "otazka": "Obvod 74HC273 má při 2 V $t_{su}$ = 60 ns. Kolik taktů MCU na 48 MHz musí být data stabilní před hranou?",
+     "jadro": "Jeden takt je $1/48\\,\\mathrm{MHz} = 20{,}8$ ns, $60/20{,}8 = 2{,}9$, tedy nejméně **3 takty**. Pro jistotu se vloží několik `NOP`.",
+     "proc": "Při nižším napájení jsou tranzistory CMOS pomalejší. Při 4,5 V stačí 12 ns, při 3,3 V leží hodnota mezi nimi.",
+     "zdroj": "prakticke-priklady.md; datové listy 74HC"
+    }
+   ]
+  },
+  {
+   "nazev": "Příklad 1: zapojení 74273 a 74374",
+   "karty": [
+    {
+     "id": "pr1-sbernice",
+     "typ": "nakresli",
+     "otazka": "Nakresli, kam vedou PA0–PA7, když MCU obsluhuje výstupní bránu 74273 a vstupní bránu 74374.",
+     "jadro": "PA0–PA7 jsou společná sběrnice: vedou na vstupy D0–D7 obvodu 273 a zároveň na výstupy O0–O7 obvodu 374.",
+     "body": [
+      "výstupy Q0–Q7 obvodu 273 = výstupní brána",
+      "vstupy D0–D7 obvodu 374 = vstupní brána"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/pr1-74273-74374.svg",
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    },
+    {
+     "id": "pr1-rizeni",
+     "typ": "nakresli",
+     "otazka": "Které řídicí signály potřebují 74273 a 74374 a jaké mají klidové úrovně?",
+     "jadro": "Tři piny MCU: CP 273 (PA13), CP 374 (PA9) a `/OE` 374 (PA10). Reset `/MR` obvodu 273 vede na VCC.",
+     "body": [
+      "PA13 = CP 273, klid 1",
+      "PA9 = CP 374, klid 0",
+      "PA10 = `/OE` 374, klid 1 (374 odpojen)",
+      "`/MR` 273 na VCC"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    },
+    {
+     "id": "pr1-proc-374",
+     "typ": "vysvetli",
+     "otazka": "Proč nemůže být vstupní bránou na sdílené sběrnici obvod 74273?",
+     "jadro": "74273 nemá `/OE`, jeho výstupy budí stále. Na sběrnici by se střetly s výstupy MCU. 74374 má třístavové výstupy a lze ho odpojit.",
+     "proc": "Dva spojené výstupy s opačnou úrovní tvoří cestu z VCC do GND přes sepnuté tranzistory a teče jí velký proud.",
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Příklad 1: časování, pseudokód a chyby",
+   "karty": [
+    {
+     "id": "pr1-zapis",
+     "typ": "postup",
+     "otazka": "Napiš pseudokód zápisu bajtu do 74273 přes PA0–PA7 (CP = PA13, `/OE` 374 = PA10).",
+     "jadro": "Odpojit 374, připravit CP do nuly, dát data na sběrnici a vytvořit náběžnou hranu CP.",
+     "body": [
+      "`PA10 = 1` (374 nebudí sběrnici)",
+      "`PA13 = 0`",
+      "PA0–PA7 = výstup",
+      "data na PA0–PA7",
+      "`PA13 = 1` (náběžná hrana zapíše)"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/pr1-casovani.svg",
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    },
+    {
+     "id": "pr1-cteni",
+     "typ": "postup",
+     "otazka": "Napiš pseudokód čtení bajtu ze 74374 přes PA0–PA7 (CP = PA9, `/OE` = PA10).",
+     "jadro": "Nejdřív sběrnici přepnout na vstup, pak zachytit data hranou CP a teprve potom povolit výstup 374.",
+     "body": [
+      "PA0–PA7 = vstup",
+      "`PA9 = 1; PA9 = 0` (hrana zachytí vstupy)",
+      "`PA10 = 0`, počkat desítky ns",
+      "`temp = IDR & 0xFF`",
+      "`PA10 = 1` (uvolnit sběrnici)"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/pr1-casovani.svg",
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    },
+    {
+     "id": "pr1-init",
+     "typ": "postup",
+     "otazka": "Co udělá `init()` u příkladu se 74273 a 74374 a v jakém pořadí?",
+     "jadro": "Zapne hodiny GPIOA, nastaví klidové úrovně, potom řídicí piny jako výstup a sběrnici PA0–PA7 jako vstup.",
+     "body": [
+      "hodiny GPIOA v RCC",
+      "`PA10 = 1; PA13 = 1; PA9 = 0`",
+      "PA9, PA10, PA13 = výstup",
+      "PA0–PA7 = vstup"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    },
+    {
+     "id": "pr1-chyba-smer",
+     "typ": "chyba",
+     "otazka": "Funkce čtení dá `/OE` 374 = 0, ale PA0–PA7 zůstaly jako výstup. Co se stane?",
+     "jadro": "MCU i 74374 budí tytéž vodiče. Kde mají opačnou úroveň, vznikne zkrat dvou výstupů a přečtená hodnota je neplatná. PA0–PA7 musí být vstup ještě před `/OE` = 0.",
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    },
+    {
+     "id": "pr1-chyba-odr",
+     "typ": "chyba",
+     "otazka": "Zápis do brány je napsaný jako `GPIOA->ODR = data`. Co je špatně?",
+     "jadro": "Přepíše se celý port, tedy i řídicí PA9, PA10 a PA13. Měnit se smí jen spodních 8 bitů: `ODR = (ODR & ~0xFF) | data`, nebo atomicky přes `BSRR`.",
+     "proc": "Osmibitová data mají bity 9, 10 a 13 nulové: `/OE` = 0 zapne výstupy 374 a CP 273 klesne do nuly.",
+     "zdroj": "cw zkouška, vzorový příklad 1; prakticke-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Příklad 2: tři sedmisegmentovky na FSMC, zapojení",
+   "karty": [
+    {
+     "id": "pr2-latch",
+     "typ": "nakresli",
+     "otazka": "Sběrnice DA0–DA7 řadiče FSMC je multiplexovaná. Jak z ní získáš stálou adresu pro celý zápis?",
+     "jadro": "Samostatný latch 74373 (U4): D na DA0–DA7, LE na `ALE`, `/OE` na GND. Zachytí adresu a drží ji, když už po sběrnici jdou data.",
+     "proc": "Adresa a data jdou po stejných vodičích po sobě. Bez paměti by adresa při zápisu dat už neexistovala.",
+     "obrazek": "magistr/B2M37AMP/img/pr2-fsmc-7segment.svg",
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    },
+    {
+     "id": "pr2-nor",
+     "typ": "vzorec",
+     "otazka": "Napiš logickou funkci pro LE datového latche jednoho displeje z `/CE`, `/WE` a adresního bitu aktivního v 0.",
+     "jadro": "$LE_i = \\overline{\\overline{CE} + \\overline{WE} + A_{i-1}}$, tedy třívstupové hradlo **NOR** pro každý displej.",
+     "proc": "NOR dá 1 jen při samých nulách: probíhá výběr, probíhá zápis a adresní bit tohoto displeje je 0.",
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    },
+    {
+     "id": "pr2-adresy",
+     "typ": "odhad",
+     "otazka": "Báze je `0x6000 0000`, displeje 1 až 3 vybírá nula na A0, A1 a A2. Na jaké adresy zapíšeš?",
+     "jadro": "LED1: A2A1A0 = 110 → `0x60000006`; LED2: 101 → `0x60000005`; LED3: 011 → `0x60000003`.",
+     "body": [
+      "`0x60000000`: zápis do všech tří najednou",
+      "`0x60000007`: žádný displej",
+      "A3–A7 se nedekódují, adresy se opakují"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    },
+    {
+     "id": "pr2-zhasnuti",
+     "typ": "vysvetli",
+     "otazka": "Jak zhasneš všechny tři displeje, aniž bys ztratil zobrazená data?",
+     "jadro": "Společné `/OE` tří datových latchů řídí PA0. Při PA0 = 1 jsou výstupy Hi-Z a segmentům neteče proud. Data v latchích zůstanou, PA0 = 0 je znovu zobrazí.",
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Příklad 2: časování, kódy a pseudokód",
+   "karty": [
+    {
+     "id": "pr2-casovani",
+     "typ": "nakresli",
+     "otazka": "Nakresli průběh jednoho zápisu přes FSMC: DA0–DA7, `/CE`, `ALE`, `/WE` a LE datového latche.",
+     "jadro": "Na DA je nejdřív adresa, pulz `ALE` ji zachytí. Pak jdou data a `/WE` klesne do 0, tím stoupne LE. Náběžná hrana `/WE` ukončí LE a data se podrží.",
+     "body": [
+      "`/CE` = 0 po celý cyklus",
+      "`ALE`: pulz 0-1-0 při adrese",
+      "`/WE` = 0 při datech, LE je opačné"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/pr2-casovani.svg",
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    },
+    {
+     "id": "pr2-kod",
+     "typ": "odhad",
+     "otazka": "Displej má společnou anodu, bit 0 = A až bit 6 = G, bit 7 = tečka. Jaký kód zobrazí číslici 1?",
+     "jadro": "Svítí segmenty B a C, tedy bity 1 a 2: maska `0x06`. U společné anody svítí segment při 0, proto se maska neguje: `~0x06` = **`0xF9`**.",
+     "proc": "Anoda je na VCC. Proud segmentem teče jen tehdy, když výstup latche stáhne katodu k nule.",
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    },
+    {
+     "id": "pr2-kod-program",
+     "typ": "postup",
+     "otazka": "Napiš pseudokód, který na tři displeje s FSMC zapíše 1, 2, 3 a rozsvítí je naráz.",
+     "jadro": "FSMC vytvoří `/CE`, `ALE` a `/WE` samo, takže zápis je obyčejný zápis na adresu přes `volatile` ukazatel.",
+     "body": [
+      "`PA0 = 1`, PA0 = výstup (zhasnuto)",
+      "`LED1 = KOD[1]` (0x60000006)",
+      "`LED2 = KOD[2]` (0x60000005)",
+      "`LED3 = KOD[3]` (0x60000003)",
+      "`PA0 = 0` (rozsvítit)"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    },
+    {
+     "id": "pr2-138",
+     "typ": "vysvetli",
+     "otazka": "Jak nahradíš tři hradla NOR dekodérem 74138 a na co nesmíš zapomenout?",
+     "jadro": "A0–A2 z adresního latche do vstupů dekodéru, `/CE` a `/WE` na `/G2A` a `/G2B`, G1 na VCC. Výstupy 74138 jsou aktivní v 0, LE v 1, proto za každý výstup patří **invertor**.",
+     "body": [
+      "adresy pak jsou 0, 1, 2",
+      "vejde se až 8 displejů",
+      "nelze zapsat všechny najednou"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 2; prakticke-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Příklad 3: maticový displej 8×8, zapojení",
+   "karty": [
+    {
+     "id": "pr3-data",
+     "typ": "nakresli",
+     "otazka": "Nakresli datové zapojení matice 8×8 s 74373 (řádky) a 74137 (sloupce) na jednom portu MCU.",
+     "jadro": "PA0–PA7 vedou na D0–D7 obvodu 373, který drží data řádků. PA0–PA2 vedou navíc na A0–A2 dekodéru 137, který vybírá sloupec.",
+     "body": [
+      "výstupy 373 přes rezistory na řádky (anody)",
+      "výstupy 137 na sloupce (katody)"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/pr3-matice-8x8.svg",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-rizeni",
+     "typ": "nakresli",
+     "otazka": "Které řídicí signály potřebuje dvojice 74373 a 74137 a jaký mají klidový stav?",
+     "jadro": "LE 373 (PA9), `/LE` 137 (PA10) a `/OE` 373 (PA13). Povolovací vstupy dekodéru jsou napevno: `/E1` na GND, E2 na VCC.",
+     "body": [
+      "LE 373: klid 0",
+      "`/LE` 137: klid 1",
+      "`/OE` 373: klid 1 (zhasnuto)"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-princip",
+     "typ": "vysvetli",
+     "otazka": "Kdy svítí LED v matici s řádky na anodách a sloupci na katodách?",
+     "jadro": "Když je její řádek v 1 a její sloupec v 0. Dekodér 74137 má invertované výstupy: vybraný sloupec je v 0, ostatní v 1. V jednu chvíli svítí jen jeden sloupec.",
+     "proc": "LED vede jen v propustném směru. V nevybraných sloupcích je katoda v 1, napětí na diodě je nulové nebo závěrné.",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Příklad 3: časování, pseudokód a chyby",
+   "karty": [
+    {
+     "id": "pr3-zobraz",
+     "typ": "postup",
+     "otazka": "Napiš funkci `zobraz(data, col)` pro matici se 74373 (LE = PA9, `/OE` = PA13) a 74137 (`/LE` = PA10).",
+     "jadro": "Zhasnout, zachytit data řádků, zachytit číslo sloupce, rozsvítit.",
+     "body": [
+      "`PA13 = 1`",
+      "data na PA0–PA7; `PA9 = 1; PA9 = 0`",
+      "col na PA0–PA7; `PA10 = 0; PA10 = 1`",
+      "`PA13 = 0`"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/pr3-casovani.svg",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-main",
+     "typ": "postup",
+     "otazka": "Napiš `main` pro matici 8×8, který kreslí obrys čtverce pomocí `zobraz(data, col)`.",
+     "jadro": "Krajní sloupce mají všechny řádky, tedy `0xFF`, vnitřní jen první a poslední řádek, tedy `0x81`. Sloupce se střídají dokola.",
+     "body": [
+      "klid: `PA13 = 1; PA10 = 1; PA9 = 0`",
+      "potom piny jako výstup",
+      "`DATA = {0xFF, 6× 0x81, 0xFF}`",
+      "dokola i = 0..7: `zobraz(DATA[i], i)`, čekat 1 ms"
+     ],
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-frekvence",
+     "typ": "odhad",
+     "otazka": "Každý z 8 sloupců svítí 1 ms. Jaká je obnovovací frekvence a jak se změní jas?",
+     "jadro": "$f = 1/(8 \\cdot 1\\,\\mathrm{ms}) = 125$ Hz, displej nebliká. Každý sloupec svítí 1/8 času, průměrný jas je **8× menší** než špičkový.",
+     "proc": "Chce se obnova nad 50–100 Hz. Vnímaný jas odpovídá střední hodnotě proudu LED.",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-duchove",
+     "typ": "chyba",
+     "otazka": "V matici slabě svítí obraz sousedního sloupce. Co v `zobraz()` chybí?",
+     "jadro": "Zhasnutí během přepisu: `/OE` 373 = 1 na začátku a 0 až na konci. Bez něj jsou chvíli nová data řádků ve starém sloupci.",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-polarita",
+     "typ": "chyba",
+     "otazka": "Program dává na LE 74373 i na `/LE` 74137 stejný pulz 0-1-0. Proč se sloupec zapíše špatně?",
+     "jadro": "74373 je průhledný při LE = 1, 74137 při `/LE` = 0. Pro 137 patří opačný pulz **1-0-1** s klidem v 1. S klidem v 0 by dekodér stále sledoval sběrnici, tedy i data řádků.",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    },
+    {
+     "id": "pr3-casovac",
+     "typ": "odhad",
+     "otazka": "Místo čekání voláš `zobraz()` z přerušení každou 1 ms. Urči PSC a ARR pro časovač na 48 MHz.",
+     "jadro": "PSC = **47** dá krok 1 µs, ARR = **999** dá 1000 kroků: $48\\,000\\,000/(48 \\cdot 1000) = 1000$ Hz.",
+     "proc": "Čítač i předdělička počítají od nuly, proto se do registrů píše hodnota o jedničku menší.",
+     "zdroj": "cw zkouška, vzorový příklad 3; prakticke-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "MAM: registry a multiplexery",
+   "karty": [
+    {
+     "id": "mam-164",
+     "typ": "postup",
+     "otazka": "Napiš obsluhu 74164: vyšli bajt x sériově, MSB první.",
+     "jadro": "Osmkrát: nastavit datový vstup podle nejvyššího bitu, vytvořit náběžnou hranu CLK a posunout x vlevo.",
+     "body": [
+      "`CLK = 0`",
+      "`AB = (x & 0x80) ? 1 : 0`",
+      "`CLK = 1; CLK = 0`",
+      "`x <<= 1`",
+      "opakovat 8×, `/CLR` = 1"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/mam-zapis-164.svg",
+     "zdroj": "MAM 2025, B1 a B3; řešení na s. 18–21"
+    },
+    {
+     "id": "mam-165",
+     "typ": "postup",
+     "otazka": "Napiš čtení 8 bitů z posuvného registru 74165. Co uděláš před první hranou CLK?",
+     "jadro": "Pulz `/LD` 1-0-1 nahraje vstupy A–H a bit H je **hned** na výstupu QH. Proto se nejdřív čte a potom posouvá.",
+     "body": [
+      "`CLK = 0; LD = 0; LD = 1`",
+      "8×: `v = (v << 1) | QH`",
+      "potom `CLK = 1; CLK = 0`"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/mam-cteni-165.svg",
+     "zdroj": "MAM 2025, B3; řešení na s. 18–21"
+    },
+    {
+     "id": "mam-mux",
+     "typ": "vysvetli",
+     "otazka": "Které výstupy multiplexerů smíš spojit na jeden pin MCU?",
+     "jadro": "Jen třístavové (74253, 74257), a to když je vždy povolen nejvýš jeden. Dvoustavové (74151, 74153) musí mít každý vlastní pin.",
+     "zdroj": "MAM 2025, B2; řešení na s. 18–21"
+    }
+   ]
+  },
+  {
+   "nazev": "MAM: paměti",
+   "karty": [
+    {
+     "id": "mam-ram-zapis",
+     "typ": "nakresli",
+     "otazka": "Nakresli časování zápisu bajtu do paralelní paměti SRAM. Kdy se data zapíší?",
+     "jadro": "Adresa a `/CE` = 0, potom `/WE` = 0 a platná data. Zápis dokončí **náběžná hrana `/WE`**. `/OE` je po celou dobu 1.",
+     "body": [
+      "adresa platná po celou dobu `/WE` = 0",
+      "data platná před hranou i po ní",
+      "nakonec `/CE` = 1"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/mam-zapis-ram.svg",
+     "zdroj": "MAM 2025, ot. 28 a C2; řešení na s. 18–21"
+    },
+    {
+     "id": "mam-flash-cteni",
+     "typ": "postup",
+     "otazka": "Jak přečteš bajt z paralelní Flash? Uveď pořadí a úrovně `/WE`, `/CE`, `/OE`.",
+     "jadro": "Nastavit adresu, pak povolit čip a jeho výstupy, počkat přístupovou dobu a přečíst data.",
+     "body": [
+      "`/WE` = 1 po celou dobu",
+      "adresa",
+      "`/CE` = 0, `/OE` = 0",
+      "po přístupové době číst",
+      "`/OE` = 1, `/CE` = 1"
+     ],
+     "zdroj": "MAM 2025, C1; řešení na s. 18–21"
+    },
+    {
+     "id": "mam-sram-dram",
+     "typ": "vysvetli",
+     "otazka": "Jak ukládají bit SRAM a DRAM a co z toho plyne pro jejich obsluhu?",
+     "jadro": "SRAM: klopný obvod ze 6 tranzistorů, obsah drží do vypnutí. DRAM: kondenzátor a jeden tranzistor, adresa jde nadvakrát (RAS, CAS) a obsah se musí obnovovat.",
+     "proc": "Náboj kondenzátoru DRAM uniká svodem, proto se musí pravidelně číst a znovu zapisovat.",
+     "zdroj": "MAM 2025, ot. 22 a 23; odpověď vlastní"
+    },
+    {
+     "id": "mam-1ms",
+     "typ": "odhad",
+     "otazka": "Data se ukládají každou 1 ms a mají přežít vypnutí. Za jak dlouho se opotřebí paměť s výdrží $10^6$ zápisů?",
+     "jadro": "$10^6 \\cdot 1\\,\\mathrm{ms} = 1000$ s, asi **17 minut**. EEPROM ani Flash se nehodí, použije se FRAM, MRAM nebo SRAM zálohovaná baterií.",
+     "proc": "EEPROM je navíc pomalá: zápis trvá jednotky milisekund, tedy déle než perioda ukládání.",
+     "zdroj": "MAM 2025, ot. 25; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "MAM: jádro, brány a přerušení",
+   "karty": [
+    {
+     "id": "mam-konstanta",
+     "typ": "vysvetli",
+     "otazka": "Jak dostane ARM do registru 32bitovou konstantu, když se do instrukce celá nevejde?",
+     "jadro": "Přečte ji z tabulky konstant za kódem: `LDR Rx, [PC, #offset]` (literal pool). Druhá možnost je dvojice `MOVW` a `MOVT`, každá vloží 16 bitů.",
+     "zdroj": "MAM 2025, ot. 9; odpověď vlastní"
+    },
+    {
+     "id": "mam-exti",
+     "typ": "co-kdyz",
+     "otazka": "Chceš vnější přerušení současně z PA0 a PC0. Jde to?",
+     "jadro": "**Ne.** Oba piny patří lince EXTI0 a multiplexer `SYSCFG_EXTICR` k ní připojí jen jeden port. Je nutné použít pin s jiným číslem.",
+     "zdroj": "MAM 2025, ot. 31 a 32; odpověď vlastní"
+    },
+    {
+     "id": "mam-rele",
+     "typ": "nakresli",
+     "otazka": "Nakresli připojení cívky relé k pinu MCU.",
+     "jadro": "Pin přes rezistor do báze NPN nebo hradla N-MOS, cívka mezi napájením a kolektorem (drainem), **dioda antiparalelně k cívce**.",
+     "proc": "Proud cívkou se nemůže změnit skokem. Při vypnutí indukuje napěťovou špičku, dioda proudu nechá cestu a špičku omezí.",
+     "zdroj": "MAM 2025, ot. 34; odpověď vlastní"
+    },
+    {
+     "id": "mam-zasobnik",
+     "typ": "postup",
+     "otazka": "Jak změříš, kolik zásobníku program opravdu použije?",
+     "jadro": "Vyplnit zásobník vzorem, např. `0xA5A5A5A5`, nechat program běžet a najít nejvzdálenější přepsané slovo (high-water mark).",
+     "body": [
+      "staticky: `-fstack-usage` a strom volání",
+      "připočítat vnořená přerušení"
+     ],
+     "proc": "Měření zachytí jen cesty, které skutečně proběhly, proto se přidává rezerva.",
+     "zdroj": "MAM 2025, ot. 8; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "MAM: čísla",
+   "karty": [
+    {
+     "id": "mam-bajt",
+     "typ": "odhad",
+     "otazka": "Co znamená 1000 0101b bez znaménka, ve dvojkovém doplňku, v jednotkovém doplňku a v BCD?",
+     "jadro": "Bez znaménka **133**, dvojkový doplněk $133 - 256 = $ **−123**, jednotkový doplněk **−122**, BCD **85**.",
+     "body": [
+      "znaménko a absolutní hodnota: −5",
+      "s posunem o 128: $133 - 128 = +5$"
+     ],
+     "zdroj": "MAM 2025, D1; odpověď vlastní"
+    },
+    {
+     "id": "mam-posun",
+     "typ": "co-kdyz",
+     "otazka": "Záporné číslo dělíš 32 posunem vpravo. Kterým posunem a čím se výsledek liší od dělení v C?",
+     "jadro": "**Aritmetickým** posunem o 5 bitů, který kopíruje znaménko. Zaokrouhluje k $-\\infty$, dělení v C k nule: `-1 >> 5` je −1, `-1 / 32` je 0.",
+     "zdroj": "MAM 2025, ot. 55; odpověď vlastní"
+    },
+    {
+     "id": "mam-preteceni",
+     "typ": "vysvetli",
+     "otazka": "Který příznak hlásí špatný součet čísel se znaménkem a který bez znaménka?",
+     "jadro": "Se znaménkem **V** (overflow), bez znaménka **C** (carry).",
+     "proc": "V se nastaví, když dva sčítance stejného znaménka dají výsledek opačného znaménka. C je přenos z nejvyššího bitu.",
+     "zdroj": "MAM 2025, ot. 56; odpověď vlastní"
+    },
+    {
+     "id": "mam-float",
+     "typ": "odhad",
+     "otazka": "Dekóduj float32: s = 1, exponent 1000 0000b, zlomek 1100…0b.",
+     "jadro": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127} = -1{,}75 \\cdot 2^{128-127} = $ **−3,5**, v paměti `0xC0600000`.",
+     "proc": "Zlomek 11b znamená $1/2 + 1/4$, před ním je skrytá jednička: 1,75.",
+     "zdroj": "MAM 2025, D2; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "MAM: krátké programy",
+   "karty": [
+    {
+     "id": "mam-nasob",
+     "typ": "chyba",
+     "otazka": "Dvě čísla `uint16_t` násobíš do `uint32_t`. Kam patří přetypování a kolik bitů má výsledek?",
+     "jadro": "Před násobení: `(uint32_t)a * b`. Součin dvou 16bitových čísel má až **32 bitů**. Přetypovat až hotový součin nestačí.",
+     "proc": "Mimo podklady: bez přetypování se na ARM násobí jako `int` se znaménkem a součin nad $2^{31}-1$ je v C nedefinovaný.",
+     "zdroj": "MAM 2025, D3, př. 3; odpověď vlastní"
+    },
+    {
+     "id": "mam-2125",
+     "typ": "postup",
+     "otazka": "Vynásob celé číslo x konstantou 2,125 bez násobení.",
+     "jadro": "$2{,}125 = 2 + 1/8$, tedy `((uint32_t)x << 1) + (x >> 3)`. Pro x = 1000 vyjde 2125.",
+     "proc": "Posun vlevo o 1 násobí dvěma, posun vpravo o 3 dělí osmi. Výsledek 16bitového x má až 18 bitů.",
+     "zdroj": "MAM 2025, D3, př. 4 a 5; odpověď vlastní"
+    },
+    {
+     "id": "mam-bcd",
+     "typ": "postup",
+     "otazka": "Jak sečteš dvě číslice v BCD a kdy je nutná oprava?",
+     "jadro": "Sečti je binárně. Když je výsledek větší než 9 nebo vznikl přenos ze čtyř bitů, **přičti 6**. Přenos jde do další číslice.",
+     "proc": "Čtyři bity mají 16 stavů, BCD používá 10. Přičtení 6 přeskočí nepoužité kódy A až F.",
+     "zdroj": "MAM 2025, D3, př. 2; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "Cvičení: jádro a GPIO",
+   "karty": [
+    {
+     "id": "cw-bitband",
+     "typ": "vysvetli",
+     "otazka": "Co je bit-banding a jakou má hlavní výhodu?",
+     "jadro": "Každý bit má vlastní 32bitovou adresu (alias): $alias = base_{alias} + 32 \\cdot byte + 4 \\cdot bit$. Změna bitu je jeden zápis, bez masky a **atomicky**.",
+     "zdroj": "cw, cvičení 1, ot. 1; odpověď vlastní"
+    },
+    {
+     "id": "cw-bitband-kde",
+     "typ": "vysvetli",
+     "otazka": "K čemu využiješ bit-banding v SRAM a k čemu u periferií? Kdy ho nepoužít?",
+     "jadro": "SRAM: příznaky sdílené mezi `main` a ISR bez zákazu přerušení. Periferie: změna jednoho bitu registru. Nepoužívat u příznaků mazaných zápisem 1, např. `EXTI->PR`.",
+     "proc": "Sběrnice uvnitř čte a zapisuje celé slovo. Ostatní nastavené příznaky se zapíší jako 1, a tím se smažou.",
+     "zdroj": "cw, cvičení 1, ot. 2; odpověď vlastní"
+    },
+    {
+     "id": "cw-smycka",
+     "typ": "co-kdyz",
+     "otazka": "Co se stane, když program bez operačního systému opustí `main`?",
+     "jadro": "Pokračuje startovací kód: podle své podoby zůstane ve smyčce, nebo procesor vykonává náhodný obsah paměti a skončí v HardFault. Přerušení mohou běžet dál. Proto `while(1)`.",
+     "zdroj": "cw, cvičení 1, ot. 3; odpověď vlastní"
+    },
+    {
+     "id": "cw-multiplex",
+     "typ": "odhad",
+     "otazka": "Displej má 4 číslice a má se obnovovat 50krát za sekundu. Jak dlouho svítí jedna číslice?",
+     "jadro": "$t = 1/(n f) = 1/(4 \\cdot 50) = $ **5 ms**. Pro 100 Hz 2,5 ms.",
+     "proc": "Příliš rychlé přepínání zatěžuje CPU a číslice prosvítají do sousedních. Jas klesne na $1/n$.",
+     "zdroj": "cw, cvičení 2, ot. 4; odpověď vlastní"
+    },
+    {
+     "id": "cw-afr",
+     "typ": "odhad",
+     "otazka": "Kolik bitů potřebuje výběr ze 16 alternativních funkcí pro port se 16 piny a co z toho plyne?",
+     "jadro": "4 bity na pin, $16 \\cdot 4 = 64$ bitů. Do jednoho 32bitového registru se nevejdou, proto `AFRL` pro piny 0–7 a `AFRH` pro piny 8–15.",
+     "zdroj": "cw, cvičení 3, ot. 6; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "Cvičení: časovač a jazyk C",
+   "karty": [
+    {
+     "id": "cw-psc-arr",
+     "typ": "vysvetli",
+     "otazka": "Co určuje PSC a co ARR? Jak je zvolíš pro nejjemnější PWM?",
+     "jadro": "PSC určuje délku kroku $t_{tik} = (PSC+1)/f_{TIM}$, ARR periodu a počet kroků střídy $ARR+1$. Pro jemnou PWM je PSC co nejmenší a ARR co největší.",
+     "body": [
+      "1 kHz z 16 MHz: PSC 0, ARR 15 999 = 16 000 kroků",
+      "PSC 15, ARR 999 = jen 1000 kroků"
+     ],
+     "zdroj": "cw, cvičení 3, ot. 5; odpověď vlastní"
+    },
+    {
+     "id": "cw-enum",
+     "typ": "vysvetli",
+     "otazka": "Proč psát stavy jako `enum` a ne jako čísla nebo `#define`?",
+     "jadro": "Kód je čitelný, hodnoty se číslují samy, debugger ukazuje jména a překladač upozorní na chybějící větev ve `switch`. `enum` navíc respektuje rozsah platnosti.",
+     "zdroj": "cw, cvičení 3, ot. 7; odpověď vlastní"
+    },
+    {
+     "id": "cw-volatile",
+     "typ": "vysvetli",
+     "otazka": "Co přikazuje `volatile` překladači a co nezaručuje?",
+     "jadro": "Při každém použití proměnnou skutečně přečíst nebo zapsat, protože ji může změnit ISR, DMA nebo periferie. **Nezaručuje** atomicitu ani pořadí vůči jiným přístupům.",
+     "proc": "`while(!flag);` by jinak mohla stále testovat kopii v registru. `x++` jsou i s `volatile` tři kroky.",
+     "zdroj": "cw, cvičení 3, ot. 8; odpověď vlastní"
+    },
+    {
+     "id": "cw-morse",
+     "typ": "postup",
+     "otazka": "Jak uložíš znak Morseovy abecedy do jednoho bajtu, i když mají znaky různou délku?",
+     "jadro": "Tečka = 0, čárka = 1 a před ně **úvodní jednička**, která označí začátek. A (.-) = `0b101`, E = `0b10`, T = `0b11`.",
+     "proc": "Bez úvodní jedničky by se nuly na začátku ztratily a nešlo by odlišit znaky E, I a S.",
+     "zdroj": "cw, cvičení 3, ot. 9; odpověď vlastní"
+    },
+    {
+     "id": "cw-hlavicka",
+     "typ": "postup",
+     "otazka": "Jak navrhneš hlavičku ovladače GPIO, aby nezávisela na `stm32f4xx.h`?",
+     "jadro": "V hlavičce zavést vlastní typ, např. `enum port_t`. Na `GPIO_TypeDef*` ho převést až v souboru `.c` tabulkou ukazatelů.",
+     "proc": "Aplikace pak nezná konkrétní MCU. Ovladač jde vyměnit nebo při testu na PC nahradit.",
+     "zdroj": "cw, cvičení 3, ot. 10; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "Cvičení: komunikace a ADC",
+   "karty": [
+    {
+     "id": "cw-txe-tc",
+     "typ": "vysvetli",
+     "otazka": "Jaký je rozdíl mezi příznaky `TXE` a `TC` u USART?",
+     "jadro": "`TXE`: datový registr je prázdný, lze zapsat další bajt, předchozí se ještě vysílá. `TC`: odešel i poslední rámec **včetně stop bitu**.",
+     "proc": "Vysílač má datový a posuvný registr. `TXE` hlídá první z nich, `TC` dokončení celého vysílání.",
+     "zdroj": "cw, cvičení 4, ot. 11; odpověď vlastní"
+    },
+    {
+     "id": "cw-uart-tolerance",
+     "typ": "odhad",
+     "otazka": "O kolik se smí lišit rychlost vysílače a přijímače UART u rámce 8N1?",
+     "jadro": "Střed stop bitu je 9,5 bitu po hraně start bitu a posun musí být pod půl bitu: $0{,}5/9{,}5 = $ **5,3 %** celkem. V praxi asi ±2 % na každou stranu.",
+     "proc": "Přijímač se synchronizuje jen na start bit, proto se chyba sčítá přes celý rámec.",
+     "zdroj": "cw, cvičení 4, ot. 12; odpověď vlastní"
+    },
+    {
+     "id": "cw-i2c-limit",
+     "typ": "odhad",
+     "otazka": "I²C má pull-up 4,7 kΩ a kapacitu 100 pF. Vyhoví náběžná hrana pro 100 kHz a pro 400 kHz?",
+     "jadro": "$t_r = 0{,}8473\\,R_P C_b = 398$ ns. Pro 100 kHz (max. 1000 ns) **ano**, pro 400 kHz (max. 300 ns) **ne**.",
+     "proc": "Do 1 táhne vodič jen pull-up, který nabíjí kapacitu sběrnice. Menší odpor hranu zrychlí, ale omezuje ho proud 3 mA.",
+     "zdroj": "cw, cvičení 4, ot. 13; odpověď vlastní"
+    },
+    {
+     "id": "cw-eeprom",
+     "typ": "vysvetli",
+     "otazka": "Jakou hodnotu mají vymazané buňky EEPROM a k čemu se to hodí?",
+     "jadro": "Samé jedničky, bajt `0xFF`, stejně jako Flash. Program tak pozná, že paměť ještě nebyla inicializovaná.",
+     "zdroj": "cw, cvičení 4, ot. 14; odpověď vlastní"
+    },
+    {
+     "id": "cw-adc-zarovnani",
+     "typ": "co-kdyz",
+     "otazka": "Výsledek ADC zarovnáš vlevo a snížíš rozlišení. Musíš změnit přepočet na napětí?",
+     "jadro": "**Ne.** Nejvyšší bit je stále na bitu 15 a ubudou jen spodní bity: $U \\approx U_{ref} \\cdot DR/65536$. Při zarovnání vpravo se plný rozsah změní, např. 4095 → 1023.",
+     "body": [
+      "výjimka na STM32F4: při 6 bitech se zarovnává jen v rámci bajtu"
+     ],
+     "zdroj": "cw, cvičení 5, ot. 15; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "Cvičení: RTOS",
+   "karty": [
+    {
+     "id": "cw-strategie",
+     "typ": "vysvetli",
+     "otazka": "Vyjmenuj strategie, kterými plánovač vybírá další úlohu.",
+     "jadro": "Round robin, pevné priority s preempcí, RMS, EDF a kooperativní plánování.",
+     "body": [
+      "round robin: stejné kvantum, bez priorit",
+      "pevné priority: nejvyšší připravená (FreeRTOS)",
+      "RMS: kratší perioda = vyšší priorita",
+      "EDF: nejbližší termín první",
+      "kooperativní: úloha se vzdá sama"
+     ],
+     "zdroj": "cw, cvičení 8, ot. 16; odpověď vlastní"
+    },
+    {
+     "id": "cw-mutex-semafor",
+     "typ": "vysvetli",
+     "otazka": "Čím se liší mutex a semafor?",
+     "jadro": "**Mutex** chrání jeden zdroj a má vlastníka: odemyká ten, kdo zamkl, obvykle s děděním priority. **Semafor** je čítač bez vlastníka: signalizuje událost, i z ISR, nebo hlídá počet volných zdrojů.",
+     "zdroj": "cw, cvičení 8, ot. 17; odpověď vlastní"
+    },
+    {
+     "id": "cw-synchronizace",
+     "typ": "vysvetli",
+     "otazka": "Co je synchronizace úloh a proč je v preemptivním RTOS nutná?",
+     "jadro": "Řízení pořadí úloh a výlučného přístupu ke zdrojům. Přepnutí může přijít **mezi libovolnými dvěma instrukcemi**. Konzument navíc musí počkat na data producenta bez aktivního čekání.",
+     "zdroj": "cw, cvičení 8, ot. 18; odpověď vlastní"
+    },
+    {
+     "id": "cw-bez-mutexu",
+     "typ": "chyba",
+     "otazka": "Dvě úlohy sdílejí data bez mutexu. Uveď dvě konkrétní chyby.",
+     "jadro": "**Ztracená aktualizace:** obě dělají `x++` a jedno zvýšení zmizí. **Nekonzistentní data:** úloha přečte napůl přepsanou strukturu.",
+     "body": [
+      "řešení: mutex, fronta, krátká kritická sekce",
+      "mutex sám přináší riziko uváznutí"
+     ],
+     "zdroj": "cw, cvičení 8, ot. 19; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "Cvičení: spotřeba a integrita",
+   "karty": [
+    {
+     "id": "cw-rtos-spanek",
+     "typ": "postup",
+     "otazka": "Odkud a jak se v RTOS vstupuje do úsporného režimu?",
+     "jadro": "Z **idle úlohy** instrukcí `WFI`, protože běží jen tehdy, když nikdo jiný nemá práci. Ostatní úlohy musí čekat blokovaně, ne ve smyčce.",
+     "body": [
+      "tickless idle: vypnout SysTick",
+      "nastavit buzení na nejbližší událost",
+      "po probuzení čas dopočítat"
+     ],
+     "zdroj": "cw, cvičení 10, ot. 20; odpověď vlastní"
+    },
+    {
+     "id": "cw-frekvence",
+     "typ": "co-kdyz",
+     "otazka": "Snížíš frekvenci jádra na polovinu při stejném napětí. Klesne energie na úlohu?",
+     "jadro": "**Ne nutně.** Výkon klesne, ale úloha trvá dvakrát déle. Dynamická energie $CV^2 N$ je stejná a statická část teče déle. Obvykle vyhraje rychle dopočítat a spát.",
+     "proc": "Dynamická energie závisí na počtu taktů $N$ a na $V^2$, ne na frekvenci. Pomůže až snížení napětí.",
+     "zdroj": "cw, cvičení 10, ot. 21; odpověď vlastní"
+    },
+    {
+     "id": "cw-crc",
+     "typ": "odhad",
+     "otazka": "Jaké CRC vyjde z bloku, na jehož konec bylo připojeno jeho vlastní CRC?",
+     "jadro": "**Nula.** Připojením zbytku je zpráva dělitelná generujícím polynomem. Platí při správném pořadí bajtů a bez závěrečné inverze. S inverzí vyjde vždy stejná nenulová konstanta.",
+     "zdroj": "cw, cvičení 11, ot. 22; odpověď vlastní"
+    }
+   ]
+  },
+  {
+   "nazev": "Časovače: výpočty PSC, ARR a CCR",
+   "karty": [
+    {
+     "id": "tim-vzorec",
+     "typ": "vzorec",
+     "otazka": "Napiš vztah pro frekvenci přetečení časovače a pro střídu PWM v módu 1.",
+     "jadro": "$f = \\dfrac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \\dfrac{CCR}{ARR+1}$.",
+     "proc": "Předdělička i čítač počítají od nuly, takže hodnota N znamená N + 1 kroků.",
+     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+    },
+    {
+     "id": "tim-1ms",
+     "typ": "odhad",
+     "otazka": "Časovač má takt 84 MHz. Navrhni PSC a ARR pro periodu 1 ms.",
+     "jadro": "$(PSC+1)(ARR+1) = 84\\,000$. Například **PSC = 83** (krok 1 µs) a **ARR = 999**.",
+     "body": [
+      "jiná možnost: PSC = 8399, ARR = 9",
+      "u 16bitového čítače obě hodnoty do 65 535"
+     ],
+     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+    },
+    {
+     "id": "tim-takt",
+     "typ": "chyba",
+     "otazka": "PCLK1 je 42 MHz a předdělička APB1 je 2. Program počítá s taktem TIM3 42 MHz. Jaká bude chyba?",
+     "jadro": "TIM3 běží na **84 MHz**, přerušení přijde dvakrát častěji. Když je předdělička APB jiná než 1, má časovač dvojnásobek PCLK.",
+     "zdroj": "Skripta, s. 55"
+    },
+    {
+     "id": "tim-servo",
+     "typ": "odhad",
+     "otazka": "Servo: takt časovače 84 MHz, 50 Hz, střední poloha 1,5 ms. Urči PSC, ARR a CCR.",
+     "jadro": "Krok 1 µs: **PSC = 83**. Perioda 20 ms: **ARR = 19 999**. Střed: **CCR = 1500**.",
+     "body": [
+      "krajní polohy: CCR 1000 a 2000",
+      "do pseudokódu patří i AF pinu, mód PWM a CEN"
+     ],
+     "zdroj": "Cvičný příklad (AI) č. 1, cvicne-priklady.md"
+    },
+    {
+     "id": "tim-led",
+     "typ": "odhad",
+     "otazka": "LED: takt časovače 84 MHz, PWM 20 kHz, střída 35 %. Urči PSC, ARR, CCR a rozlišení.",
+     "jadro": "$84\\,000/20 = 4200$: **PSC = 0, ARR = 4199, CCR = 1470**. Rozlišení $\\log_2 4200 \\approx 12$ bitů.",
+     "proc": "Vyšší frekvence PWM znamená méně kroků v periodě, a tedy hrubší střídu.",
+     "zdroj": "Cvičný příklad (AI) č. 1, cvicne-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Časovače: PWM, capture a TRGO",
+   "karty": [
+    {
+     "id": "tim-preload",
+     "typ": "vysvetli",
+     "otazka": "Jak změníš střídu PWM za běhu, aby nevznikl zkrácený nebo dvojitý puls?",
+     "jadro": "Zapnout **preload** (`OCxPE` pro CCR, `ARPE` pro ARR). Nová hodnota se převezme až při update, tedy na začátku další periody.",
+     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+    },
+    {
+     "id": "tim-deadtime",
+     "typ": "co-kdyz",
+     "otazka": "Co se stane v polomůstku, když horní a dolní tranzistor přepneš přesně současně?",
+     "jadro": "Tranzistor nevypne okamžitě, oba chvíli vedou a zkratují napájení (shoot-through). Brání tomu **mrtvý čas** v `BDTR`: pauza, kdy jsou oba vypnuté.",
+     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+    },
+    {
+     "id": "tim-capture",
+     "typ": "postup",
+     "otazka": "Jak časovačem změříš periodu vstupního signálu a na co si dáš pozor?",
+     "jadro": "Input capture: hrana uloží CNT do CCR. $T = (CCR_n - CCR_{n-1})/f_{cnt}$.",
+     "body": [
+      "přetečení: rozdíl počítat bez znaménka",
+      "funguje nejvýš při jednom přetečení",
+      "PSC podle délky periody",
+      "zákmity: filtr `ICxF`"
+     ],
+     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+    },
+    {
+     "id": "tim-trgo",
+     "typ": "vysvetli",
+     "otazka": "K čemu slouží signál TRGO a proč je lepší než spuštění z ISR?",
+     "jadro": "Časovač jím při události (update, compare) hardwarově spustí ADC, DAC nebo jiný časovač. Okamžik nezávisí na zatížení jádra, nemá proto jitter latence přerušení.",
+     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+    }
+   ]
+  },
+  {
+   "nazev": "Hodiny, GPIO a přerušení",
+   "karty": [
+    {
+     "id": "rcc-hodiny",
+     "typ": "chyba",
+     "otazka": "Zápisy do registrů periferie nemají účinek a program přitom nespadne. Co nejspíš chybí?",
+     "jadro": "Povolení hodin periferie v **RCC** (`AHB1ENR`, `APB1ENR`, `APB2ENR`).",
+     "proc": "Registry jsou klopné obvody, bez hodinové hrany se nezmění. Po resetu jsou hodiny periferií kvůli spotřebě vypnuté.",
+     "zdroj": "Skripta, kap. 2.1 (od s. 34)"
+    },
+    {
+     "id": "rcc-pll",
+     "typ": "odhad",
+     "otazka": "PLL má vstup 8 MHz, M = 8, N = 336, P = 2, Q = 7. Urči VCO, SYSCLK a takt USB.",
+     "jadro": "$8/8 = 1$ MHz, VCO $1 \\cdot 336 = $ **336 MHz**, SYSCLK $336/2 = $ **168 MHz**, USB $336/7 = $ **48 MHz**.",
+     "body": [
+      "vstup PLL má být 1–2 MHz",
+      "VCO 100–432 MHz",
+      "wait states Flash nastavit před zvýšením taktu"
+     ],
+     "zdroj": "Skripta, kap. 2.1 (od s. 34)"
+    },
+    {
+     "id": "gpio-bsrr",
+     "typ": "vysvetli",
+     "otazka": "Proč je zápis do `BSRR` bezpečnější než `ODR |= maska`?",
+     "jadro": "`ODR |=` je čtení, úprava a zápis. Přerušení uprostřed může změnit jiný bit a hlavní program ho přepíše starou kopií. `BSRR` změní vybrané piny **jedním zápisem**.",
+     "body": [
+      "dolních 16 bitů nastavuje",
+      "horních 16 bitů nuluje",
+      "zapsaná 0 nic nemění"
+     ],
+     "zdroj": "Skripta, kap. 2.2 (od s. 40)"
+    },
+    {
+     "id": "exti-priznak",
+     "typ": "chyba",
+     "otazka": "Po stisku tlačítka se ISR od EXTI spouští stále dokola. Co v ní chybí?",
+     "jadro": "Smazání příznaku `EXTI->PR = (1 << x)`, tedy zápisem **1**. Bez něj požadavek trvá a ISR se po návratu spustí znovu.",
+     "body": [
+      "rozdíl: `UIF` v `TIMx->SR` se maže zápisem 0"
+     ],
+     "zdroj": "Skripta, kap. 2.3 (od s. 44)"
+    },
+    {
+     "id": "irq-registry",
+     "typ": "vysvetli",
+     "otazka": "Které registry uloží Cortex-M při vstupu do přerušení sám a proč právě tyto?",
+     "jadro": "**R0–R3, R12, LR, PC, xPSR.** Jsou to registry, které smí volaná funkce podle AAPCS změnit, plus návratová adresa a stav. ISR proto může být obyčejná C funkce.",
+     "proc": "R4–R11 ukládá překladač v prologu funkce, jen když je ISR použije.",
+     "zdroj": "Skripta, kap. 2.3 (od s. 44)"
+    }
+   ]
+  },
+  {
+   "nazev": "DMA a buffery",
+   "karty": [
+    {
+     "id": "dma-zatez",
+     "typ": "odhad",
+     "otazka": "Přerušení na vzorek stojí 100 taktů, jádro běží na 84 MHz. Jaké je zatížení při 10 ksps a při 1 Msps?",
+     "jadro": "10 ksps: $10^6$ taktů/s, asi **1,2 %**. 1 Msps: $10^8$ taktů/s, asi **119 %**, data se ztrácejí. Řešením je DMA s přerušením na blok.",
+     "zdroj": "Skripta, kap. 5.1 (od s. 100)"
+    },
+    {
+     "id": "dma-overrun",
+     "typ": "vysvetli",
+     "otazka": "Čím se liší overrun a underrun? Uveď, u kterých periferií vznikají.",
+     "jadro": "**Overrun** při příjmu (ADC, UART RX): nová data přepíší nevyzvednutá. **Underrun** při vysílání (DAC, I²S): periferie nemá včas další data.",
+     "zdroj": "Skripta, kap. 5.1 (od s. 100)"
+    },
+    {
+     "id": "dma-nastaveni",
+     "typ": "postup",
+     "otazka": "Co nastavíš v DMA pro přenos z ADC do bufferu v RAM?",
+     "jadro": "Zdroj je `ADC->DR` s pevnou adresou, cíl buffer s inkrementací. Tempo určuje požadavek ADC.",
+     "body": [
+      "směr periferie → paměť",
+      "šířka 16 bitů, počet prvků `NDTR`",
+      "inkrementace jen u paměti (`MINC`)",
+      "cirkulární režim, přerušení HT a TC"
+     ],
+     "zdroj": "Skripta, kap. 5.2 (od s. 102)"
+    },
+    {
+     "id": "dma-htc",
+     "typ": "vysvetli",
+     "otazka": "Proč v cirkulárním režimu nestačí samotné přerušení TC?",
+     "jadro": "Hned po TC začne DMA přepisovat začátek bufferu. Po **HT** proto CPU zpracuje první polovinu, zatímco DMA plní druhou. Po TC se poloviny vymění.",
+     "zdroj": "Skripta, kap. 5.2 (od s. 102)"
+    },
+    {
+     "id": "dma-lhuta",
+     "typ": "odhad",
+     "otazka": "Buffer má 1024 vzorků, vzorkuje se 10 kHz, DMA hlásí HT a TC. Kolik času je na zpracování poloviny?",
+     "jadro": "$\\dfrac{N/2}{f_s} = 512/10\\,000 = $ **51,2 ms**. Když to CPU nestihne, DMA mu data přepíše.",
+     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md"
+    },
+    {
+     "id": "dma-cache",
+     "typ": "chyba",
+     "otazka": "Na Cortex-M7 čte program po dokončení DMA stará data. Proč a jak to opravíš?",
+     "jadro": "DMA zapisuje přímo do SRAM a obchází D-cache, CPU čte starý řádek z cache. Po příjmu **invalidate**, před vysíláním **clean**, nebo buffer v necacheované oblasti.",
+     "body": [
+      "buffer zarovnat na 32 B",
+      "velikost násobek 32 B"
+     ],
+     "zdroj": "Skripta, kap. 5.5 (od s. 112)"
+    }
+   ]
+  },
+  {
+   "nazev": "ADC: převod a přesnost",
+   "karty": [
+    {
+     "id": "adc-sar",
+     "typ": "vysvetli",
+     "otazka": "Proč 12bitový SAR převodník potřebuje 12 kroků?",
+     "jadro": "Hledá hodnotu **půlením intervalu** od MSB. V každém kroku nastaví jeden bit, porovná výstup vnitřního DAC se vstupem a bit ponechá, nebo smaže.",
+     "zdroj": "Skripta, kap. 5.4 (od s. 108)"
+    },
+    {
+     "id": "adc-doba",
+     "typ": "odhad",
+     "otazka": "ADC má takt 21 MHz, vzorkování 84 cyklů a 12 bitů. Jak dlouho trvá převod a stihne se 10 kHz?",
+     "jadro": "$T = (84 + 12)/21\\,\\mathrm{MHz} = $ **4,57 µs**. Perioda 10 kHz je 100 µs, převod se s rezervou stihne.",
+     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md"
+    },
+    {
+     "id": "adc-impedance",
+     "typ": "vzorec",
+     "otazka": "Zdroj signálu má velký odpor. Jak dlouho musí ADC vzorkovat, aby byla chyba pod ½ LSB?",
+     "jadro": "$t_s \\ge (R_{src}+R_{ADC})\\,C_{SH} \\ln 2^{N+1}$, pro 12 bitů asi **$9\\tau$**. Prodlouží se tedy `SMPR`, nebo se přidá oddělovací zesilovač.",
+     "proc": "Vzorkovací kondenzátor se přes odpor nabíjí exponenciálně a potřebuje čas dosáhnout napětí zdroje.",
+     "zdroj": "Skripta, kap. 5.4 (od s. 108)"
+    },
+    {
+     "id": "adc-aliasing",
+     "typ": "odhad",
+     "otazka": "Signál 900 Hz vzorkuješ 1 kHz. Jakou frekvenci uvidíš v datech a jde to opravit softwarem?",
+     "jadro": "$|900 - 1000| = $ **100 Hz**. Softwarem to opravit nejde. Pomůže analogová dolní propust **před** ADC, nebo $f_s > 2 f_{max}$.",
+     "proc": "Vzorky 900 Hz jsou stejné jako vzorky signálu 100 Hz, informace o původní frekvenci v nich není.",
+     "zdroj": "Skripta, kap. 5.4 (od s. 108)"
+    },
+    {
+     "id": "adc-snr",
+     "typ": "odhad",
+     "otazka": "Jaký SNR má ideální 12bitový ADC a kolik bitů přidá 16násobné převzorkování?",
+     "jadro": "$SNR = 6{,}02 \\cdot 12 + 1{,}76 = $ **74 dB**. Každé 4× přidá 1 bit, 16× tedy **2 bity**.",
+     "proc": "Průměr $k$ vzorků zmenší nekorelovaný šum $\\sqrt{k}$krát. Na signálu musí být šum alespoň asi 1 LSB.",
+     "zdroj": "Skripta, kap. 5; výpočet vlastní"
+    },
+    {
+     "id": "adc-retezec",
+     "typ": "postup",
+     "otazka": "Navrhni přesné vzorkování 10 kHz bez účasti jádra. Popiš řetězec a nastavení časovače na 84 MHz.",
+     "jadro": "Časovač → TRGO → ADC → DMA → kruhový buffer. $84\\,\\mathrm{MHz}/10\\,\\mathrm{kHz} = 8400$: PSC = 0, **ARR = 8399**.",
+     "body": [
+      "TRGO při update časovače",
+      "ADC: vnější spouštění, DMA zapnuté",
+      "DMA cirkulárně s HT a TC",
+      "časovač spustit jako poslední"
+     ],
+     "proc": "Spouštění z ISR má jitter, protože latence přerušení kolísá.",
+     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "UART a RS-485",
+   "karty": [
+    {
+     "id": "uart-ramec",
+     "typ": "nakresli",
+     "otazka": "Nakresli rámec UART 8N1 a řekni, čeho se přijímač chytí.",
+     "jadro": "Klid 1, **start bit 0**, 8 datových bitů od LSB, **stop bit 1**. Přijímač se synchronizuje sestupnou hranou start bitu a vzorkuje středy bitů podle vlastních hodin.",
+     "zdroj": "Skripta, kap. 6.4 (od s. 123)"
+    },
+    {
+     "id": "uart-brr-9600",
+     "typ": "odhad",
+     "otazka": "Spočítej BRR pro 9600 Bd z PCLK 16 MHz při 16násobném převzorkování.",
+     "jadro": "$16\\,000\\,000/9600 = 1666{,}7$, zaokrouhleno **1667 = `0x683`**. Skutečně 9598 Bd, chyba −0,02 %.",
+     "proc": "Dolní 4 bity BRR jsou zlomková část děliče, proto se podíl $f_{PCLK}/baud$ zapíše přímo.",
+     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md"
+    },
+    {
+     "id": "uart-brr-115200",
+     "typ": "odhad",
+     "otazka": "Spočítej BRR pro 115 200 Bd z PCLK 42 MHz a ověř chybu rychlosti.",
+     "jadro": "$42\\,000\\,000/115\\,200 = 364{,}6$, zaokrouhleno **365 = `0x16D`**. Skutečně 115 068 Bd, chyba −0,11 %, vyhoví.",
+     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md"
+    },
+    {
+     "id": "rs485-zapojeni",
+     "typ": "nakresli",
+     "otazka": "Nakresli připojení MCU k RS-485 přes budič a zakončení vedení.",
+     "jadro": "TX → DI, RX ← RO, jeden GPIO → DE a `/RE` spojené dohromady. A/B jsou kroucený pár s rezistorem **120 Ω na obou koncích**.",
+     "proc": "Rezistor rovný vlnové impedanci pohltí vlnu. Na nezakončeném konci by se odrazila a rušila další bity.",
+     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md"
+    },
+    {
+     "id": "rs485-vysilani",
+     "typ": "postup",
+     "otazka": "Napiš pseudokód vysílání bufferu po RS-485. Kdy smíš přepnout zpět na příjem?",
+     "jadro": "Až po příznaku **`TC`**, ne po `TXE`. Jinak se poslední bajt uřízne.",
+     "body": [
+      "`DE = 1`",
+      "každý bajt: čekat na `TXE`, zapsat `DR`",
+      "čekat na `TC`",
+      "`DE = 0`"
+     ],
+     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "I²C a SPI",
+   "karty": [
+    {
+     "id": "i2c-opendrain",
+     "typ": "vysvetli",
+     "otazka": "Proč má I²C výstupy s otevřeným kolektorem (open-drain) a pull-up rezistory?",
+     "jadro": "Každý umí vodič jen stáhnout do 0, jedničku dělá pull-up (**wired-AND**). Nevznikne zkrat a funguje ACK, arbitráž i clock stretching.",
+     "zdroj": "Skripta, kap. 6.2 (od s. 120)"
+    },
+    {
+     "id": "i2c-ack",
+     "typ": "vysvetli",
+     "otazka": "Co je na I²C ACK, NACK a clock stretching?",
+     "jadro": "**ACK:** přijímač v 9. taktu stáhne SDA. **NACK:** SDA zůstane v 1 (nikdo neodpověděl, zaneprázdněno, konec čtení). **Stretching:** pomalý slave drží SCL v 0 a master čeká.",
+     "zdroj": "Skripta, kap. 6.2 (od s. 120)"
+    },
+    {
+     "id": "i2c-ccr",
+     "typ": "odhad",
+     "otazka": "I²C na STM32F4: PCLK1 = 42 MHz, 100 kHz. Urči CCR a TRISE.",
+     "jadro": "$CCR = f_{PCLK1}/(2 f_{SCL}) = 42\\,000/200 = $ **210**, $TRISE = 42 + 1 = $ **43**.",
+     "proc": "CCR je délka půlperiody SCL v taktech PCLK1. TRISE odpovídá nejdelší povolené náběžné hraně 1000 ns.",
+     "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md"
+    },
+    {
+     "id": "i2c-eeprom",
+     "typ": "postup",
+     "otazka": "Přečti bajt z EEPROM CAT24C256 (adresa čipu `0x50`). Napiš posloupnost na sběrnici.",
+     "jadro": "Nejdřív „prázdný zápis“ nastaví adresu v paměti, opakovaný START pak přepne na čtení.",
+     "body": [
+      "START, `0xA0`",
+      "dva bajty adresy, horní první",
+      "opakovaný START, `0xA1`",
+      "přečíst bajt, **NACK**, STOP"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/cv-i2c-eeprom.svg",
+     "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md"
+    },
+    {
+     "id": "spi-mody",
+     "typ": "vysvetli",
+     "otazka": "Co určují CPOL a CPHA u SPI?",
+     "jadro": "CPOL je klidová úroveň hodin. CPHA určuje, zda se vzorkuje na první hraně (0), nebo na druhé (1). Mód 0: klid v 0, vzorkuje náběžná hrana.",
+     "zdroj": "Skripta, kap. 6 (od s. 119)"
+    },
+    {
+     "id": "spi-595",
+     "typ": "postup",
+     "otazka": "Jak přes SPI rozsvítíš 8 LED na 74HC595?",
+     "jadro": "MOSI → DS, SCK → SHCP, GPIO → STCP. Poslat bajt, počkat na konec přenosu a pulzem STCP přepsat výstupy naráz.",
+     "body": [
+      "SPI mód 0, MSB první",
+      "`DR = x`",
+      "čekat na `TXE` = 1 a `BSY` = 0",
+      "`STCP = 1; STCP = 0`"
+     ],
+     "proc": "595 má posuvný a výstupní registr. Během posouvání se výstupy nemění.",
+     "obrazek": "magistr/B2M37AMP/img/cv-spi-595.svg",
+     "zdroj": "Cvičný příklad (AI) č. 4, cvicne-priklady.md"
+    }
+   ]
+  },
+  {
+   "nazev": "Průmyslové sběrnice a protokol",
+   "karty": [
+    {
+     "id": "bus-dif",
+     "typ": "vysvetli",
+     "otazka": "Proč diferenciální sběrnice snese rušení a rozdíl zemí?",
+     "jadro": "Rušení působí na oba těsně vedené vodiče stejně. Přijímač vyhodnocuje rozdíl $V_A - V_B$, ve kterém se souhlasná složka odečte.",
+     "proc": "Kroucení střídá orientaci smyček, takže napětí indukovaná v sousedních závitech se ruší.",
+     "zdroj": "Skripta, kap. 6.4 (od s. 123)"
+    },
+    {
+     "id": "bus-can",
+     "typ": "vysvetli",
+     "otazka": "Dva uzly CAN začnou vysílat současně. Kdo vyhraje a proč se jeho zpráva nepoškodí?",
+     "jadro": "Vyhraje **nižší ID**. Uzel, který vyslal recesivní 1 a přečetl dominantní 0, odstoupí. Vítěz na sběrnici celou dobu viděl své vlastní bity.",
+     "zdroj": "Skripta, kap. 6.5 (od s. 125)"
+    },
+    {
+     "id": "bus-ramec",
+     "typ": "vysvetli",
+     "otazka": "Jak přijímač pozná hranice zpráv v proudu bajtů? Porovnej dva způsoby.",
+     "jadro": "**Oddělovač:** snadná synchronizace, ale v datech se musí nahrazovat. **Délka v hlavičce:** úsporná, ale poškozená délka synchronizaci rozbije.",
+     "body": [
+      "COBS odstraní z dat nuly, nula je pak oddělovač",
+      "režie COBS nejvýš 1 B na 254 B"
+     ],
+     "zdroj": "Skripta, kap. 6.6 (od s. 127)"
+    },
+    {
+     "id": "bus-len",
+     "typ": "chyba",
+     "otazka": "Parser zkopíruje `LEN` bajtů z přijatého rámce do pole. Která kontrola chybí a co hrozí?",
+     "jadro": "`LEN` se musí porovnat s velikostí bufferu **před kopírováním**. Jinak podvržená délka přepíše zásobník. Obsah používat až po ověření CRC.",
+     "zdroj": "Skripta, kap. 6.6 (od s. 127)"
+    }
+   ]
+  },
+  {
+   "nazev": "RTOS: plánovatelnost",
+   "karty": [
+    {
+     "id": "rtos-realtime",
+     "typ": "vysvetli",
+     "otazka": "Čím se liší rychlý a real-time systém? Uveď příklad hard a soft.",
+     "jadro": "Real-time **zaručuje** odezvu do termínu i v nejhorším případě, nemusí být rychlý. Hard: zmeškání je selhání (airbag). Soft: zhorší se kvalita (video).",
+     "zdroj": "Skripta, kap. 9.1 (od s. 166)"
+    },
+    {
+     "id": "rtos-utilizace",
+     "typ": "vzorec",
+     "otazka": "Napiš vytížení procesoru a řekni, co znamená podmínka $U \\le 1$ pro EDF a pro RMS.",
+     "jadro": "$U = \\sum C_i/T_i$. $U \\le 1$ je nutná vždy. Pro **EDF** s $D = T$ je i postačující, pro **RMS** ne.",
+     "proc": "Při $U > 1$ úlohy žádají víc času, než procesor má, a nestihne je žádný plánovač.",
+     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+    },
+    {
+     "id": "rtos-rms",
+     "typ": "vzorec",
+     "otazka": "Jak RMS přiděluje priority a jaká je Liuova–Laylandova mez?",
+     "jadro": "**Kratší perioda = vyšší priorita.** Sada je jistě plánovatelná při $U \\le n(2^{1/n} - 1)$: 1; 0,828; 0,780; limita 0,693.",
+     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+    },
+    {
+     "id": "rtos-nad-mezi",
+     "typ": "co-kdyz",
+     "otazka": "Tři úlohy mají $U = 0{,}9$ a plánuje je RMS. Co z toho plyne?",
+     "jadro": "**Nelze rozhodnout.** Nutná podmínka $U \\le 1$ platí, ale mez pro 3 úlohy je 0,780 a je jen postačující. Rozhodne analýza doby odezvy.",
+     "body": [
+      "výjimka: u harmonických period (každá je násobkem kratší) stačí $U \\le 1$"
+     ],
+     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+    },
+    {
+     "id": "rtos-rta",
+     "typ": "vzorec",
+     "otazka": "Napiš iterační vztah pro nejhorší dobu odezvy úlohy a řekni, co znamená zaokrouhlení nahoru.",
+     "jadro": "$R_i = C_i + \\sum_{j \\in hp(i)} \\lceil R_i/T_j \\rceil C_j$, začíná se od $C_i$, podmínka $R_i \\le D_i$. Strop je počet aktivací úlohy $j$ s vyšší prioritou během $R_i$.",
+     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+    },
+    {
+     "id": "rtos-rta-priklad",
+     "typ": "odhad",
+     "otazka": "Úlohy (C, T) = (1, 4), (2, 6), (3, 13), D = T, RMS. Urči dobu odezvy třetí úlohy.",
+     "jadro": "Iterace 3 → 6 → 7 → 9 → 10 → **10**. $10 \\le 13$, úloha termín stihne.",
+     "body": [
+      "poslední krok: $3 + \\lceil 10/4 \\rceil \\cdot 1 + \\lceil 10/6 \\rceil \\cdot 2$",
+      "$= 3 + 3 + 4 = 10$, hodnota se ustálila",
+      "$U = 0{,}814$ je nad mezí 0,780"
+     ],
+     "zdroj": "Cvičný příklad (AI), vztah ze skript, kap. 9.3"
+    }
+   ]
+  },
+  {
+   "nazev": "RTOS: stavy a přepnutí úlohy",
+   "karty": [
+    {
+     "id": "rtos-stavy",
+     "typ": "nakresli",
+     "otazka": "Nakresli stavy úlohy v RTOS a přechody mezi nimi.",
+     "jadro": "Ready ↔ Running (výběr, preempce), Running → Blocked (čekání), Blocked → Ready (událost nebo timeout), z libovolného stavu → Suspended → Ready.",
+     "proc": "Blocked úloha nespotřebovává čas procesoru. Preempci vyvolá přechod důležitější úlohy do Ready.",
+     "zdroj": "Skripta, kap. 9.4 (od s. 170)"
+    },
+    {
+     "id": "rtos-pendsv",
+     "typ": "vysvetli",
+     "otazka": "Proč se kontext přepíná v PendSV, a ne přímo v SysTicku?",
+     "jadro": "SysTick mohl přerušit jinou ISR a přepnutí uprostřed ní by poškodilo rámec. **PendSV má nejnižší prioritu**, proběhne až po všech přerušeních. SysTick ho jen vyžádá.",
+     "zdroj": "Skripta, kap. 9.6 (od s. 175)"
+    },
+    {
+     "id": "rtos-prepnuti",
+     "typ": "postup",
+     "otazka": "Popiš přepnutí úlohy na Cortex-M: co uloží hardware a co PendSV?",
+     "jadro": "Hardware uloží na PSP **R0–R3, R12, LR, PC, xPSR**. PendSV uloží **R4–R11** a vymění PSP. Návrat přes `EXC_RETURN` obnoví zbytek.",
+     "body": [
+      "uložit R4–R11 na zásobník staré úlohy",
+      "PSP zapsat do jejího TCB",
+      "vybrat nejvyšší připravenou úlohu",
+      "načíst její PSP a R4–R11"
+     ],
+     "zdroj": "Skripta, kap. 9.6 (od s. 175)"
+    },
+    {
+     "id": "rtos-superloop",
+     "typ": "vysvetli",
+     "otazka": "Kdy přestává stačit hlavní smyčka a je lepší RTOS? Co za něj zaplatíš?",
+     "jadro": "Když mají úlohy různé periody a termíny: latence ve smyčce je součet všech ostatních. Cena RTOS je zásobník na každou úlohu, režie přepínání a chyby souběhu.",
+     "zdroj": "Skripta, kap. 9.7 (od s. 178)"
+    }
+   ]
+  },
+  {
+   "nazev": "RTOS: synchronizace",
+   "karty": [
+    {
+     "id": "rtos-objekty",
+     "typ": "vysvetli",
+     "otazka": "Kdy použiješ mutex, binární semafor, frontu a notifikaci?",
+     "jadro": "**Mutex:** ochrana sdíleného zdroje. **Semafor:** signál události, typicky z ISR. **Fronta:** předání dat. **Notifikace:** nejrychlejší signál jedné konkrétní úloze.",
+     "zdroj": "Skripta, kap. 9.5 (od s. 172)"
+    },
+    {
+     "id": "rtos-inverze",
+     "typ": "vysvetli",
+     "otazka": "Popiš inverzi priority na úlohách H (vysoká), M (střední) a L (nízká).",
+     "jadro": "L drží mutex, H na něj čeká. M mutex nepotřebuje, ale předběhne L. L nemůže mutex uvolnit, takže **H čeká na M** neomezeně dlouho.",
+     "zdroj": "Skripta, kap. 9.5 (od s. 172)"
+    },
+    {
+     "id": "rtos-dedeni",
+     "typ": "vysvetli",
+     "otazka": "Čím se liší dědění priority a strop priority?",
+     "jadro": "**Dědění:** vlastník zámku dostane vyšší prioritu, až když na něj důležitější úloha čeká. Uváznutí nebrání. **Strop:** dostane ji hned při zamčení. Uváznutí brání a blokuje nejvýš jednou.",
+     "zdroj": "Skripta, kap. 9.5 (od s. 172)"
+    },
+    {
+     "id": "rtos-deadlock",
+     "typ": "vysvetli",
+     "otazka": "Uveď čtyři podmínky uváznutí a nejběžnější způsob, jak mu zabránit.",
+     "jadro": "Musí platit všechny čtyři, stačí porušit jednu. Nejběžněji **pevné pořadí zámků** ve všech úlohách.",
+     "body": [
+      "vzájemné vyloučení",
+      "úloha drží zdroj a čeká na další",
+      "zdroj nelze odebrat",
+      "cyklické čekání"
+     ],
+     "zdroj": "Skripta, kap. 9.5 (od s. 172)"
+    },
+    {
+     "id": "rtos-isr",
+     "typ": "postup",
+     "otazka": "Jak má vypadat ISR, která v RTOS předává práci úloze? Co v ní nesmíš?",
+     "jadro": "Smazat příznak, převzít data, signalizovat úlohu a skončit. Volat jen funkce **`…FromISR`** a nikdy neblokovat.",
+     "body": [
+      "`xSemaphoreGiveFromISR` nebo `vTaskNotifyGiveFromISR`",
+      "`portYIELD_FROM_ISR` pro okamžité přepnutí",
+      "číslo priority ISR ne nižší než `configMAX_SYSCALL…`"
+     ],
+     "zdroj": "Skripta, kap. 9.5 (od s. 172)"
+    }
+   ]
+  },
+  {
+   "nazev": "Watchdog a spotřeba",
+   "karty": [
+    {
+     "id": "wdg-iwdg",
+     "typ": "odhad",
+     "otazka": "IWDG: LSI 32 kHz, dělička 64, požadovaný čas 5 s. Urči RLR a nejkratší skutečný čas při LSI 47 kHz.",
+     "jadro": "$32\\,000/64 = 500$ Hz, $RLR = 5 \\cdot 500 - 1 = $ **2499**. Při 47 kHz: $2500 \\cdot 64/47\\,000 = $ **3,4 s**. Obnovovat se musí častěji.",
+     "zdroj": "Cvičný příklad (AI) č. 9, cvicne-priklady.md"
+    },
+    {
+     "id": "wdg-rozdil",
+     "typ": "vysvetli",
+     "otazka": "Čím se liší IWDG a WWDG?",
+     "jadro": "**IWDG** má vlastní LSI, běží i ve Stop a odhalí i výpadek hlavních hodin. **WWDG** běží z APB a resetuje i při **příliš brzké** obnově mimo okno.",
+     "zdroj": "Skripta, kap. 10.6 (od s. 192)"
+    },
+    {
+     "id": "wdg-isr",
+     "typ": "chyba",
+     "otazka": "Watchdog se obnovuje v přerušení časovače. Proč je to chyba?",
+     "jadro": "Přerušení běží dál, i když se hlavní program zasekl, takže watchdog nic neodhalí. Obnovovat z jednoho místa po kontrole, že všechny úlohy běží.",
+     "zdroj": "Skripta, kap. 10.6 (od s. 192)"
+    },
+    {
+     "id": "lp-rezimy",
+     "typ": "vysvetli",
+     "otazka": "Porovnej režimy Sleep, Stop a Standby: co zůstane zachované a co je po probuzení nutné udělat?",
+     "jadro": "**Sleep:** stojí jen jádro. **Stop:** RAM a registry drží, běží se z HSI nebo MSI, PLL se musí znovu zapnout. **Standby:** RAM se ztratí a program začíná od resetu.",
+     "body": [
+      "Standby: zůstanou backup registry a RTC"
+     ],
+     "zdroj": "Skripta, kap. 10.3 (od s. 186)"
+    },
+    {
+     "id": "lp-breakeven",
+     "typ": "vzorec",
+     "otazka": "Kdy se vyplatí hlubší režim spánku? Napiš podmínku pro délku spánku.",
+     "jadro": "Když spánek trvá déle než $t_{BE} = \\dfrac{\\Delta E_{wake}}{P_1 - P_2}$, kde $P_1$ je příkon mělčího a $P_2$ hlubšího režimu.",
+     "proc": "$\\Delta E_{wake}$ je energie navíc na probuzení z hlubšího režimu. Musí se vrátit úsporou příkonu během spánku.",
+     "zdroj": "Skripta, kap. 10.4 (od s. 188)"
+    }
+   ]
+  },
+  {
+   "nazev": "Číslicové obvody: časování",
+   "karty": [
+    {
+     "id": "obv-fmax",
+     "typ": "vzorec",
+     "otazka": "Napiš maximální frekvenci cesty mezi dvěma klopnými obvody.",
+     "jadro": "$f_{max} = \\dfrac{1}{t_{cq} + t_{comb,max} + t_{su}}$. Rozhoduje **nejdelší** kombinační cesta.",
+     "proc": "Data musí po hraně vystoupit z prvního obvodu, projít logikou a být ustálená $t_{su}$ před další hranou.",
+     "zdroj": "Skripta, kap. 1.1 (od s. 1)"
+    },
+    {
+     "id": "obv-hold",
+     "typ": "co-kdyz",
+     "otazka": "Obvod porušuje hold. Pomůže snížit frekvenci hodin?",
+     "jadro": "**Ne.** Podmínka $t_{cq} + t_{comb,min} \\ge t_h$ periodu neobsahuje, jde o děj po téže hraně. Pomůže prodloužit nejkratší cestu. Zpomalení opraví jen setup.",
+     "zdroj": "Skripta, kap. 1.1 (od s. 1)"
+    },
+    {
+     "id": "obv-metastabilita",
+     "typ": "vysvetli",
+     "otazka": "Co je metastabilita a proč ji nejde úplně odstranit?",
+     "jadro": "Vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Asynchronní vstup může okno vždy trefit. Dva obvody za sebou jen **sníží pravděpodobnost** chyby.",
+     "zdroj": "Skripta, kap. 1.1 (od s. 1)"
+    }
+   ]
+  }
+ ]
+}

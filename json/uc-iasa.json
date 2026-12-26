@@ -1,0 +1,2352 @@
+{
+ "predmet": "IASA",
+ "davky": [
+  {
+   "nazev": "Připomenutí: bipolární tranzistor",
+   "karty": [
+    {
+     "id": "bjt-rezimy",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/prip_bjt.svg",
+     "otazka": "Jaké čtyři režimy má bipolární tranzistor (BJT) a jak jsou v nich pólované přechody B–E a B–C?",
+     "jadro": "Režim určují oba přechody. **Aktivní:** B–E propustně, B–C závěrně. **Saturace:** oba propustně. **Závěrný:** oba závěrně. **Inverzní:** B–E závěrně, B–C propustně.",
+     "body": [
+      "aktivní: zesilovač a zrcadlo, $I_C = \\beta I_B$",
+      "saturace: sepnutý spínač, $I_C < \\beta I_B$",
+      "závěrný: rozepnutý spínač, $I_C \\approx 0$",
+      "inverzní: téměř se nepoužívá, malé zesílení"
+     ],
+     "zdroj": "Mimo podklady (opakování k BJT6.pdf)"
+    },
+    {
+     "id": "bjt-ic-ube",
+     "typ": "vzorec",
+     "otazka": "Napiš, jak kolektorový proud $I_C$ závisí na napětí $U_{BE}$ v aktivním režimu, a vysvětli značky. Earlyho jev zanedbej.",
+     "jadro": "$I_C = I_S\\,e^{U_{BE}/U_T}$, obráceně $U_{BE} = U_T\\ln\\frac{I_C}{I_S}$.",
+     "body": [
+      "$I_S = J_S A$: saturační proud, roste s plochou emitoru $A$",
+      "$U_T = kT/q \\approx 26$ mV při 300 K: teplotní napětí",
+      "$J_S$: hustota saturačního proudu"
+     ],
+     "proc": "Proud přechodem PN omezuje potenciálová bariéra. Počet nosičů, které ji překonají, roste s napětím exponenciálně.",
+     "zdroj": "BJT6.pdf, s. 6–8 (zjednodušeno)"
+    },
+    {
+     "id": "bjt-60mv",
+     "typ": "odhad",
+     "otazka": "O kolik milivoltů vzroste $U_{BE}$, když kolektorový proud stoupne desetkrát? Teplota je 300 K.",
+     "jadro": "$\\Delta U_{BE} = U_T\\ln 10 = 25{,}85\\cdot 2{,}303 \\approx$ **60 mV**.",
+     "body": [
+      "$U_{BE}$ bývá 0,6–0,7 V",
+      "při stálém proudu klesá s teplotou asi o 2 mV/K"
+     ],
+     "zdroj": "IAS-P1_uvod.pdf, s. 2–7; výpočet doplněný"
+    },
+    {
+     "id": "bjt-gm",
+     "typ": "vzorec",
+     "otazka": "Napiš strmost $g_m$, vstupní odpor $r_\\pi$ a výstupní odpor $r_o$ bipolárního tranzistoru v aktivním režimu.",
+     "jadro": "$g_m = \\frac{I_C}{U_T} \\approx 40\\,I_C$, $\\quad r_\\pi = \\frac{\\beta}{g_m}$, $\\quad r_o = \\frac{U_A}{I_C}$ ($U_A$ je Earlyho napětí).",
+     "body": [
+      "strmost = změna $I_C$ na změnu $U_{BE}$, jednotka siemens",
+      "$r_\\pi$ je odpor mezi bází a emitorem, $r_o$ mezi kolektorem a emitorem"
+     ],
+     "proc": "Derivace exponenciály je zase exponenciála, proto je $g_m$ přímo úměrná proudu $I_C$.",
+     "zdroj": "TranslinearCircuits_EN.pdf ($g_m$); $r_\\pi$ a $r_o$ mimo podklady"
+    },
+    {
+     "id": "bjt-gm-cislo",
+     "typ": "odhad",
+     "otazka": "Tranzistor má $I_C = 1$ mA, $\\beta = 100$ a $U_A = 100$ V. Spočítej $g_m$, $r_\\pi$ a $r_o$ při 300 K.",
+     "jadro": "$g_m = \\frac{1\\,\\text{mA}}{25{,}85\\,\\text{mV}} \\approx$ **39 mS**, $r_\\pi = \\frac{100}{0{,}0387} \\approx$ **2,6 kΩ**, $r_o = \\frac{100\\,\\text{V}}{1\\,\\text{mA}} =$ **100 kΩ**.",
+     "zdroj": "Mimo podklady (dopočítaný příklad)"
+    }
+   ]
+  },
+  {
+   "nazev": "Připomenutí: BJT, saturační napětí a Early",
+   "karty": [
+    {
+     "id": "bjt-ucesat",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/prip_bjt.svg",
+     "otazka": "Co je saturační napětí $U_{CE,sat}$ a jak je přibližně velké?",
+     "jadro": "Zbytkové napětí mezi kolektorem a emitorem sepnutého tranzistoru, asi **0,1–0,3 V**. Je to zároveň nejmenší $U_{CE}$, při kterém zrcadlo nebo zesilovač ještě funguje.",
+     "body": [
+      "při menším $U_{CE}$ proud $I_C$ prudce klesá",
+      "obdoba u MOSFETu: $U_{DS,sat}$"
+     ],
+     "proc": "V saturaci vedou oba přechody a jejich napětí se odečtou: $U_{CE,sat} = U_{BE}-U_{BC}$, například 0,7 − 0,5 = 0,2 V.",
+     "zdroj": "Mimo podklady"
+    },
+    {
+     "id": "early-jev",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/prip_early.svg",
+     "otazka": "Co je Earlyho jev a proč vzniká?",
+     "jadro": "Kolektorový proud mírně roste s $U_{CE}$, i když se $U_{BE}$ nemění. Příčinou je **modulace šířky báze**.",
+     "body": [
+      "větší $U_{CE}$ → širší vyprázdněná oblast přechodu B–C",
+      "užší báze → strmější spád koncentrace elektronů → větší $I_C$"
+     ],
+     "zdroj": "BJT6.pdf, s. 14"
+    },
+    {
+     "id": "early-napeti",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/prip_early.svg",
+     "otazka": "Nakresli, jak se z výstupních charakteristik BJT určí Earlyho napětí $U_A$.",
+     "jadro": "Charakteristiky $I_C(U_{CE})$ v aktivní oblasti prodluž doleva. Všechny se protnou v jednom bodě na ose napětí, $U_{CE} = -U_A$.",
+     "body": [
+      "$U_A$ bývá desítky až stovky voltů",
+      "při větším $I_C$ je sklon větší"
+     ],
+     "zdroj": "BJT6.pdf, s. 14"
+    },
+    {
+     "id": "early-dusledky",
+     "typ": "co-kdyz",
+     "otazka": "Co způsobí konečné Earlyho napětí v proudovém zrcadle a v zesilovacím stupni?",
+     "jadro": "Výstupní odpor je konečný, $r_o \\approx U_A/I_C$. Zrcadlo pak má chybu závislou na výstupním napětí a zesílení stupně je omezené na $g_m r_o = U_A/U_T$.",
+     "body": [
+      "v zrcadle ji zmenší kaskoda nebo Wilsonovo zapojení",
+      "u MOSFETu je obdobou modulace délky kanálu, $\\lambda \\approx 1/U_A$"
+     ],
+     "zdroj": "Mimo podklady (souvislosti k Current_Mirrors_EN.pdf)"
+    }
+   ]
+  },
+  {
+   "nazev": "Připomenutí: MOSFET, režimy",
+   "karty": [
+    {
+     "id": "mos-dve-otazky",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/prip_mos.svg",
+     "otazka": "Která dvě napětí určují režim tranzistoru MOSFET a co každé z nich rozhoduje?",
+     "jadro": "$U_{GS}$ určuje, jak silný je kanál u source, tedy **inverzi** (slabá, střední, silná). $U_{DS}$ určuje, zda kanál sahá až k drainu, tedy **odporový režim, nebo saturaci**.",
+     "body": [
+      "obě volby jsou na sobě nezávislé: slabá inverze má také saturaci"
+     ],
+     "zdroj": "MOSFET6.pdf, s. 9–11; souvislosti doplněné"
+    },
+    {
+     "id": "mos-odporovy",
+     "typ": "vzorec",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_vystupni.png",
+     "otazka": "Napiš proud $I_D$ MOSFETu v odporovém režimu (silná inverze) a podmínku tohoto režimu.",
+     "jadro": "$I_D = K'\\frac{W}{L}\\left[(U_{GS}-U_{T0})U_{DS}-\\frac{U_{DS}^2}{2}\\right]$ pro $U_{DS} < U_{GS}-U_{T0}$.",
+     "body": [
+      "$K' = \\mu C_{ox}$: pohyblivost krát kapacita oxidu na plochu",
+      "$W$, $L$: šířka a délka kanálu; $U_{T0}$: prahové napětí",
+      "použití: spínač, řízený odpor"
+     ],
+     "zdroj": "Mimo podklady (vzorec); oblasti MOSFET6.pdf, s. 10–11"
+    },
+    {
+     "id": "mos-saturace",
+     "typ": "vzorec",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_vystupni.png",
+     "otazka": "Napiš proud $I_D$ MOSFETu v saturaci při silné inverzi a podmínku saturace.",
+     "jadro": "$I_D = \\frac{K'}{2}\\frac{W}{L}(U_{GS}-U_{T0})^2(1+\\lambda U_{DS})$ pro $U_{DS} \\ge U_{GS}-U_{T0}$.",
+     "body": [
+      "$K' = \\mu C_{ox}$",
+      "$\\lambda$: modulace délky kanálu, obdoba Earlyho jevu",
+      "použití: zesilovač, zrcadlo"
+     ],
+     "proc": "Kanál se u drainu zaškrtí. Další zvětšení $U_{DS}$ se projeví hlavně v zaškrcené oblasti, proto proud skoro neroste.",
+     "zdroj": "IAS-P2_CM_FB-PZ1.pdf, s. 1–3; $\\lambda$ MOSFET6.pdf, s. 10–11"
+    },
+    {
+     "id": "mos-inverze",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/slaba_inverze.png",
+     "otazka": "Porovnej slabou a silnou inverzi MOSFETu: co způsobuje proud a jak závisí na $U_{GS}$?",
+     "jadro": "**Slabá:** difuze, exponenciální závislost jako u BJT, $g_m = \\frac{I_D}{nU_T}$. **Silná:** drift, kvadratická závislost, $g_m = \\frac{2I_D}{U_{GS}-U_{T0}}$.",
+     "body": [
+      "$n$ je činitel sklonu, 1,2 až 1,6",
+      "slabá: největší $g_m/I_D$ a malý příkon",
+      "silná: rychlost a přesná zrcadla"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 5–14"
+    },
+    {
+     "id": "mos-saturace-slovo",
+     "typ": "chyba",
+     "otazka": "Najdi chybu: „Saturace znamená u BJT i u MOSFETu totéž, tranzistor pracuje jako zesilovač.“",
+     "jadro": "U BJT je saturace **sepnutý spínač** (malé $U_{CE}$). U MOSFETu je to **zesilovací režim** (velké $U_{DS}$). Aktivnímu režimu BJT odpovídá saturace MOSFETu.",
+     "proc": "U BJT označuje nasycení nosiči při obou otevřených přechodech, u MOSFETu nasycení proudu, který už s $U_{DS}$ neroste.",
+     "zdroj": "Mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Připomenutí: MOSFET, napětí",
+   "karty": [
+    {
+     "id": "mos-ut-ut0",
+     "typ": "chyba",
+     "otazka": "Najdi chybu: „$U_T$ a $U_{T0}$ jsou dvě označení prahového napětí.“",
+     "jadro": "$U_T = kT/q$ je **teplotní** napětí, 26 mV při 300 K, stejné pro všechny součástky. $U_{T0}$ je **prahové** napětí (threshold), desetiny voltu, vlastnost konkrétního tranzistoru.",
+     "body": [
+      "$U_T$ s teplotou roste o 0,086 mV/K",
+      "$U_{T0}$ s teplotou klesá asi o 1–2 mV/K"
+     ],
+     "zdroj": "Mimo podklady (značení podle Micropower_circuits_lecture_1.2.pdf)"
+    },
+    {
+     "id": "mos-udssat",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/prip_mos.svg",
+     "otazka": "Co je $U_{DS,sat}$ a na čem závisí v silné a ve slabé inverzi?",
+     "jadro": "Nejmenší $U_{DS}$, při kterém je MOSFET v saturaci. **Silná inverze:** $U_{DS,sat} = U_{GS}-U_{T0} = \\sqrt{\\frac{2I_D}{K'W/L}}$. **Slabá:** asi $4U_T \\approx 0{,}1$ V.",
+     "body": [
+      "širší kanál nebo menší proud ho zmenší",
+      "$U_{CE,sat}$ u BJT je naproti tomu skoro pevné, asi 0,2 V"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 5–14; srovnání mimo podklady"
+    },
+    {
+     "id": "mos-udssat-cislo",
+     "typ": "odhad",
+     "otazka": "Tranzistor v silné inverzi má $I_D = 100$ µA a $K'\\frac{W}{L} = 2$ mA/V². Jaké je $U_{DS,sat}$?",
+     "jadro": "$U_{DS,sat} = \\sqrt{\\frac{2\\cdot 100\\,\\mu\\text{A}}{2\\,\\text{mA/V}^2}} = \\sqrt{0{,}1} \\approx$ **0,32 V**.",
+     "zdroj": "Mimo podklady (dopočítaný příklad)"
+    },
+    {
+     "id": "prah-fyzikalne",
+     "typ": "vysvetli",
+     "otazka": "Jak je fyzikálně definované prahové napětí $U_{T0}$ MOSFETu a proč existuje víc definic?",
+     "jadro": "$U_{GS}$, při kterém je u povrchu stejně indukovaných nosičů jako majoritních nosičů v substrátu. Definic je víc, protože proud při prahu roste plynule, bez skoku.",
+     "body": [
+      "modelově (EKV): $U_G$, při kterém je pinch-off napětí nulové",
+      "různé metody dají na jednom tranzistoru rozdíl desítek mV"
+     ],
+     "zdroj": "MOSoperation.pdf, s. 4; EKVvsBSIMoverview26.pdf, s. 7"
+    },
+    {
+     "id": "prah-mereni",
+     "typ": "postup",
+     "obrazek": "magistr/B2M31IASA/img/prip_ut0.svg",
+     "otazka": "Popiš tři způsoby, jak změřit prahové napětí MOSFETu.",
+     "jadro": "Dvě metody extrapolují převodní charakteristiku k nulovému proudu, třetí hledá napětí pro smluvený malý proud.",
+     "body": [
+      "odporový režim: tečna k $I_D(U_{GS})$ v místě největšího $g_m$, průsečík s osou minus $U_{DS}/2$",
+      "saturace: přímka proložená $\\sqrt{I_D}(U_{GS})$, průsečík s osou",
+      "konstantní proud: $U_{GS}$ při $I_D = 100$ nA · $W/L$"
+     ],
+     "zdroj": "Mimo podklady"
+    },
+    {
+     "id": "prah-neni-konstanta",
+     "typ": "co-kdyz",
+     "otazka": "Co se stane s prahovým napětím NMOS, když vzroste napětí source–substrát, napětí drainu a teplota?",
+     "jadro": "Napětí source–substrát ho **zvětší** (substrátový jev). Napětí drainu ho u krátkého kanálu **zmenší** (DIBL). Rostoucí teplota ho **zmenší**, asi o 1–2 mV/K.",
+     "body": [
+      "DIBL = drain-induced barrier lowering, snížení bariéry napětím drainu"
+     ],
+     "zdroj": "MOSFET6.pdf, s. 7–8 (DIBL); ostatní mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Proudový přenos",
+   "karty": [
+    {
+     "id": "q1-princip",
+     "typ": "vysvetli",
+     "zkouska": "1",
+     "otazka": "Co znamená proudový přenos signálu a jaké má výhody proti napěťovému?",
+     "jadro": "Informaci nese **proud**, napětí uzlů je jen pomocné: velké změně proudu odpovídá malá změna napětí.",
+     "body": [
+      "nízké napájení (pod 1,5 V)",
+      "rychlost: malé impedance a rozkmit napětí, $i = C\\,du/dt$",
+      "sčítání proudů je jen spojení vodičů",
+      "slučitelnost s digitální CMOS"
+     ],
+     "zdroj": "IAS-P1_uvod.pdf, s. 2–7; IAS_uvod_analog_CZ.pdf, s. 7–12"
+    },
+    {
+     "id": "q1-zrcadlo",
+     "typ": "vysvetli",
+     "zkouska": "1",
+     "obrazek": "magistr/B2M31IASA/img/cm_vs_stupen.svg",
+     "otazka": "Proč je proudové zrcadlo lineární i pro velký signál, i když tranzistor je nelineární?",
+     "jadro": "Vstupní tranzistor převede $I_1$ na $U_{BE}$ (logaritmus), výstupní převede stejné $U_{BE}$ zpět na $I_2$ (exponenciála). Obě nelinearity se vyruší: $\\frac{I_2}{I_1} = \\frac{A_2}{A_1}$.",
+     "body": [
+      "$A_1$, $A_2$ jsou plochy emitorů",
+      "u MOSFETu místo nich poměry $W/L$"
+     ],
+     "zdroj": "IAS-P1_uvod.pdf, s. 2–7; IAS-P2_CM_FB-PZ1.pdf, s. 1–3"
+    },
+    {
+     "id": "q1-stupen",
+     "typ": "vysvetli",
+     "zkouska": "1",
+     "obrazek": "magistr/B2M31IASA/img/cm_vs_stupen.svg",
+     "otazka": "Jaké zesílení má napěťový stupeň se společným emitorem a proč je proti zrcadlu nevýhodný?",
+     "jadro": "$A_u = -g_m R$. Exponenciální charakteristika je lineární jen pro několik mV, výstup potřebuje velký rozkmit napětí a na velkém $R$ se pomalu nabíjejí kapacity.",
+     "zdroj": "IAS-P1_uvod.pdf, s. 2–7"
+    },
+    {
+     "id": "q1-ideal",
+     "typ": "vysvetli",
+     "zkouska": "1",
+     "otazka": "Jaké vstupní a výstupní impedance má mít ideální blok s napěťovým a s proudovým přenosem?",
+     "jadro": "**Napěťový:** $Z_{in}\\to\\infty$, $Z_{out}\\to 0$. **Proudový:** $Z_{in}\\to 0$, $Z_{out}\\to\\infty$.",
+     "body": [
+      "hlavní omezení proudového přenosu: souběh (shoda parametrů) tranzistorů",
+      "hlavní omezení napěťového: napájení a rychlost"
+     ],
+     "proc": "Zdroj napětí nesmí být zatížen, proto velký vstupní odpor. Proud má celý téct do vstupu, proto malý vstupní odpor.",
+     "zdroj": "IAS-P1_uvod.pdf, s. 2–7; IAS_uvod_analog_CZ.pdf, s. 7–12"
+    }
+   ]
+  },
+  {
+   "nazev": "Informatický systém a proudový mód",
+   "karty": [
+    {
+     "id": "q2-retezec",
+     "typ": "nakresli",
+     "zkouska": "2",
+     "obrazek": "magistr/B2M31IASA/img/inf_system.svg",
+     "otazka": "Nakresli blokové schéma typického informatického systému od senzoru po aktuátor.",
+     "jadro": "Měnič (senzor) → analogové předzpracování → **A/D** → digitální zpracování → **D/A** → analogové dokončení → měnič (aktuátor). Ke všem částem napájecí zdroje.",
+     "body": [
+      "předzpracování: zesílení, antialiasingový filtr, vzorkování",
+      "dokončení: rekonstrukční filtr, výkonový zesilovač"
+     ],
+     "zdroj": "IAS_uvod_analog_CZ.pdf, s. 3–8"
+    },
+    {
+     "id": "q2-omezeni",
+     "typ": "vysvetli",
+     "zkouska": "2",
+     "otazka": "Jak analogové bloky omezují výkonnost systému pro zpracování informace?",
+     "jadro": "Chyba vzniklá před A/D převodníkem se už digitálně neopraví. Výkonnost proto určuje **nejhorší analogový blok**, většinou samotný A/D převodník.",
+     "body": [
+      "šum, offset, zkreslení, nesouběh → skutečný počet bitů",
+      "pásmo a doba ustálení → rychlost",
+      "jitter (kolísání okamžiku vzorku) a aliasing → chyby vzorkování",
+      "nízké napájení → menší dynamika"
+     ],
+     "zdroj": "IAS_uvod_analog_CZ.pdf, s. 3–8; IAS-P1_uvod.pdf, s. 2–3"
+    },
+    {
+     "id": "q2-lsb",
+     "typ": "odhad",
+     "zkouska": "2",
+     "otazka": "Kolik procent rozsahu a kolik dB dynamiky odpovídá 12 bitům? Kolik mV je 1 LSB při rozsahu 5 V?",
+     "jadro": "$1/2^{12} \\approx$ **0,024 %** (přednáška zaokrouhluje na 0,025 %), dynamika $20\\log 2^{12} \\approx$ **72 dB**, $5\\,\\text{V}/4096 \\approx$ **1,2 mV**.",
+     "body": [
+      "LSB = nejméně významný bit, nejmenší krok převodníku",
+      "přibližně 6 dB na každý bit"
+     ],
+     "zdroj": "IAS_uvod_analog_CZ.pdf, s. 3–8; příklad pro 5 V doplněný"
+    },
+    {
+     "id": "q3-dvojbran",
+     "typ": "nakresli",
+     "zkouska": "3",
+     "obrazek": "magistr/B2M31IASA/img/cm_dvojbran.svg",
+     "otazka": "Nakresli linearizovaný proudový blok mezi zdrojem a zátěží.",
+     "jadro": "Zdroj proudu $I_g$ s vodivostí $Y_g$ → dvojbran: vstupní impedance $Z_{inK}$, řízený zdroj proudu $P_{IK}I_1$, paralelně výstupní impedance $Z_{outK}$ → zátěž $Z_L$.",
+     "body": [
+      "$P_{IK} = \\beta_K$: proudový přenos nakrátko"
+     ],
+     "zdroj": "IAS-P1_uvod.pdf, s. 6–7"
+    },
+    {
+     "id": "q3-prenos",
+     "typ": "vzorec",
+     "zkouska": "3",
+     "obrazek": "magistr/B2M31IASA/img/cm_dvojbran.svg",
+     "otazka": "Napiš proudový přenos $P_I = I_L/I_g$ soustavy v proudovém módu a jeho ideální případ.",
+     "jadro": "$P_I = \\beta_K\\cdot\\frac{1}{1+Y_gZ_{inK}}\\cdot\\frac{1}{1+Y_{outK}Z_L}$. Pro $Z_{inK} = 0$ a $Z_{outK} = \\infty$ je $P_I = \\beta_K$.",
+     "body": [
+      "$Y_g$: vodivost zdroje, $Z_L$: zátěž",
+      "$Y_{outK} = 1/Z_{outK}$"
+     ],
+     "proc": "Vstup i výstup jsou děliče proudu. Každý ubere část signálu, pokud impedance nejsou ideální.",
+     "zdroj": "IAS-P1_uvod.pdf, s. 6–7"
+    },
+    {
+     "id": "q3-soustava",
+     "typ": "nakresli",
+     "zkouska": "3",
+     "obrazek": "magistr/B2M31IASA/img/cm_smiseny.svg",
+     "otazka": "Nakresli celou soustavu s proudovým jádrem v napěťovém okolí a vyjmenuj, co může vyjít výhodněji než u napěťového režimu.",
+     "jadro": "Převodníky U→I → jádro v proudovém módu → převodník I→U.",
+     "body": [
+      "šířka pásma a rychlost přeběhu",
+      "minimální napájení a příkon",
+      "dynamický rozsah při nízkém napájení",
+      "linearita velkého signálu",
+      "složitost a plocha, slučitelnost s CMOS"
+     ],
+     "zdroj": "IAS-P1_uvod.pdf, s. 6–7; IAS_uvod_analog_CZ.pdf, s. 12–18"
+    }
+   ]
+  },
+  {
+   "nazev": "Tellegenův teorém",
+   "karty": [
+    {
+     "id": "q4-tellegen",
+     "typ": "vzorec",
+     "zkouska": "4",
+     "otazka": "Napiš Tellegenův teorém a řekni, na čem závisí jeho platnost.",
+     "jadro": "$\\sum_k u_k i_k = 0$ přes všechny větve obvodu, v každém okamžiku. Plyne jen z Kirchhoffových zákonů, tedy z **topologie** (zapojení).",
+     "body": [
+      "na druhu prvků nezáleží",
+      "platí i pro nelineární a časově proměnné prvky"
+     ],
+     "proc": "Je to součet okamžitých výkonů všech větví. Co jedny větve dodají, druhé odeberou.",
+     "zdroj": "Pridruzena_Transformace.pdf, s. 2–11"
+    },
+    {
+     "id": "q4-kvazivykony",
+     "typ": "vysvetli",
+     "zkouska": "4",
+     "obrazek": "magistr/B2M31IASA/img/tellegen.svg",
+     "otazka": "Co jsou kvazivýkony a jaký vztah pro ně platí?",
+     "jadro": "Součiny napětí ze sítě A a proudů z jiné sítě B se **stejnou topologií**: $\\sum_k u_k^A i_k^B = 0$ a $\\sum_k u_k^B i_k^A = 0$.",
+     "body": [
+      "nejsou to skutečné výkony, napětí a proud patří různým sítím",
+      "místo dvou sítí stačí dva stavy jedné sítě"
+     ],
+     "zdroj": "Pridruzena_Transformace.pdf, s. 2–11"
+    },
+    {
+     "id": "q4-podminka",
+     "typ": "vysvetli",
+     "zkouska": "4",
+     "otazka": "Jak se z kvazivýkonů odvodí přidružená síť $\\hat N$ a co pro ni platí?",
+     "jadro": "Prvky $\\hat N$ se zvolí tak, aby zmizel příspěvek vnitřních větví: $\\hat{\\mathbf R} = \\mathbf R^T$. Z bran pak plyne $\\frac{U_o}{U_{in}}\\big|_N = \\frac{I_o}{I_{in}}\\big|_{\\hat N}$.",
+     "body": [
+      "pasivní prvky leží na diagonále, proto se nezmění",
+      "řízené zdroje si prohodí vstup a výstup"
+     ],
+     "zdroj": "Pridruzena_Transformace.pdf, s. 2–11, 18–19"
+    },
+    {
+     "id": "q4-priklad",
+     "typ": "odhad",
+     "zkouska": "4",
+     "otazka": "Síť: 10 V přes 2 kΩ do uzlu, z něj 6 kΩ a 6 kΩ paralelně na zem. Jaký je $U_o/U_{in}$ a jaký $I_o/I_{in}$ přidružené sítě?",
+     "jadro": "$6 \\parallel 6 = 3$ kΩ, $\\frac{U_o}{U_{in}} = \\frac{3}{2+3} =$ **0,6** (6 V). V přidružené síti stejné odpory tvoří dělič proudu a $\\frac{I_o}{I_{in}}$ je také **0,6**.",
+     "body": [
+      "10 V se nahradí zkratem, jeho proud je $I_o$",
+      "$I_{in}$ se přivede do původního výstupu"
+     ],
+     "zdroj": "Mimo podklady (příklad k Pridruzena_Transformace.pdf)"
+    }
+   ]
+  },
+  {
+   "nazev": "Přidružená transformace",
+   "karty": [
+    {
+     "id": "q5-postup",
+     "typ": "postup",
+     "zkouska": "5",
+     "obrazek": "magistr/B2M31IASA/img/adj_rc.svg",
+     "otazka": "Popiš postup převodu obvodu z napěťového do proudového módu přidruženou transformací.",
+     "jadro": "Výsledkem je obvod se stejným přenosem, $\\frac{I_o}{I_{in}} = \\frac{U_o}{U_{in}}$.",
+     "body": [
+      "zdroj $U_{in}$ → zkrat, jeho proud je výstup $I_o$",
+      "na původní výstup $U_o$ → zdroj proudu $I_{in}$",
+      "R, L, C a topologie beze změny",
+      "aktivní prvky → přidružené s prohozeným vstupem a výstupem"
+     ],
+     "zdroj": "Pridruzena_Transformace.pdf, s. 12–17"
+    },
+    {
+     "id": "q5-zkratky",
+     "typ": "vysvetli",
+     "zkouska": "5",
+     "otazka": "Co znamenají zkratky VCVS, CCCS, VCCS a CCVS?",
+     "jadro": "Řízené zdroje. První dvojice říká, čím je zdroj řízen (**VC** napětím, **CC** proudem), druhá, co dává (**VS** napětí, **CS** proud).",
+     "body": [
+      "VCVS: napěťový zesilovač, $U_2 = AU_1$",
+      "CCCS: proudový zesilovač, $I_2 = AI_1$",
+      "VCCS: strmost, $I_2 = g_mU_1$",
+      "CCVS: transimpedance, $U_2 = rI_1$"
+     ],
+     "zdroj": "Pridruzena_Transformace.pdf, s. 12–17; výklad zkratek doplněný"
+    },
+    {
+     "id": "q5-aktivni",
+     "typ": "vysvetli",
+     "zkouska": "5",
+     "otazka": "Na co se při přidružené transformaci změní VCVS, CCCS, VCCS, CCVS a operační zesilovač (OZ)?",
+     "jadro": "VCVS ↔ **CCCS** se stejným $A$. VCCS a CCVS zůstanou **stejného typu**, jen se otočí. OZ → **COA**, proudový operační zesilovač.",
+     "body": [
+      "vždy se prohodí vstupní a výstupní brána"
+     ],
+     "proc": "Snímač napětí se změní na zdroj proudu a zdroj napětí na snímač proudu. U VCCS a CCVS tím vznikne zase stejný typ.",
+     "zdroj": "Pridruzena_Transformace.pdf, s. 12–17; výklad bran doplněný"
+    },
+    {
+     "id": "q5-nulator",
+     "typ": "vysvetli",
+     "zkouska": "5",
+     "obrazek": "magistr/B2M31IASA/img/nulor.svg",
+     "otazka": "Co je nulátor a norátor a co se s nimi stane při přidružené transformaci?",
+     "jadro": "**Nulátor:** $u = 0$ a zároveň $i = 0$, model vstupu ideálního OZ. **Norátor:** $u$ i $i$ libovolné, model jeho výstupu. Při transformaci si **vymění místo**.",
+     "zdroj": "Pridruzena_Transformace.pdf, s. 12–17"
+    },
+    {
+     "id": "q5-zachova",
+     "typ": "co-kdyz",
+     "zkouska": "5",
+     "otazka": "Co se při přidružené transformaci zachová a co ne?",
+     "jadro": "Zachová se **přenos a citlivosti** na hodnoty prvků. **Nezachovají se impedance.**",
+     "body": [
+      "není to duální síť: R zůstává R, C zůstává C",
+      "dvojí transformace vrátí původní obvod, $(\\mathbf R^T)^T = \\mathbf R$"
+     ],
+     "zdroj": "Pridruzena_Transformace.pdf, s. 12–17"
+    }
+   ]
+  },
+  {
+   "nazev": "Neinvertující zesilovač a translineární princip",
+   "karty": [
+    {
+     "id": "q6-napetovy",
+     "typ": "nakresli",
+     "zkouska": "6",
+     "obrazek": "magistr/B2M31IASA/img/adj_neinv.svg",
+     "otazka": "Nakresli napěťový neinvertující zesilovač s operačním zesilovačem a napiš jeho zesílení.",
+     "jadro": "$U_{in}$ na vstup +, odpor $R_F$ z výstupu na vstup −, odpor $R_G$ ze vstupu − na zem. $A_u = 1+\\frac{R_F}{R_G}$.",
+     "proc": "Vstup − sleduje $U_{in}$ a do vstupu neteče proud. Dělič proto dává $U_{in} = U_o\\frac{R_G}{R_G+R_F}$.",
+     "zdroj": "Pridruzena_Transformace.pdf, s. 20–21"
+    },
+    {
+     "id": "q6-proudovy",
+     "typ": "nakresli",
+     "zkouska": "6",
+     "obrazek": "magistr/B2M31IASA/img/adj_neinv.svg",
+     "otazka": "Nakresli adjungovanou (přidruženou) proudovou variantu neinvertujícího zesilovače a napiš její zesílení.",
+     "jadro": "Proudový OZ (COA): $I_{in}$ do jeho vstupu, $R_F$ ze vstupu na výstupní svorku −, $R_G$ z ní na zem, svorka + zkratovaná na zem. Zkratem teče $I_o$. $A_i = 1+\\frac{R_F}{R_G}$.",
+     "zdroj": "Pridruzena_Transformace.pdf, s. 20–21"
+    },
+    {
+     "id": "q6-odpory",
+     "typ": "vysvetli",
+     "zkouska": "6",
+     "otazka": "Čím se liší napěťový neinvertující zesilovač a jeho adjungovaná proudová varianta?",
+     "jadro": "Zesílení je **stejné**, i při konečném $A$. Liší se odpory: napěťový má velký vstupní a malý výstupní odpor, proudový naopak.",
+     "zdroj": "Pridruzena_Transformace.pdf, s. 20–21"
+    },
+    {
+     "id": "q7-princip",
+     "typ": "vysvetli",
+     "zkouska": "7",
+     "obrazek": "magistr/B2M31IASA/img/tl_smycka.svg",
+     "otazka": "Vyslov translineární (TL) princip a uveď jeho podmínky.",
+     "jadro": "V uzavřené smyčce přechodů B–E se **součin proudových hustot** po směru hodinových ručiček (CW) rovná součinu proti směru (CCW): $\\prod_{CW}\\frac{I_i}{A_i} = \\prod_{CCW}\\frac{I_j}{A_j}$.",
+     "body": [
+      "stejný počet přechodů v obou směrech",
+      "stejná teplota všech tranzistorů",
+      "zanedbané bázové proudy a sériové odpory"
+     ],
+     "zdroj": "TranslinearCircuits_EN.pdf, s. 1–18"
+    },
+    {
+     "id": "q7-odvozeni",
+     "typ": "postup",
+     "zkouska": "7",
+     "otazka": "Odvoď translineární princip ze smyčky přechodů B–E.",
+     "jadro": "Ze součtu napětí ve smyčce vznikne rovnost součinů proudů, protože součet logaritmů je logaritmus součinu.",
+     "body": [
+      "Kirchhoff: $\\sum_{CW}U_{BE} = \\sum_{CCW}U_{BE}$",
+      "dosaď $U_{BE} = U_T\\ln\\frac{I}{J_SA}$",
+      "$U_T$ se zkrátí",
+      "$J_S$ se zkrátí, protože je na obou stranách stejný počet přechodů"
+     ],
+     "zdroj": "TranslinearCircuits_EN.pdf, s. 1–18"
+    },
+    {
+     "id": "q7-vyuziti",
+     "typ": "vysvetli",
+     "zkouska": "7",
+     "otazka": "K čemu se translineární princip používá v bipolární technologii a platí i v CMOS?",
+     "jadro": "K algebraické analýze bez exponenciál: násobičky, děličky, kvadrátory, odmocniny, převodníky efektivní hodnoty (RMS). V CMOS platí beze změny ve **slabé inverzi**.",
+     "body": [
+      "v silné inverzi přejde na součty odmocnin $\\sqrt{I/(W/L)}$"
+     ],
+     "proc": "Slabá inverze má exponenciální závislost proudu na napětí stejně jako BJT, silná inverze kvadratickou.",
+     "zdroj": "IAS-P2_CM_FB-TLNB1.pdf, s. 1–6; silná inverze mimo podklady"
+    }
+   ]
+  },
+  {
+   "nazev": "Translineární kvadrátor a základní zrcadla",
+   "karty": [
+    {
+     "id": "q8-schema",
+     "typ": "nakresli",
+     "zkouska": "8",
+     "obrazek": "magistr/B2M31IASA/img/tl_kvadrator.svg",
+     "otazka": "Nakresli translineární kvadrátor se čtyřmi bipolárními tranzistory.",
+     "jadro": "T1 a T2 jako diody v sérii s proudem $I_x$. Z jejich horního konce vede báze T3 s proudem $I_u$, emitor T3 je na bázi T4, kolektor T4 je výstup $I_o$.",
+     "zdroj": "TranslinearCircuits_EN.pdf; IAS-P2_CM_FB-TLNB1.pdf, s. 1–6"
+    },
+    {
+     "id": "q8-odvozeni",
+     "typ": "postup",
+     "zkouska": "8",
+     "obrazek": "magistr/B2M31IASA/img/tl_kvadrator.svg",
+     "otazka": "Odvoď výstupní proud translineárního kvadrátoru se vstupem $I_x$ a pomocným proudem $I_u$.",
+     "jadro": "$I_o = \\frac{I_x^2}{I_u}$.",
+     "body": [
+      "smyčka: $U_{BE1}+U_{BE2} = U_{BE3}+U_{BE4}$",
+      "TL rovnice při stejných plochách: $I_1I_2 = I_3I_4$",
+      "dosaď $I_1 = I_2 = I_x$, $I_3 = I_u$, $I_4 = I_o$"
+     ],
+     "zdroj": "TranslinearCircuits_EN.pdf; IAS-P2_CM_FB-TLNB1.pdf, s. 1–6"
+    },
+    {
+     "id": "q8-cislo",
+     "typ": "odhad",
+     "zkouska": "8",
+     "otazka": "Translineární kvadrátor má $I_x = 200$ µA a $I_u = 100$ µA. Jaký je výstupní proud? Co vznikne, když T1 a T2 povedou různé proudy?",
+     "jadro": "$I_o = \\frac{200^2}{100} =$ **400 µA**. S různými proudy vznikne násobička a dělička $I_o = \\frac{I_xI_y}{I_u}$.",
+     "body": [
+      "proudy musí být kladné, násobí tedy jen v jednom kvadrantu",
+      "čtyři kvadranty zvládne Gilbertova buňka"
+     ],
+     "zdroj": "TranslinearCircuits_EN.pdf; příklad doplněný"
+    },
+    {
+     "id": "q9-schema",
+     "typ": "nakresli",
+     "zkouska": "9",
+     "obrazek": "magistr/B2M31IASA/img/cm_mos.svg",
+     "otazka": "Nakresli základní proudové zrcadlo s tranzistory MOS a napiš poměr proudů. Čím se liší bipolární verze?",
+     "jadro": "M1 je zapojený jako dioda (hradlo na drainu) a teče jím $I_1$, hradlo má společné s M2, oba sourcy jsou na zemi. $\\frac{I_2}{I_1} = \\frac{(W/L)_2}{(W/L)_1}$.",
+     "body": [
+      "bipolární: stejné zapojení, poměr ploch emitorů $A_2/A_1$",
+      "navíc má chybu od proudů báze"
+     ],
+     "zdroj": "Current_Mirrors_EN.pdf, s. 3–10, 18–22"
+    },
+    {
+     "id": "q9-beta",
+     "typ": "odhad",
+     "zkouska": "9",
+     "obrazek": "magistr/B2M31IASA/img/cm_zakladni.svg",
+     "otazka": "Jak velkou chybu od proudů báze má bipolární zrcadlo se stejnými tranzistory a $\\beta = 50$?",
+     "jadro": "$\\frac{I_2}{I_1} = \\frac{1}{1+2/\\beta} = \\frac{1}{1{,}04} = 0{,}9615$, chyba asi **−3,85 %**.",
+     "proc": "Vstupní proud napájí kromě kolektoru T1 i obě báze, proto jsou v něm dva bázové proudy navíc. U MOS hradlem proud neteče.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 3–10"
+    }
+   ]
+  },
+  {
+   "nazev": "Zrcadla: layout, násobný výstup, poměry",
+   "karty": [
+    {
+     "id": "q9-layout",
+     "typ": "nakresli",
+     "zkouska": "9",
+     "obrazek": "magistr/B2M31IASA/img/cm_layout.svg",
+     "otazka": "Nakresli ideový layout zrcadla MOS a uveď zásady, aby byly oba tranzistory co nejpodobnější.",
+     "jadro": "Dva stejné tranzistory vedle sebe se společným pásem hradla a společným sourcem. Spoj D1–G tvoří diodové zapojení, na krajích jsou dummy tranzistory.",
+     "body": [
+      "stejná orientace, krátké spoje",
+      "$L$ = šířka polykřemíku, $W$ = výška aktivní oblasti (Oxide)"
+     ],
+     "zdroj": "Current_Mirrors_EN.pdf, s. 25; dummy a vrstvy gpdk180 doplněné"
+    },
+    {
+     "id": "q9-dummy",
+     "typ": "vysvetli",
+     "zkouska": "9",
+     "obrazek": "magistr/B2M31IASA/img/cm_layout.svg",
+     "otazka": "Co je dummy tranzistor v layoutu zrcadla a kam se připojí jeho vývody?",
+     "jadro": "Nefunkční krajní tranzistor. Díky němu mají oba pracovní tranzistory **stejné okolí** při výrobě. Všechny vývody má na zemi, u PMOS a PNP na kladném napájení.",
+     "body": [
+      "nesmí zůstat nepřipojený (plovoucí)"
+     ],
+     "proc": "Leptání a mechanické pnutí závisí na sousedních strukturách. Krajní tranzistor by se proto lišil od vnitřního.",
+     "zdroj": "Mimo podklady"
+    },
+    {
+     "id": "q9-nasobny",
+     "typ": "vysvetli",
+     "zkouska": "9",
+     "obrazek": "magistr/B2M31IASA/img/cm_nasobne.svg",
+     "otazka": "Jak se udělá zrcadlo s násobným výstupem a co to způsobí u bipolární verze?",
+     "jadro": "Další tranzistory se připojí na stejnou bázi (hradlo), kolektory (drainy) zůstanou oddělené. U bipolární verze roste chyba: $\\frac{I_i}{I_0} = \\frac{1}{1+(n+1)/\\beta}$.",
+     "body": [
+      "$n$ je počet výstupů"
+     ],
+     "zdroj": "Current_Mirrors_EN.pdf, s. 3–10"
+    },
+    {
+     "id": "q9-pomer",
+     "typ": "postup",
+     "zkouska": "9",
+     "obrazek": "magistr/B2M31IASA/img/cm_nasobne.svg",
+     "otazka": "Jak se přesně realizuje poměr proudů $p/q$, například 3 : 2?",
+     "jadro": "Z **jednotkových** tranzistorů: $q$ paralelně na vstupu, $p$ paralelně na výstupu. Pro 3 : 2 tedy 2 vstupní a 3 výstupní.",
+     "body": [
+      "délka kanálu $L$ se nikdy nemění",
+      "poměr různou plochou nebo šířkou je menší, ale má horší souběh"
+     ],
+     "proc": "Stejné tranzistory mají stejné okrajové chyby, které se v poměru vyruší.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 3–10, 25"
+    }
+   ]
+  },
+  {
+   "nazev": "Wilsonovo a kaskodové zrcadlo",
+   "karty": [
+    {
+     "id": "q10-wilson",
+     "typ": "nakresli",
+     "zkouska": "10",
+     "obrazek": "magistr/B2M31IASA/img/cm_wilson.svg",
+     "otazka": "Nakresli Wilsonovo zrcadlo s bipolárními tranzistory.",
+     "jadro": "T2 je zapojený jako dioda a s T1 tvoří zrcadlo. V sérii s T2 je T3: jeho emitor je na T2, báze na kolektoru T1 (vstup $I_1$), kolektor je výstup $I_2$.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 11–15"
+    },
+    {
+     "id": "q10-wilson-proc",
+     "typ": "vysvetli",
+     "zkouska": "10",
+     "otazka": "Co zlepšuje Wilsonovo zrcadlo proti základnímu a proč?",
+     "jadro": "Chyba od $\\beta$ klesne z $2/\\beta$ asi na $2/\\beta^2$, výstupní odpor vzroste na $\\frac{\\beta}{2}r_{CE}$ a zmenší se vliv Earlyho jevu.",
+     "proc": "Vzroste-li $I_2$, zrcadlo T2–T1 zvětší proud T1, ten ubere proud z báze T3 a $I_2$ klesne. Je to záporná zpětná vazba.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 11–15; IAS-P2_CM_FB-PZ1.pdf, s. 1–4"
+    },
+    {
+     "id": "q10-wilson-cislo",
+     "typ": "odhad",
+     "zkouska": "10",
+     "otazka": "Odhadni chybu Wilsonova zrcadla od proudů báze pro $\\beta = 50$ a porovnej ji se základním zrcadlem.",
+     "jadro": "$\\frac{2}{\\beta^2+2\\beta+2} = \\frac{2}{2602} \\approx$ **0,077 %**. Základní zrcadlo má 3,85 %, tedy asi 50krát víc.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 11–15"
+    },
+    {
+     "id": "q10-kaskoda",
+     "typ": "nakresli",
+     "zkouska": "10",
+     "obrazek": "magistr/B2M31IASA/img/cm_kaskoda.svg",
+     "otazka": "Nakresli kaskodové proudové zrcadlo s bipolárními tranzistory.",
+     "jadro": "Dvě zrcadla nad sebou. Ve vstupní větvi jsou T1 a T3 zapojené jako diody, ve výstupní T2 a nad ním T4. Výstup je kolektor T4.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 11–15, 23–25"
+    },
+    {
+     "id": "q10-kaskoda-proc",
+     "typ": "vysvetli",
+     "zkouska": "10",
+     "otazka": "Co zlepší a co nezlepší kaskodové zrcadlo a jaká je jeho cena?",
+     "jadro": "Zlepší výstupní odpor: $\\frac{\\beta}{2}r_{CE}$, u MOS $g_mr_{ds}^2$. **Nezlepší** chybu od $\\beta$, ta je asi $4/\\beta$. Cena: výstup potřebuje aspoň $U_{BE}+U_{CE,sat}$.",
+     "body": [
+      "typická pro CMOS, kde chyba od $\\beta$ není",
+      "stejné minimální napětí potřebuje i Wilson"
+     ],
+     "proc": "T4 drží na T2 stálé $U_{CE}$, takže se Earlyho jev téměř neuplatní.",
+     "zdroj": "Current_Mirrors_EN.pdf, s. 11–15, 23–25; vztah pro MOS doplněný"
+    }
+   ]
+  },
+  {
+   "nazev": "Operační sítě",
+   "karty": [
+    {
+     "id": "q11-ideal",
+     "typ": "vysvetli",
+     "zkouska": "11",
+     "obrazek": "magistr/B2M31IASA/img/nulor.svg",
+     "otazka": "Jaké vlastnosti má ideální operační zesilovač (OZ) a co z nich plyne pro jeho vstup při záporné zpětné vazbě?",
+     "jadro": "$A\\to\\infty$, $R_{in}\\to\\infty$, $R_{out} = 0$, nekonečné pásmo, žádný offset ani šum. Plyne z toho $u_d = 0$ a $i_{in} = 0$.",
+     "body": [
+      "modelem je **nulorová dvojice**: nulátor na vstupu, norátor na výstupu"
+     ],
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 2–12"
+    },
+    {
+     "id": "q11-deleni",
+     "typ": "vysvetli",
+     "zkouska": "11",
+     "otazka": "Co je operační síť a podle čeho se operační sítě dělí?",
+     "jadro": "Operační zesilovač ve zpětnovazebním obvodu.",
+     "body": [
+      "paralelní (invertující) a sériové (neinvertující)",
+      "s napěťovým nebo proudovým výstupem",
+      "stejnosměrné a střídavé",
+      "lineární a nelineární",
+      "ideální a reálné"
+     ],
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 2–12"
+    },
+    {
+     "id": "q11-integrator",
+     "typ": "nakresli",
+     "zkouska": "11",
+     "obrazek": "magistr/B2M31IASA/img/op_int_der.svg",
+     "otazka": "Nakresli integrátor a derivátor s operačním zesilovačem a napiš jejich přenosy.",
+     "jadro": "Oba invertující, vstup + na zemi. **Integrátor:** $R$ na vstupu, $C$ ve zpětné vazbě, $G_I = -\\frac{1}{pRC}$. **Derivátor:** $C$ na vstupu, $R$ ve zpětné vazbě, $G_I = -pRC$.",
+     "body": [
+      "$p$ je Laplaceův operátor"
+     ],
+     "proc": "Obecně $G_I = -Z_2/Z_1$, protože oběma impedancemi teče stejný proud a vstup − je virtuální zem.",
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 2–12"
+    },
+    {
+     "id": "q11-potize",
+     "typ": "co-kdyz",
+     "zkouska": "11",
+     "otazka": "Jaké praktické potíže má integrátor a derivátor s OZ a jak se řeší?",
+     "jadro": "**Integrátor** integruje i offset, až se výstup dostane do saturace; pomůže reset nebo odpor paralelně k $C$. **Derivátor** zesiluje šum a kmitá; pomůže malý odpor v sérii s $C$.",
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 2–12"
+    },
+    {
+     "id": "q12-black",
+     "typ": "vzorec",
+     "zkouska": "12",
+     "otazka": "Napiš Blackův vztah pro zesílení se zápornou zpětnou vazbou a jeho limitu.",
+     "jadro": "$K' = \\frac{K}{1+\\beta K} \\to \\frac{1}{\\beta}$ pro $\\beta K \\gg 1$.",
+     "body": [
+      "$K$: zisk přímé větve",
+      "$\\beta$: přenos zpětné vazby",
+      "$\\beta K$: smyčkový přenos"
+     ],
+     "proc": "Při velkém smyčkovém přenosu výsledek určují jen přesné pasivní prvky ve zpětné vazbě, ne zesilovač.",
+     "zdroj": "Zpetna_vazba_intro_CZ_new.pdf, s. 4–10"
+    },
+    {
+     "id": "q12-rovnice",
+     "typ": "vzorec",
+     "zkouska": "12",
+     "obrazek": "magistr/B2M31IASA/img/op_makro.svg",
+     "otazka": "Napiš operační rovnici reálné operační sítě a vysvětli její složky.",
+     "jadro": "$u_o = u_sG+u_{or}$, kde $G \\doteq G_I\\frac{\\beta A}{1+\\beta A}$.",
+     "body": [
+      "$u_sG$: užitečný signál",
+      "$G_I$: přenos ideální sítě, určují ho jen vnější prvky",
+      "$\\frac{\\beta A}{1+\\beta A}$: vliv konečného zesílení a jeho poklesu s kmitočtem",
+      "$u_{or}$: rušivá složka nezávislá na signálu (offset, vstupní proudy, šum)"
+     ],
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 13–16"
+    }
+   ]
+  },
+  {
+   "nazev": "Chyby OZ a kmitočtová závislost",
+   "karty": [
+    {
+     "id": "q13-chyby",
+     "typ": "vysvetli",
+     "zkouska": "13",
+     "otazka": "Čím se liší aditivní a multiplikativní chyby operační sítě?",
+     "jadro": "**Aditivní** nezávisí na signálu: offset, vstupní proudy, šum. Omezují dynamiku zdola. **Multiplikativní** závisí na signálu: konečné $A$, $Z_{in}$, $Z_{out}$, nepřesné odpory. Chyba zisku $E \\approx -\\frac{1}{\\beta A}$.",
+     "body": [
+      "obě mají statickou a dynamickou (kmitočtovou) složku"
+     ],
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 17–23"
+    },
+    {
+     "id": "q13-vyvazeni",
+     "typ": "nakresli",
+     "zkouska": "13",
+     "obrazek": "magistr/B2M31IASA/img/op_vyvazeni.svg",
+     "otazka": "Nakresli odporové vyvážení invertujícího zesilovače a vysvětli, proč funguje.",
+     "jadro": "K zapojení s $R_1$ a $R_2$ se mezi vstup + a zem přidá odpor $R_3 = R_1 \\parallel R_2$.",
+     "body": [
+      "zbude $U_{os}\\left(1+\\frac{R_2}{R_1}\\right)+I_{os}R_2$",
+      "$U_{os}$: vstupní napěťový offset, $I_{os}$: rozdíl vstupních proudů"
+     ],
+     "proc": "Oba vstupy vidí stejný odpor. Stejné vstupní proudy vytvoří stejné úbytky a jejich rozdíl je nula.",
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 17–23, 30"
+    },
+    {
+     "id": "q13-cislo",
+     "typ": "odhad",
+     "zkouska": "13",
+     "otazka": "$R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $I_b = 80$ nA, $I_{os} = 20$ nA. Jak se vyvážením změní chyba výstupu od vstupních proudů a jaké bude $R_3$?",
+     "jadro": "Bez vyvážení $I_bR_2 =$ **8 mV**, s vyvážením $I_{os}R_2 =$ **2 mV**. $R_3 = 10 \\parallel 100 =$ **9,1 kΩ**.",
+     "body": [
+      "u unipolárních vstupů (pA) nemá vyvážení smysl"
+     ],
+     "zdroj": "Mimo podklady (příklad k IAS_operacni_site_prezentace_CZ.pdf)"
+    },
+    {
+     "id": "q14-graf",
+     "typ": "nakresli",
+     "zkouska": "14",
+     "obrazek": "magistr/B2M31IASA/img/oz_asymptoty.svg",
+     "otazka": "Nakresli asymptotický průběh $|A|$ operačního zesilovače s jedním pólem a popiš významné body.",
+     "jadro": "$A(p) = \\frac{A_0}{1+p/\\omega_0}$. Do dominantního pólu $f_0$ vodorovně $A_0$, dál pokles −20 dB/dekádu, který protne 0 dB v tranzitním kmitočtu $f_T = A_0f_0$.",
+     "body": [
+      "v $f_0$ je skutečný modul o 3 dB níž a fáze −45°"
+     ],
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 24–28"
+    },
+    {
+     "id": "q14-gbw",
+     "typ": "vysvetli",
+     "zkouska": "14",
+     "obrazek": "magistr/B2M31IASA/img/oz_asymptoty.svg",
+     "otazka": "Jak souvisí zesílení neinvertujícího zapojení s OZ a jeho šířka pásma?",
+     "jadro": "$f_c \\approx \\beta f_T$, a protože $G = 1/\\beta$, je součin stálý: $G\\cdot f_c \\approx f_T$. Desetkrát větší zisk znamená desetkrát menší pásmo.",
+     "body": [
+      "graficky: průsečík $|A|$ s přímkou $1/\\beta$"
+     ],
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 24–28"
+    },
+    {
+     "id": "q14-cislo",
+     "typ": "odhad",
+     "zkouska": "14",
+     "otazka": "OZ má $f_T = 1$ MHz. Jaké je pásmo při neinvertujícím zisku +10 a při invertujícím zisku −10?",
+     "jadro": "Zisk +10: $1/\\beta = 10$, $f_c =$ **100 kHz**. Zisk −10: $1/\\beta = 1+10 = 11$, $f_c \\approx$ **90,9 kHz**.",
+     "proc": "O pásmu rozhoduje $1/\\beta$, ne samotný zisk. U invertujícího zapojení je $1/\\beta = 1+|G|$.",
+     "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 24–28; příklad doplněný"
+    }
+   ]
+  },
+  {
+   "nazev": "Proudový konvejor",
+   "karty": [
+    {
+     "id": "q15-definice",
+     "typ": "vzorec",
+     "zkouska": "15",
+     "obrazek": "magistr/B2M31IASA/img/ccii.svg",
+     "otazka": "Jaké svorky má proudový konvejor a jaké vztahy ho definují?",
+     "jadro": "Trojbran se svorkami **Y, X, Z**: $U_X = U_Y$, $I_Y = \\alpha I_X$, $I_Z = \\pm I_X$. Všechny proudy jsou kladné dovnitř.",
+     "body": [
+      "Y: řídicí napětí, X: vstup proudu, Z: výstup proudu",
+      "znaménko $I_Z$ rozlišuje konvejor + a −"
+     ],
+     "zdroj": "OTA_CCII.pdf, s. 27–38 (Moodle); CM_FB-CCII.pdf, s. 1–5"
+    },
+    {
+     "id": "q15-typy",
+     "typ": "vysvetli",
+     "zkouska": "15",
+     "otazka": "Čím se liší konvejory první, druhé a třetí generace (CCI, CCII, CCIII)?",
+     "jadro": "Proudem svorky Y. **CCI:** $I_Y = I_X$. **CCII:** $I_Y = 0$. **CCIII:** $I_Y = -I_X$.",
+     "body": [
+      "$Z_Y$: u CCII nekonečná, u CCI a CCIII malá",
+      "$Z_X\\to 0$ a $Z_Z\\to\\infty$ u všech",
+      "nejpoužívanější je CCII"
+     ],
+     "zdroj": "OTA_CCII.pdf, s. 27–38 (Moodle); CM_FB-CCII.pdf, s. 1–5"
+    },
+    {
+     "id": "q15-ccii",
+     "typ": "vysvetli",
+     "zkouska": "15",
+     "obrazek": "magistr/B2M31IASA/img/ccii_aplikace.svg",
+     "otazka": "Z jakých dvou sledovačů se skládá konvejor CCII a k čemu se používá?",
+     "jadro": "Sledovač **napětí** z Y na X a sledovač **proudu** z X na Z. Použití bez globální zpětné vazby: zesilovač $R_2/R_1$, integrátor $1/(pCR)$, převodník U→I.",
+     "body": [
+      "chová se jako ideální tranzistor: Y = báze, X = emitor, Z = kolektor",
+      "skutečný $R_X$ je 10–50 Ω"
+     ],
+     "zdroj": "OTA_CCII.pdf, s. 27–38 (Moodle)"
+    }
+   ]
+  },
+  {
+   "nazev": "Transimpedanční zesilovač",
+   "karty": [
+    {
+     "id": "q16-koncepce",
+     "typ": "vysvetli",
+     "zkouska": "16",
+     "obrazek": "magistr/B2M31IASA/img/cfa_struktura.svg",
+     "otazka": "Vysvětli koncepci transimpedančního zesilovače (TIA, zesilovač s proudovou zpětnou vazbou, CFOA).",
+     "jadro": "Mezi vstupy je sledovač napětí: +IN má velkou, −IN malou impedanci. Chybovou veličinou je **proud** $I_-$ svorkou −IN. Zrcadla ho zkopírují do uzlu s velkou impedancí $Z_T$ a vznikne $U_o = Z_TI_-$.",
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 2–4"
+    },
+    {
+     "id": "q16-schema",
+     "typ": "nakresli",
+     "zkouska": "16",
+     "obrazek": "magistr/B2M31IASA/img/cfa_struktura.svg",
+     "otazka": "Nakresli vnitřní strukturu transimpedančního zesilovače od vstupu po výstup.",
+     "jadro": "Vstupní tranzistory T1, T2 se zdroji $I_B$ → komplementární sledovač T3, T4 → proudová zrcadla PNP a NPN → uzel A s $R_T \\parallel C_C$ → výstupní sledovač.",
+     "body": [
+      "spojené emitory T3 a T4 tvoří svorku −IN",
+      "$R_T$: transimpedance, $C_C$: kompenzační kapacita"
+     ],
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 2–4"
+    },
+    {
+     "id": "q16-zesileni",
+     "typ": "vzorec",
+     "zkouska": "16",
+     "obrazek": "magistr/B2M31IASA/img/cfa_neinv.svg",
+     "otazka": "Napiš zesílení neinvertujícího zapojení s transimpedančním zesilovačem a jeho limitu pro velké $Z_T$.",
+     "jadro": "$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}} \\to G = 1+\\frac{R_2}{R_1}$.",
+     "body": [
+      "$R_2$ je z výstupu na −IN, $R_1$ z −IN na zem",
+      "$R_x$: vnitřní odpor svorky −IN",
+      "mezní kmitočet $f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$"
+     ],
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 14–16"
+    },
+    {
+     "id": "q17-rozdil",
+     "typ": "vysvetli",
+     "zkouska": "17",
+     "otazka": "Čím se liší zpětná vazba běžného OZ a zesilovače s proudovou zpětnou vazbou (CFOA)?",
+     "jadro": "Chybovou veličinou je u běžného OZ **napětí** mezi vstupy, u CFOA **proud** do nízkoimpedanční svorky −IN. Ideální zisk $1+R_2/R_1$ mají stejný.",
+     "body": [
+      "CFOA má větší rychlost přeběhu",
+      "má předepsané $R_2$, při malém kmitá",
+      "má horší stejnosměrnou přesnost"
+     ],
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 12–17"
+    },
+    {
+     "id": "q17-pasmo",
+     "typ": "vysvetli",
+     "zkouska": "17",
+     "obrazek": "magistr/B2M31IASA/img/cfa_sirka.png",
+     "otazka": "Jak závisí šířka pásma na zisku u běžného OZ a u CFOA? Odpor svorky −IN je $R_x$.",
+     "jadro": "**Běžný OZ:** $f_c = f_T/G$, součin je stálý. **CFOA:** pro $GR_x \\ll R_2$ je $f_c \\approx \\frac{1}{2\\pi R_2C_C}$, na zisku skoro nezávisí.",
+     "body": [
+      "u CFOA zisk nastaví $R_1$ a pásmo $R_2$",
+      "pro velké zisky se CFOA chová jako běžný OZ"
+     ],
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 12–17"
+    },
+    {
+     "id": "q17-cislo",
+     "typ": "odhad",
+     "zkouska": "17",
+     "otazka": "CFOA má $C_C = 5$ pF, $R_x = 50$ Ω, $R_2 = 1$ kΩ. Jaké je pásmo pro zisk 2 a pro zisk 10?",
+     "jadro": "$f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$. Pro $G = 2$: **28,9 MHz**, pro $G = 10$: **21,2 MHz**.",
+     "body": [
+      "běžný OZ by při stejné změně zisku klesl pětkrát"
+     ],
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 12–17; příklad doplněný"
+    }
+   ]
+  },
+  {
+   "nazev": "Modely TIA a rychlost přeběhu",
+   "karty": [
+    {
+     "id": "q18-ideal",
+     "typ": "vysvetli",
+     "zkouska": "18",
+     "otazka": "Popiš ideální transimpedanční zesilovač. Je to totéž co ideální operační zesilovač?",
+     "jadro": "$Z_T\\to\\infty$, $Z_{in+}\\to\\infty$, $Z_{in-} = 0$, $Z_{out} = 0$, žádné rušivé zdroje. **Není** to ideální OZ: vstup − je nízkoimpedanční a mezi vstupy je sledovač napětí.",
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 5–8"
+    },
+    {
+     "id": "q18-kmitoctovy",
+     "typ": "nakresli",
+     "zkouska": "18",
+     "obrazek": "magistr/B2M31IASA/img/cfa_model.svg",
+     "otazka": "Nakresli kmitočtový model transimpedančního zesilovače.",
+     "jadro": "Sledovač ×1, za ním odpor $R_x$ a svorka −IN. Zdroj proudu $I_-$ napájí $R_T \\parallel C_C$, za ním je výstupní sledovač se ziskem $A_b$. $U_o = A_b\\frac{R_T}{1+j\\omega R_TC_C}I_-$.",
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 5–8"
+    },
+    {
+     "id": "q18-casovy",
+     "typ": "vzorec",
+     "zkouska": "18",
+     "obrazek": "magistr/B2M31IASA/img/cfa_casovy.svg",
+     "otazka": "Popiš časový model transimpedančního zesilovače rovnicí.",
+     "jadro": "Je to **proudový integrátor**: $\\frac{du_A}{dt} = \\frac{I_-}{C_C}$, $\\quad u_o = A_bu_A$.",
+     "body": [
+      "$u_A$ je napětí vnitřního vysokoimpedančního uzlu"
+     ],
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 5–8"
+    },
+    {
+     "id": "q18-sr",
+     "typ": "vysvetli",
+     "zkouska": "18",
+     "otazka": "Co je rychlost přeběhu $SR$ (slew rate) a proč je u transimpedančního zesilovače větší než u běžného OZ?",
+     "jadro": "Největší rychlost změny výstupního napětí, ve V/µs. U běžného OZ je pevná, $SR = I_0/C_C$. U TIA proud $I_-$ nabíjející $C_C$ není omezen klidovým proudem a **roste s velikostí skoku**.",
+     "proc": "Rozdílový stupeň běžného OZ nedá víc než klidový proud $I_0$. Komplementární sledovač v TIA dodá proud úměrný odchylce.",
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 5–8"
+    }
+   ]
+  },
+  {
+   "nazev": "Transkonduktanční zesilovač (OTA)",
+   "karty": [
+    {
+     "id": "q19-ota",
+     "typ": "vysvetli",
+     "zkouska": "19",
+     "obrazek": "magistr/B2M31IASA/img/ota_model.svg",
+     "otazka": "Co znamená zkratka OTA, co obvod dělá a čím se liší od běžného operačního zesilovače?",
+     "jadro": "*Operational Transconductance Amplifier*, operační transkonduktanční zesilovač. Mění rozdíl vstupních napětí na výstupní **proud**: $I_o = g_m(U_+-U_-)$. Běžný OZ má na výstupu napětí.",
+     "body": [
+      "$g_m$: strmost, ladí se klidovým proudem",
+      "velká vstupní i výstupní impedance"
+     ],
+     "zdroj": "OTA_CCII.pdf, s. 2–4 (Moodle); IAS-OTA.pdf, s. 1–6"
+    },
+    {
+     "id": "q19-obvod",
+     "typ": "nakresli",
+     "zkouska": "19",
+     "obrazek": "magistr/B2M31IASA/img/ota_obvod.svg",
+     "otazka": "Nakresli jednoduchý obvod OTA s tranzistory MOS.",
+     "jadro": "Rozdílový pár M1, M2 se společným zdrojem proudu $I_0$, zátěží je proudové zrcadlo M3, M4. Výstup je společný uzel drainů M2 a M4, $I_o = I_1-I_2$.",
+     "zdroj": "OTA_CCII.pdf, s. 13–26 (Moodle); IAS-OTA.pdf, s. 1–6"
+    },
+    {
+     "id": "q19-model",
+     "typ": "nakresli",
+     "zkouska": "19",
+     "obrazek": "magistr/B2M31IASA/img/ota_model.svg",
+     "otazka": "Nakresli malosignálový model OTA.",
+     "jadro": "Vstup naprázdno s napětím $U_d$. Na výstupu zdroj proudu $g_mU_d$ a paralelně k němu odpor $r_o$ a kapacita $C_o$.",
+     "body": [
+      "zesílení naprázdno $A_0 = g_mr_o$, asi $10^2$ až $10^4$"
+     ],
+     "zdroj": "OTA_CCII.pdf, s. 2–4 (Moodle); IAS-OTA.pdf, s. 1–6"
+    },
+    {
+     "id": "q19-linearizace",
+     "typ": "vysvetli",
+     "zkouska": "19",
+     "obrazek": "magistr/B2M31IASA/img/ota_linearizace.svg",
+     "otazka": "Proč je OTA lineární jen pro malý vstup a jak se jeho linearita zlepší?",
+     "jadro": "Rozdílový pár má nelineární charakteristiku, bipolární $I_o = I_0\\tanh\\frac{U_{in}}{2U_T}$. Zlepší ji tři úpravy.",
+     "body": [
+      "degenerační odpory: $g_m' = \\frac{g_m}{1+g_mR}$",
+      "křížově vázané páry: zruší se 3. harmonická",
+      "adaptivní napájení: klidový proud roste s $U_{in}^2$"
+     ],
+     "zdroj": "OTA_CCII.pdf, s. 13–26 (Moodle)"
+    }
+   ]
+  },
+  {
+   "nazev": "Základní bloky s OTA",
+   "karty": [
+    {
+     "id": "q20-zesilovace",
+     "typ": "nakresli",
+     "zkouska": "20",
+     "obrazek": "magistr/B2M31IASA/img/ota_bloky.svg",
+     "otazka": "Nakresli s OTA zesilovač napětí a zesilovač proudu a napiš jejich přenosy.",
+     "jadro": "Vstup − na zemi. **Zesilovač napětí:** odpor $R$ na výstupu, $\\frac{U_o}{U_{in}} = g_mR$. **Zesilovač proudu:** $R$ na vstupu, $\\frac{I_o}{I_{in}} = g_mR$.",
+     "zdroj": "OTA_CCII.pdf, s. 5–8, 10–14 (Moodle); IAS-OTA.pdf"
+    },
+    {
+     "id": "q20-integrator",
+     "typ": "nakresli",
+     "zkouska": "20",
+     "obrazek": "magistr/B2M31IASA/img/ota_bloky.svg",
+     "otazka": "Nakresli integrátor s OTA a napiš jeho přenos.",
+     "jadro": "Vstup − na zemi, na výstupu kondenzátor $C$ proti zemi. $\\frac{U_o}{U_{in}} = \\frac{g_m}{pC}$.",
+     "body": [
+      "konečný výstupní odpor $r_o$ z něj udělá ztrátový integrátor"
+     ],
+     "proc": "Výstupní proud $g_mU_{in}$ teče celý do kondenzátoru a jeho napětí je integrál proudu.",
+     "zdroj": "OTA_CCII.pdf, s. 5–8, 10–14 (Moodle); IAS-OTA.pdf"
+    },
+    {
+     "id": "q20-sumator",
+     "typ": "nakresli",
+     "zkouska": "20",
+     "obrazek": "magistr/B2M31IASA/img/ota_bloky.svg",
+     "otazka": "Nakresli sumátor dvou napětí jen s OTA, bez odporů, a napiš výstupní napětí.",
+     "jadro": "Výstupy dvou OTA jsou spojené, proudy se sečtou. Zátěží je třetí OTA s výstupem spojeným se vstupem −, chová se jako odpor $1/g_m$. $U_o = \\frac{g_{m1}U_1+g_{m2}U_2}{g_m}$.",
+     "zdroj": "OTA_CCII.pdf, s. 5–8, 10–14 (Moodle); IAS-OTA.pdf"
+    },
+    {
+     "id": "q20-zhodnoceni",
+     "typ": "vysvetli",
+     "zkouska": "20",
+     "otazka": "Zhodnoť výhody a nevýhody obvodů s OTA.",
+     "jadro": "**Výhody:** ladění proudem, velké pásmo bez zpětné vazby, možnost obejít se bez odporů, malý příkon. **Nevýhody:** malý lineární rozsah, $g_m$ závisí na teplotě a technologii, zisk závisí na zátěži.",
+     "zdroj": "OTA_CCII.pdf, s. 5–14 (Moodle); IAS-OTA.pdf"
+    }
+   ]
+  },
+  {
+   "nazev": "Slabá a silná inverze",
+   "karty": [
+    {
+     "id": "q21-motivace",
+     "typ": "vysvetli",
+     "zkouska": "21",
+     "otazka": "Proč se navrhují mikropříkonové obvody a co je omezuje?",
+     "jadro": "**Motivace:** baterie, implantáty, senzory. **Omezení:** prahové napětí, svody a rozptyl technologie; z obvodů hlavně šum, protože $P_{min} = 8kTf\\cdot\\frac{S}{N}$.",
+     "body": [
+      "malý proud znamená malou strmost $g_m$ a malé pásmo",
+      "$S/N$: poměr výkonu signálu a šumu"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 5–14"
+    },
+    {
+     "id": "q21-ic",
+     "typ": "vzorec",
+     "zkouska": "21",
+     "obrazek": "magistr/B2M31IASA/img/slaba_inverze.png",
+     "otazka": "Napiš inverzní faktor $IC$ a hranice slabé, střední a silné inverze.",
+     "jadro": "$IC = \\frac{I_D}{I_{lim}}$, $I_{lim} = 2nU_T^2\\mu C_{ox}\\frac{W}{L}$. **Slabá** < 0,1; **střední** 0,1–10; **silná** > 10.",
+     "body": [
+      "$n$: činitel sklonu, 1,2 až 1,6",
+      "$\\mu C_{ox}$: pohyblivost krát kapacita oxidu na plochu"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 5–14"
+    },
+    {
+     "id": "q21-nastaveni",
+     "typ": "co-kdyz",
+     "zkouska": "21",
+     "otazka": "Jak návrhář nastaví tranzistor do slabé a jak do silné inverze?",
+     "jadro": "Proudem a poměrem $W/L$. **Slabá:** velké $W/L$ nebo malý proud. **Silná:** malé $W/L$ (dlouhý kanál) nebo velký proud.",
+     "proc": "Nastavuje se proudem ze zrcadla, ne napětím: proud závisí na $U_{GS}$ exponenciálně a prahové napětí má rozptyl.",
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 5–14"
+    },
+    {
+     "id": "q21-cislo",
+     "typ": "odhad",
+     "zkouska": "21",
+     "otazka": "$n = 1{,}3$, $\\mu C_{ox} = 200$ µA/V², $W/L = 10$, $I_D = 100$ nA. Jaké je $I_{lim}$, $IC$ a režim?",
+     "jadro": "$I_{lim} = 2\\cdot 1{,}3\\cdot(25{,}85\\,\\text{mV})^2\\cdot 2\\,\\text{mA/V}^2 \\approx$ **3,5 µA**, $IC \\approx$ **0,03**, tedy slabá inverze.",
+     "zdroj": "Mimo podklady (příklad k Micropower_circuits_lecture_1.2.pdf)"
+    }
+   ]
+  },
+  {
+   "nazev": "Diferenční pár a zrcadlo podle inverze",
+   "karty": [
+    {
+     "id": "q22-volba",
+     "typ": "vysvetli",
+     "zkouska": "22",
+     "otazka": "Kterou inverzi zvolíš pro diferenční pár a kterou pro proudové zrcadlo?",
+     "jadro": "**Diferenční pár: slabá inverze**, má největší $g_m$, nejmenší offset a šum. **Proudové zrcadlo: silná inverze**, má malou chybu proudu.",
+     "body": [
+      "pár tedy dostane velké $W/L$",
+      "zrcadlo malé $W/L$ s dlouhým kanálem"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 15–18"
+    },
+    {
+     "id": "q22-proc",
+     "typ": "vzorec",
+     "zkouska": "22",
+     "otazka": "Napiš, jak se rozdíl prahových napětí $\\sigma_T$ projeví v chybě proudu zrcadla a v offsetu páru.",
+     "jadro": "Zrcadlo: $\\sigma\\left(\\frac{\\Delta I}{I}\\right) = \\sqrt{\\sigma_\\beta^2+\\left(\\frac{g_m}{I_D}\\sigma_T\\right)^2}$. Pár: $\\sigma(\\Delta U_G) = \\sqrt{\\sigma_T^2+\\left(\\frac{I_D}{g_m}\\sigma_\\beta\\right)^2}$.",
+     "body": [
+      "$\\sigma_\\beta$: relativní rozdíl proudových činitelů $\\beta$"
+     ],
+     "proc": "Poměr $g_m/I_D$ je největší ve slabé inverzi. Zrcadlu proto zvětší chybu, páru ji zmenší.",
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 15–18"
+    },
+    {
+     "id": "q22-cislo",
+     "typ": "odhad",
+     "zkouska": "22",
+     "otazka": "Zrcadlo ve slabé inverzi ($n = 1{,}3$) má rozdíl prahových napětí 5 mV. Jak velká je chyba proudu?",
+     "jadro": "$\\frac{\\Delta I}{I} \\approx \\frac{\\Delta U_{T0}}{nU_T} = \\frac{5}{1{,}3\\cdot 25{,}85} \\approx$ **15 %**.",
+     "body": [
+      "výhodou slabé inverze je, že zrcadlu stačí $U_{DS} \\approx 100$ mV"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 15–18; přepočet doplněný"
+    }
+   ]
+  },
+  {
+   "nazev": "Millerovský operační zesilovač",
+   "karty": [
+    {
+     "id": "q23-schema",
+     "typ": "nakresli",
+     "zkouska": "23",
+     "obrazek": "magistr/B2M31IASA/img/oz_miller.svg",
+     "otazka": "Nakresli dvoustupňový millerovský operační zesilovač.",
+     "jadro": "**1. stupeň:** rozdílový pár M1, M2, zrcadlo M3, M4 a zdroj proudu $I_0$. **2. stupeň:** M5 se společným sourcem a zdrojem proudu jako zátěží. Mezi výstupem a hradlem M5 je $C_c$, na výstupu $C_L$.",
+     "body": [
+      "$C_c$: Millerova kompenzační kapacita"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 19–26"
+    },
+    {
+     "id": "q23-pasmo",
+     "typ": "vzorec",
+     "zkouska": "23",
+     "otazka": "Napiš šířku pásma $GBW$ a rychlost přeběhu $SR$ millerovského OZ. Které prvky o nich rozhodují?",
+     "jadro": "$GBW = \\frac{g_{m1}}{2\\pi C_c}$, $SR = \\frac{I_0}{C_c}$. Rozhoduje strmost vstupního páru, proud $I_0$ a kapacita $C_c$.",
+     "body": [
+      "druhý pól $\\frac{g_{m5}}{2\\pi C_L}$ musí ležet výš, asi 2 až 3krát $GBW$"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 19–26; vztah $GBW$ doplněný"
+    },
+    {
+     "id": "q23-zisk",
+     "typ": "vzorec",
+     "zkouska": "23",
+     "otazka": "Napiš stejnosměrné zesílení $A_0$ millerovského OZ. Co rozhoduje o šumu a o spotřebě?",
+     "jadro": "$A_0 = \\frac{g_{m1}}{g_{ds2}+g_{ds4}}\\cdot\\frac{g_{m5}}{g_{ds5}+g_{dsb2}}$, součin zisků obou stupňů.",
+     "body": [
+      "$g_{ds}$: výstupní vodivost, zmenší ji delší kanál",
+      "šum: velké $g_{m1}$ páru, malé $g_{m3}$ zrcadla",
+      "spotřeba: $U_{DD}(I_{bias}+I_0+I_{b2})$"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 19–26"
+    },
+    {
+     "id": "q23-cislo",
+     "typ": "odhad",
+     "zkouska": "23",
+     "otazka": "Pár ve slabé inverzi ($n = 1{,}3$) má celkový proud $I_0 = 1$ µA, $C_c = 2$ pF. Jaké je $g_{m1}$, $GBW$ a $SR$?",
+     "jadro": "$g_{m1} = \\frac{0{,}5\\,\\mu\\text{A}}{1{,}3\\cdot 25{,}85\\,\\text{mV}} \\approx$ **14,9 µS**, $GBW \\approx$ **1,18 MHz**, $SR =$ **0,5 V/µs**.",
+     "body": [
+      "každým tranzistorem páru teče polovina $I_0$"
+     ],
+     "zdroj": "Mimo podklady (příklad k Micropower_circuits_lecture_1.2.pdf)"
+    }
+   ]
+  },
+  {
+   "nazev": "Napěťová reference band-gap",
+   "karty": [
+    {
+     "id": "q24-blok",
+     "typ": "nakresli",
+     "zkouska": "24",
+     "obrazek": "magistr/B2M31IASA/img/bandgap_blok.svg",
+     "otazka": "Nakresli blokový diagram reference band-gap a napiš její výstupní napětí.",
+     "jadro": "Zdroj napětí $U_{EB}$ a zdroj rozdílu $\\Delta U_{EB}$ násobený $K$ → součet. $U_{REF} = U_{EB}+K\\,\\Delta U_{EB} \\approx 1{,}25$ V.",
+     "body": [
+      "$U_{EB}$: napětí otevřeného přechodu emitor–báze",
+      "$\\Delta U_{EB}$: rozdíl dvou přechodů s různou proudovou hustotou"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 27–30"
+    },
+    {
+     "id": "q24-teplota",
+     "typ": "vysvetli",
+     "zkouska": "24",
+     "otazka": "Jak se v referenci band-gap vyruší teplotní závislost?",
+     "jadro": "$U_{EB}$ s teplotou **klesá**, asi −2 mV/K (CTAT). $\\Delta U_{EB} = \\frac{kT}{q}\\ln\\frac{J_1}{J_2}$ s teplotou **roste** (PTAT). Činitel $K$ se zvolí tak, aby byl součet směrnic nula.",
+     "body": [
+      "PTAT = úměrné absolutní teplotě, CTAT = klesající s teplotou",
+      "zbude mírné parabolické zakřivení"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 27–30"
+    },
+    {
+     "id": "q24-cislo",
+     "typ": "odhad",
+     "zkouska": "24",
+     "otazka": "$dU_{EB}/dT = -2$ mV/K a poměr proudových hustot je 10. Jaké musí být $K$?",
+     "jadro": "Drift $\\Delta U_{EB}$ je $\\frac{k}{q}\\ln 10 \\approx 0{,}198$ mV/K, proto $K = \\frac{2}{0{,}198} \\approx$ **10**.",
+     "body": [
+      "kontrola: $0{,}65+10{,}1\\cdot 0{,}0595 \\approx 1{,}25$ V"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 27–30; výpočet doplněný"
+    },
+    {
+     "id": "q25-schema",
+     "typ": "nakresli",
+     "zkouska": "25",
+     "obrazek": "magistr/B2M31IASA/img/bandgap_cmos.svg",
+     "otazka": "Nakresli referenci band-gap v CMOS s operačním zesilovačem a dvěma tranzistory PNP.",
+     "jadro": "Z výstupu OZ vedou dvě větve: $R_1$–T1 a $R_3$–$R_2$–T2, T2 má větší plochu. Báze a kolektory obou PNP jsou na zemi. Vstup + je na emitoru T1, vstup − mezi $R_3$ a $R_2$.",
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 31–33"
+    },
+    {
+     "id": "q25-rovnice",
+     "typ": "postup",
+     "zkouska": "25",
+     "obrazek": "magistr/B2M31IASA/img/bandgap_cmos.svg",
+     "otazka": "Odvoď výstupní napětí reference band-gap s větvemi $R_1$–T1 a $R_3$–$R_2$–T2.",
+     "jadro": "$U_{REF} = U_{EB1}+\\frac{R_3}{R_2}\\Delta U_{EB}$, kde $\\Delta U_{EB} = U_T\\ln\\left(\\frac{R_3}{R_1}\\cdot\\frac{A_2}{A_1}\\right)$.",
+     "body": [
+      "OZ drží oba vstupy na stejném napětí",
+      "na $R_2$ je proto $\\Delta U_{EB} = U_{EB1}-U_{EB2}$",
+      "jeho proud $\\Delta U_{EB}/R_2$ teče i přes $R_3$",
+      "úbytek na $R_3$ se přičte k $U_{EB1}$"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 31–33"
+    },
+    {
+     "id": "q25-realita",
+     "typ": "vysvetli",
+     "zkouska": "25",
+     "otazka": "Jaké problémy má skutečná reference band-gap?",
+     "jadro": "Hlavně **start** a **offset OZ**.",
+     "body": [
+      "má i stabilní stav s nulovým proudem → nutný startovací obvod",
+      "offset OZ se zesílí asi $(1+R_3/R_2)$krát",
+      "odpory závisí na teplotě, tranzistory nejsou ideální",
+      "možná nestabilita smyčky, zakřivení $U_{REF}(T)$"
+     ],
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 31–33; vliv offsetu doplněný"
+    }
+   ]
+  },
+  {
+   "nazev": "Diskrétně pracující soustavy a spínané kapacitory",
+   "karty": [
+    {
+     "id": "q26-definice",
+     "typ": "vysvetli",
+     "zkouska": "26",
+     "otazka": "Co jsou diskrétně pracující analogové soustavy a čím se liší od spojitých?",
+     "jadro": "Signál je **diskrétní v čase, ale spojitý v amplitudě** (spínané kapacitory SC, spínané proudy SI). Časové konstanty určuje poměr kapacit a kmitočet hodin, proto jsou přesné a laditelné.",
+     "body": [
+      "popis: rovnice v diferencích a přenos $H(z)$",
+      "navíc hrozí aliasing, průnik hodin, injekce náboje a šum $kT/C$"
+     ],
+     "zdroj": "IAS_disAn_1.pdf, s. 1–6; scsi.pdf, s. 5–10"
+    },
+    {
+     "id": "q26-retezec",
+     "typ": "nakresli",
+     "zkouska": "26",
+     "obrazek": "magistr/B2M31IASA/img/disk_retez.svg",
+     "otazka": "Nakresli, co je potřeba k diskrétnímu zpracování spojitého signálu, a uveď podmínku pro hodiny.",
+     "jadro": "Antialiasingový filtr → vzorkovač s pamětí → diskrétní obvod se spínači a vícefázovými hodinami → vyhlazovací filtr. Podmínka: $f_c > 2f_{max}$.",
+     "body": [
+      "$f_c$: hodinový kmitočet, $f_{max}$: nejvyšší kmitočet signálu",
+      "použití: filtry, převodníky, spínané zdroje, nábojové pumpy"
+     ],
+     "zdroj": "IAS_disAn_1.pdf, s. 1–6"
+    },
+    {
+     "id": "q27-odpor",
+     "typ": "nakresli",
+     "zkouska": "27",
+     "obrazek": "magistr/B2M31IASA/img/sc_odpor.svg",
+     "otazka": "Nakresli obvod se spínaným kapacitorem, který nahradí rezistor, a jeho hodiny.",
+     "jadro": "Od $U_1$ spínač φ₁, uzel s kondenzátorem $C$ na zem, spínač φ₂ k $U_2$. Pod tím dvě fáze hodin φ₁ a φ₂, které se **nepřekrývají**.",
+     "zdroj": "scsi.pdf, s. 2–10; SC-prehled.pdf, s. 1–4"
+    },
+    {
+     "id": "q27-odvozeni",
+     "typ": "postup",
+     "zkouska": "27",
+     "obrazek": "magistr/B2M31IASA/img/sc_odpor.svg",
+     "otazka": "Odvoď ekvivalentní odpor spínaného kapacitoru.",
+     "jadro": "$R_{ekv} = \\frac{T_c}{C} = \\frac{1}{f_cC}$.",
+     "body": [
+      "φ₁: $C$ se nabije na $U_1$, φ₂: přepne se na $U_2$",
+      "za periodu se přenese $\\Delta Q = C(U_1-U_2)$",
+      "střední proud $\\bar I = \\Delta Q/T_c$",
+      "$R_{ekv} = (U_1-U_2)/\\bar I$"
+     ],
+     "zdroj": "scsi.pdf, s. 2–10"
+    },
+    {
+     "id": "q27-podminky",
+     "typ": "vysvetli",
+     "zkouska": "27",
+     "otazka": "Kdy spínaný kapacitor správně nahrazuje rezistor a proč se to v CMOS vyplatí? Příklad pro 1 pF a 100 kHz.",
+     "jadro": "Nepřekrývající se hodiny, $f_c \\gg f_{sig}$, úplné nabití (5–10 $R_{on}C$), malé svody. 1 pF při 100 kHz dá $R_{ekv} =$ **10 MΩ**.",
+     "body": [
+      "$R_{on}$: odpor sepnutého spínače",
+      "časová konstanta závisí jen na poměru kapacit (asi 0,2 %) a hodinách"
+     ],
+     "zdroj": "scsi.pdf, s. 2–10; SC-prehled.pdf, s. 1–4"
+    }
+   ]
+  },
+  {
+   "nazev": "SC integrátor a SI buňka",
+   "karty": [
+    {
+     "id": "q28-schema",
+     "typ": "nakresli",
+     "zkouska": "28",
+     "obrazek": "magistr/B2M31IASA/img/sc_int_citlivy.svg",
+     "otazka": "Nakresli základní integrátor se spínanými kapacitory.",
+     "jadro": "$U_{in}$ → spínač φ₁ → uzel s $C_1$ na zem → spínač φ₂ → vstup − operačního zesilovače. $C_2$ je ve zpětné vazbě, vstup + na zemi.",
+     "zdroj": "scsi.pdf, s. 11–16"
+    },
+    {
+     "id": "q28-prenosy",
+     "typ": "vysvetli",
+     "zkouska": "28",
+     "obrazek": "magistr/B2M31IASA/img/sc_prubeh.svg",
+     "otazka": "Proč má SC integrátor víc přenosových funkcí a čím se liší?",
+     "jadro": "Perioda má dvě fáze a vstup i výstup lze vzorkovat v kterékoli z nich. Vzniknou čtyři přenosy $K^{ee}$, $K^{eo}$, $K^{oe}$, $K^{oo}$ (e = φ₁, o = φ₂).",
+     "body": [
+      "$K^{ee} = -\\frac{C_1}{C_2}\\frac{z^{-1}}{1-z^{-1}}$: celý takt zpoždění",
+      "$K^{eo} = -\\frac{C_1}{C_2}\\frac{z^{-1/2}}{1-z^{-1}}$: půl taktu",
+      "$K^{oe} = K^{oo} = 0$: ve φ₂ je vstup odpojený"
+     ],
+     "zdroj": "scsi.pdf, s. 11–16, 32; s-z.pdf, s. 5–8"
+    },
+    {
+     "id": "q29-bunka",
+     "typ": "nakresli",
+     "zkouska": "29",
+     "obrazek": "magistr/B2M31IASA/img/si_bunka_cas.svg",
+     "otazka": "Nakresli základní buňku se spínanými proudy (SI) a časový průběh spínačů.",
+     "jadro": "Tranzistor M1 s kapacitou $C_{gs}$ a zdrojem proudu $J$ do drainu. Spínače φ₁ jsou na vstupu a mezi drainem a hradlem, spínač φ₂ na výstupu. Fáze φ₁ a φ₂ jsou protifázové.",
+     "zdroj": "IAS-SIcells.pdf, s. 1–4; scsi.pdf, s. 38–48"
+    },
+    {
+     "id": "q29-cinnost",
+     "typ": "postup",
+     "zkouska": "29",
+     "obrazek": "magistr/B2M31IASA/img/si_bunka_cas.svg",
+     "otazka": "Popiš činnost buňky SI ve fázích φ₁ a φ₂ a napiš její přenos.",
+     "jadro": "$i_o = -i_{in}$ se zpožděním půl taktu, $H(z) = -z^{-1/2}$.",
+     "body": [
+      "φ₁ (zápis): M1 je dioda, vede $J+i_{in}$, na $C_{gs}$ se uloží $u_{GS}$",
+      "φ₂ (čtení): hradlo je odpojené, M1 vede dál stejný proud",
+      "zdroj dodá jen $J$, rozdíl teče výstupem"
+     ],
+     "proc": "Nelineární kapacita nevadí, protože napětí zpět na proud převádí tentýž tranzistor.",
+     "zdroj": "IAS-SIcells.pdf, s. 1–4"
+    },
+    {
+     "id": "q29-motivace",
+     "typ": "vysvetli",
+     "zkouska": "29",
+     "otazka": "Proč vznikla technika spínaných proudů, když už existovaly spínané kapacitory?",
+     "jadro": "SC obvody potřebují lineární kondenzátory a operační zesilovače, které **běžná digitální CMOS** nemá nebo je při malém napájení špatně realizuje. SI stačí tranzistory.",
+     "body": [
+      "výhody: malé napájení, malá plocha, snadné sčítání",
+      "nevýhody: menší přesnost, větší šum"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 1–4; scsi.pdf, s. 33"
+    }
+   ]
+  },
+  {
+   "nazev": "Chyby SI obvodů a buňka S³I",
+   "karty": [
+    {
+     "id": "q30-chyby",
+     "typ": "vysvetli",
+     "zkouska": "30",
+     "obrazek": "magistr/B2M31IASA/img/injekce_naboje.svg",
+     "otazka": "Jaké jsou hlavní zdroje chyb v obvodech se spínanými proudy (SI)?",
+     "jadro": "Konečné vodivosti, neúplné ustálení a injekce náboje ze spínače.",
+     "body": [
+      "poměr vodivostí: $\\varepsilon \\approx -g_{out}/g_{in}$",
+      "neúplné ustálení: $\\varepsilon = e^{-t/\\tau}$, $\\tau = C_{gs}/g_m$",
+      "injekce náboje $q$: $\\Delta u_{GS} = q/C_{gs}$, chyba proudu $g_m\\Delta u_{GS}$",
+      "dále časování hodin, šum a svod"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 3–11"
+    },
+    {
+     "id": "q30-kompenzace",
+     "typ": "vysvetli",
+     "zkouska": "30",
+     "otazka": "Jak se v obvodech SI kompenzuje konečná vodivost a jak injekce náboje?",
+     "jadro": "**Vodivost:** kaskody a zesilovač se společným hradlem (GGA) ve smyčce. **Injekce:** dummy spínač s opačnými hodinami a větší paměťová kapacita.",
+     "body": [
+      "proti oběma: vícenásobné vzorkování S²I, S³I",
+      "diferenční zapojení odečte souhlasné chyby"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 3–11, 15"
+    },
+    {
+     "id": "q30-ustaleni",
+     "typ": "odhad",
+     "zkouska": "30",
+     "otazka": "Kolik časových konstant musí trvat zápis do buňky SI, aby chyba ustálení klesla na 0,1 %?",
+     "jadro": "Z $e^{-t/\\tau} = 0{,}001$ plyne $t = \\tau\\ln 1000 \\approx$ **6,9 τ**.",
+     "body": [
+      "$\\tau = C_{gs}/g_m$"
+     ],
+     "proc": "Větší $C_{gs}$ zmenší injekci náboje i šum, ale prodlouží ustálení. Je to základní kompromis buňky.",
+     "zdroj": "IAS-SIcells.pdf, s. 3–11; výpočet doplněný"
+    },
+    {
+     "id": "q31-schema",
+     "typ": "nakresli",
+     "zkouska": "31",
+     "obrazek": "magistr/B2M31IASA/img/s3i.svg",
+     "otazka": "Nakresli buňku S³I.",
+     "jadro": "Mezi $U_{DD}$ a zemí v sérii P (jemná paměť, PMOS) a N (hrubá paměť, NMOS), každý s kapacitou u hradla. Společný uzel A má vstup (φ₁) a výstup (φ₂). Zesilovač GGA vede z uzlu A na hradlo N.",
+     "body": [
+      "GGA: zesilovač se společným hradlem"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 12–15"
+    },
+    {
+     "id": "q31-faze",
+     "typ": "postup",
+     "zkouska": "31",
+     "obrazek": "magistr/B2M31IASA/img/s3i.svg",
+     "otazka": "Popiš tři kroky činnosti buňky S³I s hrubou pamětí N a jemnou pamětí P.",
+     "jadro": "Chyba hrubé paměti se uloží zvlášť a na výstupu se odečte: $i_{out} = (i_{in}+i_{err})-i_{err} = i_{in}$.",
+     "body": [
+      "$\\varphi_{1a}$: N uloží $i_{in}$, P je zdroj klidového proudu",
+      "$\\varphi_{1b}$: N po vypnutí spínače drží $i_{in}+i_{err}$, P uloží $i_{err}$",
+      "φ₂: oba proudy tečou do výstupu"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 12–15"
+    },
+    {
+     "id": "q31-kompenzuje",
+     "typ": "vysvetli",
+     "zkouska": "31",
+     "otazka": "Které chyby kompenzuje buňka S³I a proč je zbylá chyba malá?",
+     "jadro": "**Injekci náboje** odečtením a **konečný vstupní odpor** smyčkou se zesilovačem GGA, který drží vstupní uzel na stálém napětí. Zčásti i neúplné ustálení.",
+     "proc": "Jemná paměť pracuje jen s malým, téměř stálým proudem, proto je její vlastní chyba malá a skoro nezávislá na signálu.",
+     "zdroj": "IAS-SIcells.pdf, s. 7, 12–15; důvod doplněný"
+    }
+   ]
+  },
+  {
+   "nazev": "Nábojové pumpy",
+   "karty": [
+    {
+     "id": "q32-zdvojovac",
+     "typ": "nakresli",
+     "zkouska": "32",
+     "obrazek": "magistr/B2M31IASA/img/np_zdvojovac.svg",
+     "otazka": "Nakresli zdvojovač napětí s nábojovou pumpou a popiš obě fáze.",
+     "jadro": "φ₁: $C_1$ se nabije mezi $U_{in}$ a zemí. φ₂: spodní elektroda $C_1$ se připojí na $U_{in}$ a horní na výstupní $C_L$, naprázdno tedy $U_o = 2U_{in}$.",
+     "proc": "Napětí na kondenzátoru se nezmění skokem. Zvedne-li se spodní elektroda, zvedne se i horní.",
+     "zdroj": "Charge_pumps.PDF, s. 1–2, 5–7"
+    },
+    {
+     "id": "q32-cislo",
+     "typ": "odhad",
+     "zkouska": "32",
+     "otazka": "Zdvojovač má $U_{in} = 3{,}3$ V, $C_1 = 1$ µF, $f = 100$ kHz a odběr 1 mA. Jaký je výstupní odpor a napětí?",
+     "jadro": "$R_o = \\frac{1}{fC_1} =$ **10 Ω**, $U_o = 2U_{in}-\\frac{I_o}{fC_1} = 6{,}6-0{,}01 =$ **6,59 V**.",
+     "zdroj": "Charge_pumps.PDF, s. 1–2, 5–7; příklad doplněný"
+    },
+    {
+     "id": "q32-zhodnoceni",
+     "typ": "vysvetli",
+     "zkouska": "32",
+     "otazka": "Zhodnoť nábojové pumpy a uveď, kde se používají.",
+     "jadro": "**Výhody:** bez cívky, malé, integrovatelné, málo ruší. **Nevýhody:** jen malé proudy, zvlnění, napětí klesá se zátěží.",
+     "body": [
+      "programování pamětí EPROM a flash",
+      "buzení spínačů při nízkém napájení",
+      "záporné předpětí"
+     ],
+     "zdroj": "Charge_pumps.PDF, s. 1–2, 5–7"
+    }
+   ]
+  },
+  {
+   "nazev": "Dicksonova a čtyřfázová pumpa",
+   "karty": [
+    {
+     "id": "q33-schema",
+     "typ": "nakresli",
+     "zkouska": "33",
+     "obrazek": "magistr/B2M31IASA/img/np_dickson.svg",
+     "otazka": "Nakresli Dicksonovu nábojovou pumpu s diodami. Co se změní ve verzi s tranzistory?",
+     "jadro": "Řetězec diod od $U_{in}$ k $U_o$. Z každého vnitřního uzlu vede kondenzátor $C$ střídavě na hodiny φ₁ a φ₂ v protifázi, na výstupu je $C_{out}$. S tranzistory: místo diod NMOS s hradlem spojeným s drainem.",
+     "zdroj": "Charge_pumps.PDF, s. 2–4"
+    },
+    {
+     "id": "q33-napeti",
+     "typ": "vzorec",
+     "zkouska": "33",
+     "otazka": "Napiš výstupní napětí Dicksonovy pumpy s $N$ stupni.",
+     "jadro": "$U_o = U_{in}-U_D+N(\\Delta U-U_D)$, $\\quad\\Delta U = U_\\phi\\frac{C}{C+C_s}-\\frac{I_o}{f(C+C_s)}$.",
+     "body": [
+      "$U_D$: úbytek diody, $U_\\phi$: rozkmit hodin",
+      "$C_s$: parazitní kapacita uzlu"
+     ],
+     "proc": "Každý stupeň zvedne napětí o rozkmit hodin zmenšený kapacitním děličem a odběrem a ztratí úbytek na diodě.",
+     "zdroj": "Charge_pumps.PDF, s. 2–4"
+    },
+    {
+     "id": "q33-cislo",
+     "typ": "odhad",
+     "zkouska": "33",
+     "otazka": "Dicksonova pumpa: $N = 4$, $U_{in} = U_\\phi = 3{,}3$ V, $U_D = 0{,}7$ V, $C = 10$ nF, $f = 1$ MHz, $C_s = 0$. Jaké je $U_o$ naprázdno a při 1 mA?",
+     "jadro": "Naprázdno $2{,}6+4\\cdot 2{,}6 =$ **13,0 V**. Při 1 mA klesne každý stupeň o $\\frac{I_o}{fC} = 0{,}1$ V, tedy **12,6 V**.",
+     "zdroj": "Charge_pumps.PDF, s. 2–4; příklad doplněný"
+    },
+    {
+     "id": "q33-tranzistory",
+     "typ": "co-kdyz",
+     "zkouska": "33",
+     "obrazek": "magistr/B2M31IASA/img/np_dickson_mos.svg",
+     "otazka": "Co se stane s přírůstkem napětí v dalších stupních Dicksonovy pumpy s tranzistory NMOS?",
+     "jadro": "**Klesá.** Místo $U_D$ je v rovnici prahové napětí $U_{Tn}$, které s rostoucím napětím uzlu roste. Pumpa funguje, jen když $\\Delta U-U_{Tn} > 0$.",
+     "proc": "Substrátový jev: source je na stále vyšším napětí proti substrátu, a tím roste prahové napětí.",
+     "zdroj": "Charge_pumps.PDF, s. 2–4"
+    },
+    {
+     "id": "q34-srovnani",
+     "typ": "vysvetli",
+     "zkouska": "34",
+     "obrazek": "magistr/B2M31IASA/img/np_4faze.svg",
+     "otazka": "Porovnej dvoufázovou (Dicksonovu) a čtyřfázovou nábojovou pumpu.",
+     "jadro": "**Dvoufázová:** jednoduchá, ale na každém stupni ztratí $U_D$ nebo $U_{Tn}$. **Čtyřfázová:** pomocný obvod plně otevře hlavní NMOS, takže ztráta prahu odpadne.",
+     "body": [
+      "čtyřfázová se hodí pro nízké napájení a má větší účinnost",
+      "cena: čtyři hodiny s přesným pořadím hran, větší složitost"
+     ],
+     "zdroj": "CPpresent_short.pdf, s. 2–7; Charge_pumps.PDF, s. 2–4"
+    },
+    {
+     "id": "q34-cislo",
+     "typ": "odhad",
+     "zkouska": "34",
+     "otazka": "Kolik naprázdno dá dvoufázová a kolik čtyřfázová pumpa při $U_{DD} = 3{,}3$ V, čtyřech stupních a $U_D = 0{,}7$ V?",
+     "jadro": "Dvoufázová $(N+1)(U_{DD}-U_D) = 5\\cdot 2{,}6 =$ **13,0 V**. Čtyřfázová asi $(N+1)U_{DD} = 5\\cdot 3{,}3 =$ **16,5 V**.",
+     "zdroj": "Mimo podklady (přepočet pro ideální spínač)"
+    }
+   ]
+  },
+  {
+   "nazev": "Převodníky: přehled a žebříky",
+   "karty": [
+    {
+     "id": "q35-prehled",
+     "typ": "vysvetli",
+     "zkouska": "35",
+     "otazka": "Co je nepřevzorkující převodník a jaké typy A/D sem patří?",
+     "jadro": "**Nyquistův** převodník: vzorkuje jen o málo rychleji než $2f_{max}$ a každý vzorek převádí samostatně.",
+     "body": [
+      "flash: nejrychlejší, $2^n-1$ komparátorů",
+      "pipeline (zřetězený): rychlý, má zpoždění",
+      "SAR (postupná aproximace) a algoritmický: $n$ taktů",
+      "s dvojí integrací: pomalý, přesný"
+     ],
+     "zdroj": "ADCvPNGv5_school.pdf, s. 9–20; ADC_DAC_souhrnna2026_v01.pdf, s. 28–36"
+    },
+    {
+     "id": "q35-sar",
+     "typ": "nakresli",
+     "zkouska": "35",
+     "obrazek": "magistr/B2M31IASA/img/adc_sar.svg",
+     "otazka": "Nakresli převodník s postupnou aproximací (SAR) a popiš jeho činnost.",
+     "jadro": "Vzorkovač → komparátor → logika SAR → D/A převodník → zpět na komparátor. Zkouší bity od nejvyššího (MSB). Je-li $U_{in} < U_{DAC}$, bit se vrátí na 0. Hotovo za $n$ taktů.",
+     "zdroj": "ADC_DAC_souhrnna2026_v01.pdf, s. 28–36"
+    },
+    {
+     "id": "q35-reseni",
+     "typ": "vysvetli",
+     "zkouska": "35",
+     "otazka": "Jaké jsou možnosti obvodového řešení D/A převodníku uvnitř převodníku SAR?",
+     "jadro": "Žebřík R–2R, žebřík W–2W, nebo **kapacitní pole**, dnes nejběžnější.",
+     "body": [
+      "R–2R: malá plocha, ale trvalý odběr",
+      "W–2W: jen tranzistory, větší spotřeba",
+      "kapacitní: téměř nulový statický příkon, sám vzorkuje, stojí plochu"
+     ],
+     "zdroj": "ADCvPNGv5_school.pdf, s. 9–20"
+    },
+    {
+     "id": "q36-r2r",
+     "typ": "nakresli",
+     "zkouska": "36",
+     "obrazek": "magistr/B2M31IASA/img/dac_r2r.svg",
+     "otazka": "Nakresli převodník R–2R v proudovém módu a napiš výstupní proud.",
+     "jadro": "Podélně odpory $R$, příčně $2R$ s přepínači, na konci zakončení $2R$. $U_{ref}$ je na začátku žebříku. Přepínače vedou proud do virtuální země OZ, nebo do země. $I_o = \\frac{U_{ref}}{R}\\cdot\\frac{D}{2^n}$.",
+     "body": [
+      "$D$: vstupní číslo, $n$: počet bitů"
+     ],
+     "proc": "Z každého uzlu je vidět dál odpor $2R$ paralelně s příčným $2R$, proto se proud v uzlu dělí na polovinu.",
+     "zdroj": "ADCvPNGv5_school.pdf, s. 11–12"
+    },
+    {
+     "id": "q36-napetovy",
+     "typ": "nakresli",
+     "zkouska": "36",
+     "obrazek": "magistr/B2M31IASA/img/dac_r2r_u.svg",
+     "otazka": "Nakresli R–2R v napěťovém módu. V čem je horší než proudový?",
+     "jadro": "Přepínače připojují větve $2R$ na $U_{ref}$, nebo na zem. Výstup je uzel u nejvyššího bitu, $U_o = U_{ref}\\frac{D}{2^n}$, $R_{out} = R$.",
+     "body": [
+      "je pomalejší: při přepnutí se mění napětí uzlů",
+      "zatížení reference závisí na kódu"
+     ],
+     "zdroj": "Mimo podklady (obecné znalosti)"
+    },
+    {
+     "id": "q36-w2w",
+     "typ": "vysvetli",
+     "zkouska": "36",
+     "obrazek": "magistr/B2M31IASA/img/dac_w2w.svg",
+     "otazka": "Jak z převodníku R–2R vznikne W–2W a jaké má výhody a nevýhody?",
+     "jadro": "Odpor $R$ nahradí tranzistor $2W/L$, odpor $2R$ tranzistor $W/L$. Větve pak vedou $I_{ref}$, $I_{ref}/2$, $I_{ref}/4$ atd.",
+     "body": [
+      "výhody: jen tranzistory, digitální technologie, malá plocha",
+      "nevýhody: přesnost podle souběhu tranzistorů, větší spotřeba"
+     ],
+     "zdroj": "ADCvPNGv5_school.pdf, s. 11–12"
+    }
+   ]
+  },
+  {
+   "nazev": "Převodníky: náboj, SAR a algoritmický",
+   "karty": [
+    {
+     "id": "q37-schema",
+     "typ": "nakresli",
+     "zkouska": "37",
+     "obrazek": "magistr/B2M31IASA/img/dac_sc.svg",
+     "otazka": "Nakresli D/A převodník se spínanými kapacitory, který přerozděluje náboj.",
+     "jadro": "Kondenzátory $C_U, 2C_U, \\ldots, 2^{n-1}C_U$ a zakončovací $C_U$ mají společnou horní elektrodu (výstup a spínač reset na zem). Spodní elektrody se přepínají na $U_{ref}$, nebo zem.",
+     "zdroj": "ADCvPNGv5_school.pdf, s. 13–20"
+    },
+    {
+     "id": "q37-princip",
+     "typ": "vysvetli",
+     "zkouska": "37",
+     "obrazek": "magistr/B2M31IASA/img/dac_sc.svg",
+     "otazka": "Vysvětli princip D/A převodníku s přerozdělením náboje a napiš výstupní napětí.",
+     "jadro": "Po resetu horní uzel plave a jeho **náboj se zachová**. Připojením spodních elektrod na $U_{ref}$ vznikne kapacitní dělič: $U_o = U_{ref}\\frac{D}{2^n}$.",
+     "body": [
+      "čitatel: součet připojených kapacit, jmenovatel: celková $2^nC_U$"
+     ],
+     "zdroj": "ADCvPNGv5_school.pdf, s. 13–20"
+    },
+    {
+     "id": "q37-realita",
+     "typ": "vysvetli",
+     "zkouska": "37",
+     "otazka": "Jaké skutečné vlastnosti má D/A převodník s přerozdělením náboje?",
+     "jadro": "Přesnost určuje souběh kapacit, asi 0,1 %, tedy zhruba 10 bitů. Výhodou je téměř nulový statický příkon.",
+     "body": [
+      "plocha roste s $2^n$",
+      "parazitní kapacita horního uzlu → chyba zisku",
+      "injekce náboje → offset",
+      "šum $kT/C$, svod, nutný oddělovací stupeň"
+     ],
+     "zdroj": "ADCvPNGv5_school.pdf, s. 13–20; vliv parazitní kapacity a šumu doplněný"
+    },
+    {
+     "id": "q38-srovnani",
+     "typ": "vysvetli",
+     "zkouska": "38",
+     "obrazek": "magistr/B2M31IASA/img/adc_pipeline.svg",
+     "otazka": "Čím se liší aproximační (SAR) a algoritmický převodník A/D?",
+     "jadro": "**SAR:** vzorek je stálý, mění se referenční napětí z D/A převodníku. **Algoritmický:** reference je stálá, mění se signál: $x_{i+1} = 2x_i-b_iU_{ref}$.",
+     "body": [
+      "SAR: přesnost určuje D/A převodník",
+      "algoritmický: nejmenší plocha, přesnost určuje násobení dvěma"
+     ],
+     "zdroj": "ADC_DAC_souhrnna2026_v01.pdf, s. 28–36; ADCvPNGv5_school.pdf, s. 9–28"
+    },
+    {
+     "id": "q38-sar-cislo",
+     "typ": "odhad",
+     "zkouska": "38",
+     "otazka": "Převodník SAR má 4 bity, $U_{ref} = 5$ V a $U_{in} = 2{,}7$ V. Které prahy zkouší a jaký vyjde kód?",
+     "jadro": "2,5 V (bit 1), 3,75 V (0), 3,125 V (0), 2,81 V (0), kód **1000**.",
+     "body": [
+      "odpovídá 2,5 V, chyba 0,2 V je menší než 1 LSB = 0,3125 V"
+     ],
+     "zdroj": "Mimo podklady (příklad k ADC_DAC_souhrnna2026_v01.pdf)"
+    },
+    {
+     "id": "q38-rsd",
+     "typ": "vysvetli",
+     "zkouska": "38",
+     "otazka": "Co je u algoritmického převodníku RSD (redundantní číslice, 1,5 bitu) a k čemu slouží?",
+     "jadro": "Místo jednoho prahu má dva, $\\pm U_{ref}/4$, a číslice −1, 0, +1. Zbytek zůstane v rozsahu i při chybě komparátoru do $\\pm U_{ref}/4$, proto **stačí jednoduché komparátory**.",
+     "zdroj": "ADC_DAC_souhrnna2026_v01.pdf, s. 28–36"
+    }
+   ]
+  },
+  {
+   "nazev": "Násobicí algoritmus a testování převodníků",
+   "karty": [
+    {
+     "id": "q39-algoritmus",
+     "typ": "postup",
+     "zkouska": "39",
+     "obrazek": "magistr/B2M31IASA/img/alg_2x.svg",
+     "otazka": "Popiš jeden cyklus násobicího algoritmu A/D převodu se vstupním proudem.",
+     "jadro": "$i_{k+1} = 2i_k-b_kI_{ref}$, bity vycházejí od nejvyššího.",
+     "body": [
+      "vzorek zdvojnásob",
+      "porovnej s referencí $I_{ref}$",
+      "je-li větší: bit = 1 a referenci odečti, jinak bit = 0",
+      "zbytek vstupuje do dalšího cyklu"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 17–25"
+    },
+    {
+     "id": "q39-realizace",
+     "typ": "nakresli",
+     "zkouska": "39",
+     "obrazek": "magistr/B2M31IASA/img/si_adc.svg",
+     "otazka": "Nakresli realizaci násobicího algoritmu technikou spínaných proudů (SI) a řekni, jak se násobí dvěma.",
+     "jadro": "Na společném uzlu jsou buňky N1, N2 (NMOS) a PN1 (PMOS), zdroj $I_{ref}$ se spínačem a komparátor. Tentýž proud se uloží do N1 a pak do N2, obě se čtou současně a součet $2i$ převezme PN1.",
+     "body": [
+      "odečítání: spojení proudů v uzlu",
+      "porovnání: znaménko $2i-I_{ref}$"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 17–25"
+    },
+    {
+     "id": "q39-cislo",
+     "typ": "odhad",
+     "zkouska": "39",
+     "otazka": "Násobicí algoritmus: $I_{in} = 100$ µA, $I_{ref} = 127{,}66$ µA. Jaké jsou první tři bity?",
+     "jadro": "200 → bit **1**, zbytek 72,3. Dál 144,7 → bit **1**, zbytek 17,0. Dál 34,0 → bit **0**.",
+     "body": [
+      "celý osmibitový kód je 11001000 = 200",
+      "zpětně $\\frac{200}{256}\\cdot 127{,}66 \\approx 99{,}7$ µA"
+     ],
+     "zdroj": "IAS-SIcells.pdf, s. 17–25"
+    },
+    {
+     "id": "q40-dnl",
+     "typ": "vzorec",
+     "zkouska": "40",
+     "obrazek": "magistr/B2M31IASA/img/adc_inl.svg",
+     "otazka": "Co je diferenciální nelinearita (DNL) a integrální nelinearita (INL) převodníku? Napiš vztahy.",
+     "jadro": "**DNL:** odchylka šířky kódu od 1 LSB, $\\frac{U(c+1)-U(c)}{U_{LSB}}-1$. **INL:** odchylka kódové hrany od ideální přímky, $\\frac{U(c)-U_{id}(c)}{U_{LSB}}$, rovná se součtu předchozích DNL.",
+     "body": [
+      "$U(c)$: napětí hrany, kde začíná kód $c$",
+      "$DNL = -1$ znamená chybějící kód"
+     ],
+     "zdroj": "ADCextraction_present_cz_rev2.pdf, s. 4–7"
+    },
+    {
+     "id": "q40-dynamicke",
+     "typ": "vzorec",
+     "zkouska": "40",
+     "otazka": "Napiš ideální poměr signálu k šumu $n$bitového převodníku a efektivní počet bitů (ENOB).",
+     "jadro": "$SNR = 6{,}02n+1{,}76$ dB, $\\quad ENOB = \\frac{SNDR-1{,}76}{6{,}02}$.",
+     "body": [
+      "SNDR: signál k šumu a zkreslení",
+      "SFDR: odstup od největší rušivé složky",
+      "další statické parametry: offset, chyba zisku, monotónnost"
+     ],
+     "zdroj": "ADCvPNGv5_school.pdf, s. 4–6, 32–33; 31OTE_-_Sigma_Delta_ADC3u2.pdf, s. 2"
+    }
+   ]
+  },
+  {
+   "nazev": "Metody testování převodníků",
+   "karty": [
+    {
+     "id": "q41-servo",
+     "typ": "nakresli",
+     "zkouska": "41",
+     "obrazek": "magistr/B2M31IASA/img/adc_servo.svg",
+     "otazka": "Nakresli servosmyčku pro měření A/D převodníku a řekni, co změří.",
+     "jadro": "Integrátor → A/D → číslicový komparátor s hledaným kódem → 1bitový D/A → zpět do integrátoru. Na vstupu A/D je voltmetr. Vstup se ustálí **kolem kódové hrany** a voltmetr ji změří.",
+     "zdroj": "ADCextraction_present_cz_rev2.pdf, s. 7–22"
+    },
+    {
+     "id": "q41-histogram",
+     "typ": "nakresli",
+     "zkouska": "41",
+     "obrazek": "magistr/B2M31IASA/img/adc_histogram.svg",
+     "otazka": "Nakresli řetězec histogramové metody a napiš, jak se z ní určí DNL (diferenciální nelinearita).",
+     "jadro": "Generátor (sinus, trojúhelník) → filtr → A/D → histogram → výpočet. $DNL(c) = \\frac{h(c)}{h_{ref}(c)}-1$.",
+     "body": [
+      "$h(c)$: naměřená četnost kódu, $h_{ref}(c)$: ideální četnost"
+     ],
+     "proc": "Širší kód zachytí víc vzorků, proto je jeho četnost větší.",
+     "zdroj": "ADCextraction_present_cz_rev2.pdf, s. 7–22; ADCvPNGv5_school.pdf, s. 33–39"
+    },
+    {
+     "id": "q41-srovnani",
+     "typ": "vysvetli",
+     "zkouska": "41",
+     "otazka": "Porovnej servosmyčkovou a histogramovou metodu testování převodníků.",
+     "jadro": "**Servosmyčka:** přesná, zachytí statické chyby, pomalá pro mnoho bitů; laboratoř a simulace. **Histogram:** rychlý, zachytí i dynamické chyby, ale potřebuje mnoho dat a čistý signál; výrobní testování.",
+     "body": [
+      "histogram neodhalí nemonotónnost, kódy jen počítá"
+     ],
+     "zdroj": "ADCextraction_present_cz_rev2.pdf, s. 7–22; hodnocení zčásti doplněné"
+    }
+   ]
+  },
+  {
+   "nazev": "Model diody",
+   "karty": [
+    {
+     "id": "dioda-linearizace",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/linearizace_diody.png",
+     "otazka": "Nakresli linearizovanou ampérvoltovou charakteristiku diody včetně průrazu a řekni, proč se linearizuje.",
+     "jadro": "Pět úseků: tečna za průrazem, exponenciála průrazu u $-V_B$, závěrný směr s malým sklonem, propustná exponenciála, tečna při velkém propustném napětí.",
+     "body": [
+      "v bodech napojení je spojitá hodnota i derivace"
+     ],
+     "proc": "Exponenciála by při iteračním (Newtonově) výpočtu v simulátoru mohla přetéct.",
+     "zdroj": "Diode6.pdf"
+    },
+    {
+     "id": "dioda-emisni",
+     "typ": "vzorec",
+     "otazka": "Napiš Shockleyův vztah pro proud diodou s emisním činitelem $n$. Z čeho se skládá proud v PSpice?",
+     "jadro": "$i_1 = I_S\\left(e^{\\frac{v_{AC}}{nv_t}}-1\\right)$. V PSpice $i_1 = i_{1F}-i_{1R}$, rozdíl přímého a zpětného proudu.",
+     "body": [
+      "$i_{1F}$: Shockleyův a generačně-rekombinační proud",
+      "$i_{1R}$: průraz, lavinová ionizace",
+      "$v_{AC}$: napětí anoda–katoda"
+     ],
+     "zdroj": "Diode6.pdf, s. 13–14"
+    },
+    {
+     "id": "dioda-difuzni",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/difuzni_kapacita.png",
+     "otazka": "Co je difuzní kapacita diody a jakým vztahem se popisuje?",
+     "jadro": "V propustném směru se za přechodem hromadí minoritní nosiče. Jejich náboj $q_d = \\tau_di_1$ se při změně napětí musí dobít nebo vybít.",
+     "body": [
+      "$\\tau_d$: průletová doba, průměrná doba do rekombinace nosiče",
+      "uplatní se hlavně v propustném směru"
+     ],
+     "proc": "Náboj je úměrný proudu, proto difuzní kapacita $dq_d/dv_{AC}$ roste s proudem.",
+     "zdroj": "Diode6.pdf, s. 16–17"
+    },
+    {
+     "id": "dioda-barierova",
+     "typ": "vzorec",
+     "obrazek": "magistr/B2M31IASA/img/barierova_kapacita.png",
+     "otazka": "Napiš bariérovou kapacitu diody, její tři parametry a řekni, jak a proč se vzorec linearizuje.",
+     "jadro": "$c_b = \\frac{C_{J0}}{(1-v_{AC}/\\phi_0)^m}$, $dq_b = c_b\\,dv_{AC}$. Od napětí $F_C\\phi_0$ (typicky $F_C = 0{,}5$) se nahradí tečnou, jinak by pro $v_{AC}\\to\\phi_0$ rostla do nekonečna.",
+     "body": [
+      "$C_{J0}$: kapacita při nulovém napětí",
+      "$\\phi_0$: difuzní napětí přechodu",
+      "$m$: exponent, ½ strmý a ⅓ pozvolný přechod"
+     ],
+     "zdroj": "Diode6.pdf, s. 18–21"
+    },
+    {
+     "id": "dioda-xti",
+     "typ": "chyba",
+     "otazka": "Najdi chybu: „Pro Schottkyho diodu stačí v SPICE nechat výchozí parametr $X_{TI} = 3$.“",
+     "jadro": "Schottkyho dioda má $X_{TI} = $ **2** a musí se zadat ručně. Výchozí hodnota 3 platí pro přechod PN.",
+     "body": [
+      "$X_{TI}$ určuje teplotní závislost saturačního proudu $I_S$",
+      "s teplotou $I_S$ roste a $\\phi_0$ klesá"
+     ],
+     "zdroj": "Diode6.pdf, s. 23–26"
+    }
+   ]
+  },
+  {
+   "nazev": "Model BJT: proudy a zesílení",
+   "karty": [
+    {
+     "id": "model-bjt-zdroj",
+     "typ": "vzorec",
+     "obrazek": "magistr/B2M31IASA/img/bjt_jadro_only.png",
+     "otazka": "Napiš proud hlavního řízeného zdroje v modelu BJT a význam jeho činitelů.",
+     "jadro": "$i_3 = k_ik_v(i_f-i_r)$, rozdíl dopředného a zpětného proudu.",
+     "body": [
+      "$k_i$: pokles zesílení při velkých proudech",
+      "$k_v$: Earlyho jev, sklon výstupních charakteristik",
+      "$i_f$ řídí napětí $v_{be}$, $i_r$ napětí $v_{bc}$"
+     ],
+     "zdroj": "BJT6.pdf, s. 6–8"
+    },
+    {
+     "id": "model-bjt-svod",
+     "typ": "vysvetli",
+     "otazka": "Proč klesá zesílení $\\beta$ bipolárního tranzistoru při malém proudu kolektoru?",
+     "jadro": "V proudu báze převládne **svodový proud**: rekombinace nosičů v přechodu báze–emitor. Ten zvětší proud báze, ale proud kolektoru ne.",
+     "proc": "Svodový proud roste s napětím pomaleji než užitečný. Při velkém proudu je proto zanedbatelný, při malém převládá.",
+     "zdroj": "BJT6.pdf, s. 9, 13"
+    },
+    {
+     "id": "model-bjt-gummel",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_lnIB_lnIC.png",
+     "otazka": "Nakresli závislost $\\ln i_C$ a $\\ln i_B$ na $v_{BE}/v_T$ a napiš směrnice.",
+     "jadro": "Dvě přímky, svislá vzdálenost je $\\ln\\beta$. **$i_C$:** směrnice 1, při velkém proudu ½. **$i_B$:** při malém proudu ½, dál 1.",
+     "proc": "Nad zlomovým proudem $I_{KF}$ nastane vysoká injekce: v bázi je injektovaných nosičů tolik jako příměsí a $i_C$ roste pomaleji.",
+     "zdroj": "BJT6.pdf, s. 10, 12"
+    },
+    {
+     "id": "model-bjt-beta",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_ln_beta.png",
+     "otazka": "Nakresli závislost $\\ln\\beta$ na $\\ln i_C$ a napiš přibližné směrnice.",
+     "jadro": "Křivka má tři části: růst se směrnicí **½**, stálé maximum $\\beta_F$, pokles se směrnicí **−1**.",
+     "body": [
+      "malý proud: svodový proud báze",
+      "velký proud: vysoká injekce"
+     ],
+     "zdroj": "BJT6.pdf, s. 11"
+    }
+   ]
+  },
+  {
+   "nazev": "Model BJT: charakteristiky a dynamika",
+   "karty": [
+    {
+     "id": "model-bjt-vystupni",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_vystupni_early.png",
+     "otazka": "Nakresli výstupní charakteristiky BJT podle modelu. Kde přesně začínají?",
+     "jadro": "$i_C(v_{CE})$ pro několik $i_B$: strmý náběh, pak mírný sklon daný Earlyho napětím. **Nezačínají v nule:** při $v_{CE} = 0$ je $i_C$ záporný.",
+     "body": [
+      "prodloužené přímky se protnou v $-V_{AF}$"
+     ],
+     "proc": "Při $v_{CE} = 0$ jsou otevřené oba přechody a kolektorem teče malý zpětný proud.",
+     "zdroj": "BJT6.pdf, s. 14"
+    },
+    {
+     "id": "model-bjt-rb",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_rb_iB.png",
+     "otazka": "Nakresli závislost bázového odporu $r_b$ na proudu báze a uveď tři parametry modelu.",
+     "jadro": "Začíná **na ose** v hodnotě $r_B$ a klesá k minimu $r_{Bm}$.",
+     "body": [
+      "$r_B$: odpor při nulovém proudu",
+      "$r_{Bm}$: minimum při velkém proudu",
+      "$I_{rB}$: proud, při kterém je $r_b$ asi v polovině mezi nimi"
+     ],
+     "proc": "Proud se vytlačuje k okraji emitoru u bázového kontaktu, takže teče bází kratší cestou.",
+     "zdroj": "BJT6.pdf, s. 15–18"
+    },
+    {
+     "id": "model-bjt-kvazi",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_kvazisaturace.png",
+     "otazka": "Nakresli výstupní charakteristiku BJT s kvazisaturací a uveď její fyzikální příčinu.",
+     "jadro": "Při velkých proudech je přechod ze saturace do aktivní oblasti pozvolný: saturace → ohmická → neohmická kvazisaturace → aktivní oblast. Příčina: **báze se rozšíří do slabě dotované epitaxní vrstvy kolektoru**.",
+     "body": [
+      "vnitřní přechod B–C se otevře, vnější je ještě uzavřený"
+     ],
+     "zdroj": "BJT6.pdf, s. 19–21"
+    },
+    {
+     "id": "model-bjt-prulet",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_tauf_if.png",
+     "otazka": "Nakresli závislost průletové doby BJT na přímém proudu. Co průletová doba znamená?",
+     "jadro": "Průměrná doba, za kterou nosiče z emitoru projdou bází do kolektoru. Pro malé a střední proudy je **stálá** ($\\tau_F$), pro velké **prudce roste**.",
+     "body": [
+      "určuje rychlost: $f_T \\approx \\frac{1}{2\\pi\\tau_f}$"
+     ],
+     "proc": "Při velkém proudu se báze rozšíří do kolektoru (Kirkův jev) a nosiče mají delší cestu.",
+     "zdroj": "BJT6.pdf, s. 23–24"
+    },
+    {
+     "id": "model-bjt-ostatni",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/bjt_rez.png",
+     "otazka": "Proč se v modelu BJT dělí kapacita B–C, jak se popisuje zpoždění a jak závisí zesílení na teplotě?",
+     "jadro": "Přechod B–C leží jen zčásti pod emitorem, proto je část kapacity za odporem $r_b$ a část před ním. Jinak by model selhal na vysokých kmitočtech.",
+     "body": [
+      "zpoždění mikrovlnných tranzistorů: Besselova funkce",
+      "$\\beta_F' = \\beta_F(T'/T)^{X_{TB}}$, s teplotou roste"
+     ],
+     "zdroj": "BJT6.pdf, s. 31–32, 35–40, 44"
+    }
+   ]
+  },
+  {
+   "nazev": "Modely JFET a MESFET",
+   "karty": [
+    {
+     "id": "jfet-charakteristiky",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/jfet_vystupni.png",
+     "otazka": "Nakresli výstupní charakteristiky JFET a napiš proud v lineární oblasti (pro $\\gamma = 1$).",
+     "jadro": "$i_1 = (1+\\lambda v_{DS})\\beta[2(v_{GS}-V_T)-v_{DS}]v_{DS}$. Hranice se saturací je parabola $v_{DS} = v_{GS}-V_T$.",
+     "body": [
+      "N-JFET: záporné $v_{GS}$ proud zmenšuje",
+      "v SPICE se $V_T$ tradičně zadává záporné pro N i P kanál"
+     ],
+     "zdroj": "JFET6.pdf, s. 5–10"
+    },
+    {
+     "id": "jfet-teplota",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/jfet_teplota.png",
+     "otazka": "Jak závisí JFET na teplotě a proč?",
+     "jadro": "**Málo.** S teplotou klesá pohyblivost nosičů (proud klesá) a zároveň se mění průřez kanálu (proud roste). Oba jevy působí proti sobě.",
+     "body": [
+      "v charakteristikách existuje teplotně nezávislý bod"
+     ],
+     "zdroj": "JFET6.pdf, s. 14–15"
+    },
+    {
+     "id": "mesfet-disperze",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/mesfet_disperze.png",
+     "otazka": "Co je kmitočtová disperze charakteristik MESFET a jak se modeluje?",
+     "jadro": "Charakteristiky na vysokých kmitočtech se liší od stejnosměrných. K hlavnímu zdroji proudu se přidá **druhý řízený zdroj $I_d'$** s odporem $R_d'$, připojený přes **kapacitu $C_d'$**.",
+     "body": [
+      "stejnosměrně: kapacita větev odpojí",
+      "na vysokých kmitočtech ji připojí a proud se upraví"
+     ],
+     "zdroj": "MESFET-Delay-Dispersion-B2M31IASA26.pdf, s. 3"
+    },
+    {
+     "id": "mesfet-kapacity",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/mesfet_kapacity.png",
+     "otazka": "Nakresli typickou závislost kapacity hradla MESFET na napětí.",
+     "jadro": "**Lomený průběh:** pod prahem malá, téměř stálá kapacita, kolem prahu skok, nad prahem růst jako u Schottkyho přechodu.",
+     "body": [
+      "stejný tvar mají mikrovlnné varaktory"
+     ],
+     "proc": "Pod prahem kanál zmizí a protější elektrodou jsou až source a drain. Tato okrajová kapacita je malá.",
+     "zdroj": "MESFET-Delay-Dispersion-B2M31IASA26.pdf, s. 8–10; důvod doplněný"
+    },
+    {
+     "id": "mesfet-proud",
+     "typ": "vzorec",
+     "obrazek": "magistr/B2M31IASA/img/mesfet_phemt_ndr.png",
+     "otazka": "Které dvě vlastnosti rovnice proudu MESFET ji činí univerzální i pro pHEMT? Kde vzniká záporná diferenciální vodivost?",
+     "jadro": "$I_D = \\beta(V_{gs}-V_{T1})^{n_2}(1+\\lambda V_{ds})\\tanh(\\alpha V_{ds})$: **obecný exponent $n_2$** a **funkce tanh**. Záporná vodivost je v části saturace, kde proud s rostoucím $V_{ds}$ klesá.",
+     "body": [
+      "práh klesá s napětím drainu: $V_{T1} = V_{T0}-\\sigma V_{ds}$"
+     ],
+     "zdroj": "MESFET-Delay-Dispersion-B2M31IASA26.pdf, s. 3–6"
+    }
+   ]
+  },
+  {
+   "nazev": "Model MOSFET",
+   "karty": [
+    {
+     "id": "model-mos-rez",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_rez.png",
+     "otazka": "Nakresli příčný řez tranzistorem MOSFET a vyznač geometrické parametry.",
+     "jadro": "Substrát, oblasti source a drain, nad kanálem oxid a gate. Efektivní délka kanálu $L_e = L-2X_{JL}$.",
+     "body": [
+      "$L$: délka gatu, $W$: šířka kanálu",
+      "$t_{ox}$: tloušťka oxidu",
+      "$X_J$: hloubka přechodu source a drain",
+      "$X_{JL}$: laterální difuze pod gate"
+     ],
+     "zdroj": "MOSFET6.pdf, s. 4"
+    },
+    {
+     "id": "model-mos-podprah",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_podprah.png",
+     "otazka": "Nakresli závislost proudu MOSFETu na $v_{GS}$ včetně podprahového režimu.",
+     "jadro": "Pod prahem proud není nulový, roste **exponenciálně** (difuze). Nad napětím $V_{on}$, o něco vyšším než $V_T$, je závislost **kvadratická** (drift).",
+     "zdroj": "MOSFET6.pdf, s. 9"
+    },
+    {
+     "id": "model-mos-dibl",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_vt_vds.png",
+     "otazka": "Jak závisí prahové napětí MOSFETu na napětí drain–source a kdy je to důležité?",
+     "jadro": "Klesá, člen $-\\sigma v_{DS}$. Parametr $\\sigma \\sim 1/L_e^3$, proto je jev významný u **krátkého kanálu**.",
+     "proc": "Drain blízko u source snižuje potenciálovou bariéru v kanálu (DIBL, drain-induced barrier lowering).",
+     "zdroj": "MOSFET6.pdf, s. 7–8"
+    },
+    {
+     "id": "model-mos-kapacity",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_meyer.png",
+     "otazka": "Nakresli hradlové kapacity MOSFETu podle Meyerova modelu ve třech oblastech.",
+     "jadro": "**Pod prahem:** $C_{GB} \\approx C_{ox}$, ostatní 0. **Saturace:** $C_{GS} \\approx \\frac23C_{ox}$, $C_{GD} \\approx 0$. **Lineární oblast:** $C_{GS}$ i $C_{GD}$ se blíží $\\frac12C_{ox}$.",
+     "body": [
+      "EKV a BSIM používají Wardův model s náboji, ten zachovává náboj"
+     ],
+     "zdroj": "MOSFET6.pdf, s. 13–14; Kapitola4.MOSFET.pdf, s. 18"
+    },
+    {
+     "id": "model-mos-zadani",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/mosfet_bar_kap.png",
+     "otazka": "V čem je při zadávání parametrů MOSFETu problém a proč má bariérová kapacita drainu dva exponenty?",
+     "jadro": "Parametr lze zadat **přímo**, nebo ho simulátor **spočítá z technologie**. Při zadání obojího není jasné, co platí.",
+     "body": [
+      "kapacita se dělí na dno (exponent blízko ½)",
+      "a boční stěny (exponent blízko ⅓), mají jinou dotaci"
+     ],
+     "zdroj": "MOSFET6.pdf, s. 5–6, 12"
+    }
+   ]
+  },
+  {
+   "nazev": "Modely EKV, BSIM a jejich přesnost",
+   "karty": [
+    {
+     "id": "ekv-bsim",
+     "typ": "vysvetli",
+     "otazka": "Porovnej modely EKV a BSIM: koncepce, použití, spojitost a počet parametrů.",
+     "jadro": "**EKV:** nábojový, pro analogové obvody s malým příkonem, jediná spojitá rovnice, desítky parametrů. **BSIM:** založený na prahovém napětí, pro číslicové obvody, starší verze spojují rovnice oblastí, stovky parametrů.",
+     "body": [
+      "EKV vztahuje napětí k substrátu, je symetrický pro source a drain"
+     ],
+     "zdroj": "EKVvsBSIMoverview26.pdf, s. 2–3"
+    },
+    {
+     "id": "ekv-pinchoff",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/pinchoff.png",
+     "otazka": "Co je pinch-off napětí $V_P$ v modelu EKV?",
+     "jadro": "**Potenciál kanálu** proti substrátu, při kterém se hustota inverzního náboje vyrovná hustotě náboje ochuzené oblasti. $V_P \\approx \\frac{V_G-V_{T0}}{n}$.",
+     "body": [
+      "není to napětí drain–source",
+      "saturace: $V_D > V_P$, kanál je u drainu zaškrcený"
+     ],
+     "zdroj": "EKVvsBSIMoverview26.pdf, s. 4–5"
+    },
+    {
+     "id": "ekv-proud",
+     "typ": "vzorec",
+     "otazka": "Napiš proud v modelu EKV a řekni, k čemu je v něm funkce s ln a exp.",
+     "jadro": "$I_D = I_F-I_R$, $\\quad i_f = \\left[\\ln\\left(1+e^{\\frac{V_P-V_S}{2U_T}}\\right)\\right]^2$. Sama přejde z exponenciální závislosti (slabá inverze) do kvadratické (silná).",
+     "body": [
+      "$I_F = I_Si_f$, $I_S = 2n\\mu C_{ox}U_T^2\\frac{W}{L}$"
+     ],
+     "proc": "Přechod je bez skoku ve strmosti $g_m$, což je důležité pro návrh analogových obvodů.",
+     "zdroj": "EKVvsBSIMoverview26.pdf, s. 6"
+    },
+    {
+     "id": "modely-presnost",
+     "typ": "odhad",
+     "otazka": "S jakou chybou odpovídají modely tranzistorů měření a kde bývají chyby největší?",
+     "jadro": "Střední kvadratická (rms) chyba bývá **jednotky procent**, největší odchylka **desítky procent**.",
+     "body": [
+      "velmi přesné: kapacity přechodů, asi 2–3 %",
+      "BJT: kvazisaturace a průletová doba",
+      "MOSFET: výkonové typy a výstupní vodivost v saturaci",
+      "JFET: počátek charakteristik"
+     ],
+     "zdroj": "optimizationIASAen26.p4.pdf, s. 12–24; EKVvsBSIMiasa26.pdf, s. 5–8"
+    }
+   ]
+  },
+  {
+   "nazev": "Navíc: přenosová vedení (podle osnovy v testu nebudou)",
+   "karty": [
+    {
+     "id": "vedeni-branin",
+     "typ": "vysvetli",
+     "obrazek": "magistr/B2M31IASA/img/vedeni_branin.svg",
+     "otazka": "Jak Braninův model popisuje bezeztrátové vedení?",
+     "jadro": "Každá brána je charakteristická impedance $Z_0$ v sérii se zdrojem napětí. Zdroj opakuje to, co bylo na druhé bráně před dobou zpoždění $T_D$.",
+     "body": [
+      "$v_1(t) = Z_0i_1(t)+v_2(t-T_D)+Z_0i_2(t-T_D)$",
+      "druhý vztah vznikne záměnou indexů"
+     ],
+     "zdroj": "TransmissionLine6.pdf, s. 1–5 (v testu nebude)"
+    },
+    {
+     "id": "vedeni-lrcg",
+     "typ": "nakresli",
+     "obrazek": "magistr/B2M31IASA/img/vedeni_lrcg.svg",
+     "otazka": "Nakresli model vedení LRCG a řekni, co umí navíc proti Braninovu modelu.",
+     "jadro": "Vedení se rozdělí na stejné sekce s podélnými $l$, $r$ a příčnými $c$, $g$. Umí i **ztráty**. Bez ztrát $Z_0 = \\sqrt{l/c}$.",
+     "zdroj": "TransmissionLine6.pdf, s. 6–8 (v testu nebude)"
+    },
+    {
+     "id": "vedeni-sekce",
+     "typ": "odhad",
+     "otazka": "Kolik sekcí LRCG potřebuje vedení se zpožděním $T_D = 1$ ns pro kmitočty do 1 GHz?",
+     "jadro": "Praktický kompromis $n_{sect} = 8\\,T_Df_{max} = 8\\cdot 1\\,\\text{ns}\\cdot 1\\,\\text{GHz} =$ **8**.",
+     "zdroj": "TransmissionLine6.pdf, s. 9–10 (v testu nebude)"
+    }
+   ]
+  }
+ ]
+}
