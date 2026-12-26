@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIA – vnitřní struktura a proudy</title>
+<style>
+  :root { --bg:#fff; --txt:#2c2c2a; --sub:#5f5e5a; --ax:#B4B2A9; --i3:#185FA5; --i4:#0F6E56; --ia:#A32D2D; --box:#F1EFE8; --ok:#3B6D11; --bad:#A32D2D; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1e1e1c; --txt:#D3D1C7; --sub:#b4b2a9; --ax:#5F5E5A; --i3:#85B7EB; --i4:#5DCAA5; --ia:#F09595; --box:#2C2C2A; --ok:#97C459; --bad:#F09595; } }
+  body { margin:0 auto; max-width:720px; padding:10px 14px; background:var(--bg); color:var(--txt); font-family:system-ui,sans-serif; }
+  .ctl { display:grid; grid-template-columns:auto minmax(0,1fr) 80px; gap:8px 12px; align-items:center; margin-bottom:6px; font-size:14px; }
+  select { font:inherit; padding:4px; background:var(--box); color:var(--txt); border:1px solid var(--ax); border-radius:6px; grid-column:2/4; min-width:0; }
+  svg { width:100%; height:auto; display:block; }
+  svg text { font:13px system-ui,sans-serif; fill:var(--txt); }
+  .w { stroke:var(--txt); stroke-width:1.5; fill:none; } .b { stroke:var(--txt); stroke-width:3.5; } .d { fill:var(--txt); }
+  .bx { fill:var(--box); stroke:var(--txt); } .f { fill:none; stroke-linecap:round; stroke-dasharray:1 11; }
+  .bot { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:center; }
+  table { border-collapse:collapse; font-size:13px; width:100%; } td { padding:3px 4px; border-bottom:1px solid var(--ax); } td:last-child { text-align:right; font-weight:600; white-space:nowrap; }
+  #st { font-size:14px; font-weight:500; margin-top:8px; min-height:2.6em; }
+</style>
+</head>
+<body>
+<div class="ctl">
+  <label for="v">Vstup</label>
+  <select id="v"><option value="d">podle přednášky: T1, T2 jako diody (správně)</option><option value="s">T1, T2 jako emitorové sledovače (také funguje)</option><option value="x">snímek 3 doslova: samé NPN (nefunguje)</option></select>
+  <label for="i">proud I₋ z −IN</label><input type="range" id="i" min="-100" max="100" value="30"><span id="io"></span>
+  <label for="b">klidový proud I<sub>B</sub></label><input type="range" id="b" min="5" max="50" value="20"><span id="bo"></span>
+</div>
+<svg id="sv" viewBox="20 14 650 332" role="img" aria-label="Schéma TIA s vyznačenými proudy"></svg>
+<div class="bot"><svg id="gr" viewBox="0 0 330 215" role="img" aria-label="Graf proudů v závislosti na I minus"></svg><table id="tb"></table></div>
+<div id="st"></div>
+<script>
+/* Model: translineární smyčka T1–T4, I_C3·I_C4 = I_B², I_C3 − I_C4 = I₋ (β → ∞, bez Earlyho jevu), zrcadla 1:1.
+   Body v grafu: LTspice, I_B = 200 µA, NPN β 150, PNP β 60 (skript sim_tia.py). */
+const UT = 0.02585, OFS = UT * Math.log(1e-16 / 4e-17);
+const LT = /*DATA*/{"d": [[-1000.0, 51.5, 1038.3, -986.8], [-750.0, 67.2, 807.2, -739.9], [-500.0, 93.8, 586.8, -492.9], [-250.0, 143.2, 389.0, -245.8], [0.0, 237.7, 236.0, 1.7], [250.0, 392.7, 143.1, 249.6], [500.0, 592.4, 94.6, 497.8], [750.0, 814.6, 68.5, 746.1], [1000.0, 1047.5, 52.9, 994.6]], "s": [[-1000.0, 35.2, 1022.2, -987.0], [-750.0, 46.5, 786.6, -740.1], [-500.0, 66.3, 559.5, -493.1], [-250.0, 106.6, 352.6, -246.0], [0.0, 195.3, 193.9, 1.4], [250.0, 355.8, 106.5, 249.3], [500.0, 564.5, 66.9, 497.6], [750.0, 793.3, 47.4, 746.0], [1000.0, 1030.7, 36.2, 994.5]], "x": [[-1000.0, 0.0, 0.0, 0.0], [-750.0, 0.0, 0.0, 0.0], [-500.0, 0.0, 0.0, 0.0], [-250.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [250.0, 248.5, 0.0, 248.5], [500.0, 497.1, 0.0, 497.1], [750.0, 745.6, 0.0, 745.6], [1000.0, 994.2, 0.0, 994.2]]};
+const $ = k => document.getElementById(k);
+
+/** Proudy a napětí vstupní části.
+ *  @param {string} v  varianta d/s/x  @param {number} i  proud I₋ ven z −IN (A)  @param {number} ib  klidový proud (A)
+ *  @returns {{a:number,b:number,z:number,u:number}} I_C3, I_C4, proud do uzlu A (A) a U(−IN) − U(+IN) (V; NaN = uzel uteče k napájení) */
+function model(v, i, ib) {
+  if (v === 'x') return i > 0 ? { a: i, b: 0, z: i, u: -UT * Math.log(i / ib) } : { a: 0, b: 0, z: 0, u: NaN };
+  const r = Math.hypot(i / 2, ib), a = i >= 0 ? i / 2 + r : ib * ib / (r - i / 2), b = ib * ib / a;
+  return { a, b, z: a - b, u: -UT * Math.log(a / ib) + (v === 's' ? OFS : 0) };
+}
+
+/** Lomená čára schématu. @param {string} d  body „x,y x,y“  @returns {string} SVG */
+const W = d => `<polyline class="w" points="${d}"/>`;
+/** Uzel (plná tečka). @param {number} x  @param {number} y  @returns {string} SVG */
+const N = (x, y) => `<circle class="d" cx="${x}" cy="${y}" r="3"/>`;
+/** Dolní indexy: „I_C3“ → I s indexem C3 (pro SVG). @param {string} t  @returns {string} SVG */
+const ix = t => t.replace(/_(\w+)/g, '<tspan dy="4" font-size="10">$1</tspan><tspan dy="-4">\u200b</tspan>');
+/** Totéž pro HTML. @param {string} t  @returns {string} */
+const ih = t => t.replace(/_(\w+)/g, '<sub>$1</sub>');
+/** Text. @param {number} x  @param {number} y  @param {string} t  text  @param {string} [s]  další atributy  @returns {string} SVG */
+const T = (x, y, t, s = '') => `<text x="${x}" y="${y}" ${s}>${ix(t)}</text>`;
+
+/** Značka bipolárního tranzistoru se svislými vývody (x, y ± 40).
+ *  @param {number} x  svislice kolektoru a emitoru  @param {number} y  střed  @param {number} s  strana báze (+1 vpravo, −1 vlevo)
+ *  @param {boolean} pnp  typ  @param {number} e  poloha emitoru (−1 nahoře, +1 dole)  @returns {string} SVG */
+function Q(x, y, s, pnp, e) {
+  const bx = x + s * 20, p = [bx, y + e * 7], q = [x, y + e * 20], k = Math.atan2(q[1] - p[1], q[0] - p[0]) + (pnp ? Math.PI : 0);
+  const m = pnp ? [p[0] + (q[0] - p[0]) * .3, p[1] + (q[1] - p[1]) * .3] : [p[0] + (q[0] - p[0]) * .95, p[1] + (q[1] - p[1]) * .95];
+  const h = o => `${m[0] - 10 * Math.cos(k + o)},${m[1] - 10 * Math.sin(k + o)}`;
+  return `<line class="b" x1="${bx}" x2="${bx}" y1="${y - 15}" y2="${y + 15}"/>` + W(`${bx},${y - 7} ${x},${y - 20} ${x},${y - 40}`) + W(`${bx},${y + 7} ${x},${y + 20} ${x},${y + 40}`)
+    + `<polygon class="d" points="${m[0]},${m[1]} ${h(.42)} ${h(-.42)}"/>`;
+}
+
+/** Zdroj proudu dolů. @param {number} y  střed  @returns {string} SVG */
+const I0 = y => `<circle class="w" cx="170" cy="${y}" r="12"/>` + W(`170,${y - 7} 170,${y + 5}`) + `<polygon class="d" points="170,${y + 8} 166,${y} 174,${y}"/>` + T(151, y + 5, 'I_B', 'text-anchor="end"');
+
+/** Sestaví schéma pro variantu. @param {string} v  d/s/x  @returns nic (přepíše obsah #sv) */
+function schema(v) {
+  let o = W('60,30 630,30') + W('60,330 630,330') + T(56, 26, '+U_CC') + T(56, 344, '−U_CC') + W('170,30 170,43') + W('170,67 170,80') + W('170,280 170,293') + W('170,317 170,330') + I0(55) + I0(305);
+  const p = v !== 'x';
+  if (v === 's') {
+    o += Q(170, 120, -1, true, -1) + Q(170, 240, -1, false, 1) + N(170, 80) + N(170, 280) + W('170,80 240,80 240,120 280,120') + W('170,280 240,280 240,240 280,240')
+      + W('150,120 110,120 110,240 150,240') + W('74,180 110,180') + N(110, 180) + T(178, 163, '→ −U_CC') + T(178, 207, '→ +U_CC') + T(182, 124, 'T1') + T(182, 244, 'T2');
+  } else {
+    o += Q(170, 120, 1, false, 1) + Q(170, 240, 1, p, p ? -1 : 1) + N(170, 80) + N(170, 280) + W('170,80 225,80 225,120') + W('170,280 225,280 225,240') + W('190,120 280,120') + W('190,240 280,240')
+      + N(225, 120) + N(225, 240) + W('170,160 170,200') + W('74,180 170,180') + N(170, 180) + T(146, 124, 'T1') + T(146, 244, 'T2');
+  }
+  o += Q(300, 120, -1, false, 1) + Q(300, 240, -1, p, p ? -1 : 1) + W('300,160 300,200') + N(300, 180) + W('300,180 346,180') + T(310, 124, 'T3') + T(310, 244, 'T4')
+    + W('300,80 300,64') + W('300,280 300,296') + '<rect class="bx" x="262" y="40" width="186" height="24" rx="4"/><rect class="bx" x="262" y="296" width="186" height="24" rx="4"/>'
+    + T(355, 57, 'zrcadlo PNP 1:1', 'text-anchor="middle"') + T(355, 313, 'zrcadlo NPN 1:1', 'text-anchor="middle"') + W('355,30 355,40') + W('355,320 355,330')
+    + W('425,64 425,296') + N(425, 180) + W('425,180 570,180') + T(431, 172, 'A') + N(475, 180) + N(520, 180)
+    + W('475,180 475,205') + '<rect class="bx" x="467" y="205" width="16" height="34"/>' + W('475,239 475,256') + W('465,256 485,256') + T(462, 226, 'R_T', 'text-anchor="end"')
+    + W('520,180 520,218') + W('508,218 532,218') + W('508,225 532,225') + W('520,225 520,256') + W('510,256 530,256') + T(537, 226, 'C_C')
+    + '<polygon class="bx" points="570,160 570,200 604,180"/>' + T(574, 184, '×1') + W('604,180 634,180') + '<circle class="w" cx="637" cy="180" r="3"/>' + T(622, 170, 'OUT')
+    + '<circle class="w" cx="71" cy="180" r="3"/><circle class="w" cx="349" cy="180" r="3"/>' + T(56, 170, '+IN') + T(356, 185, '−IN')
+    + '<path class="f" id="f3" d="M300 64V180" stroke="var(--i3)"/><path class="f" id="f4" d="M300 180V296" stroke="var(--i4)"/><path class="f" id="fx" d="M300 180H346" stroke="var(--ia)"/>'
+    + '<path class="f" id="g3" d="M425 64V180" stroke="var(--i3)"/><path class="f" id="g4" d="M425 180V296" stroke="var(--i4)"/><path class="f" id="fa" d="M425 180H475V205" stroke="var(--ia)"/>'
+    + T(310, 92, '', 'id="t3" style="fill:var(--i3)"') + T(310, 276, '', 'id="t4" style="fill:var(--i4)"') + T(306, 172, '', 'id="tx" style="fill:var(--ia)"') + T(431, 200, '', 'id="ta" style="fill:var(--ia)"');
+  $('sv').innerHTML = o;
+}
+
+/** Text proudu v µA nebo mA. @param {number} i  proud (A)  @returns {string} */
+const fI = i => Math.abs(i) >= 1e-3 ? (i * 1e3).toFixed(2).replace('.', ',') + ' mA' : (i * 1e6).toFixed(0) + ' µA';
+
+/** Graf I_C3, I_C4 a I_A proti I₋ s body z LTspice. @param {string} v  @param {number} i  (A)  @param {number} ib  (A)  @returns nic */
+function graf(v, i, ib) {
+  const X = q => 40 + (q + 1e-3) / 2e-3 * 280, Y = q => 105 - q / 1.2e-3 * 92;
+  let o = `<g stroke="var(--ax)"><path d="M40 105H320M180 13V197"/></g>` + T(318, 122, 'I₋ (mA)', 'text-anchor="end"') + [-1, -.5, .5, 1].map(k => T(X(k * 1e-3), 211, String(k).replace('.', ','), 'text-anchor="middle" style="font-size:11px"') + T(36, Y(k * 1e-3) + 4, String(k).replace('.', ','), 'text-anchor="end" style="font-size:11px"')).join('');
+  [['a', '--i3'], ['b', '--i4'], ['z', '--ia']].forEach(([k, c], n) => {
+    let d = '';
+    for (let q = -1e-3; q <= 1.0001e-3; q += 1e-5) d += (d ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(model(v, q, ib)[k]).toFixed(1);
+    o += `<path d="${d}" fill="none" stroke="var(${c})" stroke-width="2"/>`;
+    if (LT && Math.abs(ib - 2e-4) < 1e-9) LT[v].forEach(p => { o += `<circle cx="${X(p[0] * 1e-6)}" cy="${Y(p[n + 1] * 1e-6)}" r="3" fill="var(--bg)" stroke="var(${c})" stroke-width="1.5"/>`; });
+  });
+  $('gr').innerHTML = o + `<path d="M${X(i)} 13V197" stroke="var(--sub)" stroke-dasharray="3 3"/>` + T(44, 14, 'I_C3', 'style="fill:var(--i3)"') + T(78, 14, 'I_C4', 'style="fill:var(--i4)"') + T(112, 14, 'I_A', 'style="fill:var(--ia)"');
+}
+
+let flows = [], off = 0, last = '';
+/** Přepočítá vše podle ovladačů. @returns nic */
+function calc() {
+  const v = $('v').value, i = +$('i').value * 1e-5, ib = +$('b').value * 1e-5, m = model(v, i, ib);
+  if (v !== last) { schema(v); last = v; }
+  $('io').textContent = fI(i); $('bo').textContent = fI(ib);
+  $('t3').innerHTML = ix('I_C3 = ' + fI(m.a)); $('t4').innerHTML = ix('I_C4 = ' + fI(m.b)); $('tx').textContent = 'I₋ ' + (i < 0 ? '←' : '→'); $('ta').innerHTML = ix(m.z > 0 ? 'I_A ↓' : m.z < 0 ? 'I_A ↑' : 'I_A = 0');
+  flows = [['f3', m.a], ['f4', m.b], ['g3', m.a], ['g4', m.b], ['fx', v === 'x' && i < 0 ? 0 : i], ['fa', m.z]].map(([k, q]) => { const e = $(k); e.style.strokeWidth = q ? 3 + Math.min(5, Math.abs(q) * 4e3) : 0; return [e, q]; });
+  const rx = v === 'x' ? (i > 0 ? UT / i : NaN) : UT / (m.a + m.b);
+  $('tb').innerHTML = [['proud do uzlu A: I_A = I_C3 − I_C4', fI(m.z)], ['U(−IN) − U(+IN)', isNaN(m.u) ? 'uteče k napájení' : (m.u * 1e3).toFixed(1).replace('.', ',') + ' mV'], ['odpor vstupu −IN: R_x = U_T/(I_C3 + I_C4)', isNaN(rx) ? '→ ∞' : rx.toFixed(0) + ' Ω'], ['proud, který si bere +IN', v === 'x' ? '≈ I_B = ' + fI(ib) : v === 's' ? 'jen I/β²' : 'jen I/β']].map(r => `<tr><td>${ih(r[0])}</td><td>${ih(r[1])}</td></tr>`).join('');
+  $('st').innerHTML = ih(v === 'x' ? (i > 0 ? 'Dodávat proud ještě umí T3, ale T2 nevede (U_BE = 0), I_C4 = 0 a zdroj I_B se zavírá přes +IN.' : 'Proud do −IN nemá kudy odtéct: T4 je zavřený, uzel uteče k napájení a smyčka se rozpojí. Proto musí být T2 a T4 PNP.')
+    : (Math.abs(i) > ib ? 'Třída AB: I₋ je větší než klidový proud a obvod stále pracuje. Odtud velká rychlost přeběhu.' : 'I_A = I₋: zrcadla přenesou rozdíl proudů T3 a T4 do uzlu A.') + (v === 's' ? ' Protilehlé tranzistory jsou různého typu, proto zbyde ofset U_T·ln(I_SN/I_SP).' : ''));
+  $('st').style.color = v === 'x' ? 'var(--bad)' : 'var(--ok)';
+  graf(v, i, ib);
+}
+/** Posouvá čárkování drah podle velikosti a směru proudu. @returns nic */
+function anim() { off += 1; flows.forEach(([e, q]) => { if (q) e.style.strokeDashoffset = -(off * Math.sign(q) * (0.15 + Math.min(1.6, Math.abs(q) * 1600))) % 12; }); requestAnimationFrame(anim); }
+['v', 'i', 'b'].forEach(k => $(k).addEventListener('input', calc));
+calc(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) anim();
+</script>
+</body>
+</html>

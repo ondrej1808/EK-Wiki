@@ -4,6 +4,8 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Jak text používat:** rámeček ⚡ Rychlá odpověď je to, co napsat do testu (u kreslicích otázek i co nakreslit a popsat). Část 📝 Vysvětlení obsahuje schémata, odvození, příklady a na konci zdroj se stranou.
 
+**Simulace s kuličkami** (jak v zapojení tečou proudy): [zrcadla](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md), [diferenční pár](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F17-ota-a-gm-c.md), [TIA](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [kvadrátor](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md), [nábojová pumpa](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md), [spínaný kapacitor](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md), [SI buňka](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
+
 **Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
 <!-- jen web, PDF blok přeskočí; nechat na jednom řádku --><div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"><strong>🎧 Audio přehled – BJT vs. MOSFET (saturace, Earlyho jev, modulace délky kanálu, slabá/silná inverze · 6:47)</strong><br><audio controls preload="metadata" style="width:100%;margin-top:0.5em;" src="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Váš prohlížeč nepodporuje přehrávání audia. <a href="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Stáhnout audio (.m4a)</a></audio></div>
@@ -149,13 +151,12 @@ U MOSFETu platí tytéž vztahy s $R_D$ místo $R_C$ a $R_S$ místo $R_E$.
 >
 > Informaci nese **proud**, napětí uzlů je jen pomocné: velké změně proudu odpovídá malá změna napětí.
 > - **Motivace:** nízké napájení (pod 1,5 V), rychlost (malé impedance a rozkmit napětí, $i = C\,du/dt$), sčítání pouhým spojením vodičů, slučitelnost s digitální CMOS.
-> - **Zrcadlo:** $I_1\to U_{BE}\to I_2$, $\frac{I_2}{I_1} = \frac{A_2}{A_1}$, kde $A_1$, $A_2$ jsou **plochy emitorů** T1 a T2 (u FETu místo nich poměr $W/L$: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$). Logaritmus a exponenciála se vyruší → lineární i pro velký signál; desetinásobný proud změní $U_{BE}$ jen o 60 mV.
-> - **Zesilovací stupeň:** $U_{BE}\to I_C\to U_2 = U_{CC}-RI_C$, zesílení $A_u = -g_mR$. Exponenciální → lineární jen pro mV, potřebuje velký rozkmit, je pomalejší.
-> - **Nakresli:** zrcadlo T1 (dioda), T2 a vedle něj stupeň se společným emitorem a odporem $R$.
+>
+> | Nakresli | Vztahy |
+> |---|---|
+> | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Proudové zrcadlo a vedle něj napěťový zesilovací stupeň se společným emitorem](magistr/B2M31IASA/img/cm_vs_stupen.svg) | **Zrcadlo:** $I_1\to U_{BE}\to I_2$, $\frac{I_2}{I_1} = \frac{A_2}{A_1}$, kde $A_1$, $A_2$ jsou **plochy emitorů** T1 a T2 (u FETu místo nich poměr $W/L$: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$). Logaritmus a exponenciála se vyruší → lineární i pro velký signál; desetinásobný proud změní $U_{BE}$ jen o 60 mV. **Zesilovací stupeň:** $U_{BE}\to I_C\to U_2 = U_{CC}-RI_C$, zesílení $A_u = -g_mR$. Exponenciální → lineární jen pro mV, potřebuje velký rozkmit, je pomalejší. |
 
 **📝 Vysvětlení**
-
-**Princip:** informaci nese proud; jeho velké změně odpovídá jen malá změna napětí uzlů.
 
 **Motivace:**
 
@@ -165,9 +166,7 @@ U MOSFETu platí tytéž vztahy s $R_D$ místo $R_C$ a $R_S$ místo $R_E$.
 4. **Jednodušší operace:** sčítání proudů je jen spojení vodičů.
 5. **Slučitelnost** s běžnou digitální CMOS (jeden čip).
 
-| Základní bloky | Vlastnosti |
-|---|---|
-| Zapojení: ![Proudové zrcadlo a vedle něj napěťový zesilovací stupeň se společným emitorem](magistr/B2M31IASA/img/cm_vs_stupen.svg) | **Zrcadlo:** $I_1$ vytvoří $U_{BE} = nU_T\ln\left(\frac{I_1}{I_{0E}}+1\right)$, stejné $U_{BE}$ vytvoří $I_2$; $\frac{I_2}{I_1} = \frac{A_2}{A_1}$ ($A$ = plocha emitoru, $I_{0E}\sim A$). Logaritmus a exponenciála se vyruší: přenos je lineární i pro velký signál. Desetinásobný proud změní $U_{BE}$ jen o 60 mV. **Stupeň:** $I_C = I_{0E}\left(e^{U_{BE}/nU_T}-1\right)$, $U_2 = U_{CC}-RI_C$, $A_u = -g_mR$. Lineární jen pro několik mV, potřebuje velký rozkmit a na velkém $R$ se pomalu nabíjí kapacita. |
+**Zrcadlo:** $I_1$ vytvoří $U_{BE} = nU_T\ln\left(\frac{I_1}{I_{0E}}+1\right)$, stejné $U_{BE}$ vytvoří $I_2$ ($I_{0E}\sim A$, ploše emitoru). **Stupeň:** $I_C = I_{0E}\left(e^{U_{BE}/nU_T}-1\right)$, $U_2 = U_{CC}-RI_C$, $A_u = -g_mR$. Lineární jen pro několik mV, potřebuje velký rozkmit a na velkém $R$ se pomalu nabíjí kapacita.
 
 | | Napěťový přenos | Proudový přenos |
 |---|---|---|
@@ -460,19 +459,15 @@ $$
 >
 > **Kvadrátor. Nakresli:** T1 a T2 jako diody v sérii (proud $I_x$), z jejich horního konce báze T3 (proud $I_u$), emitor T3 na bázi T4, kolektor T4 = výstup $I_o$.
 >
-> 1. Smyčka: $U_{BE1}+U_{BE2} = U_{BE3}+U_{BE4}$
-> 2. TL rovnice: $I_1I_2 = I_3I_4$
-> 3. $I_1 = I_2 = I_x$, $I_3 = I_u$, $I_4 = I_o$ → $I_o = \dfrac{I_x^2}{I_u}$
+> | Zapojení | TL rovnice |
+> |---|---|
+> | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Zapojení kvadrátoru: T1 a T2 jako diody, T3 sledovač, T4 výstup](magistr/B2M31IASA/img/tl_kvadrator.svg) | Smyčka: $U_{BE1}+U_{BE2} = U_{BE3}+U_{BE4}$. TL rovnice (stejné plochy): $I_1I_2 = I_3I_4$. Proudy: $I_1 = I_2 = I_x$, $I_3 = I_u$, $I_4 = I_o$. Výsledek: $\boxed{I_o = \dfrac{I_x^2}{I_u}}$ |
 >
 > S různými proudy T1, T2 vznikne násobička $I_o = I_xI_y/I_u$. **Gilbertova buňka** (4 kvadranty): $I_A-I_B = 2xy\,I_y$.
 
 **📝 Vysvětlení**
 
-| Volba A: kvadrátor (nejkratší odpověď) | TL rovnice |
-|---|---|
-| Zapojení: ![Zapojení kvadrátoru: T1 a T2 jako diody, T3 sledovač, T4 výstup](magistr/B2M31IASA/img/tl_kvadrator.svg) | Smyčka T1–T2–T3–T4: $U_{BE1}+U_{BE2} = U_{BE3}+U_{BE4}$. TL rovnice (stejné plochy): $I_1I_2 = I_3I_4$. Proudy: $I_1 = I_2 = I_x$, $I_3 = I_u$, $I_4 = I_o$. Výsledek: $\boxed{I_o = \dfrac{I_x^2}{I_u}}$ |
-
-Příklad: $I_x$ = 200 µA, $I_u$ = 100 µA → 400 µA. S různými proudy T1 a T2 je to násobička a dělička $I_o = I_xI_y/I_u$ (jednokvadrantová, proudy musí být kladné).
+**Volba A: kvadrátor** (zapojení a rovnice výše, nejkratší odpověď). Příklad: $I_x$ = 200 µA, $I_u$ = 100 µA → 400 µA. S různými proudy T1 a T2 je to násobička a dělička $I_o = I_xI_y/I_u$ (jednokvadrantová, proudy musí být kladné).
 
 | Volba B: Gilbertova násobička (4 kvadranty) | TL rovnice |
 |---|---|
@@ -708,6 +703,8 @@ $$
 >
 > **Nakresli** $|A|$ v dB proti $\log f$: do **dominantního pólu** $f_0$ vodorovně $A_0$, dál pokles −20 dB/dek, který protne 0 dB v **tranzitním kmitočtu** $f_T = A_0f_0$. V $f_0$ je skutečný modul o 3 dB níž, fáze −45°.
 >
+> ![Asymptotická charakteristika](magistr/B2M31IASA/img/oz_asymptoty.svg)
+>
 > **V síti:** $f_c\approx\beta f_T$, průsečík $|A|$ s přímkou $1/\beta$. Desetkrát větší zisk = desetkrát menší pásmo.
 
 **📝 Vysvětlení**
@@ -715,8 +712,6 @@ $$
 $$
 \boxed{A(p) = A_0\frac{\omega_0}{p+\omega_0} = \frac{A_0}{1+p/\omega_0} = \frac{A_0}{1+p\tau_0}},\qquad A(jf) = \frac{A_0}{1+jf/f_0}
 $$
-
-![Asymptotická charakteristika](magistr/B2M31IASA/img/oz_asymptoty.svg)
 
 - $A_0$: stejnosměrné zesílení (vodorovná asymptota pro $f<f_0$),
 - $f_0 = \frac{1}{2\pi\tau_0}$: **dominantní pól**, zlom charakteristiky. Skutečný modul je zde o 3 dB níž, fáze −45°,
@@ -789,29 +784,27 @@ CCII+ a sledovač napětí = transimpedanční zesilovač (AD844).
 
 > **⚡ Rychlá odpověď**
 >
-> **Koncepce:** proudová zpětná vazba. Mezi vstupy je sledovač napětí (+IN velká, −IN malá impedance), chybovou veličinou je proud $I_-$ svorkou −IN. Zrcadla ho zkopírují do uzlu s velkou impedancí $Z_T = R_T\parallel C_C$: $U_o = Z_TI_-$.
+> **Koncepce:** proudová zpětná vazba. Mezi vstupy je sledovač napětí (+IN velká, −IN malá impedance), chybovou veličinou je proud $I_-$ svorkou −IN. Zrcadla ho zkopírují do uzlu A s velkou impedancí $R_T\parallel C_C$.
 >
 > **Nakresli:** T1, T2 jako diody se zdroji $I_B$ (spojené emitory = +IN) → báze na báze komplementární sledovač T3, T4 (spojené emitory = −IN) → zrcadla PNP a NPN → uzel A s $R_T\parallel C_C$ → výstupní sledovač.
 >
 > ![](magistr/B2M31IASA/img/cfa_struktura.svg)
 >
-> **Zesílení (neinvertující):** $\dfrac{U_o}{U_{in}} = \dfrac{G}{1+\frac{R_2+GR_x}{Z_T}}\to G = 1+\dfrac{R_2}{R_1}$, $\qquad f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}$
+> **Základní vztah pro zesílení** (kmitočtová závislost daná $R_T$ a $C_C$): $\boxed{\dfrac{U_o}{I_-} = Z_T(j\omega) = \dfrac{R_T}{1+j\omega R_TC_C}}$, $\quad f_0 = \dfrac{1}{2\pi R_TC_C}$
+>
+> Pod $f_0$ je zisk $R_T$, nad ním klesá o 20 dB/dek a $|Z_T|\approx\frac{1}{\omega C_C}$.
 
 **📝 Vysvětlení**
 
-**Koncepce:** zesilovač s **proudovou zpětnou vazbou**: chybovou veličinou je **proud** $I_-$ tekoucí svorkou −IN, z něhož na $Z_T$ v uzlu A vznikne výstupní napětí.
-
 **T1, T2:** zapojené jako diody, posunou napětí +IN o $\pm U_{BE}$ na báze T3 a T4 (T1 s T3 tvoří zrcadlo N, T2 s T4 zrcadlo P). **T3, T4:** od bází **emitorový sledovač** (velká impedance +IN), od emitorů **společná báze** (malá impedance −IN). **Zrcadla PNP a NPN** (PZP a PZN) přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu A s transimpedancí $R_T\parallel C_C$, za ním je výstupní **sledovač**.
 
-$\boxed{U_o = Z_T\,I_-}$, $\quad Z_T = \dfrac{R_T}{1+j\omega R_TC_C}\ [\Omega]$. $I_-$ teče **ven** z −IN; snímek 3 má šipku $I_{IN-}$ dovnitř, pro ni je $U_o = -Z_TI_{IN-}$.
+**Zesílení:** $U_o = Z_TI_-$, $I_-$ teče **ven** z −IN; zisk $Z_T$ je v ohmech. **Napěťové** zesílení z +IN bez zpětné vazby má stejný pól: $A(j\omega) = \dfrac{Z_T}{R_x} = \dfrac{R_T/R_x}{1+j\omega R_TC_C}$. Příklad: $R_T$ = 4 MΩ, $C_C$ = 5 pF → $f_0$ = 8 kHz.
 
-| Neinvertující zapojení | Rovnice |
-|---|---|
-| Zapojení: ![Zpětnovazební obvod s CFOA v neinvertujícím zapojení, odpory R1 a R2](magistr/B2M31IASA/img/cfa_neinv.svg) | Uzel X: $I_x+\dfrac{U_o-U_x}{R_2} = \dfrac{U_x}{R_1}$. Sledovač: $U_x = U_{in}-R_xI_x$. Transimpedance: $I_x = \dfrac{U_o}{Z_T}$. Vyloučením $U_x$ a $I_x$: $\boxed{\dfrac{U_o}{U_{in}} = \dfrac{G}{1+\frac{R_2+GR_x}{Z_T}}}$, $G = 1+\dfrac{R_2}{R_1}$ |
+**Chyby na snímku 3:** T2 a T4 jsou tam jako NPN, správně jsou **PNP** (emitory míří do středu), a $I_{IN-}$ má šipku dovnitř místo ven. Správně je obr. 3.5 v [`Aktivni_prvky_v2.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3) s. [3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3).
 
-Pro $Z_T\to\infty$ je zisk $G$ jako u běžného OZ. **Mezní kmitočet:** $\boxed{f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}}$
+**Se zpětnou vazbou** (neinvertující, $R_2$ z výstupu na −IN, $R_1$ z −IN na zem): $\dfrac{U_o}{U_{in}} = \dfrac{G}{1+\frac{R_2+GR_x}{Z_T}}$, $\;G = 1+\dfrac{R_2}{R_1}$, $\;f_c = \dfrac{1}{2\pi(R_2+GR_x)C_C}$. Odvození a schéma: [kapitola 15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md).
 
-*Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2) s. [2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2), [14–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14). Kapitoly: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
+*Zdroj:* [`TIA_ADS_1.0_present_cz.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2) s. [2–4](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=2), [14–16](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14); že jde o závislost na $R_T$ a $C_C$, řekl Náhlík. Kapitoly s interaktivní simulací: [15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [8](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F08-zkouska-model-transimpedancniho-zesilovace.md).
 
 ## 17. Zpětná vazba s CFOA a s běžným OZ
 
@@ -865,7 +858,7 @@ $$
 >
 > | Kmitočtový model | Časový model |
 > |---|---|
-> | ![Kmitočtový model transimpedančního zesilovače se sledovačem, odporem Rx a transimpedancí](magistr/B2M31IASA/img/cfa_model.svg) | ![Časový model transimpedančního zesilovače jako proudový integrátor](magistr/B2M31IASA/img/cfa_casovy.svg) |
+> | Zapojení: ![Kmitočtový model transimpedančního zesilovače se sledovačem, odporem Rx a transimpedancí](magistr/B2M31IASA/img/cfa_model.svg) | ![Časový model transimpedančního zesilovače jako proudový integrátor](magistr/B2M31IASA/img/cfa_casovy.svg) |
 
 **📝 Vysvětlení**
 
@@ -905,7 +898,7 @@ Odezva je exponenciála bez přeběhu, v modelu $SR\to\infty$. Ve skutečnosti j
 >
 > | Symbol a malosignálový model | Jednoduché obvodové řešení |
 > |---|---|
-> | ![Symbol OTA a jeho malosignálový model se zdrojem proudu, r a C](magistr/B2M31IASA/img/ota_model.svg) | ![Obvod OTA: rozdílový pár M1, M2, zrcadlo M3, M4 a zdroj proudu](magistr/B2M31IASA/img/ota_obvod.svg) |
+> | Zapojení: ![Symbol OTA a jeho malosignálový model se zdrojem proudu, r a C](magistr/B2M31IASA/img/ota_model.svg) | ![Obvod OTA: rozdílový pár M1, M2, zrcadlo M3, M4 a zdroj proudu](magistr/B2M31IASA/img/ota_obvod.svg) |
 
 **📝 Vysvětlení**
 

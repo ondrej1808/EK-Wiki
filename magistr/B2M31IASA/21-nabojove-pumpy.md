@@ -45,6 +45,10 @@ Pro $C_s = 0$ a $U_{clk} = U_{DD}$: $U_o = (N+1)(U_{DD}-U_D)-\dfrac{N I_o}{fC}$,
 
 **Proti Cockcroftovu–Waltonovu násobiči** jsou kondenzátory připojené přímo na hodiny (paralelně). Parazitní kapacity proto tolik nevadí a výstupní odpor roste jen s $N$.
 
+**🟡 Simulace s kuličkami.** Jak porce náboje postupují po stupních při startu z nuly. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=dickson" class="applet-frame" title="Kuličky: Dicksonova pumpa" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
+
 ## Problém prahového napětí a čtyřfázová pumpa
 
 V integrované verzi jsou místo diod MOS tranzistory v diodovém zapojení:

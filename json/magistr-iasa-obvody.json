@@ -1935,14 +1935,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Sledovač mezi vstupy, chybový **proud** $I_-$ se zrcadly kopíruje do uzlu s $R_T\\parallel C_C$: $U_o = Z_TI_-$.",
+     "text": "Sledovač mezi vstupy, chybový **proud** $I_-$ se zrcadly kopíruje do uzlu s $R_T\\parallel C_C$. **Základní vztah pro zesílení** (kmitočtová závislost): $$\\frac{U_o}{I_-} = Z_T(j\\omega) = \\frac{R_T}{1+j\\omega R_TC_C},\\quad f_0 = \\frac{1}{2\\pi R_TC_C}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_struktura.svg"
      }
     },
     {
      "title": "",
-     "text": "$$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}},\\quad G = 1+\\frac{R_2}{R_1},\\quad f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$$",
+     "text": "Se zpětnou vazbou: $$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}},\\quad G = 1+\\frac{R_2}{R_1},\\quad f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
      }

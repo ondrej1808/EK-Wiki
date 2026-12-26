@@ -985,15 +985,15 @@
      "id": "q16-zesileni",
      "typ": "vzorec",
      "zkouska": "16",
-     "obrazek": "magistr/B2M31IASA/img/cfa_neinv.svg",
-     "otazka": "Napiš zesílení neinvertujícího zapojení s transimpedančním zesilovačem a jeho limitu pro velké $Z_T$.",
-     "jadro": "$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}} \\to G = 1+\\frac{R_2}{R_1}$.",
+     "obrazek": "magistr/B2M31IASA/img/cfa_struktura.svg",
+     "otazka": "Napiš základní vztah pro zesílení transimpedančního zesilovače: kmitočtovou závislost na $R_T$ a $C_C$.",
+     "jadro": "$\\frac{U_o}{I_-} = Z_T(j\\omega) = \\frac{R_T}{1+j\\omega R_TC_C}$, pól $f_0 = \\frac{1}{2\\pi R_TC_C}$.",
      "body": [
-      "$R_2$ je z výstupu na −IN, $R_1$ z −IN na zem",
-      "$R_x$: vnitřní odpor svorky −IN",
-      "mezní kmitočet $f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$"
+      "pod $f_0$ je zisk $R_T$ (v ohmech), nad ním klesá o 20 dB/dek",
+      "napěťové zesílení bez zpětné vazby: $A = Z_T/R_x$",
+      "se zpětnou vazbou: $G = 1+\\frac{R_2}{R_1}$, $f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$"
      ],
-     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 14–16"
+     "zdroj": "TIA_ADS_1.0_present_cz.pdf, s. 3–4, 14–16; Aktivni_prvky_v2.pdf, s. 4"
     },
     {
      "id": "q17-rozdil",

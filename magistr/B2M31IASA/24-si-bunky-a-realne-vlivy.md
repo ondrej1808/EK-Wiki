@@ -23,6 +23,10 @@ $$
 
 Nesouběh se neuplatní (jeden tranzistor). Dvě buňky za sebou dají zpoždění $z^{-1}$, se zpětnou vazbou vznikne integrátor $i_o(n) = i_o(n-1)+\alpha\,i_1(n-1)$, kde α je poměr W/L výstupního zrcadla; derivátor má $-\alpha(1-z^{-1})$.
 
+**🟡 Simulace s kuličkami.** Vzorkování proudu ve φ1 a jeho podržení ve φ2. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=si" class="applet-frame" title="Kuličky: SI buňka" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
+
 ## Chyby SI buňky (s. 3–4)
 
 | Chyba | Příčina | Náprava |

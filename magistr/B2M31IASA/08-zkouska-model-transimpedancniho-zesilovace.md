@@ -16,7 +16,13 @@
 | **Rt ‖ Ct** | transimpedance v uzlu Z – $R_T$ (jednotky MΩ) a $C_T$ (jednotky pF) |
 | **E2** | výstupní napěťový sledovač Z → OUT |
 
-Přenos: $V_Z = I_X \cdot Z_T$, kde $Z_T = R_T \parallel \frac{1}{j\omega C_T}$ → „transimpedanční“ zesilovač.
+**Základní vztah pro zesílení** (otázka 16; Náhlík chce kmitočtovou závislost na $R_T$ a $C_T$):
+
+$$
+\boxed{\frac{V_{OUT}}{I_X} = Z_T(j\omega) = R_T\parallel\frac{1}{j\omega C_T} = \frac{R_T}{1+j\omega R_TC_T}},\qquad f_0 = \frac{1}{2\pi R_TC_T}
+$$
+
+Pro $R_T$ = 4 MΩ a $C_T$ = 5 pF je $f_0$ = 8 kHz (v LTspice také 8,0 kHz).
 
 ## Frekvenční vztah (neinvertující zapojení)
 
@@ -31,6 +37,14 @@ $$
 - Šířku pásma určuje hlavně **R2**, ne zesílení G → u CFA lze měnit zisk pomocí R1 bez ztráty šířky pásma.
 - Pro $R_x \to 0$: $f_c = \frac{1}{2\pi R_2 C_T}$.
 - Při malém R2 začne převažovat člen $G\,R_x$ a šířka pásma klesá.
+
+## Interaktivně: šířka pásma
+
+Tlačítka nastaví případy odsimulované v LTspice, posuvníky libovolné hodnoty. Červeně je pro srovnání běžný OZ.
+
+<iframe src="magistr/B2M31IASA/applety/tia-sirka-pasma.html" class="applet-frame" title="TIA – šířka pásma a skok" loading="lazy" style="width:100%;height:600px;border:0;border-radius:8px"></iframe>
+
+Vnitřní struktura s proudy a simulace jednotlivých částí: [kapitola 15](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md).
 
 ## Ověření simulací (LTspice, $R_T$ = 4 MΩ, $C_T$ = 5 pF, G = 10)
 

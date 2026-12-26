@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIA – šířka pásma a skok</title>
+<style>
+  :root { --bg:#fff; --txt:#2c2c2a; --sub:#5f5e5a; --ax:#B4B2A9; --t:#185FA5; --v:#A32D2D; --box:#F1EFE8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1e1e1c; --txt:#D3D1C7; --sub:#b4b2a9; --ax:#5F5E5A; --t:#85B7EB; --v:#F09595; --box:#2C2C2A; } }
+  body { margin:0 auto; max-width:720px; padding:10px 14px; background:var(--bg); color:var(--txt); font-family:system-ui,sans-serif; }
+  .ctl { display:grid; grid-template-columns:auto minmax(0,1fr) 72px; gap:6px 12px; align-items:center; font-size:14px; }
+  .pr { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; font-size:13px; align-items:center; }
+  button { font:inherit; padding:4px 9px; border:1px solid var(--ax); border-radius:6px; background:var(--box); color:var(--txt); cursor:pointer; } button.on { border-color:var(--t); color:var(--t); font-weight:600; }
+  .pl { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:12px; }
+  svg { width:100%; height:auto; display:block; } svg text { font:12px system-ui,sans-serif; fill:var(--txt); }
+  #r { font-size:14px; margin-top:6px; line-height:1.55; } b.t { color:var(--t); } b.v { color:var(--v); }
+</style>
+</head>
+<body>
+<div class="ctl">
+  <label for="r2">R₂ (zpětná vazba)</label><input type="range" id="r2" min="0" max="100"><span id="r2o"></span>
+  <label for="g">zisk G = 1 + R₂/R₁</label><input type="range" id="g" min="0" max="100"><span id="go"></span>
+  <label for="rx">R<sub>x</sub> (vstup −IN)</label><input type="range" id="rx" min="0" max="200"><span id="rxo"></span>
+  <label for="c">C<sub>T</sub></label><input type="range" id="c" min="10" max="200"><span id="co"></span>
+</div>
+<div class="pr" id="pr"><span>Odsimulováno v LTspice:</span></div>
+<div class="pl"><svg id="a" viewBox="0 0 370 230" role="img" aria-label="Zisk v závislosti na kmitočtu"></svg><svg id="s" viewBox="0 0 300 230" role="img" aria-label="Odezva na skok"></svg></div>
+<div id="r"></div>
+<script>
+/* TIA: U_o/U_in = G / (1 + (R2 + G·Rx)/Z_T), Z_T = R_T ‖ C_T, R_T = 4 MΩ → jeden pól, fc ≈ 1/(2π(R2 + G·Rx)C_T).
+   Běžný OZ (VFA) pro srovnání: f_T = 100 MHz, fc = f_T/G.
+   Předvolby: LTspice; „model“ = E1, Rx, F, R_T‖C_T, E2 (tabule), „tranzistory“ = obvod T1–T4 podle přednášky (R_x = 54,7 Ω). */
+const RT = 4e6, FT = 1e8, $ = k => document.getElementById(k);
+const PR = [['model', 45e3, 10, 0, .715], ['model', 45e3, 10, 50, .708], ['model', 450, 10, 0, 70.7], ['model', 450, 10, 50, 33.5], ['tranzistory', 1000, 2, 54.7, 28.6], ['tranzistory', 1000, 10, 54.7, 20.5], ['tranzistory', 1000, 50, 54.7, 8.5], ['tranzistory', 4500, 10, 54.7, 6.3]];
+let P = { r2: 1000, g: 10, rx: 54.7, c: 5 }, sel = 5;
+
+/** Logaritmická stupnice posuvníku. @param {number} t  0–100  @param {number} a  minimum  @param {number} b  maximum  @returns {number} */
+const lg = (t, a, b) => a * Math.pow(b / a, t / 100);
+/** Inverze k lg. @param {number} v  hodnota  @param {number} a  @param {number} b  @returns {number} 0–100 */
+const il = (v, a, b) => 100 * Math.log(v / a) / Math.log(b / a);
+/** Číslo na 3 platné číslice s desetinnou čárkou. @param {number} x  @returns {string} */
+const f3 = x => String(+x.toPrecision(3)).replace('.', ',');
+/** Kmitočet s jednotkou. @param {number} f  (Hz)  @returns {string} */
+const fF = f => f >= 1e6 ? f3(f / 1e6) + ' MHz' : f3(f / 1e3) + ' kHz';
+/** Text ve SVG. @param {number} x  @param {number} y  @param {string} t  @param {string} [s]  atributy  @returns {string} */
+const T = (x, y, t, s = '') => `<text x="${x}" y="${y}" ${s}>${t}</text>`;
+
+/** Překreslí grafy a výpočet. @returns nic */
+function draw() {
+  const re = P.r2 + P.g * P.rx, ft = (1 / re + 1 / RT) / (2 * Math.PI * P.c * 1e-12), g0 = P.g / (1 + re / RT), fv = FT / P.g, L = sel >= 0 ? PR[sel] : null;
+  $('r2o').textContent = P.r2 >= 1e3 ? f3(P.r2 / 1e3) + ' kΩ' : f3(P.r2) + ' Ω'; $('go').textContent = f3(P.g); $('rxo').textContent = f3(P.rx) + ' Ω'; $('co').textContent = f3(P.c) + ' pF';
+  const X = f => 34 + Math.log10(f / 1e4) / 5 * 326, Y = d => 200 - (d + 10) / 60 * 185;
+  let o = '';
+  for (let k = 4; k <= 9; k++) o += `<path d="M${X(10 ** k)} 15V200" stroke="var(--ax)" stroke-width=".5"/>` + T(X(10 ** k), 214, ['10k', '100k', '1M', '10M', '100M', '1G'][k - 4], 'text-anchor="middle"');
+  for (let d = 0; d <= 40; d += 20) o += `<path d="M34 ${Y(d)}H360" stroke="var(--ax)" stroke-width=".5"/>` + T(30, Y(d) + 4, d, 'text-anchor="end"');
+  [[g0, ft, '--t'], [P.g, fv, '--v']].forEach(([g, fc, c]) => {
+    let d = ''; for (let k = 4; k <= 9.001; k += .04) { const f = 10 ** k, y = 20 * Math.log10(g / Math.hypot(1, f / fc)); if (y < -10) break; d += (d ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(y).toFixed(1); }
+    o += `<path d="${d}" fill="none" stroke="var(${c})" stroke-width="2"/><circle cx="${X(fc)}" cy="${Y(20 * Math.log10(g) - 3)}" r="4" fill="var(${c})"/>`;
+  });
+  if (L) { const x = X(L[4] * 1e6), y = Y(20 * Math.log10(L[2]) - 3); o += `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="var(--txt)" stroke-width="1.5"/>`; }
+  $('a').innerHTML = o + T(38, 12, '|A| (dB)') + T(360, 228, 'f (Hz)', 'text-anchor="end"') + T(120, 12, '● fc' + (L ? '   ○ fc z LTspice' : ''));
+  const tm = 5 * Math.max(1 / ft, 1 / fv) / (2 * Math.PI), XT = t => 30 + t / tm * 262; o = `<path d="M30 15V200H295" fill="none" stroke="var(--ax)"/><path d="M30 35H295" stroke="var(--ax)" stroke-dasharray="3 3"/>` + T(26, 39, 'G', 'text-anchor="end"') + T(26, 204, '0', 'text-anchor="end"');
+  [[ft, '--t'], [fv, '--v']].forEach(([fc, c]) => { let d = ''; for (let k = 0; k <= 300; k++) { const t = tm * k / 300; d += (d ? 'L' : 'M') + XT(t).toFixed(1) + ' ' + (200 - 165 * (1 - Math.exp(-2 * Math.PI * fc * t))).toFixed(1); } o += `<path d="${d}" fill="none" stroke="var(${c})" stroke-width="2"/>`; });
+  $('s').innerHTML = o + T(34, 12, 'odezva na malý skok') + T(295, 214, tm > 1e-6 ? f3(tm * 1e6) + ' µs' : f3(tm * 1e9) + ' ns', 'text-anchor="end"');
+  $('r').innerHTML = (`<b class="t">TIA: f_c = 1 / (2π·(R₂ + G·R_x)·C_T) = ${fF(ft)}</b> &nbsp;(R₂ = ${f3(P.r2)} Ω, G·R_x = ${f3(P.g * P.rx)} Ω)${L ? ', LTspice: ' + fF(L[4] * 1e6) : ''}<br><b class="v">Běžný OZ s f_T = 100 MHz: f_c = f_T/G = ${fF(fv)}</b><br>`
+    + (P.g * P.rx < P.r2 / 5 ? 'G·R_x ≪ R₂: pásmo TIA na zisku skoro nezávisí, určuje ho R₂.' : P.g * P.rx > 2 * P.r2 ? 'G·R_x ≫ R₂: TIA se už chová jako běžný OZ, G·f_c ≈ konst.' : 'G·R_x je srovnatelné s R₂: pásmo TIA začíná se ziskem klesat.')).replace(/_(\w)/g, '<sub>$1</sub>');
+  document.querySelectorAll('button').forEach((e, k) => e.classList.toggle('on', k === sel));
+}
+/** Nastaví posuvníky podle P. @returns nic */
+function sync() { $('r2').value = il(P.r2, 200, 50e3); $('g').value = il(P.g, 1, 100); $('rx').value = P.rx; $('c').value = P.c * 10; }
+PR.forEach((p, k) => { const e = document.createElement('button'); e.textContent = `${p[0]}: R₂ ${p[1] >= 1e3 ? f3(p[1] / 1e3) + 'k' : p[1]}, G ${p[2]}${p[0] === 'model' ? ', Rₓ ' + p[3] : ''}`; e.onclick = () => { sel = k; P = { r2: p[1], g: p[2], rx: p[3], c: 5 }; sync(); draw(); }; $('pr').append(e); });
+[['r2', t => lg(t, 200, 50e3)], ['g', t => lg(t, 1, 100)], ['rx', t => +t], ['c', t => t / 10]].forEach(([k, f]) => $(k).addEventListener('input', e => { P[k] = f(+e.target.value); sel = -1; draw(); }));
+sync(); draw();
+</script>
+</body>
+</html>

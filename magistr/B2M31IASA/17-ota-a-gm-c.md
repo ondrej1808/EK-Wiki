@@ -69,6 +69,10 @@ $$
 
 Odchylka od přímky je pod 1 % jen pro $|U_{in}|<0{,}35U_T$ (asi 9 mV); zdroj doporučuje $\pm0{,}2U_T$, tj. asi 5 mV (odchylka 0,3 %). Pro $I_0 = 100$ µA je $g_m = 1{,}93$ mS.
 
+**🟡 Simulace s kuličkami.** Jak vstupní napětí přelévá proud I₀ mezi oběma větvemi a kde se křivka ohne do tanh. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=difpar" class="applet-frame" title="Kuličky: diferenční pár" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
+
 ### MOS (kvadratický model)
 
 Značení zdroje: $K = \frac{\mu C_{ox}}{2(1+\delta)}\frac WL$, $I_D = K(U_{GS}-U_T)^2$.

@@ -28,6 +28,10 @@ $$
 
 Podmínky: φ₁ a φ₂ se **nesmějí překrývat** (jinak zkrat a ztráta náboje), $f_s\gg f_{signálu}$, ustálení $R_{on}C\ll T/2$ (aspoň 5–10 časových konstant).
 
+**🟡 Simulace s kuličkami.** Porce náboje přes C₁ proti skutečnému odporu 200 kΩ. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=sc" class="applet-frame" title="Kuličky: spínaný kapacitor" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
+
 ## Integrátor citlivý na parazitní kapacity
 
 ![Základní SC integrátor](magistr/B2M31IASA/img/sc_int_citlivy.svg)

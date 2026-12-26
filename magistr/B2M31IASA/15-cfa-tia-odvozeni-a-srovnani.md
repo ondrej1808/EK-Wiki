@@ -20,6 +20,11 @@
 | $R_T \parallel C_C$ | transimpedance: převede rozdílový proud na napětí |
 | výstupní sledovač | oddělí uzel A od zátěže |
 
+> [!warning] Chyby na snímku 3 (`TIA_ADS_1.0_present_cz.pdf`)
+> - **T2 a T4 jsou nakreslené jako NPN, správně jsou PNP.** T2 jako NPN by měl bázi spojenou s emitorem, tedy $U_{BE} = 0$, a nevedl by. T4 by měl na −IN kolektor a nebyl by sledovačem.
+> - **Proud $I_{IN-}$ má šipku dovnitř**, vztah $U_o = Z_TI_-$ ale platí pro proud ven z −IN.
+> - Správně je to v `Aktivni_prvky_v2.pdf` (s. 3, obr. 3.5). Snímek 4 sám mluví o T1, T3 jako o zrcadle N a o T2, T4 jako o zrcadle P. Pomůcka: všechny čtyři emitory míří do středu, na +IN a −IN.
+
 Princip: v klidu $I_{C3} = I_{C4}$ a do uzlu A neteče nic. Když z −IN vytéká proud $I_-$, je $I_{C3}-I_{C4} = I_-$, zrcadla tento rozdíl přivedou do uzlu A a výstup roste:
 
 $$
@@ -27,6 +32,49 @@ $$
 $$
 
 Typické hodnoty: $R_T$ = 0,1–5 MΩ, $C_T$ jednotky pF, $R_x$ = 10–50 Ω, $S$ = 1000–2000 V/µs.
+
+### Interaktivně: proudy ve struktuře
+
+Přepněte zapojení vstupu a měňte $I_-$. Kroužky v grafu jsou body z LTspice.
+
+<iframe src="magistr/B2M31IASA/applety/tia-struktura.html" class="applet-frame" title="TIA – vnitřní struktura a proudy" loading="lazy" style="width:100%;height:790px;border:0;border-radius:8px"></iframe>
+
+**🟡 Simulace s kuličkami.** Celý zesilovač v uzavřené smyčce: odkud teče I₋ a kdo nabíjí C_C. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=tia" class="applet-frame" title="Kuličky: TIA se zpětnou vazbou" loading="lazy" style="width:100%;height:800px;border:0;border-radius:8px"></iframe>
+
+### Odsimulováno: jednotlivé části
+
+LTspice, tranzistory NPN (β = 150) a PNP (β = 60), $I_B$ = 200 µA, ±15 V, $R_T$ = 4 MΩ, $C_T$ = 5 pF, ideální zrcadla a výstupní sledovač.
+
+| Část | Simulace | Vzorec |
+|---|---|---|
+| vstup T1–T4: odpor $R_x$ | 55 Ω | $U_T/(I_{C3}+I_{C4})$ = 55 Ω |
+| vstup: $U(-IN)-U(+IN)$ v klidu | −1,4 mV | 0 |
+| přenos proudu $I_A/I_-$ při ±1 mA | 0,987 až 0,995 | 1 (zmenší ho β) |
+| transimpedance $Z_T$ | 3,93 MΩ, pól 8,0 kHz | 4 MΩ, 8,0 kHz |
+| smyčka $R_2$ = 1 kΩ, $G$ = 2 | 28,6 MHz | 28,7 MHz |
+| smyčka $R_2$ = 1 kΩ, $G$ = 50 | 8,5 MHz | 8,5 MHz |
+| skok výstupu o 4 V ($R_2$ = 1 kΩ, $G$ = 2) | 700 V/µs, $I_-$ až 4,4 mA | kdyby proud omezil $I_B$: $I_B/C_T$ = 40 V/µs |
+
+Poslední řádek ukazuje třídu AB: špička $I_-$ je mnohem větší než klidový proud, proto je TIA rychlý.
+
+### Odsimulováno: tři zapojení vstupu
+
+| | T1, T2 jako **diody** (přednáška) | T1, T2 jako **sledovače** | snímek 3 doslova (samé NPN) |
+|---|---|---|---|
+| kam jde +IN | na emitory T1, T2 | na báze T1 (PNP) a T2 (NPN) | na emitor T1 a kolektor T2 |
+| ofset v klidu | −1,4 mV | 20,5 mV | 330 mV |
+| proud +IN pro $I_-$ = ±1 mA | −5 až +13 µA | 1,3 až 1,5 µA | asi 200 µA |
+| zisk a $f_c$ ($R_2$ = 900 Ω, $G$ = 10) | 9,99; 21,9 MHz | 9,99; 20,3 MHz | nefunguje |
+| výstup pro sinus ±2 V | −2,01 až 1,99 V | −1,79 až 2,21 V | 2,3 až 3,3 V, zkreslený |
+
+- **Diody:** T1 a T3 jsou oba NPN, T2 a T4 oba PNP, proto se $U_{BE}$ odečtou a ofset je malý. Vstup ale zatěžují proudy bází T3 a T4.
+- **Sledovače:** vstup je lépe oddělený (proud se dělí ještě jednou β), ale odečítá se $U_{BE}$ NPN a PNP, takže zbude ofset $U_T\ln(I_{SN}/I_{SP})$. Je to také funkční TIA, jen **není to zapojení z přednášky**.
+- **Samé NPN:** T2 je zavřený, T4 také. Obvod umí proud z −IN jen dodávat, odebírat ne.
+
+> [!note] Mimo podklady
+> Varianta se sledovači a čísla v obou tabulkách nejsou z přednášky, jsou z vlastní simulace se zjednodušenými modely tranzistorů.
 
 ## Základní model
 

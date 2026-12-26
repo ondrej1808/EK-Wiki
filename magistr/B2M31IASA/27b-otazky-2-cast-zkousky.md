@@ -4,6 +4,8 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Jak text používat:** rámeček ⚡ Rychlá odpověď je to, co napsat do testu (u kreslicích otázek i co nakreslit a popsat). Část 📝 Vysvětlení obsahuje schémata, odvození, příklady a na konci zdroj se stranou.
 
+**Simulace s kuličkami** (jak v zapojení tečou proudy): [zrcadla](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F13-proudova-zrcadla.md), [diferenční pár](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F17-ota-a-gm-c.md), [TIA](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F15-cfa-tia-odvozeni-a-srovnani.md), [kvadrátor](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F14-translinearni-princip.md), [nábojová pumpa](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F21-nabojove-pumpy.md), [spínaný kapacitor](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F23-sc-obvody.md), [SI buňka](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
+
 **Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
 ## 21. Mikropříkonové obvody, silná a slabá inverze
@@ -395,35 +397,27 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$. **Výhoda proti vzorkovanému z
 
 > **⚡ Rychlá odpověď**
 >
-> **Zdroje chyb** (buňka M1, $C_{gs}$, spínače φ₁, φ₂):
-> - konečný poměr vodivostí $\varepsilon\approx-g_{out}/g_{in}$,
-> - neúplné ustálení $\varepsilon = e^{-t/\tau}$, $\tau = C_{gs}/g_m$,
-> - injekce náboje a průnik hodin při vypnutí spínače: $\Delta u_{GS} = q/C_{gs}$, chyba $g_m\Delta u_{GS}$,
-> - časování hodin, šum a svod.
+> | Buňka: M1, $C_{gs}$, spínače φ₁, φ₂ | Zdroje chyb |
+> |---|---|
+> | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Základní paměťová buňka SI a její časový diagram](magistr/B2M31IASA/img/si_bunka_cas.svg) | **1.** konečný poměr vodivostí $\varepsilon\approx-g_{out}/g_{in}$; **2.** neúplné ustálení $\varepsilon = e^{-t/\tau}$, $\tau = C_{gs}/g_m$; **3.** injekce náboje a průnik hodin při vypnutí spínače: $\Delta u_{GS} = q/C_{gs}$, chyba $g_m\Delta u_{GS}$; **4.** časování hodin, šum a svod. |
 >
 > **Kompenzace:** kaskody a zesilovač GGA ve smyčce (vodivosti); dummy spínač a větší kapacita (injekce); chybová zpětná vazba; vícenásobné vzorkování S²I, S³I; diferenční zapojení; nepřekrývající se hodiny.
 
 **📝 Vysvětlení**
 
-Schéma buňky: [otázka 29](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md). Chyby vznikají takto:
-
 | Chyba | Kde v buňce | Vztah nebo projev |
 |---|---|---|
 | **konečný poměr vodivostí** | vstup má jen $g_m$ (ne ∞), výstup $g_{ds}$, $C_{dg}$ a vodivost zdroje $J$ (ne 0) | $\varepsilon\approx-\dfrac{g_{out}}{g_{in}}$, změna napětí drainu mezi fázemi mění proud |
 | **neúplné ustálení** | nabíjení $C_{gs}$ přes $1/g_m$ | $\varepsilon = e^{-t/\tau}$, $\tau = C_{gs}/g_m$; pro 0,1 % je třeba 6,9 τ |
-| **injekce náboje a průnik hodin** | vypnutí hradlového spínače vnutí náboj do $C_{gs}$ | skok $\Delta u_{GS} = q/C_{gs}$, chyba proudu $g_m\Delta u_{GS}$, závislá na signálu |
-| **časování** | překryv nebo mezera mezi φ₁ a φ₂ | ztráta náboje, proudové špičky; hradlový spínač se musí vypnout dřív než vstupní |
+| **injekce náboje a průnik hodin** | vypnutí hradlového spínače vnutí náboj do $C_{gs}$ | $\Delta u_{GS} = q/C_{gs}$, chyba $g_m\Delta u_{GS}$ závislá na signálu |
+| **časování** | překryv nebo mezera mezi φ₁ a φ₂ | ztráta náboje, proudové špičky; hradlový spínač vypnout první |
 | **šum a svod** | tepelný šum M1 a $J$ se navzorkuje na $C_{gs}$; svod spínače | omezená dynamika a doba paměti |
 
 | Injekce náboje při vypnutí spínače | Principiální způsoby kompenzace |
 |---|---|
 | Zapojení: ![Náboj kanálu se při vypnutí spínače rozdělí na obě strany a část zůstane na C](magistr/B2M31IASA/img/injekce_naboje.svg) | **1. Vodivosti:** kaskoda a regulovaná kaskoda (zmenší $g_{out}$), zesilovač se společným hradlem **GGA** ve smyčce (zmenší $r_{in}$, drží stálé napětí drainu). **2. Spínač:** malý, poloviční **dummy** spínač s opačnými hodinami, větší paměťová kapacita, spínání při stálém napětí (chyba je pak konstantní). **3. Chybová zpětná vazba** (error feedback): chyba se změří a odečte; přesné, ale pomalé (asi 50 µs). |
 
-4. **Vícenásobné vzorkování** S²I, S³I: hrubá paměť a jemná paměť, která uloží chybu hrubé. Dvojitá buňka: dvě komplementární buňky za sebou mají chyby opačné polarity.
-5. **Diferenční zapojení:** souhlasné chyby (injekce, napájení) se odečtou.
-6. **Časování:** nepřekrývající se hodiny se zpožděnou hranou.
-
-**Kompromis:** větší $C_{gs}$ zmenší injekci i šum, ale zpomalí ustálení. Dosažené chyby pokročilých buněk jsou asi 50–200 ppm.
+**4. Vícenásobné vzorkování** S²I, S³I: jemná paměť uloží chybu hrubé. **5. Diferenční zapojení:** souhlasné chyby se odečtou. **6. Časování:** nepřekrývající se hodiny. **Kompromis:** větší $C_{gs}$ zmenší injekci i šum, ale zpomalí ustálení. Pokročilé buňky: chyba asi 50–200 ppm.
 
 *Zdroj:* [`IAS-SIcells.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3) s. [3–11](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3), [15](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15). Kapitola: [24](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F24-si-bunky-a-realne-vlivy.md).
 
@@ -601,8 +595,12 @@ $M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$)
 >
 > - **D/A:** váhové odpory, R–2R, W–2W, rezistorový řetězec, přerozdělení náboje, spínané proudové zdroje.
 > - **A/D:** flash (nejrychlejší, $2^n-1$ komparátorů), pipeline, SAR, algoritmický, dvojí integrace (pomalý, přesný).
-> - **SAR. Nakresli:** vzorkovač → komparátor → logika SAR → DAC → zpět na komparátor. Zkouší bity od MSB, hotovo za $n$ taktů.
-> - **Řešení:** rozhoduje DAC: R–2R (malá plocha, statický odběr), W–2W (jen tranzistory), **kapacitní** (téměř nulový statický příkon, sám vzorkuje; cena je plocha).
+>
+> | Nakresli: SAR | Činnost |
+> |---|---|
+> | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Blokové schéma převodníku s postupnou aproximací: vzorkovač, komparátor, logika, DAC](magistr/B2M31IASA/img/adc_sar.svg) | Vzorkovač drží $U_{in}$. Logika zkouší bity od MSB: nastaví bit na 1, DAC vytvoří $U_{DAC}$, komparátor porovná. Je-li $U_{in}<U_{DAC}$, bit se vrátí na 0. Hotovo za $n$ taktů. |
+>
+> **Řešení:** rozhoduje DAC: R–2R (malá plocha, statický odběr), W–2W (jen tranzistory), **kapacitní** (téměř nulový statický příkon, sám vzorkuje; cena je plocha).
 
 **📝 Vysvětlení**
 
@@ -617,10 +615,6 @@ $M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$)
 | **SAR** (postupná aproximace) | komparátor, DAC, logika | 8–18 | střední, $n$ taktů |
 | **algoritmický (cyklický)** | jeden stupeň ×2 použitý $n$krát | 8–12 | střední až malá |
 | **s dvojí integrací** | integrátor, komparátor, čítač | 12–20 | malá |
-
-| Vybraný převodník: SAR | Činnost |
-|---|---|
-| Zapojení: ![Blokové schéma převodníku s postupnou aproximací: vzorkovač, komparátor, logika, DAC](magistr/B2M31IASA/img/adc_sar.svg) | Vzorkovač drží $U_{in}$. Logika zkouší bity od MSB: nastaví bit na 1, DAC vytvoří $U_{DAC}$, komparátor porovná. Je-li $U_{in}<U_{DAC}$, bit se vrátí na 0. Po $n$ krocích je výsledek hotov. |
 
 **Možnosti obvodového řešení** (rozhoduje hlavně DAC): **R–2R:** malá plocha, dvě hodnoty odporů; statický odběr, spínače v sérii s 2R. **W–2W:** jen tranzistory, trimování, jednoduchost; větší spotřeba, komparátor musí být přesný v celém rozsahu. **Kapacitní:** téměř nulový statický příkon, sám vzorkuje (netřeba S/H), kompenzace offsetu komparátoru; plocha, potřeba plovoucích kapacit.
 

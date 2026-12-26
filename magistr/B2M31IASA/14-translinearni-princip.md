@@ -49,6 +49,10 @@ $$
 
 **Příklad:** $I_x = 200$ µA, $I_u = 100$ µA → $I_o = 400$ µA. Když do T1 a T2 tečou různé proudy, je to jednokvadrantová **násobička/dělička** $I_o = I_xI_y/I_u$. Prohozením vstupu a výstupu vznikne **odmocnina** $I_o = \sqrt{I_xI_y}$.
 
+**🟡 Simulace s kuličkami.** Jak smyčka přechodů B–E umocní proud na druhou. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=kvadrator" class="applet-frame" title="Kuličky: translineární kvadrátor" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
+
 ## Dvoukvadrantová násobička: buňka A
 
 ![Buňka typu A](magistr/B2M31IASA/img/tl_typ_a.svg)

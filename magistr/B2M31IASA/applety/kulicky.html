@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuličky: jak tečou proudy</title>
+<style>
+  :root { --bg:#fff; --txt:#2c2c2a; --sub:#5f5e5a; --ax:#B4B2A9; --box:#F1EFE8; --hi:#0F8A4A; --lo:#C23B3B; --mid:#8a8a84; --ball:#E08A00; --c0:#185FA5; --c1:#A32D2D; --c2:#0F6E56; --c3:#854F0B; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1e1e1c; --txt:#D3D1C7; --sub:#b4b2a9; --ax:#5F5E5A; --box:#2C2C2A; --hi:#4CD787; --lo:#F07070; --mid:#8d8d87; --ball:#FFD24A; --c0:#85B7EB; --c1:#F09595; --c2:#5DCAA5; --c3:#EF9F27; } }
+  body { margin:0 auto; max-width:760px; padding:8px 12px; background:var(--bg); color:var(--txt); font-family:system-ui,sans-serif; }
+  h1 { font-size:15px; margin:2px 0 4px; } canvas { width:100%; height:auto; display:block; }
+  .ctl { display:flex; gap:10px; align-items:center; font-size:13px; margin:4px 0; } .ctl input { min-width:0; } #t { flex:1; } #r { width:90px; }
+  button { font:inherit; min-width:64px; padding:4px 8px; border:1px solid var(--ax); border-radius:6px; background:var(--box); color:var(--txt); cursor:pointer; }
+  #to { width:62px; text-align:right; font-variant-numeric:tabular-nums; } #st { font-size:13.5px; line-height:1.45; margin:6px 0 2px; } #lg { font-size:12px; color:var(--sub); margin:0; }
+</style>
+</head>
+<body>
+<h1 id="nz"></h1>
+<canvas id="cv"></canvas>
+<div class="ctl"><button id="pl">Pauza</button><input type="range" id="t" min="0" max="1000" value="0" aria-label="čas"><span id="to"></span><label for="r">rychlost</label><input type="range" id="r" min="-20" max="10" value="0"></div>
+<canvas id="gr"></canvas>
+<p id="st"></p>
+<p id="lg">Data z LTspice. Rychlost kuliček = proud (konvenční směr), barva vodiče = napětí: <span style="color:var(--lo)">záporné</span>, <span style="color:var(--mid)">0 V</span>, <span style="color:var(--hi)">kladné</span>. Klepnutím do grafu skočíte v čase.</p>
+<script>
+/* Přehrává data z ../sim_tia/kulicky.py: posun kuliček každého úseku je náboj z LTspice, takže čas lze posouvat i ručně. ?o=<id> vybere obvod. */
+const $ = k => document.getElementById(k), cv = $('cv'), c = cv.getContext('2d'), gr = $('gr'), g = gr.getContext('2d'), KROK = 16;
+let J, uz, um, pos = 0, bezi = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0, B = {};
+
+/** Načte barvy z CSS do B. @returns nic */
+function barvy() { const s = getComputedStyle(document.documentElement); ['bg', 'txt', 'sub', 'ax', 'box', 'hi', 'lo', 'mid', 'ball', 'c0', 'c1', 'c2', 'c3'].forEach(k => { B[k] = s.getPropertyValue('--' + k).trim(); }); }
+/** Hodnota řady v čase pos. @param {number} i  index řady  @returns {number} */
+function S(i) { const a = J.serie[i], x = pos * (a.length - 1), k = Math.min(a.length - 2, Math.floor(x)); return a[k] + (a[k + 1] - a[k]) * (x - k); }
+/** Směs dvou barev #rrggbb. @param {string} a  @param {string} b  @param {number} t  0–1  @returns {string} */
+function mix(a, b, t) { const h = q => [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)), x = h(a), y = h(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t))})`; }
+/** Barva uzlu podle napětí. @param {number} n  index uzlu  @returns {string} */
+function bar(n) { const v = S(uz[n]); return mix(B.mid, v < 0 ? B.lo : B.hi, Math.min(1, Math.abs(v) / um)); }
+/** Lomená čára. @param {number[][]} p  body  @param {string} b  barva  @param {number} [w]  tloušťka  @returns nic */
+function cara(p, b, w = 2) { c.strokeStyle = b; c.lineWidth = w; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke(); }
+/** Kuličky na lomené čáře. @param {number[][]} p  body  @param {number} s  index řady s posunem  @returns nic */
+function kul(p, s) {
+  let l = 0; const d = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[1] - p[i][1])), L = d.reduce((a, b) => a + b, 0);
+  const a = J.serie[s]; if (a.length && a[0] === a[a.length - 1] && !a.some(x => x !== a[0])) return;
+  let x = ((S(s) % KROK) + KROK) % KROK, i = 0; c.fillStyle = B.ball;
+  for (; x < L; x += KROK) { while (i < d.length - 1 && x > l + d[i]) l += d[i++]; const t = (x - l) / d[i]; c.beginPath(); c.arc(p[i][0] + (p[i + 1][0] - p[i][0]) * t, p[i][1] + (p[i + 1][1] - p[i][1]) * t, 3, 0, 7); c.fill(); }
+}
+/** Text, „_X“ jako dolní index. @param {string} t  @param {number} x  @param {number} y  @param {string} [a]  s/m/e zarovnání  @param {string} [b]  barva  @param {number} [f]  velikost  @returns nic */
+function txt(t, x, y, a = 's', b = B.txt, f = 13) {
+  const cs = t.split(/_([^\s=]+)/), F = i => `${i % 2 ? f - 3 : f}px system-ui,sans-serif`; let w = 0; cs.forEach((q, i) => { c.font = F(i); w += c.measureText(q).width; });
+  x -= a === 'e' ? w : a === 'm' ? w / 2 : 0; c.textAlign = 'left'; c.lineWidth = 4; c.strokeStyle = B.bg; c.fillStyle = b;
+  cs.forEach((q, i) => { c.font = F(i); c.strokeText(q, x, y + (i % 2 ? 3 : 0)); c.fillText(q, x, y + (i % 2 ? 3 : 0)); x += c.measureText(q).width; });
+}
+/** Hrot šipky v bodě. @param {number} x  @param {number} y  @param {number} u  směr (rad)  @param {string} b  barva  @returns nic */
+function hrot(x, y, u, b) { c.fillStyle = b; c.beginPath(); c.moveTo(x, y); [.42, -.42].forEach(o => c.lineTo(x - 10 * Math.cos(u + o), y - 10 * Math.sin(u + o))); c.fill(); }
+
+/** Nakreslí součástku včetně kuliček uvnitř. @param {object} k  záznam z JSON  @returns nic */
+function souc(k) {
+  const [a, b, e] = k.v, C = k.u.map(bar);
+  if (k.d === 'Q' || k.d === 'M') {
+    const bx = k.x + k.s * 20, sg = Math.sign(e[1] - a[1]), z = S(k.z);
+    c.fillStyle = B.ball; c.globalAlpha = .05 + .3 * Math.sqrt(z); c.beginPath(); c.arc(k.x + k.s * 9, k.y, 27, 0, 7); c.fill(); c.globalAlpha = 1;
+    if (k.d === 'Q') {
+      const p1 = [a, [k.x, k.y - 20 * sg], [bx, k.y - 7 * sg]], p3 = [[bx, k.y + 7 * sg], [k.x, k.y + 20 * sg], e];
+      cara(p1, C[0]); cara(p3, C[2]); cara([b, [bx, k.y]], C[1]); cara([[bx, k.y - 15], [bx, k.y + 15]], B.txt, 4);
+      const u = Math.atan2(13 * sg, -k.s * 20); k.p ? hrot(bx - k.s * 5, k.y + 10.3 * sg, u + Math.PI, B.txt) : hrot(k.x + k.s, k.y + 19.3 * sg, u, B.txt);
+      kul(p1, k.i[0]); kul([b, [bx, k.y]], k.i[1]); kul([...p3].reverse(), k.i[2]);
+    } else {
+      const X = k.x + k.s * 12, G = k.x + k.s * 19, p = [a, [k.x, k.y - 14], [X, k.y - 14]], q = [[X, k.y + 14], [k.x, k.y + 14], e];
+      cara(p, C[0]); cara(q, C[2]); cara([b, [G, k.y]], C[1]); cara([[G, k.y - 16], [G, k.y + 16]], B.txt, 3); cara([[X, k.y - 19], [X, k.y + 19]], z > .02 ? B.ball : B.txt, 4); hrot(k.x + k.s * 2, k.y + 14, k.s > 0 ? Math.PI : 0, B.txt);
+      kul([...p, [X, k.y + 14], ...q.slice(1)], k.i[0]);
+    }
+    txt('T' + k.n.replace(/\D/g, ''), k.x - k.s * 8, k.y + 5, k.s > 0 ? 'e' : 's', B.sub); return;
+  }
+  if (k.d === 'E') { const [x, y] = a; c.fillStyle = B.box; c.strokeStyle = B.txt; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + 8, y - 24); c.lineTo(x + 8, y + 24); c.lineTo(x + 50, y); c.closePath(); c.fill(); c.stroke(); cara([a, [x + 8, y]], C[0]); cara([[x + 50, y], b], C[1]); txt('×1', x + 13, y + 5); return; }
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, P = (s, n = 0) => [a[0] + ux * s - uy * n, a[1] + uy * s + ux * n], m = L / 2;
+  if (k.d === 'R') { const h = Math.min(22, m - 8); cara([a, P(m - h)], C[0]); cara([P(m + h), b], C[1]); c.fillStyle = B.box; c.strokeStyle = B.txt; c.lineWidth = 1.5; c.beginPath(); [P(m - h, 7), P(m + h, 7), P(m + h, -7), P(m - h, -7)].forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fill(); c.stroke(); kul([a, b], k.i[0]); }
+  if (k.d === 'C') { cara([a, P(m - 4)], C[0]); cara([P(m + 4), b], C[1]); cara([P(m - 4, 14), P(m - 4, -14)], C[0], 4); cara([P(m + 4, 14), P(m + 4, -14)], C[1], 4); kul([a, P(m - 4)], k.i[0]); kul([P(m + 4), b], k.i[0]); }
+  if (k.d === 'D') { cara([a, P(m - 9)], C[0]); cara([P(m + 9), b], C[1]); c.fillStyle = S(k.z) > .03 ? B.ball : B.box; c.strokeStyle = B.txt; c.lineWidth = 1.5; c.beginPath(); c.moveTo(...P(m - 9, 10)); c.lineTo(...P(m - 9, -10)); c.lineTo(...P(m + 9)); c.closePath(); c.fill(); c.stroke(); cara([P(m + 9, 11), P(m + 9, -11)], B.txt, 3); kul([a, b], k.i[0]); }
+  if (k.d === 'I') { cara([a, P(m - 15)], C[0]); cara([P(m + 15), b], C[1]); c.fillStyle = B.box; c.strokeStyle = B.txt; c.lineWidth = 1.5; c.beginPath(); c.arc(...P(m), 15, 0, 7); c.fill(); c.stroke(); cara([P(m - 9), P(m + 4)], B.txt); hrot(...P(m + 10), Math.atan2(uy, ux), B.txt); kul([a, P(m - 15)], k.i[0]); kul([P(m + 15), b], k.i[0]); }
+  if (k.d === 'S') { const on = S(k.on) > .5, r = [P(m - 16), P(m + 16)]; cara([a, r[0]], C[0]); cara([r[1], b], C[1]); cara([r[0], on ? r[1] : P(m + 11, uy ? 15 : -15)], on ? B.ball : B.txt, 3); r.forEach(q => { c.fillStyle = B.txt; c.beginPath(); c.arc(...q, 3, 0, 7); c.fill(); }); if (on) kul([a, b], k.i[0]); txt(k.l, ...(uy ? [a[0] + 14, a[1] + m + 5] : [a[0] + m, a[1] + 24]), uy ? 's' : 'm', on ? B.ball : B.sub, 14); return; }
+  if (k.l) uy ? txt(k.l, a[0] + k.ls * 22, a[1] + m + 5, k.ls > 0 ? 's' : 'e', B.sub) : txt(k.l, (a[0] + b[0]) / 2, a[1] + (k.ls > 0 ? 28 : -16), 'm', B.sub);
+}
+/** Značka napájení, země nebo svorky. @param {object} z  záznam z JSON  @returns nic */
+function znac(z) {
+  const b = bar(z.net), { x, y } = z;
+  if (z.t === 'gnd') { [[12, 8], [8, 13], [4, 18]].forEach(([w, d], i) => { if (!i) cara([[x, y], [x, y + 8]], b); cara([[x - w, y + d], [x + w, y + d]], B.txt); }); return; }
+  if (z.t === 'vcc' || z.t === 'vee') { const s = z.t === 'vcc' ? -1 : 1; cara([[x, y], [x, y + 10 * s]], b); cara([[x - 14, y + 10 * s], [x + 14, y + 10 * s]], b, 3); txt(z.l, x + 20, y + (s < 0 ? -6 : 16)); return; }
+  c.fillStyle = B.bg; c.strokeStyle = b; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); c.stroke(); txt(z.l, x + (z.t === 'in' ? -2 : 8), y + (z.t === 'in' ? -11 : 5), z.t === 'in' ? 'm' : 's');
+}
+/** Číslo s jednotkou. @param {number} v  @param {string} j  jednotka  @returns {string} */
+const cis = (v, j) => (Math.abs(v) >= 100 || j !== 'V' ? v.toFixed(Math.abs(v) >= 10 || j !== 'V' ? 0 : 1) : v.toFixed(2)).replace('.', ',').replace('-', '−').replace(/^−0$/, '0') + ' ' + j;
+
+/** Připraví plátno na šířku stránky a hustotu displeje. @param {HTMLCanvasElement} e  @param {CanvasRenderingContext2D} q  @param {number} w  @param {number} h  logický rozměr  @returns nic */
+function plat(e, q, w, h) { const k = Math.max(1, e.clientWidth / w * devicePixelRatio), W = Math.round(w * k), H = Math.round(h * k); if (e.width !== W || e.height !== H) { e.width = W; e.height = H; } q.setTransform(W / w, 0, 0, H / h, 0, 0); q.clearRect(0, 0, w, h); q.lineCap = q.lineJoin = 'round'; }
+/** Vykreslí schéma v čase pos. @returns nic */
+function schema() {
+  plat(cv, c, J.w, J.h);
+  J.use.forEach(u => cara([[u[0], u[1]], [u[2], u[3]]], bar(u[4]))); J.tecky.forEach(([x, y]) => { c.fillStyle = B.txt; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fill(); });
+  J.use.forEach(u => kul([[u[0], u[1]], [u[2], u[3]]], u[5])); J.k.forEach(souc); J.zn.forEach(znac);
+  J.popisky.forEach(p => txt((p.t ? p.t + ' ' : '') + cis(S(p.s), p.j), p.x, p.y, p.a, B.c0));
+}
+/** Vykreslí časové průběhy s kurzorem. @returns nic */
+function grafy() {
+  const H = 120, W = 700; plat(gr, g, W, H * J.grafy.length);
+  J.grafy.forEach((q, n) => {
+    const y0 = n * H, v = q.c.flatMap(x => J.serie[x[1]]); let a = Math.min(...v), b = Math.max(...v); const lupa = a > .6 * b; if (!lupa) { a = Math.min(0, a); b = Math.max(0, b); } const d = (b - a) * .08; b += d; if (a < 0 || lupa) a -= d;
+    const X = i => 50 + i * 640, Y = z => y0 + 24 + (b - z) / (b - a) * (H - 34);
+    g.strokeStyle = B.ax; g.lineWidth = 1; g.beginPath(); g.moveTo(50, y0 + 24); g.lineTo(50, y0 + H - 10); g.moveTo(50, lupa ? y0 + H - 10 : Y(0)); g.lineTo(690, lupa ? y0 + H - 10 : Y(0)); g.stroke();
+    g.fillStyle = B.sub; g.font = '11px system-ui,sans-serif'; g.textAlign = 'right'; const mx = Math.max(...v), mn = Math.min(...v); (lupa ? [mx, mn] : [mx, 0, mn < -d ? mn : 0]).forEach((z, i, w) => { if (w.indexOf(z) === i) g.fillText(cis(z, 'V').slice(0, -2).replace(/,00$/, ''), 45, Y(z) + 4); });
+    g.textAlign = 'left'; g.font = '12px system-ui,sans-serif'; let x = 54; g.fillText(q.j, 20, y0 + 14);
+    q.c.forEach(([t, s], k) => {
+      const r = J.serie[s], m = r.length - 1; g.strokeStyle = g.fillStyle = B['c' + k]; g.lineWidth = 2; g.setLineDash(k === 2 ? [6, 4] : []); g.beginPath(); r.forEach((z, i) => i ? g.lineTo(X(i / m), Y(z)) : g.moveTo(X(0), Y(z))); g.stroke(); g.setLineDash([]);
+      const l = `${t.replace(/_/g, '')}: ${cis(S(s), q.j)}`; g.fillText('● ' + l, x, y0 + 14); x += g.measureText('● ' + t + ': −0000,00 µA').width + 8; g.beginPath(); g.arc(X(pos), Y(S(s)), 4, 0, 7); g.fill();
+    });
+    g.strokeStyle = B.sub; g.lineWidth = 1; g.beginPath(); g.moveTo(X(pos), y0 + 20); g.lineTo(X(pos), y0 + H - 8); g.stroke();
+  });
+}
+/** Překreslí vše. @returns nic */
+function kresli() { schema(); grafy(); const T = J.T * pos, [m, j] = J.T >= 1e-3 ? [1e3, 'ms'] : [1e6, 'µs']; $('to').textContent = (T * m).toFixed(2).replace('.', ',') + ' ' + j; if (document.activeElement !== $('t') || bezi) $('t').value = pos * 1000; }
+/** Smyčka animace. @param {number} n  čas (ms)  @returns nic */
+function smycka(n) { const d = Math.min(50, n - last) / 1000; last = n; if (bezi) { pos += d / J.hrani * 2 ** ($('r').value / 5); if (pos >= 1) pos = 0; kresli(); } requestAnimationFrame(smycka); }
+/** Přepne běh. @param {boolean} b  @returns nic */
+function chod(b) { bezi = b; $('pl').textContent = b ? 'Pauza' : 'Přehrát'; }
+
+/** Vypíše text do prvku, „_X“ jako dolní index. @param {HTMLElement} e  @param {string} t  @returns nic */
+function indexy(e, t) { e.replaceChildren(...t.split(/_([A-Za-z0-9]+)/).map((x, i) => { if (!(i % 2)) return x; const s = document.createElement('sub'); s.textContent = x; return s; })); }
+/** Ve wiki nastaví výšku rámu podle obsahu, aby se nic neořízlo. @returns nic */
+function vyska() { try { if (frameElement) frameElement.style.height = document.body.offsetHeight + 4 + 'px'; } catch { /* cizí původ: zůstane výška z md */ } }
+
+$('pl').onclick = () => chod(!bezi);
+$('t').addEventListener('input', e => { chod(false); pos = e.target.value / 1000; kresli(); });
+gr.addEventListener('click', e => { const r = gr.getBoundingClientRect(); pos = Math.min(1, Math.max(0, ((e.clientX - r.left) / r.width * 700 - 50) / 640)); kresli(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { barvy(); kresli(); }); new ResizeObserver(vyska).observe(document.body); addEventListener('resize', () => J && kresli());
+const id = (new URLSearchParams(location.search).get('o') || 'zrcadlo').replace(/[^a-z0-9-]/g, '');
+fetch(`data/kulicky-${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  J = d; uz = Object.keys(d.uzly).sort().map(k => d.uzly[k]); um = Math.max(...uz.flatMap(s => d.serie[s].map(Math.abs)));
+  indexy($('nz'), d.nazev); indexy($('st'), d.kroky[0][1]);
+  barvy(); chod(bezi); kresli(); requestAnimationFrame(smycka);
+}).catch(e => { $('nz').textContent = 'Data simulace se nepodařilo načíst (' + e.message + ').'; });
+</script>
+</body>
+</html>

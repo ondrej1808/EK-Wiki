@@ -33,6 +33,10 @@ $$
 >
 > Rozdíl $\Delta U_{BE} = 1$ mV změní poměr proudů o $e^{1/25{,}85}-1 = 3{,}9$ %. Zrcadla potřebují souběh a **stejnou teplotu**.
 
+**🟡 Simulace s kuličkami.** Jak T1 nastaví společné napětí bází a výstupy kopírují proud v poměru ploch. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=zrcadlo" class="applet-frame" title="Kuličky: proudové zrcadlo" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
+
 ## Wilsonovo zrcadlo
 
 ![Wilsonovo zrcadlo](magistr/B2M31IASA/img/cm_wilson.svg)
@@ -60,6 +64,10 @@ $$
 | | <span style="display:inline-block;width:120px"></span> |
 |---|---|
 | **Proč je $R_{out}$ velký:** vzroste-li $I_2$, vzroste proud T2 a přes zrcadlo i proud T1. Ten odebere proud z báze T3 a $I_2$ zase klesne (záporná zpětná vazba). Cena: výstup potřebuje aspoň $U_{BE}+U_{CE,sat}$. | *Wilson* ![Wilson](magistr/B2M34NAIO/img/wilson.svg) |
+
+**🟡 Simulace s kuličkami.** Co udělá výstupní proud, když se mění výstupní napětí. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
+
+<iframe src="magistr/B2M31IASA/applety/kulicky.html?o=wilson" class="applet-frame" title="Kuličky: Wilsonovo zrcadlo" loading="lazy" style="width:100%;height:620px;border:0;border-radius:8px"></iframe>
 
 ## Kaskodové zrcadlo
 
