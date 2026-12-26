@@ -1,17 +1,17 @@
 # Skripta 5: Datový tok bez procesoru: DMA, převodníky a buffery
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 100](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=105) až 118; [Prezentace 5](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 100](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=105) až 118; [Prezentace 5, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
 > - **Přenos dat:** polling (100 % CPU), přerušení na vzorek (režie × frekvence), DMA (jedno přerušení na blok).
 > - **Overrun:** příjem nestíhá, vzorek se přepíše. **Underrun:** vysílač nemá data.
 > - **Deskriptor DMA:** zdroj, cíl, inkrementy, šířka, počet, směr (P2M, M2P, M2M), režim. Na F4 umí M2M jen DMA2.
-> - **Cirkulární režim + HT/TC = ping-pong:** CPU zpracovává polovinu, do které DMA právě nezapisuje. Lhůta na zpracování je $\frac{N/2}{f_s}$.
+> - **Cirkulární režim + HT/TC = ping-pong:** CPU zpracovává polovinu, do které DMA právě nezapisuje. Lhůta na zpracování je $\frac{N/2}{f_s}$. ([Prezentace 5, s. 61](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61))
 > - **DAC:** binárně vážený nebo R-2R. Major-carry glitch (0111→1000), DNL < −1 LSB znamená nemonotónnost. Za DAC patří rekonstrukční filtr.
-> - **DDS:** $f_{out} = \frac{\Delta\varphi}{2^N} f_s$.
-> - **SAR ADC:** půlení intervalu, $n$ kroků pro $n$ bitů. $SNR = 6{,}02n + 1{,}76$ dB, $ENOB = \frac{SNR - 1{,}76}{6{,}02}$. Převzorkování $2^k$× přidá $k/2$ bitu.
-> - **Nyquist:** $f_s > 2 f_{max}$, antialiasingový filtr musí být analogový před ADC.
+> - **DDS:** $f_{out} = \frac{\Delta\varphi}{2^N} f_s$. ([Prezentace 5, s. 44](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44))
+> - **SAR ADC:** půlení intervalu, $n$ kroků pro $n$ bitů. $SNR = 6{,}02n + 1{,}76$ dB, $ENOB = \frac{SNR - 1{,}76}{6{,}02}$. Převzorkování $2^k$× přidá $k/2$ bitu. ([Skripta, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [Prezentace 5, s. 51](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=51), [Skripta, str. 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116))
+> - **Nyquist:** $f_s > 2 f_{max}$, antialiasingový filtr musí být analogový před ADC. ([Prezentace 5, s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52), [Skripta, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114))
 > - **Vlastnictví bufferu:** v každém okamžiku nejvýš jeden zapisuje. Kruhový buffer s jedním producentem a konzumentem jde bez zámku. S cache: po příjmu invalidate, před vysíláním clean.
 
 ---
@@ -34,6 +34,8 @@ Jedno přerušení stojí vstup (~12 taktů) + obsluhu (~20–50 taktů) + výst
 - **1 Msps:** $10^6 \cdot 100 = 10^8$ taktů/s, tedy **přes 100 %** jádra. Nestíhá, data se ztrácejí (overrun) a na nic jiného nezbude čas.
 
 Režie na vzorek je konstantní, takže zatížení roste lineárně s rychlostí. Řešením je DMA, kde procesor zasáhne jen jednou za celý blok.
+
+*Zdroj vzorců:* [Skripta, str. 101](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=106)
 
 ### 2. Overrun vs. underrun
 
@@ -132,6 +134,8 @@ Jednoduchý RC filtr (1. řádu) má pozvolný sklon a nedokáže nosnou dostate
 
 **DAC** dává přímo napěťovou úroveň každého vzorku (s rozlišením 12 bitů) při vzorkovací frekvenci až MHz. Stačí rekonstrukční filtr s mezním kmitočtem nad audio pásmem.
 
+*Zdroj vzorců:* [Prezentace 5, s. 37](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=37) · [Skripta, str. 106](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111)
+
 ### 2. Binárně vážený žebřík vs. R-2R
 
 > **⚡ Rychlá odpověď**
@@ -195,6 +199,8 @@ U ADC je **anti-aliasingový filtr** (dolní propust **před** ADC) zrcadlovým 
 
 Výstupní frekvence je $f_{out} = f_{trig}/N_{tab}$, kde $f_{trig}$ je frekvence spouštění DAC časovačem (TRGO) a $N_{tab}$ je počet vzorků v tabulce. Stačí změnit **ARR (nebo PSC) časovače**, tedy rychlost, jakou DMA posílá vzorky do DAC, a tabulka zůstane stejná. Jemnější a plynulá změna frekvence s pevným $f_s$ se dělá metodou **DDS** (fázový akumulátor s krokem).
 
+*Zdroj vzorců:* [Prezentace 5, s. 44](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44) · [Skripta, str. 108](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113)
+
 ## 5.4 Analogové rozhraní: ADC
 
 *Zdroj:* [Skripta, str. 108](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113)
@@ -221,6 +227,8 @@ SAR (successive approximation register) určuje výsledek **binárním hledání
 **Aliasing:** složka se frekvencí $f > f_s/2$ se po vzorkování jeví jako nižší frekvence $|f - k f_s|$ ve základním pásmu. Například při $f_s = 1~\text{kHz}$ se signál 900 Hz jeví jako 100 Hz.
 
 Softwarově ho po vzorkování **odstranit nelze**. Vzorky aliasované složky jsou **identické** se vzorky skutečného signálu té nižší frekvence. Informace o původní frekvenci se ztratila a v datech je nelze rozlišit. Jediné řešení je analogová dolní propust **před** vzorkováním (anti-aliasing) nebo dostatečně vysoká $f_s$.
+
+*Zdroj vzorců:* [Prezentace 5, s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52) · [Skripta, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
 
 ### 3. ADC z časovaného přerušení
 
@@ -258,6 +266,8 @@ Při vzorkování se nabíjí vzorkovací kondenzátor ADC ($C_{SH}$ ~ pF) přes
 
 Při **velké impedanci zdroje** (např. odporový dělič, senzor s vysokým výstupním odporem) je $\tau$ velká, takže musí být delší doba vzorkování (`SMPR`). Alternativou je oddělovací zesilovač (OZ jako sledovač) nebo kondenzátor na vstupu.
 
+*Zdroj vzorců:* [Prezentace 5, s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57) (přednáška žádá přísněji chybu do ¼ LSB, proto má $\ln 2^{n+2}$ místo zdejšího $\ln 2^{N+1}$ pro ½ LSB) · [Skripta, str. 110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115) (jen slovně)
+
 ### 6. Převzorkování
 
 > **⚡ Rychlá odpověď**
@@ -267,6 +277,8 @@ Při **velké impedanci zdroje** (např. odporový dělič, senzor s vysokým v�
 **📝 Vysvětlení**
 
 Při vzorkování rychlostí $k$-krát vyšší a průměrování (decimaci) $k$ vzorků se nekorelovaný šum zmenší $\sqrt{k}$-krát. **Každé 4× převzorkování přidá 1 bit** efektivního rozlišení: pro $n$ bitů navíc je potřeba $4^n$ vzorků. Výstupní rychlost se tím sníží $k$-krát, takže jde o výměnu **rychlosti za rozlišení**. Podmínka: na signálu musí být šum alespoň ~1 LSB (dithering), jinak průměr nic nepřidá.
+
+*Zdroj vzorců:* [Skripta, str. 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116) · [Prezentace 5, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=62)
 
 ### 7. Řetězec časovač → ADC → DMA → buffer
 

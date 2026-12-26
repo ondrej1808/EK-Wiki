@@ -1,18 +1,18 @@
 # Skripta 11: Číslicové zpracování signálů na MCU
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 198](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203) až 213; [Prezentace 11](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 198](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203) až 213; [Prezentace 11, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
-> - **Rozpočet:** $f_{CPU}/f_s$ taktů na vzorek; 168 MHz a 48 kHz dá 3500.
-> - **float32:** 1 + 8 + 23 bitů, relativní krok $2^{-23} \approx 1{,}19 \cdot 10^{-7}$, neporovnávat `==`.
-> - **Qm.n:** $x = X/2^n$, krok $2^{-n}$, rozsah $\langle -2^{m-1};\ 2^{m-1} - 2^{-n} \rangle$ ($m$ včetně znaménka). $Q_n \times Q_n = Q_{2n}$, posun zpět se zaokrouhlením $+2^{n-1}$, saturace.
+> - **Rozpočet:** $f_{CPU}/f_s$ taktů na vzorek; 168 MHz a 48 kHz dá 3500. ([Prezentace 11, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8))
+> - **float32:** 1 + 8 + 23 bitů, relativní krok $2^{-23} \approx 1{,}19 \cdot 10^{-7}$, neporovnávat `==`. ([Prezentace 11, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14), [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204))
+> - **Qm.n:** $x = X/2^n$, krok $2^{-n}$, rozsah $\langle -2^{m-1};\ 2^{m-1} - 2^{-n} \rangle$ ($m$ včetně znaménka). $Q_n \times Q_n = Q_{2n}$, posun zpět se zaokrouhlením $+2^{n-1}$, saturace. ([Skripta, str. 200](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [Prezentace 11, s. 17](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17))
 > - **FPU** se zapíná překladačem i v `CPACR`. Bez zapnutí HardFault. Lazy stacking rezervuje místo a registry uloží až při první FPU instrukci v ISR.
-> - **FIR:** $y[n] = \sum h[k] x[n-k]$, vždy stabilní, lineární fáze, hodně MAC. **IIR biquad:** málo MAC, může být nestabilní, citlivý na kvantování.
+> - **FIR:** $y[n] = \sum h[k] x[n-k]$, vždy stabilní, lineární fáze, hodně MAC. **IIR biquad:** málo MAC, může být nestabilní, citlivý na kvantování. ([Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [Prezentace 11, s. 33](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33))
 > - **`__SMLAD`:** dvě násobení Q15 s akumulací za takt. Ruční float bez FPU 37 % CPU, CMSIS Q15 0,05 %.
-> - **FFT:** $N\log_2 N$ místo $N^2$, $\Delta f = f_s/N$, reálná dá $N/2+1$ binů. Okno (Hann) tlumí prosakování, doplnění nulami rozlišení nezvýší.
+> - **FFT:** $N\log_2 N$ místo $N^2$, $\Delta f = f_s/N$, reálná dá $N/2+1$ binů. Okno (Hann) tlumí prosakování, doplnění nulami rozlišení nezvýší. ([Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211))
 > - **CORDIC:** sin, cos, atan2 posuny a součty. **FMAC:** hardwarový FIR/IIR (STM32G4).
-> - **PID:** $u = K_p e + K_i T_s \sum e + K_d \frac{e_k - e_{k-1}}{T_s}$, pevná perioda, anti-windup, derivace z měřené veličiny s filtrem.
+> - **PID:** $u = K_p e + K_i T_s \sum e + K_d \frac{e_k - e_{k-1}}{T_s}$, pevná perioda, anti-windup, derivace z měřené veličiny s filtrem. ([Skripta, str. 209](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [Skripta, str. 210](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215))
 
 ---
 
@@ -45,6 +45,8 @@
 Počet taktů procesoru, které jsou k dispozici na zpracování jednoho vzorku: $N_{cyc} = \dfrac{f_{CPU}}{f_s}$, případně krát počet kanálů ve jmenovateli.
 
 Například $f_{CPU} = 168~\text{MHz}$, $f_s = 48~\text{kHz}$: $168\cdot10^6 / 48\cdot10^3 = 3500$ cyklů na vzorek. Z toho je nutné odečíst režii (přerušení, DMA, ostatní úlohy). Algoritmus (FIR s N tapy ≈ N MAC + režie) musí vyjít pod tento rozpočet, jinak systém nestíhá (overrun).
+
+*Zdroj vzorců:* [Prezentace 11, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8) (tam 44,1 kHz a asi 3800 taktů, zde 48 kHz) · [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)
 
 ### 3. Cortex-M pro real-time DSP
 
@@ -119,6 +121,8 @@ Lazy stacking to zmírňuje: místo se rezervuje, ale registry se uloží jen po
 1. **Přičítání malého čísla k velkému se ztratí** (absorpce): např. `16 777 216.0f + 1.0f == 16 777 216.0f`. Akumulátor (integrátor, čítač času, suma) při velké hodnotě přestane růst.
 2. **Nelze porovnávat na rovnost** (`==`): výsledky výpočtů se liší v posledních bitech, takže porovnává se s tolerancí ($|a-b| < \varepsilon|a|$). Odečítání blízkých čísel ztrácí platné číslice (katastrofické krácení).
 
+*Zdroj vzorců:* [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204) · [Prezentace 11, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14)
+
 ### 3. Float bez FPU; důsledky pro filtry
 
 > **⚡ Rychlá odpověď**
@@ -142,6 +146,8 @@ Pro **filtry** (N MAC na vzorek) to znamená, že float filtr bez FPU snadno **p
 **Qm.n:** číslo v doplňkovém kódu s **m celočíselnými** (bez znaménkového bitu, podle konvence) a **n zlomkovými** bity. Hodnota = celé číslo / $2^n$. Rozlišení je $2^{-n}$ a rozsah $[-2^m, 2^m - 2^{-n}]$. Například **Q15** (Q0.15 v 16 bitech): rozsah $[-1, 1)$, rozlišení $2^{-15}$.
 
 **Pravidlo:** při násobení dvou čísel s $n$ zlomkovými bity: $\dfrac{a}{2^n}\cdot\dfrac{b}{2^n} = \dfrac{ab}{2^{2n}}$. Výsledek celočíselného součinu má **2n zlomkových bitů** a dvojnásobnou šířku. Q15 × Q15 = Q30 v 32 bitech. Zpět na Q15 se dostaneme **posunem vpravo o n** (`>> 15`), ideálně se zaokrouhlením a saturací.
+
+*Zdroj vzorců:* [Skripta, str. 200](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205) · [Prezentace 11, s. 17](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17)
 
 ### 5. Saturace vs. wrap-around; zaokrouhlení vs. ořezání
 
@@ -263,6 +269,8 @@ $y[n] = \sum_{k=0}^{N-1} b_k\, x[n-k]$
 
 **Struktura:** **zpožďovací linka** (posuvný registr nebo kruhový buffer) s posledními $N$ vstupními vzorky, každý vzorek se násobí **koeficientem (tapem)** $b_k$ a součiny se **sečtou**. Nemá zpětnou vazbu: výstup závisí jen na vstupech. Impulsní odezva je konečná a rovná se koeficientům. Při symetrických koeficientech má **lineární fázi** a je **vždy stabilní**.
 
+*Zdroj vzorců:* [Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208) · [Prezentace 11, s. 33](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33)
+
 ### 2. Cena filtru s N tapy
 
 > **⚡ Rychlá odpověď**
@@ -274,6 +282,8 @@ $y[n] = \sum_{k=0}^{N-1} b_k\, x[n-k]$
 Na každý výstupní vzorek je potřeba **N operací MAC** (násobení koeficientu se vzorkem a přičtení) plus N čtení vzorků a koeficientů a posun linky.
 
 **Vztah k rozpočtu:** $N \cdot c_{MAC} + \text{režie} \le f_{CPU}/f_s$. Například pro 3500 cyklů na vzorek (168 MHz, 48 kHz) a ~1 takt na MAC (Q15 SIMD dokonce 0,5) se vejde FIR s ~stovkami až tisíci tapů. Bez FPU ve floatu (~50 taktů na MAC) jen ~70 tapů (3500/50). Délka filtru (selektivita) je tak přímo omezena rozpočtem.
+
+*Zdroj vzorců:* [Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208) · [Skripta, str. 204](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209)
 
 ### 3. Ruční float bez FPU vs. CMSIS Q15
 
@@ -320,7 +330,7 @@ Navazuje to přímo na **DMA s dvojitým bufferem**: DMA naplní polovinu buffer
 
 ## 11.5 FFT a spektrální analýza
 
-*Zdroj:* [Skripta, str. 204](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209)
+*Zdroj:* [Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210)
 
 
 ### 1. DFT vs. FFT
@@ -334,6 +344,8 @@ Navazuje to přímo na **DMA s dvojitým bufferem**: DMA naplní polovinu buffer
 Přímá DFT $X[k] = \sum_{n=0}^{N-1} x[n] e^{-j2\pi kn/N}$ vyžaduje pro každý z $N$ binů $N$ komplexních násobení, tedy složitost **O(N²)**. Pro $N = 1024$ je to ~1 milion komplexních MAC, což je na MCU v reálném čase nepoužitelné.
 
 **FFT** (Cooley–Tukey) využívá periodicitu a symetrii twiddle faktorů a rekurzivně dělí DFT na menší. Složitost je **O(N log₂ N)**, pro $N = 1024$ asi 10 000 operací, tedy **~100× méně**.
+
+*Zdroj vzorců:* [Prezentace 11, s. 41](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41) · [Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210)
 
 ### 2. Radix-2, butterfly, twiddle faktor
 
@@ -350,6 +362,8 @@ Přímá DFT $X[k] = \sum_{n=0}^{N-1} x[n] e^{-j2\pi kn/N}$ vyžaduje pro každ�
 **Butterfly (motýlek):** základní operace, která ze dvou vstupů $a, b$ vytvoří dva výstupy: $a' = a + W b$, $b' = a - W b$. Jedno komplexní násobení a dvě sčítání.
 
 **Twiddle faktor:** komplexní exponenciála $W_N^k = e^{-j2\pi k/N}$ (otáčecí koeficient), kterou se násobí liché větve. Předpočítává se do tabulky.
+
+*Zdroj vzorců:* [Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210) · [Prezentace 11, s. 42](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42)
 
 ### 3. Dvě pasti ruční FFT a CMSIS-DSP
 
@@ -377,6 +391,8 @@ Pro **reálný** vstup je spektrum **hermitovsky symetrické**: $X[N-k] = X^*[k]
 
 **Spektrální únik:** FFT předpokládá, že úsek je **periodický**. Pokud signál nemá v okně celistvý počet period, na okrajích vznikne skok (nespojitost) a energie jedné frekvence se „rozteče“ do sousedních binů (široké postranní laloky). **Okénkování** (Hann, Hamming, Blackman) vynásobí úsek funkcí, která **plynule klesá k nule na okrajích**, takže skok zmizí a postranní laloky se výrazně potlačí. Cenou je širší hlavní lalok (horší rozlišení) a útlum amplitudy (korekční faktor).
 
+*Zdroj vzorců:* [Prezentace 11, s. 45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45) · [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)
+
 ### 5. Frekvenční rozlišení; zero-padding
 
 > **⚡ Rychlá odpověď**
@@ -389,6 +405,8 @@ Pro **reálný** vstup je spektrum **hermitovsky symetrické**: $X[N-k] = X^*[k]
 
 **Zero-padding** (doplnění nulami na větší N) **jen interpoluje** spektrum, tedy vypočítá víc bodů na **téže** spojité křivce (DTFT okna). Spektrum vypadá hladší a lze přesněji odečíst vrchol, ale **nepřidá informaci**: dvě blízké frekvence, které se v krátkém okně slily do jednoho laloku, zůstanou slité. Šířka hlavního laloku je stále dána původní délkou dat.
 
+*Zdroj vzorců:* [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) · [Prezentace 11, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47)
+
 ### 6. Spektrogram (STFT)
 
 > **⚡ Rychlá odpověď**
@@ -400,6 +418,8 @@ Pro **reálný** vstup je spektrum **hermitovsky symetrické**: $X[N-k] = X^*[k]
 **STFT (Short-Time Fourier Transform):** signál se rozdělí na **krátké, překrývající se okénkované úseky** a z každého se spočítá FFT. Spektrogram je 2D zobrazení **frekvence × čas** (amplituda jako barva). Ukazuje, jak se spektrum **mění v čase** (řeč, hudba, vibrace stroje, náběh motoru).
 
 **Kompromis (princip neurčitosti):** **krátké okno** dává dobré **časové** rozlišení, ale špatné **frekvenční** ($\Delta f = f_s/N$ velké). **Dlouhé okno** dává jemné frekvenční rozlišení, ale rozmaže časové změny. Obojí současně nejde ($\Delta t \cdot \Delta f \ge$ konst.). Volí se podle aplikace (wavelety tento kompromis přizpůsobují frekvenci).
+
+*Zdroj vzorců:* [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) · [Prezentace 11, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=48)
 
 ## 11.6 Matematické akcelerátory (STM32G4)
 
@@ -437,6 +457,8 @@ $x_{i+1} = x_i - d_i y_i 2^{-i}$, $y_{i+1} = y_i + d_i x_i 2^{-i}$, $z_{i+1} = z
 Každá iterace přidá přibližně **1 bit přesnosti**. Konstantní zesílení $K \approx 1{,}647$ se kompenzuje předem.
 
 V hardwaru je **levný**: **žádná násobička**, jen sčítačky, posuvné registry a malá tabulka úhlů. Má malou plochu a spotřebu a je snadno zřetězitelný (u G4 ~ 4 iterace za takt, výsledek Q31 za pár desítek taktů).
+
+*Zdroj vzorců:* [Prezentace 11, s. 53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53) · [Skripta, str. 207](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212)
 
 ### 3. Rotační vs. vektorový mód
 
@@ -514,6 +536,8 @@ $u(t) = K_p e(t) + K_i \int e\,dt + K_d \dfrac{de}{dt}$, kde $e = w - y$.
 
 **Samotný P** potřebuje k nenulovému akčnímu zásahu nenulovou odchylku ($u = K_p e$). Aby systém v ustáleném stavu držel požadovanou hodnotu proti zátěži nebo ztrátám (např. ohřev proti tepelným ztrátám), musí být $u \ne 0$, a tedy $e = u/K_p \ne 0$. Zbude **trvalá regulační odchylka**, kterou zvýšení $K_p$ jen zmenší (za cenu stability).
 
+*Zdroj vzorců:* [Skripta, str. 209](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214)
+
 ### 2. Diskrétní PID v přerušení časovače
 
 > **⚡ Rychlá odpověď**
@@ -531,6 +555,8 @@ Regulátor běží v **ISR časovače** s pevnou periodou **$T_s$** (vzorkovací
 Případně **přírůstkový (velocity) tvar**: $\Delta u_k = K_p(e_k - e_{k-1}) + K_i T_s e_k + \dfrac{K_d}{T_s}(e_k - 2e_{k-1} + e_{k-2})$.
 
 **Role $T_s$:** musí být **konstantní a přesná**, protože diskrétní koeficienty ($K_i T_s$, $K_d/T_s$) jsou na ní závislé a jitter způsobí chybu integrálu i derivace. Musí být **dostatečně malá** vůči dynamice soustavy (typicky 10–20× rychlejší než časová konstanta nebo šířka pásma). Proto se běh spouští časovačem (nebo ADC trigger), ne v hlavní smyčce.
+
+*Zdroj vzorců:* [Skripta, str. 210](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215); přírůstkový tvar [Skripta, str. 256](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261)
 
 ### 3. Integrální windup a anti-windup
 
@@ -558,6 +584,8 @@ Případně **přírůstkový (velocity) tvar**: $\Delta u_k = K_p(e_k - e_{k-1}
 **Derivace odchylky** $e = w - y$ při **skokové změně žádané hodnoty** $w$ vytvoří obrovský impuls ($de/dt \to \infty$), tzv. **derivative kick**, tedy rázový akční zásah. Derivuje se proto **−y** (měřená veličina): $D = -K_d\, dy/dt$. Na změny $w$ nereaguje skokem a vůči poruchám funguje stejně.
 
 **Filtrace derivace:** derivace **zesiluje vysokofrekvenční šum** měření (zesílení roste s frekvencí). Diference šumového signálu dává velké náhodné výkyvy akčního zásahu. Derivace se proto filtruje **dolní propustí 1. řádu** ($D(s) = \dfrac{K_d s}{1 + s T_f}$, typicky $T_f = T_d/N$, $N = 5$–$20$). Omezí se tak zesílení šumu na vysokých frekvencích.
+
+*Zdroj vzorců:* [Skripta, str. 210](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215) · [Skripta, str. 257](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262) (derivace z měření, filtr 1. řádu); zápis přenosem $D(s)$ je mimo přednášky
 
 ### 5. PID v pevné řádové čárce
 

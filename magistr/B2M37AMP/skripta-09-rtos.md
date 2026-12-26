@@ -1,14 +1,14 @@
 # Skripta 9: RTOS: souběžnost, plánování a vlastnictví zdrojů
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 166](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=171) až 181; [Prezentace 9](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 166](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=171) až 181; [Prezentace 9, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
 > - **Real-time = včas, ne rychle.** Hard: zmeškání je selhání. Soft: zhorší se kvalita. Rozhoduje nejhorší případ (WCET).
-> - **Úloha:** $C$ (doba běhu), $T$ (perioda), $D$ (termín), $\varphi$ (posun). $U = \sum C_i/T_i \le 1$ je nutná podmínka.
-> - **RMS:** kratší perioda = vyšší priorita. Postačující mez $U \le n(2^{1/n}-1)$: 1; 0,828; 0,780; … → 0,693.
-> - **RTA:** $R_i = C_i + \sum_{j \in hp(i)} \lceil R_i/T_j \rceil C_j$, iteruj od $R_i = C_i$, plánovatelné při $R_i \le D_i$. Nutná i postačující.
-> - **EDF:** dynamicky nejbližší termín, zvládne $U = 1$, při přetížení se chová nepředvídatelně.
+> - **Úloha:** $C$ (doba běhu), $T$ (perioda), $D$ (termín), $\varphi$ (posun). $U = \sum C_i/T_i \le 1$ je nutná podmínka. ([Skripta, str. 168](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=173), [Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174))
+> - **RMS:** kratší perioda = vyšší priorita. Postačující mez $U \le n(2^{1/n}-1)$: 1; 0,828; 0,780; … → 0,693. ([Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174), [Prezentace 9, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28))
+> - **RTA:** $R_i = C_i + \sum_{j \in hp(i)} \lceil R_i/T_j \rceil C_j$, iteruj od $R_i = C_i$, plánovatelné při $R_i \le D_i$. Nutná i postačující. ([Skripta, str. 170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175), [Prezentace 9, s. 32](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32))
+> - **EDF:** dynamicky nejbližší termín, zvládne $U = 1$, při přetížení se chová nepředvídatelně. ([Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174))
 > - **Stavy:** RUNNING, READY, BLOCKED, SUSPENDED. Preemptivní plánovač spouští vždy nejvyšší připravenou prioritu.
 > - **Synchronizace:** mutex (vlastník, dědění priority), semafor (signál, počet zdrojů), fronta (data), notifikace (nejlevnější signál 1:1). V ISR jen varianty `…FromISR`.
 > - **Inverze priority:** H čeká na L a M předběhne L. Řešení: dědění, nebo strop priority. **Uváznutí:** 4 Coffmanovy podmínky, stačí porušit jednu (pořadí zámků).
@@ -108,6 +108,8 @@ Aktivace nastávají v časech $\varphi, \varphi+T, \varphi+2T, \ldots$. Každá
  φ                               φ+T
 ```
 
+*Zdroj vzorců:* [Skripta, str. 168](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=173) · [Prezentace 9, s. 23](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=23)
+
 ### 2. Proč WCET a ne průměr
 
 > **⚡ Rychlá odpověď**
@@ -173,6 +175,8 @@ $U = \sum_{i=1}^{n} \dfrac{C_i}{T_i}$ je podíl času procesoru, který úlohy p
 
 $U \le 1$ je **nutná podmínka**: pokud $U > 1$, úlohy potřebují víc času, než procesor má, a nelze je stihnout žádným plánovačem. Pro **EDF** (s $D = T$) je to i podmínka postačující. Pro pevné priority (RMS) to nestačí.
 
+*Zdroj vzorců:* [Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174)
+
 ### 2. Rate-monotonic a Liuova–Laylandova mez
 
 > **⚡ Rychlá odpověď**
@@ -184,6 +188,8 @@ $U \le 1$ je **nutná podmínka**: pokud $U > 1$, úlohy potřebují víc času,
 **Rate-monotonic (RMS):** úloha s **kratší periodou dostane vyšší prioritu** (statické priority). Pro $D = T$ je to optimální přiřazení pevných priorit.
 
 **Liuova–Laylandova mez:** sada $n$ úloh je plánovatelná pomocí RMS, pokud $U \le n(2^{1/n} - 1)$. Pro $n=1$: 1, $n=2$: 0,828, $n=3$: 0,780, a pro $n \to \infty$ mez **konverguje k $\ln 2 \approx 0{,}693$**.
+
+*Zdroj vzorců:* [Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174) · [Prezentace 9, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28)
 
 ### 3. LL test: postačující podmínka; analýza doby odezvy
 
@@ -203,6 +209,8 @@ a řeší se iterací od $R_i^{(0)} = C_i$ do ustálení. Sada je plánovatelná
 
 **Člen se stropem** $\lceil R_i/T_j \rceil$ je **počet aktivací** úlohy $j$ s vyšší prioritou během intervalu $R_i$. Každá aktivace přeruší úlohu $i$ a přidá interferenci $C_j$. Strop (zaokrouhlení nahoru) zohlední, že i částečně začatá perioda přinese celou instanci.
 
+*Zdroj vzorců:* [Skripta, str. 170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175) · [Prezentace 9, s. 32](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32)
+
 ### 4. Deadline-monotonic
 
 > **⚡ Rychlá odpověď**
@@ -215,6 +223,8 @@ a řeší se iterací od $R_i^{(0)} = C_i$ do ustálení. Sada je plánovatelná
 
 Utilizační mez pro $D < T$ neplatí, protože utilizace $C/T$ nezohledňuje, že práci je nutné dokončit v kratším okně $D$. Úloha s malou utilizací může mít velmi těsný termín. Plánovatelnost se proto ověřuje **RTA** ($R_i \le D_i$), případně hustotou $\sum C_i/D_i$ (pesimistické).
 
+*Zdroj vzorců:* [Skripta, str. 170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175) · [Prezentace 9, s. 35](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=35)
+
 ### 5. $U = 0{,}9$ s RMS
 
 > **⚡ Rychlá odpověď**
@@ -226,6 +236,8 @@ Utilizační mez pro $D < T$ neplatí, protože utilizace $C/T$ nezohledňuje, �
 $U = 0{,}9 \le 1$, takže nutná podmínka je splněná. Ale $0{,}9 > \ln 2 \approx 0{,}69$ (i nad mezí pro malé $n$, např. 0,78 pro $n=3$), takže **LL test nerozhodne**. Sada může, ale nemusí být plánovatelná.
 
 **Přesné ověření:** **analýza doby odezvy** pro každou úlohu (iterace $R_i$ a kontrola $R_i \le D_i$), nebo přesný test (Lehoczky) v bodech plánování. Případně ověřit harmonické periody (pak stačí $U \le 1$). Simulace přes hyperperiodu s kritickým okamžikem (všechny úlohy aktivované současně) je doplněk.
+
+*Zdroj vzorců:* [Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174) · [Skripta, str. 170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175)
 
 ## 9.4 Architektury
 

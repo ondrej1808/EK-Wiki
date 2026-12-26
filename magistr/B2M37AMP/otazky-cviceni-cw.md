@@ -16,6 +16,8 @@ Všech 22 otázek, které jsou na stránkách cvičení předmětu `amp_mam` na 
 >
 > Každý bit má vlastní 32bitovou adresu (alias). Změna jednoho bitu je tedy **jeden zápis**: bez masek, kratší kód a hlavně **atomicky** (přerušení se nevklíní mezi čtení a zápis). $alias = base_{alias} + 32\cdot byte + 4\cdot bit$.
 
+*Zdroj vzorců:* [Prezentace 1, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=62) · [Prezentace 4, s. 38](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=38)
+
 ### 2. Jaké výhody to jsou konkrétně pro SRAM a periferie?
 
 > **⚡ Rychlá odpověď**
@@ -47,6 +49,8 @@ Všech 22 otázek, které jsou na stránkách cvičení předmětu `amp_mam` na 
 
 Celý displej se musí obnovit aspoň **50–60krát za sekundu**, lépe 100krát. Při $n$ číslicích přepínám $n$krát rychleji: $t = \dfrac{1}{n f}$. Pro 4 číslice a 50 Hz je to **5 ms** na číslici, pro 100 Hz **2,5 ms**. Moc rychle také ne: roste zátěž CPU a číslice prosvítají do sousedních. Jas klesne na $1/n$.
 
+*Zdroj vzorců:* vlastní odvození, v přednáškách není; zadání [cw, cvičení 2](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/02)
+
 ## Cvičení 3 – Časovač
 
 *Zdroj:* <https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/03>
@@ -66,11 +70,15 @@ Celý displej se musí obnovit aspoň **50–60krát za sekundu**, lépe 100krá
 
 Pro stejnou frekvenci volím PSC **co nejmenší** a ARR co největší. Příklad 1 kHz při 16 MHz: PSC = 0, ARR = 15 999 dá 16 000 kroků (asi 14 bitů); PSC = 15, ARR = 999 jen 1 000 kroků (asi 10 bitů). Mezí je šířka čítače: 16 bitů, TIM2 a TIM5 mají 32.
 
+*Zdroj vzorců:* [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Prezentace 2, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
+
 ### 6. Proč jsou na alternativní funkci dva registry, `AFRL` a `AFRH`?
 
 > **⚡ Rychlá odpověď**
 >
 > Funkcí je 16 (AF0–AF15), tedy **4 bity na pin**. Port má 16 pinů: $16\cdot 4 = 64$ bitů, což se do jednoho 32bitového registru nevejde. `AFRL` (`AFR[0]`) patří pinům 0–7, `AFRH` (`AFR[1]`) pinům 8–15.
+
+*Zdroj vzorců:* [Skripta, str. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48)
 
 ### 7. Jaké výhody má `enum` místo číselných literálů?
 
@@ -134,6 +142,8 @@ TC se čeká před přepnutím směru RS-485, vypnutím USART nebo uspáním. P�
 
 Přijímač se synchronizuje jen na **hranu start bitu**, chyba se pak sčítá celý rámec. U 8N1 se střed stop bitu vzorkuje po 9,5 bitu a posun musí být menší než půl bitu: $0{,}5/9{,}5 = $ **5,3 %** celkem teoreticky. Část spotřebuje nejistota vzorkování (1/16 bitu), proto se v praxi počítá asi **±2 % na každou stranu**. Delší rámec = menší tolerance.
 
+*Zdroj vzorců:* [Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) · [Prezentace 6, s. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43); výpočet 5,3 % je vlastní odvození
+
 ### 13. Co limituje rychlost I²C?
 
 > **⚡ Rychlá odpověď**
@@ -143,6 +153,8 @@ Přijímač se synchronizuje jen na **hranu start bitu**, chyba se pak sčítá 
 **📝 Vysvětlení**
 
 **Náběžná hrana.** Výstupy jsou s otevřeným kolektorem, do 1 táhne vodič jen pull-up, který nabíjí kapacitu sběrnice: $t_r = 0{,}8473\,R_P C_b$. Pro 4,7 kΩ a 100 pF je to 398 ns: na 100 kHz (max. 1000 ns) stačí, na 400 kHz (max. 300 ns) ne. Menší $R_P$ hranu zrychlí, ale omezuje ho proud 3 mA. Dále brzdí **clock stretching** a potvrzování.
+
+*Zdroj vzorců:* [Skripta, str. 121](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126) (pull-up) · $t_r = 0{,}8473\,R_P C_b$ je mimo přednášky: NXP UM10204
 
 ### 14. Jakou hodnotu mají vymazané buňky EEPROM?
 
@@ -168,6 +180,8 @@ Přijímač se synchronizuje jen na **hranu start bitu**, chyba se pak sčítá 
 
 Výjimka na STM32F4: při 6 bitech se zarovnává jen v rámci **bajtu**.
 
+*Zdroj vzorců:* vlastní odvození, zarovnání dat je mimo přednášky (RM0368, kap. 11)
+
 ## Cvičení 8 – RTOS
 
 *Zdroj:* <https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/08>
@@ -185,6 +199,8 @@ Výjimka na STM32F4: při 6 bitech se zarovnává jen v rámci **bajtu**.
 **📝 Vysvětlení**
 
 Podrobně [kapitola 9](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fskripta-09-rtos.md).
+
+*Zdroj vzorců:* [Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174) · [Prezentace 9, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28)
 
 ### 17. Co je mutex, semafor a závod vláken (race condition)?
 
@@ -231,6 +247,8 @@ Podrobně [kapitola 9](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fskripta-09-rtos.md).
 **📝 Vysvětlení**
 
 **Výkon** klesne ($P = CV^2f + I_{leak}V$), **energie** na úlohu ne nutně. Dynamická část je na úlohu stejná ($CV^2\cdot N$ taktů), ale statická teče déle. S úspornými režimy proto obvykle vyhraje **rychle dopočítat a spát**. Nižší frekvence pomůže, když s ní jde snížit i napětí.
+
+*Zdroj vzorců:* [Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188) · [Skripta, str. 189](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194)
 
 ## Cvičení 11 – Integrita
 

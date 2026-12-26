@@ -56,4 +56,4 @@ void DMA2_Stream0_IRQHandler(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 5, s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57) · [Skripta, kap. 5.2 & 5.4, str. 105–106, 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116)
+*Zdroje:* [Prezentace 5, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=60), [s. 61](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61) · [Skripta, kap. 5.2 & 5.4, str. 105–106](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [str. 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116)

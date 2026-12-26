@@ -23,7 +23,7 @@ $$U = \sum_{i=1}^{n} \frac{C_i}{T_i} \le n\left(2^{1/n} - 1\right) \xrightarrow{
 
 (Nutná podmínka je vždy $U \le 1$.)
 
-*Zdroje:* [Prezentace 9, s. 27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=27) · [Skripta, kap. 9.3, str. 169–170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174)
+*Zdroje:* [Prezentace 9, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28) · [Skripta, kap. 9.3, str. 169–170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174)
 
 ### 4. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Odložené zpracování z ISR do RTOS úlohy + ochrana $\text{I}^2\text{C}$ mutexem
 ```c

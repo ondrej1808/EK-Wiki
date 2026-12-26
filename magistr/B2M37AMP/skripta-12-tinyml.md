@@ -1,14 +1,14 @@
 # Skripta 12: Strojové učení na embedded (TinyML)
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 214](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=219) až 226; [Prezentace 12](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 214](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=219) až 226; [Prezentace 12, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
 > - **TinyML** = nasazení hotových sítí na MCU. Výhody: latence, spotřeba, soukromí, provoz bez sítě. Cena: malý model.
-> - **Neuron:** $y = f(\sum w_i x_i + b)$. ReLU je levná (1–2 takty), sigmoid a softmax jen na výstupu.
+> - **Neuron:** $y = f(\sum w_i x_i + b)$. ReLU je levná (1–2 takty), sigmoid a softmax jen na výstupu. ([Prezentace 12, s. 13](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=13))
 > - **Konvoluce** sdílí váhy, má řádově méně parametrů než plně propojená vrstva.
 > - **Postup:** trénink na PC (float32) → pruning, kvantizace, převod do TFLite → TFLite Micro + CMSIS-NN na MCU.
-> - **Kvantizace:** $r = S(q - Z)$. int8 je 4× menší, 2–5× rychlejší, ztráta 1–3 % přesnosti. Váhy symetricky po kanálech, aktivace asymetricky podle kalibrace.
+> - **Kvantizace:** $r = S(q - Z)$. int8 je 4× menší, 2–5× rychlejší, ztráta 1–3 % přesnosti. Váhy symetricky po kanálech, aktivace asymetricky podle kalibrace. ([Skripta, str. 217](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222))
 > - **PTQ** po tréninku (rychlé), **QAT** při tréninku (přesnější).
 > - **Paměť:** váhy do Flash (50–500 kB), aktivace do RAM (tensor arena, 20–200 kB, podle špičky, ne součtu).
 > - **Studie:** klíčová slova (mikrofon → log-mel → CNN), údržba (FFT → autoencoder, chyba nad průměr + 3σ), osoba (96×96, MobileNetV2, ~250 kB, 15 M MAC).
@@ -116,6 +116,8 @@ Každý neuron počítá **vážený součet vstupů** $\sum w_i x_i + b$, tedy 
 - **fixed-point a SIMD** (int8 nebo int16, `SMLAD`: 2–4 MAC za takt na Cortex-M4, Helium MVE na M55 až 8–16 MAC za takt), takže celočíselné kvantizované sítě (CMSIS-NN) jsou rychlé i bez FPU,
 - existence **NPU**: specializované pole stovek MAC jednotek optimalizované jen na tuto operaci a tok dat je řádově efektivnější.
 
+*Zdroj vzorců:* [Prezentace 12, s. 13](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=13) · [Skripta, str. 215](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=220)
+
 ### 2. ReLU; drahé aktivace
 
 > **⚡ Rychlá odpověď**
@@ -127,6 +129,8 @@ Každý neuron počítá **vážený součet vstupů** $\sum w_i x_i + b$, tedy 
 **ReLU** $= \max(0, x)$ je **extrémně levná** (jedno porovnání nebo saturace, v int8 triviální). Nemá exponenciály ani dělení. Dobře se trénuje (neztrácí gradient pro kladné hodnoty), dává řídké aktivace a lze ji **sloučit (fuse)** s předchozí vrstvou (ořezání rozsahu při requantizaci).
 
 **Drahé aktivace** (sigmoid, tanh, softmax, které obsahují exp a dělení) se dávají jen **tam, kde jsou nutné**: typicky **softmax na výstupu** (pravděpodobnosti tříd, jednou na inferenci, malý počet hodnot), případně v rekurentních vrstvách. Na MCU se aproximují tabulkou nebo po částech lineárně.
+
+*Zdroj vzorců:* [Prezentace 12, s. 16](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=16) · [Skripta, str. 215](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=220)
 
 ### 3. Čtyři typy vrstev
 
@@ -291,6 +295,8 @@ Afinní kvantizace: $r = S\,(q - Z)$
 - **Symetrická** ($Z = 0$, rozsah $[-a, a]$): jednodušší a rychlejší výpočet MAC (odpadnou členy se $Z$). Volí se pro **váhy**, které jsou typicky symetricky rozložené kolem 0.
 - **Asymetrická** ($Z \ne 0$): lépe využije rozsah pro **nesymetrická data**. Volí se pro **aktivace** (po ReLU jsou jen nezáporné, symetrická kvantizace by promarnila polovinu rozsahu).
 
+*Zdroj vzorců:* [Skripta, str. 217](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222) · [Prezentace 12, s. 27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=27)
+
 ### 3. Akumulace do int32; requantizace bez dělení
 
 > **⚡ Rychlá odpověď**
@@ -302,6 +308,8 @@ Afinní kvantizace: $r = S\,(q - Z)$
 Součin dvou int8 je až 16bitový a **součet stovek až tisíců** součinů (MAC přes kanály a jádra) by v int8 nebo int16 **přetekl**. Akumuluje se proto do **int32** (dostatečná rezerva) a přičte se i bias (kvantovaný do int32 se scale $S_w S_x$).
 
 **Requantizace:** výsledek je ve scale $S_w S_x$ a je nutné ho převést na výstupní scale $S_y$: $q_y = Z_y + \dfrac{S_w S_x}{S_y}\,acc$. Reálný multiplikátor $M = S_w S_x/S_y$ (typicky v $(0,1)$) se **předem rozloží** na celočíselný **násobitel v pevné čárce** $M_0$ (Q31) a **bitový posun** $n$: $M = M_0 \cdot 2^{-n}$. Requantizace je pak **celočíselné násobení + posun vpravo (se zaokrouhlením)**, **bez dělení a floatu**, nakonec přičtení $Z_y$ a **saturace** na int8 (zároveň realizuje ReLU).
+
+*Zdroj vzorců:* [Skripta, str. 218](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=223) · [Prezentace 12, s. 29](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=29)
 
 ### 4. Per-tensor vs. per-channel; kalibrace aktivací
 

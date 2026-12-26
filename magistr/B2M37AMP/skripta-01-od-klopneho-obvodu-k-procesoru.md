@@ -1,10 +1,10 @@
 # Skripta 1: Od klopného obvodu k procesoru
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=6) až 33; [Prezentace 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=6) až 33; [Prezentace 1, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
-> - **Setup/hold:** data musí být stabilní $t_{su}$ před a $t_h$ po hraně. $T_{min} = t_{cq} + t_{logika} + t_{su}$, $f_{max} = 1/T_{min}$. Porušení holdu nejde opravit nižší frekvencí.
+> - **Setup/hold:** data musí být stabilní $t_{su}$ před a $t_h$ po hraně. $T_{min} = t_{cq} + t_{logika} + t_{su}$, $f_{max} = 1/T_{min}$. Porušení holdu nejde opravit nižší frekvencí. ([Skripta, str. 4](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9), [Skripta, str. 5](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=10))
 > - **Metastabilita** vzniká při asynchronním vstupu. Obrana: dva klopné obvody D za sebou. Snižuje pravděpodobnost, neodstraní ji.
 > - **Automat** = stavový registr + logika následujícího stavu + výstupní logika. Moore: výstup závisí jen na stavu. Mealy: i na vstupu, reaguje o takt dřív, ale přenáší zákmity.
 > - **Řadič:** obvodový (hradla, rychlý, RISC), nebo mikroprogramový (paměť mikroinstrukcí, snadno měnitelný, CISC).
@@ -35,6 +35,8 @@
 **Sekvenční obvod** má vnitřní stav (paměť, klopné obvody), takže výstup závisí na vstupech i na historii: $y = g(x, s)$, $s_{n+1} = h(x, s_n)$.
 
 Čítač je nutně sekvenční. Na stejný vstup (hodinovou hranu) odpovídá pokaždé jinou hodnotou, protože si musí pamatovat, kolik napočítal. Bez paměti by vracel stále stejný výstup.
+
+*Zdroj vzorců:* [Skripta, str. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=6) · [Skripta, str. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=13) · [Prezentace 1, s. 7](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=7)
 
 ### 2. Proč se stav mění jen na hraně hodin; hazardy, determinismus
 
@@ -69,6 +71,8 @@ Mezi dvěma registry vede kombinační logika se zpožděním $t_{comb}$. Pro se
 $T_{clk} \ge t_{cq} + t_{comb,max} + t_{su}$, tedy $f_{max} = 1/(t_{cq} + t_{comb,max} + t_{su})$.
 
 O **setup** rozhoduje **nejdelší** (kritická) cesta. O **hold** rozhoduje **nejkratší** cesta: $t_{cq} + t_{comb,min} \ge t_h$.
+
+*Zdroj vzorců:* [Skripta, str. 4](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9) · [Skripta, str. 5](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=10)
 
 ### 4. Proč setup opraví zpomalení hodin, ale hold ne?
 
@@ -106,6 +110,8 @@ Pravděpodobnost, že stav nerozhodnutý ještě po čase $t$, klesá exponenci�
 
 U **vícebitové sběrnice** se jednotlivé bity mohou ustálit v různých taktech, takže vznikne nekonzistentní slovo (mix staré a nové hodnoty). Řešením je Grayův kód (mění se jen jeden bit), handshake req/ack nebo asynchronní FIFO.
 
+*Zdroj vzorců:* [Skripta, str. 6](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=11) · [Prezentace 1, s. 13](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=13)
+
 ## 1.2 Od automatu k datové cestě
 
 *Zdroj:* [Skripta, str. 7](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=12)
@@ -117,6 +123,8 @@ U **vícebitové sběrnice** se jednotlivé bity mohou ustálit v různých takt
 >
 > - **Moore:** výstup závisí **jen na stavu**, $y = g(s)$. Výstup se mění jen s hranou hodin, je bez glitchů, ale reaguje o takt později.
 > - **Mealy:** výstup závisí na **stavu i vstupu**, $y = g(s, x)$. Reaguje okamžitě (o takt dřív) a často potřebuje méně stavů. Glitche na vstupu se ale propisují přímo na výstup, a ten se tak může měnit i mezi hranami.
+
+*Zdroj vzorců:* [Prezentace 1, s. 17](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=17) · [Skripta, str. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=13)
 
 ### 2. Čtyři kroky syntézy obvodového řadiče
 

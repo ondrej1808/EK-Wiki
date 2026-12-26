@@ -506,7 +506,7 @@
      "otazka": "Dekóduj float32: s = 1, exponent 1000 0000b, zlomek 1100…0b.",
      "jadro": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127} = -1{,}75 \\cdot 2^{128-127} = $ **−3,5**, v paměti `0xC0600000`.",
      "proc": "Zlomek 11b znamená $1/2 + 1/4$, před ním je skrytá jednička: 1,75.",
-     "zdroj": "MAM 2025, D2; odpověď vlastní"
+     "zdroj": "MAM 2025, D2; odpověď vlastní; prezentace 11, s. 13"
     }
    ]
   },
@@ -547,7 +547,7 @@
      "typ": "vysvetli",
      "otazka": "Co je bit-banding a jakou má hlavní výhodu?",
      "jadro": "Každý bit má vlastní 32bitovou adresu (alias): $alias = base_{alias} + 32 \\cdot byte + 4 \\cdot bit$. Změna bitu je jeden zápis, bez masky a **atomicky**.",
-     "zdroj": "cw, cvičení 1, ot. 1; odpověď vlastní"
+     "zdroj": "cw, cvičení 1, ot. 1; odpověď vlastní; prezentace 1, s. 62"
     },
     {
      "id": "cw-bitband-kde",
@@ -577,7 +577,7 @@
      "typ": "odhad",
      "otazka": "Kolik bitů potřebuje výběr ze 16 alternativních funkcí pro port se 16 piny a co z toho plyne?",
      "jadro": "4 bity na pin, $16 \\cdot 4 = 64$ bitů. Do jednoho 32bitového registru se nevejdou, proto `AFRL` pro piny 0–7 a `AFRH` pro piny 8–15.",
-     "zdroj": "cw, cvičení 3, ot. 6; odpověď vlastní"
+     "zdroj": "cw, cvičení 3, ot. 6; odpověď vlastní; skripta, s. 43"
     }
    ]
   },
@@ -593,7 +593,7 @@
       "1 kHz z 16 MHz: PSC 0, ARR 15 999 = 16 000 kroků",
       "PSC 15, ARR 999 = jen 1000 kroků"
      ],
-     "zdroj": "cw, cvičení 3, ot. 5; odpověď vlastní"
+     "zdroj": "cw, cvičení 3, ot. 5; odpověď vlastní; skripta, s. 50"
     },
     {
      "id": "cw-enum",
@@ -645,7 +645,7 @@
      "otazka": "O kolik se smí lišit rychlost vysílače a přijímače UART u rámce 8N1?",
      "jadro": "Střed stop bitu je 9,5 bitu po hraně start bitu a posun musí být pod půl bitu: $0{,}5/9{,}5 = $ **5,3 %** celkem. V praxi asi ±2 % na každou stranu.",
      "proc": "Přijímač se synchronizuje jen na start bit, proto se chyba sčítá přes celý rámec.",
-     "zdroj": "cw, cvičení 4, ot. 12; odpověď vlastní"
+     "zdroj": "cw, cvičení 4, ot. 12; odpověď vlastní; prezentace 6, s. 40 a 43"
     },
     {
      "id": "cw-i2c-limit",
@@ -653,7 +653,7 @@
      "otazka": "I²C má pull-up 4,7 kΩ a kapacitu 100 pF. Vyhoví náběžná hrana pro 100 kHz a pro 400 kHz?",
      "jadro": "$t_r = 0{,}8473\\,R_P C_b = 398$ ns. Pro 100 kHz (max. 1000 ns) **ano**, pro 400 kHz (max. 300 ns) **ne**.",
      "proc": "Do 1 táhne vodič jen pull-up, který nabíjí kapacitu sběrnice. Menší odpor hranu zrychlí, ale omezuje ho proud 3 mA.",
-     "zdroj": "cw, cvičení 4, ot. 13; odpověď vlastní"
+     "zdroj": "cw, cvičení 4, ot. 13; odpověď vlastní; vztah: NXP UM10204, mimo přednášky"
     },
     {
      "id": "cw-eeprom",
@@ -739,7 +739,7 @@
      "otazka": "Snížíš frekvenci jádra na polovinu při stejném napětí. Klesne energie na úlohu?",
      "jadro": "**Ne nutně.** Výkon klesne, ale úloha trvá dvakrát déle. Dynamická energie $CV^2 N$ je stejná a statická část teče déle. Obvykle vyhraje rychle dopočítat a spát.",
      "proc": "Dynamická energie závisí na počtu taktů $N$ a na $V^2$, ne na frekvenci. Pomůže až snížení napětí.",
-     "zdroj": "cw, cvičení 10, ot. 21; odpověď vlastní"
+     "zdroj": "cw, cvičení 10, ot. 21; odpověď vlastní; vztah: skripta, s. 183"
     },
     {
      "id": "cw-crc",
@@ -759,7 +759,7 @@
      "otazka": "Napiš vztah pro frekvenci přetečení časovače a pro střídu PWM v módu 1.",
      "jadro": "$f = \\dfrac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \\dfrac{CCR}{ARR+1}$.",
      "proc": "Předdělička i čítač počítají od nuly, takže hodnota N znamená N + 1 kroků.",
-     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+     "zdroj": "Skripta, s. 50 (perioda) a 52 (střída)"
     },
     {
      "id": "tim-1ms",
@@ -770,7 +770,7 @@
       "jiná možnost: PSC = 8399, ARR = 9",
       "u 16bitového čítače obě hodnoty do 65 535"
      ],
-     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+     "zdroj": "Skripta, s. 50 a 51"
     },
     {
      "id": "tim-takt",
@@ -796,7 +796,7 @@
      "otazka": "LED: takt časovače 84 MHz, PWM 20 kHz, střída 35 %. Urči PSC, ARR, CCR a rozlišení.",
      "jadro": "$84\\,000/20 = 4200$: **PSC = 0, ARR = 4199, CCR = 1470**. Rozlišení $\\log_2 4200 \\approx 12$ bitů.",
      "proc": "Vyšší frekvence PWM znamená méně kroků v periodě, a tedy hrubší střídu.",
-     "zdroj": "Cvičný příklad (AI) č. 1, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 1, cvicne-priklady.md; vztah: skripta, s. 50 a 52"
     }
    ]
   },
@@ -828,14 +828,14 @@
       "PSC podle délky periody",
       "zákmity: filtr `ICxF`"
      ],
-     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+     "zdroj": "Skripta, s. 54"
     },
     {
      "id": "tim-trgo",
      "typ": "vysvetli",
      "otazka": "K čemu slouží signál TRGO a proč je lepší než spuštění z ISR?",
      "jadro": "Časovač jím při události (update, compare) hardwarově spustí ADC, DAC nebo jiný časovač. Okamžik nezávisí na zatížení jádra, nemá proto jitter latence přerušení.",
-     "zdroj": "Skripta, kap. 2.4 (od s. 50)"
+     "zdroj": "Skripta, s. 54–55"
     }
    ]
   },
@@ -860,7 +860,7 @@
       "VCO 100–432 MHz",
       "wait states Flash nastavit před zvýšením taktu"
      ],
-     "zdroj": "Skripta, kap. 2.1 (od s. 34)"
+     "zdroj": "Skripta, s. 36; prezentace 2, s. 10"
     },
     {
      "id": "gpio-bsrr",
@@ -872,7 +872,7 @@
       "horních 16 bitů nuluje",
       "zapsaná 0 nic nemění"
      ],
-     "zdroj": "Skripta, kap. 2.2 (od s. 40)"
+     "zdroj": "Skripta, s. 43"
     },
     {
      "id": "exti-priznak",
@@ -882,7 +882,7 @@
      "body": [
       "rozdíl: `UIF` v `TIMx->SR` se maže zápisem 0"
      ],
-     "zdroj": "Skripta, kap. 2.3 (od s. 44)"
+     "zdroj": "Skripta, s. 48"
     },
     {
      "id": "irq-registry",
@@ -902,7 +902,7 @@
      "typ": "odhad",
      "otazka": "Přerušení na vzorek stojí 100 taktů, jádro běží na 84 MHz. Jaké je zatížení při 10 ksps a při 1 Msps?",
      "jadro": "10 ksps: $10^6$ taktů/s, asi **1,2 %**. 1 Msps: $10^8$ taktů/s, asi **119 %**, data se ztrácejí. Řešením je DMA s přerušením na blok.",
-     "zdroj": "Skripta, kap. 5.1 (od s. 100)"
+     "zdroj": "Skripta, s. 101"
     },
     {
      "id": "dma-overrun",
@@ -936,7 +936,7 @@
      "typ": "odhad",
      "otazka": "Buffer má 1024 vzorků, vzorkuje se 10 kHz, DMA hlásí HT a TC. Kolik času je na zpracování poloviny?",
      "jadro": "$\\dfrac{N/2}{f_s} = 512/10\\,000 = $ **51,2 ms**. Když to CPU nestihne, DMA mu data přepíše.",
-     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md; vztah: prezentace 5, s. 61"
     },
     {
      "id": "dma-cache",
@@ -959,14 +959,14 @@
      "typ": "vysvetli",
      "otazka": "Proč 12bitový SAR převodník potřebuje 12 kroků?",
      "jadro": "Hledá hodnotu **půlením intervalu** od MSB. V každém kroku nastaví jeden bit, porovná výstup vnitřního DAC se vstupem a bit ponechá, nebo smaže.",
-     "zdroj": "Skripta, kap. 5.4 (od s. 108)"
+     "zdroj": "Skripta, s. 109; prezentace 5, s. 48"
     },
     {
      "id": "adc-doba",
      "typ": "odhad",
      "otazka": "ADC má takt 21 MHz, vzorkování 84 cyklů a 12 bitů. Jak dlouho trvá převod a stihne se 10 kHz?",
      "jadro": "$T = (84 + 12)/21\\,\\mathrm{MHz} = $ **4,57 µs**. Perioda 10 kHz je 100 µs, převod se s rezervou stihne.",
-     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md; vztah: prezentace 5, s. 49"
     },
     {
      "id": "adc-impedance",
@@ -974,7 +974,7 @@
      "otazka": "Zdroj signálu má velký odpor. Jak dlouho musí ADC vzorkovat, aby byla chyba pod ½ LSB?",
      "jadro": "$t_s \\ge (R_{src}+R_{ADC})\\,C_{SH} \\ln 2^{N+1}$, pro 12 bitů asi **$9\\tau$**. Prodlouží se tedy `SMPR`, nebo se přidá oddělovací zesilovač.",
      "proc": "Vzorkovací kondenzátor se přes odpor nabíjí exponenciálně a potřebuje čas dosáhnout napětí zdroje.",
-     "zdroj": "Skripta, kap. 5.4 (od s. 108)"
+     "zdroj": "Prezentace 5, s. 57 (tam chyba do ¼ LSB: ln 2^(N+2)); skripta, s. 110"
     },
     {
      "id": "adc-aliasing",
@@ -982,7 +982,7 @@
      "otazka": "Signál 900 Hz vzorkuješ 1 kHz. Jakou frekvenci uvidíš v datech a jde to opravit softwarem?",
      "jadro": "$|900 - 1000| = $ **100 Hz**. Softwarem to opravit nejde. Pomůže analogová dolní propust **před** ADC, nebo $f_s > 2 f_{max}$.",
      "proc": "Vzorky 900 Hz jsou stejné jako vzorky signálu 100 Hz, informace o původní frekvenci v nich není.",
-     "zdroj": "Skripta, kap. 5.4 (od s. 108)"
+     "zdroj": "Prezentace 5, s. 52; skripta, s. 109"
     },
     {
      "id": "adc-snr",
@@ -990,7 +990,7 @@
      "otazka": "Jaký SNR má ideální 12bitový ADC a kolik bitů přidá 16násobné převzorkování?",
      "jadro": "$SNR = 6{,}02 \\cdot 12 + 1{,}76 = $ **74 dB**. Každé 4× přidá 1 bit, 16× tedy **2 bity**.",
      "proc": "Průměr $k$ vzorků zmenší nekorelovaný šum $\\sqrt{k}$krát. Na signálu musí být šum alespoň asi 1 LSB.",
-     "zdroj": "Skripta, kap. 5; výpočet vlastní"
+     "zdroj": "Skripta, s. 109 a 111; prezentace 5, s. 62; výpočet vlastní"
     },
     {
      "id": "adc-retezec",
@@ -1004,7 +1004,7 @@
       "časovač spustit jako poslední"
      ],
      "proc": "Spouštění z ISR má jitter, protože latence přerušení kolísá.",
-     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 5, cvicne-priklady.md; prezentace 5, s. 60"
     }
    ]
   },
@@ -1024,14 +1024,14 @@
      "otazka": "Spočítej BRR pro 9600 Bd z PCLK 16 MHz při 16násobném převzorkování.",
      "jadro": "$16\\,000\\,000/9600 = 1666{,}7$, zaokrouhleno **1667 = `0x683`**. Skutečně 9598 Bd, chyba −0,02 %.",
      "proc": "Dolní 4 bity BRR jsou zlomková část děliče, proto se podíl $f_{PCLK}/baud$ zapíše přímo.",
-     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md; vztah: prezentace 6, s. 40"
     },
     {
      "id": "uart-brr-115200",
      "typ": "odhad",
      "otazka": "Spočítej BRR pro 115 200 Bd z PCLK 42 MHz a ověř chybu rychlosti.",
      "jadro": "$42\\,000\\,000/115\\,200 = 364{,}6$, zaokrouhleno **365 = `0x16D`**. Skutečně 115 068 Bd, chyba −0,11 %, vyhoví.",
-     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 2, cvicne-priklady.md; vztah: prezentace 6, s. 40"
     },
     {
      "id": "rs485-zapojeni",
@@ -1079,7 +1079,7 @@
      "otazka": "I²C na STM32F4: PCLK1 = 42 MHz, 100 kHz. Urči CCR a TRISE.",
      "jadro": "$CCR = f_{PCLK1}/(2 f_{SCL}) = 42\\,000/200 = $ **210**, $TRISE = 42 + 1 = $ **43**.",
      "proc": "CCR je délka půlperiody SCL v taktech PCLK1. TRISE odpovídá nejdelší povolené náběžné hraně 1000 ns.",
-     "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md; vztah: RM0368, s. 503–504"
     },
     {
      "id": "i2c-eeprom",
@@ -1093,7 +1093,7 @@
       "přečíst bajt, **NACK**, STOP"
      ],
      "obrazek": "magistr/B2M37AMP/img/cv-i2c-eeprom.svg",
-     "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md; datový list CAT24C256"
     },
     {
      "id": "spi-mody",
@@ -1115,7 +1115,7 @@
      ],
      "proc": "595 má posuvný a výstupní registr. Během posouvání se výstupy nemění.",
      "obrazek": "magistr/B2M37AMP/img/cv-spi-595.svg",
-     "zdroj": "Cvičný příklad (AI) č. 4, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 4, cvicne-priklady.md; prezentace 6, s. 18"
     }
    ]
   },
@@ -1173,14 +1173,14 @@
      "otazka": "Napiš vytížení procesoru a řekni, co znamená podmínka $U \\le 1$ pro EDF a pro RMS.",
      "jadro": "$U = \\sum C_i/T_i$. $U \\le 1$ je nutná vždy. Pro **EDF** s $D = T$ je i postačující, pro **RMS** ne.",
      "proc": "Při $U > 1$ úlohy žádají víc času, než procesor má, a nestihne je žádný plánovač.",
-     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+     "zdroj": "Skripta, s. 169"
     },
     {
      "id": "rtos-rms",
      "typ": "vzorec",
      "otazka": "Jak RMS přiděluje priority a jaká je Liuova–Laylandova mez?",
      "jadro": "**Kratší perioda = vyšší priorita.** Sada je jistě plánovatelná při $U \\le n(2^{1/n} - 1)$: 1; 0,828; 0,780; limita 0,693.",
-     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+     "zdroj": "Skripta, s. 169; prezentace 9, s. 28"
     },
     {
      "id": "rtos-nad-mezi",
@@ -1190,14 +1190,14 @@
      "body": [
       "výjimka: u harmonických period (každá je násobkem kratší) stačí $U \\le 1$"
      ],
-     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+     "zdroj": "Skripta, s. 169 a 170"
     },
     {
      "id": "rtos-rta",
      "typ": "vzorec",
      "otazka": "Napiš iterační vztah pro nejhorší dobu odezvy úlohy a řekni, co znamená zaokrouhlení nahoru.",
      "jadro": "$R_i = C_i + \\sum_{j \\in hp(i)} \\lceil R_i/T_j \\rceil C_j$, začíná se od $C_i$, podmínka $R_i \\le D_i$. Strop je počet aktivací úlohy $j$ s vyšší prioritou během $R_i$.",
-     "zdroj": "Skripta, kap. 9.3 (od s. 169)"
+     "zdroj": "Skripta, s. 170; prezentace 9, s. 32"
     },
     {
      "id": "rtos-rta-priklad",
@@ -1209,7 +1209,7 @@
       "$= 3 + 3 + 4 = 10$, hodnota se ustálila",
       "$U = 0{,}814$ je nad mezí 0,780"
      ],
-     "zdroj": "Cvičný příklad (AI), vztah ze skript, kap. 9.3"
+     "zdroj": "Cvičný příklad (AI); vztah: skripta, s. 170"
     }
    ]
   },
@@ -1268,7 +1268,7 @@
      "typ": "vysvetli",
      "otazka": "Popiš inverzi priority na úlohách H (vysoká), M (střední) a L (nízká).",
      "jadro": "L drží mutex, H na něj čeká. M mutex nepotřebuje, ale předběhne L. L nemůže mutex uvolnit, takže **H čeká na M** neomezeně dlouho.",
-     "zdroj": "Skripta, kap. 9.5 (od s. 172)"
+     "zdroj": "Skripta, s. 173"
     },
     {
      "id": "rtos-dedeni",
@@ -1312,7 +1312,7 @@
      "typ": "odhad",
      "otazka": "IWDG: LSI 32 kHz, dělička 64, požadovaný čas 5 s. Urči RLR a nejkratší skutečný čas při LSI 47 kHz.",
      "jadro": "$32\\,000/64 = 500$ Hz, $RLR = 5 \\cdot 500 - 1 = $ **2499**. Při 47 kHz: $2500 \\cdot 64/47\\,000 = $ **3,4 s**. Obnovovat se musí častěji.",
-     "zdroj": "Cvičný příklad (AI) č. 9, cvicne-priklady.md"
+     "zdroj": "Cvičný příklad (AI) č. 9, cvicne-priklady.md; vztah: prezentace 10, s. 63"
     },
     {
      "id": "wdg-rozdil",
@@ -1344,7 +1344,7 @@
      "otazka": "Kdy se vyplatí hlubší režim spánku? Napiš podmínku pro délku spánku.",
      "jadro": "Když spánek trvá déle než $t_{BE} = \\dfrac{\\Delta E_{wake}}{P_1 - P_2}$, kde $P_1$ je příkon mělčího a $P_2$ hlubšího režimu.",
      "proc": "$\\Delta E_{wake}$ je energie navíc na probuzení z hlubšího režimu. Musí se vrátit úsporou příkonu během spánku.",
-     "zdroj": "Skripta, kap. 10.4 (od s. 188)"
+     "zdroj": "Skripta, s. 189; prezentace 10, s. 40"
     }
    ]
   },
@@ -1357,21 +1357,21 @@
      "otazka": "Napiš maximální frekvenci cesty mezi dvěma klopnými obvody.",
      "jadro": "$f_{max} = \\dfrac{1}{t_{cq} + t_{comb,max} + t_{su}}$. Rozhoduje **nejdelší** kombinační cesta.",
      "proc": "Data musí po hraně vystoupit z prvního obvodu, projít logikou a být ustálená $t_{su}$ před další hranou.",
-     "zdroj": "Skripta, kap. 1.1 (od s. 1)"
+     "zdroj": "Skripta, s. 4 a 5"
     },
     {
      "id": "obv-hold",
      "typ": "co-kdyz",
      "otazka": "Obvod porušuje hold. Pomůže snížit frekvenci hodin?",
      "jadro": "**Ne.** Podmínka $t_{cq} + t_{comb,min} \\ge t_h$ periodu neobsahuje, jde o děj po téže hraně. Pomůže prodloužit nejkratší cestu. Zpomalení opraví jen setup.",
-     "zdroj": "Skripta, kap. 1.1 (od s. 1)"
+     "zdroj": "Skripta, s. 5"
     },
     {
      "id": "obv-metastabilita",
      "typ": "vysvetli",
      "otazka": "Co je metastabilita a proč ji nejde úplně odstranit?",
      "jadro": "Vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Asynchronní vstup může okno vždy trefit. Dva obvody za sebou jen **sníží pravděpodobnost** chyby.",
-     "zdroj": "Skripta, kap. 1.1 (od s. 1)"
+     "zdroj": "Skripta, s. 6; prezentace 1, s. 12 a 13"
     }
    ]
   }

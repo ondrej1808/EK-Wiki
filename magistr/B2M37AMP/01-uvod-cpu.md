@@ -37,7 +37,7 @@ Postupným dělením $16$: $162 \div 16 = 10$ (zbytek $2$), $10 \div 16 = 0$ (zb
 
 $$162_{10} = \mathbf{\texttt{0xA2}} = \texttt{0b1010\_0010} \qquad (10 \cdot 16 + 2 = 162)$$
 
-*Zdroje:* [Prezentace 1, s. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=43) · [Skripta, kap. 1.3, str. 24](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=29)
+*Zdroje:* vlastní výpočet, převody soustav jsou mimo přednášky
 
 ---
 

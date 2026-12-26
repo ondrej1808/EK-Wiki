@@ -33,7 +33,7 @@ Asynchronní rozhraní bod-bod **bez vodiče hodin** (shodný *baud rate*, start
 ### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Proč se u RS-485 / CAN používá diferenciální přenos a zakončovací odpory $120\,\Omega$?
 Diferenciální pár (rozdíl napětí dvou vodičů) potlačuje soufázové rušení (*common-mode*) a rozdíly zemních potenciálů. Zakončovací odpory rovné charakteristické impedanci vedení ($Z_0 \approx 120\,\Omega$) na obou koncích pohlcují energii hrany a brání odrazům signálu.
 
-*Zdroje:* [Prezentace 6, s. 43–45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43) · [Skripta, kap. 6.4, str. 124–125](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129)
+*Zdroje:* [Prezentace 6, s. 45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=45), [s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47) · [Skripta, kap. 6.4, str. 124–125](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129)
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Výpočet `USART_BRR` a neblokující příjem přes kruhový buffer (FIFO)
 Pro $f_{\text{PCLK}} = 16\text{ MHz}$, oversampling $16\times$ a rychlost $115\,200\text{ Bd}$:

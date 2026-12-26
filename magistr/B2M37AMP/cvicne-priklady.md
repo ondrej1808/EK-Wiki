@@ -6,15 +6,15 @@
 
 **Vzorce, které se hodí mít v ruce**
 
-| Co | Vztah |
-|---|---|
-| perioda časovače | $f = \dfrac{f_{TIM}}{(PSC+1)(ARR+1)}$ |
-| střída PWM mód 1 | $D = \dfrac{CCR}{ARR+1}$ |
-| UART (16× převzorkování) | $BRR = f_{PCLK}/baud$ (zaokrouhlit, dolní 4 bity = zlomek) |
-| I²C standard | $CCR = \dfrac{f_{PCLK1}}{2 f_{SCL}}$, $TRISE = f_{PCLK1}[\text{MHz}] \cdot 1 + 1$ |
-| ADC převod | $T = (n_{SMP} + 12)/f_{ADC}$ pro 12 bitů |
-| IWDG | $T = \dfrac{presc \cdot (RLR+1)}{f_{LSI}}$ |
-| WWDG | $T = \dfrac{4096 \cdot 2^{WDGTB} \cdot (T[5{:}0]+1)}{f_{PCLK1}}$ |
+| Co | Vztah | Zdroj |
+|---|---|---|
+| perioda časovače | $f = \dfrac{f_{TIM}}{(PSC+1)(ARR+1)}$ | [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) |
+| střída PWM mód 1 | $D = \dfrac{CCR}{ARR+1}$ | [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57) |
+| UART (16× převzorkování) | $BRR = f_{PCLK}/baud$ (zaokrouhlit, dolní 4 bity = zlomek) | [Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) |
+| I²C standard | $CCR = \dfrac{f_{PCLK1}}{2 f_{SCL}}$, $TRISE = f_{PCLK1}[\text{MHz}] \cdot 1 + 1$ | mimo přednášky: RM0368, s. 503–504 |
+| ADC převod | $T = (n_{SMP} + 12)/f_{ADC}$ pro 12 bitů | [Prezentace 5, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49) |
+| IWDG | $T = \dfrac{presc \cdot (RLR+1)}{f_{LSI}}$ | [Prezentace 10, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63) |
+| WWDG | $T = \dfrac{4096 \cdot 2^{WDGTB} \cdot (T[5{:}0]+1)}{f_{PCLK1}}$ | [Prezentace 10, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62) (takt), mimo přednášky: RM0368, s. 429 |
 
 > [!important] Takt časovače
 >
@@ -53,6 +53,8 @@ uhel(st):                      // 0..180 stupnu
 
 Servo se napájí z vlastních 5 V, zemi má společnou s MCU.
 
+*Zdroj vzorců:* [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57) · [Prezentace 2, s. 53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=53) (servo 1–2 ms)
+
 ---
 
 ## 2. UART a RS-485 (BRR a řízení směru)
@@ -88,6 +90,8 @@ posli(buf, n):
 >
 > Čeká se na **TC**, ne na TXE. TXE znamená jen prázdný datový registr, poslední bajt se teprve vysouvá a předčasné `DE = 0` by ho uřízlo.
 
+*Zdroj vzorců:* [Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) (BRR) · [Prezentace 6, s. 45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=45) (zapojení) · [Prezentace 6, s. 46](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=46) (DE a TC)
+
 ---
 
 ## 3. I²C paměť EEPROM CAT24C256
@@ -104,6 +108,8 @@ posli(buf, n):
 **📝 Vysvětlení**
 
 ![EEPROM CAT24C256 na sběrnici I2C s pull-up rezistory](magistr/B2M37AMP/img/cv-i2c-eeprom.svg)
+
+*Vlastní zapojení podle datového listu CAT24C256 (onsemi; adresa čipu s. 5), mimo přednášky. Pull-upy na sběrnici I²C:* [Skripta, str. 121](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126) · [Prezentace 6, s. 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=20)
 
 **Výpočet:** $CCR = 42\,000\,000/(2 \cdot 100\,000) = 210$, $TRISE = 42 + 1 = 43$, `CR2.FREQ = 42`.
 
@@ -126,6 +132,8 @@ cti(adr):
 > - Zápis stránky při 400 kHz trvá asi 1,5 ms na sběrnici + až 5 ms v čipu. Celá paměť (512 stránek) tedy asi 3,3 s, po jednotlivých bajtech přes 160 s jen na čekání.
 > - Poslední čtený bajt se potvrzuje **NACK**.
 
+*Zdroj vzorců:* CCR a TRISE mimo přednášky: RM0368, s. 503–504 · [cw, cvičení 4](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/04)
+
 ---
 
 ## 4. SPI: 74HC595 a sériová paměť
@@ -142,6 +150,8 @@ cti(adr):
 **📝 Vysvětlení**
 
 ![Řízení osmi LED přes posuvný registr 74HC595 z SPI](magistr/B2M37AMP/img/cv-spi-595.svg)
+
+*Vlastní zapojení podle datového listu SN74HC595 (TI), který je na* [cw, cvičení 2](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/02)*. Posuvný registr na SPI a zápis hranou:* [Prezentace 6, s. 18](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=18)
 
 595 má dva registry: **posuvný** (hodiny SHCP) a **výstupní** (hodiny STCP). Během posouvání se výstupy nemění, přepíší se naráz hranou STCP. Data bere na náběžné hraně, to je mód 0 (CPOL = 0, CPHA = 0), MSB první, takže MSB skončí na Q7.
 
@@ -208,6 +218,8 @@ main:
 
 Před ADC patří dolní propust s mezní frekvencí pod 5 kHz (Nyquist).
 
+*Zdroj vzorců:* [Prezentace 5, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=60) (TIM2 → ADC → DMA) · [Prezentace 5, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49) (doba převodu) · [Prezentace 5, s. 61](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61) (lhůta HT/TC) · [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) (Δf)
+
 ---
 
 ## 6. Tlačítko přes EXTI s ošetřením zákmitů
@@ -247,6 +259,8 @@ ISR TIM3:
 >
 > Bez hodin `SYSCFG` se EXTICR nezapíše a vše poběží z portu A. `UG` nastaví `UIF`, proto se příznak musí smazat **před** povolením `UIE`, jinak přijde falešné přerušení.
 
+*Zdroj vzorců:* [Skripta, str. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53) (EXTI) · [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) (časovač)
+
 ---
 
 ## 7. LED WS2812 časovačem a DMA
@@ -267,6 +281,8 @@ ISR TIM3:
 $ARR = 16\,\text{MHz} \cdot 1{,}25\ \mu s - 1 = 19$, $CCR_0 = 5$ (312,5 ns), $CCR_1 = 14$ (875 ns).
 
 ![Bity WS2812 při ARR 19](magistr/B2M37AMP/img/ws2812-bity.svg)
+
+*Mimo přednášky: časy podle datového listu WS2812B, úloha* [cw, domácí úkol 6](https://cw.fel.cvut.cz/wiki/courses/amp_mam/homeworks/06)*. Vztah pro ARR a střídu:* [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
 
 Kontrola spodních časů: bit 0 má v nule 937,5 ns, bit 1 má 375 ns, obojí je v mezích.
 
@@ -321,6 +337,8 @@ sekundy = (s >> 4) * 10 + (s & 0x0F)
 
 Sekundy a minuty čti **jedním** přenosem, jinak může mezi nimi přeskočit minuta.
 
+*Zdroj vzorců:* [Prezentace 10, s. 38](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=38) (probuzení RTC) · děličky 1 Hz mimo přednášky: RM0368, s. 436–437
+
 ---
 
 ## 9. Watchdog
@@ -354,3 +372,6 @@ obnova (v case 25,0 az 49,9 ms): CR = 0x7F
 ```
 
 Watchdog se neobnovuje v ISR časovače: přerušení běží dál, i když se hlavní program zasekl.
+
+*Zdroj vzorců:* [Prezentace 10, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63) (IWDG) · [Prezentace 10, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62) (IWDG a WWDG) · krok a okno WWDG mimo přednášky: RM0368, s. 429–431
+

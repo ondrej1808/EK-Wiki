@@ -49,6 +49,8 @@ Soubor „MAM 2025 Otázky, příklady“ (P. Skalický, katedra radioelektronik
 
 ![Časování zápisu do paměti RAM](magistr/B2M37AMP/img/mam-zapis-ram.svg)
 
+*Překresleno podle: MAM 2025, ot. 28 a C2; soubor je na* [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) *(mimo přednášky).*
+
 ### Brány, přerušení a periferie
 
 29. **Co lze nastavit u pinu ARM?** Režim (vstup, výstup, alternativní funkce, analog), push-pull/open-drain, rychlost, pull-up/pull-down, číslo alternativní funkce, zámek konfigurace.
@@ -56,6 +58,8 @@ Soubor „MAM 2025 Otázky, příklady“ (P. Skalický, katedra radioelektronik
 31. **Lze vnější přerušení na libovolném vývodu?** Ano, na kterémkoli GPIO, ale linka je dána číslem pinu a obslouží jen jeden port.
 32. **Přerušení na PA0 a PC0 současně?** Ne, oba patří lince EXTI0 a multiplexer vybere jediný port. Každý samostatně ano.
 33. **Bit-banding (alias)** umožní měnit jeden bit v RAM nebo periferii **jediným atomickým zápisem** slova: $alias = base + byte\_offset \cdot 32 + bit \cdot 4$.
+
+    *Zdroj vzorce:* [Prezentace 1, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=62)
 34. **Připojení relé na výstup:** přes tranzistor (NPN nebo N-MOS) s odporem v bázi/hradle, k cívce antiparalelně dioda. Pin sám proud cívky nedá a napěťová špička by ho zničila.
 35. **Pulzně šířkový modulátor** slouží k řízení výkonu (motor, LED, měnič) nebo jako DAC s dolní propustí.
 36. **Periferie navázané na časovač:** PWM, Input Capture, Output Compare, vstup enkodéru, spouštění ADC a DAC, žádosti DMA, další časovače (TRGO).
@@ -102,6 +106,8 @@ Soubor „MAM 2025 Otázky, příklady“ (P. Skalický, katedra radioelektronik
 | 74165 (paralelně → sériově) | data na A–H, SH/LD = 0 a zpět 1, pak 8× CLK | úroveň LD = 0 |
 
 ![Zápis 56h do 74164](magistr/B2M37AMP/img/mam-zapis-164.svg)
+
+*Překresleno podle: MAM 2025, oddíl B1 a B3; soubor je na* [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) *(mimo přednášky).*
 
 **Odstupy:** data stabilní aspoň $t_{su}$ před a $t_h$ po aktivní hraně, pulz dlouhý aspoň $t_W$. Čísla pro 74HC jsou v tabulce v [praktických příkladech](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fprakticke-priklady.md). U 165 je vstup A u nás bit 0 a H bit 7, takže H (MSB) vychází první.
 
@@ -155,6 +161,8 @@ uint16_t cti165(void)
 
 ![Čtení devíti bitů ze 74165](magistr/B2M37AMP/img/mam-cteni-165.svg)
 
+*Překresleno podle: MAM 2025, oddíl B3; soubor je na* [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) *(mimo přednášky).*
+
 Pro 56h a SER = s vyjde $v = 2 \cdot 56h + s$ = `0xAC` nebo `0xAD`. Proměnná musí mít aspoň 9 bitů. Vstup INH (15) je na GND.
 
 ---
@@ -196,6 +204,8 @@ Pro 56h a SER = s vyjde $v = 2 \cdot 56h + s$ = `0xAC` nebo `0xAD`. Proměnná m
 ### D2. Pohyblivá čárka IEEE 754 (32 bitů)
 
 $x = (-1)^s \cdot 1{,}f \cdot 2^{e-127}$. Pozor, zadání uvádí **nejdřív exponent**, znaménko je první bit druhé skupiny (norma se v zadání jmenuje chybně 768).
+
+*Zdroj vzorce:* [Prezentace 11, s. 13](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13) (pole a bias 127) · [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)
 
 | Exponent | s, zlomek | Výpočet | Hodnota | Zápis v paměti |
 |---|---|---|---|---|

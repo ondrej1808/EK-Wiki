@@ -1,16 +1,16 @@
 # Skripta 2: Čas, hodiny a periferie
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 34](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=39) až 57; [Prezentace 2](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 34](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=39) až 57; [Prezentace 2, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
 > - **Zdroje hodin:** HSI 16 MHz RC (±1–2 %, náběh µs), HSE krystal (±30 ppm, ms), LSI ~32 kHz (nepřesný), LSE 32 768 Hz (±20 ppm, až 2 s).
-> - **PLL:** $f = \frac{f_{in}}{M} \cdot N / P$. Příklad 16/8 · 168/4 = 84 MHz. Před zvýšením taktu nastav Flash wait states, vzor „zapni ON → čekej na RDY → přepni“.
+> - **PLL:** $f = \frac{f_{in}}{M} \cdot N / P$. Příklad 16/8 · 168/4 = 84 MHz. Před zvýšením taktu nastav Flash wait states, vzor „zapni ON → čekej na RDY → přepni“. ([Skripta, str. 36](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41))
 > - **Každá periferie potřebuje hodiny v RCC**, jinak zápisy do registrů nemají účinek.
 > - **GPIO:** `MODER` (00 vstup, 01 výstup, 10 AF, 11 analog), `OTYPER`, `OSPEEDR`, `PUPDR`, `IDR`, `ODR`, `BSRR`, `AFR`. `BSRR` je atomický, dolních 16 bitů nastavuje, horních 16 nuluje, při shodě vyhrává nastavení.
 > - **Přerušení:** hardware uloží 8 registrů (~12 taktů), skok přes vektorovou tabulku, návrat přes `EXC_RETURN`. Nižší číslo = vyšší priorita. Tail-chaining ~6 taktů.
 > - **EXTI:** linka = číslo pinu, port vybírá `SYSCFG_EXTICR`. Příznak se maže zápisem **1** do `PR`.
-> - **Časovač:** $f = \frac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \frac{CCR}{ARR+1}$. `UIF` se maže zápisem **0**. Takt časovače je 2× PCLK, když je předdělička APB > 1.
+> - **Časovač:** $f = \frac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \frac{CCR}{ARR+1}$. `UIF` se maže zápisem **0**. Takt časovače je 2× PCLK, když je předdělička APB > 1. ([Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57))
 > - **Stínové registry** (ARPE, OCxPE) mění periodu a střídu až při update, bez zákmitu. **Dead-time** brání sepnutí obou tranzistorů můstku. **Input Capture** uloží CNT na hraně.
 
 > [!note] Registry podle rodiny
@@ -80,6 +80,8 @@ Hardware stabilitu hlídá vlastním čítačem: po určitém počtu stabilních
 3. **Dělí P:** z VCO se získá systémový takt (a přes Q takt pro USB).
 
 **Ověření:** $8~\text{MHz}/8 = 1~\text{MHz}$, $1\cdot 336 = 336~\text{MHz}$ (VCO v rozsahu), $336/2 = 168~\text{MHz}$ = SYSCLK (STM32F407). Pro USB s Q = 7 vyjde $336/7 = 48~\text{MHz}$.
+
+*Zdroj vzorců:* [Skripta, str. 36](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41) · [Prezentace 2, s. 10](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=10)
 
 ### 5. Wait states Flash
 
@@ -283,6 +285,8 @@ Díky tomu je **přenositelný**. RTOS (tick plánovače) a HAL (`HAL_Delay`, `H
 >
 > Pro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9.
 
+*Zdroj vzorců:* [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Prezentace 2, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
+
 ### 2. Střída PWM a plynulá změna
 
 > **⚡ Rychlá odpověď**
@@ -294,6 +298,8 @@ Díky tomu je **přenositelný**. RTOS (tick plánovače) a HAL (`HAL_Delay`, `H
 $D = \dfrac{CCR}{ARR+1}$ (PWM mód 1, hranové zarovnání). Např. ARR = 999 a CCR = 250 dává 25 %.
 
 Změnu bez zákmitu zajistí **preload** (stínové registry, bit `OCxPE` pro CCR a `ARPE` pro ARR). Software zapisuje do preload registru a hardware hodnotu převezme až při update události, tedy na začátku další periody. Nevznikne tak zkrácený nebo dvojitý puls uprostřed periody.
+
+*Zdroj vzorců:* [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57) · [Prezentace 2, s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52)
 
 ### 3. Hranově vs. středově zarovnaná PWM
 

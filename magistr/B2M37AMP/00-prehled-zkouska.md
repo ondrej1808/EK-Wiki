@@ -58,25 +58,25 @@ Kapitoly 8, 12 a 13 stačí na úrovni „Jádro kapitoly“ a kartiček. Předn
 
 ## Tahák vzorců
 
-| Téma | Vztah |
-|---|---|
-| Maximální frekvence | $f_{max} = 1/(t_{cq} + t_{logika} + t_{su})$ |
-| PLL | $f = f_{in}/M \cdot N/P$ |
-| Časovač | $f = \dfrac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \dfrac{CCR}{ARR+1}$ |
-| UART | $BRR \approx f_{PCLK}/baud$ |
-| Morse | $T_{dit} = 1200/WPM$ ms |
-| ADC | $1\,LSB = U_{ref}/2^n$, $SNR = 6{,}02n + 1{,}76$ dB |
-| Vzorkování | $f_s > 2f_{max}$, $\Delta f = f_s/N$ |
-| DDS | $f_{out} = \Delta\varphi \cdot f_s / 2^N$ |
-| Qm.n | $x = X/2^n$, rozsah $\langle -2^{m-1};\ 2^{m-1}-2^{-n} \rangle$ |
-| Amdahl | $S = \dfrac{1}{(1-p) + p/N}$ |
-| RMS | $\sum C_i/T_i \le n(2^{1/n}-1)$ |
-| Doba odezvy | $R_i = C_i + \sum \lceil R_i/T_j \rceil C_j$ |
-| Spotřeba | $P = CV^2f + I_{leak}V$, $t = Q_{bat}/I_{avg}$ |
-| IWDG | $T = presc \cdot (RLR+1)/f_{LSI}$ |
-| WWDG | $T = 4096 \cdot 2^{WDGTB} \cdot (T_{5:0}+1)/f_{PCLK1}$ |
-| Kvantizace | $r = S(q - Z)$ |
-| Bit-banding | $alias = base + 32 \cdot byte + 4 \cdot bit$ |
+| Téma | Vztah | Zdroj |
+|---|---|---|
+| Maximální frekvence | $f_{max} = 1/(t_{cq} + t_{logika} + t_{su})$ | [Skripta, str. 4](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9), [str. 5](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=10) |
+| PLL | $f = f_{in}/M \cdot N/P$ | [Skripta, str. 36](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41) |
+| Časovač | $f = \dfrac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \dfrac{CCR}{ARR+1}$ | [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57) |
+| UART | $BRR \approx f_{PCLK}/baud$ | [Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) |
+| Morse | $T_{dit} = 1200/WPM$ ms | mimo přednášky: konvence slova PARIS |
+| ADC | $1\,LSB = U_{ref}/2^n$, $SNR = 6{,}02n + 1{,}76$ dB | [Skripta, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [Prezentace 5, s. 38](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=38) |
+| Vzorkování | $f_s > 2f_{max}$, $\Delta f = f_s/N$ | [Prezentace 5, s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52), [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) |
+| DDS | $f_{out} = \Delta\varphi \cdot f_s / 2^N$ | [Prezentace 5, s. 44](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44) |
+| Qm.n | $x = X/2^n$, rozsah $\langle -2^{m-1};\ 2^{m-1}-2^{-n} \rangle$ | [Skripta, str. 200](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205) |
+| Amdahl | $S = \dfrac{1}{(1-p) + p/N}$ | [Skripta, str. 155](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160) |
+| RMS | $\sum C_i/T_i \le n(2^{1/n}-1)$ | [Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174) |
+| Doba odezvy | $R_i = C_i + \sum \lceil R_i/T_j \rceil C_j$ | [Skripta, str. 170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175) |
+| Spotřeba | $P = CV^2f + I_{leak}V$, $t = Q_{bat}/I_{avg}$ | [Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [Skripta, str. 191](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196) |
+| IWDG | $T = presc \cdot (RLR+1)/f_{LSI}$ | [Prezentace 10, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63) |
+| WWDG | $T = 4096 \cdot 2^{WDGTB} \cdot (T_{5:0}+1)/f_{PCLK1}$ | [Prezentace 10, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62) (takt), mimo přednášky: RM0368, s. 429 |
+| Kvantizace | $r = S(q - Z)$ | [Skripta, str. 217](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222) |
+| Bit-banding | $alias = base + 32 \cdot byte + 4 \cdot bit$ | [Prezentace 1, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=62) |
 
 ## Polarity, které se pletou
 

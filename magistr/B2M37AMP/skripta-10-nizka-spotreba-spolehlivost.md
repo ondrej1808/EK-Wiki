@@ -1,15 +1,15 @@
 # Skripta 10: Nízká spotřeba a spolehlivost
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 182](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=187) až 197; [Prezentace 10](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 182](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=187) až 197; [Prezentace 10, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
-> - **Dynamická spotřeba** $P \propto C V^2 f$: poloviční napětí = čtvrtina. **Statická** $P = I_{leak} V$, roste exponenciálně s teplotou, softwarem ji sníží jen odpojení domény.
+> - **Dynamická spotřeba** $P \propto C V^2 f$: poloviční napětí = čtvrtina. **Statická** $P = I_{leak} V$, roste exponenciálně s teplotou, softwarem ji sníží jen odpojení domény. ([Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [Prezentace 10, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=8))
 > - **Žebřík režimů:** Sleep (stovky µA, 1–5 µs) → Stop (jednotky µA, 50 µs–2 ms, RAM drží) → Standby (stovky nA, reset) → Shutdown (20–50 nA, reset).
 > - **Vstup:** `WFI`/`WFE` + bit `SLEEPDEEP` + `PWR` (PDDS 0 = Stop, 1 = Standby). `SLEEPONEXIT` uspí po návratu z ISR.
 > - **Po Stop běží MCU z HSI/MSI**, PLL se musí znovu nastartovat. Po Standby začíná program od začátku.
-> - **Break-even:** $T_{BE} = \frac{E_{w,deep} - E_{w,shallow}}{P_{shallow} - P_{deep}}$. Delší spánek než $T_{BE}$ → vyplatí se hlubší režim.
-> - **Race-to-sleep:** rychle spočítat a spát. Životnost = kapacita / $I_{avg}$, kde $I_{avg} = \frac{1}{T}\int i\,dt$.
+> - **Break-even:** $T_{BE} = \frac{E_{w,deep} - E_{w,shallow}}{P_{shallow} - P_{deep}}$. Delší spánek než $T_{BE}$ → vyplatí se hlubší režim. ([Skripta, str. 189](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [Prezentace 10, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40))
+> - **Race-to-sleep:** rychle spočítat a spát. Životnost = kapacita / $I_{avg}$, kde $I_{avg} = \frac{1}{T}\int i\,dt$. ([Skripta, str. 191](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196))
 > - **BOR** resetuje pod kritickým napětím, **PVD** přeruší dřív a dá čas uložit stav.
 > - **IWDG:** vlastní LSI, běží i ve Stop/Standby, nejde vypnout. **WWDG:** z PCLK1, obnova jen v okně. Příčina resetu je v `RCC_CSR`.
 > - **Tickless idle:** RTOS zastaví tik a spí až do nejbližší události.
@@ -37,6 +37,8 @@
 - **Dynamická:** vzniká **přepínáním** tranzistorů, tedy nabíjením a vybíjením kapacit, $P_{dyn} \approx \alpha C V^2 f$. Potlačuje se snížením **frekvence a napětí** (DVFS), **clock gatingem** (vypnout hodiny nepoužitých bloků), méně přepnutími (méně aktivity, kratší běh) a spánkem jádra.
 - **Statická:** **svodové proudy** tranzistorů, které tečou, i když nic nepřepíná (subthreshold leakage, gate leakage). Závisí na napětí, teplotě a výrobním procesu. Potlačuje se jen **odpojením napájení (power gating)** domén (Standby, Shutdown), snížením napětí (LP regulátor) a volbou procesu nebo rodiny MCU s nízkým svodem.
 
+*Zdroj vzorců:* [Prezentace 10, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=8) · [Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188)
+
 ### 2. Proč je škálování napětí účinnější
 
 > **⚡ Rychlá odpověď**
@@ -48,6 +50,8 @@
 $P \propto C V^2 f$. Snížení **frekvence** sníží výkon lineárně, ale úloha poběží úměrně déle. **Energie na operaci** $E = P\cdot t \propto C V^2$ se **nezmění** (při zanedbání statické spotřeby se dokonce zhorší).
 
 Snížení **napětí** působí **kvadraticky**: na polovičním napětí klesne výkon i energie na operaci na čtvrtinu. Nižší napětí ale vyžaduje i nižší frekvenci, takže kombinace (DVFS) dává $P \sim f^3$.
+
+*Zdroj vzorců:* [Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188) · [Prezentace 8, s. 9](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9)
 
 ### 3. µA/MHz; volba rodiny MCU
 
@@ -285,6 +289,8 @@ Hlubší režim se vyplatí, pokud spánek trvá déle než $t_{BE}$.
 - **Stop:** pro **krátké a časté** spánky (ms až s) a tam, kde je nutné zachovat RAM a stav nebo reagovat rychle (µs).
 - **Standby:** pro **dlouhé a řídké** spánky (minuty, hodiny), kde úspora spotřeby ve spánku převáží cenu resetu a reinicializace a stav je malý (vejde se do backup registrů).
 
+*Zdroj vzorců:* [Skripta, str. 189](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194) · [Prezentace 10, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40)
+
 ### 4. Race-to-sleep
 
 > **⚡ Rychlá odpověď**
@@ -296,6 +302,8 @@ Hlubší režim se vyplatí, pokud spánek trvá déle než $t_{BE}$.
 Celková energie = energie běhu + energie spánku. Při **vyšším taktu** se úloha dokončí **rychleji**. Výkon v aktivním režimu je sice vyšší, ale **statická spotřeba a režie** (regulátor, periferie, oscilátory, svod) běží **kratší dobu** a energie na operaci ($\propto CV^2$) se při stejném napětí nezmění. Systém pak **dřív usne** do hlubokého režimu s minimální spotřebou.
 
 Pokud je pevná (frekvenčně nezávislá) spotřeba v aktivním stavu významná, vyšší takt sníží celkovou energii: nejlepší je výpočet provést co nejrychleji a co nejdéle spát. (Neplatí, pokud vyšší takt vyžaduje výrazně vyšší napětí nebo PLL s velkou režií.)
+
+*Zdroj vzorců:* [Skripta, str. 189](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194) · [Prezentace 10, s. 42](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=42)
 
 ### 5. Úskalí probouzení; ladění bez debuggeru
 
@@ -386,6 +394,8 @@ Průměrný proud: $I_{avg} = 11{,}649 / 900 \approx 0{,}01294~\text{mA} \approx
 Životnost: $t = 220~\text{mAh} / 0{,}01294~\text{mA} \approx 17\,000~\text{h} \approx 708$ dní $\approx$ **1,9 roku** (bez vlivu samovybíjení, teploty a poklesu kapacity při pulzní zátěži).
 
 Dominuje **vzorkování** (86 % náboje), takže optimalizovat se musí aktivní fáze, ne spánek.
+
+*Zdroj vzorců:* [Skripta, str. 191](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196); [Prezentace 10, s. 54](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=54) počítá jiný rozpočet se Standby a watchdogem (5,8 µA)
 
 ### 5. Energy harvesting a superkapacitor
 

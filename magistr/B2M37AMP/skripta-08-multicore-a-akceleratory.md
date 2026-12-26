@@ -1,12 +1,12 @@
 # Skripta 8: Multicore a specializovaný hardware
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 153](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=158) až 165; [Prezentace 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 153](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=158) až 165; [Prezentace 8, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >
-> - **Dennardovo škálování** skončilo kolem 2005: $P \approx C V^2 f$, napětí už nejde snižovat, takt narazil na výkonovou zeď. Mooreův zákon (počet tranzistorů) platí dál.
+> - **Dennardovo škálování** skončilo kolem 2005: $P \approx C V^2 f$, napětí už nejde snižovat, takt narazil na výkonovou zeď. Mooreův zákon (počet tranzistorů) platí dál. ([Skripta, str. 154](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159))
 > - **Paralelismus:** ILP (hardware), DLP (SIMD, GPU), TLP (víc jader).
-> - **Amdahl:** $S = \frac{1}{(1-p) + p/N}$, strop $\frac{1}{1-p}$; pro $p = 0{,}9$ nejvýš 10×. **Gustafson:** $S = (1-p) + pN$ pro rostoucí úlohu.
+> - **Amdahl:** $S = \frac{1}{(1-p) + p/N}$, strop $\frac{1}{1-p}$; pro $p = 0{,}9$ nejvýš 10×. **Gustafson:** $S = (1-p) + pN$ pro rostoucí úlohu. ([Skripta, str. 155](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [Prezentace 8, s. 21](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=21))
 > - **SMP:** jeden OS, rovnocenná jádra, koherentní paměť. **AMP:** každé jádro vlastní firmware (STM32H7 M7 + M4). **big.LITTLE:** stejná ISA, různý výkon.
 > - **Koherence:** MESI. **False sharing:** nezávislé proměnné na jednom řádku cache.
 > - **Synchronizace:** LDREX/STREX, spinlock, mutex, bariéry DMB/DSB/ISB, mailbox (HSEM).
@@ -46,6 +46,8 @@ Dennardovo škálování **skončilo kolem roku 2005**. Napětí nelze dál sni�
 Dynamický výkon roste lineárně s $f$. Vyšší frekvence ale vyžaduje rychlejší přepínání tranzistorů, a tedy **vyšší napětí** $V$ (přibližně $V \sim f$ v rozumném rozsahu). Proto $P \sim C V^2 f \sim f^3$: dvojnásobný takt znamená asi **osminásobný příkon**. Teplo z čipu nelze odvést (omezení chlazení, ~100 W/cm²) a spotřeba baterie neúměrně roste.
 
 Naopak dvě jádra na poloviční frekvenci a nižším napětí dají teoreticky stejný výkon za zlomek energie. To je hlavní argument pro multicore.
+
+*Zdroj vzorců:* [Skripta, str. 154](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159) · [Prezentace 8, s. 9](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9)
 
 ### 3. Proč nepomohlo zvyšovat ILP
 
@@ -101,6 +103,8 @@ V **embedded** je to ještě naléhavější: zařízení běží z **baterie** 
 >
 > I s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává. Pro 8 jader: $S = 1/(0{,}1 + 0{,}9/8) \approx 4{,}7$.
 
+*Zdroj vzorců:* [Skripta, str. 155](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160) · [Prezentace 8, s. 19](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19)
+
 ### 3. Gustafsonův pohled
 
 > **⚡ Rychlá odpověď**
@@ -112,6 +116,8 @@ V **embedded** je to ještě naléhavější: zařízení běží z **baterie** 
 Amdahl předpokládá **pevnou velikost úlohy** (strong scaling). Gustafson říká, že s více jádry obvykle řešíme **větší úlohu** za stejný čas (weak scaling): sériová část zůstává konstantní, paralelní roste s $N$. Pak $S(N) = (1-p) + pN$ a zrychlení roste **téměř lineárně**.
 
 Platí pro **úlohy, kde objem dat roste** s výkonem: vyšší rozlišení obrazu, více vzorků, větší simulace, větší neuronová síť.
+
+*Zdroj vzorců:* [Prezentace 8, s. 21](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=21) · [Skripta, str. 155](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160) (slovně)
 
 ### 4. Proč skutečné zrychlení zaostává
 
@@ -305,6 +311,8 @@ Efektivní akcelerátor proto **maximalizuje znovupoužití dat** (data reuse) v
 Inference neuronové sítě se redukuje na **MAC (multiply-accumulate)**: $y = \sum w_i x_i + b$, tedy násobení matic a vektorů (plně propojené vrstvy) a konvoluce (lze převést na násobení matic), plus jednoduché nelinearity (ReLU).
 
 Je to vhodné pro specializaci, protože jde o **jedinou opakovanou operaci** s **pravidelným a předvídatelným tokem dat** (žádné větvení), masivně paralelní (miliony nezávislých MAC) a s velkým **znovupoužitím vah i aktivací**. Lze ji tak realizovat polem jednoduchých MAC jednotek s lokální pamětí.
+
+*Zdroj vzorců:* [Skripta, str. 160](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=165)
 
 ### 2. CPU a GPU pro inferenci na okraji
 

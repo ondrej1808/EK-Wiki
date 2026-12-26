@@ -6,7 +6,7 @@
 2. **Maximální takt $f_{\text{ADCCLK}}$** (36 MHz na STM32F401 $\implies$ max. 2,4 Msps při 12 bitech).
 3. **Počet skenovaných kanálů** (v režimu *scan* se frekvence dělí počtem kanálů) a **rychlost odběru dat** (bez DMA hrozí *overrun*).
 
-*Zdroje:* [Prezentace 5, s. 56](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=56) · [Skripta, kap. 5.4, str. 109–110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
+*Zdroje:* [Prezentace 5, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49), [s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57) · [Skripta, kap. 5.4, str. 109–110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
 
 ---
 
@@ -38,7 +38,7 @@ int main(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48) · [Skripta, kap. 2.2 & 5.4, str. 43, 110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115)
+*Zdroje:* [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48) · [Skripta, kap. 2.2 & 5.4, str. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48), [str. 110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115)
 
 ---
 
@@ -47,7 +47,7 @@ int main(void) {
 ### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Vysvětlete princip SAR ADC, význam *anti-aliasingového filtru* a pojem ENOB
 SAR ADC zachytí napětí obvodem *sample-and-hold* a metodou binárního půlení (vnitřní DAC + komparátor) určí kód bit po bitu od MSB k LSB ($n$ kroků). Anti-aliasingový filtr (analogová dolní propust před ADC) odstraňuje složky nad Nyquistovým kmitočtem $f_s/2$. ENOB je efektivní počet bitů odvozený ze skutečného SNR (ideálně $\text{SNR} \approx 6{,}02\,n + 1{,}76\text{ dB}$).
 
-*Zdroje:* [Prezentace 5, s. 48 & 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48) · [Skripta, kap. 5.4, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
+*Zdroje:* [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48), [s. 51](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=51), [s. 53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=53) · [Skripta, kap. 5.4, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
 
 ### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Proč spouštět ADC triggerem z časovače (`TRGO`) a rozdíl *Regular* vs. *Injected* group?
 Softwarové spouštění vnáší časovou nejistotu (*jitter*); časovač zajistí ekvidistantní vzorkování. *Regular group* (až 16 kanálů, `DR` + DMA) slouží pro průběžný sběr; *Injected group* (až 4 prioritní kanály, `JDRx`) umí přerušit regular sekvenci (např. proudová ochrana).
@@ -57,4 +57,4 @@ Softwarové spouštění vnáší časovou nejistotu (*jitter*); časovač zajis
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Jaké napětí odpovídá 12bitové hodnotě ADC `raw = 1024` při $V_{\text{REF}} = 3{,}3\text{ V}$?
 $$U = \frac{1024}{4095} \cdot 3{,}3\text{ V} \approx 0{,}825\text{ V} \qquad (1\,\text{LSB} = 3{,}3\text{ V} / 4096 \approx 0{,}806\text{ mV})$$
 
-*Zdroje:* [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48) · [Skripta, kap. 5.3–5.4, str. 106, 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
+*Zdroje:* [Prezentace 5, s. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=50), [s. 38](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=38) · [Skripta, kap. 5.3–5.4, str. 106](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)

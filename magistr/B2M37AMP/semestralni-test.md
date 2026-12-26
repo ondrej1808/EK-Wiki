@@ -96,7 +96,7 @@ Oba vodiče jsou **open-drain** s externími **pull-up rezistory** $\rightarrow$
 2. **Maximální takt $f_{\text{ADCCLK}}$** (36 MHz na STM32F401 $\implies$ max. 2,4 Msps).
 3. **Počet kanálů ve *scan* režimu** a **rychlost odběru dat (CPU/DMA)**.
 
-*Zdroje:* [Prezentace 5, s. 56](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=56) · [Skripta, kap. 5.4, str. 109–110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
+*Zdroje:* [Prezentace 5, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49), [s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57) · [Skripta, kap. 5.4, str. 109–110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
 
 ---
 
@@ -141,7 +141,7 @@ void btn_handler(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 2, s. 54](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=54) · [Skripta, kap. 2.4, str. 52–53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
+*Zdroje:* [Prezentace 2, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47), [s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52), [s. 54](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=54) · [Skripta, kap. 2.4, str. 52–53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
 
 ---
 
@@ -171,7 +171,7 @@ void btn_handler(void) {
 
 $$162_{10} = \mathbf{\texttt{0xA2}} = \texttt{0b1010\_0010} \qquad (10 \cdot 16 + 2 = 162)$$
 
-*Zdroje:* [Prezentace 1, s. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=43) · [Skripta, kap. 1.3, str. 24](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=29)
+*Zdroje:* vlastní výpočet, převody soustav jsou mimo přednášky
 
 ---
 
@@ -232,4 +232,4 @@ int main(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48) · [Skripta, kap. 2.2 & 5.4, str. 43, 110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115)
+*Zdroje:* [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48) · [Skripta, kap. 2.2 & 5.4, str. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48), [str. 110](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115)

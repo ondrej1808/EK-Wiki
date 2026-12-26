@@ -1,6 +1,6 @@
 # Skripta 6: Přístrojové sběrnice
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 119](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=124) až 131; [Prezentace 6](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 119](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=124) až 131; [Prezentace 6, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
 
 > [!important] Jádro kapitoly
 >

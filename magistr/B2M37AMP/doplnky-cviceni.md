@@ -25,6 +25,8 @@ Látka cvičení 6–11 z veřejných stránek cw, která není v poznámkách L
 - IWDG 200 ms: `PR` = /8, `RLR` = 799 → $8 \cdot 800/32\,000 = 0{,}2$ s.
 - WWDG při PCLK1 = 16 MHz a děličce 8: krok 2,048 ms, maximum $64 \cdot 2{,}048 = 131$ ms. Okno `W = 31 + 0x40` dovolí obnovu v posledních 65,5 ms.
 
+*Zdroj vzorců:* [Prezentace 10, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63) · [Prezentace 10, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62) · mimo přednášky: RM0368, s. 429–431 · [cw, cvičení 9](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/09)
+
 > [!warning] Chyták u WWDG
 >
 > Zapomenutý bit T6 v zápisu do `CR` způsobí okamžitý reset.
@@ -47,6 +49,8 @@ Látka cvičení 6–11 z veřejných stránek cw, která není v poznámkách L
 | Q | 7 | USB 48 MHz | ≤ 48 MHz |
 | Flash | 2 WS | | při 84 MHz a 3,3 V |
 | APB1 | /2 (kód `100`) | 42 MHz | ≤ 42 MHz |
+
+*Zdroj vzorců:* [Skripta, str. 36](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41) · [Prezentace 2, s. 10](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=10); meze pro F401 mimo přednášky: RM0368, s. 105 a dál · [cw, cvičení 10](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/10)
 
 Kód na cw má místo N, P, Q nuly k doplnění a končí čekáním na `PLLRDY`. Na závěr ještě přepni `SW = PLL` a čekej na `SWS`.
 
@@ -103,6 +107,8 @@ uint16_t crc16(const uint8_t *d, uint32_t n)
 
 Kontrola: text `123456789` dá `0x31C3` (s počáteční hodnotou `0xFFFF` je to `0x29B1`). Zrychlení: tabulka 256 hodnot nebo hardware. Periferie CRC v F4 má **pevný** polynom `0x4C11DB7` (Ethernet).
 
+*Zdroj:* [cw, cvičení 11](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/11) (polynom a algoritmus) · [Prezentace 6, s. 72](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=72)
+
 **Otázka ze cvičení: jaké je CRC bloku, který končí vlastním CRC?** **Nula** (ověřeno výpočtem). Platí to, když se CRC připojí nejvyšším bajtem napřed a výsledek se na konci neinvertuje.
 
 **Šifrování:** symetrické má jeden klíč (AES, ChaCha20, rychlé), asymetrické pár klíčů (RSA, eliptické křivky, pomalé, delší klíč). Režim ECB prozrazuje opakující se bloky. AEAD šifruje a zároveň ověřuje. Řetěz důvěry viz [kapitola 13](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fskripta-13-bezpecnost.md).
@@ -118,6 +124,8 @@ Kontrola: text `123456789` dá `0x31C3` (s počáteční hodnotou `0xFFFF` je to
 - **Delta čas** má proměnnou délku po 7 bitech, bit 7 znamená „pokračuje“: `83 51` = $3 \cdot 128 + 81 = 465$ tiků.
 - **Délka tiku:** $\frac{60}{BPM \cdot division}$ s. Pro 120 BPM a 96 tiků na čtvrťovou notu je to 5,2 ms.
 - Rychlost MIDI linky je 31 250 Bd.
+
+*Zdroj:* [cw, cvičení 6](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/06) · [Prezentace 6, s. 66](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=66) (31 250 Bd)
 
 > [!note] Překlep na cw
 >

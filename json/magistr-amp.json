@@ -43,6 +43,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/pr1-casovani.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 1 (mimo přednášky)"
     }
    ]
   },
@@ -60,6 +64,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/pr1-74273-74374.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 1, Fig. 1 a 2 (mimo přednášky)"
     }
    ]
   },
@@ -91,6 +99,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/pr3-casovani.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 3 (mimo přednášky)"
     }
    ]
   },
@@ -119,6 +131,10 @@
     {
      "title": "",
      "text": "$f = 1/(8 \\cdot 1\\,\\text{ms}) = 125$ Hz. Průměrný jas je 1/8 špičkového."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "vlastní výpočet k příkladu 3, [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)"
     }
    ]
   },
@@ -150,6 +166,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/pr2-fsmc-7segment.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 2, Fig. 3 a 4 (mimo přednášky)"
     }
    ]
   },
@@ -237,6 +257,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/mam-zapis-164.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "MAM 2025, B1 a B3; soubor na [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) (mimo přednášky)"
     }
    ]
   },
@@ -254,6 +278,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/mam-cteni-165.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "MAM 2025, B3; soubor na [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) (mimo přednášky)"
     }
    ]
   },
@@ -271,6 +299,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/cv-spi-595.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 6, s. 18](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=18) · datový list SN74HC595, [cw, cvičení 2](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/02)"
     }
    ]
   },
@@ -302,6 +334,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/mam-zapis-ram.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "MAM 2025, ot. 28 a C2; soubor na [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) (mimo přednášky)"
     }
    ]
   },
@@ -316,6 +352,10 @@
     {
      "title": "",
      "text": "Kritická cesta: $f_{max} = 1/(t_{cq} + t_{logika} + t_{su})$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 4](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9) · [Skripta, str. 5](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=10)"
     }
    ]
   },
@@ -498,6 +538,10 @@
     {
      "title": "",
      "text": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127}$; 1 bit znaménko, 8 exponent, 23 zlomek. Např. $e = 128$, $s = 1$, $f = 0{,}75$ dá −3,5."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 11, s. 13](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13) · [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)"
     }
    ]
   },
@@ -512,6 +556,10 @@
     {
      "title": "",
      "text": "Krok $2^{-2} = 0{,}25$, rozsah $\\langle -128;\\ 127{,}75 \\rangle$, 10 bitů."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 200](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205)"
     }
    ]
   },
@@ -540,6 +588,10 @@
     {
      "title": "",
      "text": "$2{,}125 = 2 + 1/8$: (x << 1) + (x >> 3), výsledek do 32 bitů."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "vlastní výpočet k MAM 2025, D3, [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)"
     }
    ]
   },
@@ -554,6 +606,10 @@
     {
      "title": "",
      "text": "Krok je relativní ($2^{-23}$ pro 1,0) a výsledky se zaokrouhlují. Porovnává se s tolerancí."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204) · [Prezentace 11, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14)"
     }
    ]
   },
@@ -722,6 +778,10 @@
     {
      "title": "",
      "text": "$f = \\frac{f_{TIM}}{(PSC+1)(ARR+1)}$, $D = \\frac{CCR}{ARR+1}$ (mód 1)."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)"
     }
    ]
   },
@@ -736,6 +796,10 @@
     {
      "title": "",
      "text": "$PSC = 15$, $ARR = 999$, $CCR = 250$. (1 MHz / 1000 = 1 kHz.)"
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Skripta, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)"
     }
    ]
   },
@@ -750,6 +814,10 @@
     {
      "title": "",
      "text": "$PSC = 83$ (krok 1 µs), $ARR = 19\\,999$, $CCR = 1500$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55) · [Prezentace 2, s. 53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=53)"
     }
    ]
   },
@@ -823,6 +891,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/ws2812-bity.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "datový list WS2812B (mimo přednášky) · [cw, domácí úkol 6](https://cw.fel.cvut.cz/wiki/courses/amp_mam/homeworks/06) · [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)"
     }
    ]
   },
@@ -1047,6 +1119,10 @@
     {
      "title": "",
      "text": "Cirkulární DMA: po HT zpracuje CPU 1. polovinu a DMA plní 2., po TC naopak. Zpracování se musí stihnout za $\\frac{N/2}{f_s}$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 5, s. 61](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61) · [Skripta, str. 105](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110)"
     }
    ]
   },
@@ -1075,6 +1151,10 @@
     {
      "title": "",
      "text": "Sample-and-hold podrží napětí, pak se bit po bitu od MSB půlí rozsah (vnitřní DAC + komparátor). $n$ bitů = $n$ kroků."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114) · [Prezentace 5, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48)"
     }
    ]
   },
@@ -1089,6 +1169,10 @@
     {
      "title": "",
      "text": "$T = (n_{SMP} + n)/f_{ADC}$, impedance zdroje (délka SMP), max. takt ADC, počet kanálů, odběr dat (DMA)."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 5, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49)"
     }
    ]
   },
@@ -1117,6 +1201,10 @@
     {
      "title": "",
      "text": "Složka nad $f_s/2$ dá stejné vzorky jako nízká frekvence. Filtr musí být **analogový před** ADC."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 5, s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52) · [Skripta, str. 109](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)"
     }
    ]
   },
@@ -1131,6 +1219,10 @@
     {
      "title": "",
      "text": "$ENOB = (SNR - 1{,}76)/6{,}02$. Průměr $2^k$ vzorků přidá až $k/2$ bitu."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 5, s. 51](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=51) · [Skripta, str. 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116)"
     }
    ]
   },
@@ -1229,6 +1321,10 @@
     {
      "title": "",
      "text": "$16\\,000\\,000/9600 = 1666{,}7$, zaokrouhleno 1667 = 0x683, chyba −0,02 %."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40)"
     }
    ]
   },
@@ -1288,6 +1384,10 @@
      "image": {
       "src": "magistr/B2M37AMP/img/cv-i2c-eeprom.svg"
      }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "datový list CAT24C256 (mimo přednášky) · [cw, cvičení 4](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/04)"
     }
    ]
   },
@@ -1330,6 +1430,10 @@
     {
      "title": "",
      "text": "Kratší perioda = vyšší priorita. Postačí $\\sum C_i/T_i \\le n(2^{1/n} - 1)$, pro $n \\to \\infty$ 0,693. Nad mezí rozhodne analýza odezvy."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174) · [Prezentace 9, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28)"
     }
    ]
   },
@@ -1344,6 +1448,10 @@
     {
      "title": "",
      "text": "$U = 0{,}833 > 0{,}780$, test nerozhodne. Odezvy: $R_1 = 1$, $R_2 = 3$, $R_3 = 10 \\le 12$ → **ano**."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 170](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175) · [Prezentace 9, s. 32](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32)"
     }
    ]
   },
@@ -1428,6 +1536,10 @@
     {
      "title": "",
      "text": "$P_{dyn} \\propto CV^2f$, sníží ji napětí, frekvence, vypnutí hodin. $P_{stat} = I_{leak}V$, roste s teplotou, jen odpojení domény."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 10, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=8) · [Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188)"
     }
    ]
   },
@@ -1456,6 +1568,10 @@
     {
      "title": "",
      "text": "Když je spánek delší než $T = \\frac{E_{w,deep} - E_{w,shallow}}{P_{shallow} - P_{deep}}$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 189](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194) · [Prezentace 10, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40)"
     }
    ]
   },
@@ -1498,6 +1614,10 @@
     {
      "title": "",
      "text": "/64 a $RLR = 2499$ při 32 kHz. LSI kolísá 17–47 kHz, tedy 9,4 až **3,4 s**."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 10, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)"
     }
    ]
   },
@@ -1554,6 +1674,10 @@
     {
      "title": "",
      "text": "$\\Delta f = f_s/N$. Okno (Hann) tlumí prosakování spektra. Doplnění nulami jen interpoluje."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) · [Prezentace 11, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47)"
     }
    ]
   },
@@ -1596,6 +1720,10 @@
     {
      "title": "",
      "text": "$S = \\frac{1}{(1-p) + p/N}$, strop $1/(1-p) = 10$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 155](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160) · [Prezentace 8, s. 19](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19)"
     }
    ]
   },
@@ -1624,6 +1752,10 @@
     {
      "title": "",
      "text": "4× menší, 2–5× rychlejší (SIMD), ztráta 1–3 %. $r = S(q - Z)$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 217](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222) · [Prezentace 12, s. 27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=27)"
     }
    ]
   },
@@ -1708,6 +1840,10 @@
     {
      "title": "",
      "text": "Každý bit má vlastní 32bitovou adresu (alias). Změna jednoho bitu je tedy **jeden zápis**: bez masek, kratší kód a hlavně **atomicky** (přerušení se nevklíní mezi čtení a zápis). $alias = base_{alias} + 32\\cdot byte + 4\\cdot bit$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 1, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=62)"
     }
    ]
   },
@@ -1750,6 +1886,10 @@
     {
      "title": "",
      "text": "Celý displej se musí obnovit aspoň **50–60krát za sekundu**, lépe 100krát. Při $n$ číslicích přepínám $n$krát rychleji: $t = \\dfrac{1}{n f}$. Pro 4 číslice a 50 Hz je to **5 ms** na číslici, pro 100 Hz **2,5 ms**. Moc rychle také ne: roste zátěž CPU a číslice prosvítají do sousedních. Jas klesne na $1/n$."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "vlastní odvození, zadání [cw, cvičení 2](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/02)"
     }
    ]
   },
@@ -1764,6 +1904,10 @@
     {
      "title": "",
      "text": "- **PSC** určuje délku jednoho tiku, tedy **časové rozlišení**: $t_{tik} = (PSC+1)/f_{TIM}$.\n- **ARR** určuje periodu a **počet kroků střídy PWM**: $ARR+1$.\n\nPro stejnou frekvenci volím PSC **co nejmenší** a ARR co největší. Příklad 1 kHz při 16 MHz: PSC = 0, ARR = 15 999 dá 16 000 kroků (asi 14 bitů); PSC = 15, ARR = 999 jen 1 000 kroků (asi 10 bitů). Mezí je šířka čítače: 16 bitů, TIM2 a TIM5 mají 32."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)"
     }
    ]
   },
@@ -1778,6 +1922,10 @@
     {
      "title": "",
      "text": "Funkcí je 16 (AF0–AF15), tedy **4 bity na pin**. Port má 16 pinů: $16\\cdot 4 = 64$ bitů, což se do jednoho 32bitového registru nevejde. `AFRL` (`AFR[0]`) patří pinům 0–7, `AFRH` (`AFR[1]`) pinům 8–15."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48)"
     }
    ]
   },
@@ -1834,6 +1982,10 @@
     {
      "title": "",
      "text": "V hlavičce zavést **vlastní typ** (`typedef enum { PORT_A, PORT_B, … } port_t;`) a teprve v `.c` souboru ho převést na periferii: tabulkou `static GPIO_TypeDef * const P[] = {GPIOA, GPIOB, …}` nebo výpočtem $\\text{GPIOA\\_BASE} + \\text{0x400}\\cdot port$. Aplikace pak nezná konkrétní MCU, ovladač jde vyměnit a při testech na PC nahradit (mock)."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "vlastní odvození z mapy paměti, RM0368 (mimo přednášky)"
     }
    ]
   },
@@ -1862,6 +2014,10 @@
     {
      "title": "",
      "text": "Přijímač se synchronizuje jen na **hranu start bitu**, chyba se pak sčítá celý rámec. U 8N1 se střed stop bitu vzorkuje po 9,5 bitu a posun musí být menší než půl bitu: $0{,}5/9{,}5 = $ **5,3 %** celkem teoreticky. Část spotřebuje nejistota vzorkování (1/16 bitu), proto se v praxi počítá asi **±2 % na každou stranu**. Delší rámec = menší tolerance."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Prezentace 6, s. 40](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40) · [Prezentace 6, s. 43](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43) · výpočet 5,3 % vlastní"
     }
    ]
   },
@@ -1876,6 +2032,10 @@
     {
      "title": "",
      "text": "**Náběžná hrana.** Výstupy jsou s otevřeným kolektorem, do 1 táhne vodič jen pull-up, který nabíjí kapacitu sběrnice: $t_r = 0{,}8473\\,R_P C_b$. Pro 4,7 kΩ a 100 pF je to 398 ns: na 100 kHz (max. 1000 ns) stačí, na 400 kHz (max. 300 ns) ne. Menší $R_P$ hranu zrychlí, ale omezuje ho proud 3 mA. Dále brzdí **clock stretching** a potvrzování."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "NXP UM10204 (mimo přednášky) · [Skripta, str. 121](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126)"
     }
    ]
   },
@@ -1904,6 +2064,10 @@
     {
      "title": "",
      "text": "- **Vpravo:** registr obsahuje přímo číslo převodu. Plný rozsah se s rozlišením mění (4095 → 1023 → 255), musí se změnit i přepočet na napětí.\n- **Vlevo:** nejvyšší bit výsledku je vždy na bitu 15. Při snížení rozlišení jen ubudou spodní bity a **měřítko zůstane stejné**, přepočet je pořád $U \\approx U_{ref}\\cdot DR/65536$. Horní bajt je rovnou 8bitový výsledek a číslo se hodí jako zlomkový formát pro DSP.\n\nVýjimka na STM32F4: při 6 bitech se zarovnává jen v rámci **bajtu**."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "vlastní odvození, RM0368, kap. 11 (mimo přednášky)"
     }
    ]
   },
@@ -1918,6 +2082,10 @@
     {
      "title": "",
      "text": "- **Round robin:** postupně, každá stejné kvantum, bez priorit.\n- **Pevné priority s preempcí:** běží vždy nejdůležitější připravená (FreeRTOS); stejné priority se střídají.\n- **RMS:** kratší perioda = vyšší priorita, $\\sum C_i/T_i \\le n(2^{1/n}-1)$.\n- **EDF:** nejbližší termín první, využití až 100 %.\n- **Kooperativní:** úloha se řízení vzdá sama."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 169](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174) · [Prezentace 9, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28)"
     }
    ]
   },
@@ -1988,6 +2156,10 @@
     {
      "title": "",
      "text": "**Výkon** klesne ($P = CV^2f + I_{leak}V$), **energie** na úlohu ne nutně. Dynamická část je na úlohu stejná ($CV^2\\cdot N$ taktů), ale statická teče déle. S úspornými režimy proto obvykle vyhraje **rychle dopočítat a spát**. Nižší frekvence pomůže, když s ní jde snížit i napětí."
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Skripta, str. 183](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188) · [Skripta, str. 189](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194)"
     }
    ]
   },

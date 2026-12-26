@@ -46,6 +46,8 @@ Při 2 V jsou časy zhruba 5× delší (273: $t_{su}$ = 60 ns). Pro 3,3 V datov�
 
 ![Zapojení výstupní brány 74HC273 a vstupní brány 74HC374 na společné sběrnici D0–D7](magistr/B2M37AMP/img/pr1-74273-74374.svg)
 
+*Překresleno podle: [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 1, Fig. 1 a 2 (mimo přednášky).*
+
 | MCU | Pin | Kam | Klid | Funkce |
 |---|---|---|---|---|
 | PA0–PA7 | 6–13 | D0–D7 obvodu 273 a O0–O7 obvodu 374 | vstup | společná obousměrná sběrnice |
@@ -59,6 +61,8 @@ Při 2 V jsou časy zhruba 5× delší (273: $t_{su}$ = 60 ns). Pro 3,3 V datov�
 ### Příklad 1: časování a pseudokód
 
 ![Časování zápisu do 74273 a čtení ze 74374](magistr/B2M37AMP/img/pr1-casovani.svg)
+
+*Vlastní odvození z řešení na* [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)*, příklad 1, a z datových listů 74HC273 a SN74HC374 (mimo přednášky).*
 
 ```c
 init():
@@ -119,6 +123,8 @@ read():
 
 ![Tři statické sedmisegmentovky na multiplexované sběrnici FSMC s adresním latchem a třemi hradly NOR](magistr/B2M37AMP/img/pr2-fsmc-7segment.svg)
 
+*Překresleno podle: [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 2, Fig. 3 a 4 (mimo přednášky). Oblast FSMC od 0x6000 0000:* [Prezentace 4, s. 10](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=10) · [Skripta, str. 87](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=92)
+
 ### Příklad 2: princip a adresy
 
 **Myšlenka ve třech krocích**
@@ -138,6 +144,8 @@ read():
 Bity A3–A7 se nedekódují, proto se adresy v celém rozsahu opakují (zrcadlí).
 
 ![Časování zápisu číslice 1 na LED1 přes FSMC](magistr/B2M37AMP/img/pr2-casovani.svg)
+
+*Vlastní odvození ze zadání na* [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)*, příklad 2, a z datového listu CD74HC373 (mimo přednášky).*
 
 ### Příklad 2: kódy číslic a pseudokód
 
@@ -196,6 +204,8 @@ rozsvit(): PA0 = 0
 
 ![Maticový displej 8×8: 74HC373 drží data řádků, 74HC137 vybírá sloupec](magistr/B2M37AMP/img/pr3-matice-8x8.svg)
 
+*Překresleno podle: [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), příklad 3, Fig. 5 a 6 (mimo přednášky).*
+
 | MCU | Pin | Kam | Klid | Funkce |
 |---|---|---|---|---|
 | PA0–PA7 | 6–13 | D0–D7 obvodu 373; PA0–PA2 i A0–A2 obvodu 137 | 0 | společná sběrnice |
@@ -209,6 +219,8 @@ rozsvit(): PA0 = 0
 ### Příklad 3: časování a pseudokód
 
 ![Časování funkce zobraz(data, col)](magistr/B2M37AMP/img/pr3-casovani.svg)
+
+*Vlastní odvození z řešení na* [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)*, příklad 3, a z datových listů CD74HC373 a 74HC137 (mimo přednášky).*
 
 ```c
 zobraz(data, col):
@@ -238,6 +250,8 @@ main():
 > [!tip] Lepší varianta mimo čekání
 >
 > `delay` blokuje jádro. V praxi se `zobraz()` volá z přerušení časovače po 1 ms. Při 48 MHz: PSC = 47, ARR = 999, protože $48\,000\,000/(48 \cdot 1000) = 1000$ Hz.
+>
+> *Zdroj vzorce:* [Skripta, str. 50](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)
 
 > [!warning] Kde se ztrácejí body
 >
