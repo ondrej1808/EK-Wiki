@@ -95,6 +95,52 @@ Metoda 1 dá po odečtení $U_{DS}/2$ asi 0,47 V, metoda 2 dá 0,45 V a metoda 3
 
 *Zdroj:* fyzikální definice [`MOSoperation.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=4) s. [4](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=4), pinch-off napětí [`EKVvsBSIMoverview26.pdf`](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7) s. [7](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7), DIBL kapitola [5](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F05-model-mosfet-semiempiricky-ekv-a-bsim-sr.md). **Mimo podklady:** měřicí metody, fyzikální výpočet, substrátový jev a teplota; graf je vypočtený z modelu EKV ($n$ = 1,3).
 
+## Připomenutí: základní zapojení tranzistoru
+
+**Název určuje společná elektroda** = ta, na kterou nejde vstup ani z ní výstup; pro signál je uzemněná (zem nebo stálé napětí, i $+U_{CC}$). Tranzistor vždy řídí $U_{BE}$ ($U_{GS}$) a odpovídá proudem $I_C$ ($I_D$), rezistor z proudu udělá napětí. PNP a PMOS jsou stejná zapojení **otočená vzhůru nohama**: emitor (source) je nahoře u $+U_{CC}$.
+
+![Základní zapojení BJT, nahoře NPN, dole PNP](magistr/B2M31IASA/img/prip_zap_bjt.svg)
+
+![Základní zapojení MOSFET, nahoře NMOS, dole PMOS](magistr/B2M31IASA/img/prip_zap_mos.svg)
+
+Červeně je vstupní signál, modře výstupní. Vstup už obsahuje stejnosměrné předpětí, $U_B$ a $U_G$ jsou stálá napětí.
+
+### Co se v zapojení děje a jaké má vlastnosti
+
+Když **vstupní napětí vzroste:**
+
+| Zapojení | NPN (NMOS) | PNP (PMOS) |
+|---|---|---|
+| **SE (CS)** | $U_{BE}$ ↑ → $I_C$ ↑ → větší úbytek na $R_C$ → $U_C$ **klesne** | $U_{EB}$ ↓ → $I_C$ ↓ → menší úbytek na $R_C$ (proti zemi) → $U_C$ **klesne** |
+| **SC (CD), sledovač** | emitor jde za bází: $U_E = U_B-0{,}7$ V → **vzroste** stejně | $U_E = U_B+0{,}7$ V → **vzroste** stejně |
+| **SB (CG)** | $U_{BE}$ ↓ → $I_C$ ↓ → menší úbytek na $R_C$ → $U_C$ **vzroste** | $U_{EB}$ ↑ → $I_C$ ↑ → větší úbytek na $R_C$ (proti zemi) → $U_C$ **vzroste** |
+
+**Vlastnosti pro malý signál** (stejné pro N i P):
+
+| | SE (CS) | SC (CD) | SB (CG) |
+|---|---|---|---|
+| Vstup → výstup | B → C (G → D) | B → E (G → S) | E → C (S → D) |
+| Napěťové zesílení $A_u$ | $-g_m(R_C\parallel r_o)$, velké, **otáčí fázi** | $\frac{g_mR_E}{1+g_mR_E}\approx1$ | $+g_m(R_C\parallel r_o)$, velké, neotáčí |
+| Proudové zesílení | $\beta$ | $\beta+1$ | $\alpha = \frac{\beta}{\beta+1}\approx1$ |
+| Vstupní odpor BJT | $r_\pi$ (střední) | $r_\pi+(\beta+1)R_E$ (**velký**) | $\approx1/g_m$ (**malý**) |
+| Vstupní odpor MOSFET | ∞ (hradlo) | ∞ (hradlo) | $\approx1/g_m$ (**malý**) |
+| Výstupní odpor | $R_C\parallel r_o$ (velký) | $\approx1/g_m$ (**malý**) | $\approx R_C$ (velký) |
+| Použití | hlavní zesilovací stupeň | oddělení, buzení zátěže | kaskoda, vstup pro proud |
+
+U MOSFETu platí tytéž vztahy s $R_D$ místo $R_C$ a $R_S$ místo $R_E$.
+
+| Příklad | SE (CS) | SC (CD) | SB (CG) |
+|---|---|---|---|
+| **BJT:** $I_C$ = 1 mA, $\beta$ = 100, $U_A$ = 100 V, $R_C = R_E$ = 5 kΩ | $A_u$ = −184, $R_{in}$ = 2,6 kΩ, $R_{out}$ = 4,8 kΩ | $A_u$ = 0,995, $R_{in}\approx$ 0,5 MΩ, $R_{out}\approx$ 25 Ω | $A_u$ = +184, $R_{in}\approx$ 26 Ω |
+| **MOSFET:** $I_D$ = 100 µA, $K'\frac WL$ = 2 mA/V², $R_D = R_S$ = 10 kΩ, $r_o\to\infty$ | $A_u$ = −6,3 | $A_u$ = 0,86, $R_{out}$ = 1,4 kΩ | $A_u$ = +6,3, $R_{in}$ = 1,6 kΩ |
+
+- **BJT a MOSFET:** při stejném proudu má BJT mnohem větší $g_m$, proto víc zesiluje a jeho sledovač je bližší jedné. MOSFET zase nebere proud do hradla.
+- **Sledovač s MOSFETem** má $U_S = U_G-U_{GS}$, kde $U_{GS}$ závisí na proudu. Substrátový jev zesílení ještě trochu zmenší.
+- **Kde to v otázkách potkáš:** SE/CS je zesilovací stupeň OZ (ot. 23), SC výstupní sledovač a SB vstup −IN transimpedančního zesilovače (ot. 17), CG horní tranzistor kaskody (ot. 10).
+- **Paměťová pomůcka:** SE zesílí a otočí, SC jen zopakuje a posílí proud, SB zesílí napětí a neotočí.
+
+*Opakování:* **mimo podklady**, obecné znalosti; zkratky SE, SC a SB = společný emitor, kolektor a báze, u MOSFETu CS, CD a CG = common source, drain a gate. SC v této kapitole neznamená spínané kapacitory.
+
 ## 1. Proudový přenos: motivace a srovnání
 
 > **Znění:** Obvody s proudovým přenosem: uveďte motivaci a důvody uplatnění proudového přenosu, zejména v porovnání s napěťovým přenosem. Demonstrujte na základních stavebních blocích – proudové zrcadlo a zesilovací stupeň.
