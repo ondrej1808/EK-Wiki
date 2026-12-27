@@ -556,6 +556,7 @@
             { type: 'note', label: '⭐ Přehled ke zkoušce (forma, tahák, plán)', src: MG_AMP + '00-prehled-zkouska.md' },
             { type: 'pdf',  label: '⭐ Praktické příklady a otázky', src: MG_AMP + 'pdf/AMP-priklady-a-otazky.pdf' },
             { type: 'pdf',  label: '⭐ Teorie: 381 kontrolních otázek', src: MG_AMP + 'pdf/AMP-teorie-kontrolni-otazky.pdf' },
+            { type: 'pdf',  label: '⭐ Teorie: jen rychlé odpovědi (381 otázek)', src: MG_AMP + 'pdf/AMP-teorie-rychle-odpovedi.pdf' },
             { type: 'cards', label: 'Kartičky – teorie (141)', src: 'set=json/magistr-amp.json&subject=AMP' },
             { type: 'note', label: '⭐ Praktické příklady', src: MG_AMP + 'prakticke-priklady.md' },
             { type: 'note', label: 'Cvičné praktické příklady (AI)', src: MG_AMP + 'cvicne-priklady.md' },
