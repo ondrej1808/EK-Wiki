@@ -2133,6 +2133,16 @@
     const ram = document.querySelector('.pdf-frame:hover');
     if (ram && ram.contentWindow.klavesaZoomu) ram.contentWindow.klavesaZoomu(e);
   });
+  // Ctrl+F hledá v PDF pod myší, nebo v jediném zobrazeném; vedle markdownu zůstává hledání prohlížeče
+  window.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'f') return;
+    const videt = [...document.querySelectorAll('.pdf-frame, .cards-frame, .sim-frame, .doc-search')].filter(x => x.getClientRects().length);
+    const ram = document.querySelector('.pdf-frame:hover') || (videt.length === 1 && videt[0].matches('.pdf-frame') ? videt[0] : null);
+    if (!ram || !ram.contentWindow.otevriHledani) return;
+    e.preventDefault();
+    ram.contentWindow.focus();
+    ram.contentWindow.otevriHledani();
+  });
   document.getElementById('treeCollapseBtn').addEventListener('click', sbalVse);
   document.getElementById('treeRevealBtn').addEventListener('click', () => { if (activeKey) odkryjVeStromu(activeKey); });
 

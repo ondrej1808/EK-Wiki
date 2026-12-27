@@ -14,8 +14,19 @@
   #bar button:hover { background: #5f6366; }
   #bar span { white-space: nowrap; }
   #bar input { width: 42px; text-align: center; background: #202124; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 3px; }
-  #viewerContainer { position: absolute; top: 36px; left: 0; right: 0; bottom: 0; overflow: auto; }
+  #viewerContainer { outline: 0; position: absolute; top: 36px; left: 0; right: 0; bottom: 0; overflow: auto; }
   .pdfViewer .page { margin: 8px auto; border: 0; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  @media (max-width: 420px) { #bar { gap: 3px; } #bar button { padding: 4px 7px; } #bar input { width: 34px; } }
+  /* hledání v PDF (🔍 nebo Ctrl+F) */
+  #find { position: absolute; top: 36px; right: 0; width: min(420px, 100%); box-sizing: border-box; display: flex; gap: 6px;
+          align-items: center; padding: 6px 8px; background: #323639; color: #eee; font-size: 13px; z-index: 3;
+          border-radius: 0 0 0 8px; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+  #find[hidden] { display: none; }
+  #find input { flex: 1; min-width: 0; padding: 6px 10px; font-size: 16px; background: #202124; color: #eee; border: 1px solid #555; border-radius: 4px; }
+  #find button { min-width: 34px; height: 32px; background: #4a4e51; color: #eee; border: 0; border-radius: 4px; cursor: pointer; }
+  #find button:hover { background: #5f6366; }
+  #findCount { white-space: nowrap; }
+  .textLayer .highlight { --highlight-bg-color: rgba(253, 224, 71, .5); --highlight-selected-bg-color: rgba(249, 115, 22, .6); }
   #err { color: #fff; padding: 40px; text-align: center; }
 </style>
 </head>
@@ -30,13 +41,21 @@
   <button id="zoomIn" title="Zvětšit">+</button>
   <button id="fitW" title="Na šířku">↔</button>
   <button id="fitP" title="Celá stránka">⬍</button>
+  <button id="findOpen" title="Hledat (Ctrl+F)" aria-label="Hledat v PDF">🔍</button>
 </div>
-<div id="viewerContainer"><div id="viewer" class="pdfViewer"></div></div>
+<div id="find" role="search" hidden>
+  <input id="findText" type="search" placeholder="Hledat v PDF…" aria-label="Hledat v PDF">
+  <span id="findCount" aria-live="polite"></span>
+  <button id="findPrev" title="Předchozí (Shift+Enter)" aria-label="Předchozí">▲</button>
+  <button id="findNext" title="Další (Enter)" aria-label="Další">▼</button>
+  <button id="findClose" title="Zavřít (Esc)" aria-label="Zavřít hledání">✕</button>
+</div>
+<div id="viewerContainer" tabindex="-1"><div id="viewer" class="pdfViewer"></div></div>
 <script type="module">
 import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 globalThis.pdfjsLib = pdfjsLib;
-const { EventBus, PDFViewer, PDFLinkService } = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.mjs');
+const { EventBus, PDFViewer, PDFLinkService, PDFFindController } = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.mjs');
 
 const params = new URLSearchParams(location.search);
 const file = params.get('file');
@@ -57,7 +76,8 @@ function savePos() {
 
 const eventBus = new EventBus();
 const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 /* nová záložka */ });
-const viewer = new PDFViewer({ container: $('viewerContainer'), viewer: $('viewer'), eventBus, linkService });
+const findController = new PDFFindController({ eventBus, linkService });
+const viewer = new PDFViewer({ container: $('viewerContainer'), viewer: $('viewer'), eventBus, linkService, findController });
 linkService.setViewer(viewer);
 
 eventBus.on('pagesinit', () => {
@@ -106,6 +126,53 @@ window.klavesaZoomu = e => {
   e.preventDefault();
 };
 window.addEventListener('keydown', window.klavesaZoomu);
+
+/** Spustí hledání textu z políčka (bez ohledu na velikost písmen a diakritiku) a zvýrazní všechny shody.
+ *  @param {string} [typ]  '' = nový dotaz, 'again' = další shoda téhož dotazu
+ *  @param {boolean} [zpet]  true = předchozí shoda
+ *  @returns {void} nic */
+function hledej(typ = '', zpet = false) {
+  const query = $('findText').value.trim();
+  if (!query) $('findCount').textContent = '';
+  eventBus.dispatch('find', { source: window, type: typ, query, caseSensitive: false, entireWord: false,
+                              highlightAll: true, findPrevious: zpet, matchDiacritics: false });
+}
+/** Zobrazí lištu hledání a označí v ní předchozí dotaz; volá ji i wiki, když má fokus ona.
+ *  @returns {void} nic */
+window.otevriHledani = () => {
+  const zavrena = $('find').hidden;
+  $('find').hidden = false;
+  $('findText').focus();
+  $('findText').select();
+  if (zavrena && $('findText').value.trim()) hledej();
+};
+/** Zavře lištu hledání a zruší zvýraznění.
+ *  @returns {void} nic */
+function zavriHledani() {
+  $('find').hidden = true;
+  eventBus.dispatch('findbarclose', { source: window });
+  $('viewerContainer').focus();
+}
+/** Vypíše pořadí shody a jejich počet.
+ *  @param {{matchesCount:{current:number, total:number}, state?:number}} e  událost z pdf.js (state 1 = nenalezeno, 3 = hledá)
+ *  @returns {void} nic */
+function ukazPocet({ matchesCount: { current, total }, state }) {
+  if (!$('findText').value.trim()) $('findCount').textContent = '';
+  else if (total) $('findCount').textContent = current + '/' + total;
+  else if (state !== undefined) $('findCount').textContent = state === 1 ? 'nenalezeno' : '…';
+}
+eventBus.on('updatefindmatchescount', ukazPocet);
+eventBus.on('updatefindcontrolstate', ukazPocet);
+$('findText').addEventListener('input', () => hledej());
+$('findText').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); hledej('again', e.shiftKey); } });
+$('findPrev').onclick = () => hledej('again', true);
+$('findNext').onclick = () => hledej('again');
+$('findClose').onclick = zavriHledani;
+$('findOpen').onclick = () => ($('find').hidden ? window.otevriHledani() : zavriHledani());
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); window.otevriHledani(); }
+  else if (e.key === 'Escape' && !$('find').hidden) zavriHledani();
+});
 
 $('prev').onclick = () => viewer.previousPage();
 $('next').onclick = () => viewer.nextPage();
