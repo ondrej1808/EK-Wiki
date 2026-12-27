@@ -1,320 +1,331 @@
 # Skripta 11: Číslicové zpracování signálů na MCU
 
-*Zdroje:* skripta *Aplikace mikroprocesorů* (S. Vítek, 2026), [Skripta, str. 198](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203) až 213; [Prezentace 11, od s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=1). Otázky jsou kontrolní otázky ze skript, odpovědi jsou vypracované a ověřené proti textu skript.
+Otázky jsou kontrolní otázky ze skript [[1, s. 212]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=217), [[1, s. 213]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=218), odpovědi jsou vypracované a ověřené proti textu skript, slidů a dokumentace. Zdroj je u každého tvrzení, úplný seznam je na konci oddílu.
 
 > [!important] Jádro kapitoly
 >
-> - **Rozpočet:** $f_{CPU}/f_s$ taktů na vzorek; 168 MHz a 48 kHz dá 3500. ([Prezentace 11, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8))
-> - **float32:** 1 + 8 + 23 bitů, relativní krok $2^{-23} \approx 1{,}19 \cdot 10^{-7}$, neporovnávat `==`. ([Prezentace 11, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14), [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204))
-> - **Qm.n:** $x = X/2^n$, krok $2^{-n}$, rozsah $\langle -2^{m-1};\ 2^{m-1} - 2^{-n} \rangle$ ($m$ včetně znaménka). $Q_n \times Q_n = Q_{2n}$, posun zpět se zaokrouhlením $+2^{n-1}$, saturace. ([Skripta, str. 200](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [Prezentace 11, s. 17](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17))
-> - **FPU** se zapíná překladačem i v `CPACR`. Bez zapnutí HardFault. Lazy stacking rezervuje místo a registry uloží až při první FPU instrukci v ISR.
-> - **FIR:** $y[n] = \sum h[k] x[n-k]$, vždy stabilní, lineární fáze, hodně MAC. **IIR biquad:** málo MAC, může být nestabilní, citlivý na kvantování. ([Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [Prezentace 11, s. 33](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33))
-> - **`__SMLAD`:** dvě násobení Q15 s akumulací za takt. Ruční float bez FPU 37 % CPU, CMSIS Q15 0,05 %.
-> - **FFT:** $N\log_2 N$ místo $N^2$, $\Delta f = f_s/N$, reálná dá $N/2+1$ binů. Okno (Hann) tlumí prosakování, doplnění nulami rozlišení nezvýší. ([Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211))
-> - **CORDIC:** sin, cos, atan2 posuny a součty. **FMAC:** hardwarový FIR/IIR (STM32G4).
-> - **PID:** $u = K_p e + K_i T_s \sum e + K_d \frac{e_k - e_{k-1}}{T_s}$, pevná perioda, anti-windup, derivace z měřené veličiny s filtrem. ([Skripta, str. 209](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [Skripta, str. 210](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215))
+> - **Rozpočet:** $f_{CPU}/f_s$ taktů na vzorek [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8); 168 MHz a 48 kHz dá 3500 *[vlastní výpočet podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)*]*.
+> - **float32:** 1 + 8 + 23 bitů, relativní krok $2^{-23} \approx 1{,}19 \cdot 10^{-7}$, neporovnávat `==` [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14).
+> - **Qm.n:** $x = X/2^n$, krok $2^{-n}$, rozsah $\langle -2^{m-1};\ 2^{m-1} - 2^{-n} \rangle$ ($m$ včetně znaménka) [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16). $Q_n \times Q_n = Q_{2n}$, posun zpět se zaokrouhlením $+2^{n-1}$, saturace [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19).
+> - **FPU** se zapíná překladačem i v `CPACR`. Bez zapnutí HardFault. Lazy stacking rezervuje místo a registry uloží až při první FPU instrukci v ISR [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25).
+> - **FIR:** $y[n] = \sum h[k] x[n-k]$, vždy stabilní, lineární fáze, hodně MAC [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33). **IIR biquad:** málo MAC, může být nestabilní, citlivý na kvantování [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37), [[12, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=38).
+> - **`__SMLAD`:** dvě násobení Q15 s akumulací za takt [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26). FIR s 81 koeficienty: ruční float bez FPU 6020 taktů na vzorek, CMSIS Q15 20 taktů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35).
+> - **FFT:** $N\log_2 N$ místo $N^2$ [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41), $\Delta f = f_s/N$, reálná dá $N/2+1$ binů. Okno (Hann) tlumí prosakování, doplnění nulami rozlišení nezvýší [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46), [[12, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47).
+> - **CORDIC:** sin, cos, atan2 posuny a součty [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53). **FMAC:** hardwarový FIR/IIR (STM32G4) [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
+> - **PID:** $u = K_p e + K_i T_s \sum e + K_d \frac{e_k - e_{k-1}}{T_s}$, pevná perioda, anti-windup, derivace z měřené veličiny s filtrem [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262).
 
 ---
 
 ## 11.1 Proč DSP na MCU
 
-*Zdroj:* [Skripta, str. 198](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203)
-
-
 ### 1. Proč neposílat syrová data do cloudu
 
 > **⚡ Rychlá odpověď**
 >
-> **Šířka pásma** (syrová data jsou objemná), **energie** (rádio je nejdražší), **latence** (desítky až stovky ms, nepředvídatelná), **spolehlivost a soukromí** (výpadek sítě, citlivá data).
+> Podle skript je to **drahé** (energie), **pomalé**, **často nemožné** (konektivita, bezpečnost) a hlavně **zbytečné**: většina dat je nezajímavá [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7).
 
 **📝 Vysvětlení**
 
-1. **Šířka pásma a cena přenosu:** syrová data (audio, vibrace, kHz × N kanálů) jsou objemná, přenos je drahý a sítě (LoRa, NB-IoT, BLE) na to nestačí.
-2. **Spotřeba energie:** rádio je nejdražší komponenta (mA). Přenos 1 bajtu stojí víc energie než tisíce MAC operací lokálně, takže zpracováním na místě a odesláním jen výsledku (příznaku) se ušetří řádově.
-3. **Latence a real-time:** odezva přes síť má desítky až stovky ms a je nepředvídatelná. Pro řízení a reakci (motor, ochrana) je to nepřijatelné.
-4. **Spolehlivost a soukromí:** výpadek sítě znamená, že zařízení nefunguje. Syrová data (zvuk, obraz) jsou citlivá, takže lokální zpracování zlepšuje ochranu soukromí a bezpečnost.
+1. **Drahé:** přenos stojí energii, zvlášť u baterie [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7). Vysílání je energeticky řádově náročnější než výpočet [[11, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=10) (Wi-Fi 80–200 mA, LoRa 40–120 mA [[1, s. 183]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188)).
+2. **Pomalé:** odezva přes síť trvá déle, kdežto lokální zpracování dá konstantní latenci 10–200 µs [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8).
+3. **Často nemožné:** chybí konektivita nebo to nedovolí bezpečnost [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7). Lokální zpracování dává autonomii a soukromí, data neopouštějí zařízení [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7).
+4. **Zbytečné:** většina dat je nezajímavá. „Vibrace na 30 Hz rostou“ je pár bajtů, surový záznam akcelerometru megabajty za hodinu [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7), [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203).
 
 ### 2. Rozpočet cyklů na vzorek
 
 > **⚡ Rychlá odpověď**
 >
-> $N_{cyc} = \dfrac{f_{CPU}}{f_s}$ je počet taktů na zpracování jednoho vzorku, např. 168 MHz / 48 kHz = **3500**. Po odečtení režie se do něj algoritmus musí vejít, jinak nastane overrun.
+> $N_{cyc} = \dfrac{f_{CPU}}{f_s}$ je počet taktů mezi dvěma vzorky [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8), např. 168 MHz / 48 kHz = **3500** *[vlastní výpočet podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)*]*. Do něj se algoritmus musí vejít [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8).
 
 **📝 Vysvětlení**
 
-Počet taktů procesoru, které jsou k dispozici na zpracování jednoho vzorku: $N_{cyc} = \dfrac{f_{CPU}}{f_s}$, případně krát počet kanálů ve jmenovateli.
+Počet taktů procesoru mezi dvěma vzorky: $N_{cyc} = \dfrac{f_{CPU}}{f_s}$. Vzorek musí být zpracován dřív, než přijde další [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8). Pro víc kanálů se rozpočet dělí jejich počtem *[vlastní úvaha]*.
 
-Například $f_{CPU} = 168~\text{MHz}$, $f_s = 48~\text{kHz}$: $168\cdot10^6 / 48\cdot10^3 = 3500$ cyklů na vzorek. Z toho je nutné odečíst režii (přerušení, DMA, ostatní úlohy). Algoritmus (FIR s N tapy ≈ N MAC + režie) musí vyjít pod tento rozpočet, jinak systém nestíhá (overrun).
-
-*Zdroj vzorců:* [Prezentace 11, s. 8](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8) (tam 44,1 kHz a asi 3800 taktů, zde 48 kHz) · [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)
+Skripta i slidy uvádějí pro 44,1 kHz a 168 MHz zhruba 3800 taktů [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8). Pro 48 kHz vyjde $168\cdot10^6 / 48\cdot10^3 = 3500$ taktů *[vlastní výpočet podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)*]*. Z toho je nutné odečíst režii (přerušení, DMA, ostatní úlohy) *[vlastní úvaha]*.
 
 ### 3. Cortex-M pro real-time DSP
 
 > **⚡ Rychlá odpověď**
 >
-> Jednocyklové **MAC a SIMD**, **FPU** (M4F), krátká deterministická latence přerušení, **DMA** a časovači spouštěné periferie, knihovna CMSIS-DSP, nízká spotřeba a cena.
+> **Determinismus** (žádné vrstvy OS, předvídatelné přerušení), **SIMD MAC** a **FPU** (M4F, M7F), sběr dat přes **DMA**, knihovna CMSIS-DSP a nízká spotřeba [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8), [[12, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=9), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27).
 
 **📝 Vysvětlení**
 
-- **jednocyklové MAC** a **DSP/SIMD instrukce** (M4, M7, M33): 2× 16b MAC za takt (`SMLAD`), saturace,
-- **FPU** single precision (M4F) se `VFMA` (fused MAC),
-- **deterministická a nízká latence přerušení** (NVIC, 12 taktů), bez MMU a s malou nebo žádnou cache, takže je předvídatelné časování (WCET),
-- **DMA** a časovači spouštěné periferie (ADC, DAC, I2S) pro kontinuální proudy,
-- knihovna **CMSIS-DSP** (optimalizované FIR, IIR, FFT, matice),
-- nízká spotřeba a cena a integrace s řízením a periferiemi na jednom čipu.
+- **DSP/SIMD instrukce** (M4, M7): 2× 16b MAC za takt (`SMLAD`) a saturace [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26),
+- **FPU** s jednoduchou přesností (M4F, M7F, M33F) [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22),
+- **deterministická latence:** mezi kódem a hardwarem není OS (RTOS je deterministické), na M0 a M3 nehrozí výpadek cache a latence přerušení je předvídatelná [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8),
+- vzorky přicházejí přerušením nebo přes **DMA** [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8),
+- knihovna **CMSIS-DSP** (filtry, FFT, matice, statistika) [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27),
+- nízká spotřeba: jednotky až desítky mA proti stovkám mA u mobilního procesoru [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=9).
 
 ### 4. Plovoucí vs. pevná řádová čárka
 
 > **⚡ Rychlá odpověď**
 >
-> - **Float:** velký dynamický rozsah, jednoduchý vývoj; vyžaduje FPU a 4 B na hodnotu.
-> - **Q15/Q31:** rychlá bez FPU, SIMD, menší paměť; nutné ruční škálování a hlídání přetečení.
-> - **Volba:** s FPU float, bez FPU nebo pro maximální propustnost pevná čárka.
+> - **Float:** nižší riziko přetečení, pohodlný vývoj; vyžaduje FPU [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 211]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=216), [[12, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=10), [[12, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=61).
+> - **Q15/Q31:** funguje i bez FPU, rychlá díky SIMD, úsporná; nutné hlídat rozsah a přetečení [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=10), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16).
+> - **Volba:** s FPU float, bez FPU nebo pro maximální propustnost pevná čárka [[1, s. 211]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=216), [[12, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=61).
 
 **📝 Vysvětlení**
 
-- **Plovoucí (float32):** velký **dynamický rozsah**, jednoduchý vývoj (není nutné škálovat, přetečení prakticky nehrozí), přímý přenos algoritmu z MATLABu nebo Pythonu. **Vyžaduje FPU** (jinak velmi pomalá emulace) a 4 B na hodnotu.
-- **Pevná (Q15, Q31):** **rychlá na jádrech bez FPU**, SIMD (2× Q15 v jednom registru), menší paměť (Q15 = 2 B), deterministická a bit-přesná. **Nevýhody:** omezený rozsah, nutnost **ručního škálování**, hlídání přetečení (saturace), kvantizační šum a složitější vývoj.
+- **Plovoucí (float32):** nižší riziko přetečení, lepší přesnost u malých amplitud, velký dynamický rozsah a pohodlný vývoj [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 211]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=216), [[12, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=10), [[12, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=61). **Vyžaduje FPU**, bez ní stojí operace desítky až stovky taktů [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15).
+- **Pevná (Q15, Q31):** počítá ji celočíselná ALU **i na jádrech bez FPU**, díky SIMD bývá rychlejší, úspornější a determinističtější [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=10), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16). **Nevýhody:** pevný rozsah, nutnost hlídat přetečení, měřítko a zaokrouhlení [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16), [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19).
 
-**Volba:** float tam, kde je FPU (M4F, M7) a algoritmus je citlivý na rozsah (IIR vyšších řádů, PID s velkým rozsahem). Pevná čárka na **MCU bez FPU** (M0, M3), pro **maximální propustnost** (SIMD Q15, audio), úsporu paměti a energie a když vstupní data jsou celočíselná z ADC.
+**Volba** [[1, s. 211]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=216), [[12, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=61): bez FPU (M0, M3) jedině pevná čárka; s FPU pro pohodlí float32 s CMSIS-DSP; pro minimum energie nebo maximální propustnost Q15/Q31 se SIMD; v obsluze přerušení pevná čárka kvůli lazy stackingu; pro velký dynamický rozsah nebo AI float. Často se kombinuje obojí [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=10).
 
 ### 5. Proč je ISR s FPU drahá
 
 > **⚡ Rychlá odpověď**
 >
-> Ukládá se i kontext FPU (S0–S15 a FPSCR), rámec má **26 místo 8 slov**. Stojí to desítky taktů, zvyšuje latenci i spotřebu zásobníku; zmírňuje to lazy stacking.
+> Ukládá se i kontext FPU (S0–S15 a FPSCR, 68 B), rámec má **26 místo 8 slov** [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25). Bez odložení stojí přes sto taktů navíc, zmírňuje to lazy stacking [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25).
 
 **📝 Vysvětlení**
 
-Když přerušená úloha nebo ISR používá FPU, musí se při přerušení uložit i **kontext FPU**: **rozšířený rámec** S0–S15 + FPSCR = 17 slov (**68 B**), se zarovnáním 18 slov navíc (26 místo 8 slov). Ukládání a obnova stojí desítky taktů a **zvyšuje latenci přerušení**, spotřebu zásobníku (každá úloha a ISR potřebuje víc místa) a čas přepnutí kontextu v RTOS (S16–S31 navíc).
+Když je FPU aktivní, patří do rámce výjimky i **kontext FPU**: S0–S15 a FPSCR, tedy 17 slov (**68 B**), zarovnaných na 72 B [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25). Rámec má pak 26 místo 8 slov *[vlastní výpočet podle* [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207)*]*. Ukládání při každém vstupu by stálo přes 100 taktů navíc [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25). V RTOS se při přepnutí úloh ukládají ještě S16–S31 [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77).
 
-Lazy stacking to zmírňuje: místo se rezervuje, ale registry se uloží jen pokud ISR skutečně použije FPU. Proto je vhodné FPU v ISR nepoužívat.
+Lazy stacking to zmírňuje: místo se rezervuje, ale registry se uloží, jen pokud ISR skutečně použije FPU (pak 20–40 taktů). Proto je vhodné FPU v ISR nepoužívat [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25).
+
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 183]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [[1, s. 198]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=203), [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[1, s. 211]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=216)
+- [10] VÍTEK, S. *Přednáška 9: RTOS*: [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77)
+- [11] VÍTEK, S. *Přednáška 10: Nízká spotřeba a spolehlivost*: [[11, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=10)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=7), [[12, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=8), [[12, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=9), [[12, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=10), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16), [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27), [[12, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=61)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ## 11.2 Číselné formáty
-
-*Zdroj:* [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)
-
 
 ### 1. float32; double v embedded
 
 > **⚡ Rychlá odpověď**
 >
-> **float32:** 1 b znaménko, 8 b exponent (bias 127), 23 b mantisa, asi 7 platných číslic. **double** je nevhodný, protože FPU na M4 je jen single precision: emuluje se softwarově (řádově pomaleji) a zabírá 8 B.
+> **float32:** 1 b znaménko, 8 b exponent (bias 127), 23 b mantisa [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13). **double** je nevhodný, protože FPU na M4F je jen single precision a double se pomalu emuluje [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23).
 
 **📝 Vysvětlení**
 
-**float32 (IEEE 754):** 1 bit **znaménko**, 8 bitů **exponent** (s posunem bias 127), 23 bitů **mantisa** (zlomková část, implicitní úvodní 1). Hodnota je $(-1)^s \cdot 1.m \cdot 2^{e-127}$. Přesnost je asi 7 platných číslic a rozsah ~$10^{\pm 38}$.
+**float32 (IEEE 754):** 1 bit **znaménko**, 8 bitů **exponent** (bias 127), 23 bitů **mantisa** [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13). Hodnota je $(-1)^s \cdot 1.m \cdot 2^{e-127}$ *[mimo podklady předmětu]*, skripta píší znaménko × mantisa × 2 na exponent [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204). Přesnost je asi 7 platných číslic [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=26).
 
-**double** (64 b) je v embedded nevhodný: FPU Cortex-M4 je **jen single precision**, takže double se **emuluje softwarem** a je řádově pomalejší (desítky až stovky taktů). Má dvojnásobnou paměť a vlivem implicitních konverzí se dostane i tam, kde nebyl zamýšlen (konstanta `0.1` bez `f` je double). Proto se používá `-Wdouble-promotion` a přípona `f`.
+**double** (64 b) je v embedded nevhodný: FPU Cortex-M4F je **jen single precision**, takže se double **emuluje softwarem** a je velmi pomalý [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23): sčítání ~130–200 taktů, násobení ~200–350 [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15). Zabírá dvojnásobek paměti. Snadno se do kódu dostane omylem: konstanta `1.0` nebo funkce `sin` bez přípony `f` počítá v double [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13).
 
 ### 2. Strojové epsilon a proměnné rozlišení
 
 > **⚡ Rychlá odpověď**
 >
-> $\varepsilon = 2^{-23} \approx 1{,}19\cdot10^{-7}$ je vzdálenost od 1 k dalšímu číslu; rozlišení je relativní. Důsledky: malé číslo přičtené k velkému **se ztratí** a čísla **nelze porovnávat přes `==`**.
+> $\varepsilon = 2^{-23} \approx 1{,}19\cdot10^{-7}$ je nejmenší číslo, které po přičtení k 1 ještě změní výsledek; rozlišení je relativní [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14). Důsledky: malé číslo přičtené k velkému **se ztratí** a čísla **nelze porovnávat přes `==`** [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14).
 
 **📝 Vysvětlení**
 
-**Strojové epsilon** je vzdálenost od 1 k nejbližšímu dalšímu číslu. Pro float32 je $\varepsilon = 2^{-23} \approx 1{,}19\cdot10^{-7}$. Rozlišení je **relativní**: krok mezi čísly je úměrný jejich velikosti.
+**Strojové epsilon** je nejmenší číslo, které po přičtení k 1 ještě změní výsledek. Pro float32 je $\varepsilon \approx 1{,}19\cdot10^{-7}$ [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14), tedy $2^{-23}$ podle 23 bitů mantisy *[vlastní výpočet podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)*]*. Krok mezi sousedními čísly roste s jejich velikostí [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14).
 
 **Důsledky:**
-1. **Přičítání malého čísla k velkému se ztratí** (absorpce): např. `16 777 216.0f + 1.0f == 16 777 216.0f`. Akumulátor (integrátor, čítač času, suma) při velké hodnotě přestane růst.
-2. **Nelze porovnávat na rovnost** (`==`): výsledky výpočtů se liší v posledních bitech, takže porovnává se s tolerancí ($|a-b| < \varepsilon|a|$). Odečítání blízkých čísel ztrácí platné číslice (katastrofické krácení).
+1. **Přičítání malého čísla k velkému se ztratí** [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14): např. `16777216.0f + 1.0f == 16777216.0f` *[vlastní výpočet]*. Akumulátor (integrátor, suma) při velké hodnotě přestane růst *[vlastní úvaha]*.
+2. **Nelze porovnávat na rovnost** (`==`), místo toho se testuje `fabsf(a-b) < eps` [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14).
 
-*Zdroj vzorců:* [Skripta, str. 199](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204) · [Prezentace 11, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14)
+> [!note] Příklad ve skriptech neplatí
+>
+> Skripta i slidy uvádějí, že `1000000.0f + 1.0f` zůstane `1000000.0f` a že krok kolem milionu je 0,125 [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14). Pro 23bitovou mantisu je ale krok kolem $10^6$ jen $2^{19-23} = 0{,}0625$, takže výsledek je přesně 1000001. Jednička se ztratí až od $2^{24} = 16\,777\,216$ *[vlastní výpočet podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204)*]*.
 
 ### 3. Float bez FPU; důsledky pro filtry
 
 > **⚡ Rychlá odpověď**
 >
-> Každá operace se **emuluje knihovní funkcí** za desítky až ~100 taktů místo 1. Filtr s N MAC na vzorek tak snadno překročí rozpočet, proto se použije pevná čárka (Q15, Q31).
+> Každá operace se **emuluje knihovní funkcí** za desítky až stovky taktů [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15). Filtr s 80 násobeními na vzorek je pak v reálném čase nerealizovatelný, proto se použije pevná čárka [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15).
 
 **📝 Vysvětlení**
 
-Bez FPU se každá float operace **emuluje knihovní funkcí** (`__aeabi_fadd`, `__aeabi_fmul`): **desítky až ~100 taktů** na sčítání nebo násobení místo 1 (dělení ještě víc). Je to 20–100× pomalejší než celočíselná operace.
+Bez FPU se každá float operace **emuluje knihovní funkcí** (`__aeabi_fadd`, `__aeabi_fmul`): sčítání asi 80–120 taktů, násobení 120–200, dělení 300–800, odmocnina 600–1200 [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15). V příkladu generátoru vyšly jednotlivé operace na 18–42 taktů [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=28), záleží tedy na knihovně a operandech *[vlastní úvaha]*.
 
-Pro **filtry** (N MAC na vzorek) to znamená, že float filtr bez FPU snadno **přesáhne rozpočet cyklů** na vzorek. Na jádrech bez FPU se filtry implementují v **pevné řádové čárce (Q15, Q31)** s CMSIS-DSP, případně se sníží řád filtru nebo $f_s$.
+Pro **filtry** (N MAC na vzorek) to znamená, že float filtr bez FPU snadno **přesáhne rozpočet taktů**; s 80 násobeními na vzorek je nerealizovatelný. To je hlavní důvod pro **pevnou řádovou čárku** [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15).
 
 ### 4. Formát Qm.n; $Q_n \times Q_n = Q_{2n}$
 
 > **⚡ Rychlá odpověď**
 >
-> **Qm.n** má $n$ zlomkových bitů: hodnota = celé číslo$/2^n$, krok $2^{-n}$. Součin $\dfrac{a}{2^n}\cdot\dfrac{b}{2^n} = \dfrac{ab}{2^{2n}}$ má **2n zlomkových bitů**, proto se vrací posunem `>> n` (se zaokrouhlením a saturací).
+> **Qm.n** má $n$ zlomkových bitů: hodnota = celé číslo$/2^n$, krok $2^{-n}$. Součin má **2n zlomkových bitů**, proto se vrací posunem `>> n` (se zaokrouhlením a saturací) [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16), [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17).
 
 **📝 Vysvětlení**
 
-**Qm.n:** číslo v doplňkovém kódu s **m celočíselnými** (bez znaménkového bitu, podle konvence) a **n zlomkovými** bity. Hodnota = celé číslo / $2^n$. Rozlišení je $2^{-n}$ a rozsah $[-2^m, 2^m - 2^{-n}]$. Například **Q15** (Q0.15 v 16 bitech): rozsah $[-1, 1)$, rozlišení $2^{-15}$.
+**Qm.n:** číslo uložené jako celé číslo s **m bity celé části (včetně znaménka)** a **n zlomkovými** bity. Hodnota = celé číslo / $2^n$, krok je $2^{-n}$ [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16) a rozsah $\langle -2^{m-1};\ 2^{m-1} - 2^{-n} \rangle$ *[vlastní výpočet podle* [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205)*]*. Například **Q15** (Q1.15 v 16 bitech): rozsah $\langle -1;\ 1)$, krok $2^{-15}$ [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16).
 
-**Pravidlo:** při násobení dvou čísel s $n$ zlomkovými bity: $\dfrac{a}{2^n}\cdot\dfrac{b}{2^n} = \dfrac{ab}{2^{2n}}$. Výsledek celočíselného součinu má **2n zlomkových bitů** a dvojnásobnou šířku. Q15 × Q15 = Q30 v 32 bitech. Zpět na Q15 se dostaneme **posunem vpravo o n** (`>> 15`), ideálně se zaokrouhlením a saturací.
-
-*Zdroj vzorců:* [Skripta, str. 200](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205) · [Prezentace 11, s. 17](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17)
+**Pravidlo:** při násobení $\dfrac{a}{2^n}\cdot\dfrac{b}{2^n} = \dfrac{ab}{2^{2n}}$ má celočíselný součin **2n zlomkových bitů**, tedy Q15 × Q15 = Q30. Zpět na Q15 se dostaneme **posunem vpravo o n** (`>> 15`). Proto se akumuluje do širšího typu a teprve na konci se výsledek ořízne [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17).
 
 ### 5. Saturace vs. wrap-around; zaokrouhlení vs. ořezání
 
 > **⚡ Rychlá odpověď**
 >
-> - **Wrap-around** přeskočí na opačný konec rozsahu (velká chyba), **saturace** jen ořízne špičku.
-> - **Ořezání** zaokrouhluje vždy dolů a vnáší bias −½ LSB; **zaokrouhlení** (přičíst $2^{n-1}$) má střední chybu ~0.
+> - **Wrap-around** přeskočí na opačný konec rozsahu (velká chyba), **saturace** jen ořízne špičku [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18).
+> - **Ořezání** zaokrouhluje vždy dolů a vnáší zápornou chybu; **zaokrouhlení** (přičíst $2^{n-1}$) má střední chybu nula [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19).
 
 **📝 Vysvětlení**
 
-**Wrap-around:** při přetečení doplňkový kód přeteče na opačný konec rozsahu (velké kladné číslo se stane velkým záporným). V signálu to je **obrovská chyba** (skok o celý rozsah, prasknutí ve zvuku, nestabilita regulátoru nebo filtru). **Saturace** výsledek omezí na maximum nebo minimum. Chyba je pak jen ořez špičky (malé zkreslení) a průběh zůstává spojitý. DSP instrukce (`QADD`, `SSAT`) saturují hardwarově.
+**Wrap-around:** při přetečení výsledek přeskočí na opačný konec rozsahu (maximum plus jedna se stane minimem). V signálu je to **obrovská náhlá chyba** a filtr se rozkmitá. **Saturace** výsledek omezí na maximum nebo minimum, takže chyba zůstane omezená a předvídatelná [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18). Instrukce `QADD` a `SSAT` saturují hardwarově [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18).
 
-**Ořezání (truncation)** po posunu (`>> n`) zahodí spodní bity, tedy zaokrouhlí **vždy dolů** (k −∞). Vznikne **systematická chyba (bias)** průměrně −½ LSB, která se v rekurzivních filtrech a akumulaci sčítá. **Zaokrouhlení** (přičíst $2^{n-1}$ před posunem) má chybu ±½ LSB **se střední hodnotou ~0**, takže bez posunu stejnosměrné složky.
+**Ořezání (truncation)** posunem `>> n` zahodí spodní bity, tedy zaokrouhlí **vždy dolů**. Vznikne **systematická záporná chyba** (stejnosměrný posun) [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19), která se ve zpětnovazebním filtru hromadí [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19). **Zaokrouhlení** (přičíst $2^{n-1}$ před posunem) stojí o instrukci víc, ale chyba má **střední hodnotu nula** [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19).
+
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13), [[12, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=14), [[12, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=15), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16), [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17), [[12, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=18), [[12, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=19), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23), [[12, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=28)
+- [13] VÍTEK, S. *Přednáška 12: Strojové učení na embedded (TinyML)*: [[13, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=26)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ## 11.3 FPU a DSP instrukce
-
-*Zdroj:* [Skripta, str. 201](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206)
-
 
 ### 1. Registrový soubor FPU a FPSCR
 
 > **⚡ Rychlá odpověď**
 >
-> **32 registrů S0–S31** (S0–S15 caller-saved, S16–S31 callee-saved). **FPSCR** nese příznaky porovnání N, Z, C, V, režim zaokrouhlení, příznaky výjimek (dělení nulou, přetečení…) a režimy flush-to-zero a default NaN.
+> **32 registrů S0–S31**, dvojice tvoří D0–D15 [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23). **FPSCR** nese výsledek porovnání N, Z, C, V, režim zaokrouhlení, flush-to-zero a příznaky výjimek [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23).
 
 **📝 Vysvětlení**
 
-FPU (Cortex-M4F, FPv4-SP) má **32 single-precision registrů S0–S31** (lze je chápat i jako 16 double registrů D0–D15 pro přesuny). Podle AAPCS jsou S0–S15 caller-saved (argumenty a návratová hodnota) a S16–S31 callee-saved.
+FPU (Cortex-M4F) má **32 registrů S0–S31** po 32 bitech, dvojice tvoří 64bitové D0–D15. Je to koprocesor, data se mezi ním a jádrem přesouvají explicitně (`VLDR`, `VSTR`, `VMOV`) [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23). Při přerušení se ukládají S0–S15 [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25), registry S16–S31 ukládá až přepnutí úloh [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77).
 
-**FPSCR** (Floating-Point Status and Control Register) obsahuje:
-- **příznaky porovnání** N, Z, C, V (přenášené do APSR přes `VMRS`),
-- **režim zaokrouhlení** (RMode: k nejbližšímu, k +∞, −∞, k nule),
-- **příznaky výjimek** (kumulativní): IOC (neplatná operace), DZC (dělení nulou), OFC (přetečení), UFC (podtečení), IXC (nepřesný výsledek), IDC (denormál),
-- režimy **flush-to-zero** (FZ), **default NaN** (DN) a AHP (half-precision).
+**FPSCR** (stavový a řídicí registr) obsahuje [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23):
+- výsledek **porovnání** `VCMP` v bitech N, Z, C, V [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23),
+- **režim zaokrouhlení** (pole RMode) [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23),
+- **kumulativní příznaky výjimek**: IOC (neplatná operace), DZC (dělení nulou), OFC (přetečení), UFC (podtečení), IXC (nepřesný výsledek), IDC (denormální vstup); zůstávají nastavené, dokud je software nevynuluje [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207),
+- **flush-to-zero** (FZ): denormální čísla převede na nulu, což je rychlejší, ale ztrácí přesnost u nejmenších amplitud [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23).
 
 ### 2. Podmínky pro použití FPU; CPACR
 
 > **⚡ Rychlá odpověď**
 >
-> 1. **Překlad pro FPU** (`-mfpu=fpv4-sp-d16 -mfloat-abi=hard`), jinak softwarová emulace.
-> 2. **Povolení CP10/CP11 v `SCB->CPACR`**, pak `DSB` a `ISB`.
+> 1. **Překlad pro FPU** (`-mfpu=fpv4-sp-d16 -mfloat-abi=hard`), jinak softwarová emulace [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22).
+> 2. **Povolení CP10/CP11 v `SCB->CPACR`** za běhu [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24).
 >
-> Bez povolení skončí první FPU instrukce chybou UsageFault (NOCP), která eskaluje na **HardFault**.
+> Bez povolení skončí první FPU instrukce výjimkou **HardFault** [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24).
 
 **📝 Vysvětlení**
 
-1. **Překlad pro FPU:** kompilátor musí generovat FPU instrukce (`-mfpu=fpv4-sp-d16 -mfloat-abi=hard` nebo `softfp`), jinak se použije softwarová emulace.
-2. **Povolení FPU za běhu:** zapnout přístup ke koprocesorům CP10 a CP11 v registru **`SCB->CPACR`** (`CPACR |= (0xF << 20)`) a pak `DSB` a `ISB`. Obvykle v `SystemInit`.
+1. **Překlad pro FPU:** kompilátor musí generovat FPU instrukce (`-mfloat-abi=hard -mfpu=fpv4-sp-d16`), jinak se použije softwarová emulace [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22). Ověří se v assembleru: má tam být `vadd.f32`, ne `bl __aeabi_fadd` [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22).
+2. **Povolení FPU za běhu:** přístup ke koprocesorům CP10 a CP11 v registru **`SCB->CPACR`** (`CPACR |= (0xF << 20)`), obvykle v `SystemInit` [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24).
 
-Pokud **povolení v CPACR chybí** a vykoná se FPU instrukce, procesor vyvolá **UsageFault (NOCP, no coprocessor)**, který bez povolení eskaluje na **HardFault**. Program spadne hned při první float operaci (často už v startup kódu nebo `printf`).
+Pokud **povolení v CPACR chybí**, skončí první instrukce FPU výjimkou **HardFault** [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24).
 
 ### 3. Co FPU umí a neumí
 
 > **⚡ Rychlá odpověď**
 >
-> - **Umí:** sčítání a násobení (1 takt), `VFMA`, převody; dělení a odmocninu pomalu (~14 taktů).
-> - **Neumí:** sin, cos, exp, log, double.
-> - **Důsledky:** násobit převrácenou hodnotou, porovnávat kvadráty, trigonometrii řešit tabulkou nebo CORDICem.
+> - **Umí:** sčítání, odčítání a násobení (~1 takt), MAC (~3 takty); dělení a odmocninu pomalu (~14 taktů) [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24).
+> - **Neumí:** goniometrické funkce (`sinf` je knihovní funkce za stovky taktů) [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24), na M4F ani double [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23).
+> - **Důsledky:** vyhýbat se dělení a odmocnině, trigonometrii řešit tabulkou nebo CORDICem [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55).
 
 **📝 Vysvětlení**
 
-**Umí (hardwarově):** sčítání, odčítání, násobení (1 takt), **fused MAC** `VFMA` (MAC s jedním zaokrouhlením), porovnání, absolutní hodnotu, negaci, převody int ↔ float a fixed ↔ float, přesuny. **Dělení `VDIV`** a **odmocninu `VSQRT`** také, ale **pomalu** (~14 taktů, iterativně).
+**Umí (hardwarově):** `VADD`, `VSUB`, `VMUL` kolem 1 taktu, `VMLA` (MAC) 3 takty. **Dělení `VDIV`** a **odmocninu `VSQRT`** také, ale **pomalu** (~14 taktů) [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24).
 
-**Neumí:** goniometrické funkce (sin, cos, atan), exp, log a mocniny. Ty jsou **knihovní funkce** (řady, aproximace) za desítky až stovky taktů. Double FPU nemá vůbec.
+**Neumí:** goniometrické funkce. `sinf` a `cosf` jsou **knihovní funkce** za stovky taktů [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24). Double FPU na M4F nemá, M7F ano [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23).
 
 **Důsledky:**
-- **dělení** nahradit **násobením převrácenou hodnotou** (předpočítanou konstantou),
-- **odmocninu** používat jen kde je nutná (porovnávat kvadráty),
-- **trigonometrii** řešit **tabulkou** (LUT s interpolací), rychlými aproximacemi (`arm_sin_f32`) nebo **CORDICem** (G4).
+- **dělení** nahradit **násobením převrácenou hodnotou** *[vlastní úvaha podle* [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207)*]*,
+- **odmocninu** používat jen tam, kde je nutná (porovnávat kvadráty) *[vlastní úvaha podle* [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207)*]*,
+- **trigonometrii** řešit **tabulkou** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=29) nebo **CORDICem** (STM32G4) [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52).
 
 ### 4. Lazy stacking
 
 > **⚡ Rychlá odpověď**
 >
-> Při vstupu do ISR hardware pro registry FPU **jen rezervuje místo** a uloží je, až když ISR provede FPU instrukci. Když FPU nepoužije, latence zůstane 12 taktů.
+> Při vstupu do ISR hardware pro registry FPU **jen rezervuje místo** a uloží je, až když ISR provede FPU instrukci. Když FPU nepoužije, latence zůstane 12 taktů [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25).
 
 **📝 Vysvětlení**
 
-Při vstupu do přerušení, když přerušený kód používal FPU, hardware **jen rezervuje místo** na zásobníku pro rozšířený rámec (S0–S15, FPSCR), ale **registry FPU neuloží** (bit `LSPACT`, adresa uložena ve `FPCAR`). Uloží je až tehdy, pokud ISR **skutečně provede FPU instrukci** (lazy, na vyžádání).
+Při vstupu do přerušení, když je FPU aktivní, hardware **jen rezervuje místo** na zásobníku pro rozšířený rámec (S0–S15, FPSCR), ale **registry FPU neuloží**. Uloží je, až když ISR **skutečně provede FPU instrukci**, s režií 20–40 taktů [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25).
 
-Pokud ISR FPU nepoužije (typický případ), latence přerušení zůstane **jako bez FPU** (12 taktů) a ušetří se 18 zápisů a čtení. Řídí to bity `ASPEN` a `LSPEN` ve `FPCCR`.
+Pokud ISR FPU nepoužije, uložení se nikdy nespustí a obsluha zůstane levná. Řídí to bit `LSPEN` ve `FPCCR`; při vypnutí se S0–S15 ukládají při každém vstupu (přes 100 taktů navíc) [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25).
 
 ### 5. `__SMLAD` a CMSIS-DSP
 
 > **⚡ Rychlá odpověď**
 >
-> Vynásobí dvě dvojice 16bitových hodnot a oba součiny přičte k akumulátoru: **2 MAC za takt**. CMSIS-DSP to uvnitř používá (`arm_fir_q15`), takže vlastní SIMD má smysl jen výjimečně.
+> Vynásobí dvě dvojice 16bitových hodnot a oba součiny přičte k akumulátoru: **2 MAC za takt**. Ruční SIMD je křehké, do produkce patří CMSIS-DSP [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27).
 
 **📝 Vysvětlení**
 
-`__SMLAD(x, y, acc)` (Signed Multiply Accumulate Dual) vezme dvojice **16bitových** hodnot zabalené v 32bitových registrech `x` a `y`, vynásobí **obě dvojice současně** a oba součiny přičte k akumulátoru: `acc + x.lo*y.lo + x.hi*y.hi`. To jsou **2 MAC za 1 takt** (SIMD).
+`__SMLAD(x, y, acc)` vezme dvojice **16bitových** hodnot zabalené v 32bitových registrech `x` a `y`, vynásobí **obě dvojice současně** a oba součiny přičte k akumulátoru. To jsou **2 MAC za 1 takt** (SIMD), bez saturace [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26).
 
-**Ruční SIMD implementace** (intrinsics, zabalení dvou Q15 vzorků do jednoho 32b čtení, rozvinutí smyčky) je přesně to, co dělá **CMSIS-DSP** uvnitř (např. `arm_fir_q15`, `arm_dot_prod_q15`). Knihovna je ručně optimalizovaná, otestovaná a přenositelná mezi jádry (s variantami pro M0, M4, M7 a Helium). Obvykle je lepší **použít CMSIS-DSP** než psát vlastní SIMD. Ruční kód má smysl jen pro speciální případy.
+**Ruční SIMD** (zabalení dvou Q15 vzorků do slova, `__SMLAD`, závěrečné `__SSAT`) je křehké. **CMSIS-DSP** dělá totéž uvnitř, volí nejlepší instrukce a má funkce pro `_f32`, `_q31` i `_q15` [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27), [[12, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=34). Pravidlo: algoritmus napsat jednou ručně, abychom mu rozuměli, a **do produkce použít CMSIS-DSP** [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27).
 
 ### 6. Generátor v Q15 vs. float bez FPU
 
 > **⚡ Rychlá odpověď**
 >
-> Float operace se bez FPU emuluje za desítky taktů, Q15 používá celočíselné operace za **1 takt**, případně SIMD se dvěma vzorky. Rozdíl je proto řádový (10–100×).
+> Float se bez FPU emuluje (**195 taktů** na vzorek), Q15 je jen několik celočíselných instrukcí (**15 taktů**). Rozdíl je **13×** na tomtéž jádře [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=28), [[12, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=29).
 
 **📝 Vysvětlení**
 
-Na jádře **bez FPU** je každá float operace emulovaná (**desítky taktů**). Generátor (DDS, výpočet vzorku sinusovky, fázový akumulátor, interpolace z tabulky) v **Q15** používá jen celočíselné operace: **1 takt** na násobení a sčítání, posuny, případně **SIMD** (2 vzorky najednou). Data jsou 16bitová (méně paměti a přenosů, tabulka ve Flash poloviční) a odpadají konverze. Rozdíl je proto **řádový** (10–100×).
+Na jádře **bez FPU** je každá ze šesti float operací na vzorek volání emulace (dělení fáze 42 taktů, násobení 28, převod na index 24…), celkem ~**195 taktů** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=28). V **Q15** je fázový akumulátor celé číslo, jehož horních 8 bitů je přímo index tabulky, a přetečení zajistí zabalení fáze zdarma. Zbude několik celočíselných instrukcí, ~**15 taktů**, tedy **13× méně** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=29).
+
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213)
+- [10] VÍTEK, S. *Přednáška 9: RTOS*: [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=22), [[12, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=23), [[12, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=24), [[12, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=25), [[12, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=26), [[12, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=27), [[12, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=28), [[12, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=29), [[12, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=34), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ## 11.4 Číslicová filtrace
-
-*Zdroj:* [Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208)
-
 
 ### 1. FIR filtr
 
 > **⚡ Rychlá odpověď**
 >
-> $y[n] = \sum_{k=0}^{N-1} b_k\, x[n-k]$: zpožďovací linka s $N$ vzorky, násobení koeficienty a součet. Bez zpětné vazby, proto **vždy stabilní**; symetrické koeficienty dají **lineární fázi**.
+> $y[n] = \sum_{k=0}^{N-1} h[k]\, x[n-k]$: zpožďovací linka s $N$ vzorky, násobení koeficienty a součet [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33). **Vždy stabilní**, **lineární fáze** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209).
 
 **📝 Vysvětlení**
 
-$y[n] = \sum_{k=0}^{N-1} b_k\, x[n-k]$
+$y[n] = \sum_{k=0}^{N-1} h[k]\, x[n-k]$
 
-**Struktura:** **zpožďovací linka** (posuvný registr nebo kruhový buffer) s posledními $N$ vstupními vzorky, každý vzorek se násobí **koeficientem (tapem)** $b_k$ a součiny se **sečtou**. Nemá zpětnou vazbu: výstup závisí jen na vstupech. Impulsní odezva je konečná a rovná se koeficientům. Při symetrických koeficientech má **lineární fázi** a je **vždy stabilní**.
-
-*Zdroj vzorců:* [Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208) · [Prezentace 11, s. 33](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33)
+**Struktura:** **zpožďovací linka** drží posledních $N$ vstupních vzorků, každý se násobí svým **koeficientem** $h[k]$ a součiny se **sečtou** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33). Výstup závisí jen na vstupech, bez zpětné vazby [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37). Impulsní odezva je konečná, filtr je **vždy stabilní** a má **lineární fázi** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208) (ta platí pro symetrické koeficienty *[mimo podklady předmětu]*).
 
 ### 2. Cena filtru s N tapy
 
 > **⚡ Rychlá odpověď**
 >
-> Na vzorek **N operací MAC** plus režie; musí platit $N \cdot c_{MAC} + \text{režie} \le f_{CPU}/f_s$. Rozpočet tak přímo omezuje délku filtru.
+> Na vzorek **N operací MAC** [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33); musí platit $N \cdot c_{MAC} + \text{režie} \le f_{CPU}/f_s$ *[vlastní úvaha podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208)*]*. Rozpočet tak přímo omezuje délku filtru.
 
 **📝 Vysvětlení**
 
-Na každý výstupní vzorek je potřeba **N operací MAC** (násobení koeficientu se vzorkem a přičtení) plus N čtení vzorků a koeficientů a posun linky.
+Na každý výstupní vzorek je potřeba **N operací MAC**. Filtr s 81 koeficienty při 44 kHz je 3,6 milionu MAC za sekundu, a to rozhoduje, zda se vejde do rozpočtu taktů [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[12, s. 39]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=39).
 
-**Vztah k rozpočtu:** $N \cdot c_{MAC} + \text{režie} \le f_{CPU}/f_s$. Například pro 3500 cyklů na vzorek (168 MHz, 48 kHz) a ~1 takt na MAC (Q15 SIMD dokonce 0,5) se vejde FIR s ~stovkami až tisíci tapů. Bez FPU ve floatu (~50 taktů na MAC) jen ~70 tapů (3500/50). Délka filtru (selektivita) je tak přímo omezena rozpočtem.
-
-*Zdroj vzorců:* [Skripta, str. 203](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208) · [Skripta, str. 204](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209)
+**Vztah k rozpočtu:** $N \cdot c_{MAC} + \text{režie} \le f_{CPU}/f_s$ *[vlastní úvaha podle* [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208)*]*. Ruční float bez FPU stojí 6020 taktů na 81 koeficientů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35), tedy asi 74 taktů na MAC. Do rozpočtu 3500 taktů se pak vejde jen ~47 koeficientů. Ruční float s FPU (335 taktů, asi 4 na MAC) jich zvládne přes 800 *[vlastní výpočet podle* [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209)*]*.
 
 ### 3. Ruční float bez FPU vs. CMSIS Q15
 
 > **⚡ Rychlá odpověď**
 >
-> Zhruba **300×** (6020 vs. 20 taktů). Dáno emulací plovoucí čárky, SIMD (`__SMLAD`, 2 MAC za takt), 16bitovými daty a optimalizovanou smyčkou.
+> Zhruba **300×** (6020 proti 20 taktům na vzorek) [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35). Rozhoduje aritmetika a optimalizovaná knihovna, ne „lepší kód“ [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35).
 
 **📝 Vysvětlení**
 
-Ruční float FIR **na jádře bez FPU** stojí na jednu MAC desítky taktů (emulace `__aeabi_fmul` a `fadd`) plus režii smyčky. **CMSIS `arm_fir_q15`** používá celočíselné **SIMD `__SMLAD`** (2 MAC za takt), 64bitový akumulátor, rozvinutí smyčky, kruhový stavový buffer a zpracování bloků.
+Ruční float FIR **na jádře bez FPU** volá pro každé násobení i sčítání emulaci. **CMSIS `arm_fir_q15`** používá celočíselné **SIMD** (2 MAC za takt), schová zpožďovací linku a zpracovává bloky [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=34), [[12, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=36).
 
-Skripta (str. 203–204, 211) uvádějí **6020 taktů** (37 % CPU) pro ruční float bez FPU a **20 taktů** pro CMSIS Q15, tedy zhruba **300×** (uvedených 0,05 % CPU by odpovídalo i víc). Je dán **emulací plovoucí čárky** (oproti nativní celočíselné aritmetice), **SIMD** (2 MAC za instrukci), menší šířkou dat (16 b: dvojnásobek dat na čtení z paměti) a optimalizací smyčky.
+Pro filtr s 81 koeficienty uvádějí skripta **6020 taktů** (STM32F103, ruční float bez FPU) a **20 taktů** (STM32F407, CMSIS Q15), tedy zhruba **300×** [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35). Část rozdílu jde za jiným jádrem: tentýž ruční float s FPU na STM32F407 stojí 335 taktů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35).
+
+> [!note] Procenta CPU v tabulce skript nesedí
+>
+> Tabulka uvádí při 44,1 kHz zátěž 37 % (6020 taktů) a 0,05 % (20 taktů) [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35). Přepočet dává desetkrát víc: $6020 \cdot 44\,100 / 72\,\text{MHz} = 369\ \%$ a $20 \cdot 44\,100 / 168\,\text{MHz} = 0{,}53\ \%$ *[vlastní výpočet podle* [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209)*]*. Float filtr bez FPU se tedy při 44,1 kHz nestíhá vůbec, což odpovídá i tvrzení skript o 80 násobeních na vzorek [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205). Poměr 300× platí.
 
 ### 4. Zpracování po blocích a DMA
 
 > **⚡ Rychlá odpověď**
 >
-> Režie (volání, přerušení, načtení stavu) se rozloží na celý blok a jde využít SIMD a rozvinutí smyček. Navazuje na DMA: po HT/TC se jedním voláním zpracuje polovina bufferu. Větší blok = vyšší efektivita, ale i latence.
+> Režie volání se rozloží na celý blok a lépe se využije pipeline [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=36). Navazuje na DMA: po HT/TC se jedním voláním zpracuje hotový blok [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=36).
 
 **📝 Vysvětlení**
 
-Zpracování vzorek po vzorku má **režii** na každý vzorek: volání funkce, přerušení, načtení stavu a koeficientů, nastavení smyčky. **Blokové zpracování** (`blockSize` vzorků najednou) rozloží režii na celý blok, umožní rozvinutí smyček a SIMD a lépe využívá cache a registry.
+Zpracování vzorek po vzorku má **režii** volání na každý vzorek. **Blokové zpracování** (`BLOCK_SIZE` vzorků najednou) ji rozloží na celý blok a lépe využije pipeline [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=36).
 
-Navazuje to přímo na **DMA s dvojitým bufferem**: DMA naplní polovinu bufferu (HT/TC přerušení), CPU zpracuje **celý blok** jedním voláním `arm_fir_q15(…, blockSize)` a výsledek jde opět blokově přes DMA na výstup (DAC, I2S). Velikost bloku určuje kompromis mezi **efektivitou a latencí**.
+Navazuje to přímo na **DMA**: ADC plní blok (přerušení HT/TC), CMSIS-DSP ho zpracuje jedním voláním a výsledek jde dál, bez zátěže jádra mezi vzorky [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=36). Větší blok je efektivnější, ale přidá latenci *[vlastní úvaha]*.
 
 ### 5. FIR vs. IIR
 
 > **⚡ Rychlá odpověď**
 >
-> - **FIR:** vždy stabilní, lineární fáze, ale vysoký řád → když záleží na fázi a výkon stačí.
-> - **IIR:** nízký řád a málo výpočtu, ale nelineární fáze a možná nestabilita → strmý filtr s malým výpočtem (kaskáda biquadů).
+> - **FIR:** vždy stabilní, lineární fáze, ale mnoho koeficientů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37).
+> - **IIR:** řádově méně koeficientů, ale nelineární fáze a riziko nestability; skládá se z biquadů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37), [[12, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=38).
 
 **📝 Vysvětlení**
 
@@ -326,277 +337,277 @@ Navazuje to přímo na **DMA s dvojitým bufferem**: DMA naplní polovinu buffer
 | Řád pro danou strmost | vysoký (desítky až stovky tapů) | nízký (2.–8. řád), řádově levnější |
 | Citlivost na čárku | malá | velká (biquad kaskády, Q31 nebo float) |
 
-**FIR** zvolíme, když je potřeba **lineární fáze** (audio, komunikace, tvar signálu), garantovaná stabilita a výpočetní výkon stačí. **IIR** zvolíme, když je potřeba **strmý filtr s malým výpočtem a pamětí** (anti-hum, DC filtr, jednoduché dolní propusti, ekvalizér) a nelineární fáze nevadí. Implementuje se jako kaskáda biquadů (`arm_biquad_cascade_df1`).
+Vlastnosti v tabulce uvádějí skripta [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209) i slidy [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37), [[12, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=38). **FIR** zvolíme pro **lineární fázi** a bezpodmínečnou stabilitu, když výkon stačí. **IIR** zvolíme pro **výpočetní úspornost**, když fáze nevadí (řízení, ekvalizér) [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209). Implementuje se jako kaskáda biquadů, protože filtr vysokého řádu je citlivý na kvantizaci koeficientů [[12, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=38).
+
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204), [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[1, s. 202]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=207), [[1, s. 203]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=208), [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=33), [[12, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=34), [[12, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=35), [[12, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=36), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37), [[12, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=38), [[12, s. 39]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=39)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ## 11.5 FFT a spektrální analýza
-
-*Zdroj:* [Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210)
-
 
 ### 1. DFT vs. FFT
 
 > **⚡ Rychlá odpověď**
 >
-> DFT počítá každý z $N$ binů z $N$ vzorků: **O(N²)**, pro 1024 ~1 milion komplexních MAC. **FFT** využívá symetrii a dělí DFT na menší: **O(N log₂ N)**, asi 10 000 operací, tedy ~100× méně.
+> DFT prochází pro každý z $N$ binů celý vstup: **O(N²)**, pro 1024 přes milion komplexních násobení. **FFT** využívá symetrie: **O(N log N)**, asi 10 000 operací, tedy ~100× méně [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41).
 
 **📝 Vysvětlení**
 
-Přímá DFT $X[k] = \sum_{n=0}^{N-1} x[n] e^{-j2\pi kn/N}$ vyžaduje pro každý z $N$ binů $N$ komplexních násobení, tedy složitost **O(N²)**. Pro $N = 1024$ je to ~1 milion komplexních MAC, což je na MCU v reálném čase nepoužitelné.
+Přímá DFT $X[k] = \sum_{n=0}^{N-1} x[n] e^{-j2\pi kn/N}$ vyžaduje pro každý z $N$ binů $N$ komplexních násobení, tedy složitost **O(N²)**. Pro $N = 1024$ je to ~1 milion komplexních MAC, což je na MCU v reálném čase nepoužitelné [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41).
 
-**FFT** (Cooley–Tukey) využívá periodicitu a symetrii twiddle faktorů a rekurzivně dělí DFT na menší. Složitost je **O(N log₂ N)**, pro $N = 1024$ asi 10 000 operací, tedy **~100× méně**.
-
-*Zdroj vzorců:* [Prezentace 11, s. 41](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41) · [Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210)
+**FFT** využije symetrie a rozdělí DFT rekurzivně na menší. Složitost je **O(N log N)**, pro $N = 1024$ asi 10 000 operací, tedy **~100× méně** [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42).
 
 ### 2. Radix-2, butterfly, twiddle faktor
 
 > **⚡ Rychlá odpověď**
 >
-> - **Radix-2:** DFT se dělí na sudé a liché vzorky, $\log_2 N$ stupňů po $N/2$ motýlcích.
-> - **Butterfly:** $a' = a + W b$, $b' = a - W b$.
-> - **Twiddle faktor:** $W_N^k = e^{-j2\pi k/N}$.
+> - **Radix-2:** DFT se dělí na sudé a liché vzorky; pro 1024 je to 10 stupňů po 512 motýlcích [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42).
+> - **Butterfly:** $a' = a + W b$, $b' = a - W b$ [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42).
+> - **Twiddle faktor:** $W_N^k = e^{-j2\pi k/N}$ [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42).
 
 **📝 Vysvětlení**
 
-**Radix-2 (decimace v čase):** DFT délky $N$ (mocnina 2) se rozdělí na DFT **sudých** a **lichých** vzorků délky $N/2$ a rekurzivně až na DFT délky 2. Je to $\log_2 N$ stupňů, každý s $N/2$ motýlky.
+**Radix-2 (decimace v čase):** DFT délky $N$ (mocnina 2) se rozdělí na DFT **sudých** a **lichých** vzorků délky $N/2$ a rekurzivně až na DFT délky 2. Je to $\log_2 N$ stupňů, každý s $N/2$ motýlky [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42).
 
-**Butterfly (motýlek):** základní operace, která ze dvou vstupů $a, b$ vytvoří dva výstupy: $a' = a + W b$, $b' = a - W b$. Jedno komplexní násobení a dvě sčítání.
+**Butterfly (motýlek):** základní operace, která ze dvou vstupů $a, b$ vytvoří dva výstupy: $a' = a + W b$, $b' = a - W b$ [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42). Jeho součin s $W$ je komplexní *[vlastní úvaha]*.
 
-**Twiddle faktor:** komplexní exponenciála $W_N^k = e^{-j2\pi k/N}$ (otáčecí koeficient), kterou se násobí liché větve. Předpočítává se do tabulky.
-
-*Zdroj vzorců:* [Skripta, str. 205](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210) · [Prezentace 11, s. 42](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42)
+**Twiddle faktor:** komplexní činitel $W_N^k = e^{-j2\pi k/N}$, který znamená jen rotaci v komplexní rovině [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42). V knihovnách je předpočítaný v tabulce [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44).
 
 ### 3. Dvě pasti ruční FFT a CMSIS-DSP
 
 > **⚡ Rychlá odpověď**
 >
-> 1. **Bitová reverze:** výstup je přeházený; CMSIS má `bitReverseFlag` a tabulku.
-> 2. **Růst hodnot a přetečení v pevné čárce:** až 2× na stupeň; CMSIS škáluje a dokumentuje výstupní formát.
+> 1. **Twiddle faktory počítané za běhu:** `sinf` a `cosf` stojí 100–200 taktů; CMSIS je má v tabulce [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=43), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44).
+> 2. **Komplexní sčítání bez FPU** (30–50 taktů); CMSIS má motýlek v assembleru a SIMD, případně Q31 [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=43), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44).
 
 **📝 Vysvětlení**
 
-1. **Bitová reverze pořadí:** radix-2 FFT dává (nebo vyžaduje) vzorky v **bit-reversed** pořadí indexů. Bez přeuspořádání je výstup přeházený. CMSIS má parametr `bitReverseFlag` a předpočítanou tabulku (`arm_cfft_f32(&arm_cfft_sR_f32_len1024, buf, 0, 1)`).
-2. **Škálování a přetečení (u pevné čárky)**, případně správné **twiddle faktory**: v každém stupni může hodnota vzrůst až 2×, takže v Q15 by přetekla. CMSIS **škáluje** (posun o 1 bit na stupeň, výstup je v jiném Q formátu, např. `arm_cfft_q15` dělí N) a dokumentuje výstupní formát. Dodává i předpočítané a ověřené tabulky twiddle faktorů pro každou délku.
+1. **Twiddle faktory počítané za běhu:** `sinf` a `cosf` stojí 100–200 taktů a při tisících twiddle faktorů jsou to statisíce taktů. CMSIS-DSP je má **předpočítané v tabulce** [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=43), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44).
+2. **Cena bez FPU:** každé komplexní sčítání v motýlku stojí 30–50 taktů emulace. CMSIS-DSP má motýlek v ručním assembleru se SIMD a nabízí i celočíselnou variantu Q31 [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[12, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=43), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44).
 
-Ruční implementace navíc bývá pomalá. CMSIS používá optimalizovaný radix-4/8 a SIMD.
+Výsledek pro 1024 bodů na STM32F407: ručně 410 000 taktů (2,44 ms), CMSIS float32 3 190 taktů a Q31 2 350 taktů, tedy asi 128× rychleji [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=43), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44). Ruční FFT v pevné čárce navíc musí hlídat růst hodnot mezi stupni a bitově obrácené pořadí vzorků *[mimo podklady předmětu]*.
 
 ### 4. N/2+1 binů u reálného signálu; okénkování
 
 > **⚡ Rychlá odpověď**
 >
-> Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. **Okénkování** potlačí spektrální únik, který vznikne při necelém počtu period v okně; cenou je širší hlavní lalok.
+> Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. **Okénkování** potlačí spektrální únik, který vznikne při necelém počtu period v okně; cenou je širší hlavní lalok [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46).
 
 **📝 Vysvětlení**
 
-Pro **reálný** vstup je spektrum **hermitovsky symetrické**: $X[N-k] = X^*[k]$. Druhá polovina je komplexně sdružené zrcadlo první a nenese novou informaci. Stačí biny $0 \ldots N/2$, tedy **N/2+1** binů (od DC po Nyquist). CMSIS `arm_rfft_fast_f32` toho využívá a počítá rychleji.
+Pro **reálný** vstup je spektrum **hermitovsky symetrické**: $X[N-k] = X^*[k]$. Druhá polovina je komplexně sdružené zrcadlo první a nenese novou informaci. Stačí **N/2+1** binů, od stejnosměrné složky po $f_s/2$. Reálná FFT (`arm_rfft_fast_f32`) je proto zhruba dvakrát rychlejší [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45).
 
-**Spektrální únik:** FFT předpokládá, že úsek je **periodický**. Pokud signál nemá v okně celistvý počet period, na okrajích vznikne skok (nespojitost) a energie jedné frekvence se „rozteče“ do sousedních binů (široké postranní laloky). **Okénkování** (Hann, Hamming, Blackman) vynásobí úsek funkcí, která **plynule klesá k nule na okrajích**, takže skok zmizí a postranní laloky se výrazně potlačí. Cenou je širší hlavní lalok (horší rozlišení) a útlum amplitudy (korekční faktor).
-
-*Zdroj vzorců:* [Prezentace 11, s. 45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45) · [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)
+**Spektrální únik:** FFT předpokládá, že blok je **jedna perioda** opakovaného signálu. Pokud se do něj nevejde celý počet period, konce na sebe nenavazují a energie jednoho tónu se rozlije do okolních binů. **Okénkování** (Hann, Hamming, Blackman) vynásobí blok funkcí, která **plynule utlumí okraje k nule**. Cenou je širší hlavní lalok, tedy horší rozlišení blízkých frekvencí [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46).
 
 ### 5. Frekvenční rozlišení; zero-padding
 
 > **⚡ Rychlá odpověď**
 >
-> $\Delta f = \dfrac{f_s}{N}$ je dáno **délkou záznamu**. Doplnění nulami spektrum jen interpoluje, nepřidá informaci, takže dvě slité blízké frekvence nerozliší.
+> $\Delta f = \dfrac{f_s}{N}$ je dáno **délkou měření**. Doplnění nulami spektrum jen interpoluje, skutečné rozlišení nepřidá [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47).
 
 **📝 Vysvětlení**
 
-**Rozlišení** $\Delta f = \dfrac{f_s}{N} = \dfrac{1}{T_{okna}}$ je dané **délkou pozorování** (doba záznamu $N/f_s$). Lepší rozlišení vyžaduje delší záznam.
+**Rozlišení** $\Delta f = \dfrac{f_s}{N}$ je dané **délkou okna v čase** ($N/f_s$ sekund). Lepší rozlišení vyžaduje víc vzorků nebo nižší $f_s$, vždy tedy delší měření [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47).
 
-**Zero-padding** (doplnění nulami na větší N) **jen interpoluje** spektrum, tedy vypočítá víc bodů na **téže** spojité křivce (DTFT okna). Spektrum vypadá hladší a lze přesněji odečíst vrchol, ale **nepřidá informaci**: dvě blízké frekvence, které se v krátkém okně slily do jednoho laloku, zůstanou slité. Šířka hlavního laloku je stále dána původní délkou dat.
-
-*Zdroj vzorců:* [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) · [Prezentace 11, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47)
+**Zero-padding** (doplnění nulami) spektrum **jen hladce interpoluje**. Křivka vypadá hladší, ale dvě frekvence bližší než $f_s/N$ skutečných vzorků nikdy nerozliší; o tom rozhoduje jen délka reálného měření [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47).
 
 ### 6. Spektrogram (STFT)
 
 > **⚡ Rychlá odpověď**
 >
-> STFT počítá FFT z krátkých překrývajících se okénkovaných úseků a ukazuje **frekvenci v čase**. Krátké okno = dobré časové, špatné frekvenční rozlišení; dlouhé okno naopak.
+> STFT počítá FFT z krátkých překrývajících se okénkovaných úseků a ukazuje **frekvenci v čase**. Krátké okno = dobré časové, špatné frekvenční rozlišení; dlouhé okno naopak [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=48).
 
 **📝 Vysvětlení**
 
-**STFT (Short-Time Fourier Transform):** signál se rozdělí na **krátké, překrývající se okénkované úseky** a z každého se spočítá FFT. Spektrogram je 2D zobrazení **frekvence × čas** (amplituda jako barva). Ukazuje, jak se spektrum **mění v čase** (řeč, hudba, vibrace stroje, náběh motoru).
+**STFT (Short-Time Fourier Transform):** FFT se počítá z **klouzavých, překrývajících se oken** (typicky 50 %) a spektra se skládají vedle sebe do matice **čas × frekvence**, spektrogramu. Ukazuje, kdy která frekvence zněla [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=48).
 
-**Kompromis (princip neurčitosti):** **krátké okno** dává dobré **časové** rozlišení, ale špatné **frekvenční** ($\Delta f = f_s/N$ velké). **Dlouhé okno** dává jemné frekvenční rozlišení, ale rozmaže časové změny. Obojí současně nejde ($\Delta t \cdot \Delta f \ge$ konst.). Volí se podle aplikace (wavelety tento kompromis přizpůsobují frekvenci).
+**Kompromis:** **krátké okno** dává dobré **časové**, ale hrubé **frekvenční** rozlišení, **dlouhé okno** naopak. Obojí současně nejde [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47), [[12, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=48).
 
-*Zdroj vzorců:* [Skripta, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211) · [Prezentace 11, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=48)
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 205]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=210), [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=41), [[12, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=42), [[12, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=43), [[12, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=44), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46), [[12, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47), [[12, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=48)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ## 11.6 Matematické akcelerátory (STM32G4)
-
-*Zdroj:* [Skripta, str. 207](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212)
-
 
 ### 1. Úzká hrdla a princip
 
 > **⚡ Rychlá odpověď**
 >
-> 1. **Transcendentní funkce** (sin, cos, atan2, odmocnina) → **CORDIC**.
-> 2. **MAC smyčky filtrů** → **FMAC**.
+> 1. **Trigonometrie** (`sinf`, `cosf`, `atan2`) → **CORDIC** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52).
+> 2. **Násobení s akumulací** (konvoluce filtru) → **FMAC** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
 >
-> Princip: specializovaná periferie na sběrnici s DMA počítá nezávisle na jádru v deterministickém čase.
+> Princip: vyhrazený hardware jako periferie na sběrnici vedle jádra, s DMA a deterministickou latencí [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
 
 **📝 Vysvětlení**
 
-1. **Transcendentní funkce** (sin, cos, atan2, modul, odmocnina, ln, hyperbolické): v softwaru desítky až stovky taktů. Řeší je **CORDIC**.
-2. **Filtrace a MAC smyčky** (FIR, IIR) zatěžující jádro. Řeší je **FMAC** (Filter Math Accelerator).
+1. **Trigonometrie** (sin a cos v generátoru, twiddle faktory ve FFT, atan2 u fáze): FPU ji neumí. Řeší ji **CORDIC** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52).
+2. **Násobení s akumulací** (konvoluce filtrů): SIMD pomůže, ale jádro pořád počítá. Řeší ho **FMAC** (Filter Math Accelerator) [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
 
-**Princip:** **specializovaný hardware jako periferie na sběrnici (AHB)**. Jádro zapíše vstupy do registrů nebo předá data přes **DMA**, akcelerátor počítá **paralelně a nezávisle** a výsledky vyzvedne jádro nebo DMA. Jádro je uvolněné pro jiné úlohy (řízení) a výpočet má deterministickou dobu.
+**Princip:** **vyhrazený hardware jako periferie na sběrnici**, tedy stejná specializace jako u akcelerátorů z kapitoly 8, jen o úroveň níž [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52). Jádro zapíše vstupy nebo je předá **DMA** a výsledek si vyzvedne; latence je deterministická a jádro zůstává volné [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=54), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
 
 ### 2. Princip CORDIC
 
 > **⚡ Rychlá odpověď**
 >
-> Iterativně otáčí vektor o úhly $\arctan(2^{-i})$, takže stačí **sčítání, odčítání a posuny**; každá iterace přidá asi 1 bit přesnosti. V hardwaru je levný, protože nepotřebuje násobičku.
+> Natáčí vektor o klesající úhly $\arctan(2^{-i})$, takže stačí **posuny a součty**; přesnost je dána počtem iterací. V hardwaru je levný, protože nepotřebuje násobičku [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53).
 
 **📝 Vysvětlení**
 
-**CORDIC (COordinate Rotation DIgital Computer)** počítá funkce **iterativním otáčením vektoru** o předem dané úhly $\arctan(2^{-i})$. Každá rotace se vyjádří **jen sčítáním, odčítáním a posuny** (násobení $2^{-i}$ je posun):
+**CORDIC (COordinate Rotation DIgital Computer)** počítá funkce **iterativním otáčením vektoru** o předem dané úhly $\arctan(2^{-i})$. Každá rotace se vyjádří **jen sčítáním, odčítáním a posuny** (násobení $2^{-i}$ je posun) [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53):
 
-$x_{i+1} = x_i - d_i y_i 2^{-i}$, $y_{i+1} = y_i + d_i x_i 2^{-i}$, $z_{i+1} = z_i - d_i \arctan(2^{-i})$, kde $d_i = \pm 1$.
+$x_{i+1} = x_i - d_i y_i 2^{-i}$, $y_{i+1} = y_i + d_i x_i 2^{-i}$, $z_{i+1} = z_i - d_i \arctan(2^{-i})$, kde $d_i = \pm 1$ je směr natočení [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212).
 
-Každá iterace přidá přibližně **1 bit přesnosti**. Konstantní zesílení $K \approx 1{,}647$ se kompenzuje předem.
+Po N iteracích je $\cos\theta = x_N$ a $\sin\theta = y_N$; **přesnost je přímo počet iterací** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53). Vektor se přitom prodlouží o konstantu $K \approx 1{,}647$, která se vykompenzuje předem *[mimo podklady předmětu]*.
 
-V hardwaru je **levný**: **žádná násobička**, jen sčítačky, posuvné registry a malá tabulka úhlů. Má malou plochu a spotřebu a je snadno zřetězitelný (u G4 ~ 4 iterace za takt, výsledek Q31 za pár desítek taktů).
-
-*Zdroj vzorců:* [Prezentace 11, s. 53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53) · [Skripta, str. 207](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212)
+V hardwaru je **levný a deterministický**: **žádná násobička**, každá iterace je jen posun a součet na složku [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53). Na STM32G4 má latenci v jednotkách taktů, vstupy a výstupy v Q1.31 nebo Q1.15 a umí DMA [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=54).
 
 ### 3. Rotační vs. vektorový mód
 
 > **⚡ Rychlá odpověď**
 >
-> - **Rotační:** vstup úhel, iteruje do $z \to 0$, výstup **cos a sin**.
-> - **Vektorový:** vstup (x, y), iteruje do $y \to 0$, výstup **modul a atan2**.
+> - **Rotační:** vstup úhel, výstup **cos a sin** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53).
+> - **Vektorový:** vstup (x, y), výstup **modul a fáze (atan2)** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53).
 
 **📝 Vysvětlení**
 
-- **Rotační mód:** vstupem je **úhel** $z_0$ (a vektor), iteruje se, dokud $z \to 0$, tedy vektor se otočí o daný úhel. Výstup: **$\cos\theta$, $\sin\theta$** (pro vektor (K,0)), obecně rotace souřadnic (Park a inverzní Park transformace).
-- **Vektorový mód:** vstupem je **vektor (x, y)** a otáčí se, dokud $y \to 0$, tedy vektor se srovná s osou x. Výstup: **modul** $\sqrt{x^2+y^2}$ (v x) a **úhel** $\operatorname{atan2}(y,x)$ (v z), tedy převod kartézských souřadnic na polární.
+- **Rotační mód:** vstupem je **úhel**, který se sráží k nule. Výstup: **$\cos\theta$ a $\sin\theta$** [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53). Použití: generátor, Parkova transformace [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55), [[12, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=56).
+- **Vektorový mód:** vstupem je **vektor (x, y)**. Výstup: **modul** $\sqrt{x^2+y^2}$ a **úhel** $\operatorname{atan2}(y,x)$, tedy převod kartézských souřadnic na polární [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53), [[12, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=57). Vektor se přitom natáčí k ose x *[mimo podklady předmětu]*.
 
 ### 4. CORDIC místo tabulkového generátoru
 
 > **⚡ Rychlá odpověď**
 >
-> CORDIC z fáze přímo spočítá sin (i cos). Odpadá **paměť na tabulku** i chyba z kvantizace indexu, přesnost je vysoká a konstantní a s DMA nezatěžuje jádro.
+> CORDIC z fáze přímo spočítá sin i cos. Odpadá **paměť na tabulku** (2–4 kB) i interpolační chyba a jádro zůstává volné [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55).
 
 **📝 Vysvětlení**
 
-Místo **tabulky (LUT)** vzorků sinusovky se pro každý vzorek pošle CORDICu **fázi** (z fázového akumulátoru DDS) a dostane se $\sin$ (a $\cos$ zdarma).
+Fázový akumulátor zůstává, jen místo indexace **tabulky (LUT)** pošle úhel do CORDICu a dostane $\sin$ i $\cos$ naráz [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55).
 
 **Výhody:**
-- **žádná paměť** pro tabulku (velká LUT pro vysokou přesnost zabírá Flash a RAM),
-- **libovolné fázové rozlišení** bez interpolace a bez chyby z kvantizace indexu tabulky,
-- **vysoká a konstantní přesnost** (Q31, volitelný počet iterací vs. rychlost),
-- současně $\sin$ i $\cos$ (kvadraturní signály, IQ modulace),
-- s **DMA** běží bez zatížení jádra.
+- **žádná paměť** pro tabulku (LUT zabírá 2–4 kB) [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55),
+- **žádná interpolační chyba** [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55),
+- **nastavitelná přesnost** (pole `PRECISION`, počet iterací) [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=54), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55),
+- současně $\sin$ i $\cos$ v jednom průchodu [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55),
+- s **DMA** běží bez zatížení jádra [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=54).
 
 ### 5. CORDIC a FOC
 
 > **⚡ Rychlá odpověď**
 >
-> FOC v každé periodě PWM počítá Park a inverzní Park (sin, cos) a úhel s modulem (atan2), což jsou přesně funkce CORDICu. Ušetřený čas dovolí vyšší frekvenci regulace a menší jitter.
+> FOC každou periodu PWM (desítky kHz) potřebuje sin a cos úhlu rotoru pro Parkovu a inverzní Parkovu transformaci. CORDIC je dodá v pevném počtu taktů, takže se smyčka do periody vejde [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=56).
 
 **📝 Vysvětlení**
 
-**FOC (Field-Oriented Control)** řízení motoru v každé periodě PWM (desítky kHz, tedy ~50 µs) provádí:
-- **Park a inverzní Park transformaci** (rotace souřadnic o elektrický úhel rotoru, potřebuje sin a cos úhlu),
-- výpočet **úhlu a modulu** (atan2, magnitude) u odhadu polohy (sensorless pozorovatel, PLL) nebo omezení vektoru napětí.
+**FOC (Field-Oriented Control)** je vektorové řízení synchronního nebo BLDC motoru. V každé periodě PWM (desítky kHz) provádí [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=56):
+- **Parkovu a inverzní Parkovu transformaci** mezi statorovým a rotujícím souřadným systémem, která potřebuje sin a cos úhlu rotoru [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=56),
+- **PI regulátory proudů** a modulaci na PWM [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=56).
 
-To jsou přesně operace CORDICu (rotační a vektorový mód). Bez akcelerátoru by trigonometrie spotřebovala velkou část rozpočtu cyklů ve smyčce proudové regulace. CORDIC je spočítá za zlomek času (~ desítky taktů), takže je možná **vyšší frekvence PWM a regulace**, menší jitter a víc času na ostatní řízení.
+Softwarové `sinf` stojí 100–200 taktů, CORDIC dodá sin i cos naráz za jednotky taktů [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[12, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=54). Smyčka běží v obsluze přerušení deterministicky a **spolehlivě se vejde do periody PWM**; přesně proto řada STM32G4 vznikla [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213).
 
 ### 6. FMAC
 
 > **⚡ Rychlá odpověď**
 >
-> **FMAC** je hardwarová MAC jednotka pro **FIR a IIR** v Q1.15 s vlastním bufferem a DMA. S CORDICem (trigonometrie) převezme většinu matematiky a jádro zůstane volné pro logiku, komunikaci a ochrany.
+> **FMAC** je hardwarová MAC jednotka pro **FIR a IIR** v Q1.15 s vlastní pamětí (256 × 16 bitů) a DMA. S CORDICem přesune trigonometrii i filtraci z jádra do periferií [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
 
 **📝 Vysvětlení**
 
-**FMAC (Filter Math ACcelerator)** je hardwarová jednotka pro **MAC operace**: **FIR a IIR filtry**, konvoluci, korelaci a maticové násobení v pevné čárce (Q1.15) s interním **paměťovým bufferem** (koeficienty, vstupní a výstupní kruhové buffery) a 26bitovým akumulátorem. Vstupy a výstupy přes **DMA** nebo registry. Filtruje proud vzorků autonomně.
+**FMAC (Filter Math Accelerator)** je hardwarová jednotka **násobení s akumulací** pro **filtry FIR a IIR** v Q1.15 s **vlastní pamětí** 256 × 16 bitů. Konvoluci počítá hardware, jádro jen dodává a odebírá vzorky, ideálně přes **DMA**. Latence je deterministická [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58).
 
-**Spolu s CORDICem** přebírají téměř všechnu matematickou zátěž DSP a řídicích smyček: FMAC filtruje (např. vstupy z ADC, PID jako IIR), CORDIC počítá transformace a trigonometrii. Řetězec **ADC → DMA → FMAC → CORDIC → DMA → PWM** může běžet s minimem zásahů jádra. **Jádro je uvolněné** pro logiku, komunikaci a ochrany, nebo může spát, a výpočty mají deterministický čas.
+**Spolu s CORDICem** řeší obě úzká hrdla: trigonometrie i filtrace se přesunou z jádra do periferií [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58). **Jádro je volné** pro zbytek aplikace [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58), [[12, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=59).
+
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 207]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=212), [[1, s. 208]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=213), [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=52), [[12, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=53), [[12, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=54), [[12, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=55), [[12, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=56), [[12, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=57), [[12, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=58), [[12, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=59)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ## 11.7 Číslicový PID regulátor
-
-*Zdroj:* [Skripta, str. 209](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214)
-
 
 ### 1. Tři členy PID; trvalá odchylka P
 
 > **⚡ Rychlá odpověď**
 >
-> - **P** reaguje na aktuální odchylku, **I** na její historii (odstraní trvalou odchylku), **D** na rychlost změny (tlumí překmit).
-> - Samotný P má $u = K_p e$: k nenulovému zásahu potřebuje $e \ne 0$, proto zbude **trvalá odchylka**.
+> - **P** reaguje na velikost odchylky, **I** odstraní trvalou odchylku, **D** reaguje na rychlost změny a tlumí [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215).
+> - Samotný P má $u = K_p e$: k nenulovému zásahu potřebuje $e \ne 0$, proto zbude **trvalá odchylka** [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260).
 
 **📝 Vysvětlení**
 
-$u(t) = K_p e(t) + K_i \int e\,dt + K_d \dfrac{de}{dt}$, kde $e = w - y$.
-- **P (proporcionální):** akční zásah úměrný **aktuální** odchylce. Určuje rychlost reakce (tuhost).
-- **I (integrační):** sčítá **historii** odchylky a roste, dokud odchylka nezmizí, takže **odstraní trvalou odchylku**.
-- **D (derivační):** reaguje na **rychlost změny** (předpovídá budoucnost), tlumí kmitání a překmit.
+$u(t) = K_p e(t) + K_i \int e\,dt + K_d \dfrac{de}{dt}$, kde $e = w - y$ [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214).
+- **P (proporcionální):** akční zásah úměrný **aktuální** odchylce [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214). Vyšší $K_p$ zrychlí reakci, ale přibližuje smyčku k nestabilitě [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260).
+- **I (integrační):** sčítá odchylku v čase, takže i malou trvalou odchylku **postupně vynuluje**, za cenu sklonu k překmitu [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260).
+- **D (derivační):** reaguje na **rychlost změny** (trend) odchylky a smyčku tlumí, ale zesiluje šum [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260).
 
-**Samotný P** potřebuje k nenulovému akčnímu zásahu nenulovou odchylku ($u = K_p e$). Aby systém v ustáleném stavu držel požadovanou hodnotu proti zátěži nebo ztrátám (např. ohřev proti tepelným ztrátám), musí být $u \ne 0$, a tedy $e = u/K_p \ne 0$. Zbude **trvalá regulační odchylka**, kterou zvýšení $K_p$ jen zmenší (za cenu stability).
-
-*Zdroj vzorců:* [Skripta, str. 209](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214)
+**Samotný P** potřebuje k nenulovému zásahu nenulovou odchylku ($u = K_p e$). Aby držel žádanou hodnotu např. proti trvalému zatížení motoru, musí být $u \ne 0$, a tedy $e \ne 0$. Zbude **trvalá regulační odchylka**, kterou zvýšení $K_p$ jen zmenší, za cenu stability [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260).
 
 ### 2. Diskrétní PID v přerušení časovače
 
 > **⚡ Rychlá odpověď**
 >
-> - $I_k = I_{k-1} + K_i T_s e_k$, $D_k = K_d \dfrac{e_k - e_{k-1}}{T_s}$, $u_k = K_p e_k + I_k + D_k$.
-> - $T_s$ musí být **konstantní** (je v koeficientech) a dost malá vůči dynamice soustavy, proto ISR časovače.
+> - $I_k = I_{k-1} + K_i T_s e_k$, $D_k = K_d \dfrac{e_k - e_{k-1}}{T_s}$, $u_k = K_p e_k + I_k + D_k$ [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260).
+> - $T_s$ musí být **konstantní** a dost malá vůči dynamice procesu, proto ISR časovače [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261).
 
 **📝 Vysvětlení**
 
-Regulátor běží v **ISR časovače** s pevnou periodou **$T_s$** (vzorkovací perioda):
-- **integrál** → suma (obdélníková nebo lichoběžníková metoda): $I_k = I_{k-1} + K_i T_s e_k$,
-- **derivace** → diference: $D_k = K_d \dfrac{e_k - e_{k-1}}{T_s}$,
-- $u_k = K_p e_k + I_k + D_k$.
+Regulátor běží v **ISR časovače** s pevnou periodou **$T_s$** (vzorkovací perioda) [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215):
+- **integrál** → suma (obdélníková nebo lichoběžníková metoda): $I_k = I_{k-1} + K_i T_s e_k$, [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260)
+- **derivace** → diference: $D_k = K_d \dfrac{e_k - e_{k-1}}{T_s}$, [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260)
+- $u_k = K_p e_k + I_k + D_k$ [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215).
 
-Případně **přírůstkový (velocity) tvar**: $\Delta u_k = K_p(e_k - e_{k-1}) + K_i T_s e_k + \dfrac{K_d}{T_s}(e_k - 2e_{k-1} + e_{k-2})$.
+Druhou možností je **přírůstkový (rychlostní) tvar**: $\Delta u_k = K_p(e_k - e_{k-1}) + K_i T_s e_k + \dfrac{K_d}{T_s}(e_k - 2e_{k-1} + e_{k-2})$. Nemá výslovný integrátor, takže se přirozeně brání windupu [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261).
 
-**Role $T_s$:** musí být **konstantní a přesná**, protože diskrétní koeficienty ($K_i T_s$, $K_d/T_s$) jsou na ní závislé a jitter způsobí chybu integrálu i derivace. Musí být **dostatečně malá** vůči dynamice soustavy (typicky 10–20× rychlejší než časová konstanta nebo šířka pásma). Proto se běh spouští časovačem (nebo ADC trigger), ne v hlavní smyčce.
-
-*Zdroj vzorců:* [Skripta, str. 210](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215); přírůstkový tvar [Skripta, str. 256](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261)
+**Role $T_s$:** musí být **konstantní**, protože kolísání periody vnáší chybu do derivace i integrálu. Má být **10–20× kratší** než nejrychlejší dynamika procesu. PID proto patří do přerušení časovače, ne do hlavní smyčky [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261).
 
 ### 3. Integrální windup a anti-windup
 
 > **⚡ Rychlá odpověď**
 >
-> Při saturaci akčního členu integrátor dál roste a po otočení odchylky vznikne **velký překmit**. **Anti-windup:** zastavit integraci při saturaci, omezit integrátor nebo back-calculation.
+> Při nasycení akčního členu integrátor dál roste a po otočení odchylky vznikne **velký překmit**. **Anti-windup:** zastavit integraci při nasycení, omezit integrátor nebo zpětný přepočet [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262).
 
 **📝 Vysvětlení**
 
-**Windup:** když je akční člen **v saturaci** (motor na maximu, PWM 100 %, ventil plně otevřený), odchylka trvá a **integrátor dál roste** (navine se na obrovskou hodnotu), i když to na výstup už nepůsobí. Až se odchylka otočí, integrál musí nejdřív „odvinout“, takže vznikne **velký překmit a dlouhé zpoždění** (oscilace). Nastává při velkých skocích žádané hodnoty, rozběhu a omezení akčního členu.
+**Windup:** když je akční člen **v nasycení** (PWM 100 %, ventil naplno), zásah už růst nemůže, ale **integrátor sčítá dál**. Jakmile odchylka změní znaménko, musí se nahromaděný integrál nejdřív odbourat, což trvá dlouho a způsobí **velký překmit** [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261).
 
 **Anti-windup:**
-- **zastavení integrace (conditional integration, clamping):** když je výstup saturovaný a odchylka by saturaci prohloubila, integrátor se **nezvyšuje**,
-- **omezení integrátoru** na rozsah akčního členu,
-- **back-calculation:** rozdíl mezi požadovaným a saturovaným výstupem se zpětnou vazbou odečítá od integrátoru.
+- **podmíněná integrace:** integruje se jen tehdy, když výstup není nasycený, nebo když by integrace nasycení zmenšovala [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262),
+- **omezení integrátoru** (clamping) na rozsah, který odpovídá nenasycenému výstupu [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261),
+- **zpětný přepočet (back-calculation):** rozdíl mezi žádaným a skutečným (oříznutým) zásahem se se zesílením $K_t$ vrací do integrátoru [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262).
 
 ### 4. Derivace měřené veličiny a filtrace derivace
 
 > **⚡ Rychlá odpověď**
 >
-> Skok žádané hodnoty by v derivaci odchylky vytvořil ráz (**derivative kick**), proto se derivuje −y. Derivace zesiluje vysokofrekvenční šum, proto se filtruje dolní propustí 1. řádu.
+> Skok žádané hodnoty by v derivaci odchylky vytvořil ráz (**derivative kick**), proto se derivuje −y. Derivace zesiluje šum, proto se filtruje dolní propustí 1. řádu [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262).
 
 **📝 Vysvětlení**
 
-**Derivace odchylky** $e = w - y$ při **skokové změně žádané hodnoty** $w$ vytvoří obrovský impuls ($de/dt \to \infty$), tzv. **derivative kick**, tedy rázový akční zásah. Derivuje se proto **−y** (měřená veličina): $D = -K_d\, dy/dt$. Na změny $w$ nereaguje skokem a vůči poruchám funguje stejně.
+**Derivace odchylky** $e = w - y$ při **skokové změně žádané hodnoty** $w$ teoreticky vyletí do nekonečna a vytvoří prudký krátký zásah, tzv. **derivative kick**. Derivuje se proto **měřená veličina**, která se skokem nemění: $D_k = -K_d \dfrac{y_k - y_{k-1}}{T_s}$ [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262).
 
-**Filtrace derivace:** derivace **zesiluje vysokofrekvenční šum** měření (zesílení roste s frekvencí). Diference šumového signálu dává velké náhodné výkyvy akčního zásahu. Derivace se proto filtruje **dolní propustí 1. řádu** ($D(s) = \dfrac{K_d s}{1 + s T_f}$, typicky $T_f = T_d/N$, $N = 5$–$20$). Omezí se tak zesílení šumu na vysokých frekvencích.
-
-*Zdroj vzorců:* [Skripta, str. 210](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215) · [Skripta, str. 257](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262) (derivace z měření, filtr 1. řádu); zápis přenosem $D(s)$ je mimo přednášky
+**Filtrace derivace:** derivace **zesiluje vysoké frekvence**, tedy i šum čidla. Filtruje se proto **dolní propustí 1. řádu**; míru určuje koeficient $N$, typicky 8 až 20 [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262). Zápis přenosem $D(s) = \dfrac{K_d s}{1 + s T_f}$, $T_f = T_d/N$ je *[mimo podklady předmětu]*.
 
 ### 5. PID v pevné řádové čárce
 
 > **⚡ Rychlá odpověď**
 >
-> Vhodné **škálování** (malé $K_i T_s$ by se ztratilo), **integrátor ve vyšší přesnosti** (Q31), **saturace** místo přetečení, posun zpět se zaokrouhlením a anti-windup.
+> Zesílení ve formátu Q, **široký akumulátor integrátoru** (int32/int64), **saturace** v každém kroku a posun zpět se zaokrouhlením [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262), [[1, s. 258]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=263).
 
 **📝 Vysvětlení**
 
-- **Škálování (volba Q formátu)** odchylky, koeficientů a výstupu tak, aby se využil rozsah a nedošlo k přetečení. Koeficienty $K_i T_s$ bývají **velmi malé**, takže při zaokrouhlení na Q15 by se ztratily (nebo $K_d/T_s$ příliš velké). Je nutné vhodné měřítko a posun.
-- **Přesnost integrátoru:** malé přírůstky se při nízkém rozlišení **zaokrouhlí na nulu**, takže integrál přestane růst a zůstane trvalá odchylka. Integrátor se drží ve **vyšší přesnosti** (Q31, 64bitový akumulátor).
-- **Saturace** místo přetečení (saturační aritmetika, `__SSAT`) u mezivýsledků i výstupu.
-- **Násobení** dává dvojnásobnou šířku (Q15 × Q15 = Q30), takže je nutné správně posunout zpět a zaokrouhlit, ne ořezat (bias).
-- **Anti-windup** a omezení výstupu na rozsah akčního členu.
+- **Zesílení ve formátu Q:** $K_p$, $K_i$, $K_d$ se uloží jako celá čísla v pevném měřítku (např. Q16), aby se vešla malá i velká zesílení [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262). Malý součin $K_i T_s$ by se v hrubém formátu ztratil *[vlastní úvaha]*.
+- **Široký akumulátor integrálu:** sčítá se po dlouhou dobu, takže potřebuje `int32` nebo `int64`, jinak přeteče, a to třeba až po minutách provozu [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 258]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=263).
+- **Saturace** výstupu i integrátoru v každém kroku místo přetečení, což je zároveň součást anti-windupu [[1, s. 258]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=263).
+- **Zaokrouhlování při posunu:** po násobení a posunu zpět se přičítá polovina kroku, aby se nehromadila systematická chyba [[1, s. 258]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=263).
+- **Stálá perioda:** u regulace je důležitější než syrová rychlost [[1, s. 258]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=263).
+
+**Zdroje ke kapitole**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 209]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=214), [[1, s. 210]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=215), [[1, s. 255]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=260), [[1, s. 256]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=261), [[1, s. 257]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=262), [[1, s. 258]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=263)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).

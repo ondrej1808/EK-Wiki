@@ -2,19 +2,24 @@
 
 ## [Test 2026 – Var. A] Generování analogového signálu bez DAC (1 b)
 
-1. **PWM + dolní propust (RC filtr):** Obdélníkový signál PWM se střídou $D$ vyhlazený RC článkem s $f_c = \frac{1}{2\pi RC} \ll f_{\text{PWM}}$ dává $U_{\text{out}} = D \cdot V_{\text{DD}} = \frac{\text{CCR}}{\text{ARR}+1} V_{\text{DD}}$. (Kompromis zvlnění vs. doba odezvy.)
-2. **Odporová síť R-2R** (nebo binárně vážený žebřík) na $N$ GPIO pinech (+ sledovač s OZ).
-3. **PDM / Sigma-Delta modulace + RC filtr** (tvarování kvantizačního šumu do vyšších frekvencí).
+1. **PWM + dolní propust (RC filtr):** Obdélníkový signál PWM se střídou $D$ vyhlazený RC článkem s $f_c = \frac{1}{2\pi RC} \ll f_{\text{PWM}}$ dává $U_{\text{out}} = D \cdot V_{\text{DD}} = \frac{\text{CCR}}{\text{ARR}+1} V_{\text{DD}}$. (Kompromis zvlnění vs. doba odezvy.) [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[3, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=57)
+2. **Odporová síť R-2R** (nebo binárně vážený žebřík) na $N$ GPIO pinech (+ sledovač s OZ) [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112).
+3. **PDM / Sigma-Delta modulace + RC filtr** (tvarování kvantizačního šumu do vyšších frekvencí) *[mimo podklady předmětu]*.
 
-*Zdroje:* [Prezentace 5, s. 37](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=37) · [Skripta, kap. 5.3, str. 106](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111)
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112)
+- [3] VÍTEK, S. *Přednáška 2: Čas, hodiny a periferie*: [[3, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=57)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ---
 
 ## [Test 2026 – Var. B] Zapojení LED a tlačítka, PWM 1 kHz / 25 % při 16 MHz (3 b)
 
-Pro $f_{\text{TIM}} = 16\text{ MHz}$, $f_{\text{PWM}} = 1\text{ kHz}$ a $D = 25\,\%$ platí $(\text{PSC}+1)(\text{ARR}+1) = 16\,000$:
-- **$\text{PSC} = 15$** ($f_{\text{CNT}} = 1\text{ MHz}$), **$\text{ARR} = 999$** ($f_{\text{PWM}} = 1\text{ kHz}$), **$\text{CCR} = 250$** ($D = 250/1000 = 25\,\%$).
-- **Zapojení:** Tlačítko `SW_Push` mezi `PC0` (vstup + pull-up) a `GND`; anody LED přes samostatné předřadné rezistory ($R \approx 330\,\Omega$) na `PC6` (`TIM3_CH1`, AF2), katody na `GND`.
+Pro $f_{\text{TIM}} = 16\text{ MHz}$, $f_{\text{PWM}} = 1\text{ kHz}$ a $D = 25\,\%$ platí $(\text{PSC}+1)(\text{ARR}+1) = 16\,000$ [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47):
+- **$\text{PSC} = 15$** ($f_{\text{CNT}} = 1\text{ MHz}$), **$\text{ARR} = 999$** ($f_{\text{PWM}} = 1\text{ kHz}$), **$\text{CCR} = 250$** ($D = 250/1000 = 25\,\%$) *[vlastní výpočet podle* [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52)*]*.
+- **Zapojení:** Tlačítko `SW_Push` mezi `PC0` (vstup + pull-up [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=47)) a `GND`; anody LED přes samostatné předřadné rezistory ($R \approx 330\,\Omega$) na `PC6` (`TIM3_CH1`, AF2 [[23, s. 47]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=47)), katody na `GND` *[zapojení a hodnota odporu jsou vlastní návrh]*.
 
 ```c
 static uint8_t pwm_on = 0;
@@ -38,23 +43,33 @@ void btn_handler(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 2, s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47), [s. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52), [s. 54](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=54) · [Skripta, kap. 2.4, str. 52–53](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
+Pořadí nastavení (alternativní funkce pinu, `PSC`, `ARR`, `CCR`, režim PWM 1, povolení kanálu, spuštění) odpovídá příkladu ve skriptech [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58), [[3, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=54); přepínání tlačítkem je *[vlastní úvaha]*.
+
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=47), [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58)
+- [3] VÍTEK, S. *Přednáška 2: Čas, hodiny a periferie*: [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52), [[3, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=54)
+- [23] STMICROELECTRONICS. *STM32F401xD STM32F401xE*: [[23, s. 47]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=47)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ---
 
 ## Procvičovací otázky – Lab 03
 
 ### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) K čemu slouží stínové (preload) registry `ARR` (`ARPE`) a `CCRx` (`OCxPE`)?
-Zajišťují bezzákmitovou (atomickou) změnu periody či střídy za běhu – nová hodnota se zapíše do vyrovnávacího registru a do aktivního registru se překlopí až při události *update* (UEV) na hranici periody.
-
-*Zdroje:* [Prezentace 2, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=49) · [Skripta, kap. 2.4, str. 52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)
+Zajišťují bezzákmitovou (atomickou) změnu periody či střídy za běhu – nová hodnota se zapíše do vyrovnávacího registru a do aktivního registru se překlopí až při události *update* (UEV) na hranici periody [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=49).
 
 ### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Rozdíl mezi `SysTick` a `TIMx` a jak se maže příznak `UIF` v `TIMx->SR`?
-`SysTick` je 24bitový sestupný čítač přímo v jádře Cortex-M (nepotřebuje hodiny v RCC, stejný na všech Cortex-M, jen časová základna bez PWM/capture). Příznak `UIF` v `TIMx->SR` se v ISR maže **zápisem 0** (`TIMx->SR &= ~TIM_SR_UIF;`), na rozdíl od `EXTI->PR`, který se maže zápisem 1!
-
-*Zdroje:* [Prezentace 2, s. 44](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=44) · [Skripta, kap. 2.3–2.4, str. 49, 51–52](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54)
+`SysTick` je 24bitový sestupný čítač přímo v jádře, stejný na všech Cortex-M, a slouží jako časová základna [[1, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54), [[3, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=44). Příznak `UIF` v `TIMx->SR` se v ISR maže **zápisem 0** (`TIMx->SR = ~TIM_SR_UIF;`) [[1, s. 51]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=56), [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=50), na rozdíl od `EXTI->PR`, který se maže zápisem 1 [[22, s. 211]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=211)!
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Jak funguje *Input Capture* a k čemu slouží vnitřní signál `TRGO`?
-*Input Capture* hardwarově zachytí okamžitou hodnotu `CNT` do `CCRx` na hraně vstupního signálu (přesné měření periody/šířky pulsu bez latence SW). `TRGO` (*Trigger Output*) umožňuje řetězit časovače (master/slave) nebo periodicky spouštět ADC/DAC bez zásahu CPU.
+*Input Capture* hardwarově zachytí okamžitou hodnotu `CNT` do `CCRx` na hraně vstupního signálu, takže měření periody a šířky pulsu nezávisí na latenci programu [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59), [[3, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58), [[3, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=59). `TRGO` (*Trigger Output*) umožňuje řetězit časovače (master/slave) nebo periodicky spouštět ADC a DAC bez zásahu CPU [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59), [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60), [[3, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=60).
 
-*Zdroje:* [Prezentace 2, s. 58–60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58) · [Skripta, kap. 2.4, str. 54–55](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59)
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54), [[1, s. 51]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=56), [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59), [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60)
+- [3] VÍTEK, S. *Přednáška 2: Čas, hodiny a periferie*: [[3, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=44), [[3, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=49), [[3, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=50), [[3, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58), [[3, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=59), [[3, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=60)
+- [22] STMICROELECTRONICS. *RM0368 Reference manual*: [[22, s. 211]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=211)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).

@@ -2,29 +2,30 @@
 
 ## [Test 2026 – Var. B] Co je systém DMA a k čemu jej lze využít? (1 b)
 
-**DMA** je samostatný **sběrnicový master**, který podle deskriptoru (zdroj/cíl, inkrementy, šířka, počet, směr, režim) **autonomně přesouvá bloky dat bez účasti CPU**.
+**DMA** je samostatný **sběrnicový master**, který podle deskriptoru (zdroj/cíl, inkrementy, šířka, počet, směr, režim) **autonomně přesouvá bloky dat bez účasti CPU** [[1, s. 102]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=107), [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[6, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=9), [[6, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=24).
 
 **Využití:**
-- **P2M:** vzorkování ADC, příjem UART/SPI/$\text{I}^2\text{S}$.
-- **M2P:** generování signálu z LUT do DAC/PWM, odesílání po UART/SPI.
-- **M2M:** rychlá kopie v paměti (na STM32F4 jen `DMA2`).
-- **Cirkulární režim + HT/TC (dvojitý buffer):** CPU je vyrušeno jen 1× na blok.
+- **P2M:** vzorkování ADC, příjem UART/SPI/$\text{I}^2\text{S}$ [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116), [[6, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=23).
+- **M2P:** generování signálu z LUT do DAC/PWM, odesílání po UART/SPI [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[6, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=23).
+- **M2M:** rychlá kopie v paměti (na STM32F4 jen `DMA2`) [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[6, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=25).
+- **Cirkulární režim + HT/TC (dvojitý buffer):** CPU je vyrušeno jen 1× na blok [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118), [[6, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=27).
 
-*Zdroje:* [Prezentace 5, s. 9 & 24](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=9) · [Skripta, kap. 5.2, str. 102–103](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=107)
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 102]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=107), [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116), [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118)
+- [6] VÍTEK, S. *Přednáška 5: Datový tok bez procesoru*: [[6, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=9), [[6, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=23), [[6, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=24), [[6, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=25), [[6, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=27)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ---
 
 ## Procvičovací otázky – Lab 07
 
 ### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Normální vs. cirkulární režim DMA a dvojitý buffer (*ping-pong*) s HT a TC
-V normálním režimu DMA přenese `NDTR` prvků a vypne se; v cirkulárním režimu se čítač i adresa v paměti automaticky obnoví a přenos běží nekonečně. Při *Half-Transfer* (HT) zpracovává CPU první polovinu bufferu, zatímco DMA plní druhou; při *Transfer-Complete* (TC) zpracovává CPU druhou polovinu, zatímco DMA přepisuje první – nikdy se tak nepřekrývají (*data race*).
-
-*Zdroje:* [Prezentace 5, s. 24–27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=24) · [Skripta, kap. 5.2 & 5.5, str. 103, 105, 112](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108)
+V normálním režimu DMA přenese `NDTR` prvků a vypne se; v cirkulárním režimu se čítač i adresa v paměti obnoví a přenos běží dál [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[6, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=27). Při *Half-Transfer* (HT) zpracovává CPU první polovinu bufferu, zatímco DMA plní druhou; při *Transfer-Complete* (TC) zpracovává CPU druhou polovinu, zatímco DMA přepisuje první [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118), [[6, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=27), [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69). Oba tak pracují vždy s jinou polovinou, pokud CPU stihne lhůtu jedné poloviny [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69).
 
 ### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Co je *bus matrix* a kdy vzniká *bus stall* mezi CPU a DMA?
-*Bus matrix* je křížový přepínač (crossbar) propojující více masterů (CPU, DMA1, DMA2) s více slave bloky (Flash, SRAM1, SRAM2, APB most). Přistupují-li k různým slave, běží souběžně; zacílí-li na týž slave, arbitr jeden přístup pozdrží (*bus stall*).
-
-*Zdroje:* [Prezentace 5, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=28) · [Skripta, kap. 5.2, str. 104](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=109)
+*Bus matrix* je křížový přepínač (crossbar) propojující více masterů (CPU, DMA1, DMA2) s více slave bloky (Flash, SRAM1, SRAM2, APB most). Přistupují-li k různým slave, běží souběžně; zacílí-li na týž slave, arbitr jeden přístup pozdrží (*bus stall*) [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[1, s. 94]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=99), [[1, s. 104]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=109), [[6, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=28).
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Konfigurace `TIM2` $\rightarrow$ `ADC1` $\rightarrow$ `DMA2` (cirkulární ping-pong)
 ```c
@@ -56,4 +57,11 @@ void DMA2_Stream0_IRQHandler(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 5, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=60), [s. 61](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61) · [Skripta, kap. 5.2 & 5.4, str. 105–106](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [str. 111](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116)
+Řetěz časovač, ADC a DMA podle [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116), [[6, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=60), [[6, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61), přiřazení ADC1 na DMA2 Stream 0, kanál 0 [[6, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=60). Kód ukazuje jen nastavení DMA, časovač a ADC se nastaví zvlášť.
+
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[1, s. 94]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=99), [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[1, s. 104]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=109), [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116), [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118)
+- [6] VÍTEK, S. *Přednáška 5: Datový tok bez procesoru*: [[6, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=27), [[6, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=28), [[6, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=60), [[6, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61), [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).

@@ -3,32 +3,28 @@
 ## Procvičovací otázky – Lab 09
 
 ### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Úsporné režimy *Sleep*, *Stop* a *Standby* na STM32 a princip *race-to-sleep*
-- **Sleep:** Zastaví se jen hodiny CPU (periferie běží, okamžité probuzení jakýmkoli IRQ, spotřeba mA).
-- **Stop:** Vypnou se hlavní oscilátory a PLL, obsah SRAM a registrů je zachován, probuzení přes EXTI/RTC ($\mu\text{s}$, desítky $\mu\text{A}$).
-- **Standby:** Vypne se napájení jádra i SRAM (kromě backup domény), probuzení odpovídá resetu (jednotky $\mu\text{A}$).
-- **Race-to-sleep:** Provést výpočet co nejrychleji a okamžitě uspat MCU do hlubokého spánku.
-
-*Zdroje:* [Prezentace 10, s. 30](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=30), [s. 42](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=42) · [Skripta, kap. 10.3 & 10.5, str. 186, 190](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=191)
+- **Sleep:** Zastaví se jen hodiny CPU (periferie běží, okamžité probuzení jakýmkoli IRQ, spotřeba mA) [[1, s. 186]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=191), [[11, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=30).
+- **Stop:** Vypnou se hlavní oscilátory a PLL, obsah SRAM a registrů je zachován, probuzení přes EXTI/RTC ($\mu\text{s}$, desítky $\mu\text{A}$) [[1, s. 186]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=191), [[11, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=30), [[11, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=32).
+- **Standby:** Vypne se napájení jádra i SRAM (kromě backup domény), probuzení odpovídá resetu (jednotky $\mu\text{A}$) [[1, s. 186]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=191), [[11, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=30), [[11, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=33).
+- **Race-to-sleep:** Provést výpočet co nejrychleji a okamžitě uspat MCU do hlubokého spánku [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[1, s. 190]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=195), [[11, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=42).
 
 ### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Rozdíl mezi *IWDG* (Independent Watchdog) a *WWDG* (Window Watchdog)
-- **IWDG:** Vlastní nezávislý oscilátor LSI ($\approx 32\text{ kHz}$), běží i ve Stop/Standby a přežije výpadek hlavních hodin – resetuje MCU při zpoždění refreshu.
-- **WWDG:** Taktován systémovými hodinami (`PCLK1`), vyžaduje refresh v přesném časovém **okně** (ani pozdě, ani příliš brzy – odhalí i rozběhlou smyčku).
-
-*Zdroje:* [Prezentace 10, s. 62](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62) · [Skripta, kap. 10.6, str. 192](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197)
+- **IWDG:** Vlastní nezávislý oscilátor LSI ($\approx 32\text{ kHz}$), běží i ve Stop/Standby a přežije výpadek hlavních hodin – resetuje MCU při zpoždění refreshu [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[1, s. 193]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=198), [[11, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62), [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63).
+- **WWDG:** Taktován systémovými hodinami (`PCLK1`), vyžaduje refresh v přesném časovém **okně** (ani pozdě, ani příliš brzy – odhalí i rozběhlou smyčku) [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[1, s. 193]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=198), [[11, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62).
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Proč se před FFT používá okénkování a jaké je frekvenční rozlišení $N$-bodové FFT?
-Konečný výřez signálu odpovídá násobení obdélníkovým oknem, což při neceločíselném počtu period vyvolá *spektrální prosakování* (*spectral leakage*); hladké okno (Hann, Hamming) potlačí postranní laloky. Frekvenční krok jednoho binu je:
+Konečný výřez signálu odpovídá násobení obdélníkovým oknem, což při neceločíselném počtu period vyvolá *spektrální prosakování* (*spectral leakage*); hladké okno (Hann, Hamming) potlačí postranní laloky [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46). Krok jednoho binu [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45):
 
-$$\Delta f = \frac{f_s}{N} \qquad (\text{např. } f_s = 10\,240\text{ Hz},\; N = 1024 \implies \Delta f = 10\text{ Hz})$$
+$$\Delta f = \frac{f_s}{N}$$
 
-*Zdroje:* [Prezentace 11, s. 46](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46), [s. 47](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=47) · [Skripta, kap. 11.5, str. 206](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)
+Pro $f_s = 10\,240\text{ Hz}$ a $N = 1024$ je $\Delta f = 10\text{ Hz}$ *[vlastní výpočet podle* [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)*]*.
 
 ### 4. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Výpočet `IWDG` (2 s) + úsporný režim `WFI`
-Pro $f_{\text{LSI}} = 32\text{ kHz}$:
+Pro $f_{\text{LSI}} = 32\text{ kHz}$ platí [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63):
 
 $$T_{\text{IWDG}} = \frac{\text{prescaler} \cdot (\text{RLR} + 1)}{f_{\text{LSI}}}$$
 
-Zvolíme $\text{prescaler} = 32$ (`PR = 3`, $f_{\text{cnt}} = 1\text{ kHz}$) $\implies$ **$\text{RLR} = 1999$** ($T_{\text{IWDG}} = 2{,}0\text{ s}$).
+Zvolíme $\text{prescaler} = 32$ (`PR = 3`, $f_{\text{cnt}} = 1\text{ kHz}$) $\implies$ **$\text{RLR} = 1999$** ($T_{\text{IWDG}} = 2{,}0\text{ s}$) *[vlastní výpočet podle* [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)*]*. LSI má ale rozptyl 17 až 47 kHz [[23, s. 81]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=81), skutečný čas je tedy 1,4 až 3,8 s *[vlastní výpočet podle* [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)*]*.
 
 ```c
 volatile uint8_t event_flag = 0;
@@ -56,4 +52,13 @@ int main(void) {
 }
 ```
 
-*Zdroje:* [Prezentace 10, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63) · [Skripta, kap. 10.5–10.6, str. 190, 192](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=195)
+Postup klíčů `0x5555`, `0xAAAA` a `0xCCCC` podle [[1, s. 193]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=198), [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63), jednou spuštěný watchdog nelze zastavit [[1, s. 193]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=198). Obnova až po úspěšné práci a uspání instrukcí `WFI` podle [[1, s. 190]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=195), [[1, s. 193]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=198).
+
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 186]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=191), [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[1, s. 190]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=195), [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[1, s. 193]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=198), [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)
+- [11] VÍTEK, S. *Přednáška 10: Nízká spotřeba a spolehlivost*: [[11, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=30), [[11, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=32), [[11, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=33), [[11, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=42), [[11, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62), [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)
+- [12] VÍTEK, S. *Přednáška 11: Číslicové zpracování signálů na MCU*: [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46)
+- [23] STMICROELECTRONICS. *STM32F401xD STM32F401xE*: [[23, s. 81]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=81)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).

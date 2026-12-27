@@ -601,6 +601,7 @@
             { type: 'pdf',  label: 'Přednáška 11 – Číslicové zpracování signálů (DSP)',        src: MG_AMP + 'pdf/amp-lec11-2026.pdf' },
             { type: 'pdf',  label: 'Přednáška 12 – Strojové učení na embedded (TinyML)',       src: MG_AMP + 'pdf/amp-lec12-2026.pdf' },
             { type: 'pdf',  label: 'Přednáška 13 – Bezpečnost embedded zařízení',              src: MG_AMP + 'pdf/amp-lec13-2026.pdf' },
+            { type: 'note', label: 'Seznam literatury', src: MG_AMP + 'literatura.md', dir: '⭐ Ke zkoušce' },
           ],
         },
       ],

@@ -44,9 +44,9 @@
     {
      "id": "zaklad-casy",
      "typ": "odhad",
-     "otazka": "Obvod 74HC273 má při 2 V $t_{su}$ = 60 ns. Kolik taktů MCU na 48 MHz musí být data stabilní před hranou?",
-     "jadro": "Jeden takt je $1/48\\,\\mathrm{MHz} = 20{,}8$ ns, $60/20{,}8 = 2{,}9$, tedy nejméně **3 takty**. Pro jistotu se vloží několik `NOP`.",
-     "proc": "Při nižším napájení jsou tranzistory CMOS pomalejší. Při 4,5 V stačí 12 ns, při 3,3 V leží hodnota mezi nimi.",
+     "otazka": "Obvod 74HC273 má při 2 V $t_{su}$ = 100 ns. Kolik taktů MCU na 48 MHz musí být data stabilní před hranou?",
+     "jadro": "Jeden takt je $1/48\\,\\mathrm{MHz} = 20{,}8$ ns, $100/20{,}8 = 4{,}8$, tedy nejméně **5 taktů**. Pro jistotu se vloží několik `NOP`.",
+     "proc": "Při nižším napájení jsou tranzistory CMOS pomalejší. Při 4,5 V stačí 20 ns, při 3,3 V leží hodnota mezi nimi.",
      "zdroj": "prakticke-priklady.md; datové listy 74HC"
     }
    ]
@@ -857,7 +857,7 @@
      "jadro": "$8/8 = 1$ MHz, VCO $1 \\cdot 336 = $ **336 MHz**, SYSCLK $336/2 = $ **168 MHz**, USB $336/7 = $ **48 MHz**.",
      "body": [
       "vstup PLL má být 1–2 MHz",
-      "VCO 100–432 MHz",
+      "VCO 192–432 MHz",
       "wait states Flash nastavit před zvýšením taktu"
      ],
      "zdroj": "Skripta, s. 36; prezentace 2, s. 10"
@@ -971,10 +971,10 @@
     {
      "id": "adc-impedance",
      "typ": "vzorec",
-     "otazka": "Zdroj signálu má velký odpor. Jak dlouho musí ADC vzorkovat, aby byla chyba pod ½ LSB?",
-     "jadro": "$t_s \\ge (R_{src}+R_{ADC})\\,C_{SH} \\ln 2^{N+1}$, pro 12 bitů asi **$9\\tau$**. Prodlouží se tedy `SMPR`, nebo se přidá oddělovací zesilovač.",
+     "otazka": "Zdroj signálu má velký odpor. Jak dlouho musí ADC vzorkovat, aby byla chyba pod ¼ LSB?",
+     "jadro": "$t_s \\ge (R_{src}+R_{ADC})\\,C_{SH} \\ln 2^{N+2}$, pro 12 bitů asi **$9{,}7\\tau$**. Prodlouží se tedy `SMPR`, nebo se přidá oddělovací zesilovač.",
      "proc": "Vzorkovací kondenzátor se přes odpor nabíjí exponenciálně a potřebuje čas dosáhnout napětí zdroje.",
-     "zdroj": "Prezentace 5, s. 57 (tam chyba do ¼ LSB: ln 2^(N+2)); skripta, s. 110"
+     "zdroj": "Prezentace 5, s. 57; skripta, s. 110"
     },
     {
      "id": "adc-aliasing",

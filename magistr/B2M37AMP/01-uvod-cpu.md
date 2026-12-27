@@ -2,14 +2,19 @@
 
 ## [Test 2026 – Var. B] Jakými způsoby lze zrychlit vykonávání instrukcí? (1 b)
 
-- **Zřetězení (pipelining):** Překryté vykonávání fází instrukcí (*Fetch, Decode, Execute, Memory, Write Back*); propustnost až 1 instrukce/takt (Cortex-M4 má 3 stupně, Cortex-M7 6 stupňů).
-- **Forwarding (přeposílání):** Přeposlání výsledku z fáze EX rovnou na vstup další instrukce bez čekání na WB (řeší datové hazardy).
-- **Predikce větvení a podmíněné vykonávání:** Spekulativní přednačítání u skoků; u ARM též podmíněné instrukce bez skoku.
-- **Cache a prefetch:** Rychlá L1/L2 cache (příp. oddělená I-cache a D-cache – harvardská architektura) překonává *memory wall* a snižuje *wait states*.
-- **Superskalární architektura a out-of-order execution:** Více paralelních jednotek (ILP), vykonávání podle dostupnosti operandů (*reorder buffer*) a přejmenování registrů.
-- **Specializované jednotky a řadič:** **SIMD**, **DSP/MAC**, hardwarová **FPU**, obvodový (*hardwired*) řadič místo mikrokódu.
+- **Zřetězení (pipelining):** Překryté vykonávání fází instrukcí (*Fetch, Decode, Execute, Memory, Write Back*); propustnost až 1 instrukce/takt (Cortex-M4 má 3 stupně, Cortex-M7 6 stupňů) [[1, s. 133]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=138), [[1, s. 135]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=140), [[8, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=12).
+- **Forwarding (přeposílání):** Přeposlání výsledku z fáze EX rovnou na vstup další instrukce bez čekání na WB (řeší datové hazardy) [[1, s. 135]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=140), [[1, s. 136]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=141).
+- **Predikce větvení a podmíněné vykonávání:** Spekulativní přednačítání u skoků; u ARM též podmíněné instrukce bez skoku [[1, s. 136]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=141), [[1, s. 137]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=142).
+- **Cache a prefetch:** Rychlá L1/L2 cache (příp. oddělená I-cache a D-cache – harvardská architektura) překonává *memory wall* a snižuje *wait states* [[1, s. 95]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=100), [[1, s. 136]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=141).
+- **Superskalární architektura a out-of-order execution:** Více paralelních jednotek (ILP), vykonávání podle dostupnosti operandů (*reorder buffer*) a přejmenování registrů [[1, s. 136]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=141), [[1, s. 137]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=142).
+- **Specializované jednotky a řadič:** **SIMD**, **DSP/MAC**, hardwarová **FPU**, obvodový (*hardwired*) řadič místo mikrokódu [[1, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=30), [[1, s. 144]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=149), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206), [[8, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=18).
 
-*Zdroje:* [Prezentace 7, s. 12](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=12) · [Skripta, kap. 7.1, str. 135](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=140)
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=30), [[1, s. 95]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=100), [[1, s. 133]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=138), [[1, s. 135]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=140), [[1, s. 136]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=141), [[1, s. 137]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=142), [[1, s. 144]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=149), [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206)
+- [8] VÍTEK, S. *Přednáška 7: Architektury procesorů a programování v assembleru*: [[8, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=12), [[8, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=18)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ---
 
@@ -27,34 +32,39 @@
 | `PRIMASK` / `BASEPRI` | Maskování | Zakázání všech / nízkoprioritních přerušení (`FAULTMASK` i HardFault). |
 | `CONTROL` | Řídicí reg. | Volba zásobníku (`SPSEL`) a úrovně oprávnění (priv/unpriv). |
 
-*Zdroje:* [Prezentace 1, s. 56](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=56) · [Skripta, kap. 1.4, str. 27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=32)
+Registry a jejich role podle [[1, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=32), [[1, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=33), [[2, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=56), [[2, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=57), uložení registrů volající a volanou funkcí podle [[1, s. 70]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=75), [[4, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=61), přesné meze maskovacích registrů podle [[27, s. 20]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=20), [[27, s. 21]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=21), [[27, s. 22]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=22).
+
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=32), [[1, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=33), [[1, s. 70]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=75)
+- [2] VÍTEK, S. *Přednáška 1: Úvod – od logických obvodů k mikroprocesorům*: [[2, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=56), [[2, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=57)
+- [4] VÍTEK, S. *Přednáška 3: Od C k běžícímu obrazu*: [[4, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=61)
+- [27] ARM. *Cortex-M4 Devices Generic User Guide*: [[27, s. 20]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=20), [[27, s. 21]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=21), [[27, s. 22]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=22)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
 
 ---
 
 ## [Test 2026 – Var. A] Převod čísla 162 do hexadecimální soustavy (1 b)
 
-Postupným dělením $16$: $162 \div 16 = 10$ (zbytek $2$), $10 \div 16 = 0$ (zbytek $10 = \texttt{A}$).
+Postupným dělením $16$: $162 \div 16 = 10$ (zbytek $2$), $10 \div 16 = 0$ (zbytek $10 = \texttt{A}$) *[vlastní výpočet]*.
 
 $$162_{10} = \mathbf{\texttt{0xA2}} = \texttt{0b1010\_0010} \qquad (10 \cdot 16 + 2 = 162)$$
 
-*Zdroje:* vlastní výpočet, převody soustav jsou mimo přednášky
+Dělením šestnácti, každý zbytek je jedna hexadecimální číslice *[vlastní výpočet, převody soustav jsou mimo podklady předmětu]*.
 
 ---
 
 ## Procvičovací otázky – Lab 01
 
 ### 1. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Co je *memory-mapped I/O* a proč se u periferních registrů v C používá `volatile`?
-Registry periferií leží ve stejném 32bitovém adresním prostoru jako paměť (na STM32 oblast `0x4000_0000`), takže se k nim přistupuje běžnými instrukcemi `LDR`/`STR`. Klíčové slovo `volatile` zakazuje překladači optimalizovat či kešovat přístupy do registru v CPU, protože jeho hodnotu může kdykoli změnit hardware (nebo ISR).
-
-*Zdroje:* [Prezentace 1, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=60) · [Skripta, kap. 1.4, str. 29–30](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=34)
+Registry periferií leží ve stejném 32bitovém adresním prostoru jako paměť (na STM32 od `0x4000_0000`), takže se k nim přistupuje běžnými instrukcemi `LDR`/`STR` [[1, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=34), [[1, s. 92]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=97), [[2, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=60). Klíčové slovo `volatile` zakazuje překladači přístupy do registru vynechat nebo si hodnotu držet v registru CPU, protože ji může kdykoli změnit hardware nebo ISR [[1, s. 67]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=72), [[1, s. 68]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=73), [[4, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=53).
 
 ### 2. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Rozdíl mezi *load-store* (RISC) a CISC a jak funguje plně sestupný zásobník na ARM?
-U load-store (ARM Cortex-M) pracují ALU instrukce výhradně s registry a do paměti sahají jen `LDR`/`STR`; CISC dovoluje operace přímo nad pamětí. Zásobník na ARM je LIFO a roste směrem k nižším adresám: `PUSH` nejprve zmenší `SP` o 4 a zapíše slovo, `POP` přečte slovo a zvětší `SP` o 4.
-
-*Zdroje:* [Prezentace 1, s. 34](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=34) · [Skripta, kap. 1.3–1.4, str. 22–26](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=27)
+U load-store (ARM Cortex-M) pracují ALU instrukce výhradně s registry a do paměti sahají jen `LDR`/`STR`; CISC dovoluje operace přímo nad pamětí [[2, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=52). Zásobník na ARM je LIFO a roste směrem k nižším adresám [[1, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=27), [[1, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=28): `PUSH` nejprve zmenší `SP` a zapíše slovo, `POP` přečte slovo a zvětší `SP` [[27, s. 15]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=15), [[27, s. 81]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=81).
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Bitové operace nad 32bitovým registrem
-Napište bezpečné C příkazy (bez ovlivnění ostatních bitů), které v registru `REG`: (a) nastaví bity 5 a 2 na 1, (b) vynulují bit 7, (c) negují bit 3, (d) zapíší 2bitovou hodnotu `0b10` do bitů `[11:10]`.
+Napište bezpečné C příkazy (bez ovlivnění ostatních bitů), které v registru `REG`: (a) nastaví bity 5 a 2 na 1, (b) vynulují bit 7, (c) negují bit 3, (d) zapíší 2bitovou hodnotu `0b10` do bitů `[11:10]` *[zadání je cvičná otázka (AI)]*.
 
 ```c
 REG |=  (1u << 5) | (1u << 2);            // (a) nastaveni bitu 5 a 2
@@ -63,4 +73,13 @@ REG ^=  (1u << 3);                        // (c) negace (toggle) bitu 3
 REG  =  (REG & ~(3u << 10)) | (2u << 10); // (d) smazat [11:10], zapsat 0b10
 ```
 
-*Zdroje:* [Prezentace 1, s. 65](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=65) · [Skripta, kap. 1.4 & 2.2, str. 31, 41](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=36)
+Nastavení, vynulování a přepis pole maskou odpovídá zápisům do registrů ve skriptech [[1, s. 31]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=36), [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[2, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=65), konkrétní masky jsou *[vlastní výpočet]*.
+
+**Zdroje k otázce**
+
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=27), [[1, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=28), [[1, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=34), [[1, s. 31]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=36), [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[1, s. 67]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=72), [[1, s. 68]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=73), [[1, s. 92]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=97)
+- [2] VÍTEK, S. *Přednáška 1: Úvod – od logických obvodů k mikroprocesorům*: [[2, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=52), [[2, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=60), [[2, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=65)
+- [4] VÍTEK, S. *Přednáška 3: Od C k běžícímu obrazu*: [[4, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=53)
+- [27] ARM. *Cortex-M4 Devices Generic User Guide*: [[27, s. 15]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=15), [[27, s. 81]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=81)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M37AMP%7Cmagistr%2FB2M37AMP%2Fliteratura.md).
