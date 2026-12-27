@@ -9,6 +9,10 @@ let stats = {
     answered: new Set()
 };
 let questionStates = {};
+let odpovedi = []; // záznam odpovědí v sadě: [čas v ms, id karty jako text, 1 = správně / 0 = špatně]
+const TEMPO_OKNO = 20;            // z kolika posledních odpovědí se počítá úspěšnost a tempo
+const TEMPO_MIN = 5;              // od kolika odpovědí se ukazuje procento a odhad
+const TEMPO_PAUZA_MS = 5 * 60000; // delší mezera mezi odpověďmi je přestávka, do tempa se nepočítá
 let flaggedQuestions = new Set();
 let isFlaggedMode = false;
 let selectedSubsetPath = null;
@@ -57,13 +61,84 @@ function hasQuestionAttempt(qId) {
     return Boolean(state && (state.correct || (state.wrong || 0) > 0));
 }
 
+/**
+ * Zapíše výsledek odpovědi do stavu karty a do záznamu odpovědí (posledních 3000).
+ * @param {number|string} qId  id karty
+ * @param {boolean} isCorrect  true = věděl
+ * @returns {void} nic; uložení do localStorage dělá až saveProgress()
+ */
 function recordQuestionOutcome(qId, isCorrect) {
     const state = getQuestionState(qId);
+    odpovedi.push([Date.now(), getQuestionStateKey(qId), isCorrect ? 1 : 0]);
+    if (odpovedi.length > 3000) odpovedi = odpovedi.slice(-3000);
     if (isCorrect) {
         state.correct = true;
     } else {
         state.wrong = (state.wrong || 0) + 1;
     }
+}
+
+/**
+ * Spočítá průběžnou úspěšnost, tempo a odhad času do konce pro vybrané karty.
+ * @param {Array<Object>} scopeQuestions  karty vybrané kapitoly / filtru
+ * @param {number} zbyva  kolik z nich ještě není správně
+ * @returns {{posledni:number[], uspesnost:?number, zmena:?number, sekund:?number, minut:?number}}
+ *   poslední výsledky (1/0), úspěšnost v %, změna proti předchozímu oknu v procentních bodech,
+ *   průměr sekund na kartu a odhad minut do konce; null = zatím málo dat
+ */
+function spoctiTempo(scopeQuestions, zbyva) {
+    const ids = new Set(scopeQuestions.map(q => getQuestionStateKey(q.id)));
+    const vyber = odpovedi
+        .map(([cas, id, ok], i) => ({ id, ok, mezera: i ? cas - odpovedi[i - 1][0] : null }))
+        .filter(o => ids.has(o.id));
+    const okno = vyber.slice(-TEMPO_OKNO);
+    const predchozi = vyber.slice(-2 * TEMPO_OKNO, -TEMPO_OKNO);
+    const podil = pole => pole.reduce((soucet, o) => soucet + o.ok, 0) / pole.length;
+    const vysledek = { posledni: okno.map(o => o.ok), uspesnost: null, zmena: null, sekund: null, minut: null };
+    if (okno.length < TEMPO_MIN) return vysledek;
+
+    const p = podil(okno);
+    vysledek.uspesnost = Math.round(p * 100);
+    if (predchozi.length >= TEMPO_MIN) vysledek.zmena = vysledek.uspesnost - Math.round(podil(predchozi) * 100);
+
+    const mezery = okno.map(o => o.mezera).filter(m => m !== null && m >= 0 && m <= TEMPO_PAUZA_MS);
+    if (mezery.length) {
+        const prumer = mezery.reduce((a, b) => a + b, 0) / mezery.length;
+        vysledek.sekund = Math.max(1, Math.round(prumer / 1000));
+        // nevěděná karta se vrací, proto na jednu zvládnutou připadá v průměru 1/p pokusů
+        if (p > 0) vysledek.minut = Math.ceil(zbyva * prumer / p / 60000);
+    }
+    return vysledek;
+}
+
+/**
+ * Vykreslí řádek s průběhem (sloupečky posledních odpovědí, úspěšnost, tempo, odhad) do všech prvků .tempo.
+ * @param {Array<Object>} scopeQuestions  karty vybrané kapitoly / filtru
+ * @param {number} zbyva  kolik z nich ještě není správně
+ * @returns {void} nic; bez odpovědí řádek skryje
+ */
+function vykresliTempo(scopeQuestions, zbyva) {
+    const t = spoctiTempo(scopeQuestions, zbyva);
+    const n = t.posledni.length;
+    const casti = [];
+    if (t.uspesnost === null) {
+        casti.push(`ještě ${TEMPO_MIN - n}× a uvidíš tempo`);
+    } else {
+        const sipka = !t.zmena ? '' : ` <span class="${t.zmena > 0 ? 'tempo-lepsi' : 'tempo-horsi'}">${t.zmena > 0 ? '▲' : '▼'}${Math.abs(t.zmena)}</span>`;
+        casti.push(`<b>${t.uspesnost} %</b>${sipka}`);
+        if (t.sekund !== null) casti.push(`${t.sekund} s/kartu`);
+        if (zbyva === 0) casti.push('hotovo');
+        else if (t.minut !== null) casti.push(t.minut < 60 ? `zbývá ~${t.minut} min` : `zbývá ~${Math.floor(t.minut / 60)} h ${t.minut % 60} min`);
+    }
+    const popis = `Posledních ${n} odpovědí, vlevo nejstarší: vysoký zelený sloupec = věděl, nízký červený = nevěděl. `
+        + `Šipka porovnává s předchozími ${TEMPO_OKNO} odpověďmi (v procentních bodech). `
+        + 'Odhad počítá s tím, že nevěděné karty se vrátí; přestávky nad 5 minut se nepočítají.';
+    const sloupky = t.posledni.map(ok => `<i class="${ok ? 'ano' : 'ne'}"></i>`).join('');
+    document.querySelectorAll('.tempo').forEach(el => {
+        el.hidden = n === 0;
+        el.title = popis;
+        el.innerHTML = `<span class="tempo-sloupky" role="img" aria-label="Správně ${t.posledni.filter(Boolean).length} z posledních ${n}">${sloupky}</span><span>${casti.join(' · ')}</span>`;
+    });
 }
 
 function computeScopeProgress(scopeQuestions) {
@@ -819,6 +894,7 @@ function loadQuestions(data) {
     // Reset internal state
     stats = { correct: 0, wrong: 0, answered: new Set() };
     questionStates = {};
+    odpovedi = [];
     currentCardIndex = 0;
     viewStates = {};
     selectedSubsetPath = null;
@@ -1312,6 +1388,7 @@ function updateStats() {
 
     document.getElementById('mobileRemaining').textContent = actualRemaining;
     document.getElementById('mobileAccuracy').textContent = `${accuracy}%`;
+    vykresliTempo(filteredQuestions, actualRemaining);
 
     const progress = scopeProgress.percent;
     
@@ -1336,6 +1413,7 @@ function resetProgress() {
     if(confirm("Opravdu chcete resetovat celý postup v této sadě? Smažou se i označené otázky.")) {
         stats = { correct: 0, wrong: 0, answered: new Set() };
         questionStates = {};
+        odpovedi = [];
         currentCardIndex = 0;
         flaggedQuestions.clear();
         viewStates = {};
@@ -1459,7 +1537,8 @@ function saveProgress() {
         subsetPath: selectedSubsetPath,
         flags: Array.from(flaggedQuestions),
         viewStates,
-        questionStates
+        questionStates,
+        odpovedi
     };
     // Use unique key per subject
     localStorage.setItem('tsi_save_' + currentSubjectKey, JSON.stringify(state));
@@ -1479,6 +1558,8 @@ function loadProgress() {
                     questionStates[getQuestionStateKey(qId)] = { correct: true, wrong: 0 };
                 });
             }
+
+            if (Array.isArray(state.odpovedi)) odpovedi = state.odpovedi;
 
             if(state.idx < questions.length) currentCardIndex = state.idx || 0;
 

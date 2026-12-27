@@ -29,6 +29,7 @@
         <div class="mobile-stats">
             <div class="stat-item">Zbývá: <span id="mobileRemaining" class="stat-value">0</span></div>
             <div class="stat-item">Úspěšnost: <span id="mobileAccuracy" class="stat-value">0%</span></div>
+            <div class="tempo" hidden></div>
         </div>
         <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
     </div>
@@ -69,6 +70,7 @@
                             <div class="stat-item">Špatně: <span id="wrongCount" class="stat-value">0</span></div>
                             <div class="stat-item">Úspěšnost: <span id="accuracy" class="stat-value">0%</span></div>
                         </div>
+                        <div class="tempo" hidden></div>
                     </div>
                     <button class="btn btn-secondary embed-reset" id="panelBtn" onclick="togglePanel()" aria-expanded="false" title="Výběr sady, předmětu, zamíchání, export…">⚙️ Ovládání</button>
                     <button class="btn btn-secondary embed-reset" onclick="resetProgress()" title="Začít sadu znovu od nuly">↺ Resetovat</button>

@@ -725,3 +725,23 @@ body.embedded .header-title .stats { margin-top: 4px; }
     body.embedded .mobile-header { top: 22px; height: 44px; padding: 4px 14px; }
     body.embedded .cards-section { padding-top: 70px; margin-top: 0; }
 }
+
+/* Průběh odpovědí: sloupečky posledních 20, úspěšnost, tempo a odhad do konce */
+.tempo { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--card-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tempo[hidden] { display: none; }
+.tempo-sloupky { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.tempo-sloupky i { width: 4px; border-radius: 1px; }
+.tempo-sloupky .ano { height: 14px; background: #2e9e5b; }
+.tempo-sloupky .ne { height: 6px; background: #d64545; }
+.tempo-lepsi { color: #2e9e5b; }
+.tempo-horsi { color: #d64545; }
+.mobile-stats { flex-wrap: wrap; row-gap: 2px; }
+.mobile-stats .tempo { flex: 1 0 100%; justify-content: flex-start; margin-top: 0; font-size: 11px; gap: 6px; }
+.mobile-stats .tempo-sloupky, .mobile-stats .tempo-sloupky .ano { height: 11px; }
+.mobile-stats .tempo-sloupky { gap: 1px; }
+.mobile-stats .tempo-sloupky i { width: 3px; }
+.mobile-stats .tempo-sloupky .ne { height: 5px; }
+@media (max-width: 360px) {
+    .mobile-stats .tempo-sloupky i:nth-last-child(n+11) { display: none; }
+    .mobile-stats .tempo { font-size: 10px; letter-spacing: -0.2px; }
+}
