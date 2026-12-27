@@ -690,10 +690,13 @@ body.dark-mode .subject-select {
     .card-reminder-actions { display: none; }
 }
 
-/* Kartičky vložené ve wiki (iframe): žádný výběr sady, karta vyplní zbytek výšky panelu
-   místo pevných 65vh × 85 % (sada je daná odkazem z wiki, menu ☰ zůstává dostupné) */
+/* Kartičky vložené ve wiki (iframe): ovládání sbalené, karta vyplní zbytek výšky panelu
+   místo pevných 65vh × 85 %; celé ovládání rozbalí tlačítko ⚙️, výběr kapitoly je v hlavičce pořád */
 body.embedded .container { display: flex; flex-direction: column; height: 100vh; padding-top: 0; box-sizing: border-box; }
 body.embedded .header-content { display: none; }
+body.embedded.panel-otevreny .header-content { display: block; max-height: 45vh; overflow-y: auto; }
+body.embedded .header-title > .select-wrapper { margin: 0 8px 0 0; }
+body.embedded .header-title .subject-select { width: min(300px, 20vw); min-width: 0; padding: 7px 32px 7px 14px; font-size: 13px; text-overflow: ellipsis; }
 body.embedded .menu-section { flex: 0 0 auto; }
 body.embedded .cards-section { flex: 1 1 auto; height: auto; min-height: 0; margin-top: 6px; }
 body.embedded .cards-grid { height: 100%; }
@@ -709,7 +712,9 @@ body.embedded .progress-text { color: var(--card-text); text-shadow: none; font-
 body.embedded .container { padding-top: 26px; }
 body.embedded .menu-section { height: auto; }
 body.embedded .header { height: auto; }
-body.embedded .header-title { padding: 8px 16px; }
+body.embedded .header-title { padding: 8px 16px; flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+body.embedded .header-title > div:first-child { display: none; }
+body.embedded .header-title .dark-mode-toggle { flex: none; margin: 0; position: static; }
 body.embedded .header-title h1 { font-size: 16px; }
 /* Reset je jinak ve skryté liště .header-content, proto má ve wiki vlastní tlačítko */
 .embed-reset { display: none; }

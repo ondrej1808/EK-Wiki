@@ -11,7 +11,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Lineární ($V_{DS}<V_{OV}$): $I_D=\\mu C_{ox}\\frac WL(V_{OV}V_{DS}-\\frac{V_{DS}^2}{2})$. Saturace ($V_{DS}\\ge V_{OV}$): $I_D=\\frac12\\mu C_{ox}\\frac WLV_{OV}^2(1+\\lambda V_{DS})$, kde $V_{OV}=V_{GS}-V_{TH}$.\n\nZdroj: [03, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4); [03, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [Kapitola 4 (IASA), s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13)",
+     "text": "Lineární ($V_{DS} < V_{OV}$): $I_D=\\mu C_{ox}\\frac WL(V_{OV}V_{DS}-\\frac{V_{DS}^2}{2})$. Saturace ($V_{DS}\\ge V_{OV}$): $I_D=\\frac12\\mu C_{ox}\\frac WLV_{OV}^2(1+\\lambda V_{DS})$, kde $V_{OV}=V_{GS}-V_{TH}$.\n\nZdroj: [03, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4); [03, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [Kapitola 4 (IASA), s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13)",
      "image": {
       "src": "magistr/B2M34NAIO/img/mosfet-vystupni.svg"
      }

@@ -208,6 +208,25 @@ function toggleDarkMode() {
     localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
 }
 
+/**
+ * Rozbalí nebo sbalí celé ovládání (sada, předmět, míchání, import/export) u kartiček vložených ve wiki.
+ * @returns {void} nic; přepíná třídu panel-otevreny na body
+ */
+function togglePanel() {
+    const otevreny = document.body.classList.toggle('panel-otevreny');
+    document.getElementById('panelBtn').setAttribute('aria-expanded', String(otevreny));
+}
+
+/**
+ * Obnoví ve výběru kapitol počty správně/celkem; volá se po ohodnocení karty a po resetu.
+ * @returns {void} nic; vybraná kapitola zůstává
+ */
+function obnovPoctyKapitol() {
+    populateSubsetFilter();
+}
+
+/** Zobrazí nebo skryje mobilní menu ☰ a při otevření do něj zkopíruje ovládání.
+ *  @returns {void} nic */
 function toggleMenu() {
     const overlay = document.querySelector('.menu-overlay');
     const popup = document.querySelector('.menu-popup');
@@ -613,7 +632,7 @@ function populateSubsetFilter() {
     if (!subsetSelect) return;
 
     const prevValue = encodeSubsetPath(selectedSubsetPath || []);
-    subsetSelect.innerHTML = '<option value="">🧭 Všechny subsety</option>';
+    subsetSelect.innerHTML = '<option value="">🧭 Všechny kapitoly</option>';
 
     const nodes = new Map();
     questions.forEach(q => {
@@ -701,6 +720,11 @@ function populateSubjectFilter() {
     syncSubjectFilterSelects();
 }
 
+/**
+ * Přepne na vybranou kapitolu (subset) a zapamatuje si ji pro tuto sadu.
+ * @param {string} encodedPath  cesta spojená SUBSET_VALUE_SEPARATOR, prázdná = všechny
+ * @returns {void} nic; překreslí kartu
+ */
 function changeSubsetFilter(encodedPath) {
     persistCurrentScopeState();
     selectedSubsetPath = decodeSubsetPath(encodedPath);
@@ -708,6 +732,8 @@ function changeSubsetFilter(encodedPath) {
     currentCardIndex = scopeState ? scopeState.currentCardIndex || 0 : 0;
     syncSubsetSelects();
     updateUI();
+    saveProgress();
+    document.activeElement?.blur(); // jinak by šipky a mezerník měnily výběr místo karet
 }
 
 function changeSubjectFilter(value) {
@@ -1078,14 +1104,14 @@ function buildAnswerContent(parts) {
 }
 
 /**
- * Připraví text odpovědi pro HTML: nové řádky → <br>, markdown **tučně** → <b>, odkazy na slidy → <a>.
+ * Připraví text odpovědi pro HTML: nové řádky → <br>, markdown **tučně** → <b>, odkazy na slidy a web → <a>.
  * @param {string|null|undefined} text  text části odpovědi
  * @returns {string} HTML řetězec (prázdný pro null/undefined)
  */
 function formatTextWithLineBreaks(text) {
     if (text === null || text === undefined) return '';
     return String(text)
-        .replace(/\[([^\]\n]+)\]\((pdfviewer\.html\?[^)\s"]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+        .replace(/\[([^\]\n]+)\]\(((?:pdfviewer\.html\?|https?:\/\/)[^)\s"]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
         .replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>')
         .replace(/\r\n|\r|\n/g, '<br>');
 }
@@ -1122,6 +1148,7 @@ function checkAnswer(qId, optionIndex, btnElement) {
     
     card.classList.add('answered');
     updateStats();
+    obnovPoctyKapitol();
 }
 
 function revealOpenAnswer(btn) {
@@ -1148,6 +1175,7 @@ function rateOpenAnswer(qId, knewIt) {
         recordQuestionOutcome(qId, true);
         document.querySelector('.card.stack-0').classList.add('answered');
         updateStats();
+        obnovPoctyKapitol();
         setTimeout(() => nextCard(), 300);
     } else {
         openWrongAnswerPopup(qId);
@@ -1314,6 +1342,7 @@ function resetProgress() {
         closeWrongAnswerPopup();
         saveProgress(); // Save the wipe
         updateUI();
+        obnovPoctyKapitol();
     }
 }
 
@@ -1569,7 +1598,11 @@ function showMessage(text, type = 'info') {
 // Startup Logic
 window.addEventListener('load', async () => {
     // Vloženo ve wiki (iframe) → kompaktní rozložení, karta vyplní celou výšku panelu
-    if (window.self !== window.top) document.body.classList.add('embedded');
+    if (window.self !== window.top) {
+        document.body.classList.add('embedded');
+        // výběr kapitoly musí být po ruce i se sbaleným ovládáním
+        document.getElementById('panelBtn').before(document.getElementById('subsetSelect').parentElement);
+    }
     const params = new URLSearchParams(window.location.search);
     const fromCreator = params.get('from') === 'creator';
     const subjectParam = params.get('subject');
@@ -1580,7 +1613,8 @@ window.addEventListener('load', async () => {
 
     if (subjectParam) {
         await changeSubject(params.get('set') || 'json/szz-open-micro.json');
-        if (getAvailableSubjectPaths().includes(subjectParam)) {
+        // stejný předmět nepřepínat, jinak by se po obnovení stránky ztratila vybraná kapitola
+        if (selectedSubjectPath !== subjectParam && getAvailableSubjectPaths().includes(subjectParam)) {
             changeSubjectFilter(subjectParam);
         }
         return;

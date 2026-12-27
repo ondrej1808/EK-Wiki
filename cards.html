@@ -70,6 +70,7 @@
                             <div class="stat-item">Úspěšnost: <span id="accuracy" class="stat-value">0%</span></div>
                         </div>
                     </div>
+                    <button class="btn btn-secondary embed-reset" id="panelBtn" onclick="togglePanel()" aria-expanded="false" title="Výběr sady, předmětu, zamíchání, export…">⚙️ Ovládání</button>
                     <button class="btn btn-secondary embed-reset" onclick="resetProgress()" title="Začít sadu znovu od nuly">↺ Resetovat</button>
                     <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
                 </div>
@@ -86,7 +87,8 @@
                                 <option value="json/magistr-epl.json">EK Magistr – EPL semestrální test (1–50)</option>
                                 <option value="json/magistr-epl-komplet.json">EK Magistr – EPL kompletní (1–87)</option>
                                 <option value="json/magistr-naio.json">EK Magistr – NAIO</option>
-                                <option value="json/magistr-amp.json">EK Magistr – AMP</option>
+                                <option value="json/magistr-amp.json">EK Magistr – AMP podle témat</option>
+                                <option value="json/magistr-amp-skripta.json">EK Magistr – AMP kontrolní otázky ze skript</option>
                                 <option value="json/magistr-zeta.json">EK Magistr – ZETA</option>
                                 <option value="json/oks.json">OKS - Optické systémy</option>
                                 </select>
@@ -100,7 +102,7 @@
 
                         <div class="select-wrapper">
                             <select id="subsetSelect" class="subject-select" onchange="changeSubsetFilter(this.value)">
-                                <option value="">🧭 Všechny subsety</option>
+                                <option value="">🧭 Všechny kapitoly</option>
                             </select>
                         </div>
 
