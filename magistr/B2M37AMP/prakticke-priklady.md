@@ -149,6 +149,29 @@ read():
 
 *Překresleno podle* [[15, obr. 3]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), [[15, obr. 4]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)*. Oblast externí paměti od 0x6000 0000:* [[1, s. 87]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=92), [[5, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=10)*.*
 
+### Příklad 2: co je FSMC
+
+**FSMC** (Flexible Static Memory Controller) je řadič externí paměti uvnitř mikrokontroléru. Mapuje vnější paměť do adresového prostoru procesoru a sám obsluhuje její časování [[1, s. 89]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=94). V STM32F407 má oblast od `0x6000 0000` a je určený pro SRAM, NOR a NAND [[5, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=10). Novější **FMC** umí navíc SDRAM [[5, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=16).
+
+**K čemu je dobrý:** bez něj by program musel přes GPIO postupně nastavit adresu, `/CE`, data a pulz `/WE`. S FSMC stačí jeden zápis do paměti a signály na pinech udělá hardware *[vlastní úvaha]*:
+
+```c
+*(volatile uint8_t *)0x60000006 = 0xF9;   // cislice 1 na LED1
+```
+
+**Co se při tom zápisu stane na pinech** [[15, obr. 3]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start):
+
+1. `/CE` = 0, začíná přístup do externí paměti [[15]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start).
+2. Na `DA[7..0]` je **adresa** `0x06` a `ALE` = 1. Adresu zachytí latch U4 [[15]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), [[15, obr. 4]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start).
+3. Na stejných vodičích jsou pak **data** `0xF9` a přijde pulz `/WE` = 0 [[15]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start).
+4. `/WE` a `/CE` se vrátí do 1, zápis končí. `/OE` zůstává v 1, používá se jen při čtení [[15]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start).
+
+Žádná paměť v zapojení není. Displeje se jen **tváří jako tři paměťové buňky**, proto se obsluhují obyčejným zápisem na adresu *[vlastní úvaha]*.
+
+> [!tip] U zkoušky
+>
+> Zadání říká, že FSMC je už inicializovaný [[15]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start). Jeho registry tedy nenastavuj, napiš jen zápisy na adresy. STM32F401 ze cvičení FSMC nemá *[mimo podklady předmětu]*, proto v labech nebyl.
+
 ### Příklad 2: princip a adresy
 
 **Myšlenka ve třech krocích**
@@ -215,8 +238,8 @@ rozsvit(): PA0 = 0
 
 **Zdroje k otázce**
 
-- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 87]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=92)
-- [5] VÍTEK, S. *Přednáška 4: Paměť a systémové sběrnice*: [[5, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=10)
+- [1] VÍTEK, S. *Aplikace mikroprocesorů*: [[1, s. 87]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=92), [[1, s. 89]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=94)
+- [5] VÍTEK, S. *Přednáška 4: Paměť a systémové sběrnice*: [[5, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=10), [[5, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=16)
 - [15] *Zkouška* (CourseWare): [[15]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), [[15, obr. 3]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), [[15, obr. 4]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)
 - [18] TEXAS INSTRUMENTS. *CDx4HC373*: [[18, s. 4]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=4), [[18, s. 8]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=8)
 - [20] BROADCOM. *HDSP-740x Series*: [[20, s. 3]](https://docs.broadcom.com/doc/AV02-2553EN#page=3), [[20, s. 4]](https://docs.broadcom.com/doc/AV02-2553EN#page=4), [[20, s. 5]](https://docs.broadcom.com/doc/AV02-2553EN#page=5)
