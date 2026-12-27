@@ -260,7 +260,7 @@
     },
     {
      "title": "📖 Zdroj",
-     "text": "MAM 2025, B1 a B3; soubor na [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) (mimo přednášky)"
+     "text": "[MAM 2025, s. 18](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=18) · [s. 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=20)"
     }
    ]
   },
@@ -281,7 +281,7 @@
     },
     {
      "title": "📖 Zdroj",
-     "text": "MAM 2025, B3; soubor na [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) (mimo přednášky)"
+     "text": "[MAM 2025, s. 18](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=18) · [s. 20](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=20)"
     }
    ]
   },
@@ -330,14 +330,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Adresa → /CE = 0 → /WE = 0 → data → /WE = 1 (**zápis**) → /CE = 1 → uvolnit adresu a data. /OE = 1 stále.",
+     "text": "Adresa → /CE = 0 → data → /WE = 0 → /WE = 1 (**zápis**) → /CE = 1 → uvolnit adresu a data. /OE = 1 stále.",
      "image": {
       "src": "magistr/B2M37AMP/img/mam-zapis-ram.svg"
      }
     },
     {
      "title": "📖 Zdroj",
-     "text": "MAM 2025, ot. 28 a C2; soubor na [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start) (mimo přednášky)"
+     "text": "[MAM 2025, s. 21](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=21)"
     }
    ]
   },
@@ -591,7 +591,7 @@
     },
     {
      "title": "📖 Zdroj",
-     "text": "vlastní výpočet k MAM 2025, D3, [cw, stránka zkoušky](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)"
+     "text": "vlastní výpočet k [MAM 2025, s. 16](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=16)"
     }
    ]
   },

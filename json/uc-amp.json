@@ -360,7 +360,7 @@
       "opakovat 8×, `/CLR` = 1"
      ],
      "obrazek": "magistr/B2M37AMP/img/mam-zapis-164.svg",
-     "zdroj": "MAM 2025, B1 a B3; řešení na s. 18–21"
+     "zdroj": "MAM 2025, s. 18 a 20 (řešení)"
     },
     {
      "id": "mam-165",
@@ -373,14 +373,14 @@
       "potom `CLK = 1; CLK = 0`"
      ],
      "obrazek": "magistr/B2M37AMP/img/mam-cteni-165.svg",
-     "zdroj": "MAM 2025, B3; řešení na s. 18–21"
+     "zdroj": "MAM 2025, s. 18 a 20 (řešení)"
     },
     {
      "id": "mam-mux",
      "typ": "vysvetli",
      "otazka": "Které výstupy multiplexerů smíš spojit na jeden pin MCU?",
      "jadro": "Jen třístavové (74253, 74257), a to když je vždy povolen nejvýš jeden. Dvoustavové (74151, 74153) musí mít každý vlastní pin.",
-     "zdroj": "MAM 2025, B2; řešení na s. 18–21"
+     "zdroj": "MAM 2025, s. 19 (řešení)"
     }
    ]
   },
@@ -391,14 +391,14 @@
      "id": "mam-ram-zapis",
      "typ": "nakresli",
      "otazka": "Nakresli časování zápisu bajtu do paralelní paměti SRAM. Kdy se data zapíší?",
-     "jadro": "Adresa a `/CE` = 0, potom `/WE` = 0 a platná data. Zápis dokončí **náběžná hrana `/WE`**. `/OE` je po celou dobu 1.",
+     "jadro": "Adresa a `/CE` = 0, platná data, potom `/WE` = 0. Zápis dokončí **náběžná hrana `/WE`**. `/OE` je po celou dobu 1.",
      "body": [
       "adresa platná po celou dobu `/WE` = 0",
       "data platná před hranou i po ní",
       "nakonec `/CE` = 1"
      ],
      "obrazek": "magistr/B2M37AMP/img/mam-zapis-ram.svg",
-     "zdroj": "MAM 2025, ot. 28 a C2; řešení na s. 18–21"
+     "zdroj": "MAM 2025, s. 21 (řešení)"
     },
     {
      "id": "mam-flash-cteni",
@@ -412,7 +412,7 @@
       "po přístupové době číst",
       "`/OE` = 1, `/CE` = 1"
      ],
-     "zdroj": "MAM 2025, C1; řešení na s. 18–21"
+     "zdroj": "MAM 2025, s. 21 (řešení)"
     },
     {
      "id": "mam-sram-dram",
@@ -420,7 +420,7 @@
      "otazka": "Jak ukládají bit SRAM a DRAM a co z toho plyne pro jejich obsluhu?",
      "jadro": "SRAM: klopný obvod ze 6 tranzistorů, obsah drží do vypnutí. DRAM: kondenzátor a jeden tranzistor, adresa jde nadvakrát (RAS, CAS) a obsah se musí obnovovat.",
      "proc": "Náboj kondenzátoru DRAM uniká svodem, proto se musí pravidelně číst a znovu zapisovat.",
-     "zdroj": "MAM 2025, ot. 22 a 23; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 2 a 3 (ot. 22 a 23); odpověď vlastní"
     },
     {
      "id": "mam-1ms",
@@ -428,7 +428,7 @@
      "otazka": "Data se ukládají každou 1 ms a mají přežít vypnutí. Za jak dlouho se opotřebí paměť s výdrží $10^6$ zápisů?",
      "jadro": "$10^6 \\cdot 1\\,\\mathrm{ms} = 1000$ s, asi **17 minut**. EEPROM ani Flash se nehodí, použije se FRAM, MRAM nebo SRAM zálohovaná baterií.",
      "proc": "EEPROM je navíc pomalá: zápis trvá jednotky milisekund, tedy déle než perioda ukládání.",
-     "zdroj": "MAM 2025, ot. 25; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 3 (ot. 25); odpověď vlastní"
     }
    ]
   },
@@ -440,14 +440,14 @@
      "typ": "vysvetli",
      "otazka": "Jak dostane ARM do registru 32bitovou konstantu, když se do instrukce celá nevejde?",
      "jadro": "Přečte ji z tabulky konstant za kódem: `LDR Rx, [PC, #offset]` (literal pool). Druhá možnost je dvojice `MOVW` a `MOVT`, každá vloží 16 bitů.",
-     "zdroj": "MAM 2025, ot. 9; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 4 (ot. 9); odpověď vlastní"
     },
     {
      "id": "mam-exti",
      "typ": "co-kdyz",
      "otazka": "Chceš vnější přerušení současně z PA0 a PC0. Jde to?",
      "jadro": "**Ne.** Oba piny patří lince EXTI0 a multiplexer `SYSCFG_EXTICR` k ní připojí jen jeden port. Je nutné použít pin s jiným číslem.",
-     "zdroj": "MAM 2025, ot. 31 a 32; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 4 a 6 (ot. 31 a 32); odpověď vlastní"
     },
     {
      "id": "mam-rele",
@@ -455,7 +455,7 @@
      "otazka": "Nakresli připojení cívky relé k pinu MCU.",
      "jadro": "Pin přes rezistor do báze NPN nebo hradla N-MOS, cívka mezi napájením a kolektorem (drainem), **dioda antiparalelně k cívce**.",
      "proc": "Proud cívkou se nemůže změnit skokem. Při vypnutí indukuje napěťovou špičku, dioda proudu nechá cestu a špičku omezí.",
-     "zdroj": "MAM 2025, ot. 34; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 3 (ot. 34); odpověď vlastní"
     },
     {
      "id": "mam-zasobnik",
@@ -467,7 +467,7 @@
       "připočítat vnořená přerušení"
      ],
      "proc": "Měření zachytí jen cesty, které skutečně proběhly, proto se přidává rezerva.",
-     "zdroj": "MAM 2025, ot. 8; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 2 (ot. 8); odpověď vlastní"
     }
    ]
   },
@@ -483,14 +483,14 @@
       "znaménko a absolutní hodnota: −5",
       "s posunem o 128: $133 - 128 = +5$"
      ],
-     "zdroj": "MAM 2025, D1; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 15 (D1); odpověď vlastní"
     },
     {
      "id": "mam-posun",
      "typ": "co-kdyz",
      "otazka": "Záporné číslo dělíš 32 posunem vpravo. Kterým posunem a čím se výsledek liší od dělení v C?",
      "jadro": "**Aritmetickým** posunem o 5 bitů, který kopíruje znaménko. Zaokrouhluje k $-\\infty$, dělení v C k nule: `-1 >> 5` je −1, `-1 / 32` je 0.",
-     "zdroj": "MAM 2025, ot. 55; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 6 (ot. 55); odpověď vlastní"
     },
     {
      "id": "mam-preteceni",
@@ -498,7 +498,7 @@
      "otazka": "Který příznak hlásí špatný součet čísel se znaménkem a který bez znaménka?",
      "jadro": "Se znaménkem **V** (overflow), bez znaménka **C** (carry).",
      "proc": "V se nastaví, když dva sčítance stejného znaménka dají výsledek opačného znaménka. C je přenos z nejvyššího bitu.",
-     "zdroj": "MAM 2025, ot. 56; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 6 (ot. 56); odpověď vlastní"
     },
     {
      "id": "mam-float",
@@ -506,7 +506,7 @@
      "otazka": "Dekóduj float32: s = 1, exponent 1000 0000b, zlomek 1100…0b.",
      "jadro": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127} = -1{,}75 \\cdot 2^{128-127} = $ **−3,5**, v paměti `0xC0600000`.",
      "proc": "Zlomek 11b znamená $1/2 + 1/4$, před ním je skrytá jednička: 1,75.",
-     "zdroj": "MAM 2025, D2; odpověď vlastní; prezentace 11, s. 13"
+     "zdroj": "MAM 2025, s. 15 (D2); odpověď vlastní; prezentace 11, s. 13"
     }
    ]
   },
@@ -519,7 +519,7 @@
      "otazka": "Dvě čísla `uint16_t` násobíš do `uint32_t`. Kam patří přetypování a kolik bitů má výsledek?",
      "jadro": "Před násobení: `(uint32_t)a * b`. Součin dvou 16bitových čísel má až **32 bitů**. Přetypovat až hotový součin nestačí.",
      "proc": "Mimo podklady: bez přetypování se na ARM násobí jako `int` se znaménkem a součin nad $2^{31}-1$ je v C nedefinovaný.",
-     "zdroj": "MAM 2025, D3, př. 3; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 16 (D3, př. 3); odpověď vlastní"
     },
     {
      "id": "mam-2125",
@@ -527,7 +527,7 @@
      "otazka": "Vynásob celé číslo x konstantou 2,125 bez násobení.",
      "jadro": "$2{,}125 = 2 + 1/8$, tedy `((uint32_t)x << 1) + (x >> 3)`. Pro x = 1000 vyjde 2125.",
      "proc": "Posun vlevo o 1 násobí dvěma, posun vpravo o 3 dělí osmi. Výsledek 16bitového x má až 18 bitů.",
-     "zdroj": "MAM 2025, D3, př. 4 a 5; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 16 (D3, př. 4 a 5); odpověď vlastní"
     },
     {
      "id": "mam-bcd",
@@ -535,7 +535,7 @@
      "otazka": "Jak sečteš dvě číslice v BCD a kdy je nutná oprava?",
      "jadro": "Sečti je binárně. Když je výsledek větší než 9 nebo vznikl přenos ze čtyř bitů, **přičti 6**. Přenos jde do další číslice.",
      "proc": "Čtyři bity mají 16 stavů, BCD používá 10. Přičtení 6 přeskočí nepoužité kódy A až F.",
-     "zdroj": "MAM 2025, D3, př. 2; odpověď vlastní"
+     "zdroj": "MAM 2025, s. 16 (D3, př. 2); odpověď vlastní"
     }
    ]
   },

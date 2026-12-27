@@ -587,6 +587,7 @@
             { type: 'note', label: 'Semestrální test 2026 (varianty B a A)',           src: MG_AMP + 'semestralni-test.md' },
             { type: 'pdf',  label: 'Otázky podle cvičení Lab 01–09 a test 2026',         src: MG_AMP + 'pdf/amp_cviceni_01_09_otazky.pdf' },
             { type: 'pdf',  label: 'Semestrální test 2026 (varianty B a A)',             src: MG_AMP + 'pdf/amp_test_otazky.pdf' },
+            { type: 'pdf',  label: 'MAM 2025 – otázky a příklady (Skalický)',                 src: MG_AMP + 'pdf/mam_2025-otazky_registry_pameti_cisla.pdf' },
             { type: 'pdf',  label: 'Skripta – Aplikace mikroprocesorů (Vítek 2026)',           src: MG_AMP + 'pdf/amp-skripta-2026.pdf' },
             { type: 'pdf',  label: 'Přednáška 1 – Úvod: od logických obvodů k MCU',            src: MG_AMP + 'pdf/amp-lec01-2026.pdf' },
             { type: 'pdf',  label: 'Přednáška 2 – Čas, hodiny a periferie',                    src: MG_AMP + 'pdf/amp-lec02-2026.pdf' },

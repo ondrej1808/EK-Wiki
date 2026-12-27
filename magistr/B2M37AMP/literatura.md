@@ -91,3 +91,5 @@
 [44] *7. RTC hodiny* [online]. In: *AMP_MAM, CourseWare Wiki*. Praha: České vysoké učení technické v Praze, Fakulta elektrotechnická, 2026, změněno 15. 12. 2026 [cit. 2026-12-26]. Dostupné z: [CourseWare](https://cw.fel.cvut.cz/wiki/courses/amp_mam/homeworks/07)
 
 [45] *Úvodní stránka předmětu* [online]. In: *AMP_MAM, CourseWare Wiki*. Praha: České vysoké učení technické v Praze, Fakulta elektrotechnická, 2026, změněno 16. 12. 2026 [cit. 2026-12-26]. Dostupné z: [CourseWare](https://cw.fel.cvut.cz/wiki/courses/amp_mam/start)
+
+[46] SKALICKÝ, Petr. *MAM 2025: Otázky, registry, paměti, čísla* [výukové snímky]. Praha: České vysoké učení technické v Praze, Katedra radioelektroniky, 15. 12. 2025. 21 s. Dostupné z: [PDF](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=1)
