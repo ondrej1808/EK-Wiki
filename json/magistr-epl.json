@@ -172,7 +172,7 @@
     },
     {
      "title": "✔ Dle přednášky (P01, s. 53; P01, s. 51)",
-     "text": "BCC: atomy ve vrcholech + 1 uprostřed krychle → **2 atomy** na buňku, 8 nejbližších sousedů, zaplnění 68 % (např. Fe-α, W, Na).\n\n*Zdroj: [P01, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=53); [P01, s. 51 – zaplnění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=51)*"
+     "text": "BCC: atomy ve vrcholech + 1 uprostřed krychle → **2 atomy** na buňku, 8 nejbližších sousedů, zaplnění 68 % (např. W, Mo, Ta).\n\n*Zdroj: [P01, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=53); [P01, s. 51 – zaplnění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=51)*"
     },
     {
      "title": "📖 Slidy",
@@ -1032,11 +1032,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Přibližně **100–300 eV**. Vlnová délka elektronu musí být srovnatelná s meziatomovou vzdáleností (~1 Å): $\\lambda = \\dfrac{h}{\\sqrt{2m_eE}}$, tedy $E = \\dfrac{h^2}{2m_e\\lambda^2}$."
+     "text": "Řádově **100 eV** (pro 1 Å vychází 150 eV). Vlnová délka elektronu musí být srovnatelná s meziatomovou vzdáleností (~1 Å): $\\lambda = \\dfrac{h}{\\sqrt{2m_eE}}$, tedy $E = \\dfrac{h^2}{2m_e\\lambda^2}$."
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \\approx 10^{-10}$ m = 1 Å. Pro elektron $\\lambda = h/p = h/\\sqrt{2m_e E}$ → $E = h^2/(2 m_e \\lambda^2) \\approx$ **100–300 eV** (vzorec [P03, s. 66](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=66); [P03, s. 31](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=31) uvádí ~300 eV; typický rozsah 10 eV – 1 keV). Elektrony nízkých energií silně interagují → difrakce je citlivá hlavně na **povrch** (LEED).\n\n*(Původní kartička uváděla 40 eV – to odpovídá λ ≈ 2 Å, tedy spodní hranici.)*"
+     "text": "Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \\approx 10^{-10}$ m = 1 Å. Pro elektron $\\lambda = h/p = h/\\sqrt{2m_e E}$ → $E = h^2/(2 m_e \\lambda^2) \\approx$ **150 eV** (vzorec [P03, s. 66](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=66); [P03, s. 31](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=31) uvádí ~300 eV; typický rozsah 10 eV – 1 keV). Elektrony nízkých energií silně interagují → difrakce je citlivá hlavně na **povrch** (LEED).\n\nSlide s. 66 uvádí 40 eV, to odpovídá λ ≈ 2 Å."
     },
     {
      "title": "📖 Slidy",
@@ -1199,7 +1199,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé, průhledné.\n- **Kovalentní** (diamant): velmi tvrdé, křehké, vysoký bod tání, malá vodivost.\n- **Kovové** (Cu, Al): kujné, měkčí, dobrá elektrická i tepelná vodivost.\n- **Molekulové** (Ar, CO₂): měkké, nízký bod tání, izolanty."
+     "text": "- **Iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé, průhledné.\n- **Kovalentní** (diamant): velmi tvrdé, křehké, vysoký bod tání, malá vodivost.\n- **Kovové** (Cu, Al): kujné, měkčí, dobrá elektrická i tepelná vodivost.\n- **Molekulové** (Ar, Kr): měkké, křehké, nízký bod tání, izolanty."
     },
     {
      "title": "📝 Vysvětlení",
@@ -1207,7 +1207,7 @@
     },
     {
      "title": "✔ Dle přednášky (P02b, s. 53)",
-     "text": "Doplnit: **molekulové (van der Waals)** krystaly – měkké, nízký bod tání, izolanty (Ar, I₂, CO₂); **vodíková vazba** – led.\n\n*Zdroj: [P02b, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=53)*"
+     "text": "Doplnit: **molekulové (van der Waals)** krystaly – měkké, křehké, nízký bod tání, izolanty (Ne, Ar, Kr, Xe); **vodíková vazba** – led.\n\n*Zdroj: [P02b, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=53)*"
     },
     {
      "title": "📖 Slidy",
@@ -1324,7 +1324,7 @@
     },
     {
      "title": "✔ Dle přednášky (P02b, s. 40; P02b, s. 41; P02b, s. 52)",
-     "text": "Fluktuace elektronového obalu vytvoří **okamžitý dipól**, ten **indukuje dipól** v sousedním atomu → slabé přitahování $U \\sim -1/r^6$ (Londonova disperzní síla). Odpuzování při překryvu obalů $\\sim 1/r^{12}$ → Lennard-Jonesův potenciál. Energie ~0,01–0,1 eV (inertní plyny, molekulové krystaly).\n\n*Zdroj: [P02b, s. 40 – přitažlivá část](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=40); [P02b, s. 41 – Lennard-Jones](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=41); [P02b, s. 52 – energie](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=52)*"
+     "text": "Fluktuace elektronového obalu vytvoří **okamžitý dipól**, ten **indukuje dipól** v sousedním atomu → slabé přitahování $U \\sim -1/r^6$ (Londonova disperzní síla). Odpuzování při překryvu obalů $\\sim 1/r^{12}$ → Lennard-Jonesův potenciál. Energie 0,002–0,17 eV na atom (inertní plyny, molekulové krystaly).\n\n*Zdroj: [P02b, s. 40 – přitažlivá část](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=40); [P02b, s. 41 – Lennard-Jones](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=41); [P02b, s. 52 – energie](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=52)*"
     },
     {
      "title": "📖 Slidy",
@@ -1443,7 +1443,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Tlak (mechanické napětí) mění **mřížkovou konstantu** → mění se překryv orbitalů a poloha pásů: mění se šířka zakázaného pásu $E_g$ (u přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje**), **rozštěpí se pás lehkých a těžkých děr** (degenerace v bodě Γ) a mění se efektivní hmotnosti $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$ ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)).\n\nPraktické využití: **pnutý křemík** v CMOS – tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)).\n\n*(Původní kartička: „zvyšování tlaku → rozšiřování zakázaného pásu“ – platí jen pro přímé polovodiče, ne obecně.)*"
+     "text": "Tlak (mechanické napětí) mění **mřížkovou konstantu** → mění se překryv orbitalů a poloha pásů: mění se šířka zakázaného pásu $E_g$ (u přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje**), **rozštěpí se pás lehkých a těžkých děr** (degenerace v bodě Γ) a mění se efektivní hmotnosti $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$ ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)).\n\nPraktické využití: **pnutý křemík** v CMOS – tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47))."
     },
     {
      "title": "📖 Slidy",
@@ -1464,7 +1464,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Se zvyšující se teplotou se zmenšuje zakázaný pás a polovodiče lépe vedou proud."
+     "text": "S rostoucí teplotou se zakázaný pás zmenšuje. Vodivost vlastního polovodiče roste hlavně proto, že roste koncentrace nosičů."
     },
     {
      "title": "✔ Dle přednášky (P07, s. 46)",

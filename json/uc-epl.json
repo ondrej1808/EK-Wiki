@@ -189,7 +189,7 @@
       "atomů na buňku: $8 \\cdot 1/8 + 1 = 2$",
       "nejbližších sousedů: 8",
       "zaplnění 68 %",
-      "příklady (mimo podklady): Fe při pokojové teplotě, W, Na"
+      "příklady: W, Mo, Ta"
      ],
      "obrazek": "magistr/B2M34EPL/img/paste-6fc764f1da897bc1cfc6870654444108df53e5ba.jpg",
      "zdroj": "P01, s. 51–53; obrázek mimo podklady"
@@ -1164,7 +1164,7 @@
      "typ": "odhad",
      "zkouska": "35",
      "otazka": "Jakou energii mají mít elektrony pro difrakci na krystalu a proč?",
-     "jadro": "Řádově **100–300 eV**. Jejich vlnová délka pak vyjde kolem 1 Å, tedy jako vzdálenost atomů.",
+     "jadro": "Řádově **100 eV**. Jejich vlnová délka pak vyjde kolem 1 Å, tedy jako vzdálenost atomů.",
      "body": [
       "1 Å = 0,1 nm",
       "typický rozsah 10 eV až 1 keV",
@@ -1359,7 +1359,7 @@
       "**iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé",
       "**kovalentní** (diamant, Si): tvrdé, vysoký bod tání, většinou nevodivé",
       "**kovové** (Cu, Fe): kujné, vodivé, různý bod tání",
-      "**molekulové** (Ar): měkké, nízký bod tání, nevodivé"
+      "**molekulové** (Ar): měkké, křehké, nízký bod tání, nevodivé"
      ],
      "zdroj": "P02b, s. 53"
     },
@@ -1488,7 +1488,7 @@
      "body": [
       "součet je Lennardův-Jonesův potenciál",
       "rovnováha je v minimu součtu",
-      "vazba je slabá, řádově 0,01–0,1 eV"
+      "vazba je slabá, 0,002–0,17 eV na atom"
      ],
      "zdroj": "P02b, s. 40–41"
     },
@@ -1696,7 +1696,7 @@
      "typ": "nakresli",
      "zkouska": "54",
      "otazka": "Nakresli $E(k)$ pro elektrony a díry v GaAs. Kde leží minimum a maximum?",
-     "jadro": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}42$ eV. Minimum vodivostního i maximum valenčního pásu jsou v bodě **$\\Gamma$** ($k = 0$).",
+     "jadro": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}43$ eV. Minimum vodivostního i maximum valenčního pásu jsou v bodě **$\\Gamma$** ($k = 0$).",
      "body": [
       "valenční pás: těžké a lehké díry",
       "výš leží boční minima $L$ (asi o 0,3 eV) a $X$"
@@ -1742,7 +1742,7 @@
      "typ": "co-kdyz",
      "zkouska": "56",
      "otazka": "Kdy smíš Fermiho-Diracovu funkci nahradit Maxwellovou-Boltzmannovou? Vyčísli pro 300 K.",
-     "jadro": "Když $E - E_F > 3k_BT$, tedy při 300 K asi **78 meV** nad Fermiho hladinou.",
+     "jadro": "Když $E - E_F > 4k_BT$, tedy při 300 K asi **0,1 eV** nad Fermiho hladinou.",
      "body": [
       "platí to v nedegenerovaném polovodiči",
       "pod $E_F$ by funkce vyšla větší než 1, a to pravděpodobnost být nemůže"
@@ -1875,8 +1875,8 @@
      "otazka": "Jak se liší past a rekombinační centrum?",
      "jadro": "**Past** nosič zachytí a po čase ho **vrátí** do stejného pásu. **Rekombinační centrum** zachytí elektron i díru a **pár zanikne**.",
      "body": [
-      "past: typicky mělká hladina u okraje pásu, jen zdržuje",
-      "centrum: hluboká hladina u středu pásu, zkracuje dobu života"
+      "past: hladina blíž jednomu pásu, nosič jen zdržuje",
+      "centrum: hladina u středu zakázaného pásu, zkracuje dobu života"
      ],
      "obrazek": "magistr/B2M34EPL/img/slide-pasti-centra.png",
      "zdroj": "P10, s. 9–10"
@@ -1943,7 +1943,7 @@
      "typ": "nakresli",
      "zkouska": "69",
      "otazka": "Nakresli, jak pohyblivost elektronů v Si při 300 K závisí na koncentraci příměsí.",
-     "jadro": "Do asi $10^{15}$ cm⁻³ konstantní, kolem **1400 cm²/Vs**. Nad $10^{16}$ cm⁻³ klesá, při $10^{19}$ až $10^{20}$ na **70–90 cm²/Vs**.",
+     "jadro": "Do asi $10^{15}$ cm⁻³ konstantní, kolem **1400 cm²/Vs**. Nad $10^{16}$ cm⁻³ klesá, při $10^{19}$ cm⁻³ je asi **100 cm²/Vs**.",
      "body": [
       "vodorovná osa je logaritmická",
       "malá dotace: rozptyl na kmitech mřížky",
@@ -1970,9 +1970,9 @@
      "typ": "vysvetli",
      "zkouska": "71",
      "otazka": "Čím se liší nedegenerovaný a degenerovaný polovodič?",
-     "jadro": "**Nedegenerovaný:** $E_F$ je v zakázaném pásu, dál než $3k_BT$ od okrajů. **Degenerovaný:** $E_F$ je u okraje pásu nebo přímo v pásu.",
+     "jadro": "**Nedegenerovaný:** $E_F$ je v zakázaném pásu, dál než $4k_BT$ od okrajů. **Degenerovaný:** $E_F$ je u okraje pásu nebo přímo v pásu.",
      "body": [
-      "$3k_BT$ je při 300 K asi 78 meV",
+      "$4k_BT$ je při 300 K asi 0,1 eV",
       "nedegenerovaný: stačí Maxwellova-Boltzmannova funkce",
       "degenerovaný: dotace asi od $10^{19}$ cm⁻³, nutná Fermiho-Diracova",
       "degenerovaný se chová skoro jako kov"

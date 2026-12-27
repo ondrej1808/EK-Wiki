@@ -177,7 +177,7 @@
     },
     {
      "title": "✔ Dle přednášky (P01, s. 53; P01, s. 51)",
-     "text": "BCC: atomy ve vrcholech + 1 uprostřed krychle → **2 atomy** na buňku, 8 nejbližších sousedů, zaplnění 68 % (např. Fe-α, W, Na).\n\n*Zdroj: [P01, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=53); [P01, s. 51 – zaplnění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=51)*"
+     "text": "BCC: atomy ve vrcholech + 1 uprostřed krychle → **2 atomy** na buňku, 8 nejbližších sousedů, zaplnění 68 % (např. W, Mo, Ta).\n\n*Zdroj: [P01, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=53); [P01, s. 51 – zaplnění](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=51)*"
     },
     {
      "title": "📖 Slidy",
@@ -1064,11 +1064,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Přibližně **100–300 eV**. Vlnová délka elektronu musí být srovnatelná s meziatomovou vzdáleností (~1 Å): $\\lambda = \\dfrac{h}{\\sqrt{2m_eE}}$, tedy $E = \\dfrac{h^2}{2m_e\\lambda^2}$."
+     "text": "Řádově **100 eV** (pro 1 Å vychází 150 eV). Vlnová délka elektronu musí být srovnatelná s meziatomovou vzdáleností (~1 Å): $\\lambda = \\dfrac{h}{\\sqrt{2m_eE}}$, tedy $E = \\dfrac{h^2}{2m_e\\lambda^2}$."
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \\approx 10^{-10}$ m = 1 Å. Pro elektron $\\lambda = h/p = h/\\sqrt{2m_e E}$ → $E = h^2/(2 m_e \\lambda^2) \\approx$ **100–300 eV** (vzorec [P03, s. 66](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=66); [P03, s. 31](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=31) uvádí ~300 eV; typický rozsah 10 eV – 1 keV). Elektrony nízkých energií silně interagují → difrakce je citlivá hlavně na **povrch** (LEED).\n\n*(Původní kartička uváděla 40 eV – to odpovídá λ ≈ 2 Å, tedy spodní hranici.)*"
+     "text": "Vlnová délka musí být srovnatelná s mřížkovou konstantou $a \\approx 10^{-10}$ m = 1 Å. Pro elektron $\\lambda = h/p = h/\\sqrt{2m_e E}$ → $E = h^2/(2 m_e \\lambda^2) \\approx$ **150 eV** (vzorec [P03, s. 66](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=66); [P03, s. 31](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=31) uvádí ~300 eV; typický rozsah 10 eV – 1 keV). Elektrony nízkých energií silně interagují → difrakce je citlivá hlavně na **povrch** (LEED).\n\nSlide s. 66 uvádí 40 eV, to odpovídá λ ≈ 2 Å."
     },
     {
      "title": "📖 Slidy",
@@ -1236,7 +1236,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé, průhledné.\n- **Kovalentní** (diamant): velmi tvrdé, křehké, vysoký bod tání, malá vodivost.\n- **Kovové** (Cu, Al): kujné, měkčí, dobrá elektrická i tepelná vodivost.\n- **Molekulové** (Ar, CO₂): měkké, nízký bod tání, izolanty."
+     "text": "- **Iontové** (NaCl): tvrdé, křehké, vysoký bod tání, nevodivé, průhledné.\n- **Kovalentní** (diamant): velmi tvrdé, křehké, vysoký bod tání, malá vodivost.\n- **Kovové** (Cu, Al): kujné, měkčí, dobrá elektrická i tepelná vodivost.\n- **Molekulové** (Ar, Kr): měkké, křehké, nízký bod tání, izolanty."
     },
     {
      "title": "📝 Vysvětlení",
@@ -1244,7 +1244,7 @@
     },
     {
      "title": "✔ Dle přednášky (P02b, s. 53)",
-     "text": "Doplnit: **molekulové (van der Waals)** krystaly – měkké, nízký bod tání, izolanty (Ar, I₂, CO₂); **vodíková vazba** – led.\n\n*Zdroj: [P02b, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=53)*"
+     "text": "Doplnit: **molekulové (van der Waals)** krystaly – měkké, křehké, nízký bod tání, izolanty (Ne, Ar, Kr, Xe); **vodíková vazba** – led.\n\n*Zdroj: [P02b, s. 53](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=53)*"
     },
     {
      "title": "📖 Slidy",
@@ -1365,7 +1365,7 @@
     },
     {
      "title": "✔ Dle přednášky (P02b, s. 40; P02b, s. 41; P02b, s. 52)",
-     "text": "Fluktuace elektronového obalu vytvoří **okamžitý dipól**, ten **indukuje dipól** v sousedním atomu → slabé přitahování $U \\sim -1/r^6$ (Londonova disperzní síla). Odpuzování při překryvu obalů $\\sim 1/r^{12}$ → Lennard-Jonesův potenciál. Energie ~0,01–0,1 eV (inertní plyny, molekulové krystaly).\n\n*Zdroj: [P02b, s. 40 – přitažlivá část](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=40); [P02b, s. 41 – Lennard-Jones](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=41); [P02b, s. 52 – energie](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=52)*"
+     "text": "Fluktuace elektronového obalu vytvoří **okamžitý dipól**, ten **indukuje dipól** v sousedním atomu → slabé přitahování $U \\sim -1/r^6$ (Londonova disperzní síla). Odpuzování při překryvu obalů $\\sim 1/r^{12}$ → Lennard-Jonesův potenciál. Energie 0,002–0,17 eV na atom (inertní plyny, molekulové krystaly).\n\n*Zdroj: [P02b, s. 40 – přitažlivá část](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=40); [P02b, s. 41 – Lennard-Jones](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=41); [P02b, s. 52 – energie](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=52)*"
     },
     {
      "title": "📖 Slidy",
@@ -1489,7 +1489,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Tlak (mechanické napětí) mění **mřížkovou konstantu** → mění se překryv orbitalů a poloha pásů: mění se šířka zakázaného pásu $E_g$ (u přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje**), **rozštěpí se pás lehkých a těžkých děr** (degenerace v bodě Γ) a mění se efektivní hmotnosti $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$ ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)).\n\nPraktické využití: **pnutý křemík** v CMOS – tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)).\n\n*(Původní kartička: „zvyšování tlaku → rozšiřování zakázaného pásu“ – platí jen pro přímé polovodiče, ne obecně.)*"
+     "text": "Tlak (mechanické napětí) mění **mřížkovou konstantu** → mění se překryv orbitalů a poloha pásů: mění se šířka zakázaného pásu $E_g$ (u přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje**), **rozštěpí se pás lehkých a těžkých děr** (degenerace v bodě Γ) a mění se efektivní hmotnosti $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$ ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)).\n\nPraktické využití: **pnutý křemík** v CMOS – tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS ([P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47))."
     },
     {
      "title": "📖 Slidy",
@@ -1511,7 +1511,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Se zvyšující se teplotou se zmenšuje zakázaný pás a polovodiče lépe vedou proud."
+     "text": "S rostoucí teplotou se zakázaný pás zmenšuje. Vodivost vlastního polovodiče roste hlavně proto, že roste koncentrace nosičů."
     },
     {
      "title": "✔ Dle přednášky (P07, s. 46)",
@@ -1537,7 +1537,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "V **silném magnetickém poli** $\\vec B$ (a při nízké teplotě, kdy $\\hbar\\omega_c \\gg k_BT$ a elektron stihne oběhnout dráhu mezi srážkami, $\\omega_c\\tau \\gg 1$). Lorentzova síla nutí elektrony obíhat po **cyklotronových drahách** v rovině kolmé na $\\vec B$ → pohyb v této rovině se kvantuje a spojitá disperze se rozpadne na diskrétní **Landauovy hladiny**:\n$$E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega_c + \\frac{\\hbar^2 k_z^2}{2m^*},\\qquad \\omega_c = \\frac{eB}{m^*}$$\nVe směru $\\vec B$ ($k_z$) zůstává pohyb volný. Důsledky: změna hustoty stavů (ostré maxima), zvětšení efektivní šířky zakázaného pásu o $\\hbar\\omega_c/2$, Zeemanovo štěpení, kvantový Hallův jev, oscilace de Haas–van Alphen."
+     "text": "V **silném magnetickém poli** $\\vec B$ (a při nízké teplotě, kdy $\\hbar\\omega_c \\gg k_BT$ a elektron stihne oběhnout dráhu mezi srážkami, $\\omega_c\\tau \\gg 1$). Lorentzova síla nutí elektrony obíhat po **cyklotronových drahách** v rovině kolmé na $\\vec B$ → pohyb v této rovině se kvantuje a spojitá disperze se rozpadne na diskrétní **Landauovy hladiny**:\n$$E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega_c + \\frac{\\hbar^2 k_z^2}{2m^*},\\qquad \\omega_c = \\frac{eB}{m^*}$$\nVe směru $\\vec B$ ($k_z$) zůstává pohyb volný. Důsledky: změna hustoty stavů (ostré maxima), zvětšení efektivní šířky zakázaného pásu o $\\tfrac12\\hbar(\\omega_{c,e} + \\omega_{c,h})$, Zeemanovo štěpení, kvantový Hallův jev, oscilace de Haas–van Alphen."
     },
     {
      "title": "",
@@ -1628,14 +1628,14 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}42$ eV. Minimum vodivostního i maximum valenčního pásu (lehké a těžké díry) jsou v bodě $\\Gamma$ ($k = 0$). Výš leží boční doliny $L$ a $X$.\n\n*Zdroj: [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)*",
+     "text": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}43$ eV. Minimum vodivostního i maximum valenčního pásu (lehké a těžké díry) jsou v bodě $\\Gamma$ ($k = 0$). Výš leží boční doliny $L$ a $X$.\n\n*Zdroj: [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)*",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png"
      }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\\Gamma$ ($k = 0$), $E_g \\approx 1{,}42$ eV (300 K). Dolina $\\Gamma$ je úzká (malá $m^* \\approx 0{,}067\\,m_0$), výš leží boční doliny $L$ (~0,3 eV nad Γ) a $X$ s velkou efektivní hmotností. Valenční pás: lehké a těžké díry degenerované v $\\Gamma$. Přímý přechod → účinná emise světla (LED, lasery)."
+     "text": "GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\\Gamma$ ($k = 0$), $E_g \\approx 1{,}43$ eV (300 K). Dolina $\\Gamma$ je úzká (malá $m^* \\approx 0{,}067\\,m_0$), výš leží boční doliny $L$ (~0,3 eV nad Γ) a $X$ s velkou efektivní hmotností. Valenční pás: lehké a těžké díry degenerované v $\\Gamma$. Přímý přechod → účinná emise světla (LED, lasery)."
     },
     {
      "title": "Zdroj",
@@ -1683,7 +1683,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála, pro $E = E_F$ má hodnotu 1; při 300 K je $k_BT \\approx 26$ meV. Použitelná je pro $E - E_F > 3k_BT$ jako aproximace Fermiho-Diracovy funkce.\n\n*Zdroj: [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)*",
+     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála, pro $E = E_F$ má hodnotu 1; při 300 K je $k_BT \\approx 26$ meV. Použitelná je pro $E - E_F > 4k_BT$ jako aproximace Fermiho-Diracovy funkce.\n\n*Zdroj: [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)*",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-FD-MB.png"
      }
@@ -1923,11 +1923,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Past:** nosič zachytí a po čase ho **uvolní zpět** do téhož pásu; nosič nezaniká, jen se zpozdí. Mělké hladiny u okraje pásu.\n- **Rekombinační centrum:** zachytí elektron i díru, **pár zanikne**; zkracuje dobu života. Hluboké hladiny u středu zakázaného pásu."
+     "text": "- **Past:** nosič zachytí a po čase ho **uvolní zpět** do téhož pásu; nosič nezaniká, jen se zpozdí. Hladina leží blíž jednomu pásu a komunikuje jen s ním.\n- **Rekombinační centrum:** zachytí elektron i díru, **pár zanikne**; zkracuje dobu života. Hluboké hladiny u středu zakázaného pásu."
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Obojí jsou lokalizované hladiny v zakázaném pásu. Rozhoduje poměr pravděpodobnosti, že zachycený nosič bude **znovu emitován** zpět do pásu (G), nebo že centrum zachytí **nosič opačného typu** (R): $K = R/G$.\n- **Past** ($K < 1$): nosič je zachycen a po čase **uvolněn zpět** do téhož pásu → nosiče nezanikají, jen se zpožďují (pomalé přechodové jevy, snížení pohyblivosti/fotovodivost). Typicky mělké hladiny blízko okraje pásu.\n- **Rekombinační centrum** ($K > 1$): zachytí elektron i díru → **pár zanikne** (zkracuje dobu života). Typicky hluboké hladiny blízko středu $E_g$."
+     "text": "Obojí jsou lokalizované hladiny v zakázaném pásu. Rozhoduje poměr pravděpodobnosti, že zachycený nosič bude **znovu emitován** zpět do pásu ($G_n$), nebo že centrum zachytí **nosič opačného typu** ($R_p$): $K = R_p/G_n$.\n- **Past** ($K < 1$): nosič je zachycen a po čase **uvolněn zpět** do téhož pásu → nosiče nezanikají, jen se zpožďují (pomalé přechodové jevy, snížení pohyblivosti/fotovodivost). Pasti patří mezi hluboké hladiny ($E_C - E_T \\gg k_BT$), mělké hladiny jsou běžné donory a akceptory.\n- **Rekombinační centrum** ($K > 1$): zachytí elektron i díru → **pár zanikne** (zkracuje dobu života). Typicky hluboké hladiny blízko středu $E_g$."
     },
     {
      "title": "",
@@ -2041,14 +2041,14 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Při nízké dotaci konstantní **~1400 cm²/Vs** (rozptyl na fononech), nad ~$10^{16}$ cm⁻³ klesá kvůli **rozptylu na ionizovaných příměsích** až k ~70–90 cm²/Vs. Vodorovná osa (koncentrace) je logaritmická.\n\n*Zdroj: [P09, s. 48](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=48)*",
+     "text": "Při nízké dotaci konstantní **~1400 cm²/Vs** (rozptyl na fononech), nad ~$10^{16}$ cm⁻³ klesá kvůli **rozptylu na ionizovaných příměsích** až k ~100 cm²/Vs při $10^{19}$ cm⁻³. Vodorovná osa (koncentrace) je logaritmická.\n\n*Zdroj: [P09, s. 48](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=48)*",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-2026-pohyblivost-dotace.png"
      }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Při nízké dotaci (< ~$10^{15}$ cm⁻³) je pohyblivost elektronů v Si konstantní **~1400 cm²/Vs** (omezena rozptylem na fononech). Nad ~$10^{16}$ cm⁻³ začne převládat **rozptyl na ionizovaných příměsích** → pohyblivost klesá (esovitá křivka v log-log) k ~**70–90 cm²/Vs** při $10^{19}$–$10^{20}$ cm⁻³. Díry: ~470 → ~45 cm²/Vs. Empiricky Arorův / Caughey-Thomasův model: $\\mu = \\mu_{min} + \\dfrac{\\mu_{max} - \\mu_{min}}{1 + (N/N_{ref})^\\alpha}$.\n\nVlivy se skládají podle **Matthiessenova pravidla** $\\dfrac1\\mu = \\sum_i\\dfrac1{\\mu_i}$. S teplotou: rozptyl na příměsích $\\mu_I \\sim T^{3/2}/N_i$ (nízké $T$), na fononech $\\mu_L \\sim T^{-3/2}$ (vysoké $T$) → pohyblivost má maximum."
+     "text": "Při nízké dotaci (< ~$10^{15}$ cm⁻³) je pohyblivost elektronů v Si konstantní **~1400 cm²/Vs** (omezena rozptylem na fononech). Nad ~$10^{16}$ cm⁻³ začne převládat **rozptyl na ionizovaných příměsích** → pohyblivost klesá (esovitá křivka v log-log) na ~**100 cm²/Vs** při $10^{19}$ cm⁻³. Díry začínají na 470 cm²/Vs. Empiricky Arorův / Caughey-Thomasův model: $\\mu = \\mu_{min} + \\dfrac{\\mu_{max} - \\mu_{min}}{1 + (N/N_{ref})^\\alpha}$.\n\nVlivy se skládají podle **Matthiessenova pravidla** $\\dfrac1\\mu = \\sum_i\\dfrac1{\\mu_i}$. S teplotou: rozptyl na příměsích $\\mu_I \\sim T^{3/2}/N_i$ (nízké $T$), na fononech $\\mu_L \\sim T^{-3/2}$ (vysoké $T$) → pohyblivost má maximum."
     },
     {
      "title": "Zdroj vzorců",
@@ -2096,11 +2096,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$3k_BT$ od okrajů pásů; stačí Maxwellova-Boltzmannova statistika, platí $np = n_i^2$.\n- **Degenerovaný:** silná dotace (~$10^{19}$ cm⁻³), $E_F$ je u okraje pásu nebo přímo v pásu; nutná Fermiho-Diracova statistika, chová se skoro jako kov."
+     "text": "- **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$4k_BT$ od okrajů pásů; stačí Maxwellova-Boltzmannova statistika, platí $np = n_i^2$.\n- **Degenerovaný:** silná dotace (~$10^{19}$ cm⁻³), $E_F$ je u okraje pásu nebo přímo v pásu; nutná Fermiho-Diracova statistika, chová se skoro jako kov."
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "- **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$3k_BT$ od okrajů pásů (střední dotace) → lze použít **Maxwell-Boltzmannovu** statistiku, $n = N_c e^{-(E_c - E_F)/kT}$, platí $np = n_i^2$.\n- **Degenerovaný:** velmi silná dotace (~$10^{19}$ cm⁻³ a víc) → $E_F$ je blízko okraje pásu nebo **přímo v pásu** → nutno použít **Fermiho-Diracovu** statistiku (Fermiho integrál $F_{1/2}$); polovodič se chová skoro jako kov, příměsové hladiny splývají v pás, zužuje se $E_g$ (bandgap narrowing)."
+     "text": "- **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$4k_BT$ od okrajů pásů (střední dotace) → lze použít **Maxwell-Boltzmannovu** statistiku, $n = N_c e^{-(E_c - E_F)/kT}$, platí $np = n_i^2$.\n- **Degenerovaný:** velmi silná dotace (~$10^{19}$ cm⁻³ a víc) → $E_F$ je blízko okraje pásu nebo **přímo v pásu** → nutno použít **Fermiho-Diracovu** statistiku (Fermiho integrál $F_{1/2}$); polovodič se chová skoro jako kov, příměsové hladiny splývají v pás, zužuje se $E_g$ (bandgap narrowing)."
     },
     {
      "title": "Zdroj",
@@ -2129,7 +2129,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Při malém poli lineární nárůst $v = \\mu E$ (velká pohyblivost, ~8500 cm²/Vs). Rychlost dosáhne **maxima ~$2\\times10^7$ cm/s** při ~3–4 kV/cm, pak **klesá** (oblast **záporné diferenciální pohyblivosti**) a saturuje na ~$1\\times10^7$ cm/s. Důvod: elektrony získají energii a přejdou z úzké doliny $\\Gamma$ (malá $m^*$) do bočních dolin $L$ s velkou $m^*$ a malou pohyblivostí (**přenos mezi dolinami**, Gunnův jev). Si pro srovnání roste monotónně do saturace ~$10^7$ cm/s."
+     "text": "Při malém poli lineární nárůst $v = \\mu E$ (velká pohyblivost, 8400 cm²/Vs). Rychlost dosáhne **maxima ~$2\\times10^7$ cm/s** při ~3–4 kV/cm, pak **klesá** (oblast **záporné diferenciální pohyblivosti**) a saturuje na ~$1\\times10^7$ cm/s. Důvod: elektrony získají energii a přejdou z úzké doliny $\\Gamma$ (malá $m^*$) do bočních dolin $L$ s velkou $m^*$ a malou pohyblivostí (**přenos mezi dolinami**, Gunnův jev). Si pro srovnání roste monotónně do saturace ~$10^7$ cm/s."
     },
     {
      "title": "Zdroj",

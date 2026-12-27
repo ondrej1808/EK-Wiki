@@ -16,7 +16,13 @@ Hysterezní smyčky keramiky PZT s různou příměsí (Fe, Nb): (a) velké pole
 
 ![Hystereze feroelektrik](magistr/B2M34EPL/img/hystereze-feroelektrik.jpg)
 
-*Mimo přednášky: obrázek z Moodle (FIGURE 4.75, autor podle popisku Maxim Morozov, kniha není uvedena); smyčka v přednášce: [P11, s. 30](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30)*
+*Obrázek z Moodle, FIGURE 4.75, autor podle popisku Maxim Morozov, kniha není uvedena* *[mimo podklady předmětu]*. *Smyčka v přednášce:* [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30)
+
+**Zdroje ke kapitole**
+
+- [14] *Statické elektrické pole v dielektriku*: [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
 ## Exkurze ÚFE
 
