@@ -10,7 +10,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 
 <div style="margin:0.75em 0 1em;padding:0.65em 1em;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
-<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#30):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
+<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#41):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
 </div>
 ## 21. Mikropříkonové obvody, silná a slabá inverze
 > **Znění:** Mikropříkonové obvody: motivace použití versus technologické a obvodové limity. Stručně vysvětlete pojmy silná a slabá inverze a inverzní faktor. Jak lze nastavit pracovní režim tranzistorů do oblasti silné a slabé inverze?
@@ -624,6 +624,14 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$ [[26, s. 3]](pdfviewer.html?file
 >
 > **Kompenzuje:** injekci náboje, konečný vstupní odpor (GGA drží uzel A na stálém napětí, tím i vliv $g_{ds}$ a $C_{dg}$), zčásti neúplné ustálení; verze s kaskodami i výstupní odpor [[26, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=12), [[26, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=14), *[vlastní úvaha]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #31 (3:53 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/441wYnry5as" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/441wYnry5as" title="IASA #31 – Buňka S³I" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Prvky:** N = **hrubá paměť** (coarse, NMOS), P = **jemná paměť** (fine, PMOS), dvě paměťové kapacity C, zesilovač **GGA** (zesilovač se společným hradlem) mezi uzlem A a hradlem N. Zápisová fáze φ₁ se dělí na $\varphi_{1a}$ a $\varphi_{1b}$ [[26, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=12), [[26, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=13).
@@ -669,6 +677,14 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 > **Zhodnocení:** + malé, integrovatelné, málo ruší; − jen malé proudy, zvlnění, napětí klesá se zátěží *[vlastní úvaha]*.
 > 
 > **Použití:** programování EPROM [[28, s. 6]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=6) a flash, buzení spínačů při nízkém $U_{DD}$ [[28, s. 6]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=6), záporné předpětí *[mimo podklady předmětu]*.
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #32 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Pfcf2u10amY" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/Pfcf2u10amY" title="IASA #32 – Nábojové pumpy" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -727,6 +743,14 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 >
 > S tranzistory je místo $U_D$ prahové $U_{Tn}$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), které s napětím roste (substrátový jev), proto přírůstek dalších stupňů klesá *[mimo podklady předmětu]*. Podmínka funkce: $\Delta U-U_{Tn}>0$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4).
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #33 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Z2DwewvraPA" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/Z2DwewvraPA" title="IASA #33 – Dicksonova nábojová pumpa" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Činnost:** φ₁ a φ₂ jsou protifázové. Při φ₁ = 1 se uzly s lichým číslem zvednou o $\Delta U$ a předají náboj doprava; při φ₂ = 1 sudé uzly. Zpětnému toku brání dioda [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2). Kondenzátory jsou zapojené **paralelně k hodinám** (každý přímo na sběrnici), proto na rozdíl od Cockcroftova–Waltonova násobiče nevadí parazitní kapacity a počet stupňů může být velký [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2).
@@ -765,6 +789,14 @@ Přírůstek dalších stupňů proto klesá a při nízkém napájení pumpa p�
 > - **Dvoufázová (Dickson):** dioda nebo MOS jako dioda, dvoje protifázové hodiny. Jednoduchá, ale na každém stupni ztratí $U_D$ ($U_{Tn}$): naprázdno $(N+1)(U_{DD}-U_D)$ [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2). Nevhodná pro nízké napájení [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4).
 > - **Čtyřfázová:** hlavní NMOS $M_{big}$ plně otevře pomocný obvod $M_{small}$, $C_{small}$ (bootstrap) → bez ztráty prahu [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6), naprázdno ≈ $(N+1)U_{DD}$ *[vlastní výpočet podle* [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6)*]*. Větší účinnost, méně stupňů, vhodná pro nízké napájení. Cena: 4 hodiny s přesným pořadím hran [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6), větší složitost *[vlastní úvaha]*.
 > - **Příklad** 3,3 V, $N$ = 4: 13,0 V proti 16,5 V *[vlastní výpočet]*.
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #34 (3:26 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/tsZLBULJlrc" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/tsZLBULJlrc" title="IASA #34 – Dvoufázová a čtyřfázová pumpa" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -814,6 +846,14 @@ $M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$)
 >
 > **Řešení:** rozhoduje DAC: R–2R (malá plocha, statický odběr), W–2W (jen tranzistory), **kapacitní** (téměř nulový statický příkon, sám vzorkuje; cena je plocha) [[29, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=12), [[29, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=20), *[vlastní úvaha]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #35 (3:39 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/qNTqsgU7E1I" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/qNTqsgU7E1I" title="IASA #35 – Nepřevzorkující převodníky" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Nepřevzorkující** (Nyquistovy) převodníky pracují s $f_s$ jen o málo větším než $2f_{max}$; každý vzorek se převede samostatně *[mimo podklady předmětu]*. Opakem jsou převzorkující ΣΔ [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2).
@@ -860,6 +900,14 @@ Proto je kapacitní SAR dnes nejběžnější úsporný převodník pro 8–14 b
 > ![R–2R v napěťovém módu](magistr/B2M31IASA/img/dac_r2r_u.svg)
 >
 > *Podle [[32, s. 14]](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=14)*
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #36 (3:15 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/XHDemXStpos" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/XHDemXStpos" title="IASA #36 – Žebříčkové převodníky R–2R a W–2W" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -918,6 +966,14 @@ Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výs
 >
 > **Skutečné vlastnosti:** přesnost podle souběhu kapacit (asi 0,1 %, 10 bitů), plocha roste s $2^n$, parazitní kapacita horního uzlu = chyba zisku, injekce náboje = offset, šum $kT/C$, svod, nutný oddělovací stupeň. Výhoda: téměř nulový statický příkon, funguje i jako vzorkovač [[29, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=20), *[mimo podklady předmětu]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #37 (3:48 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/6JMRwjl6oc0" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/6JMRwjl6oc0" title="IASA #37 – SC D/A převodník s přerozdělováním náboje" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Zapojení:** binárně vážené kondenzátory $C_U, 2C_U,\ldots,2^{n-1}C_U$ a jeden zakončovací $C_U$. Horní elektrody jsou společné (výstup), spodní se přepínají na $U_{ref}$ nebo zem. Celkem $C_{tot} = 2^nC_U$ [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13).
@@ -961,6 +1017,14 @@ $$
 >
 > - **SAR:** stálý vzorek se porovnává s postupně upravovaným napětím z DAC (binární vyhledávání od MSB). Přesnost určuje DAC, v CMOS nejčastěji kapacitní [[29, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10), [[29, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=14).
 > - **Algoritmický:** reference je stálá, mění se signál: $x_{i+1} = 2x_i-b_iU_{ref}$, $b_i = 1$ pro $2x_i\ge U_{ref}$. Jeden stupeň v kruhu = nejmenší plocha, přesnost určuje násobení ×2 [[29, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=28). **RSD** (1,5 bitu) dovolí chybu komparátoru do $\pm U_{ref}/4$ [[29, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=22), [[29, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=26).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #38 (3:24 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/30gocEZMd3c" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/30gocEZMd3c" title="IASA #38 – Převodníky A/D: přehled, aproximační a algoritmické" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -1009,6 +1073,14 @@ $$
 > ![Schéma a časový diagram cyklického převodníku SI](magistr/B2M31IASA/img/si_adc.svg)
 >
 > *Zjednodušeno podle: [[26, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=19)*
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #39 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Fd1lJr_Q_pE" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/Fd1lJr_Q_pE" title="IASA #39 – Násobicí algoritmus a jeho realizace v SI" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -1064,6 +1136,14 @@ $$
 > - **Dynamické:** SNR (ideálně $6{,}02n+1{,}76$ dB), SNDR, $ENOB = \frac{SNDR-1{,}76}{6{,}02}$, SFDR, jitter [[29, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=6) [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), THD *[mimo podklady předmětu]*.
 > - **Testování:** histogramová metoda (otevřená smyčka), servosmyčka (uzavřená smyčka), FFT [[30, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=7), *[mimo podklady předmětu]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #40 (3:31 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/M5f4ge4QiQA" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/M5f4ge4QiQA" title="IASA #40 – Parametry a testování A/D převodníků" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Kódová hrana** $U(c)$ je vstupní napětí, při kterém jsou kódy $c-1$ a $c$ stejně pravděpodobné [[30, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=5). $U_{LSB} = U_{FSR}/2^n$.
@@ -1115,6 +1195,14 @@ $$
 > ![Histogramová metoda](magistr/B2M31IASA/img/adc_histogram.svg)
 >
 > *Podle: [[30, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=8)*
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #41 (4:48 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/B18fijRKNks" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/B18fijRKNks" title="IASA #41 – Servosmyčková a histogramová metoda" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
