@@ -1300,8 +1300,12 @@ function resetStats() {
     // because loadProgress will overwrite it immediately.
 }
 
+/**
+ * Po potvrzení vynuluje postup, označené otázky a pořadí karet v otevřené sadě a uloží to.
+ * Bez parametrů. Nevrací nic; mění localStorage a překreslí kartu.
+ */
 function resetProgress() {
-    if(confirm("Opravdu chcete resetovat celý postup?")) {
+    if(confirm("Opravdu chcete resetovat celý postup v této sadě? Smažou se i označené otázky.")) {
         stats = { correct: 0, wrong: 0, answered: new Set() };
         questionStates = {};
         currentCardIndex = 0;

@@ -711,6 +711,9 @@ body.embedded .menu-section { height: auto; }
 body.embedded .header { height: auto; }
 body.embedded .header-title { padding: 8px 16px; }
 body.embedded .header-title h1 { font-size: 16px; }
+/* Reset je jinak ve skryté liště .header-content, proto má ve wiki vlastní tlačítko */
+.embed-reset { display: none; }
+body.embedded .embed-reset { display: inline-block; width: auto; margin: 0 8px 0 0; padding: 6px 12px; font-size: 13px; }
 body.embedded .header-title .stats { margin-top: 4px; }
 @media (max-width: 768px) {
     body.embedded .container { padding-top: 0; }

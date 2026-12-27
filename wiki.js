@@ -458,6 +458,7 @@
             { type: 'pdf',  label: 'Cvičení 7 – OZ 80 dB', src: MG_NAIO + 'pdf/C07-oz-80db.pdf' },
             { type: 'pdf',  label: 'Cvičení 8 – Bandgap, teorie a simulace', src: MG_NAIO + 'pdf/C08-bandgap.pdf' },
             { type: 'pdf',  label: 'Cvičení 9 – Layout OZ', src: MG_NAIO + 'pdf/C09-layout-oz.pdf' },
+            { type: 'note', label: 'Seznam literatury', src: MG_NAIO + 'literatura.md', dir: '⭐ Ke zkoušce' },
           ],
         },
         {
@@ -494,6 +495,7 @@
             { type: 'pdf',  label: 'Přednáška 10 – Napájení', src: MG_ZETA + 'pdf/P10-napajeni.pdf' },
             { type: 'pdf',  label: 'Přednáška 11 – Tepelná bilance', src: MG_ZETA + 'pdf/P11-tepelna-bilance.pdf' },
             { type: 'pdf',  label: 'Přednáška 13 – Budiče laserů a LED', src: MG_ZETA + 'pdf/P13-laser-led-budice.pdf' },
+            { type: 'note', label: 'Seznam literatury', src: MG_ZETA + 'literatura.md', dir: '⭐ Ke zkoušce' },
           ],
         },
         {
@@ -544,6 +546,7 @@
             { type: 'pdf',   label: 'Doplněk – QuantumWise ATK (EN)', src: MG_EPL + 'pdf/X-QuantumWise-ATK-en.pdf' },
             { type: 'pdf',   label: 'Doplněk – Silvaco TCAD', src: MG_EPL + 'pdf/X-Silvaco-TCAD.pdf' },
             { type: 'pdf',   label: 'Doplněk – Feromagnetické polovodiče DMS (EN)', src: MG_EPL + 'pdf/X-DMS-feromagneticke-polovodice-en.pdf' },
+            { type: 'note', label: 'Seznam literatury', src: MG_EPL + 'literatura.md', dir: '⭐ Ke zkoušce' },
           ],
         },
         {
@@ -870,11 +873,12 @@
    *  Obsidian pre-processing
    * ═══════════════════════════════════════════════════════ */
 
+  // [[odkaz]] je Obsidian; [[1, s. 5]](adresa) je citace a zůstává běžným odkazem
   function preprocessObsidian(text) {
-    text = text.replace(/\[\[[^\]]*?\|([^\]]+)\]\]/g, '$1');
-    text = text.replace(/\[\[[^\]]*?\.(pdf|png|jpg|gif|tex|svg)([^\]]*?)\]\]/gi, '');
-    text = text.replace(/\[\[([^\]#|]+)\]\]/g, '$1');
-    text = text.replace(/\[\[[^\]]*\]\]/g, '');
+    text = text.replace(/\[\[[^\]]*?\|([^\]]+)\]\](?!\()/g, '$1');
+    text = text.replace(/\[\[[^\]]*?\.(pdf|png|jpg|gif|tex|svg)([^\]]*?)\]\](?!\()/gi, '');
+    text = text.replace(/\[\[([^\]#|]+)\]\](?!\()/g, '$1');
+    text = text.replace(/\[\[[^\]]*\]\](?!\()/g, '');
     text = text.replace(/^(>+[ \t]*)\[!(\w+)\](.*)/gm, (_, pre, type, rest) => {
       const label = type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
       return `${pre}**${label}:**${rest}`;
@@ -1009,6 +1013,9 @@
       a.target = '_blank';
       a.rel = 'noopener';
     });
+
+    // číselné citace [1, s. 8] se nesmějí zlomit na dva řádky
+    wrapper.querySelectorAll('a').forEach(a => { if (/^\[\d+(, |\])/.test(a.textContent)) a.style.whiteSpace = 'nowrap'; });
 
     // Convert ```tikz blocks → placeholder <span>s with source stored in dataset
     wrapper.querySelectorAll('pre > code.language-tikz').forEach(code => {
