@@ -2,7 +2,7 @@
 
 > [!important] Jak na to
 >
-> **Cvičné otázky (AI)**, skutečná podoba testu není v podkladech. Dej si 40 minut bez poznámek, 1 bod za otázku. Pod 14 bodů projdi kapitoly s chybami. Řešení je dole.
+> **Cvičné otázky (AI)**, skutečná podoba testu není v podkladech. Dej si 40 minut bez poznámek, 1 bod za otázku. Pod 14 bodů projdi kapitoly s chybami. Řešení po otázkách je dole.
 
 ## Zadání
 
@@ -27,248 +27,301 @@
 19. 8 W, okolí 40 °C, čip 120 °C, $R_{jc}$ 1,5 a $R_{cs}$ 0,5 K/W. Jaký chladič?
 20. Co je APC a proč se používá u laseru?
 
-## Řešení
+## 1. Fáze vývoje
 
-### 1. Fáze vývoje
-
-**Zadání:** Seřaď: sériová výroba, vzorky, specifikace, pokusná série, prototyp, návrh finálního produktu, technická podpora.
+> **Znění:** Seřaď: sériová výroba, vzorky, specifikace, pokusná série, prototyp, návrh finálního produktu, technická podpora.
 
 > **⚡ Rychlá odpověď**
 >
-> Specifikace → prototyp → vzorky → návrh finálního produktu → pokusná série → sériová výroba → podpora.
+> Specifikace → prototyp → vzorky → návrh finálního produktu → pokusná série → sériová výroba → podpora [[1, s. 2]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P01-design-flow.pdf&page=2).
 
-### 2. Povinnosti výrobce
+**Zdroje k otázce**
 
-**Zadání:** Jaké povinnosti má výrobce, než výrobek označí CE a uvede na trh? (4 body stačí)
+- [1] ZÁHLAVA, V. *Design Flow*: [[1, s. 2]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P01-design-flow.pdf&page=2)
 
-> **⚡ Rychlá odpověď**
->
-> Posoudit shodu, mít technickou dokumentaci, vydat prohlášení o shodě, označit výrobek a výrobce, uchovat doklady 10 let.
+## 2. Povinnosti výrobce
 
-### 3. Normy EN 61000-4-x
-
-**Zadání:** Přiřaď normy EN 61000-4-2, -4-3, -4-4, -4-5 k jevům.
+> **Znění:** Jaké povinnosti má výrobce, než výrobek označí CE a uvede na trh? (4 body stačí)
 
 > **⚡ Rychlá odpověď**
 >
-> ESD, vyzařované VF pole, burst, surge.
+> Posoudit shodu, mít technickou dokumentaci, vydat prohlášení o shodě, označit výrobek a výrobce, uchovat doklady 10 let [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6).
 
-### 4. Položka BOM
+**Zdroje k otázce**
 
-**Zadání:** Co chybí v položce BOM „C5, 10 µF, 0805“?
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6)
 
-> **⚡ Rychlá odpověď**
->
-> Napětí, dielektrikum, tolerance (a typ nebo výrobce).
+## 3. Normy EN 61000-4-x
 
-### 5. Čtení Gerberu
-
-**Zadání:** V Gerberu formátu 3.4 je `X0025400Y0010000D03*`. Co se stane a kde?
+> **Znění:** Přiřaď normy EN 61000-4-2, -4-3, -4-4, -4-5 k jevům.
 
 > **⚡ Rychlá odpověď**
 >
-> Blikne aktuální clona (ploška) na souřadnici **2,54; 1,0** v nastavených jednotkách.
+> ESD, vyzařované VF pole, burst, surge [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18).
+
+**Zdroje k otázce**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18)
+
+## 4. Položka BOM
+
+> **Znění:** Co chybí v položce BOM „C5, 10 µF, 0805“?
+
+> **⚡ Rychlá odpověď**
+>
+> Napětí, dielektrikum, tolerance (a typ nebo výrobce) [[3, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=18).
+
+**Zdroje k otázce**
+
+- [3] ZÁHLAVA, V. *Dokumentace, mechanický návrh*: [[3, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=18)
+
+## 5. Čtení Gerberu
+
+> **Znění:** V Gerberu formátu 3.4 je `X0025400Y0010000D03*`. Co se stane a kde?
+
+> **⚡ Rychlá odpověď**
+>
+> Blikne aktuální clona (ploška) na souřadnici **2,54; 1,0** v nastavených jednotkách *[vlastní odvození podle* [[3, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=12)*]*.
 
 **📝 Vysvětlení**
 
-Formát 3.4 = 3 celá a 4 desetinná místa: `0025400` → 2,5400 a `0010000` → 1,0000. `D03` = blikni, `D02` by byl přesun a `D01` kreslení ([03](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F03-dokumentace.md)).
+Formát 3.4 = 3 celá a 4 desetinná místa *[vlastní odvození podle* [[3, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=12)*]*: `0025400` → 2,5400 a `0010000` → 1,0000. `D03` = blikni, `D02` by byl přesun a `D01` kreslení [[3, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=12) ([03](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F03-dokumentace.md)).
 
-### 6. Rychlé signály
+**Zdroje k otázce**
 
-**Zadání:** Které signály vestavěného systému patří mezi „rychlé“? Uveď čtyři.
+- [3] ZÁHLAVA, V. *Dokumentace, mechanický návrh*: [[3, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P03-dokumentace.pdf&page=12)
 
-> **⚡ Rychlá odpověď**
->
-> Například DDR3, HDMI, LVDS, USB, DSI/CSI.
+## 6. Rychlé signály
 
-### 7. Terminace RS485
-
-**Zadání:** RS485 má na lince 5 uzlů. Kolik terminací, jakých a kde?
+> **Znění:** Které signály vestavěného systému patří mezi „rychlé“? Uveď čtyři.
 
 > **⚡ Rychlá odpověď**
 >
-> **Dvě**, 120 Ω, na obou fyzických koncích.
+> Například DDR3, HDMI, LVDS, USB, DSI/CSI [[4, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P04-vestavene-systemy.pdf&page=10), [[5, s. 31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=31).
+
+**Zdroje k otázce**
+
+- [4] ZÁHLAVA, V. *Vestavěné systémy*: [[4, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P04-vestavene-systemy.pdf&page=10)
+- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=31)
+
+## 7. Terminace RS485
+
+> **Znění:** RS485 má na lince 5 uzlů. Kolik terminací, jakých a kde?
+
+> **⚡ Rychlá odpověď**
+>
+> **Dvě**, 120 Ω, na obou fyzických koncích [[5, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=20), [[5, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=24).
 
 **📝 Vysvětlení**
 
-Odrazy vznikají na koncích vedení, prostřední uzly jsou jen krátké odbočky. Terminace v každém uzlu by budič zbytečně zatížila.
+Odrazy vznikají na koncích vedení, prostřední uzly jsou jen krátké odbočky [[5, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=24). Terminace v každém uzlu by budič zbytečně zatížila *[vlastní úvaha]*.
 
-*Zdroj: [Přednáška 5, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=20)*
+**Zdroje k otázce**
 
-### 8. Pull-up I²C
+- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=20), [[5, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=24)
 
-**Zadání:** I²C: 3,3 V, 400 kb/s ($t_r$ 300 ns), 100 pF, $V_{OL}$ 0,4 V, 3 mA. Urči rozsah $R_p$.
+## 8. Pull-up I²C
+
+> **Znění:** I²C: 3,3 V, 400 kb/s ($t_r$ 300 ns), 100 pF, $V_{OL}$ 0,4 V, 3 mA. Urči rozsah $R_p$.
 
 > **⚡ Rychlá odpověď**
 >
-> $R_{p,min}$ = 2,9/0,003 = **967 Ω**, $R_{p,max}$ = 300n/(0,8473·100p) = **3,54 kΩ**; volba např. 2,2 kΩ.
+> $R_{p,min}$ = 2,9/0,003 = **967 Ω**, $R_{p,max}$ = 300n/(0,8473·100p) = **3,54 kΩ**; volba např. 2,2 kΩ *[vlastní výpočet podle* [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)*]*.
 
 **📝 Vysvětlení**
 
-Minimum plyne z proudu, který výstup dokáže stáhnout: $R_{p,min}=(V_{DD}-V_{OL})/I_{OL}$. Maximum plyne z doby náběhu: $R_{p,max}=t_r/(0{,}8473\,C_b)$. Menší odpor v rozsahu dá strmější hranu, ale větší spotřebu.
+Minimum plyne z proudu, který výstup dokáže stáhnout: $R_{p,min}=(V_{DD}-V_{OL})/I_{OL}$. Maximum plyne z doby náběhu: $R_{p,max}=t_r/(0{,}8473\,C_b)$ [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14). Menší odpor v rozsahu dá strmější hranu, ale větší spotřebu *[vlastní úvaha]*.
 
-*Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)*
+**Zdroje k otázce**
 
-### 9. Skladba 4 vrstev
+- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)
 
-**Zadání:** Nakresli skladbu 4 vrstev a řekni proč.
+## 9. Skladba 4 vrstev
+
+> **Znění:** Nakresli skladbu 4 vrstev a řekni proč.
 
 > **⚡ Rychlá odpověď**
 >
-> S–GND–PWR–S. Každý signál má vedle sebe plochu: malá smyčka, definovaná $Z_0$, malý přeslech.
+> S–GND–PWR–S. Každý signál má vedle sebe plochu: malá smyčka, definovaná $Z_0$, malý přeslech [[6, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9).
 
 **📝 Vysvětlení**
 
-Vnější signály jsou microstrip nad GND nebo PWR. Návratový proud teče plochou přímo pod spojem, proto je smyčka malá. Skladba je navíc symetrická, deska se neprohne ([06](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F06-high-speed.md)).
+Vnější signály jsou microstrip nad GND nebo PWR. Návratový proud teče plochou přímo pod spojem, proto je smyčka malá [[6, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9). Skladba je navíc symetrická, deska se neprohne [[6, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=14) ([06](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F06-high-speed.md)).
 
-*Zdroj: [Přednáška 6, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8); [Přednáška 6, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9)*
+**Zdroje k otázce**
 
-### 10. Kritická délka
+- [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=14)
 
-**Zadání:** Hrana 1 ns, microstrip 56 ps/cm. Od jaké délky přizpůsobovat?
+## 10. Kritická délka
+
+> **Znění:** Hrana 1 ns, microstrip 56 ps/cm. Od jaké délky přizpůsobovat?
 
 > **⚡ Rychlá odpověď**
 >
-> $L_{max}$ = 1000/(2·56) = **8,9 cm**.
+> $L_{max}$ = 1000/(2·56) = **8,9 cm** *[vlastní výpočet podle* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18), [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)*]*.
 
 **📝 Vysvětlení**
 
-$L_{max}=t_r/(2t_{pd})$. Dvojka je za cestu tam a zpět: u kratšího spoje se odraz vrátí ještě během hrany a není vidět.
+$L_{max}=t_r/(2t_{pd})$ [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18). Dvojka je za cestu tam a zpět: u kratšího spoje se odraz vrátí ještě během hrany a není vidět *[vlastní úvaha]*.
 
-*Zdroj: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*
+**Zdroje k otázce**
 
-### 11. Terminace bod–bod
+- [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18), [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)
 
-**Zadání:** Budič 20 Ω, vedení 50 Ω, bod–bod. Jaká terminace, hodnota a umístění?
+## 11. Terminace bod–bod
+
+> **Znění:** Budič 20 Ω, vedení 50 Ω, bod–bod. Jaká terminace, hodnota a umístění?
 
 > **⚡ Rychlá odpověď**
 >
-> Sériová, 50 − 20 = **30 Ω**, hned u vysílače.
+> Sériová, 50 − 20 = **30 Ω**, hned u vysílače *[vlastní výpočet podle* [[6, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17), [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*]*.
 
 **📝 Vysvětlení**
 
-Vztah $R_S=Z_0-R_i$. Budič s odporem má dohromady 50 Ω, takže vlna odražená na otevřeném konci se u vysílače pohltí. Pro bod–bod je sériová nejlepší, protože nemá trvalou spotřebu.
+Vztah $R_S=Z_0-R_i$ plyne z podmínky $Z_S=Z_0$ [[6, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17). Budič s odporem má dohromady 50 Ω, takže vlna odražená na otevřeném konci se u vysílače pohltí. Pro bod–bod je sériová nejlepší, protože nemá trvalou spotřebu *[vlastní úvaha]*.
 
-*Zapojení: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); hodnota je vlastní odvození z podmínky přizpůsobení [Přednáška 6, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17)*
+**Zdroje k otázce**
 
-### 12. Diferenční impedance
+- [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=17), [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)
 
-**Zadání:** $Z_{diff}$ USB 2.0, Ethernetu a LVDS?
+## 12. Diferenční impedance
 
-> **⚡ Rychlá odpověď**
->
-> 90 Ω, 100 Ω, 100 Ω.
-
-*Zdroj: [Přednáška 6, s. 41](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=41) (USB); [Přednáška 6, s. 55](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=55) (Ethernet); [Přednáška 6, s. 22](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=22) (LVDS)*
-
-### 13. LED matice
-
-**Zadání:** Proč modrá LED v matici slabě svítí, i když je zhasnutá?
+> **Znění:** $Z_{diff}$ USB 2.0, Ethernetu a LVDS?
 
 > **⚡ Rychlá odpověď**
 >
-> Svodové a závěrné proudy stačí, protože nové LED svítí už od ≈ 0,1 mA.
+> USB 90 Ω [[6, s. 41]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=41), Ethernet 100 Ω [[6, s. 51]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51), [[6, s. 55]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=55), LVDS 100 Ω [[6, s. 22]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=22), [[6, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=24).
+
+**Zdroje k otázce**
+
+- [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 22]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=22), [[6, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=24), [[6, s. 41]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=41), [[6, s. 51]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51), [[6, s. 55]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=55)
+
+## 13. LED matice
+
+> **Znění:** Proč modrá LED v matici slabě svítí, i když je zhasnutá?
+
+> **⚡ Rychlá odpověď**
+>
+> Svodové a závěrné proudy stačí, protože nové LED svítí už od ≈ 0,1 mA [[7, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7).
 
 **📝 Vysvětlení**
 
-V matici je LED připojená na společný řádek a sloupec, svodový proud tranzistorů a diod tedy teče i přes neaktivní větve. Staré LED potřebovaly ≥ 1 mA, proto to nevadilo ([07](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F07-hid.md)).
+V matici je LED připojená na společný řádek a sloupec, svodový proud tranzistorů a diod tedy teče i přes neaktivní větve [[7, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7). Staré LED potřebovaly ≥ 1 mA, proto to nevadilo [[7, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=6) ([07](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F07-hid.md)).
 
-*Zdroj: [Přednáška 7, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7)*
+**Zdroje k otázce**
 
-### 14. Omezovací diody
+- [7] ZÁHLAVA, V. *HID*: [[7, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=6), [[7, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7)
 
-**Zadání:** Proč se vstupní omezovací diody nepřipojují přímo na VCC?
+## 14. Omezovací diody
 
-> **⚡ Rychlá odpověď**
->
-> Proud poruchy by zvedl VCC celé desky; patří do pomocného uzlu $V_{CL}$ s kondenzátorem a Zenerovou diodou.
-
-**📝 Vysvětlení**
-
-Stabilizátor umí proud jen dodávat, ne odebírat. Vnucený proud tedy nabíjí VCC a může zničit ostatní obvody.
-
-*Zdroj: [Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)*
-
-### 15. Optron
-
-**Zadání:** Nakresli vhodné zapojení výstupu optronu.
+> **Znění:** Proč se vstupní omezovací diody nepřipojují přímo na VCC?
 
 > **⚡ Rychlá odpověď**
 >
-> Emitor na GND, z kolektoru $R_C$ na VCC, z kolektoru signál. Viz [09](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F09-vstupy-vystupy.md).
+> Proud poruchy by zvedl VCC celé desky; patří do pomocného uzlu $V_{CL}$ s kondenzátorem a Zenerovou diodou [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
 
 **📝 Vysvětlení**
 
-Vazební kapacitou mezi LED a tranzistorem prochází rušení. S emitorem na GND odteče do země, při výstupu z emitoru by šlo rovnou do procesoru.
+Stabilizátor umí proud jen dodávat, ne odebírat. Vnucený proud tedy nabíjí VCC a může zničit ostatní obvody *[vlastní úvaha]*.
 
-*Zdroj: [Přednáška 9, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)*
+**Zdroje k otázce**
 
-### 16. Buck
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)
 
-**Zadání:** Buck 24 V → 5 V, 1 A, 400 kHz, ΔI = 0,3 A. Urči D, L a špičku proudu.
+## 15. Optron
+
+> **Znění:** Nakresli vhodné zapojení výstupu optronu.
 
 > **⚡ Rychlá odpověď**
 >
-> $D$ = 5/24 = **0,208**; $L$ = 19·0,208/(400k·0,3) = **33 µH**; $I_{max}$ = **1,15 A**.
+> Emitor na GND, z kolektoru $R_C$ na VCC, z kolektoru signál [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8). Viz [09](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F09-vstupy-vystupy.md).
 
 **📝 Vysvětlení**
 
-$D=U_2/U_1$, $L=(U_1-U_2)D/(f\,\Delta I)$, $I_{max}=I_2+\Delta I/2$ = 1 + 0,15 A. Cívka musí mít saturační proud vyšší než tato špička.
+Vazební kapacitou mezi LED a tranzistorem prochází rušení. S emitorem na GND odteče do země, při výstupu z emitoru by šlo rovnou do procesoru [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8).
 
-*Mimo přednášky: Power seminář Würth 2015, s. 74 a 80 (PDF, není na wiki); zapojení [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)*
+**Zdroje k otázce**
 
-### 17. Kondenzátory X a Y
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)
 
-**Zadání:** Kondenzátor X a Y: zapojení a následek průrazu.
+## 16. Buck
+
+> **Znění:** Buck 24 V → 5 V, 1 A, 400 kHz, ΔI = 0,3 A. Urči D, L a špičku proudu.
 
 > **⚡ Rychlá odpověď**
 >
-> X mezi L–N, průraz = zkrat a pojistka. Y k PE, průraz = napětí na kostře, úraz.
+> $D$ = 5/24 = **0,208**; $L$ = 19·0,208/(400k·0,3) = **33 µH**; $I_{max}$ = **1,15 A** *[vlastní výpočet podle* [[16, s. 2]](https://www.ti.com/lit/pdf/slva477#page=2), [[16, s. 3]](https://www.ti.com/lit/pdf/slva477#page=3)*]*.
 
 **📝 Vysvětlení**
 
-X tlumí rozdílové rušení, Y souhlasné. Kapacita Y je malá (jednotky nF), protože omezuje unikající proud do PE.
+$D=U_2/U_1$, $L=(U_1-U_2)D/(f\,\Delta I)$, $I_{max}=I_2+\Delta I/2$ = 1 + 0,15 A [[16, s. 2]](https://www.ti.com/lit/pdf/slva477#page=2), [[16, s. 3]](https://www.ti.com/lit/pdf/slva477#page=3), [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 80]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), zapojení [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13). Cívka musí mít saturační proud vyšší než tato špička [[16, s. 3]](https://www.ti.com/lit/pdf/slva477#page=3).
 
-*Zdroj: [Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)*
+**Zdroje k otázce**
 
-### 18. Teplota čipu
+- [10] ZÁHLAVA, V. *„Power Management“*: [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)
+- [12] FÖLKEL, L. *Power Converter Seminar 2015*: [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 80]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
+- [16] HAUKE, B. *Basic Calculation of a Buck Converter's Power Stage*: [[16, s. 2]](https://www.ti.com/lit/pdf/slva477#page=2), [[16, s. 3]](https://www.ti.com/lit/pdf/slva477#page=3)
 
-**Zadání:** D2PAK s 60 K/W, 1,2 W, okolí 45 °C. Teplota čipu? Vyhoví pro 125 °C?
+## 17. Kondenzátory X a Y
+
+> **Znění:** Kondenzátor X a Y: zapojení a následek průrazu.
 
 > **⚡ Rychlá odpověď**
 >
-> 45 + 72 = **117 °C**, vyhoví těsně (rezerva 8 °C).
+> X mezi L–N, průraz = zkrat a pojistka. Y k PE, průraz = napětí na kostře, úraz [[10, s. 67]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67).
 
 **📝 Vysvětlení**
 
-$\vartheta_j=\vartheta_a+P\,R_{THja}$, oteplení je 1,2 · 60 = 72 K. $R_{THja}$ platí jen pro plochu mědi z datasheetu.
+X tlumí rozdílové rušení, Y souhlasné [[10, s. 67]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67). Kapacita Y je malá (jednotky nF), protože omezuje unikající proud do PE *[vlastní úvaha]*.
 
-*Zdroj: [Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36); pouzdra [Přednáška 11, s. 35](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35)*
+**Zdroje k otázce**
 
-### 19. Výběr chladiče
+- [10] ZÁHLAVA, V. *„Power Management“*: [[10, s. 67]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)
 
-**Zadání:** 8 W, okolí 40 °C, čip 120 °C, $R_{jc}$ 1,5 a $R_{cs}$ 0,5 K/W. Jaký chladič?
+## 18. Teplota čipu
+
+> **Znění:** D2PAK s 60 K/W, 1,2 W, okolí 45 °C. Teplota čipu? Vyhoví pro 125 °C?
 
 > **⚡ Rychlá odpověď**
 >
-> 80/8 − 1,5 − 0,5 = **8 K/W** nebo méně.
+> 45 + 72 = **117 °C**, vyhoví těsně (rezerva 8 °C) *[vlastní výpočet podle* [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)*]*.
 
 **📝 Vysvětlení**
 
-$R_{sa}\le(\vartheta_{j,max}-\vartheta_a)/P-R_{jc}-R_{cs}$. Dovolené oteplení 80 K při 8 W dá celkem 10 K/W, z toho 2 K/W spotřebuje pouzdro a rozhraní.
+$\vartheta_j=\vartheta_a+P\,R_{THja}$, oteplení je 1,2 · 60 = 72 K [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36). $R_{THja}$ platí jen pro plochu mědi z datasheetu [[11, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=49).
 
-*Zdroj: [Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)*
+**Zdroje k otázce**
 
-### 20. APC laseru
+- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36), [[11, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=49)
 
-**Zadání:** Co je APC a proč se používá u laseru?
+## 19. Výběr chladiče
+
+> **Znění:** 8 W, okolí 40 °C, čip 120 °C, $R_{jc}$ 1,5 a $R_{cs}$ 0,5 K/W. Jaký chladič?
 
 > **⚡ Rychlá odpověď**
 >
-> Regulace na stálý světelný výkon podle monitorovací fotodiody; prahový proud laseru závisí na teplotě.
+> 80/8 − 1,5 − 0,5 = **8 K/W** nebo méně *[vlastní výpočet podle* [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)*]*.
 
 **📝 Vysvětlení**
 
-S teplotou roste $I_{th}$, při stálém proudu by tedy výkon klesal a po ochlazení vzrostl nad mez. Při poruše fotodiody by regulace přidávala proud, proto je nutný jeho limit.
+$R_{sa}\le(\vartheta_{j,max}-\vartheta_a)/P-R_{jc}-R_{cs}$ [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42). Dovolené oteplení 80 K při 8 W dá celkem 10 K/W, z toho 2 K/W spotřebuje pouzdro a rozhraní *[vlastní výpočet]*.
 
-*Zdroj: [Přednáška 13, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16); charakteristika [Přednáška 13, s. 9](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9)*
+**Zdroje k otázce**
+
+- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)
+
+## 20. APC laseru
+
+> **Znění:** Co je APC a proč se používá u laseru?
+
+> **⚡ Rychlá odpověď**
+>
+> Regulace na stálý světelný výkon podle monitorovací fotodiody; prahový proud laseru závisí na teplotě [[13, s. 3]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=3), [[13, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=5), [[13, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16).
+
+**📝 Vysvětlení**
+
+S teplotou roste $I_{th}$, při stálém proudu by tedy výkon klesal a po ochlazení vzrostl nad mez [[13, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9). Při poruše fotodiody by regulace přidávala proud, proto je nutný jeho limit *[vlastní úvaha]*.
+
+**Zdroje k otázce**
+
+- [13] ZÁHLAVA, V. *Řídicí obvody pro LASER a LED*: [[13, s. 3]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=3), [[13, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=5), [[13, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=9), [[13, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16)

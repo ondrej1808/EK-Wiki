@@ -6,41 +6,48 @@
 
 > **⚡ Rychlá odpověď**
 >
-> - **Povinnosti výrobce:** technická dokumentace, **prohlášení o shodě**, označení **CE**, identifikace výrobku a výrobce, prokázat shodu dozoru (ČOI), uchovat doklady **10 let**, sjednat nápravu nebo stažení.
-> - **CE** = výrobek splňuje předpisy, které se na něj vztahují. Odpovídá výrobce, ne zkušebna; není to značka kvality.
-> - **Prohlášení o shodě:** výrobce, výrobek, popis a určení, způsob posouzení, předpisy a normy, zkušební protokol, potvrzení bezpečnosti, datum a místo.
-> - **EMC = EMI** (kolik ruším) **+ EMS** (kolik vydržím). Mez odolnosti je vyšší než mez rušení.
-> - **EN 61000-4-x:** 2 ESD, 3 vyzařované VF pole, 4 burst, 5 surge, 6 VF po vedení, 8 magnetické pole sítě, 11 poklesy a výpadky.
-> - **Burst** 5/50 ns opakovaně, malá energie; **surge** 1,2/50 µs, velká energie.
-> - **Kritéria (mimo podklady):** A bez zhoršení, B zhoršení se samo obnoví, C nutný zásah obsluhy nebo restart.
-> - **RoHS:** Pb, Hg, Cd, Cr(VI), PBB, PBDE. **ISO 9001** kvalita, **ISO 14001** životní prostředí (certifikuje se firma, ne výrobek).
+> - **Povinnosti výrobce:** technická dokumentace, **prohlášení o shodě**, označení **CE**, identifikace výrobku a výrobce, prokázat shodu dozoru (ČOI), uchovat doklady **10 let**, sjednat nápravu nebo stažení [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6), [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9).
+> - **CE** = výrobek splňuje předpisy, které se na něj vztahují [[2, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=10). Odpovídá výrobce, ne zkušebna [[2, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=15), [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16); není to značka kvality *[vlastní úvaha]*.
+> - **Prohlášení o shodě:** výrobce, výrobek, popis a určení, způsob posouzení, předpisy a normy, zkušební protokol, potvrzení bezpečnosti, datum a místo [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16).
+> - **EMC = EMI** (kolik ruším) **+ EMS** (kolik vydržím) [[2, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=14). Mez odolnosti je vyšší než mez rušení *[vlastní úvaha]*.
+> - **EN 61000-4-x:** 2 ESD, 3 vyzařované VF pole, 4 burst, 5 surge [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18), 6 VF po vedení, 8 magnetické pole sítě, 11 poklesy a výpadky [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 30]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=30), [[2, s. 32]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=32).
+> - **Burst** 5/50 ns opakovaně, malá energie; **surge** 1,2/50 µs, velká energie [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=29), [[2, s. 31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=31).
+> - **Kritéria:** A bez zhoršení, B zhoršení se samo obnoví, C nutný zásah obsluhy nebo restart [[19, s. 10]](https://www.ti.com/lit/pdf/snla466#page=10).
+> - **RoHS:** Pb, Hg, Cd, Cr(VI), PBB, PBDE [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33). **ISO 9001** kvalita, **ISO 14001** životní prostředí (certifikuje se firma, ne výrobek) [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34).
 
-Zdroj: [02_ZET_certifikace.pdf, slidy 3–40](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=3). Meze rušení: `Power_Seminar_2015EN.pdf`, čísla natištěná na slidech 5, 11 a 12.
+**Zdroje ke kapitole**
 
-## Pojmy a povinnosti (02/4–10)
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6), [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9), [[2, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=10), [[2, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=14), [[2, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=15), [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16), [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=29), [[2, s. 30]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=30), [[2, s. 31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=31), [[2, s. 32]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=32), [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33), [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34)
+- [19] LIN, H. *Optimizing EMC Performance*: [[19, s. 10]](https://www.ti.com/lit/pdf/snla466#page=10)
 
-- **Uvedení na trh** = první dodání výrobku v rámci obchodní činnosti.
-- **CE** říká, že výrobek splňuje požadavky předpisů, které se na něj vztahují. Není to značka kvality.
+## Pojmy a povinnosti
 
-| Výrobce musí (02/6) | Poznámka |
+- **Uvedení na trh** = první dodání výrobku v rámci obchodní činnosti [[2, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=4).
+- **CE** říká, že výrobek splňuje požadavky předpisů, které se na něj vztahují [[2, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=10). Není to značka kvality *[vlastní úvaha]*.
+
+| Výrobce musí [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6) | Poznámka |
 |---|---|
 | mít technickou dokumentaci | schémata, výkresy, rizika, protokoly |
 | vydat **prohlášení o shodě** | podepisuje výrobce, ne zkušebna |
 | umístit **označení CE** (a energetický štítek, je-li potřeba) | |
 | identifikovat výrobek a výrobce | typ, adresa |
-| prokázat shodu na žádost dozoru | dozor: ČOI |
+| prokázat shodu na žádost dozoru | dozor: ČOI [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9) |
 | uchovat doklady **10 let** | |
 | sjednat nápravu nebo stažení | když výrobek není ve shodě |
 
-**Prohlášení o shodě obsahuje (02/16):** výrobce · výrobek · popis a určení · způsob posouzení · použité předpisy a normy · zkušební protokol · potvrzení bezpečnosti · datum a místo.
+**Prohlášení o shodě obsahuje [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16):** výrobce · výrobek · popis a určení · způsob posouzení · použité předpisy a normy · zkušební protokol · potvrzení bezpečnosti · datum a místo.
 
-**Pokuty (02/9):** do 20 mil. Kč za neoprávněné CE, do 1 mil. Kč za neoprávněné šíření norem.
+**Pokuty [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9):** do 20 mil. Kč za neoprávněné CE, do 1 mil. Kč za neoprávněné šíření norem.
 
-> [!warning] Mimo podklady: slidy jsou právně zastaralé
+> [!warning] Slidy jsou právně zastaralé
 >
-> Slidy citují zákon 22/1997 Sb., NV 17/2003 (LVD) a NV 616/2006 (EMC). Dnes platí pro posuzování shody hlavně zákon **90/2016 Sb.**, pro bezpečnost NV **118/2016** (LVD 2014/35/EU) a pro EMC NV **117/2016** (EMC 2014/30/EU). Slide 6 počítá 10 let od uvedení na trh, slide 9 od ukončení výroby. V testu napiš „10 let“ a předpis cituj podle přednášky, s poznámkou o nástupci.
+> Slidy citují zákon 22/1997 Sb., NV 17/2003 (LVD) a NV 616/2006 (EMC) [[2, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=4), [[2, s. 11]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=11), [[2, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=15). Dnes platí pro posuzování shody hlavně zákon **90/2016 Sb.**, pro bezpečnost NV **118/2016** (LVD 2014/35/EU) a pro EMC NV **117/2016** (EMC 2014/30/EU) *[mimo podklady předmětu]*. Jeden slide počítá 10 let od uvedení na trh [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6), druhý od ukončení výroby [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9). V testu napiš „10 let“ a předpis cituj podle přednášky, s poznámkou o nástupci.
 
-## EMC (02/12–18)
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=4), [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6), [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9), [[2, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=10), [[2, s. 11]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=11), [[2, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=15), [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16)
+
+## EMC
 
 | Pojem | Význam |
 |---|---|
@@ -48,7 +55,9 @@ Zdroj: [02_ZET_certifikace.pdf, slidy 3–40](pdfviewer.html?file=magistr/B2M34Z
 | **EMI** (vyzařování, emise) | kolik ruší: po vedení i do prostoru |
 | **EMS** (odolnost, imunita) | co vydrží zvenku |
 | mez rušení | nejvyšší dovolené vyzařování |
-| mez odolnosti | úroveň, kterou musí vydržet; je vyšší než mez rušení (rezerva) |
+| mez odolnosti | úroveň, kterou musí vydržet; je vyšší než mez rušení (rezerva) *[vlastní úvaha]* |
+
+*Tabulka podle* [[2, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=14)
 
 | Norma | Co řeší |
 |---|---|
@@ -56,15 +65,22 @@ Zdroj: [02_ZET_certifikace.pdf, slidy 3–40](pdfviewer.html?file=magistr/B2M34Z
 | EN 50082-1 / -2 | odolnost: obytné a lehký průmysl / průmysl |
 | EN 55022 | emise zařízení informační techniky |
 | EN 55011 | emise průmyslových, vědeckých a lékařských zařízení |
-| EN 55015 | emise svítidel |
+| EN 55015 | emise svítidel [[12, s. 4]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24) |
 
-> [!warning] Mimo podklady: nástupci norem
+*Tabulka podle* [[2, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=17), [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18)
+
+> [!warning] Nástupci norem
 >
-> EN 50081/50082 nahradila řada **EN 61000-6-1 až -6-4** (1, 2 = odolnost; 3, 4 = emise; lichá = obytné, sudá = průmysl), EN 55022 nahradila **EN 55032**. Řadu 61000-6 uvádí i Power seminář (slide 5).
+> EN 50081/50082 nahradila řada **EN 61000-6-1 až -6-4** (1, 2 = odolnost; 3, 4 = emise; lichá = obytné, sudá = průmysl), EN 55022 nahradila **EN 55032** *[mimo podklady předmětu]*. Řadu 61000-6 uvádí i Power seminář [[12, s. 4]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md).
 
-## Zkoušky odolnosti: reálný protokol (02/21–32)
+**Zdroje ke kapitole**
 
-Zařízení: kontrolér LED osvětlovače 24 V.
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=14), [[2, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=17), [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24)
+- [12] FÖLKEL, L. *Power Converter Seminar 2015*: [[12, s. 4]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
+
+## Zkoušky odolnosti: reálný protokol
+
+Zařízení: kontrolér LED osvětlovače 24 V [[2, s. 23]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=23), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24).
 
 | Norma | Jev | Úroveň v protokolu | Kritérium |
 |---|---|---|---|
@@ -76,13 +92,20 @@ Zařízení: kontrolér LED osvětlovače 24 V.
 | -4-**8** | magnetické pole sítě | 3 A/m, 50/60 Hz | A (posouzeno bez zkoušení) |
 | -4-**11** | poklesy a výpadky sítě | pokles o 30 % na 200 ms, o 100 % na 10 ms | A |
 
-Pomůcka (AI): **2 prst (ESD), 3 rádio, 4 stykač (burst), 5 blesk (surge), 6 rádio po drátě, 8 trafo, 11 výpadek**.
+*Tabulka podle* [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 27–32]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=27)
 
-> [!warning] Mimo podklady: kritéria
+Pomůcka (AI): **2 prst (ESD), 3 rádio, 4 stykač (burst), 5 blesk (surge), 6 rádio po drátě, 8 trafo, 11 výpadek** *[vlastní úvaha]*.
+
+> [!warning] Kritéria
 >
-> **A** = funguje bez zhoršení. **B** = dočasné zhoršení, samo se obnoví. **C** = výpadek, který odstraní obsluha nebo restart.
+> **A** = funguje bez zhoršení. **B** = dočasné zhoršení, samo se obnoví. **C** = výpadek, který odstraní obsluha nebo restart [[19, s. 10]](https://www.ti.com/lit/pdf/snla466#page=10).
 
-## Meze emisí (seminář, slidy 11–12)
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 23]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=23), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 27–32]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=27)
+- [19] LIN, H. *Optimizing EMC Performance*: [[19, s. 10]](https://www.ti.com/lit/pdf/snla466#page=10)
+
+## Meze emisí
 
 | Vedené rušení | Quasi-peak | Average |
 |---|---|---|
@@ -90,39 +113,66 @@ Pomůcka (AI): **2 prst (ESD), 3 rádio, 4 stykač (burst), 5 blesk (surge), 6 r
 | 0,5–5 MHz | 56 dBµV | 46 dBµV |
 | 5–30 MHz | 60 dBµV | 50 dBµV |
 
+*Tabulka podle* [[12, s. 9]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
+
 | Vyzařované rušení | 30–230 MHz | 230 MHz–1 GHz |
 |---|---|---|
 | obytné (EN 61000-6-3) | 30 dBµV/m | 37 dBµV/m |
 | průmysl (EN 61000-6-4) | 40 dBµV/m | 47 dBµV/m |
 
-Vedené se měří do 30 MHz přes umělou síť (LISN), vyzařované od 30 MHz anténou.
+*Tabulka podle* [[12, s. 10]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
 
-## Postup u zkušebny (02/19–20)
+Vedené se měří do 30 MHz přes umělou síť (LISN), vyzařované od 30 MHz anténou *[mimo podklady předmětu]*.
 
-objednávka → podklady (technický popis, schémata, výkresy, typový štítek, seznam součástek, certifikáty kritických komponent, návody) → vzorky → smlouva → zkoušky → protokol → **certifikát**
+**Zdroje ke kapitole**
 
-## RoHS a ISO (02/33–40)
+- [12] FÖLKEL, L. *Power Converter Seminar 2015*: [[12, s. 9]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 10]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
 
-- **RoHS** omezuje nebezpečné látky: Pb, Hg, Cd, Cr(VI), PBB, PBDE.
-- **ISO 9001** = systém řízení **kvality**. **ISO 14001** = systém řízení dopadu na **životní prostředí**. Certifikuje se firma a její procesy, ne výrobek.
+## Postup u zkušebny
 
-> [!warning] Oprava slidu 33 (mimo podklady)
+objednávka → podklady (technický popis, schémata, výkresy, typový štítek, seznam součástek, certifikáty kritických komponent, návody) → vzorky → smlouva → zkoušky → protokol → **certifikát** [[2, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=19), [[2, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=20)
+
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=19), [[2, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=20)
+
+## RoHS a ISO
+
+- **RoHS** omezuje nebezpečné látky: Pb, Hg, Cd, Cr(VI), PBB, PBDE [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33).
+- **ISO 9001** = systém řízení **kvality**. **ISO 14001** = systém řízení dopadu na **životní prostředí**. Certifikuje se firma a její procesy, ne výrobek [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34), [[2, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=37).
+
+> [!warning] Oprava slidu 33
 >
-> Slide uvádí 0,1 % pro všechny látky. Pro **kadmium platí 0,01 %** hmotnosti v homogenním materiálu, ostatní mají 0,1 %. Směrnice 2015/863 přidala čtyři ftaláty (DEHP, BBP, DBP, DIBP), dnes je tedy látek deset.
+> Slide uvádí 0,1 % pro všechny látky [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33). Pro **kadmium platí 0,01 %** hmotnosti v homogenním materiálu, ostatní mají 0,1 % [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II). Směrnice 2015/863 přidala čtyři ftaláty (DEHP, BBP, DBP, DIBP), dnes je tedy látek deset [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II).
+
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33), [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34), [[2, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=37)
+- [20] EVROPSKÝ PARLAMENT a RADA EU. *Směrnice 2011/65/EU*: [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II)
 
 ## Typické chyby
 
-- „CE uděluje zkušebna.“ Ne, označení a prohlášení jsou na odpovědnost výrobce.
-- Záměna **burst** (série rychlých pulsů v ns, malá energie) a **surge** (jeden pomalý puls v µs, velká energie).
-- Záměna ISO 9001 (firma) a CE (výrobek).
+- „CE uděluje zkušebna.“ Ne, označení a prohlášení jsou na odpovědnost výrobce [[2, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=15), [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16).
+- Záměna **burst** (série rychlých pulsů v ns, malá energie) a **surge** (jeden pomalý puls v µs, velká energie) [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24).
+- Záměna ISO 9001 (firma) a CE (výrobek) [[2, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=10), [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34).
+
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=10), [[2, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=15), [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34)
 
 ## Cvičné otázky (AI)
 
-1. **Co udělá výrobce, než výrobek uvede na trh?** Posoudí shodu, připraví technickou dokumentaci, vydá prohlášení o shodě, označí CE, uchová doklady 10 let.
-2. **Rozdíl EMI a EMS?** EMI = kolik ruším, EMS = kolik vydržím.
-3. **Co zkouší EN 61000-4-2, -4 a -5?** ESD, burst, surge.
-4. **Proč má ESD v protokolu kritérium B?** Výboj je krátký, dočasná porucha se samovolnou obnovou je přípustná.
-5. **Co je v prohlášení o shodě?** Viz osm položek výše.
-6. **Jaký je rozdíl burst × surge?** 5/50 ns opakovaně × 1,2/50 µs jednorázově s velkou energií.
-7. **Které látky omezuje RoHS?** Pb, Hg, Cd, Cr(VI), PBB, PBDE (a nově 4 ftaláty).
-8. **ISO 9001 × 14001?** Kvalita × životní prostředí.
+1. **Co udělá výrobce, než výrobek uvede na trh?** Posoudí shodu, připraví technickou dokumentaci, vydá prohlášení o shodě, označí CE, uchová doklady 10 let [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6).
+2. **Rozdíl EMI a EMS?** EMI = kolik ruším, EMS = kolik vydržím [[2, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=14).
+3. **Co zkouší EN 61000-4-2, -4 a -5?** ESD, burst, surge [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18).
+4. **Proč má ESD v protokolu kritérium B?** Výboj je krátký, dočasná porucha se samovolnou obnovou je přípustná [[2, s. 27]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=27), [[19, s. 10]](https://www.ti.com/lit/pdf/snla466#page=10).
+5. **Co je v prohlášení o shodě?** Viz osm položek výše [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16).
+6. **Jaký je rozdíl burst × surge?** 5/50 ns opakovaně × 1,2/50 µs jednorázově s velkou energií [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24).
+7. **Které látky omezuje RoHS?** Pb, Hg, Cd, Cr(VI), PBB, PBDE (a nově 4 ftaláty) [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33), [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II).
+8. **ISO 9001 × 14001?** Kvalita × životní prostředí [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34).
+
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6), [[2, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=14), [[2, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=16), [[2, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=18), [[2, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=24), [[2, s. 27]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=27), [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33), [[2, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=34)
+- [19] LIN, H. *Optimizing EMC Performance*: [[19, s. 10]](https://www.ti.com/lit/pdf/snla466#page=10)
+- [20] EVROPSKÝ PARLAMENT a RADA EU. *Směrnice 2011/65/EU*: [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II)

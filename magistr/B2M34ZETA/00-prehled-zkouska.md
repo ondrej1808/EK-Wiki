@@ -50,23 +50,42 @@ Priorita je odhad podle rozsahu slidů a početních příkladů v nich, **ne in
 
 $$\vartheta_j=\vartheta_a+P\sum R_{TH}\qquad U_{buck}=DU_1\qquad U_{boost}=\frac{U_1}{1-D}\qquad L_{max}=\frac{t_r}{2t_{pd}}$$
 
-*Zdroj: [Přednáška 11, s. 37](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37) (teplo); [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) (délka); měniče Power seminář Würth 2015, s. 74 a 76 (PDF, není na wiki)*
+*Vztah podle* [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37) *(teplo),* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) *(délka),* [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 76]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md) *(měniče)*
 
 $$R_S=Z_0-R_i\qquad R_{p,max}=\frac{t_r}{0{,}8473C_b}\qquad R_{LED}=\frac{U-U_F}{I}\qquad P_{LDO}=(U_1-U_2)I$$
 
-*Zdroj: [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14) (pull-up). Vlastní odvození ze zapojení: [Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) ($R_S$); [Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5) (LED); [Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49) (LDO)*
+*Vztah podle* [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14) *(pull-up)*; *[vlastní odvození podle* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*]* *($R_S$)*; *[vlastní odvození podle* [[7, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5)*]* *(LED)*; *[vlastní odvození podle* [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)*]* *(LDO)*
+
+**Zdroje ke kapitole**
+
+- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)
+- [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)
+- [7] ZÁHLAVA, V. *HID*: [[7, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5)
+- [10] ZÁHLAVA, V. *„Power Management“*: [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)
+- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)
+- [12] FÖLKEL, L. *Power Converter Seminar 2015*: [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 76]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
 
 ## Chyby nalezené ve slidech
 
 | Kde | Slide | Správně |
 |---|---|---|
-| 02/33 | kadmium 0,1 % | **0,01 %** |
-| 02/6 × 02/9 | 10 let od uvedení na trh × od ukončení výroby | slidy si odporují; citované předpisy mají nástupce, viz [02](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F02-certifikace-emc-ce.md) |
-| 05/5 | prohozené popisky TTL a RS232 u MAX3232 | DOUT, RIN = RS232 |
-| 06/20 | koeficient 0,457 | 0,475 (jako 06/29) |
-| 10/52 a dál | Power **On** Ethernet | Power **over** Ethernet |
-| 11/42 | (125 − 5)/10 | (125 − 50)/10 = 7,5 |
-| Power seminář, PDF str. 53 | text 0,1 mA | výpočet odpovídá 0,1 A |
+| [2] kadmium | 0,1 % [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33) | **0,01 %** [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II) |
+| [2] uchování dokladů | 10 let od uvedení na trh [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6) × od ukončení výroby [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9) | slidy si odporují; citované předpisy mají nástupce, viz [02](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2F02-certifikace-emc-ce.md) |
+| [5] MAX3232 | prohozené popisky TTL a RS232 [[5, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=5) | DOUT, RIN = RS232 *[mimo podklady předmětu]* |
+| [6] microstrip | koeficient 0,457 [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20) | 0,475 [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29) |
+| [10] PoE | Power **On** Ethernet [[10, s. 52]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=52) | Power **over** Ethernet *[mimo podklady předmětu]* |
+| [11] výběr chladiče | (125 − 5)/10 [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42) | (125 − 50)/10 = 7,5 *[vlastní výpočet]* |
+| [12] Power seminář | text 0,1 mA [[12, s. 53]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md) | výpočet odpovídá 0,1 A *[vlastní výpočet]* |
+
+**Zdroje ke kapitole**
+
+- [2] ZÁHLAVA, V. *Diagnostika, certifikace*: [[2, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=6), [[2, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=9), [[2, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P02-certifikace.pdf&page=33)
+- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=5)
+- [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20), [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)
+- [10] ZÁHLAVA, V. *„Power Management“*: [[10, s. 52]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=52)
+- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)
+- [12] FÖLKEL, L. *Power Converter Seminar 2015*: [[12, s. 53]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
+- [20] EVROPSKÝ PARLAMENT a RADA EU. *Směrnice 2011/65/EU*: [[20, kap. II]](https://www.legislation.gov.uk/eudr/2011/65/annex/II)
 
 ## Soubory, které nejsou zpracované
 

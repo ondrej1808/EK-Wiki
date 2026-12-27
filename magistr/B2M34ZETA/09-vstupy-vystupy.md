@@ -6,23 +6,25 @@
 
 > **⚡ Rychlá odpověď**
 >
-> - **Digitální vstup od svorky:** ferit → TVS/ESD dioda na GND → sériový $R_2$ → $C_1$ (dolní propust) → diody na GND a do uzlu $V_{CL}$; $R_1$ definuje klid.
-> - **Proč $V_{CL}$ a ne VCC:** proud poruchy by zvedl napájení celé desky; $V_{CL}$ ho pohltí kondenzátorem a Zenerovou diodou.
-> - **Optron:** emitor na **GND**, signál z **kolektoru** s $R_C$ na napájení. Rušení přes vazební kapacitu odteče do GND.
-> - **Low-side** = otevřený kolektor/drain = **sink**, zátěž mezi +PWR a výstupem.
-> - **High-side** = otevřený emitor/source = **source**, zátěž mezi výstupem a GND.
-> - **Push-pull** = oba směry proudu.
-> - **Ochrany výstupu:** proudová, přepěťová (u indukční zátěže nulová dioda nebo TVS), ESD, teplotní (doplněk AI).
+> - **Digitální vstup od svorky:** ferit → TVS/ESD dioda na GND → sériový $R_2$ → $C_1$ (dolní propust) → diody na GND a do uzlu $V_{CL}$; $R_1$ definuje klid [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
+> - **Proč $V_{CL}$ a ne VCC:** proud poruchy by zvedl napájení celé desky; $V_{CL}$ ho pohltí kondenzátorem a Zenerovou diodou [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
+> - **Optron:** emitor na **GND**, signál z **kolektoru** s $R_C$ na napájení. Rušení přes vazební kapacitu odteče do GND [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8).
+> - **Low-side** = otevřený kolektor/drain = **sink**, zátěž mezi +PWR a výstupem [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12).
+> - **High-side** = otevřený emitor/source = **source**, zátěž mezi výstupem a GND [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12).
+> - **Push-pull** = oba směry proudu [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12).
+> - **Ochrany výstupu:** proudová, přepěťová (u indukční zátěže nulová dioda nebo TVS), ESD [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12), teplotní *[vlastní úvaha]*.
 
-Zdroj: [09_ZET_IO.pdf, slidy 3–14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=3).
+**Zdroje ke kapitole**
 
-## Digitální vstup (09/4–5)
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5), [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8), [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)
 
-Pin procesoru **nikdy** nepřipojuj přímo na svorku.
+## Digitální vstup
+
+Pin procesoru **nikdy** nepřipojuj přímo na svorku [[9, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=4).
 
 ![Chráněný vstup s clamp uzlem](magistr/B2M34ZETA/img/vstup_ochrana.png)
 
-*Překresleno podle: [Přednáška 9, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)*
+*Obrázek překreslen podle* [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)
 
 | Součástka | K čemu je |
 |---|---|
@@ -34,47 +36,65 @@ Pin procesoru **nikdy** nepřipojuj přímo na svorku.
 | $D_1$ | upne napětí na GND a $V_{CL}$ |
 | $V_{CL}$: $C_L$ + Zenerova dioda + $R_{CL}$ 1k | pohltí rušivý proud |
 
+*Tabulka podle* [[9, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=4), [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)
+
 > [!important] Proč ne diody přímo na VCC
 >
-> Velký vstupní proud by **zvedl VCC** celé desky (stabilizátor proud odebírat neumí) a zničil ostatní obvody. Pomocný uzel $V_{CL}$ proud pohltí sám.
+> Velký vstupní proud by **zvedl VCC** celé desky [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5) (stabilizátor proud odebírat neumí) a zničil ostatní obvody. Pomocný uzel $V_{CL}$ proud pohltí sám [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
 
-- Pozor na **svod transilu** ve spojení s velkým pull-up odporem: posune úroveň.
-- Nespoléhej na interní pull-up/down procesoru (velký rozptyl, po resetu vypnutý).
+- Pozor na **svod transilu** ve spojení s velkým pull-up odporem: posune úroveň [[9, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=4).
+- Nespoléhej na interní pull-up/down procesoru [[9, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=4) (velký rozptyl, po resetu vypnutý) *[mimo podklady předmětu]*.
 
-## Univerzální vstup TTL až 24 V, DC–1 MHz (09/6)
+**Zdroje ke kapitole**
 
-Dělicí odpor 10 kΩ, omezení **sériovou kombinací 1N4148** a komparátor s hysterezí.
-- Proč ne Zenerka: má ≈ **500 pF** a zabila by 1 MHz. Čtyři 1N4148 v sérii mají jen ≈ 1 pF.
-- Práh dělič 15k/10k z 3,3 V = **1,32 V**, hystereze vazbou 100k/1M.
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 4]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=4), [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)
 
-## Analogový vstup a výstup (09/7)
+## Univerzální vstup TTL až 24 V, DC–1 MHz
 
-Vstup: 1 nF → ferit → R → BAT54S na napájení → RC → sledovač. Výstup: OZ přes ≈ 100 Ω (stabilita s kapacitou kabelu, omezení proudu) + ochrana.
+Dělicí odpor 10 kΩ, omezení **sériovou kombinací 1N4148** a komparátor s hysterezí [[9, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=6).
+- Proč ne Zenerka: má ≈ **500 pF** a zabila by 1 MHz. Čtyři 1N4148 v sérii mají jen ≈ 1 pF [[9, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=6).
+- Práh dělič 15k/10k z 3,3 V = **1,32 V**, hystereze vazbou 100k/1M *[vlastní výpočet podle* [[9, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=6)*]*.
 
-## Optron (09/8–9)
+**Zdroje ke kapitole**
+
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=6)
+
+## Analogový vstup a výstup
+
+Vstup: 1 nF → ferit → R → BAT54S na napájení → RC → sledovač. Výstup: OZ přes ≈ 100 Ω (stabilita s kapacitou kabelu, omezení proudu) + ochrana [[9, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=7).
+
+**Zdroje ke kapitole**
+
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=7)
+
+## Optron
 
 ![Vhodné a nevhodné zapojení optronu](magistr/B2M34ZETA/img/optron.png)
 
-*Překresleno podle: [Přednáška 9, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)*
+*Obrázek překreslen podle* [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8)
 
-- **Vhodně:** emitor na GND, výstup z **kolektoru** s $R_C$. Rušení přes vazební kapacitu odteče do GND.
-- **Nevhodně:** výstup z emitoru, rušení jde rovnou do procesoru.
-- Sériové diody na vstupu zvýší prahové napětí (odolnost proti zbytkovému napětí).
-- **$C_Y$ (4,7 nF Y1)** přes bariéru do PE a zemní prstenec odvedou rušení mimo elektroniku.
+- **Vhodně:** emitor na GND, výstup z **kolektoru** s $R_C$. Rušení přes vazební kapacitu odteče do GND [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8).
+- **Nevhodně:** výstup z emitoru, rušení jde rovnou do procesoru [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8).
+- Sériové diody na vstupu zvýší prahové napětí [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8) (odolnost proti zbytkovému napětí).
+- **$C_Y$ (4,7 nF Y1)** přes bariéru do PE a zemní prstenec odvedou rušení mimo elektroniku [[9, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=9).
 
 | Oddělení | Rychlost | Poznámka |
 |---|---|---|
 | Optron | desítky kHz až MHz | levný, stárne, potřebuje proud LED |
-| Digitální izolátor (**ADuM**, magnetický) | desítky Mb/s | málo spotřeby, potřebuje napájení obou stran |
-| ADuM5000 | – | přenese i **napájení** přes bariéru |
+| Digitální izolátor (**ADuM**, magnetický) [[9, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=10) | desítky Mb/s | málo spotřeby, potřebuje napájení obou stran |
+| ADuM5000 | – | přenese i **napájení** přes bariéru [[9, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=10) |
 
-(Rychlosti a stárnutí: mimo podklady, řádové hodnoty.)
+*Rychlosti a stárnutí jsou řádové hodnoty:* *[mimo podklady předmětu]*
 
-## Výstupy (09/12–14)
+**Zdroje ke kapitole**
+
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8), [[9, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=9), [[9, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=10)
+
+## Výstupy
 
 ![Low-side, high-side a push-pull](magistr/B2M34ZETA/img/vystupy.png)
 
-*Překresleno podle: [Přednáška 9, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)*
+*Obrázek překreslen podle* [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)
 
 | | Low-side (LSS) | High-side (HSS) | Push-pull |
 |---|---|---|---|
@@ -84,20 +104,32 @@ Vstup: 1 nF → ferit → R → BAT54S na napájení → RC → sledovač. Výst
 | Porucha: zkrat vodiče na kostru | zátěž trvale zapnutá | zátěž vypnutá, spínač ve zkratu | ochrana proudu |
 | Typické užití | relé, LED | automobil, průmysl 24 V | rychlé signály, univerzální PLC výstup |
 
-Ochrany výstupu: **proudová, přepěťová (indukční zátěž: nulová dioda nebo TVS), ESD, teplotní**. Příklady: iC-DXC3 (volitelný režim), BTS550 (HSS do 34 V, 3,6 mΩ, měření proudu). Řádek o zkratu na kostru a teplotní ochrana jsou doplněk AI.
+Ochrany výstupu: **proudová, přepěťová (indukční zátěž: nulová dioda nebo TVS), ESD, teplotní** [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12). Příklady: iC-DXC3 (volitelný režim) [[9, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=13), BTS550 (HSS do 34 V, 3,6 mΩ, měření proudu) [[9, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=14). Řádky o zkratu na kostru a o užití a teplotní ochrana jsou doplněk *[vlastní úvaha]*.
+
+**Zdroje ke kapitole**
+
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12), [[9, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=13), [[9, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=14)
 
 ## Typické chyby
 
-- Ochrana umístěná až u procesoru: výboj mezitím projde přes desku.
-- Chybí nulová dioda u relé.
-- Izolovaná strana má společnou GND s druhou stranou přes stínění kabelu.
+- Ochrana umístěná až u procesoru: výboj mezitím projde přes desku [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
+- Chybí nulová dioda u relé *[vlastní úvaha]*.
+- Izolovaná strana má společnou GND s druhou stranou přes stínění kabelu *[vlastní úvaha]*.
+
+**Zdroje ke kapitole**
+
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5)
 
 ## Cvičné otázky (AI)
 
-1. **Proč clamp uzel místo VCC?** Aby proud poruchy nezvedl napájení.
-2. **Kam TVS?** Hned ke konektoru, krátce na GND.
-3. **Správné zapojení optronu?** Emitor na GND, signál z kolektoru.
-4. **Co je sink?** Výstup proud stahuje k zemi (OC/OD, low-side).
-5. **Proč ne Zenerova dioda pro 1 MHz vstup?** Kapacita ≈ 500 pF s 10 kΩ dá $f_c$ ≈ 32 kHz.
-6. **Co dělá $C_Y$ přes bariéru?** Vrátí souhlasné rušení nejkratší cestou do PE.
-7. **Čím chránit výstup do relé?** Nulová dioda, proudové omezení, ESD ochrana.
+1. **Proč clamp uzel místo VCC?** Aby proud poruchy nezvedl napájení [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
+2. **Kam TVS?** Hned ke konektoru, krátce na GND [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5).
+3. **Správné zapojení optronu?** Emitor na GND, signál z kolektoru [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8).
+4. **Co je sink?** Výstup proud stahuje k zemi (OC/OD, low-side) [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12).
+5. **Proč ne Zenerova dioda pro 1 MHz vstup?** Kapacita ≈ 500 pF s 10 kΩ dá $f_c$ ≈ 32 kHz *[vlastní výpočet podle* [[9, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=6)*]*.
+6. **Co dělá $C_Y$ přes bariéru?** Vrátí souhlasné rušení nejkratší cestou do PE [[9, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=9).
+7. **Čím chránit výstup do relé?** Nulová dioda, proudové omezení, ESD ochrana [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12).
+
+**Zdroje ke kapitole**
+
+- [9] ZÁHLAVA, V. *„Vstupy/výstupy“*: [[9, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=5), [[9, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=6), [[9, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=8), [[9, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=9), [[9, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P09-vstupy-vystupy.pdf&page=12)
