@@ -221,11 +221,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "LR uchová jen jednu návratovou adresu a vnořené <code>BL</code> ji přepíše. **Zásobník** (LIFO, vrchol v SP) ji uloží přes <code>PUSH {LR}</code> a vrátí přes <code>POP {PC}</code>; pořadí LIFO odpovídá vnořování volání."
+     "text": "• **<code>BL</code>** (Branch with Link) = instrukce volání funkce: uloží návratovou adresu do LR a skočí na funkci.\n• **LR** (Link Register, R14) = registr s návratovou adresou; návrat je <code>BX LR</code>.\nLR uchová jen jednu návratovou adresu a vnořené <code>BL</code> ji přepíše. **Zásobník** (LIFO, vrchol v SP) ji uloží přes <code>PUSH {LR}</code> a vrátí přes <code>POP {PC}</code>; pořadí LIFO odpovídá vnořování volání."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 22](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=27), [Skripta, s. 23](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=28), [Přednáška 1, s. 35](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=35), [Přednáška 1, s. 36](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=36)"
+     "text": "[Skripta, s. 21](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=26), [Přednáška 1, s. 34](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=34), [Skripta, s. 142](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [Přednáška 7, s. 35](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=35), [Skripta, s. 22](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=27), [Skripta, s. 23](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=28), [Přednáška 1, s. 35](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=35), [Přednáška 1, s. 36](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=36)"
     }
    ]
   },
@@ -335,11 +335,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **PC (R15):** adresa vykonávané instrukce. **LR (R14):** návratová adresa z <code>BL</code>. **SP (R13):** vrchol zásobníku (MSP/PSP).\n• Vnořené volání: <code>PUSH {R4-R7, LR}</code> … <code>POP {R4-R7, PC}</code>.\n• Přerušení: hardware uloží R0–R3, R12, LR, PC, xPSR a do LR vloží <code>EXC_RETURN</code>."
+     "text": "• **PC (R15):** adresa vykonávané instrukce. **LR (Link Register, R14):** návratová adresa, kterou uloží instrukce volání <code>BL</code> (Branch with Link). **SP (R13):** vrchol zásobníku (MSP/PSP).\n• Vnořené volání: <code>PUSH {R4-R7, LR}</code> … <code>POP {R4-R7, PC}</code>.\n• Přerušení: hardware uloží R0–R3, R12, LR, PC, xPSR a do LR vloží <code>EXC_RETURN</code>."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=32), [Přednáška 1, s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=57), [Přednáška 1, s. 58](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=58), [Skripta, s. 65](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [Přednáška 3, s. 38](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=38), [Skripta, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=33), [Skripta, s. 29](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=34)"
+     "text": "[Skripta, s. 21](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=26), [Skripta, s. 142](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [Skripta, s. 27](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=32), [Přednáška 1, s. 57](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=57), [Přednáška 1, s. 58](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=58), [Skripta, s. 65](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [Přednáška 3, s. 38](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=38), [Skripta, s. 28](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=33), [Skripta, s. 29](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=34)"
     }
    ]
   },
@@ -582,11 +582,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Funkce:** volá ji program instrukcí <code>BL</code>, kontext řeší volající podle ABI, návrat <code>BX LR</code>.\n• **ISR:** spustí ji hardware kdykoli přes tabulku vektorů, rámec uloží automaticky, běží v Handler mode na MSP a vrací se přes <code>EXC_RETURN</code>."
+     "text": "• **Funkce:** volá ji program instrukcí <code>BL</code> (Branch with Link: uloží návratovou adresu do registru LR a skočí), kontext řeší volající podle ABI, návrat <code>BX LR</code>.\n• **ISR:** spustí ji hardware kdykoli přes tabulku vektorů, rámec uloží automaticky, běží v Handler mode na MSP a vrací se přes <code>EXC_RETURN</code>."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 46](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=51), [Skripta, s. 45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=50)"
+     "text": "[Skripta, s. 21](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=26), [Skripta, s. 46](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=51), [Skripta, s. 45](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=50)"
     }
    ]
   },
@@ -3280,7 +3280,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "<code>BL</code> uloží **návratovou adresu do LR** a skočí; návrat je <code>BX LR</code>. Když funkce volá další, musí LR uložit (<code>PUSH {…, LR}</code>) a vrátit se <code>POP {…, PC}</code>."
+     "text": "<code>BL</code> (Branch with Link, volání funkce) uloží **návratovou adresu do LR** (Link Register, R14) a skočí; návrat je <code>BX LR</code>. Když funkce volá další, musí LR uložit (<code>PUSH {…, LR}</code>) a vrátit se <code>POP {…, PC}</code>."
     },
     {
      "title": "📖 Zdroj",

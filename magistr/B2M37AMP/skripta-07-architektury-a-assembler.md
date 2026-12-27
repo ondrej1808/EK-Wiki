@@ -304,7 +304,7 @@ Post-index je přirozený pro průchod od začátku, první prvek se přečte z 
 
 > **⚡ Rychlá odpověď**
 >
-> `BL` uloží **návratovou adresu do LR** a skočí; návrat je `BX LR` [[1, s. 142]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [[1, s. 146]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=151), [[8, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=35), [[8, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=49). Když funkce volá další, musí LR uložit (`PUSH {…, LR}`) a vrátit se `POP {…, PC}` [[1, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [[4, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=38).
+> `BL` (Branch with Link, volání funkce) uloží **návratovou adresu do LR** (Link Register, R14) a skočí; návrat je `BX LR` [[1, s. 142]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [[1, s. 146]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=151), [[8, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=35), [[8, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=49). Když funkce volá další, musí LR uložit (`PUSH {…, LR}`) a vrátit se `POP {…, PC}` [[1, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [[4, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=38).
 
 **📝 Vysvětlení**
 

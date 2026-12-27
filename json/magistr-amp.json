@@ -425,7 +425,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "R0–R12, R13 SP, R14 LR, R15 PC, xPSR. MSP pro jádro a přerušení, PSP pro úlohy RTOS."
+     "text": "R0–R12, R13 SP (vrchol zásobníku), R14 LR (Link Register, návratová adresa z instrukce volání BL), R15 PC (adresa instrukce), xPSR (stav a příznaky). MSP pro jádro a přerušení, PSP pro úlohy RTOS."
     }
    ]
   },
