@@ -27,11 +27,29 @@
   #find button:hover { background: #5f6366; }
   #findCount { white-space: nowrap; }
   .textLayer .highlight { --highlight-bg-color: rgba(253, 224, 71, .5); --highlight-selected-bg-color: rgba(249, 115, 22, .6); }
+  /* panel kapitol (☰); na úzkém displeji leží přes stránku */
+  #kap { position: absolute; top: 36px; left: 0; bottom: 0; width: 300px; box-sizing: border-box; overflow: auto; padding: 6px 0 20px;
+         background: #2a2d30; color: #ddd; font-size: 13px; z-index: 2; }
+  #kap[hidden], #kapOpen[hidden], #kap ul[hidden] { display: none; }
+  #kap ul { list-style: none; margin: 0; padding: 0; }
+  #kap ul ul { padding-left: 14px; }
+  #kap .radek { display: flex; }
+  #kap button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 6px 4px; }
+  #kap button:hover { background: #3c4043; }
+  #kap .sipka { flex: 0 0 26px; }
+  #kap .sipka.bez { visibility: hidden; }
+  #kap .jdi { flex: 1; min-width: 0; display: flex; gap: 8px; text-align: left; padding-right: 10px; }
+  #kap .jdi span:first-child { flex: 1; overflow-wrap: anywhere; }
+  #kap .jdi span:last-child { color: #9aa0a6; }
+  #kap .ted > .jdi { background: #3b4a63; color: #fff; }
+  body.kapitoly #viewerContainer { left: 300px; }
+  @media (max-width: 760px) { body.kapitoly #viewerContainer { left: 0; } #kap { width: min(320px, 88%); box-shadow: 2px 0 10px rgba(0,0,0,.5); } }
   #err { color: #fff; padding: 40px; text-align: center; }
 </style>
 </head>
 <body>
 <div id="bar">
+  <button id="kapOpen" title="Kapitoly" aria-label="Kapitoly" aria-expanded="false" aria-controls="kap" hidden>☰</button>
   <button id="prev" title="Předchozí stránka">◀</button>
   <input id="pageNum" type="text" inputmode="numeric"> <span>/ <span id="pageCount">–</span></span>
   <button id="next" title="Další stránka">▶</button>
@@ -50,6 +68,7 @@
   <button id="findNext" title="Další (Enter)" aria-label="Další">▼</button>
   <button id="findClose" title="Zavřít (Esc)" aria-label="Zavřít hledání">✕</button>
 </div>
+<nav id="kap" aria-label="Kapitoly" hidden></nav>
 <div id="viewerContainer" tabindex="-1"><div id="viewer" class="pdfViewer"></div></div>
 <script type="module">
 import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
@@ -174,6 +193,95 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Escape' && !$('find').hidden) zavriHledani();
 });
 
+const uzky = matchMedia('(max-width: 760px)');
+const radky = [];   // [strana, řádek, nadřazené seznamy] v pořadí dokumentu
+
+/** Načte kapitoly souboru z json/kapitoly/<kód>.json (kód = složka předmětu), jinak ze záložek PDF.
+ *  @param {object} doc  otevřený dokument pdf.js
+ *  @returns {Promise<Array>} uzly [strana, název, poduzly?]; prázdné pole = kapitoly nejsou */
+async function nactiKapitoly(doc) {
+  const cesta = decodeURIComponent(file).split('/');
+  if (cesta[0] === 'magistr') {
+    try {
+      const res = await fetch(`json/kapitoly/${cesta[1]}.json`, { cache: 'no-cache' });
+      const d = res.ok ? await res.json() : {};
+      const k = { ...d.auto, ...d.rucne }[cesta[cesta.length - 1]];
+      if (k && k.length) return k;
+    } catch (e) { /* zkusí se záložky v PDF */ }
+  }
+  /** Převede záložky pdf.js na uzly; záložku bez platného cíle vynechá.
+   *  @param {Array} zal  položky z getOutline
+   *  @returns {Promise<Array>} uzly [strana, název, poduzly] */
+  const preved = async zal => (await Promise.all((zal || []).map(async z => {
+    try {
+      const cil = typeof z.dest === 'string' ? await doc.getDestination(z.dest) : z.dest;
+      return [await doc.getPageIndex(cil[0]) + 1, z.title, await preved(z.items)];
+    } catch (e) { return null; }
+  }))).filter(Boolean);
+  return preved(await doc.getOutline());
+}
+
+/** Sestaví seznam kapitol a zapíše řádky do pole radky.
+ *  @param {Array} uzly  uzly [strana, název, poduzly?]
+ *  @param {Array} [nad=[]]  funkce, které rozbalí nadřazené seznamy
+ *  @returns {HTMLUListElement} hotový seznam */
+function seznamKapitol(uzly, nad = []) {
+  const ul = document.createElement('ul');
+  for (const [strana, nazev, deti = []] of uzly) {
+    const li = document.createElement('li'), radek = document.createElement('div');
+    const sipka = document.createElement('button'), jdi = document.createElement('button');
+    radek.className = 'radek';
+    sipka.className = 'sipka' + (deti.length ? '' : ' bez');
+    sipka.textContent = '▸';
+    sipka.setAttribute('aria-label', 'Podkapitoly: ' + nazev);
+    jdi.className = 'jdi';
+    for (const s of [nazev, strana]) jdi.append(Object.assign(document.createElement('span'), { textContent: s }));
+    jdi.onclick = () => { window.naStranu(strana); if (uzky.matches) prepniKapitoly(false); };
+    radek.append(sipka, jdi);
+    li.append(radek);
+    radky.push([strana, radek, nad]);
+    if (deti.length) {
+      /** Rozbalí nebo sbalí podkapitoly.  @param {boolean} ano  true = rozbalit  @returns {void} nic */
+      const rozbal = ano => { pod.hidden = !ano; sipka.textContent = ano ? '▾' : '▸'; sipka.setAttribute('aria-expanded', ano); };
+      const pod = seznamKapitol(deti, [...nad, rozbal]);
+      sipka.onclick = () => rozbal(pod.hidden);
+      rozbal(false);
+      li.append(pod);
+    }
+    ul.append(li);
+  }
+  return ul;
+}
+
+/** Zvýrazní kapitolu aktuální strany a rozbalí k ní cestu.
+ *  @param {number} strana  strana od 1
+ *  @returns {void} nic */
+function oznacKapitolu(strana) {
+  let ted = null;
+  for (const r of radky) if (r[0] <= strana) ted = r;
+  document.querySelectorAll('#kap .ted').forEach(x => x.classList.remove('ted'));
+  if (!ted) return;
+  ted[1].classList.add('ted');
+  ted[2].forEach(rozbal => rozbal(true));
+  if (!$('kap').hidden) ted[1].scrollIntoView({ block: 'nearest' });
+}
+
+/** Ukáže nebo schová panel kapitol.
+ *  @param {boolean} ano  true = ukázat
+ *  @returns {void} nic */
+function prepniKapitoly(ano) {
+  $('kap').hidden = !ano;
+  document.body.classList.toggle('kapitoly', ano);
+  $('kapOpen').setAttribute('aria-expanded', ano);
+  if (ano) oznacKapitolu(viewer.currentPageNumber);
+}
+$('kapOpen').onclick = () => {
+  const ano = $('kap').hidden;
+  prepniKapitoly(ano);
+  try { if (!uzky.matches) localStorage.setItem('pdfkapitoly', ano ? '1' : '0'); } catch (e) { /* bez úložiště */ }
+};
+eventBus.on('pagechanging', e => oznacKapitolu(e.pageNumber));
+
 $('prev').onclick = () => viewer.previousPage();
 $('next').onclick = () => viewer.nextPage();
 $('zoomIn').onclick = () => viewer.increaseScale();
@@ -190,6 +298,15 @@ try {
   linkService.setDocument(doc);
   $('pageCount').textContent = doc.numPages;
   document.title = file.split('/').pop();
+  nactiKapitoly(doc).then(uzly => {
+    if (!uzly.length) return;
+    $('kap').append(seznamKapitol(uzly));
+    $('kapOpen').hidden = false;
+    let volba = null;
+    try { volba = localStorage.getItem('pdfkapitoly'); } catch (e) { /* bez úložiště */ }
+    // ve wiki jsou kapitoly ve stromu vlevo, na úzkém displeji by panel zakryl stránku
+    prepniKapitoly(window.parent === window && !uzky.matches && volba !== '0');
+  }).catch(e => console.warn('Kapitoly se nenačetly:', e));
 } catch (e) {
   $('viewerContainer').innerHTML = '<div id="err">PDF se nepodařilo načíst: ' + String(e.message || e) + '</div>';
 }
