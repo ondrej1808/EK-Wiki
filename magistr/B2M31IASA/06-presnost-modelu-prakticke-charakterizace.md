@@ -1,36 +1,43 @@
 # 6 Přesnost modelů – praktické charakterizace
 
-> ⭐ = podtržené téma — **nejpravděpodobněji v testu** (vyučující: „některé z nich se v testu objeví“). <del>Přeškrtnuté</del> v testu nebude (šum, přenosová vedení).
+> ⭐ = podtržené téma — **nejpravděpodobněji v testu** (vyučující: „některé z nich se v testu objeví“). <del>Přeškrtnuté</del> v testu nebude (šum, přenosová vedení) [[66, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Temata2026modely.pdf&page=3).
 
-<p class="zdroj"><small><em>Zdroj:</em> <a href="magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf#page=1" target="_blank" rel="noopener">EKVvsBSIMoverview26.pdf</a></small></p>
+Z mnoha předvedených praktických charakterizací (včetně cenného podrobného srovnání EKV a BSIM v ON Semiconductor) si jen odnést jakousi představu, s jakou přesností aktuální nelineární modely elektronické prvky reprezentují a v kterých částech charakteristik bývají větší chyby (např. u bipolárního tranzistoru v oblasti kvazisaturace apod.) [[66, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Temata2026modely.pdf&page=3)
 
-Z mnoha předvedených praktických charakterizací (včetně cenného podrobného srovnání EKV a BSIM v ON Semiconductor) si jen odnést jakousi představu, s jakou přesností aktuální nelineární modely elektronické prvky reprezentují a v kterých částech charakteristik bývají větší chyby (např. u bipolárního tranzistoru v oblasti kvazisaturace apod.)
+> **Odpověď:** Identifikované modely odpovídají měření typicky s **rms chybou jednotek procent**, maximální odchylka $\delta_{\max}$ bývá **desítky procent**. **Kapacity přechodů** se modelují velmi přesně (rms $\approx$ 2–3 %). **Větší chyby** bývají u BJT v **oblasti kvazisaturace** (pokud ji model nemá), u **průletové doby**, u **výkonových** MOSFET, u JFET v **počátku** charakteristik a u MOSFET ve **výstupní vodivosti** $g_{DS}$ v saturaci [[69, s. 12–24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=12), [[60, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=30), [[62, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=5), [[62, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=6), [[70, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMiasa26.pdf&page=8), *[vlastní úvaha]*.
 
-> **Odpověď:** Identifikované modely odpovídají měření typicky s **rms chybou jednotek procent**, maximální odchylka $\delta_{\max}$ bývá **desítky procent**. **Kapacity přechodů** se modelují velmi přesně (rms $\approx$ 2–3 %). **Větší chyby** bývají u BJT v **oblasti kvazisaturace** (pokud ji model nemá), u **průletové doby**, u **výkonových** MOSFET, u JFET v **počátku** charakteristik a u MOSFET ve **výstupní vodivosti** $g_{DS}$ v saturaci.
-
-$\text{rms} = \sqrt{\frac{1}{n_p}\sum_i \left(\frac{y_i^{(\mathrm{ident})} - y_i^{(\mathrm{meas})}}{y_i^{(\mathrm{meas})}}\right)^2} \cdot 100\,\%$, $\delta_{\max} = \max_i \left|\frac{y_i^{(\mathrm{ident})} - y_i^{(\mathrm{meas})}}{y_i^{(\mathrm{meas})}}\right| \cdot 100\,\%$ (relativní odchylky identifikovaného modelu od měření).
+$\text{rms} = \sqrt{\frac{1}{n_p}\sum_i \left(\frac{y_i^{(\mathrm{ident})} - y_i^{(\mathrm{meas})}}{y_i^{(\mathrm{meas})}}\right)^2} \cdot 100\,\%$, $\delta_{\max} = \max_i \left|\frac{y_i^{(\mathrm{ident})} - y_i^{(\mathrm{meas})}}{y_i^{(\mathrm{meas})}}\right| \cdot 100\,\%$ (relativní odchylky identifikovaného modelu od měření) [[69, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=11), [[60, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=3).
 
 | Prvek | Charakteristika (součástka) | rms | $\delta_{\max}$ | Kde / proč větší chyby |
 |---|---|---|---|---|
-| dioda | V-A charakteristika | 13 % | 26,3 % | – |
-| BJT | výstupní DC, KC508, *bez* kvazisaturace | 9,61 % | 43,1 % | **oblast kvazisaturace** |
-|  | výstupní DC, KC508, *s* kvazisaturací | 3,51 % | 14,9 % | doplnění kvazisaturace chybu výrazně sníží |
-|  | inverzní DC, KC508 | 4,85 % | 20,0 % | bez kvazisaturace |
-|  | vstupní DC ($i_B$), KC508 | 13,5 % | 35,0 % | – |
-|  | kapacity přechodů E, C | 1,6 % | 2,7 % | velmi přesné |
-|  | průletová doba (přechodový děj) | 31,8 % | 94,4 % | **velká** – „svislá“ míra chyby na strmých hranách |
-|  | výstupní DC, mikrovlnný KT391 | 16,0 % | 61,7 % | oscilace při měření; ve stabilní oblasti 5,99 % / 22,2 % |
-| MOSFET | PMOS 2N3608 (indukovaný kanál) | 2,18 % | 5,41 % | nejpřesnější |
-|  | výkonový NMOS BUZ345 | 8,67 % | 28,8 % | **výkonové prvky** – větší chyby |
-|  | NMOS KF521 (zabudovaný kanál) | 4,06 % | 14,5 % | – |
-|  | kapacity S, D (KF521) | 2,7–3,2 % | 4,4–6,9 % | přesné |
-|  | EKV vs. BSIM (ON Semi.) | jen grafy | jen grafy | obě $I_D$ dobře; největší rozdíly v $g_{DS}$ v saturaci$^{*}$ |
-| JFET | výstupní DC, PJFET 2N2498 | 10,4 % | 42,4 % | **počátek** charakteristik (malé $v_{DS}$) |
-| MESFET | výstupní DC, GaAsFET | 2,73 % | 8 % | – |
-|  | výstupní DC, pHEMT | 2,38 % | 8,24 % | – |
-|  | kapacita varaktoru (gate) | 4,52 % | 13,7 % | oblast skoku kapacity |
-|  | kapacita varaktoru (source) | 4 % | 6,87 % | – |
+| dioda | V-A charakteristika | 13 % | 26,3 % | – [[60, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=30) |
+| BJT | výstupní DC, KC508, *bez* kvazisaturace | 9,61 % | 43,1 % | **oblast kvazisaturace** [[69, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=12) |
+|  | výstupní DC, KC508, *s* kvazisaturací | 3,51 % | 14,9 % | doplnění kvazisaturace chybu výrazně sníží [[69, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=14) |
+|  | inverzní DC, KC508 | 4,85 % | 20,0 % | bez kvazisaturace [[69, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=13) |
+|  | vstupní DC ($i_B$), KC508 | 13,5 % | 35,0 % | – [[69, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=15) |
+|  | kapacity přechodů E, C | 1,6 % | 2,7 % | velmi přesné [[69, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=16) |
+|  | průletová doba (přechodový děj) | 31,8 % | 94,4 % | **velká** – „svislá“ míra chyby na strmých hranách [[69, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=17) |
+|  | výstupní DC, mikrovlnný KT391 | 16,0 % | 61,7 % | oscilace při měření; ve stabilní oblasti 5,99 % / 22,2 % [[69, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=18), [[69, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=19) |
+| MOSFET | PMOS 2N3608 (indukovaný kanál) | 2,18 % | 5,41 % | nejpřesnější [[69, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=20) |
+|  | výkonový NMOS BUZ345 | 8,67 % | 28,8 % | **výkonové prvky** – větší chyby [[69, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=21) |
+|  | NMOS KF521 (zabudovaný kanál) | 4,06 % | 14,5 % | – [[69, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=22) |
+|  | kapacity S, D (KF521) | 2,7–3,2 % | 4,4–6,9 % | přesné [[69, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=23) |
+|  | EKV vs. BSIM (ON Semi.) | jen grafy | jen grafy | průběh $I_D$ vystihují obě, u krátkého kanálu s viditelnou odchylkou; největší rozdíly v $g_{DS}$ v saturaci$^{*}$ [[70, s. 5–8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMiasa26.pdf&page=5) |
+| JFET | výstupní DC, PJFET 2N2498 | 10,4 % | 42,4 % | **počátek** charakteristik (malé $v_{DS}$) [[69, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=24) |
+| MESFET | výstupní DC, GaAsFET | 2,73 % | 8 % | – [[62, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=5) |
+|  | výstupní DC, pHEMT | 2,38 % | 8,24 % | – [[62, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=6) |
+|  | kapacita varaktoru (gate) | 4,52 % | 13,7 % | oblast skoku kapacity [[62, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=9) |
+|  | kapacita varaktoru (source) | 4 % | 6,87 % | – [[62, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=10) |
 
-$^{*}$ odečteno z grafů (u srovnání EKV/BSIM nejsou uvedena čísla). U „oblast skoku kapacity“ jde také o odhad z grafu.
+$^{*}$ odečteno z grafů (u srovnání EKV/BSIM nejsou uvedena čísla). U „oblast skoku kapacity“ jde také o odhad z grafu [[70, s. 5–8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMiasa26.pdf&page=5), *[vlastní úvaha]*.
 
-*Zdroje:* [optimizationIASAen26.p4.pdf, s. 12–24](magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf#page=12) (BJT, MOSFET, JFET); [Diode6.pdf, s. 30](magistr/B2M31IASA/pdf/Diode6.pdf#page=30) (dioda); [MESFET-Delay-Dispersion, s. 5–10](magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf#page=5) (MESFET, pHEMT, varaktory); [EKVvsBSIMiasa26.pdf, s. 5–8](magistr/B2M31IASA/pdf/EKVvsBSIMiasa26.pdf#page=5) (EKV vs. BSIM).
+**Zdroje ke kapitole**
+
+- [60] *Model polovodičové diody*: [[60, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=3), [[60, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=30)
+- [62] DOBEŠ, J. *Model MESFET s frekvenční disperzí parametrů a přesnou charakterizací zpoždění hradla*: [[62, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=5), [[62, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=6), [[62, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=9), [[62, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MESFET-Delay-Dispersion-B2M31IASA26.pdf&page=10)
+- [66] DOBEŠ, J. *Přehled probraných témat předmětu „Implementace analogových soustav“ (část modely polovodičových prvků)*: [[66, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Temata2026modely.pdf&page=3)
+- [69] DOBEŠ, J. a GRÁBNER, M. *Mono-Objective Optimization and Its Usage for Identifying Model Parameters of Semiconductor Elements of Radio Electronics*: [[69, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=11), [[69, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=12), [[69, s. 12–24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=12), [[69, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=13), [[69, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=14), [[69, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=15), [[69, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=16), [[69, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=17), [[69, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=18), [[69, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=19), [[69, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=20), [[69, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=21), [[69, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=22), [[69, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=23), [[69, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/optimizationIASAen26.p4.pdf&page=24)
+- [70] DOBEŠ, J. a PAŇKO, V. *Detaily charakterizace semiempirického modelu a srovnání identifikovaných modelů MOSFET EKV 2.6 a BSIM 3.3 (ON Semiconductor)*: [[70, s. 5–8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMiasa26.pdf&page=5), [[70, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMiasa26.pdf&page=8)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md).
+

@@ -11,7 +11,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Charakteristika má 3 části: v propustném směru **exponenciála** $i = I_S(e^{v/nv_T}-1)$, která se od určitého proudu nahradí **přímkou** (tečnou), aby proud při simulaci „neutekl“ do nekonečna. V závěrném směru teče jen malý proud $-I_S$. Při průrazovém napětí $-B_V$ proud prudce roste (opět exponenciála) a dál se nahradí přímkou. Zenerův průraz je nedestruktivní – po snížení napětí dioda funguje dál.",
+     "text": "Charakteristika má 3 části: v propustném směru **exponenciála** $i = I_S(e^{v/nv_T}-1)$, která se od $v = nE_g$ nahradí **přímkou** (tečnou), aby proud při simulaci „neutekl“ do nekonečna. V závěrném směru model používá **přímku** s malým sklonem. Při průrazovém napětí $-B_V$ proud prudce roste (opět exponenciála) a dál se nahradí přímkou. Zenerův průraz je nedestruktivní – po snížení napětí dioda funguje dál.",
      "image": {
       "src": "magistr/B2M31IASA/img/linearizace_diody.png"
      }

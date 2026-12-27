@@ -1182,7 +1182,7 @@
      "typ": "vysvetli",
      "zkouska": "21",
      "otazka": "Proč se navrhují mikropříkonové obvody a co je omezuje?",
-     "jadro": "**Motivace:** baterie, implantáty, senzory. **Omezení:** prahové napětí, svody a rozptyl technologie; z obvodů hlavně šum, protože $P_{min} = 8kTf\\cdot\\frac{S}{N}$.",
+     "jadro": "**Motivace:** výdrž zařízení a klesající napájecí napětí. **Omezení:** svodové proudy a prahové napětí; z obvodů šum, protože $P_{min} = 8kTf\\cdot\\frac{U_{DD}}{U_{pp}}\\cdot\\frac{S}{N}$.",
      "body": [
       "malý proud znamená malou strmost $g_m$ a malé pásmo",
       "$S/N$: poměr výkonu signálu a šumu"
@@ -1252,12 +1252,13 @@
      "id": "q22-cislo",
      "typ": "odhad",
      "zkouska": "22",
-     "otazka": "Zrcadlo ve slabé inverzi ($n = 1{,}3$) má rozdíl prahových napětí 5 mV. Jak velká je chyba proudu?",
-     "jadro": "$\\frac{\\Delta I}{I} \\approx \\frac{\\Delta U_{T0}}{nU_T} = \\frac{5}{1{,}3\\cdot 25{,}85} \\approx$ **15 %**.",
+     "otazka": "Dva tranzistory zrcadla mají prahová napětí rozdílná o 5 mV. O kolik procent se liší jejich proudy ve slabé inverzi ($nU_T$ = 40 mV)?",
+     "jadro": "$\\frac{\\Delta I}{I} \\approx \\frac{g_m}{I_D}\\,\\Delta U_{T0} = \\frac{5\\text{ mV}}{40\\text{ mV}} =$ **12,5 %**.",
      "body": [
+      "v silné inverzi je $\\frac{g_m}{I_D}$ asi desetkrát menší, chyba proto klesne asi na 2 %",
       "výhodou slabé inverze je, že zrcadlu stačí $U_{DS} \\approx 100$ mV"
      ],
-     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 15–18; přepočet doplněný"
+     "zdroj": "Micropower_circuits_lecture_1.2.pdf, s. 15–16; graf Weak-inversion_in_analog_design.pdf, s. 17"
     }
    ]
   },

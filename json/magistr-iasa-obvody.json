@@ -92,7 +92,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "VFA: chybou je napětí, −IN vysokoohmový, $f_c = f_T/G$, S pevná (0,1–100 V/µs), malý offset. CFA: chybou je **proud**, −IN nízkoohmový (10–50 Ω), $f_c$ dáno $R_2$, S až tisíce V/µs, horší offset a CMRR.",
+     "text": "VFA: chybou je napětí, −IN vysokoohmový, $f_c = f_T/G$, S pevná (0,1–100 V/µs), malý offset. CFA: chybou je **proud**, −IN nízkoohmový (20–50 Ω), $f_c$ dáno $R_2$, S až tisíce V/µs, horší offset a CMRR.",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_sirka.png"
      }
@@ -2061,7 +2061,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Baterie, implantáty × práh, svody, rozptyl, šum ($P_{min} = 8kTf\\frac SN$). **Silná:** drift, kvadratická. **Slabá:** difuze, exponenciální, $g_m = \\frac{I_D}{nU_T}$. $IC = \\frac{I_D}{2nU_T^2\\mu C_{ox}W/L}$: < 0,1 slabá, > 10 silná. Nastavení: velké W/L a malý proud → slabá; malé W/L → silná.",
+     "text": "Výdrž zařízení, nízké napájení × práh, svody, šum ($P_{min} = 8kTf\\frac{U_{DD}}{U_{pp}}\\frac SN$). **Silná:** drift, kvadratická. **Slabá:** difuze, exponenciální, $g_m = \\frac{I_D}{nU_T}$. $IC = \\frac{I_D}{2nU_T^2\\mu C_{ox}W/L}$: < 0,1 slabá, > 10 silná. Nastavení: velké W/L a malý proud → slabá; malé W/L → silná.",
      "image": {
       "src": "magistr/B2M31IASA/img/slaba_inverze.png"
      }
@@ -2082,14 +2082,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "**Pár → slabá inverze:** $\\sigma(\\Delta U_G) = \\sqrt{\\sigma_T^2+(\\frac{I_D}{g_m}\\sigma_\\beta)^2}$, největší $g_m$, nejmenší offset a šum; − malý lineární rozsah, velké tranzistory. **Zrcadlo → silná:** $\\sigma(\\frac{\\Delta I}{I}) = \\sqrt{\\sigma_\\beta^2+(\\frac{g_m}{I_D}\\sigma_T)^2}$; ve slabé dá 5 mV asi 15 % chyby, zato stačí malé $U_{DSsat}$.",
+     "text": "**Pár → slabá inverze:** $\\sigma(\\Delta U_G) = \\sqrt{\\sigma_T^2+(\\frac{I_D}{g_m}\\sigma_\\beta)^2}$, největší $g_m$, nejmenší offset a šum; − malý lineární rozsah, velké tranzistory. **Zrcadlo → silná:** $\\sigma(\\frac{\\Delta I}{I}) = \\sqrt{\\sigma_\\beta^2+(\\frac{g_m}{I_D}\\sigma_T)^2}$; ve slabé inverzi dá rozdíl prahových napětí 5 mV chybu proudu asi 12,5 %, zato stačí malé $U_{DSsat}$.",
      "image": {
       "src": "magistr/B2M31IASA/img/ota_par.svg"
      }
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15) s. [15–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), Weak-inversion_in_analog_design.pdf s. 17. Číslo 15 % je přepočet pro $n$ = 1,3."
+     "text": "[Micropower_circuits_lecture_1.2.pdf](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15) s. [15–18](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), Weak-inversion_in_analog_design.pdf s. 17. Příklad 12,5 % platí pro $nU_T$ = 40 mV."
     }
    ]
   },

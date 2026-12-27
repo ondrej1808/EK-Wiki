@@ -420,6 +420,7 @@
             { type: 'pdf',  label: 'Text – Převodníky ΣΔ', src: MG_IASA + 'pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf' },
             { type: 'pdf',  label: 'Zadání semestrálních prací', src: MG_IASA + 'pdf/SemPrac_IAS.pdf' },
             { type: 'note', label: '© Autorská práva a použití materiálů', src: MG_IASA + 'autorska-prava.md' },
+            { type: 'note', label: 'Seznam literatury', src: MG_IASA + 'literatura.md', dir: '⭐ Ke zkoušce' },
           ],
         },
         {
