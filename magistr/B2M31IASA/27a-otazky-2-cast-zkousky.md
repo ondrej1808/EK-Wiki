@@ -11,7 +11,7 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 <!-- jen web, PDF blok přeskočí; nechat na jednom řádku --><div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"><strong>🎧 Audio přehled – BJT vs. MOSFET (saturace, Earlyho jev, modulace délky kanálu, slabá/silná inverze · 6:47)</strong><br><audio controls preload="metadata" style="width:100%;margin-top:0.5em;" src="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Váš prohlížeč nepodporuje přehrávání audia. <a href="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Stáhnout audio (.m4a)</a></audio></div>
 
 <div style="margin:0.75em 0 1em;padding:0.65em 1em;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
-<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#10):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
+<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#30):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
 </div>
 
 ## Připomenutí: bipolární tranzistor (BJT)
@@ -753,6 +753,14 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 >
 > *Podle: [[12, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=11) (derivátor); [[12, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=12) (integrátor)*
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #11 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/r32fuly4Lbs" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/r32fuly4Lbs" title="IASA #11 – Operační sítě, nulorová dvojice, integrátor a derivátor" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Operační sítě** se dělí na **paralelní** (invertující) a **sériové** (neinvertující) podle připojení signálu na vstupu; s **napěťovým** nebo **proudovým výstupem**; **stejnosměrné** (přenos od 0 Hz) a **střídavé** (od $f_{min}$ do $f_{max}$); **lineární** a **nelineární**; **ideální** (s ideálním OZ) a **reálné** (se skutečnými parametry) [[12, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=2), [[12, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=4).
@@ -787,6 +795,14 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 > - **Blackův vztah:** $K' = \frac{K}{1+\beta K}\to\frac1\beta$ pro $\beta K\gg1$ [[13, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4), [[13, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=11).
 > - **Operační rovnice:** $u_o = u_sG+u_{or}$, $\ G\doteq G_I\frac{\beta A}{1+\beta A}$ [[12, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=15), [[12, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=16).
 > - **Význam:** $u_sG$ užitečný signál; $G_I$ přenos ideální sítě (jen vnější prvky); $\frac{\beta A}{1+\beta A}$ korekce na konečné zesílení a jeho pokles s kmitočtem; $u_{or}$ rušivá složka nezávislá na signálu (offset, vstupní proudy, šum) [[12, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=14), [[12, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=15).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #12 (3:32 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/RLfGUsW5q54" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/RLfGUsW5q54" title="IASA #12 – Reálná operační síť, Blackův vztah, operační rovnice" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -845,6 +861,14 @@ $$
 >
 > *Podle: [[12, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=22)*
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #13 (3:46 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/dh2SWDJ_c8I" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/dh2SWDJ_c8I" title="IASA #13 – Chyby operačních sítí a odporové vyvážení" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 | Chyba | Závisí na signálu | Příčina | Projev |
@@ -897,6 +921,14 @@ Zbude rozdíl proudů $I_{os} = I_b^--I_b^+$: $\ U_{o,os} = U_{os}\left(1+\frac{
 >
 > **V síti:** $f_c\approx\beta f_T$, průsečík $|A|$ s přímkou $1/\beta$. Desetkrát větší zisk = desetkrát menší pásmo [[12, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=25), [[12, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=27), [[12, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=28).
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #14 (3:13 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/M4uuCyzON2c" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/M4uuCyzON2c" title="IASA #14 – Kmitočtově závislé zesílení OZ" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 $$
@@ -947,6 +979,14 @@ U invertujícího zapojení je $1/\beta = 1+|G|$, pásmo je tedy menší: zisk �
 > - **CCIII:** $\alpha = -1$, $I_Y = -I_X$, $Z_Y$ malá [[15, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1).
 >
 > U všech $Z_X\to0$ a $Z_Z\to\infty$. Znaménko $I_Z$ rozlišuje CC+ a CC− [[15, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CM_FB-CCII.pdf&page=1). CCII = sledovač napětí Y→X a sledovač proudu X→Z.
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #15 (3:16 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/o_QjUme92Ic" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/o_QjUme92Ic" title="IASA #15 – Proudový konvejor" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -999,6 +1039,14 @@ CCII+ a sledovač napětí = transimpedanční zesilovač (AD844) [[15, s. 1]](p
 >
 > Pod $f_0$ je zisk $R_T$, nad ním klesá o 20 dB/dek a $|Z_T|\approx\frac{1}{\omega C_C}$ *[vlastní výpočet podle* [[14, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6)*]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #16 (3:33 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/89Qh1xVeD7w" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/89Qh1xVeD7w" title="IASA #16 – Transimpedanční zesilovač: koncepce a zesílení" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **T1, T2:** zapojené jako diody, posunou napětí +IN o $\pm U_{BE}$ na báze T3 a T4 (T1 s T3 tvoří zrcadlo N, T2 s T4 zrcadlo P) [[14, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4). **T3, T4:** od bází **emitorový sledovač** (velká impedance +IN), od emitorů **společná báze** (malá impedance −IN) [[14, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4). **Zrcadla PNP a NPN** (PZP a PZN) přenesou rozdíl $I_{C3}-I_{C4} = I_-$ do uzlu A s transimpedancí $R_T\parallel C_C$, za ním je výstupní **sledovač** [[14, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=3), [[14, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4).
@@ -1030,6 +1078,14 @@ CCII+ a sledovač napětí = transimpedanční zesilovač (AD844) [[15, s. 1]](p
 >
 > - **Běžný OZ:** součin zisku a pásma je stálý. **CFOA:** pro $GR_x\ll R_2$ pásmo na zisku skoro nezávisí; zisk nastaví $R_1$, pásmo $R_2$. Pro velké zisky se chová jako běžný OZ [[14, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=15), [[14, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=16).
 > - CFOA má větší rychlost přeběhu, ale předepsané $R_2$ (malé → kmitá) a horší stejnosměrnou přesnost [[14, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=17).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #17 (3:09 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/W4cKa5wX8WE" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/W4cKa5wX8WE" title="IASA #17 – Zpětná vazba s CFOA a s běžným OZ" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -1078,6 +1134,14 @@ $$
 >
 > *Podle: [[14, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6); [[14, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=7)*
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #18 (3:38 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/vqm_1Z7rNR0" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/vqm_1Z7rNR0" title="IASA #18 – Modely TIA a rychlost přeběhu" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Ideální TIA (ITIA):**
@@ -1125,6 +1189,14 @@ Odezva je exponenciála bez přeběhu *[vlastní výpočet podle* [[14, s. 7]](p
 > | Zapojení: ![Symbol OTA a jeho malosignálový model se zdrojem proudu, r a C](magistr/B2M31IASA/img/ota_model.svg) <br> **Kam patří rezistory** (linearizace): ![Kam patří degenerační rezistory: R v každém sourcu, nebo 2R mezi sourcy](magistr/B2M31IASA/img/ota_degenerace.svg) | Zapojení: ![Obvod OTA: rozdílový pár M1, M2, zrcadlo M3, M4 a zdroj proudu](magistr/B2M31IASA/img/ota_obvod.svg) |
 >
 > *Podle: [[17, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1); rezistory [[17, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=4), tam mají hodnoty $R/2$ a $R$; [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19) (první stupeň)*
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #19 (3:41 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/w2qPvH8aACA" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/w2qPvH8aACA" title="IASA #19 – Transkonduktanční zesilovač (OTA)" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -1180,6 +1252,14 @@ Pár M1, M2 převede napětí na rozdíl proudů, zrcadlo M3, M4 ho odečte na v
 > | **výstupem je proud** | sčítání **pouhým spojením** výstupů [[7, s. 6]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md) | **zisk závisí na zátěži** [[17, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2), před malou impedanci patří oddělovací stupeň *[vlastní úvaha]* |
 > | **stačí OTA a $C$** | **bez odporů**, $C$ na zemi [[7, s. 9]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md), snadná integrace *[vlastní úvaha]* | konečné $r_o$: integrátor je **ztrátový** pod $1/(2\pi r_oC)$ *[vlastní výpočet podle* [[17, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=1)*]* |
 > | **malý obvod** | malé napájení a **příkon** [[7, s. 12]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md) | horší **šum a přesnost** než síť s OZ *[vlastní úvaha]* |
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #20 (3:22 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/2gbDGWNTHs8" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/2gbDGWNTHs8" title="IASA #20 – Základní bloky s OTA" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 

@@ -8,6 +8,10 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 **Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
+
+<div style="margin:0.75em 0 1em;padding:0.65em 1em;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
+<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#30):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
+</div>
 ## 21. Mikropříkonové obvody, silná a slabá inverze
 > **Znění:** Mikropříkonové obvody: motivace použití versus technologické a obvodové limity. Stručně vysvětlete pojmy silná a slabá inverze a inverzní faktor. Jak lze nastavit pracovní režim tranzistorů do oblasti silné a slabé inverze?
 
@@ -18,6 +22,14 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 > - **Silná inverze** ($U_{GS}>U_{T0}$): kvadratická závislost $I_D$ na $U_{GS}$ [[1, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=8). **Slabá** ($U_{GS}<U_{T0}$): exponenciální závislost, $g_m = \frac{I_D}{nU_T}$ [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10).
 > - **Inverzní faktor:** $IC = \frac{I_D}{I_{lim}}$, $I_{lim} = 2nU_T^2\mu C_{ox}\frac WL$. Slabá < 0,1; střední 0,1–10; silná > 10 [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
 > - **Nastavení:** pro daný proud poměrem W/L. Slabá = velké W/L, silná = malé W/L [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #21 (4:02 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/jzh3NwuLfV4" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/jzh3NwuLfV4" title="IASA #21 – Mikropříkonové obvody, silná a slabá inverze" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -102,6 +114,14 @@ Aby měl pár větší zisk, prodlouží se mu kanál na 1,6 µm. Tím $IC$ stou
 > - **zrcadlo** (stejné $U_{GS}$) má chybu **proudu v %**: $\sigma\left(\frac{\Delta I}{I}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}$, chce **malé** $\frac{g_m}{I_D}$ [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15),
 > - **pár** (stejný proud) má chybu **napětí v mV** (offset): $\sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}$, chce **velké** $\frac{g_m}{I_D}$ [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #22 (3:29 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/03bjiPfwc5A" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/03bjiPfwc5A" title="IASA #22 – Diferenční pár a zrcadlo ve slabé a silné inverzi" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 Oba bloky se skládají ze dvou „stejných“ tranzistorů. Po výrobě se liší prahové napětí o $\sigma_T$ = 1–10 mV a $\beta$ o $\sigma_\beta$ = 0,2–20 % [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15). U zrcadla se milivolty rozdílu prahů převedou na **procenta proudu** přes $\frac{g_m}{I_D}$ [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), u páru zůstanou jako **napětí** mezi vstupy, tedy offset [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
@@ -155,6 +175,14 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 > - **SR:** $\frac{I_0}{C_c}$ *[vlastní výpočet podle* [[1, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=23)*]*. **Šum:** velké $g_{m1}$ [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), malé $g_{m3}$, velká plocha pro 1/f *[mimo podklady předmětu]*.
 > - **Spotřeba:** $U_{DD}(I_{bias}+I_0+I_{b2})$, poměry W/L v Mb, Mb1, Mb2 *[vlastní výpočet podle* [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26)*]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #23 (4:00 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/uWqk1TclIJs" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/uWqk1TclIJs" title="IASA #23 – Millerovský OZ a jeho parametry" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **1. stupeň** = OTA (pár M1, M2 a zrcadlo M3, M4), **2. stupeň** = M5 se společným sourcem a aktivní zátěží Mb2 [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19). $C_c$ je **Millerova kompenzace** mezi výstupem a vstupem 2. stupně [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19). Zrcadlo Mb, Mb1, Mb2 nastavuje klidové proudy z $I_{bias}$ [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26). **Režimy:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum) [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20); M3, M4 a Mb silná inverze (přesné zrcadlo, malá parazitní kapacita) [[1, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=22), [[1, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=23). **Kompenzace:** $C_c$ sníží první pól, druhý posune výš („pole splitting“) a vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi [[1, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=24); odstraní ji odpor $1/g_{m5}$ v sérii s $C_c$ *[mimo podklady předmětu]*. Stabilita: $f_2\ge$ asi 2 až 3 $GBW$ *[mimo podklady předmětu]*.
@@ -194,6 +222,14 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 > - $U_{EB} = U_T\ln\frac{I_C}{I_S}\approx0{,}65$ V, s teplotou **klesá** asi −2 mV/K (CTAT) [[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28). Schéma podle [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30).
 > - $\Delta U_{EB} = \frac{kT}{q}\ln\frac{J_1}{J_2}$, s teplotou **roste** (PTAT) [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29); pro $J_1/J_2 = 10$ asi +0,2 mV/K *[vlastní výpočet podle* [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*]*.
 > - **Kompenzace:** $\frac{dU_{EB}}{dT}+K\frac kq\ln\frac{J_1}{J_2} = 0$ → $K\approx10$, $U_{REF}\approx1{,}25$ V *[vlastní výpočet podle* [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*]*, blízko napětí zakázaného pásu $U_{G0}$ = 1,205 V [[1, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27). Zbude mírné zakřivení [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #24 (3:34 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/0KxBnneJvz0" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/0KxBnneJvz0" title="IASA #24 – Band-gap: blokový diagram a teplotní kompenzace" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -261,6 +297,14 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 >
 > **Skutečné vlastnosti:** nutný startovací obvod (stabilní stav s nulovým proudem), možná nestabilita, teplotní závislost odporů, neideální tranzistory, zakřivení $U_{REF}(T)$ [[1, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=33), offset OZ zesílený asi $(1+R_3/R_2)$krát, konečné PSRR, šum *[mimo podklady předmětu]*. (vzorec: [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32))
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #25 (3:43 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/FOrQ92dfFbk" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/FOrQ92dfFbk" title="IASA #25 – Band-gap: schéma, rovnice, skutečné vlastnosti" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Funkce:** OZ se zápornou zpětnou vazbou udržuje oba vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát) [[1, s. 31]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31), T2 má větší plochu. Vstupy OZ: $U_{EB1} = I_{C2}R_2+U_{EB2}$. Na $R_2$ je tedy $\Delta U_{EB} = U_{EB1}-U_{EB2}$ a proud $I_{C2} = \Delta U_{EB}/R_2$ (PTAT). Tentýž proud teče přes $R_3$, výstup je $U_{REF} = U_{EB1}+I_{C2}R_3$ ([[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)):
@@ -301,6 +345,14 @@ Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=
 > - **Rozdíl proti spojitým:** časové konstanty dané poměrem kapacit (nebo $W/L$) a hodinami → přesné (desetiny %) a laditelné [[25, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=6). Navíc hrozí aliasing [[22, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), průnik hodin, injekce náboje, šum $kT/C$ *[mimo podklady předmětu]*; nižší kmitočty [[22, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=2).
 > - **Potřebuji:** antialiasingový filtr → vzorkovač s pamětí → spínače, paměť a hodiny → vyhlazovací filtr *[vlastní úvaha]*.
 > - **Možnosti:** filtry, A/D a D/A, ΣΔ, třída D, spínané zdroje, nábojové pumpy [[22, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=2).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #26 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/JcdCkfVwL3I" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/JcdCkfVwL3I" title="IASA #26 – Diskrétně pracující soustavy" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -353,6 +405,14 @@ Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=
 >
 > - **Podmínky:** nepřekrývající se hodiny, $f_c\gg f_{sig}$, úplné nabití (5–10 $R_{on}C$), malé svody [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2), [[25, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=9), *[vlastní úvaha]*.
 > - **Vlastnosti:** $\tau = \frac{C_2}{C_1}\cdot\frac{1}{f_c}$ závisí jen na poměru kapacit (0,2 %) a hodinách → přesné, laditelné, bez odporů v CMOS [[25, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [[25, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=6). Nevýhody: aliasing [[22, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), průnik hodin, injekce náboje, $kT/C$ *[mimo podklady předmětu]*.
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #27 (3:37 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/IS_g70VgYXU" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/IS_g70VgYXU" title="IASA #27 – Spínané kapacitory: princip a ekvivalentní odpor" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -411,6 +471,14 @@ $$
 >
 > Liší se jen zpožděním. Další přenosy (neinvertující, bez zpoždění) dá jiné zapojení spínačů [[24, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=7), [[24, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=8).
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #28 (3:08 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/00UYVSiIrhE" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/00UYVSiIrhE" title="IASA #28 – SC integrátor a jeho přenosové funkce" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Funkce:** φ₁: $C_1$ se nabije na $U_{in}$. φ₂: náboj přejde do virtuální země, tedy do $C_2$: $C_2\left(U_o[n]-U_o[n-1]\right) = -C_1U_{in}[n-1]$ *[vlastní výpočet podle* [[25, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32)*]*. Zapojení je citlivé na parazitní kapacitu uzlu s $C_1$, ta se k $C_1$ přičítá *[mimo podklady předmětu]*.
@@ -461,6 +529,14 @@ Je-li na vstupu vzorkovač s pamětí (hodnota se nemění celou periodu), přen
 >
 > **Motivace:** SC potřebují lineární kondenzátory a OZ, které běžná digitální CMOS nemá. SI stačí tranzistory, malé napájení a plocha. Cena: menší přesnost a větší šum *[mimo podklady předmětu]*.
 
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #29 (3:40 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/MX03U-cPp5Q" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/MX03U-cPp5Q" title="IASA #29 – Základní SI buňka" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Princip:** proud se zapamatuje jako napětí na kapacitě $C_{gs}$ hradla. Nevadí, že kapacita je nelineární, protože tentýž tranzistor napětí zpět převede na proud [[26, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=3), *[vlastní úvaha]*.
@@ -500,6 +576,14 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$ [[26, s. 3]](pdfviewer.html?file
 > | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Základní paměťová buňka SI a její časový diagram](magistr/B2M31IASA/img/si_bunka_cas.svg) | **1.** konečný poměr vodivostí $\varepsilon\approx-g_{out}/g_{in}$ [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4); **2.** neúplné ustálení $\varepsilon = e^{-t/\tau}$, $\tau = C_{gs}/g_m$ [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4); **3.** injekce náboje a průnik hodin při vypnutí spínače: $\Delta u_{GS} = q/C_{gs}$, chyba $g_m\Delta u_{GS}$ [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4), [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6); **4.** časování hodin [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4), šum a svod *[mimo podklady předmětu]*. *(podle: [[25, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33); průběhy [[25, s. 39]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=39))* |
 >
 > **Kompenzace:** kaskody a zesilovač GGA ve smyčce (vodivosti); dummy spínač a větší kapacita (injekce); chybová zpětná vazba; vícenásobné vzorkování S²I, S³I; diferenční zapojení; nepřekrývající se hodiny [[26, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=5), [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6), [[26, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7).
+
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #30 (3:14 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/13uHlrD1ELs" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/13uHlrD1ELs" title="IASA #30 – Chyby SI obvodů a jejich kompenzace" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
