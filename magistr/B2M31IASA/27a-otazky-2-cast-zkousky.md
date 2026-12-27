@@ -10,6 +10,10 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 
 <!-- jen web, PDF blok přeskočí; nechat na jednom řádku --><div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"><strong>🎧 Audio přehled – BJT vs. MOSFET (saturace, Earlyho jev, modulace délky kanálu, slabá/silná inverze · 6:47)</strong><br><audio controls preload="metadata" style="width:100%;margin-top:0.5em;" src="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Váš prohlížeč nepodporuje přehrávání audia. <a href="magistr/B2M31IASA/audio/bjt-vs-mosfet-saturace.m4a">Stáhnout audio (.m4a)</a></audio></div>
 
+<div style="margin:0.75em 0 1em;padding:0.65em 1em;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
+<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#10):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
+</div>
+
 ## Připomenutí: bipolární tranzistor (BJT)
 
 **Shockleyho rovnice** (přechod PN): $I = I_S\left(e^{U/nU_T}-1\right)$, $U_T = kT/q \approx$ 26 mV [[18, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=6), [[20, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/MOSoperation.pdf&page=4). V propustném směru (nad asi 100 mV) se −1 zanedbá *[vlastní úvaha]*. V tranzistoru se tak chová přechod B–E, výsledný proud ale teče kolektorem ([[18, s. 6–8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=6) (zjednodušeno); Earlyho napětí [[18, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/BJT6.pdf&page=14)):
@@ -187,6 +191,13 @@ Zkratky SE, SC a SB = společný emitor, kolektor a báze, u MOSFETu CS, CD a CG
 > |---|---|
 > | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Proudové zrcadlo a vedle něj napěťový zesilovací stupeň se společným emitorem](magistr/B2M31IASA/img/cm_vs_stupen.svg) | **Zrcadlo:** $I_1\to U_{BE}\to I_2$, $\frac{I_2}{I_1} = \frac{A_2}{A_1}$, kde $A_1$, $A_2$ jsou **plochy emitorů** T1 a T2 [[11, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=1) (u FETu [[11, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=3) místo nich poměr $W/L$: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$). Logaritmus a exponenciála se vyruší → lineární i pro velký signál [[4, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=10), [[4, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=11); desetinásobný proud změní $U_{BE}$ jen o 60 mV *[vlastní výpočet podle* [[4, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=11)*]*. **Zesilovací stupeň:** $U_{BE}\to I_C\to U_2 = U_{CC}-RI_C$, zesílení $A_u = -g_mR$. Exponenciální → lineární jen pro mV, potřebuje velký rozkmit, je pomalejší. *(podle: [[4, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=9))* |
 
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #01 (3:04 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/u_sNqZZXlM0" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/u_sNqZZXlM0" title="IASA #01 – Proudový přenos: motivace a srovnání" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Motivace:**
@@ -228,6 +239,13 @@ Zkratky SE, SC a SB = společný emitor, kolektor a báze, u MOSFETu CS, CD a CG
 > ![](magistr/B2M31IASA/img/inf_system.svg)
 >
 > **Omezení analogem:** chyba vzniklá před A/D se už digitálně neopraví *[vlastní úvaha]*. Šum, offset, zkreslení a nesouběh omezí skutečný počet bitů (12 bitů = 72 dB, 1 LSB je $1/2^{12}$ = 0,025 % rozsahu) [[4, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=6), pásmo a doba ustálení rychlost, jitter a aliasing vzorkování, nízké napájení dynamiku. Výkonnost určuje nejhorší analogový blok, většinou A/D převodník. Schéma podle [[4, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=4).
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #02 (2:58 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Xcf6HzSiF7E" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/Xcf6HzSiF7E" title="IASA #02 – Typický informatický systém a omezení analogovými bloky" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -282,6 +300,13 @@ Celkové rozlišení a rychlost proto určuje nejhorší analogový blok, větš
 >
 > **Výhodnější může být:** šířka pásma, rychlost přeběhu, minimální napájení a příkon, dynamický rozsah při nízkém napájení, linearita velkého signálu, složitost a plocha, slučitelnost s CMOS [[4, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=12), [[4, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_uvod_analog_CZ.pdf&page=18).
 
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #03 (2:47 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/6v5R0sOktG4" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/6v5R0sOktG4" title="IASA #03 – Obecné schéma soustavy v proudovém módu a porovnání parametrů" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Linearizovaný dvojbran:**
@@ -318,6 +343,13 @@ Okolí pracuje většinou s napětím. Proto jsou na vstupu převodníky U→I, 
 > - **Tellegenův teorém:** $\sum_k u_ki_k = 0$. Plyne jen z Kirchhoffových zákonů, tedy z **topologie**; platí i pro nelineární a časově proměnné prvky [[6, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=3), [[6, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=9).
 > - **Kvazivýkony:** napětí ze sítě A a proudy z jiné sítě B se stejnou topologií: $\sum_k u_k^Ai_k^B = 0$ a $\sum_k u_k^Bi_k^A = 0$. Není to skutečný výkon [[6, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=6).
 > - **Přidružená síť** $\hat N$ se zvolí tak, aby zmizel příspěvek vnitřních větví: $\hat{\mathbf R} = \mathbf R^T$ (pasivní prvky zůstanou, řízené zdroje si prohodí vstup a výstup) [[6, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=13), [[6, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=14), [[6, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=19). Pak $\frac{U_o}{U_{in}}\big|_N = \frac{I_o}{I_{in}}\big|_{\hat N}$ [[6, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12).
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #04 (4:38 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/yh6G7w5E82M" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/yh6G7w5E82M" title="IASA #04 – Tellegenův teorém, kvazivýkony a přidružená transformace" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -365,6 +397,13 @@ Prvky sítě $\hat N$ zvolíme tak, aby vnitřní součet byl nula. Pro $\mathbf
 > 4. Aktivní prvky → přidružené s **prohozeným vstupem a výstupem**: napěťový zesilovač (VCVS) ↔ proudový zesilovač (CCCS) se stejným $A$; VCCS ($g_m$) a CCVS ($r$) zůstanou stejného typu, jen se otočí [[6, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=14); nulátor ↔ norátor [[6, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=17); OZ → proudový OZ (COA) [[6, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20).
 >
 > Výsledek: $\frac{I_o}{I_{in}} = \frac{U_o}{U_{in}}$. Naopak se postupuje stejně (dvojí transpozice) *[vlastní úvaha]*. Zachová se přenos a citlivosti [[6, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2), **ne impedance** *[vlastní úvaha]*.
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #05 (3:34 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/_F5RKw8YJKE" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/_F5RKw8YJKE" title="IASA #05 – Přidružená transformace: pravidla, postup a přehled prvků" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -445,6 +484,13 @@ Znaménka závisí na zvolených směrech. Pravidla jsou ze snímků, vysvětlen
 >
 > Zesílení je stejné. Napěťový má velký vstupní a malý výstupní odpor, proudový naopak [[6, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20).
 
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #06 (3:01 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/OrBPlTV2_yg" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/OrBPlTV2_yg" title="IASA #06 – Neinvertující zesilovač s OZ a jeho adjungovaná varianta (COA)" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Napěťový režim (vlevo).** Ideální OZ: $U_- = U_{in}$, do vstupu neteče proud, takže $U_{in} = U_o\dfrac{R_G}{R_G+R_F}$ [[6, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=20) a
@@ -488,6 +534,13 @@ V nulorovém modelu si nulátor na vstupu a norátor na výstupu jen vymění m�
 > **Odvození:** ve smyčce přechodů B–E platí $\sum_{CW}U_{BE} = \sum_{CCW}U_{BE}$; dosadíme $U_{BE} = U_T\ln\frac{I}{J_SA}$, součet logaritmů je logaritmus součinu a $U_T$, $J_S$ se zkrátí: $\ \prod_{CW}\frac{I_i}{A_i} = \prod_{CCW}\frac{I_j}{A_j}$ [[8, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=5), [[8, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=6), [[8, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=7).
 >
 > **Slovně:** při stejném počtu přechodů v obou směrech se součiny proudových hustot rovnají [[8, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=7), nezávisle na teplotě [[8, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=4). **Využití:** algebraická analýza násobiček, děliček, kvadrátorů, odmocnin a zrcadel [[9, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=4), [[9, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=5), [[9, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=6). V CMOS platí stejně ve slabé inverzi [[8, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=17), v silné má jiný tvar [[9, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-TLNB1.pdf&page=6): součty $\sqrt{I/(W/L)}$ *[vlastní úvaha]*.
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #07 (2:57 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/AtlNIQvM164" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/AtlNIQvM164" title="IASA #07 – Translineární princip: základ, odvození a využití v BJT a CMOS" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -537,6 +590,13 @@ $$
 >
 > S různými proudy T1, T2 vznikne násobička $I_o = I_xI_y/I_u$. **Gilbertova buňka** (4 kvadranty): $I_A-I_B = 2xy\,I_y$ [[8, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=14), [[8, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=16).
 
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #08 (2:59 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/C72vDuhrywk" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/C72vDuhrywk" title="IASA #08 – Translineární funkční bloky: kvadrátor a Gilbertova násobička" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+
 **📝 Vysvětlení**
 
 **Volba A: kvadrátor** (zapojení a rovnice výše, nejkratší odpověď). Příklad: $I_x$ = 200 µA, $I_u$ = 100 µA → 400 µA *[vlastní výpočet podle* [[8, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=16)*]*. S různými proudy T1 a T2 je to násobička a dělička $I_o = I_xI_y/I_u$ (jednokvadrantová, proudy musí být kladné) *[vlastní výpočet podle* [[8, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=7)*]*.
@@ -580,6 +640,13 @@ Výsledek je součin se správným znaménkem ve všech čtyřech kvadrantech, n
 > - Bipolární: $\frac{I_2}{I_1} = \frac{A_2}{A_1}\cdot\frac{1}{1+(1+A_2/A_1)/\beta}$. Unipolární: $\frac{I_2}{I_1} = \frac{(W/L)_2}{(W/L)_1}$, bez chyby od β [[10, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3), [[10, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25).
 > - **Násobný výstup:** další tranzistory na stejnou bázi (hradlo), kolektory oddělené; bipolárně $\frac{I_i}{I_0} = \frac{1}{1+(n+1)/\beta}$ [[10, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=5), [[10, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=19).
 > - **Racionální poměr** $p/q$: $q$ stejných jednotkových tranzistorů paralelně na vstupu, $p$ na výstupu (např. 3:2). $L$ se nemění [[10, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=8), [[10, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=21), [[10, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22).
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #09 (3:16 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/l6nkTSunNwU" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/l6nkTSunNwU" title="IASA #09 – Proudová zrcadla: základní zapojení, násobný výstup, poměr p:q a layout" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
@@ -642,6 +709,13 @@ Zásady: stejné tranzistory vedle sebe, stejná orientace, společná báze (hr
 > - **Kaskoda:** jen výstupní odpor ($\frac\beta2r_{CE}$, u MOS $g_mr_{ds}^2$) a Earlyho jev [[10, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=13), [[10, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=15); chyba od β je naopak asi $4/\beta$ [[10, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=13).
 >
 > Cena obou: výstup potřebuje aspoň $U_{BE}+U_{CE,sat}$ *[vlastní úvaha]*.
+
+<div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
+<strong>🎬 Videovysvětlení – IASA #10 (2:41 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/3-azf0G5Y-g" target="_blank" rel="noopener">YouTube ↗</a>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:0.55em;">
+<iframe src="https://www.youtube.com/embed/3-azf0G5Y-g" title="IASA #10 – Pokročilá proudová zrcadla: Wilsonovo a kaskádní zrcadlo" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
 
 **📝 Vysvětlení**
 
