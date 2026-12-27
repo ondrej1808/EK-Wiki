@@ -58,6 +58,8 @@ Všech 22 otázek, které jsou na stránkách cvičení předmětu `amp_mam` na 
 
 Celý displej se musí obnovit aspoň **50–60krát za sekundu**, lépe 100krát. Při $n$ číslicích přepínám $n$krát rychleji: $t = \dfrac{1}{n f}$. Pro 4 číslice a 50 Hz je to **5 ms** na číslici, pro 100 Hz **2,5 ms**. Moc rychle také ne: roste zátěž CPU a číslice prosvítají do sousedních. Jas klesne na $1/n$ *[vlastní úvaha]*.
 
+**Proč nestačí 24 Hz jako u filmu?** Film má 24 různých **obrázků** za sekundu, to stačí na plynulý pohyb. Clona promítačky ale každý obrázek ukáže dvakrát až třikrát, takže plátno **bliká** 48–72krát za sekundu. U displeje rozhoduje právě blikání: číslice mezi záblesky úplně zhasne, protože LED nemá dosvit. Při 24 Hz by to bylo vidět *[mimo podklady předmětu]*.
+
 **Zdroje k otázce**
 
 - [30] *Cvičení 2. GPIO a přerušení* (CourseWare): [[30]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/02)
