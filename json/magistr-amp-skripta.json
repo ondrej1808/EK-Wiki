@@ -3,7 +3,7 @@
  "questions": [
   {
    "type": "open",
-   "question": "Kombinační vs. sekvenční obvod; proč je čítač sekvenční?",
+   "question": "Podle čeho rozlišujeme kombinační a sekvenční obvod a proč mezi sekvenční nutně patří i jednoduchý čítač? Čím se liší výstupní funkce obou tříd?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -22,7 +22,7 @@
   },
   {
    "type": "open",
-   "question": "Proč se stav mění jen na hraně hodin; hazardy, determinismus",
+   "question": "Proč se v synchronním návrhu smí stav měnit jen na hraně společného hodinového signálu? Co v obvodu bez hodin způsobí, že se různě dlouhé cesty ustálí v různý čas (hazardy), a jak z pravidla „změna jen na hraně” plyne determinismus a skládatelnost?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -41,7 +41,7 @@
   },
   {
    "type": "open",
-   "question": "Časové parametry klopného obvodu D a maximální frekvence",
+   "question": "Které tři parametry charakterizují časování klopného obvodu D a co každý znamená? Jak z nich a z kritické cesty plyne vztah pro maximální hodinovou frekvenci a která cesta — nejdelší, nebo nejkratší — rozhoduje o setup a která o hold?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -60,7 +60,7 @@
   },
   {
    "type": "open",
-   "question": "Proč setup opraví zpomalení hodin, ale hold ne?",
+   "question": "U časování registru v synchronním obvodu se rozlišují podmínky setup a hold. Proč lze porušený setup napravit zpomalením hodin, ale porušený hold nikoli? Jak se porušený hold projeví a jak se odstraňuje?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -79,7 +79,7 @@
   },
   {
    "type": "open",
-   "question": "Metastabilita, dvoustupňový synchronizér, MTBF",
+   "question": "Kdy u klopného obvodu vzniká metastabilita a proč ji nelze fyzikálně zcela vyloučit? Jak ji omezuje dvoustupňový synchronizér, proč roste MTBF s časem vyhrazeným na ustálení exponenciálně a proč tentýž synchronizér nestačí pro vícebitovou sběrnici?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -98,7 +98,7 @@
   },
   {
    "type": "open",
-   "question": "Moore vs. Mealy",
+   "question": "Jaký je strukturální rozdíl mezi Mooreovým a Mealyho automatem a jak se projeví na výstupu (glitche, zpoždění)?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -117,7 +117,7 @@
   },
   {
    "type": "open",
-   "question": "Čtyři kroky syntézy obvodového řadiče",
+   "question": "Popište čtyři kroky syntézy obvodového řadiče — od stavového diagramu k hardwaru.",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -136,7 +136,7 @@
   },
   {
    "type": "open",
-   "question": "Datová cesta vs. řadič; vznik procesoru",
+   "question": "Co tvoří datovou cestu a co řadič? Jak z nich vznikne procesor (cyklus fetch–decode–execute)?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -155,7 +155,7 @@
   },
   {
    "type": "open",
-   "question": "Globální hodiny: výhody a cena; čtyřfázový handshake",
+   "question": "Jaké výhody a jakou cenu má globální hodinový signál? Popište čtyřfázový handshake <code>req</code>/<code>ack</code> a uveďte, kde se s handshakem v procesoru reálně potkáte.",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -174,7 +174,7 @@
   },
   {
    "type": "open",
-   "question": "Obvodový vs. mikroprogramový řadič",
+   "question": "Srovnejte obvodový a mikroprogramový řadič (rychlost, flexibilita) a přiřaďte je k filozofiím RISC a CISC.",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -193,7 +193,7 @@
   },
   {
    "type": "open",
-   "question": "Řídicí (mikro)slovo; horizontální vs. vertikální mikrokód",
+   "question": "Co je řídicí (mikro)slovo a jaký je rozdíl mezi horizontálním a vertikálním mikrokódem?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -212,7 +212,7 @@
   },
   {
    "type": "open",
-   "question": "Proč nestačí jeden LR; zásobník",
+   "question": "Proč jediný návratový registr (<code>LR</code>) nestačí pro vnořená volání a jak to řeší zásobník (LIFO, <code>SP</code>, PUSH/POP)?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -231,7 +231,7 @@
   },
   {
    "type": "open",
-   "question": "Dvě úrovně zásobníku",
+   "question": "Vysvětlete „dvě úrovně zásobníku” — co řeší µ-zásobník a co programový zásobník a co mají společného?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -250,7 +250,7 @@
   },
   {
    "type": "open",
-   "question": "Instrukce jako rutina v mikroprogramu",
+   "question": "V jakém smyslu je každá instrukce ISA rutinou v mikroprogramu a procesor smyčkou fetch–dispatch–vykonej?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -269,7 +269,7 @@
   },
   {
    "type": "open",
-   "question": "Cortex-M jako datová cesta + řadič",
+   "question": "V jakém smyslu je jádro ARM Cortex-M tatáž datová cesta řízená řadičem, kterou jsme složili z hradel a registrů? Co v něm poznáte z registrů, ALU a sběrnice?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -288,7 +288,7 @@
   },
   {
    "type": "open",
-   "question": "Memory-mapped I/O a <code>volatile</code>",
+   "question": "Jak umožňuje memory-mapped I/O ovládat periferie bez zvláštních I/O instrukcí? Co se fyzicky stane při zápisu do registru periferie a proč je nutné <code>volatile</code>?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -307,7 +307,7 @@
   },
   {
    "type": "open",
-   "question": "AHB/APB a bus matrix",
+   "question": "Jak se sdílená sběrnice promítá do dvojice AHB/APB a k čemu slouží bus matrix?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -326,7 +326,7 @@
   },
   {
    "type": "open",
-   "question": "SP, LR, PC a zásobník",
+   "question": "Jak registry se zvláštní rolí (<code>SP</code>, <code>LR</code>, <code>PC</code>) navazují na zásobník a návrat z podprogramu?",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -345,7 +345,7 @@
   },
   {
    "type": "open",
-   "question": "Blikání LED jako souhrn kapitoly",
+   "question": "Na příkladu blikání LED (cvičení 1) vysvětlete, jak se v několika řádcích potká celá kapitola — povolení hodin, memory-mapped registr a klopný obvod ve výstupu pinu.",
    "subsetPath": [
     "AMP",
     "1. Od klopného obvodu k procesoru",
@@ -364,7 +364,7 @@
   },
   {
    "type": "open",
-   "question": "Proč nejdřív povolit hodiny periferie?",
+   "question": "Proč musí být úplně prvním krokem při práci s libovolnou periferií povolení jejích hodin? Co se stane, když to vynecháte?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -383,7 +383,7 @@
   },
   {
    "type": "open",
-   "question": "RC oscilátor vs. krystal; volba pro USB",
+   "question": "Srovnejte interní RC oscilátor a krystal z hlediska přesnosti, doby náběhu a ceny. Pro USB byste zvolili který a proč?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -402,7 +402,7 @@
   },
   {
    "type": "open",
-   "question": "Vzor „ON → RDY“",
+   "question": "Vysvětlete vzor „ON → RDY”. Proč nelze hned po nastavení <code>xON</code> spustit PLL a jak hardware pozná, že je zdroj ustálený?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -421,7 +421,7 @@
   },
   {
    "type": "open",
-   "question": "Řetězec PLL M / N / P",
+   "question": "Jak z nízké vstupní frekvence vznikne systémový takt — proč PLL nejdřív dělí (<code>PLL_M</code>), pak násobí (<code>PLL_N</code>) a zase dělí (<code>PLL_P</code>)? Ověřte na <code>HSE = 8 MHz</code>, <code>M = 8</code>, <code>N = 336</code>, <code>P = 2</code>.",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -440,7 +440,7 @@
   },
   {
    "type": "open",
-   "question": "Wait states Flash",
+   "question": "Proč musí rychlé jádro čekat na pomalejší paměť Flash (wait states) a co by se stalo bez nich?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -459,7 +459,7 @@
   },
   {
    "type": "open",
-   "question": "Clock Security System (CSS)",
+   "question": "Jak STM32 chrání systém proti výpadku krystalu HSE (Clock Security System) a jaký princip návrhu spolehlivých systémů tím ztělesňuje?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -478,7 +478,7 @@
   },
   {
    "type": "open",
-   "question": "Registry konfigurace GPIO pinu",
+   "question": "Proč se jeden GPIO pin konfiguruje hned několika registry? Co určuje každý z registrů <code>MODER</code>, <code>OTYPER</code>, <code>OSPEEDR</code> a <code>PUPDR</code>?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -497,7 +497,7 @@
   },
   {
    "type": "open",
-   "question": "Push-pull vs. open-drain; I2C",
+   "question": "Vysvětlete rozdíl push-pull vs. open-drain. Proč sběrnice I2C vyžaduje open-drain?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -516,7 +516,7 @@
   },
   {
    "type": "open",
-   "question": "Read-modify-write do ODR vs. BSRR",
+   "question": "Proč je přímý zápis do <code>ODR</code> (read-modify-write) náchylný na souběh s přerušením a jak to řeší <code>BSRR</code>?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -535,7 +535,7 @@
   },
   {
    "type": "open",
-   "question": "Režim po resetu; nejnižší spotřeba",
+   "question": "V jakém režimu jsou piny po resetu a proč je to bezpečné? Který režim má nejnižší spotřebu a proč?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -554,7 +554,7 @@
   },
   {
    "type": "open",
-   "question": "Alternativní funkce",
+   "question": "Proč se pin „odevzdá” vnitřní periferii přes alternativní funkci a co by bez toho nefungovalo (např. výstup časovače na pinu)?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -573,7 +573,7 @@
   },
   {
    "type": "open",
-   "question": "ISR vs. běžné volání funkce",
+   "question": "Čím se liší obsluha přerušení od běžného volání funkce (spuštění, kontext, režim, návrat)?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -592,7 +592,7 @@
   },
   {
    "type": "open",
-   "question": "Automaticky ukládané registry",
+   "question": "Které registry uloží hardware při vstupu do přerušení a proč právě tuto sadu? Co umožní, že se ISR píše jako obyčejná C-funkce?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -611,7 +611,7 @@
   },
   {
    "type": "open",
-   "question": "Preempce, tail-chaining, late-arrival",
+   "question": "Vysvětlete preempci, tail-chaining a late-arrival. Jak každý z nich přispívá k nízké a deterministické latenci?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -630,7 +630,7 @@
   },
   {
    "type": "open",
-   "question": "<code>volatile</code> a kritická sekce",
+   "question": "Proč musí být proměnná sdílená mezi ISR a hlavní smyčkou <code>volatile</code>? Kdy <code>volatile</code> nestačí a je nutná kritická sekce?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -649,7 +649,7 @@
   },
   {
    "type": "open",
-   "question": "EXTI mezi pinem a NVIC; příznak",
+   "question": "Proč GPIO pin sám přerušení negeneruje a jakou roli hraje řadič EXTI mezi pinem a NVIC? Co se musí stát s příznakem zdroje na konci obsluhy a proč?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -668,7 +668,7 @@
   },
   {
    "type": "open",
-   "question": "SysTick vs. TIMx",
+   "question": "Čím se SysTick liší od periferních časovačů <code>TIMx</code> a proč je právě díky těmto vlastnostem vhodný jako přenositelná systémová časová základna?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -687,7 +687,7 @@
   },
   {
    "type": "open",
-   "question": "Perioda přetečení; PSC/ARR pro 1 ms",
+   "question": "Odvoďte vztah pro periodu přetečení časovače a navrhněte <code>PSC</code>/<code>ARR</code> pro 1 ms při <code>f_TIM = 84 MHz</code>.",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -706,7 +706,7 @@
   },
   {
    "type": "open",
-   "question": "Střída PWM a plynulá změna",
+   "question": "Jak se počítá střída PWM? Jak ji za běhu plynule změníte, aniž by výstup zakmital, a jaký hardwarový mechanismus to zajišťuje?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -725,7 +725,7 @@
   },
   {
    "type": "open",
-   "question": "Hranově vs. středově zarovnaná PWM",
+   "question": "Vysvětlete rozdíl mezi hranově a středově zarovnanou PWM. Proč se center-aligned hodí pro řízení motorů?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -744,7 +744,7 @@
   },
   {
    "type": "open",
-   "question": "Mrtvý čas (dead-time)",
+   "question": "K čemu slouží mrtvý čas u komplementárních výstupů a jaký problém řeší?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -763,7 +763,7 @@
   },
   {
    "type": "open",
-   "question": "Input capture a měření periody",
+   "question": "Jak režim input capture změří periodu vnějšího signálu? Na co si dát pozor u běžícího čítače?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -782,7 +782,7 @@
   },
   {
    "type": "open",
-   "question": "TRGO a master–slave",
+   "question": "Jak umožní signál TRGO (propojení master–slave), aby jeden časovač spouštěl druhý nebo ADC/DAC bez zásahu procesoru? Jaký obecný princip za tím stojí?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -801,7 +801,7 @@
   },
   {
    "type": "open",
-   "question": "Režim enkodéru",
+   "question": "Jak časovač v režimu enkodéru dekóduje polohu z kvadraturních signálů A/B a proč nepotřebuje přerušení?",
    "subsetPath": [
     "AMP",
     "2. Čas, hodiny a periferie",
@@ -820,7 +820,7 @@
   },
   {
    "type": "open",
-   "question": "Úrovně abstrakce přístupu k periferiím",
+   "question": "Vyjmenujte úrovně abstrakce přístupu k periferiím a uveďte kompromis, který každá řeší.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -839,7 +839,7 @@
   },
   {
    "type": "open",
-   "question": "Síla a nebezpečí textové substituce",
+   "question": "V čem spočívá síla i nebezpečí toho, že preprocesor pracuje jako čistá textová substituce před překladem? (Ilustrujte na spojování jmen operátorem <code>##</code>.)",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -858,7 +858,7 @@
   },
   {
    "type": "open",
-   "question": "Závorky v makrech",
+   "question": "Proč se každý argument makra i celý výraz obalují závorkami? Uveďte chybu, kterou to brání.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -877,7 +877,7 @@
   },
   {
    "type": "open",
-   "question": "Požadavky na ISR; rychlá ISR + odložené zpracování",
+   "question": "Jaké jsou požadavky na ISR a proč? Vysvětlete vzor „rychlá ISR + odložené zpracování”.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -896,7 +896,7 @@
   },
   {
    "type": "open",
-   "question": "<code>static inline</code> místo parametrického makra",
+   "question": "Proč se ve vestavném kódu dává přednost <code>static inline</code> funkci před parametrickým makrem?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -915,7 +915,7 @@
   },
   {
    "type": "open",
-   "question": "Fáze překladu",
+   "question": "Proč překlad probíhá v oddělených fázích (preprocesor → překladač → assembler → linker) a co která fáze do výsledku přidává?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -934,7 +934,7 @@
   },
   {
    "type": "open",
-   "question": "Prolog a epilog na <code>-O0</code>",
+   "question": "Popište prolog a epilog funkce na <code>-O0</code>. Co se ukládá na zásobník a proč?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -953,7 +953,7 @@
   },
   {
    "type": "open",
-   "question": "Transformace <code>-O2</code> u <code>sum()</code>",
+   "question": "Jaké transformace provede <code>-O2</code> s jednoduchou smyčkou sčítající pole celých čísel (v textu funkce <code>sum()</code>) a proč je výsledek rychlejší? Uveďte alespoň dvě konkrétní transformace.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -972,7 +972,7 @@
   },
   {
    "type": "open",
-   "question": "<code>volatile</code> u čekací smyčky",
+   "question": "Vysvětlete na čekací smyčce, proč je u hardwarového registru nutné <code>volatile</code>.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -991,7 +991,7 @@
   },
   {
    "type": "open",
-   "question": "<code>volatile</code> vs. bariéra vs. kritická sekce",
+   "question": "Čím se liší <code>volatile</code>, paměťová bariéra a kritická sekce? Pro jaký problém je každá z nich?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1010,7 +1010,7 @@
   },
   {
    "type": "open",
-   "question": "ABI",
+   "question": "Co je ABI a proč ho musí dodržovat všechny objektové soubory a knihovny?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1029,7 +1029,7 @@
   },
   {
    "type": "open",
-   "question": "Caller-saved vs. callee-saved",
+   "question": "Vysvětlete rozdíl mezi caller-saved a callee-saved registry. Které to jsou v AAPCS?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1048,7 +1048,7 @@
   },
   {
    "type": "open",
-   "question": "Pevná konvence pro argumenty",
+   "question": "Proč musí být předání argumentů a návratové hodnoty pevně dané konvencí, a jak to AAPCS řeší pro celočíselné argumenty?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1067,7 +1067,7 @@
   },
   {
    "type": "open",
-   "question": "Osmibajtové zarovnání zásobníku",
+   "question": "Co znamená 8bajtové zarovnání zásobníku a proč je <code>push {r4}</code> samotné porušení AAPCS?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1086,7 +1086,7 @@
   },
   {
    "type": "open",
-   "question": "Rámec zásobníku a hlídání přetečení",
+   "question": "Popište pořadí položek v rámci zásobníku a jak se hlídá jeho přetečení.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1105,7 +1105,7 @@
   },
   {
    "type": "open",
-   "question": "Kompilační jednotka",
+   "question": "Co je kompilační jednotka a jak spolu jednotky komunikují? Proč je to základ modularity.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1124,7 +1124,7 @@
   },
   {
    "type": "open",
-   "question": "Hlavička vs. zdroj; include guard; <code>static</code>",
+   "question": "Co patří do hlavičky a co do zdroje? K čemu slouží include guard a <code>static</code> u funkcí.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1143,7 +1143,7 @@
   },
   {
    "type": "open",
-   "question": "Neprůhledný typ (opaque handle)",
+   "question": "Vysvětlete neprůhledný typ (opaque handle) a uveďte, co tím modul získá.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1162,7 +1162,7 @@
   },
   {
    "type": "open",
-   "question": "Skrytý stav a návratové kódy",
+   "question": "Proč dobré API ovladače skrývá vnitřní stav a chyby hlásí návratovými kódy? Co tím získá volající kód?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1181,7 +1181,7 @@
   },
   {
    "type": "open",
-   "question": "Asynchronní ovladač: fronta a callback",
+   "question": "Jak se realizuje asynchronní ovladač přes frontu a přes callback? Jak souvisí s vzorem „rychlá ISR”.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1200,7 +1200,7 @@
   },
   {
    "type": "open",
-   "question": "Oddělení HW vrstvy (HAL / BSP)",
+   "question": "Jak oddělení HW vrstvy přispívá k přenositelnosti a testovatelnosti kódu?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1219,7 +1219,7 @@
   },
   {
    "type": "open",
-   "question": "Velikost kódu a RAM jako rozpočet",
+   "question": "Proč je ve vestavném systému velikost kódu i RAM rozpočtová položka a jak se sleduje?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1238,7 +1238,7 @@
   },
   {
    "type": "open",
-   "question": "WCET",
+   "question": "Co je WCET a které konstrukce ho porušují? Proč „průměrně rychlé” nestačí.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1257,7 +1257,7 @@
   },
   {
    "type": "open",
-   "question": "Proč ne <code>malloc</code>",
+   "question": "Vyjmenujte důvody, proč se na vestavném cíli vyhýbáme <code>malloc</code>. Čím ho nahradíme?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1276,7 +1276,7 @@
   },
   {
    "type": "open",
-   "question": "Rekurze a přetečení zásobníku",
+   "question": "Proč je zakázána rekurze a jak se hlídá přetečení zásobníku?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1295,7 +1295,7 @@
   },
   {
    "type": "open",
-   "question": "Přetečení znaménkového vs. bezznaménkového čísla",
+   "question": "Proč je přetečení znaménkového celého čísla nebezpečnější než bezznaménkového?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1314,7 +1314,7 @@
   },
   {
    "type": "open",
-   "question": "Vrstvy robustnosti",
+   "question": "Ve vestavném systému chybí výjimky a záchranná síť. Jakými vrstvami se proto buduje robustnost proti chybám za běhu? Uveďte alespoň tři.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1333,7 +1333,7 @@
   },
   {
    "type": "open",
-   "question": "Co je MISRA-C",
+   "question": "Co je MISRA-C, kde se normativně vyžaduje a jakým třem kategoriím chování se vyhýbá?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1352,7 +1352,7 @@
   },
   {
    "type": "open",
-   "question": "Kategorie pravidel a odchylka",
+   "question": "Vysvětlete kategorie pravidel (mandatory/required/advisory) a proces odchylky.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1371,7 +1371,7 @@
   },
   {
    "type": "open",
-   "question": "Vynucování; statická analýza",
+   "question": "Jak se MISRA vynucuje a proč je statická analýza levnější než ladění na cíli?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1390,7 +1390,7 @@
   },
   {
    "type": "open",
-   "question": "Ariane 5 a konverze",
+   "question": "Uveďte na příkladu Ariane 5, jakou třídu chyb řeší pravidla o konverzích.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1409,7 +1409,7 @@
   },
   {
    "type": "open",
-   "question": "MISRA jako disciplína návrhu",
+   "question": "Proč je MISRA spíš disciplína návrhu než seznam zákazů?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1428,7 +1428,7 @@
   },
   {
    "type": "open",
-   "question": "JTAG vs. SWD",
+   "question": "Čím se liší JTAG a SWD a proč je SWD na Cortex-M dnešním standardem?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1447,7 +1447,7 @@
   },
   {
    "type": "open",
-   "question": "Breakpoint (FPB) vs. watchpoint (DWT)",
+   "question": "Vysvětlete rozdíl mezi breakpointem (FPB) a watchpointem (DWT) a kdy který použijete.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1466,7 +1466,7 @@
   },
   {
    "type": "open",
-   "question": "Trace (ITM/SWO, ETM)",
+   "question": "Co umožní trace (ITM/SWO, ETM), čeho se breakpointem nedosáhne?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1485,7 +1485,7 @@
   },
   {
    "type": "open",
-   "question": "Semihosting vs. RTT",
+   "question": "Porovnejte semihosting a RTT z hlediska vlivu na běh jádra.",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1504,7 +1504,7 @@
   },
   {
    "type": "open",
-   "question": "Analýza HardFault",
+   "question": "Jak po pádu do HardFault zjistíte adresu a příčinu chyby?",
    "subsetPath": [
     "AMP",
     "3. Od C k běžícímu obrazu",
@@ -1523,7 +1523,7 @@
   },
   {
    "type": "open",
-   "question": "Výhoda jednoho adresového prostoru",
+   "question": "Proč je výhodné, že paměti i periferie leží v jednom adresovém prostoru a přistupuje se k nim týmiž instrukcemi?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1542,7 +1542,7 @@
   },
   {
    "type": "open",
-   "question": "Startup kód, <code>.data</code> a <code>.bss</code>",
+   "question": "Co dělá startup kód s <code>.data</code> a <code>.bss</code> a proč musí počáteční hodnoty <code>.data</code> ležet ve Flash?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1561,7 +1561,7 @@
   },
   {
    "type": "open",
-   "question": "VTOR a bootloader",
+   "question": "Proč musí aplikace spuštěná za bootloaderem přesměrovat tabulku vektorů (VTOR) a co by se stalo bez toho?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1580,7 +1580,7 @@
   },
   {
    "type": "open",
-   "question": "DMA a CCM RAM",
+   "question": "Proč nelze umístit DMA buffer do CCM RAM?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1599,7 +1599,7 @@
   },
   {
    "type": "open",
-   "question": "Úloha linkeru a linker script",
+   "question": "Proč je při překladu potřeba linker (co dělá se sekcemi z více objektů) a jak linker script řídí jejich umístění v paměti?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1618,7 +1618,7 @@
   },
   {
    "type": "open",
-   "question": "Load vs. run adresa <code>.data</code>",
+   "question": "Proč musí mít <code>.data</code> odlišnou load a run adresu a kdo kopii provede?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1637,7 +1637,7 @@
   },
   {
    "type": "open",
-   "question": "Automatická registrace ovladačů přes vlastní sekci",
+   "question": "Jak linker realizuje automatickou registraci ovladačů přes vlastní sekci?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1656,7 +1656,7 @@
   },
   {
    "type": "open",
-   "question": "Varianta libc",
+   "question": "Jaký kompromis (velikost kódu vs. funkčnost) řeší volba varianty libc na embedded cíli?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1675,7 +1675,7 @@
   },
   {
    "type": "open",
-   "question": "Syscall na bare-metal; <code>printf</code> na UART",
+   "question": "Co je syscall na bare-metal a jak se <code>printf</code> napojí na UART?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1694,7 +1694,7 @@
   },
   {
    "type": "open",
-   "question": "SRAM buňka vs. registr periferie; <code>volatile</code>",
+   "question": "Čím se liší přístup k buňce SRAM a k registru periferie a proč to vyžaduje <code>volatile</code>?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1713,7 +1713,7 @@
   },
   {
    "type": "open",
-   "question": "Device memory",
+   "question": "Co znamená „device memory” a proč se periferie nesmí cacheovat?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1732,7 +1732,7 @@
   },
   {
    "type": "open",
-   "question": "Read-modify-write hazard na ODR",
+   "question": "Vysvětlete read-modify-write hazard na <code>GPIOA-&gt;ODR |= (1&lt;&lt;5)</code> a jak ho <code>BSRR</code> odstraní.",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1751,7 +1751,7 @@
   },
   {
    "type": "open",
-   "question": "Proč víc protokolů AMBA",
+   "question": "Proč AMBA nabízí víc protokolů místo jednoho univerzálního?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1770,7 +1770,7 @@
   },
   {
    "type": "open",
-   "question": "Bus matrix a souběh",
+   "question": "Jak bus matrix umožní souběžný běh jádra a DMA a kdy souběh zmizí?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1789,7 +1789,7 @@
   },
   {
    "type": "open",
-   "question": "Zřetězená AHB",
+   "question": "Co znamená, že je AHB „zřetězená”, a jak to zvyšuje propustnost?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1808,7 +1808,7 @@
   },
   {
    "type": "open",
-   "question": "Drahý přístup k APB",
+   "question": "Proč je přístup k APB periferii dražší než k AHB a co z toho plyne pro umístění rychlých datových proudů?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1827,7 +1827,7 @@
   },
   {
    "type": "open",
-   "question": "Fixní priorita vs. round-robin",
+   "question": "Porovnejte fixní prioritu a round-robin arbitráž — výhody a rizika každé.",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1846,7 +1846,7 @@
   },
   {
    "type": "open",
-   "question": "Wait states Flash vs. SRAM; prefetch a cache",
+   "question": "Proč Flash potřebuje wait states a SRAM ne? Jak je prefetch/cache zmírní?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1865,7 +1865,7 @@
   },
   {
    "type": "open",
-   "question": "Paměťová zeď a cache",
+   "question": "Co je paměťová zeď a jak na ni cache odpovídá (princip lokality)?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1884,7 +1884,7 @@
   },
   {
    "type": "open",
-   "question": "Datová cache u M0–M4 vs. M7",
+   "question": "Proč M0–M4 obvykle nemají datovou cache a co M7 za cache „platí”?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1903,7 +1903,7 @@
   },
   {
    "type": "open",
-   "question": "Jak pracuje <code>malloc</code>/<code>free</code>",
+   "question": "Jak pracuje <code>malloc</code>/<code>free</code> a proč má proměnlivou dobu běhu?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1922,7 +1922,7 @@
   },
   {
    "type": "open",
-   "question": "Fragmentace",
+   "question": "Co je fragmentace a proč je v dlouho běžícím zařízení nebezpečná?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1941,7 +1941,7 @@
   },
   {
    "type": "open",
-   "question": "<code>malloc</code> v kritickém kódu jako riziko",
+   "question": "Proč je <code>malloc</code> v kritickém embedded kódu riziko? (Uveďte důvody z hlediska determinismu, paměti a selhání.)",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1960,7 +1960,7 @@
   },
   {
    "type": "open",
-   "question": "Pool vs. arena",
+   "question": "Kdy zvolíte pool a kdy arenu a co každý z nich zaručuje oproti <code>malloc</code>?",
    "subsetPath": [
     "AMP",
     "4. Paměť a systémové sběrnice",
@@ -1979,7 +1979,7 @@
   },
   {
    "type": "open",
-   "question": "Per-sample přerušení: 10 ksps vs. 1 Msps",
+   "question": "Proč je per-sample přerušení nevhodné pro proud 1 Msps, ačkoli pro 10 ksps funguje dobře? Odhadněte zatížení jádra v obou případech.",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -1998,7 +1998,7 @@
   },
   {
    "type": "open",
-   "question": "Overrun vs. underrun",
+   "question": "Co je rozdíl mezi overrunem a underrunem a u kterého směru přenosu každý nastává?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2017,7 +2017,7 @@
   },
   {
    "type": "open",
-   "question": "Determinismus DMA",
+   "question": "Vysvětlete, proč determinismus DMA přenosu nezávisí na okamžitém zatížení procesoru — a proč je to pro regulační smyčku důležité.",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2036,7 +2036,7 @@
   },
   {
    "type": "open",
-   "question": "Periferie ↔ paměť vs. paměť ↔ paměť",
+   "question": "Čím se v konfiguraci DMA liší přenos periferie↔paměť od kopie paměť↔paměť (směr, inkrementace adres)?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2055,7 +2055,7 @@
   },
   {
    "type": "open",
-   "question": "DMA buffer a zásobník v různých bankách SRAM",
+   "question": "Proč se vyplatí umístit DMA buffer a zásobník procesoru do různých SRAM bank?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2074,7 +2074,7 @@
   },
   {
    "type": "open",
-   "question": "Half-transfer přerušení",
+   "question": "K čemu slouží half-transfer přerušení a proč ho samotné transfer-complete nenahradí?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2093,7 +2093,7 @@
   },
   {
    "type": "open",
-   "question": "Cirkulární režim",
+   "question": "Proč cirkulární režim DMA umožní nekonečný datový proud bez zásahu procesoru — co se stane s čítačem a adresou na konci bloku?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2112,7 +2112,7 @@
   },
   {
    "type": "open",
-   "question": "PWM + RC filtr vs. DAC pro audio",
+   "question": "Proč PWM s RC filtrem nestačí na generování audio signálu a DAC ano?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2131,7 +2131,7 @@
   },
   {
    "type": "open",
-   "question": "Binárně vážený žebřík vs. R-2R",
+   "question": "Proč je binárně vážený žebřík nepraktický a co řeší R-2R?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2150,7 +2150,7 @@
   },
   {
    "type": "open",
-   "question": "Major-carry glitch a termometrické kódování",
+   "question": "Co je major-carry glitch a proč u něj hrozí i nemonotonicita? Jak ji odstraní termometrické kódování?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2169,7 +2169,7 @@
   },
   {
    "type": "open",
-   "question": "Co omezuje vzorkovací frekvenci DAC",
+   "question": "Co omezuje maximální vzorkovací frekvenci DAC?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2188,7 +2188,7 @@
   },
   {
    "type": "open",
-   "question": "Rekonstrukční filtr a anti-aliasing",
+   "question": "K čemu slouží rekonstrukční filtr a jak souvisí s anti-aliasingem u ADC?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2207,7 +2207,7 @@
   },
   {
    "type": "open",
-   "question": "Změna frekvence bez změny tabulky",
+   "question": "Jak v sestavě tabulka→časovač→DMA→DAC změníte výstupní frekvenci, aniž byste sáhli na tabulku?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2226,7 +2226,7 @@
   },
   {
    "type": "open",
-   "question": "Lineární doba převodu SAR ADC",
+   "question": "Proč doba převodu SAR ADC roste lineárně s počtem bitů?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2245,7 +2245,7 @@
   },
   {
    "type": "open",
-   "question": "Aliasing",
+   "question": "Co je aliasing a proč ho nelze odstranit softwarem po vzorkování?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2264,7 +2264,7 @@
   },
   {
    "type": "open",
-   "question": "ADC z časovaného přerušení",
+   "question": "Proč je špatné spouštět ADC z časovaného přerušení a co použít místo toho?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2283,7 +2283,7 @@
   },
   {
    "type": "open",
-   "question": "Regular vs. injected skupina",
+   "question": "Jaký je rozdíl mezi regular a injected skupinou a k čemu se každá hodí?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2302,7 +2302,7 @@
   },
   {
    "type": "open",
-   "question": "Vysokoimpedanční zdroj a doba vzorkování",
+   "question": "Proč potřebuje vysokoimpedanční zdroj delší dobu vzorkování?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2321,7 +2321,7 @@
   },
   {
    "type": "open",
-   "question": "Převzorkování",
+   "question": "Jak převzorkování vymění rychlost za rozlišení?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2340,7 +2340,7 @@
   },
   {
    "type": "open",
-   "question": "Řetězec časovač → ADC → DMA → buffer",
+   "question": "Rozepište řetězec časovač→ADC→DMA→buffer a uveďte, který článek je producent a který konzument.",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2359,7 +2359,7 @@
   },
   {
    "type": "open",
-   "question": "Proč ne zámek mezi DMA a aplikací",
+   "question": "Proč mezi DMA a aplikací nelze korektnost zajistit zámkem a co ji zajišťuje místo toho?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2378,7 +2378,7 @@
   },
   {
    "type": "open",
-   "question": "Indexy kruhového bufferu: <code>volatile</code> nestačí",
+   "question": "Proč musí být indexy kruhového bufferu <code>volatile</code> a proč to samo o sobě nestačí?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2397,7 +2397,7 @@
   },
   {
    "type": "open",
-   "question": "Dvojitý buffer s HT + TC",
+   "question": "Jak dvojitý buffer s HT+TC zaručuje, že se okno zápisu DMA a okno zpracování nepřekryjí?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2416,7 +2416,7 @@
   },
   {
    "type": "open",
-   "question": "M7: DMA do cacheovaného bufferu, stará data",
+   "question": "Na M7 přijímáte data přes DMA do cacheovaného bufferu a čtete stará data — co se stalo a jak to napravit?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2435,7 +2435,7 @@
   },
   {
    "type": "open",
-   "question": "Zarovnání DMA bufferu na řádek cache",
+   "question": "Proč musí být DMA buffer zarovnaný na řádek cache?",
    "subsetPath": [
     "AMP",
     "5. Datový tok bez procesoru: DMA, převodníky a buffery",
@@ -2454,7 +2454,7 @@
   },
   {
    "type": "open",
-   "question": "Proč neexistuje univerzální sběrnice",
+   "question": "Proč nemůže existovat jediná univerzální sběrnice?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2473,7 +2473,7 @@
   },
   {
    "type": "open",
-   "question": "Synchronní vs. asynchronní",
+   "question": "Vysvětlete rozdíl synchronní/asynchronní a co každá platí.",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2492,7 +2492,7 @@
   },
   {
    "type": "open",
-   "question": "Diferenciální signalizace",
+   "question": "Jak diferenciální signalizace získává odolnost a dosah?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2511,7 +2511,7 @@
   },
   {
    "type": "open",
-   "question": "On-board vs. field sběrnice",
+   "question": "Čím se liší svět on-board a field sběrnic?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2530,7 +2530,7 @@
   },
   {
    "type": "open",
-   "question": "Výběr zařízení u SPI",
+   "question": "Jak SPI vybírá, s kým mluví, a proč to neškáluje počtem zařízení?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2549,7 +2549,7 @@
   },
   {
    "type": "open",
-   "question": "Open-drain u I2C",
+   "question": "Proč je SDA/SCL u I2C open-drain a co to umožní?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2568,7 +2568,7 @@
   },
   {
    "type": "open",
-   "question": "Clock stretching a ACK v I2C",
+   "question": "Jakými mechanismy I2C zajistí spolehlivý přenos i mezi různě rychlými zařízeními (role clock stretchingu a potvrzení ACK)?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2587,7 +2587,7 @@
   },
   {
    "type": "open",
-   "question": "SPI vs. I2C",
+   "question": "Podle čeho se mezi SPI a I2C rozhodnete?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2606,7 +2606,7 @@
   },
   {
    "type": "open",
-   "question": "1-Wire: data i napájení po jednom vodiči",
+   "question": "Jak 1-Wire přenese po jediném vodiči data i napájení?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2625,7 +2625,7 @@
   },
   {
    "type": "open",
-   "question": "I3C oproti I2C",
+   "question": "Co I3C přidává k I2C a proč je to cenné pro senzorové systémy?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2644,7 +2644,7 @@
   },
   {
    "type": "open",
-   "question": "I2S, DMA a převodníky",
+   "question": "Proč je I2S přirozeně spjato s DMA a převodníky z přednášky 5?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2663,7 +2663,7 @@
   },
   {
    "type": "open",
-   "question": "Asynchronní rámec UART; baud",
+   "question": "Co je asynchronní rámec UART a proč se obě strany musí dohodnout na baudu?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2682,7 +2682,7 @@
   },
   {
    "type": "open",
-   "question": "RS-232 vs. RS-485",
+   "question": "Čím se liší fyzická vrstva RS-232 a RS-485 a jaký to má důsledek pro dosah a topologii?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2701,7 +2701,7 @@
   },
   {
    "type": "open",
-   "question": "Proč diferenciální přenos potlačí rušení",
+   "question": "Proč diferenciální přenos potlačí rušení?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2720,7 +2720,7 @@
   },
   {
    "type": "open",
-   "question": "Zakončení impedancí $Z_0$; odbočky a topologie",
+   "question": "Proč se vedení zakončuje impedancí $Z_0$ na obou koncích a jak s tím souvisí délka odboček a volba topologie?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2739,7 +2739,7 @@
   },
   {
    "type": "open",
-   "question": "Galvanická izolace; level shifting u I2C",
+   "question": "Jaký problém řeší galvanická izolace a kdy je nutná? Jak souvisí s posunem napěťových úrovní (level shifting) u I2C?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2758,7 +2758,7 @@
   },
   {
    "type": "open",
-   "question": "Zprávově orientovaný CAN",
+   "question": "Co znamená, že je CAN „zprávově orientovaný”, a jak se liší od adresování uzlů?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2777,7 +2777,7 @@
   },
   {
    "type": "open",
-   "question": "Nedestruktivní arbitráž CAN",
+   "question": "Jak funguje nedestruktivní arbitráž na sběrnici CAN a proč zaručí determinismus (přednost nejprioritnější zprávy)?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2796,7 +2796,7 @@
   },
   {
    "type": "open",
-   "question": "LIN jako pod-sběrnice pod CAN",
+   "question": "Proč se LIN zapojuje jako pod-sběrnice pod CAN?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2815,7 +2815,7 @@
   },
   {
    "type": "open",
-   "question": "DALI",
+   "question": "Co je na DALI „doménového” a proč mu pomalost nevadí?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2834,7 +2834,7 @@
   },
   {
    "type": "open",
-   "question": "Syrové bajty nestačí",
+   "question": "Proč syrový přenos bytů po sběrnici nestačí a co přidává protokol nad ní?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2853,7 +2853,7 @@
   },
   {
    "type": "open",
-   "question": "Oddělovač vs. délkový prefix; COBS",
+   "question": "Porovnejte rámcování oddělovačem a délkovým prefixem; k čemu slouží COBS?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2872,7 +2872,7 @@
   },
   {
    "type": "open",
-   "question": "CRC, ACK, sekvenční čísla, retransmise",
+   "question": "Jakou roli hraje CRC a jak se spolu s ACK, sekvenčními čísly a retransmisí zajistí spolehlivé doručení?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2891,7 +2891,7 @@
   },
   {
    "type": "open",
-   "question": "Marshalling; proč ne <code>memcpy</code> struktury",
+   "question": "Co je marshalling a proč se nesmí posílat C struktura přímo přes <code>memcpy</code>?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2910,7 +2910,7 @@
   },
   {
    "type": "open",
-   "question": "Deserializace nedůvěryhodného vstupu",
+   "question": "Proč je deserializace nedůvěryhodného vstupu bezpečnostní problém a jakými kontrolami (LEN, meze polí, CRC před použitím) se ošetří?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2929,7 +2929,7 @@
   },
   {
    "type": "open",
-   "question": "Konečný automat pro příjem rámce",
+   "question": "Jak konečný automat rozpozná rámec v datovém proudu a proč je robustní vůči ztrátě synchronizace?",
    "subsetPath": [
     "AMP",
     "6. Přístrojové sběrnice",
@@ -2948,7 +2948,7 @@
   },
   {
    "type": "open",
-   "question": "ISA vs. mikroarchitektura (analogie s API)",
+   "question": "Vysvětlete rozdíl mezi ISA a mikroarchitekturou na analogii s API.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -2967,7 +2967,7 @@
   },
   {
    "type": "open",
-   "question": "Core i3 (2010) a i9 (2023) bez překompilování",
+   "question": "Jak je možné, že Core i3 (2010) a Core i9 (2023) spustí týž software bez překompilování?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -2986,7 +2986,7 @@
   },
   {
    "type": "open",
-   "question": "Společná kostra pipeline",
+   "question": "Proč mají všechny moderní procesory navzdory různým ISA překvapivě podobnou kostru (fetch → decode → execute → memory → writeback)? Co se v jednotlivých fázích děje?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3005,7 +3005,7 @@
   },
   {
    "type": "open",
-   "question": "RISC-V vs. ARM a x86",
+   "question": "Čím se RISC-V liší od ARM a x86 a proč je to zajímavé?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3024,7 +3024,7 @@
   },
   {
    "type": "open",
-   "question": "Přechod na novou ISA",
+   "question": "Proč je přechod na novou ISA pro ekosystém softwaru velká událost?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3043,7 +3043,7 @@
   },
   {
    "type": "open",
-   "question": "Dobové reálie CISC",
+   "question": "Z jakých dobových reálií vzešla filozofie CISC (paměť, kompilátory, semantic gap)?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3062,7 +3062,7 @@
   },
   {
    "type": "open",
-   "question": "Pravidlo 80/20",
+   "question": "Co je „pravidlo 80/20” a jak podpořilo myšlenku RISC?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3081,7 +3081,7 @@
   },
   {
    "type": "open",
-   "question": "Zásady RISC a jejich přínos",
+   "question": "Vyjmenujte zásady RISC a u každé řekněte, jaký hardwarový či výkonový přínos má.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3100,7 +3100,7 @@
   },
   {
    "type": "open",
-   "question": "Kompilátor skryje datový hazard přeskupením",
+   "question": "Ukažte na příkladu, jak kompilátor RISC skryje datový hazard přeskupením instrukcí.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3119,7 +3119,7 @@
   },
   {
    "type": "open",
-   "question": "Obě architektury vyhrály",
+   "question": "Vysvětlete, v jakém smyslu „obě architektury vyhrály” — jak konverguje moderní x86 a RISC.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3138,7 +3138,7 @@
   },
   {
    "type": "open",
-   "question": "Původ ARM a ARM1",
+   "question": "Z jaké firmy a filozofie ARM vzešel a jaká dvě rozhodnutí ARM1 měla na svou dobu výjimečná?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3157,7 +3157,7 @@
   },
   {
    "type": "open",
-   "question": "Tři profily Cortex (M/R/A)",
+   "question": "Proč ARM nabízí tři profily Cortex (M/R/A) — jaký kompromis (spotřeba vs. výkon vs. determinismus) každý z nich řeší?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3176,7 +3176,7 @@
   },
   {
    "type": "open",
-   "question": "Thumb-2 jako jediná sada Cortex-M",
+   "question": "Proč je Thumb-2 jedinou instrukční sadou jader Cortex-M? Co je na ní „sweet spot”?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3195,7 +3195,7 @@
   },
   {
    "type": "open",
-   "question": "Register banking a FIQ",
+   "question": "Jak register banking zrychlí obsluhu přerušení (FIQ) — jaký princip (méně ukládání kontextu) za tím stojí?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3214,7 +3214,7 @@
   },
   {
    "type": "open",
-   "question": "Podmíněné příznaky a podmíněné vykonávání",
+   "question": "Jak podmíněné příznaky (v CPSR) umožňují podmíněné vykonávání — kdo je nastavuje a kdo čte?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3233,7 +3233,7 @@
   },
   {
    "type": "open",
-   "question": "<code>-mthumb</code> u Cortex-M",
+   "question": "Proč je <code>-mthumb</code> u Cortex-M povinný? Čím se Thumb-2 liší od klasické ARM sady?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3252,7 +3252,7 @@
   },
   {
    "type": "open",
-   "question": "Pre-index vs. post-index adresování",
+   "question": "Vysvětlete rozdíl mezi pre-index a post-index adresováním na průchodu polem.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3271,7 +3271,7 @@
   },
   {
    "type": "open",
-   "question": "<code>BL</code> a LR",
+   "question": "Jak instrukce <code>bl</code> realizuje volání funkce a k čemu při tom slouží registr <code>LR</code>?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3290,7 +3290,7 @@
   },
   {
    "type": "open",
-   "question": "Blok IT",
+   "question": "K čemu slouží blok <code>IT</code> a jak souvisí s výkonem pipeline a s historií ARM?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3309,7 +3309,7 @@
   },
   {
    "type": "open",
-   "question": "Načti–uprav–ulož (inkrement na adrese v R1)",
+   "question": "Napište v assembleru vzor „načti–uprav–ulož” pro inkrement hodnoty na adrese v <code>r1</code>.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3328,7 +3328,7 @@
   },
   {
    "type": "open",
-   "question": "Kdy ruční assembler; proč intrinsics",
+   "question": "Ve kterých třech situacích se vyplatí ruční assembler a proč jsou intrinsics obvykle lepší volba než celá funkce v asm?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3347,7 +3347,7 @@
   },
   {
    "type": "open",
-   "question": "Tři návrhová rozhodnutí RISC-V",
+   "question": "Jmenujte tři návrhová rozhodnutí RISC-V a u každého uveďte jeho důsledek.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3366,7 +3366,7 @@
   },
   {
    "type": "open",
-   "question": "Registr x0",
+   "question": "Jak registr <code>x0</code> zjednodušuje instrukční sadu? Uveďte dva příklady.",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3385,7 +3385,7 @@
   },
   {
    "type": "open",
-   "question": "Modularita RISC-V pro embedded",
+   "question": "Co znamená modularita RISC-V a proč je cenná zrovna pro vestavné systémy?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3404,7 +3404,7 @@
   },
   {
    "type": "open",
-   "question": "Co RISC-V vynechává oproti ARM",
+   "question": "Které ARM mechanismy RISC-V vynechává a jaký to má důsledek pro hardware a velikost kódu?",
    "subsetPath": [
     "AMP",
     "7. Architektury procesorů a assembler",
@@ -3423,7 +3423,7 @@
   },
   {
    "type": "open",
-   "question": "Mooreův zákon vs. Dennardovo škálování",
+   "question": "Vysvětlete rozdíl mezi Mooreovým zákonem a Dennardovým škálováním; které z nich skončilo a s jakým důsledkem?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3442,7 +3442,7 @@
   },
   {
    "type": "open",
-   "question": "Proč nelze libovolně zvyšovat takt ($P \\approx C V^2 f$)",
+   "question": "Odvoďte z $P \\approx C V^2 f$, proč nelze libovolně zvyšovat takt.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3461,7 +3461,7 @@
   },
   {
    "type": "open",
-   "question": "Proč nepomohlo zvyšovat ILP",
+   "question": "Proč nepomohlo místo taktu dál zvyšovat ILP jednoho jádra?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3480,7 +3480,7 @@
   },
   {
    "type": "open",
-   "question": "Pohyb dat jako hlavní cena",
+   "question": "Co znamená, že výkon i energii dnes určuje „pohyb dat”, a proč je to v embedded ještě naléhavější?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3499,7 +3499,7 @@
   },
   {
    "type": "open",
-   "question": "ILP, DLP, TLP",
+   "question": "Vysvětlete rozdíl mezi ILP, DLP a TLP a uveďte, kdo každý z nich zajišťuje.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3518,7 +3518,7 @@
   },
   {
    "type": "open",
-   "question": "Amdahlův zákon pro $p = 0{,}9$",
+   "question": "Odvoďte z Amdahlova vztahu strop zrychlení pro $p = 0{,}9$.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3537,7 +3537,7 @@
   },
   {
    "type": "open",
-   "question": "Gustafsonův pohled",
+   "question": "Jak Gustafsonův pohled mění závěr Amdahlova zákona a pro jaké úlohy?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3556,7 +3556,7 @@
   },
   {
    "type": "open",
-   "question": "Proč skutečné zrychlení zaostává",
+   "question": "Proč skutečné zrychlení zaostává za teoretickým stropem podle Amdahlova zákona?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3575,7 +3575,7 @@
   },
   {
    "type": "open",
-   "question": "Granularita",
+   "question": "Co je granularita a jaký kompromis představuje?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3594,7 +3594,7 @@
   },
   {
    "type": "open",
-   "question": "SMP vs. AMP",
+   "question": "Porovnejte SMP a AMP — kdo řídí jádra, jak sdílejí paměť a kam který patří.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3613,7 +3613,7 @@
   },
   {
    "type": "open",
-   "question": "Koherence cache (MESI)",
+   "question": "Jak protokol cache koherence (MESI) zabrání tomu, aby jádro četlo zastaralá data z cache?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3632,7 +3632,7 @@
   },
   {
    "type": "open",
-   "question": "False sharing",
+   "question": "Co je false sharing a jak mu předejít?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3651,7 +3651,7 @@
   },
   {
    "type": "open",
-   "question": "LDREX/STREX",
+   "question": "Jak pár LDREX/STREX realizuje atomický inkrement bez zámku a proč může selhat?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3670,7 +3670,7 @@
   },
   {
    "type": "open",
-   "question": "Paměťová bariéra v paralelním kódu",
+   "question": "Proč je v paralelním kódu nutná paměťová bariéra?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3689,7 +3689,7 @@
   },
   {
    "type": "open",
-   "question": "Proč obecné jádro spotřebuje víc energie",
+   "question": "Proč obecné jádro spotřebuje na typickou operaci víc energie než specializovaná jednotka?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3708,7 +3708,7 @@
   },
   {
    "type": "open",
-   "question": "CPU, DSP, GPU, FPGA, ASIC: flexibilita vs. efektivita",
+   "question": "Seřaďte CPU, DSP, GPU, FPGA a ASIC podle kompromisu flexibilita versus efektivita.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3727,7 +3727,7 @@
   },
   {
    "type": "open",
-   "question": "DSP „rozpuštěné do jádra“ Cortex-M4",
+   "question": "Proč je DSP na Cortex-M4 „rozpuštěné do jádra” a co to znamená?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3746,7 +3746,7 @@
   },
   {
    "type": "open",
-   "question": "Pevná funkce vs. FPGA",
+   "question": "Kdy se vyplatí pevná funkce a kdy raději FPGA?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3765,7 +3765,7 @@
   },
   {
    "type": "open",
-   "question": "Akcelerátory a přístupy do paměti",
+   "question": "Proč je u akcelerátorů rozhodující hlavně počet přístupů do paměti?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3784,7 +3784,7 @@
   },
   {
    "type": "open",
-   "question": "Základní operace inference",
+   "question": "Na jakou základní operaci se redukuje inference neuronové sítě a proč je to vhodné pro specializaci?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3803,7 +3803,7 @@
   },
   {
    "type": "open",
-   "question": "CPU a GPU pro inferenci na okraji",
+   "question": "Proč jsou CPU i GPU pro inferenci na okraji sítě neideální?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3822,7 +3822,7 @@
   },
   {
    "type": "open",
-   "question": "Systolické pole a weight-stationary",
+   "question": "Vysvětlete princip systolického pole a proč je weight-stationary úsporný.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3841,7 +3841,7 @@
   },
   {
    "type": "open",
-   "question": "Kvantizace na int8",
+   "question": "Co získá a co ztratí kvantizace na int8?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3860,7 +3860,7 @@
   },
   {
    "type": "open",
-   "question": "Proč je NPU řádově úspornější; role kvantizace",
+   "question": "Proč je inference neuronové sítě na NPU řádově úspornější než na CPU a jakou roli v tom hraje kvantizace?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3879,7 +3879,7 @@
   },
   {
    "type": "open",
-   "question": "Mapování úlohy na jednotky",
+   "question": "Podle čeho mapujete části úlohy na jednotky (CPU, GPU, NPU, DSP)? Uveďte tři příklady.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3898,7 +3898,7 @@
   },
   {
    "type": "open",
-   "question": "Pohyb dat jako úzké hrdlo",
+   "question": "Proč se v heterogenním systému s dostatkem výpočetních jednotek stává úzkým hrdlem pohyb dat mezi nimi, a ne samotný výpočet?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3917,7 +3917,7 @@
   },
   {
    "type": "open",
-   "question": "Programovací model „CPU jako dirigent“",
+   "question": "Popište programovací model „CPU jako dirigent”.",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3936,7 +3936,7 @@
   },
   {
    "type": "open",
-   "question": "Izolace (MPU, TrustZone)",
+   "question": "Proč je nutná izolace (MPU, TrustZone) a co se stane bez ní?",
    "subsetPath": [
     "AMP",
     "8. Multicore a specializovaný hardware",
@@ -3955,7 +3955,7 @@
   },
   {
    "type": "open",
-   "question": "„Rychlý“ vs. „real-time“ systém",
+   "question": "Vysvětlete rozdíl mezi „rychlým” a „real-time” systémem.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -3974,7 +3974,7 @@
   },
   {
    "type": "open",
-   "question": "Hard a soft real-time",
+   "question": "Uveďte po dvou příkladech hard a soft real-time úloh a zdůvodněte zařazení.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -3993,7 +3993,7 @@
   },
   {
    "type": "open",
-   "question": "Nejhorší případ místo průměru",
+   "question": "Proč u plánovatelnosti pracujeme s nejhorším případem, a ne s průměrem?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4012,7 +4012,7 @@
   },
   {
    "type": "open",
-   "question": "Aperiodická vs. sporadická úloha",
+   "question": "Čím se liší aperiodická a sporadická úloha a proč je ten rozdíl důležitý pro analýzu?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4031,7 +4031,7 @@
   },
   {
    "type": "open",
-   "question": "Tři vrstvy souběhu a primitiva RTOS",
+   "question": "Vyjmenujte tři vrstvy souběhu a přiřaďte ke každé odpovídající RTOS primitivum.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4050,7 +4050,7 @@
   },
   {
    "type": "open",
-   "question": "Časové parametry periodické úlohy",
+   "question": "Definujte časové parametry periodické úlohy C, T, D a φ a nakreslete jejich vztah na časové ose.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4069,7 +4069,7 @@
   },
   {
    "type": "open",
-   "question": "Proč WCET a ne průměr",
+   "question": "Proč se pro hard real-time používá WCET a ne průměrná doba běhu?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4088,7 +4088,7 @@
   },
   {
    "type": "open",
-   "question": "Proč je WCET obtížné určit",
+   "question": "Proč je určení WCET (nejhoršího času) obtížné — co ho znepředvídatelňuje?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4107,7 +4107,7 @@
   },
   {
    "type": "open",
-   "question": "Kdy superloop přestává stačit",
+   "question": "Proč superloop přestává stačit s rostoucím počtem úloh s různými periodami a termíny?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4126,7 +4126,7 @@
   },
   {
    "type": "open",
-   "question": "Foreground/background",
+   "question": "Co řeší vzor foreground/background a kde i on naráží na mez?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4145,7 +4145,7 @@
   },
   {
    "type": "open",
-   "question": "Utilizace a podmínka $U \\le 1$",
+   "question": "Jak spočítáte utilizaci sady periodických úloh a co znamená podmínka $U \\le 1$?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4164,7 +4164,7 @@
   },
   {
    "type": "open",
-   "question": "Rate-monotonic a Liuova–Laylandova mez",
+   "question": "Formulujte rate-monotonic pravidlo a Liuovu–Laylandovu mez; k jaké hodnotě mez konverguje?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4183,7 +4183,7 @@
   },
   {
    "type": "open",
-   "question": "LL test: postačující podmínka; analýza doby odezvy",
+   "question": "Je Liuův–Laylandův test nutnou, nebo postačující podmínkou; jak analýza doby odezvy tento nedostatek řeší a co v ní znamená člen se stropem?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4202,7 +4202,7 @@
   },
   {
    "type": "open",
-   "question": "Deadline-monotonic",
+   "question": "Kdy zvolíte deadline-monotonic místo rate-monotonic a proč pro $D &lt; T$ neplatí utilizační mez?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4221,7 +4221,7 @@
   },
   {
    "type": "open",
-   "question": "$U = 0{,}9$ s RMS",
+   "question": "Sada má <code>U = 0,9</code> a používá RMS; co o její plánovatelnosti víte a jak byste ji přesně ověřili?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4240,7 +4240,7 @@
   },
   {
    "type": "open",
-   "question": "Architektury od nejjednodušší",
+   "question": "Seřaďte architektury od nejjednodušší po preemptivní multitasking a u každé uveďte cenu a přínos.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4259,7 +4259,7 @@
   },
   {
    "type": "open",
-   "question": "Kooperativní vs. preemptivní plánování",
+   "question": "V čem je zásadní rozdíl mezi kooperativním a preemptivním plánováním?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4278,7 +4278,7 @@
   },
   {
    "type": "open",
-   "question": "Úlohy stejné priority",
+   "question": "Jak preemptivní plánovač zachází s úlohami stejné priority?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4297,7 +4297,7 @@
   },
   {
    "type": "open",
-   "question": "Stavy úlohy a přechody",
+   "question": "Vyjmenujte stavy úlohy a přechody mezi nimi; který přechod může vyvolat preempci?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4316,7 +4316,7 @@
   },
   {
    "type": "open",
-   "question": "Registry při přepnutí kontextu: HW vs. RTOS",
+   "question": "Které registry ukládá při přepnutí kontextu hardware a které RTOS, a proč to tak je?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4335,7 +4335,7 @@
   },
   {
    "type": "open",
-   "question": "Read-modify-write hazard na <code>count++</code>",
+   "question": "Vysvětlete read-modify-write hazard na příkladu <code>count++</code> a jak jej řeší kritická sekce.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4354,7 +4354,7 @@
   },
   {
    "type": "open",
-   "question": "Životní cyklus mutexu se dvěma úlohami",
+   "question": "Popište životní cyklus mutexu, když o něj soupeří dvě úlohy.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4373,7 +4373,7 @@
   },
   {
    "type": "open",
-   "question": "Inverze priority",
+   "question": "Co je inverze priority a jak vzniká? Nakreslete časovou osu tří úloh.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4392,7 +4392,7 @@
   },
   {
    "type": "open",
-   "question": "Dědění priority vs. protokol stropu priority",
+   "question": "Porovnejte dědění priority a protokol stropu priority (reaktivní × proaktivní, uváznutí, blokování $B_i$).",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4411,7 +4411,7 @@
   },
   {
    "type": "open",
-   "question": "Uváznutí (deadlock): Coffmanovy podmínky a prevence",
+   "question": "Za jakých podmínek vzniká uváznutí (deadlock) a jak se dá každé z nich předejít?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4430,7 +4430,7 @@
   },
   {
    "type": "open",
-   "question": "Mutex, binární semafor, fronta, notifikace",
+   "question": "Kdy použijete mutex, kdy binární semafor, kdy frontu a kdy přímou notifikaci?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4449,7 +4449,7 @@
   },
   {
    "type": "open",
-   "question": "Odložené zpracování přerušení; API z ISR",
+   "question": "Popište vzor odloženého zpracování přerušení a pravidla pro volání API z ISR.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4468,7 +4468,7 @@
   },
   {
    "type": "open",
-   "question": "Reentrantní funkce",
+   "question": "Co je reentrantní funkce, které knihovní funkce nejsou reentrantní a jak to v RTOS řešíte?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4487,7 +4487,7 @@
   },
   {
    "type": "open",
-   "question": "Hardwarové bloky Cortex-M pro RTOS",
+   "question": "Na kterých hardwarových blocích Cortex-M staví minimalistický RTOS a proč jsou právě ony klíčové pro přepínání úloh?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4506,7 +4506,7 @@
   },
   {
    "type": "open",
-   "question": "Proč přepnutí v PendSV, ne v SysTicku",
+   "question": "Proč se přepnutí kontextu dělá v PendSV a ne přímo v SysTicku?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4525,7 +4525,7 @@
   },
   {
    "type": "open",
-   "question": "<code>stack_ptr</code> jako první položka TCB",
+   "question": "Proč musí být <code>stack_ptr</code> první položkou v TCB?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4544,7 +4544,7 @@
   },
   {
    "type": "open",
-   "question": "Výběr nejvyšší připravené priority v O(1)",
+   "question": "Jak funguje výběr nejvyšší připravené priority v čase O(1) a kterou instrukci k tomu využívá?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4563,7 +4563,7 @@
   },
   {
    "type": "open",
-   "question": "Registry v PendSV vs. hardware; EXC_RETURN",
+   "question": "Které registry uloží obsluha PendSV a které hardware, a jakou roli hraje EXC_RETURN?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4582,7 +4582,7 @@
   },
   {
    "type": "open",
-   "question": "Rozpočet zásobníku úlohy a detekce přetečení",
+   "question": "Z čeho se skládá rozpočet zásobníku úlohy a jak přetečení detekujete vzorkem, high-water markem a MPU?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4601,7 +4601,7 @@
   },
   {
    "type": "open",
-   "question": "Minimalistické API vs. FreeRTOS",
+   "question": "Uveďte protějšky funkcí minimalistického RTOS API (vytvoření úlohy, uspání, zamčení mutexu, odeslání do fronty) ve FreeRTOS a co FreeRTOS přidává navíc.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4620,7 +4620,7 @@
   },
   {
    "type": "open",
-   "question": "Schémata haldy",
+   "question": "Porovnejte schémata haldy <code>heap_1</code>, <code>heap_2</code>, <code>heap_4</code> a <code>heap_5</code> a řekněte, proč kritické systémy volí statickou alokaci nebo <code>heap_1</code>.",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4639,7 +4639,7 @@
   },
   {
    "type": "open",
-   "question": "Proč nelze ladit krokováním; statistiky a trasování",
+   "question": "Proč nelze souběžný systém ladit krokováním a jaké runtime statistiky a trasovací mechanismy se místo toho používají?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4658,7 +4658,7 @@
   },
   {
    "type": "open",
-   "question": "Superloop vs. RTOS",
+   "question": "Podle jakých kritérií se rozhodujete mezi superloopem a RTOS a jakou režii a rizika RTOS přináší?",
    "subsetPath": [
     "AMP",
     "9. RTOS: souběžnost, plánování a vlastnictví zdrojů",
@@ -4677,7 +4677,7 @@
   },
   {
    "type": "open",
-   "question": "Dynamická vs. statická spotřeba",
+   "question": "Vysvětlete rozdíl mezi dynamickou a statickou spotřebou a uveďte, čím se každá potlačuje.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4696,7 +4696,7 @@
   },
   {
    "type": "open",
-   "question": "Proč je škálování napětí účinnější",
+   "question": "Odvoďte ze vzorce <code>P ∝ C·V²·f</code>, proč je škálování napětí účinnější než škálování frekvence.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4715,7 +4715,7 @@
   },
   {
    "type": "open",
-   "question": "µA/MHz; volba rodiny MCU",
+   "question": "Co je µA/MHz a proč je volba rodiny MCU řádové rozhodnutí?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4734,7 +4734,7 @@
   },
   {
    "type": "open",
-   "question": "Statická spotřeba a teplota",
+   "question": "Proč statická spotřeba roste s teplotou a proč ji nelze snížit softwarem?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4753,7 +4753,7 @@
   },
   {
    "type": "open",
-   "question": "Profil spotřeby v čase; chyby měření ve spánku",
+   "question": "Proč se spotřeba měří jako profil v čase a jaké dvě chyby nejčastěji zkreslí měření ve spánku?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4772,7 +4772,7 @@
   },
   {
    "type": "open",
-   "question": "Napájecí domény",
+   "question": "Proč se moderní MCU dělí na napájecí domény a co to umožňuje?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4791,7 +4791,7 @@
   },
   {
    "type": "open",
-   "question": "VBAT",
+   "question": "Jakou zvláštní roli hraje VBAT a co díky ní zůstane funkční při výpadku VDD?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4810,7 +4810,7 @@
   },
   {
    "type": "open",
-   "question": "Více regulátorů jádra; přechod na LP regulátor",
+   "question": "Proč MCU nabízí několik regulátorů jádra (VCORE) a co musí předcházet přechodu na Low-Power Regulator?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4829,7 +4829,7 @@
   },
   {
    "type": "open",
-   "question": "DVFS u řad L a F",
+   "question": "Jak se liší DVFS u řad L a F a proč?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4848,7 +4848,7 @@
   },
   {
    "type": "open",
-   "question": "PLL je energeticky nevýhodný",
+   "question": "Proč je PLL energeticky nevýhodný a jakou strategii taktování z toho plyne?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4867,7 +4867,7 @@
   },
   {
    "type": "open",
-   "question": "Základní pravidlo a cena probuzení",
+   "question": "Formulujte základní pravidlo úsporných režimů a rozepište tři složky ceny probuzení.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4886,7 +4886,7 @@
   },
   {
    "type": "open",
-   "question": "WFI/WFE, SLEEPDEEP, SLEEPONEXIT",
+   "question": "Jak instrukce WFI/WFE a bity SLEEPDEEP/SLEEPONEXIT řídí, kdy a jak hluboko procesor usne?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4905,7 +4905,7 @@
   },
   {
    "type": "open",
-   "question": "Sleep vs. Stop",
+   "question": "Čím se liší Sleep a Stop z hlediska toho, co běží a jak vypadá probuzení?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4924,7 +4924,7 @@
   },
   {
    "type": "open",
-   "question": "Standby",
+   "question": "Proč kód po vstupu do Standby nepokračuje a kam se ukládá stav mezi cykly?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4943,7 +4943,7 @@
   },
   {
    "type": "open",
-   "question": "Retention",
+   "question": "Co je retention a jaký problém řeší oproti Stop a Standby?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4962,7 +4962,7 @@
   },
   {
    "type": "open",
-   "question": "Zdroje probuzení podle hloubky",
+   "question": "Seřaďte zdroje probuzení podle hloubky režimu, ve kterém fungují, a řekněte, kdy je LPTIM lepší než RTC.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -4981,7 +4981,7 @@
   },
   {
    "type": "open",
-   "question": "Latence roste s hloubkou a není zdarma",
+   "question": "Proč latence roste s hloubkou a proč není zdarma?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5000,7 +5000,7 @@
   },
   {
    "type": "open",
-   "question": "Break-even perioda; Stop vs. Standby",
+   "question": "Odvoďte break-even periodu a vysvětlete, kdy zvolit Stop a kdy Standby.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5019,7 +5019,7 @@
   },
   {
    "type": "open",
-   "question": "Race-to-sleep",
+   "question": "Vysvětlete, proč vyšší takt může snížit celkovou energii (race-to-sleep).",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5038,7 +5038,7 @@
   },
   {
    "type": "open",
-   "question": "Úskalí probouzení; ladění bez debuggeru",
+   "question": "S jakými úskalími je nutné při probouzení počítat a proč se low-power ladí bez připojeného debuggeru?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5057,7 +5057,7 @@
   },
   {
    "type": "open",
-   "question": "Vzor event-driven",
+   "question": "Popište vzor event-driven a řekněte, co patří do ISR a co do úlohy.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5076,7 +5076,7 @@
   },
   {
    "type": "open",
-   "question": "DMA offload a úskalí",
+   "question": "Jak DMA offload umožní procesoru spát i při vysoké frekvenci vzorkování a jaká úskalí (koherence cache, sdílení bufferu mezi ISR a hlavní smyčkou, podpora DMA v hlubokém Stop) je přitom nutné ohlídat?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5095,7 +5095,7 @@
   },
   {
    "type": "open",
-   "question": "Power-gating",
+   "question": "Co řeší power-gating, co software nedokáže, a proč je důležitý čas stabilizace?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5114,7 +5114,7 @@
   },
   {
    "type": "open",
-   "question": "Průměrný proud a životnost CR2032",
+   "question": "Pracovní cyklus trvá 900 s: start senzoru 0,05 s @ 5,0 mA, vzorkování 1,00 s @ 10,0 mA, zpracování 0,10 s @ 5,0 mA a spánek 898,85 s @ 1,0 µA. Spočítejte průměrný proud a životnost na baterii CR2032 (220 mAh).",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5133,7 +5133,7 @@
   },
   {
    "type": "open",
-   "question": "Energy harvesting a superkapacitor",
+   "question": "Kdy má smysl energy harvesting a jakou roli hraje superkapacitor?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5152,7 +5152,7 @@
   },
   {
    "type": "open",
-   "question": "Spolehlivost a nízká spotřeba",
+   "question": "Proč spolehlivost patří k tématu nízké spotřeby?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5171,7 +5171,7 @@
   },
   {
    "type": "open",
-   "question": "BOR vs. PVD",
+   "question": "Jak se liší BOR a PVD a proč se volí práh PVD nad prahem BOR?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5190,7 +5190,7 @@
   },
   {
    "type": "open",
-   "question": "Sekvence PVD → uložení → BOR reset",
+   "question": "Popište sekvenci PVD → uložení → BOR reset a co chrání.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5209,7 +5209,7 @@
   },
   {
    "type": "open",
-   "question": "IWDG vs. WWDG",
+   "question": "Srovnejte IWDG a WWDG — takt, chování ve spánku a co každý odhalí.",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5228,7 +5228,7 @@
   },
   {
    "type": "open",
-   "question": "RCC_CSR a obsluha watchdogu z jednoho místa",
+   "question": "Jak se z <code>RCC_CSR</code> pozná příčina resetu a proč se watchdog obsluhuje z jednoho místa?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5247,7 +5247,7 @@
   },
   {
    "type": "open",
-   "question": "Idle task jako místo pro uspání",
+   "question": "Proč je idle task správné místo pro uspání a co musí úlohy dělat, aby se do něj plánovač dostal?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5266,7 +5266,7 @@
   },
   {
    "type": "open",
-   "question": "Tickless idle",
+   "question": "Jaký problém řeší tickless idle a jak?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5285,7 +5285,7 @@
   },
   {
    "type": "open",
-   "question": "<code>PreSleepProcessing</code> a <code>PostSleepProcessing</code>",
+   "question": "Co dělají <code>PreSleepProcessing</code> a <code>PostSleepProcessing</code> a proč jsou nutné?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5304,7 +5304,7 @@
   },
   {
    "type": "open",
-   "question": "Direct-to-task notification pro low-power",
+   "question": "Proč je direct-to-task notification vhodnější pro low-power než semafor nebo fronta?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5323,7 +5323,7 @@
   },
   {
    "type": "open",
-   "question": "ISR → notify → task bez tick-based probouzení",
+   "question": "Jak vzor ISR → notify → task odstraní tick-based probouzení?",
    "subsetPath": [
     "AMP",
     "10. Nízká spotřeba a spolehlivost",
@@ -5342,7 +5342,7 @@
   },
   {
    "type": "open",
-   "question": "Proč neposílat syrová data do cloudu",
+   "question": "Proč je nevýhodné posílat syrová data ze senzoru do cloudu a zpracovávat je tam? Uveďte čtyři důvody.",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5361,7 +5361,7 @@
   },
   {
    "type": "open",
-   "question": "Rozpočet cyklů na vzorek",
+   "question": "Co je rozpočet cyklů na vzorek a jak jej spočítáte pro danou vzorkovací frekvenci a takt?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5380,7 +5380,7 @@
   },
   {
    "type": "open",
-   "question": "Cortex-M pro real-time DSP",
+   "question": "Proč je Cortex-M vhodný pro real-time DSP?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5399,7 +5399,7 @@
   },
   {
    "type": "open",
-   "question": "Plovoucí vs. pevná řádová čárka",
+   "question": "Jaký je kompromis mezi plovoucí a pevnou řádovou čárkou a kdy zvolíte kterou?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5418,7 +5418,7 @@
   },
   {
    "type": "open",
-   "question": "Proč je ISR s FPU drahá",
+   "question": "Proč je obsluha přerušení používající FPU drahá?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5437,7 +5437,7 @@
   },
   {
    "type": "open",
-   "question": "float32; double v embedded",
+   "question": "Jak je uložen <code>float32</code> a proč je <code>double</code> v embedded nevhodné?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5456,7 +5456,7 @@
   },
   {
    "type": "open",
-   "question": "Strojové epsilon a proměnné rozlišení",
+   "question": "Co je strojové epsilon a jaké dva důsledky má proměnné rozlišení pro práci s <code>float</code>?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5475,7 +5475,7 @@
   },
   {
    "type": "open",
-   "question": "Float bez FPU; důsledky pro filtry",
+   "question": "Kolik stojí operace v plovoucí čárce bez FPU a co z toho plyne pro filtry?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5494,7 +5494,7 @@
   },
   {
    "type": "open",
-   "question": "Formát Qm.n; $Q_n \\times Q_n = Q_{2n}$",
+   "question": "Definujte formát Qm.n a vysvětlete pravidlo $Q_n$ krát $Q_n$ je $Q_{2n}$.",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5513,7 +5513,7 @@
   },
   {
    "type": "open",
-   "question": "Saturace vs. wrap-around; zaokrouhlení vs. ořezání",
+   "question": "Proč se v DSP používá saturace místo wrap-around a jaký je rozdíl mezi zaokrouhlením a ořezáním po posunu?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5532,7 +5532,7 @@
   },
   {
    "type": "open",
-   "question": "Registrový soubor FPU a FPSCR",
+   "question": "Popište registrový soubor FPU a co nese registr FPSCR.",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5551,7 +5551,7 @@
   },
   {
    "type": "open",
-   "question": "Podmínky pro použití FPU; CPACR",
+   "question": "Které dvě podmínky musí být splněny, aby se FPU používala, a co se stane, když chybí povolení v CPACR?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5570,7 +5570,7 @@
   },
   {
    "type": "open",
-   "question": "Co FPU umí a neumí",
+   "question": "Které operace FPU umí a které ne, a co z toho plyne pro dělení, odmocninu a trigonometrii?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5589,7 +5589,7 @@
   },
   {
    "type": "open",
-   "question": "Lazy stacking",
+   "question": "Jak lazy stacking zlevní obsluhu přerušení, která používá FPU (rozšířený rámec)?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5608,7 +5608,7 @@
   },
   {
    "type": "open",
-   "question": "<code>__SMLAD</code> a CMSIS-DSP",
+   "question": "Co dělá instrukce <code>__SMLAD</code> a jaký je vztah ruční SIMD implementace a CMSIS-DSP?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5627,7 +5627,7 @@
   },
   {
    "type": "open",
-   "question": "Generátor v Q15 vs. float bez FPU",
+   "question": "Proč je generátor v Q15 řádově rychlejší než ve <code>float</code> bez FPU?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5646,7 +5646,7 @@
   },
   {
    "type": "open",
-   "question": "FIR filtr",
+   "question": "Napište vztah pro FIR filtr a popište jeho strukturu.",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5665,7 +5665,7 @@
   },
   {
    "type": "open",
-   "question": "Cena filtru s N tapy",
+   "question": "Kolik operací MAC na vzorek stojí filtr s N tapy a jak to souvisí s rozpočtem cyklů?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5684,7 +5684,7 @@
   },
   {
    "type": "open",
-   "question": "Ruční float bez FPU vs. CMSIS Q15",
+   "question": "O kolik se liší ruční float bez FPU a CMSIS Q15 a čím?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5703,7 +5703,7 @@
   },
   {
    "type": "open",
-   "question": "Zpracování po blocích a DMA",
+   "question": "Proč se filtry zpracovávají po blocích a jak to navazuje na DMA?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5722,7 +5722,7 @@
   },
   {
    "type": "open",
-   "question": "FIR vs. IIR",
+   "question": "V čem se liší FIR a IIR a kdy zvolíte který?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5741,7 +5741,7 @@
   },
   {
    "type": "open",
-   "question": "DFT vs. FFT",
+   "question": "Proč je přímá DFT nepoužitelná a jakou složitost má FFT?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5760,7 +5760,7 @@
   },
   {
    "type": "open",
-   "question": "Radix-2, butterfly, twiddle faktor",
+   "question": "Popište radix-2 princip, butterfly a twiddle faktor.",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5779,7 +5779,7 @@
   },
   {
    "type": "open",
-   "question": "Dvě pasti ruční FFT a CMSIS-DSP",
+   "question": "Jaké dvě pasti má ruční FFT a jak je CMSIS-DSP řeší?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5798,7 +5798,7 @@
   },
   {
    "type": "open",
-   "question": "N/2+1 binů u reálného signálu; okénkování",
+   "question": "Proč u reálného signálu stačí <code>N/2+1</code> binů a jak okénkování potlačuje spektrální únik?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5817,7 +5817,7 @@
   },
   {
    "type": "open",
-   "question": "Frekvenční rozlišení; zero-padding",
+   "question": "Co určuje frekvenční rozlišení FFT a proč nulové doplnění (zero-padding) skutečné rozlišení nezpřesní?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5836,7 +5836,7 @@
   },
   {
    "type": "open",
-   "question": "Spektrogram (STFT)",
+   "question": "Co je spektrogram (STFT) a jaký kompromis čas versus frekvence v něm platí?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5855,7 +5855,7 @@
   },
   {
    "type": "open",
-   "question": "Úzká hrdla a princip",
+   "question": "Jaká dvě úzká hrdla DSP řeší matematické akcelerátory STM32G4 a na jakém obecném principu (specializovaný hardware jako periferie na sběrnici) stojí?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5874,7 +5874,7 @@
   },
   {
    "type": "open",
-   "question": "Princip CORDIC",
+   "question": "Popište princip CORDICu a proč je v hardwaru levný.",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5893,7 +5893,7 @@
   },
   {
    "type": "open",
-   "question": "Rotační vs. vektorový mód",
+   "question": "Jaký je rozdíl mezi rotačním a vektorovým módem?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5912,7 +5912,7 @@
   },
   {
    "type": "open",
-   "question": "CORDIC místo tabulkového generátoru",
+   "question": "Jak CORDIC nahradí tabulkový generátor a jaké má výhody?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5931,7 +5931,7 @@
   },
   {
    "type": "open",
-   "question": "CORDIC a FOC",
+   "question": "Proč je CORDIC klíčový pro FOC řízení motoru?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5950,7 +5950,7 @@
   },
   {
    "type": "open",
-   "question": "FMAC",
+   "question": "Co dělá FMAC a jak spolu s CORDICem uvolní jádro?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5969,7 +5969,7 @@
   },
   {
    "type": "open",
-   "question": "Tři členy PID; trvalá odchylka P",
+   "question": "Co dělá každý ze tří členů PID a proč samotný P-regulátor nechá trvalou regulační odchylku?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -5988,7 +5988,7 @@
   },
   {
    "type": "open",
-   "question": "Diskrétní PID v přerušení časovače",
+   "question": "Jak se spojitý PID převede na diskrétní běžící v přerušení časovače (integrál, derivace, role <code>Ts</code>)?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -6007,7 +6007,7 @@
   },
   {
    "type": "open",
-   "question": "Integrální windup a anti-windup",
+   "question": "Co je integrální windup, kdy nastane a jak mu anti-windup zabrání?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -6026,7 +6026,7 @@
   },
   {
    "type": "open",
-   "question": "Derivace měřené veličiny a filtrace derivace",
+   "question": "Proč se derivuje měřená veličina místo odchylky a proč se derivace filtruje?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -6045,7 +6045,7 @@
   },
   {
    "type": "open",
-   "question": "PID v pevné řádové čárce",
+   "question": "Co je třeba ohlídat při implementaci PID v pevné řádové čárce?",
    "subsetPath": [
     "AMP",
     "11. Číslicové zpracování signálů na MCU",
@@ -6064,7 +6064,7 @@
   },
   {
    "type": "open",
-   "question": "Co je a co není TinyML",
+   "question": "Co je a co není TinyML?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6083,7 +6083,7 @@
   },
   {
    "type": "open",
-   "question": "Edge inference vs. cloud",
+   "question": "Jaké výhody má edge inference proti cloudu a za jakou cenu?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6102,7 +6102,7 @@
   },
   {
    "type": "open",
-   "question": "Tři pilíře TinyML",
+   "question": "Na jakých třech pilířích TinyML stojí a proč je každý z nich nutný?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6121,7 +6121,7 @@
   },
   {
    "type": "open",
-   "question": "Společný vstup a jeho přenos",
+   "question": "Jaký je společný vstup TinyML aplikací a jakým mechanismem se přenáší ze senzoru do paměti bez zátěže jádra?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6140,7 +6140,7 @@
   },
   {
    "type": "open",
-   "question": "Ruční klasifikátor vs. naučený model",
+   "question": "V čem se liší ruční klasifikátor (příznaky RMS/FFT porovnané s prahem) od naučeného modelu a kdy který selhává?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6159,7 +6159,7 @@
   },
   {
    "type": "open",
-   "question": "MAC jako dominantní operace",
+   "question": "Proč je MAC dominantní operací neuronové sítě a jak to zdůvodňuje využití fixed-point/SIMD instrukcí a existenci NPU?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6178,7 +6178,7 @@
   },
   {
    "type": "open",
-   "question": "ReLU; drahé aktivace",
+   "question": "Proč ReLU dominuje a kam se dávají drahé aktivace?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6197,7 +6197,7 @@
   },
   {
    "type": "open",
-   "question": "Čtyři typy vrstev",
+   "question": "Jmenujte čtyři typy vrstev a řekněte, na co je která drahá (parametry, výpočet).",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6216,7 +6216,7 @@
   },
   {
    "type": "open",
-   "question": "Sdílené váhy v konvoluci",
+   "question": "Co jsou sdílené váhy v konvoluci a proč tolik šetří parametry?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6235,7 +6235,7 @@
   },
   {
    "type": "open",
-   "question": "Trénink vs. inference",
+   "question": "Vyjmenujte rozdíly mezi tréninkem a inferencí (místo, váhy, směr, dávka, přesnost, paměť) a proč na MCU běží jen dopředný průchod.",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6254,7 +6254,7 @@
   },
   {
    "type": "open",
-   "question": "Tři fáze workflow",
+   "question": "Jaké jsou tři fáze workflow TinyML (od dat k firmwaru) a která z nich běží na MCU?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6273,7 +6273,7 @@
   },
   {
    "type": "open",
-   "question": "Výstup tréninku pro embedded",
+   "question": "Co je jediným výstupem tréninku pro embedded?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6292,7 +6292,7 @@
   },
   {
    "type": "open",
-   "question": "TFLite, TFLite Micro, CMSIS-NN",
+   "question": "Jaká je dělba práce mezi TFLite, TFLite Micro a CMSIS-NN?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6311,7 +6311,7 @@
   },
   {
    "type": "open",
-   "question": "Běh na jádře vs. na NPU",
+   "question": "Jak se liší běh na jádře a na NPU z pohledu runtime?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6330,7 +6330,7 @@
   },
   {
    "type": "open",
-   "question": "Co automatizují nástroje výrobce (STM32Cube.AI)",
+   "question": "Co v nasazení modelu automatizují nástroje výrobce (např. STM32Cube.AI)?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6349,7 +6349,7 @@
   },
   {
    "type": "open",
-   "question": "int8 vs. float32; proč síti nevadí a filtru ano",
+   "question": "Jaké výhody přináší int8 proti float32 a za jakou cenu; proč síti kvantizace nevadí, kdežto DSP filtru ano?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6368,7 +6368,7 @@
   },
   {
    "type": "open",
-   "question": "Scale, zero-point; symetrická vs. asymetrická kvantizace",
+   "question": "Co je scale a zero-point a kdy volíte symetrickou a kdy asymetrickou kvantizaci?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6387,7 +6387,7 @@
   },
   {
    "type": "open",
-   "question": "Akumulace do int32; requantizace bez dělení",
+   "question": "Proč se v kvantovaném MAC akumuluje do int32 a jak requantizace vrátí výsledek na int8 bez dělení?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6406,7 +6406,7 @@
   },
   {
    "type": "open",
-   "question": "Per-tensor vs. per-channel; kalibrace aktivací",
+   "question": "V čem se liší per-tensor a per-channel a proč se aktivace musí kalibrovat?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6425,7 +6425,7 @@
   },
   {
    "type": "open",
-   "question": "Pruning a layer fusion",
+   "question": "Co dělá pruning a co layer fusion při optimalizaci modelu na PC?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6444,7 +6444,7 @@
   },
   {
    "type": "open",
-   "question": "PTQ vs. QAT",
+   "question": "Srovnejte PTQ a QAT a řekněte, kdy sáhnout po QAT.",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6463,7 +6463,7 @@
   },
   {
    "type": "open",
-   "question": "Váhy do Flash, aktivace do RAM",
+   "question": "Proč patří váhy do Flash a aktivace do RAM?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6482,7 +6482,7 @@
   },
   {
    "type": "open",
-   "question": "Tensor arena; špička vs. součet",
+   "question": "Co je tensor arena a proč je její velikost špička, ne součet aktivací?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6501,7 +6501,7 @@
   },
   {
    "type": "open",
-   "question": "Statická jednorázová alokace",
+   "question": "Proč se tensor arena alokuje staticky a jednou, a proč se za běhu inference vyhýbáme dynamické alokaci (malloc)?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6520,7 +6520,7 @@
   },
   {
    "type": "open",
-   "question": "Operátory a profilování",
+   "question": "Co jsou operátory a jak profilováním najdete úzké hrdlo?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6539,7 +6539,7 @@
   },
   {
    "type": "open",
-   "question": "Determinismus inference; důsledky pro RTOS a real-time",
+   "question": "Proč je inference deterministická a co z toho plyne pro RTOS a real-time (přednášky 9 a 11)?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6558,7 +6558,7 @@
   },
   {
    "type": "open",
-   "question": "Společný zpracovatelský řetěz",
+   "question": "Jaký zpracovatelský řetěz (senzor → příznaky → model → rozhodnutí) sdílí detekce klíčových slov, prediktivní údržba a detekce osoby, a co se mezi nimi liší?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6577,7 +6577,7 @@
   },
   {
    "type": "open",
-   "question": "Log-mel spektrum u klíčových slov; proč ne MFCC",
+   "question": "Jaké příznaky (log-mel spektrum) používá detekce klíčových slov a proč se pro CNN volí log-mel místo MFCC?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6596,7 +6596,7 @@
   },
   {
    "type": "open",
-   "question": "Autoencoder a práh $\\mu + 3\\sigma$",
+   "question": "Proč detekce anomálií používá autoencoder a jak práh (průměr + 3σ) rozhodne o anomálii bez příkladů poruch?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6615,7 +6615,7 @@
   },
   {
    "type": "open",
-   "question": "Řetěz detekce osoby; DCMI, DMA, dvojitý buffer",
+   "question": "Popište řetěz detekce osoby a roli DCMI, DMA a dvojitého bufferu.",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6634,7 +6634,7 @@
   },
   {
    "type": "open",
-   "question": "Inverted residual blok (MobileNetV2)",
+   "question": "Z čeho se skládá inverted residual blok, proč má méně parametrů a jaký kompromis by změnilo NPU?",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6653,7 +6653,7 @@
   },
   {
    "type": "open",
-   "question": "Klasický DSP vs. TinyML",
+   "question": "Kdy zvolíte klasický DSP (příznaky + práh) a kdy naučený model (TinyML)? Uveďte rozhodovací kritérium.",
    "subsetPath": [
     "AMP",
     "12. Strojové učení na embedded (TinyML)",
@@ -6672,7 +6672,7 @@
   },
   {
    "type": "open",
-   "question": "Proč je embedded bezpečnost těžší než serverová",
+   "question": "Proč je bezpečnost vestavných zařízení těžší než serverová?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6691,7 +6691,7 @@
   },
   {
    "type": "open",
-   "question": "Model CIA a váhy cílů",
+   "question": "Co je model CIA a jak se váhy cílů liší podle typu zařízení?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6710,7 +6710,7 @@
   },
   {
    "type": "open",
-   "question": "Model hrozeb; třídy útočníků",
+   "question": "K čemu slouží model hrozeb a jaké třídy útočníků rozlišujeme?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6729,7 +6729,7 @@
   },
   {
    "type": "open",
-   "question": "Attack surface",
+   "question": "Co je attack surface a proč je jeho minimalizace nejlevnější obranou?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6748,7 +6748,7 @@
   },
   {
    "type": "open",
-   "question": "Proč je obrana „ekonomická“",
+   "question": "Proč je obrana vždy „ekonomická”?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6767,7 +6767,7 @@
   },
   {
    "type": "open",
-   "question": "Zápis do lokálního pole ohrozí návratovou adresu",
+   "question": "Proč zápis do lokálního pole ohrozí návratovou adresu?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6786,7 +6786,7 @@
   },
   {
    "type": "open",
-   "question": "Naivní přetečení vs. řízený útok",
+   "question": "Čím se liší naivní přetečení (HardFault) od řízeného útoku?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6805,7 +6805,7 @@
   },
   {
    "type": "open",
-   "question": "Shellcode",
+   "question": "Co je shellcode a proč funguje, když procesor nerozlišuje kód a data?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6824,7 +6824,7 @@
   },
   {
    "type": "open",
-   "question": "Dvě podmínky pro spuštění shellcode",
+   "question": "Aby přetečení zásobníkového bufferu vedlo ke spuštění vloženého shellcode, musí být splněny dvě podmínky. Které to jsou a proč jsou na embedded platformě obvykle obě splněné?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6843,7 +6843,7 @@
   },
   {
    "type": "open",
-   "question": "Jak zjistit offset návratové adresy bez firmwaru",
+   "question": "Jak útočník zjistí offset návratové adresy bez znalosti firmwaru?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6862,7 +6862,7 @@
   },
   {
    "type": "open",
-   "question": "Region MPU: velikost a překryv",
+   "question": "Co je region MPU a jaká pravidla platí pro jeho velikost a překryv?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6881,7 +6881,7 @@
   },
   {
    "type": "open",
-   "question": "XN a AP v RASR; politika W^X",
+   "question": "Vysvětlete pole XN a AP v konfiguračním registru MPU (RASR) a jak z nich plyne politika W^X.",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6900,7 +6900,7 @@
   },
   {
    "type": "open",
-   "question": "MPU: přetečení zásobníku a ochrana klíčů",
+   "question": "Jak MPU detekuje přetečení zásobníku a chrání klíče?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6919,7 +6919,7 @@
   },
   {
    "type": "open",
-   "question": "CFSR a MMFAR při MemManage faultu",
+   "question": "Co odhalí registry CFSR a MMFAR při MemManage faultu?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6938,7 +6938,7 @@
   },
   {
    "type": "open",
-   "question": "MPU a izolace úloh v RTOS",
+   "question": "Jak MPU zajišťuje izolaci úloh v RTOS?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6957,7 +6957,7 @@
   },
   {
    "type": "open",
-   "question": "ROP a gadget",
+   "question": "Jak ROP obchází politiku W^X a co je gadget?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6976,7 +6976,7 @@
   },
   {
    "type": "open",
-   "question": "Stack canary",
+   "question": "Jak funguje stack canary a proč musí být náhodný?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -6995,7 +6995,7 @@
   },
   {
    "type": "open",
-   "question": "Proti čemu canary nechrání",
+   "question": "Proti čemu canary nechrání?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7014,7 +7014,7 @@
   },
   {
    "type": "open",
-   "question": "Prevence přetečení při psaní kódu",
+   "question": "Jak lze už při psaní kódu předejít vzniku přetečení zásobníku?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7033,7 +7033,7 @@
   },
   {
    "type": "open",
-   "question": "Statická analýza a fuzzing ve vývojovém procesu",
+   "question": "Jak statická analýza a fuzzing zapadají do vývojového procesu?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7052,7 +7052,7 @@
   },
   {
    "type": "open",
-   "question": "Řetěz důvěry",
+   "question": "Popište řetěz důvěry a proč musí být kořen neměnný.",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7071,7 +7071,7 @@
   },
   {
    "type": "open",
-   "question": "Podpis firmwaru; tajný jen privátní klíč",
+   "question": "Jak funguje podpis firmwaru a proč stačí utajit jen privátní klíč?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7090,7 +7090,7 @@
   },
   {
    "type": "open",
-   "question": "Úrovně RDP (Readout Protection)",
+   "question": "Jak úrovně ochrany čtení (RDP) postupně zamykají čip a proti čemu chrání?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7109,7 +7109,7 @@
   },
   {
    "type": "open",
-   "question": "Bezpečná aktualizace; downgrade útok",
+   "question": "Co ověřuje bezpečná aktualizace a co je downgrade útok?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7128,7 +7128,7 @@
   },
   {
    "type": "open",
-   "question": "TrustZone vs. MPU; secure element",
+   "question": "Čím se liší TrustZone od MPU a co přidává secure element?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7147,7 +7147,7 @@
   },
   {
    "type": "open",
-   "question": "Otevřený debug port",
+   "question": "Co umožňuje otevřený debug port a jaká je obrana?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7166,7 +7166,7 @@
   },
   {
    "type": "open",
-   "question": "Odposlech sběrnic a dump externí paměti",
+   "question": "Proč je odposlech sběrnic a dump externí paměti nebezpečný a jak se bránit?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7185,7 +7185,7 @@
   },
   {
    "type": "open",
-   "question": "Glitching",
+   "question": "Jak funguje glitching a proč obejde i korektní software?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7204,7 +7204,7 @@
   },
   {
    "type": "open",
-   "question": "Side-channel útok",
+   "question": "Co je side-channel útok a jak se proti němu bránit?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",
@@ -7223,7 +7223,7 @@
   },
   {
    "type": "open",
-   "question": "Absolutní ochrana proti fyzickému útočníkovi?",
+   "question": "Lze proti fyzickému útočníkovi s vybavením dosáhnout absolutní ochrany? Co je tedy realistickým cílem obrany embedded zařízení?",
    "subsetPath": [
     "AMP",
     "13. Bezpečnost embedded zařízení",

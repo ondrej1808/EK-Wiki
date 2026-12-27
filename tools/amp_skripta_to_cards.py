@@ -1,6 +1,7 @@
 """Vygeneruje json/magistr-amp-skripta.json: 381 kontrolních otázek ze skript AMP po kapitolách.
 
-Zdroj: magistr/B2M37AMP/skripta-*.md (nadpis ### = otázka, blok „⚡ Rychlá odpověď“ = odpověď).
+Zdroj: magistr/B2M37AMP/skripta-*.md (blok „⚡ Rychlá odpověď“ = odpověď)
+a tools/amp_zneni_otazek.json (plné znění otázek z PDF skript, klíč oddíl/číslo, např. 1.3/3).
 Po změně skripta-*.md spustit znovu: python tools/amp_skripta_to_cards.py
 """
 import html
@@ -10,6 +11,7 @@ from pathlib import Path
 
 KOREN = Path(__file__).resolve().parent.parent
 CIL = KOREN / "json" / "magistr-amp-skripta.json"
+ZNENI = KOREN / "tools" / "amp_zneni_otazek.json"
 CITACE = re.compile(r"\[\[(\d+), ([^\]]+)\]\]\(((?:pdfviewer\.html\?|https?://)[^)\s]+)\)")
 
 
@@ -61,7 +63,8 @@ def zdroje(text):
 
 
 def main():
-    """Projde kapitoly skript a zapíše sadu; vypíše počty. Nevrací nic, chybějící odpověď = výjimka."""
+    """Projde kapitoly skript a zapíše sadu; vypíše počty. Nevrací nic, chybějící odpověď nebo znění = výjimka."""
+    zneni = json.loads(ZNENI.read_text(encoding="utf8"))
     otazky, pocty = [], []
     for soubor in sorted((KOREN / "magistr" / "B2M37AMP").glob("skripta-*.md")):
         text = soubor.read_text(encoding="utf8")
@@ -81,11 +84,13 @@ def main():
                 casti.append({"title": "📖 Zdroj", "text": zdroje(md)})
             otazky.append({
                 "type": "open",
-                "question": na_html(re.sub(r"^### \d+\. ", "", nadpis)),
+                "question": na_html(zneni.pop(f"{oddil.split()[0]}/{re.match(r'### (\d+)', nadpis)[1]}")),
                 "subsetPath": ["AMP", kapitola, oddil],
                 "answer_parts": casti,
             })
         pocty.append(f"{kapitola}: {len(otazky) - zacatek}")
+    if zneni:
+        raise ValueError(f"znění bez kartičky: {list(zneni)}")
     CIL.write_text(json.dumps({"title": "AMP – kontrolní otázky ze skript", "questions": otazky},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     print("\n".join(pocty), f"\ncelkem {len(otazky)}")
