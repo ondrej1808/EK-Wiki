@@ -1389,7 +1389,7 @@
      "id": "bgr-princip",
      "typ": "vysvetli",
      "otazka": "Jak vznikne v bandgapu napětí, které skoro nezávisí na teplotě?",
-     "jadro": "Sečte se $V_{BE}$, které s teplotou klesá asi o 2 mV/°C (CTAT), a násobek $\\Delta V_{BE}=U_T\\ln N$, který roste (PTAT). Sklony se vyruší.",
+     "jadro": "Sečte se $V_{BE}$, které s teplotou klesá asi o 2,2 mV/°C (CTAT), a násobek $\\Delta V_{BE}=U_T\\ln N$, který roste (PTAT). Sklony se vyruší.",
      "zdroj": "[cvičení 002, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10)"
     },
     {
