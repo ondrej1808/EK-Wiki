@@ -423,6 +423,16 @@ Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ t�
 
 *Vlastní obrázek podle* [[5, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=6)
 
+**✔ Kdy se vlna šíří a kdy kmitá na místě**
+
+**Výška** křivky říká, jak rychle atomy kmitají ($E = \hbar\omega$). **Sklon** říká, jak rychle se vlna šíří [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2), [[5, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=14).
+- **Akustická, $q = 0$:** energie je nulová, **nic nekmitá**. Vlna je nekonečně dlouhá, celý krystal se jen posune [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8) *[vlastní úvaha]*.
+- **Akustická, malé $q$:** největší sklon, vlna se šíří rychlostí zvuku $v_s$ [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2).
+- **Akustická, $q = \pm\pi/a$:** sklon je nulový, **stojatá vlna**. Sousední buňky kmitají proti sobě a vlna se nešíří [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2) *[vlastní úvaha]*.
+- **Optická, $q = 0$:** energie je velká, sklon nulový, **kmitá na místě**. Dva atomy v buňce jdou proti sobě, ve všech buňkách stejně [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8), [[5, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9).
+
+Na okraji zóny vlna stojí proto, že se při $\lambda = 2a$ odráží od rovin atomů (Braggova podmínka). Vlna doprava a odražená vlna doleva se složí ve stojaté vlnění *[mimo podklady předmětu]*.
+
 **✔ Proč stačí kreslit pravou půlku**
 
 **$E(q) = E(-q)$ platí pro fonony vždy**, levá půlka je zrcadlový obraz pravé [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8).
