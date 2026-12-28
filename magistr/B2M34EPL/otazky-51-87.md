@@ -305,12 +305,33 @@ Obecně z Boltzmannovy rovnice vychází ještě třetí člen s gradientem tepl
 > $$\nabla\cdot(\varepsilon\nabla\psi) = -\rho = -e\,(p - n + N_D^+ - N_A^-)$$
 > Vyjadřuje vztah mezi rozložením **prostorového náboje** (volné nosiče a ionizované příměsi) a **elektrostatickým potenciálem** [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34).
 
+>
+> **Co znamenají značky**
+>
+> - $\nabla\cdot$: **divergence** (div), kolik pole z daného místa vychází [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $\nabla\psi$: **gradient potenciálu** (grad), směr a strmost jeho růstu, V/m [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $\psi$: **elektrostatický potenciál**, V, na slidech $\phi$ [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $\varepsilon$: **permitivita** materiálu, $\varepsilon = \varepsilon_0\varepsilon_r$, F/m [[12, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=35)
+> - $\rho$: **hustota prostorového náboje**, náboj v jednotce objemu, C/m³ [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $e$: **elementární náboj**, $1{,}602\cdot10^{-19}$ C, bere se kladně *[mimo podklady předmětu]*
+> - $p$: **koncentrace děr**, m⁻³, kladný náboj [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $n$: **koncentrace elektronů**, m⁻³, záporný náboj [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $N_D^+$: **koncentrace ionizovaných donorů**, m⁻³. Donor odevzdal elektron, zůstal kladný [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+> - $N_A^-$: **koncentrace ionizovaných akceptorů**, m⁻³. Akceptor přijal elektron, je záporný [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+
 **📝 Vysvětlení**
 
-$$\nabla\cdot(\varepsilon\nabla\psi) = -\rho = -e\,(p - n + N_D^+ - N_A^-)$$
-(pro homogenní $\varepsilon$: $\nabla^2\psi = -\rho/\varepsilon$, $\vec E = -\nabla\psi$) [[12, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=33), [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34). Vyplývá z Maxwellovy rovnice $\operatorname{div}\vec D = \rho$ [[12, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=32), [[12, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=33). Vyjadřuje vztah mezi **rozložením prostorového náboje** (volné nosiče + ionizované příměsi) a **elektrostatickým potenciálem/polem** v polovodiči [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34) – spolu s rovnicemi kontinuity tvoří základ simulace součástek [[12, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=35), [[12, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=36).
+**✔ Co rovnice říká**
 
-Potenciál se na slidech značí $\phi$ [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34).
+- **Pravá strana** sčítá náboje v daném místě: kladné ($p$, $N_D^+$) s plusem, záporné ($n$, $N_A^-$) s minusem [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34).
+- **Levá strana** říká, jak se kvůli nim ohýbá průběh potenciálu. *[mimo podklady předmětu]*
+- **Kde je náboj nulový** a permitivita stálá, je pole konstantní. Takový je v rovnováze neutrální polovodič daleko od přechodu, tam je pole nulové. *[mimo podklady předmětu]*
+- **Příklad, přechod PN:** v ochuzené oblasti chybí volné nosiče a zůstanou jen ionty $N_D^+$ a $N_A^-$. Jejich náboj vytvoří vestavěné pole. *[mimo podklady předmětu]*
+- $\vec D$ ve výchozí Maxwellově rovnici je **elektrická indukce**, C/m² [[12, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=32).
+
+**✔ Shrnutí**
+
+Pro homogenní $\varepsilon$ platí $\nabla^2\psi = -\rho/\varepsilon$, pole je $\vec E = -\nabla\psi$ [[12, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=33), [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34). Vyplývá z Maxwellovy rovnice $\operatorname{div}\vec D = \rho$ [[12, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=32), [[12, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=33). Vyjadřuje vztah mezi **rozložením prostorového náboje** (volné nosiče + ionizované příměsi) a **elektrostatickým potenciálem/polem** v polovodiči [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34) – spolu s rovnicemi kontinuity tvoří základ simulace součástek [[12, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=35), [[12, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=36).
 
 **Zdroje k otázce**
 
@@ -385,11 +406,29 @@ kde $\Delta n_p = n_p - n_{p0}$ jsou nadbyteční (minoritní) elektrony, $\tau_
 
 > **⚡ Rychlá odpověď**
 >
-> Limituje ji záchyt **minoritních elektronů** na rekombinačních centrech [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8), [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12):
-> $$R = \frac{\Delta n}{\tau_n},\qquad \tau_n = \frac{1}{\sigma_nv_{th}N_t}$$
-> Závisí na nadbytečné koncentraci $\Delta n$, koncentraci center $N_t$, jejich záchytném průřezu $\sigma_n$, tepelné rychlosti $v_{th}$ a energetické poloze centra [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12).
+> $$R = \frac{\Delta n}{\tau_n} = \sigma_n\,v_{th}\,N_t\,\Delta n,\qquad \tau_n = \frac{1}{\sigma_n\,v_{th}\,N_t}$$
+> Rychlost je přímo úměrná každému ze čtyř činitelů [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12). Limituje ji záchyt **minoritních elektronů** na rekombinačních centrech [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8), [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12). Vzorec platí pro slabou injekci a hluboká centra [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13).
+>
+> **Co znamenají značky**
+>
+> - $R$: **rychlost rekombinace**, počet rekombinací v jednotce objemu za sekundu, m⁻³s⁻¹ [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7)
+> - $\Delta n$: **nadbytečná koncentrace elektronů**, o kolik je jich víc než v rovnováze, m⁻³ [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7)
+> - $\tau_n$: **doba života elektronů**, střední doba do rekombinace, s [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
+> - $\sigma_n$: **záchytný průřez pro elektrony**, jak velký terč centrum pro elektron tvoří, m², na slidu „srážkový průřez“ [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
+> - $v_{th}$: **tepelná rychlost elektronů**, roste s teplotou, m/s, na slidu $v_{term}$ [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
+> - $N_t$: **koncentrace rekombinačních center**, m⁻³ [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
 
 **📝 Vysvětlení**
+
+**✔ Co vzorec říká**
+
+- Elektron letí rychlostí $v_{th}$ a za sekundu projde objem $\sigma_nv_{th}$. V něm je $\sigma_nv_{th}N_t$ center, tolikrát za sekundu by se zachytil. Převrácená hodnota je doba života $\tau_n$. *[mimo podklady předmětu]*
+- **Víc center** znamená kratší dobu života a rychlejší rekombinaci [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12).
+- **Příklad:** $\sigma_n = 10^{-15}$ cm², $v_{th} = 10^7$ cm/s, $N_t = 10^{14}$ cm⁻³ dá $\tau_n = 1/(10^{-15}\cdot10^7\cdot10^{14}) = 10^{-6}$ s, tedy 1 µs. *[vlastní výpočet, zvolené typické hodnoty]*
+- **Využití:** rychlé diody se záměrně dotují zlatem nebo platinou, aby měly krátkou dobu života. *[mimo podklady předmětu]*
+- $E_t$ v textu níže je **energie hladiny centra** v zakázaném pásu, eV [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12).
+
+**✔ Shrnutí**
 
 Fononová (SRH) rekombinace přes rekombinační centra. V P-typu při slabé injekci limituje **záchyt minoritních elektronů** [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13) (na slidu pro typ N):
 $$R = \frac{\Delta n}{\tau_n},\qquad \tau_n = \frac{1}{\sigma_n\,v_{th}\,N_t}$$
