@@ -105,16 +105,50 @@ eventBus.on('pagesinit', () => {
   const page = parseInt(params.get('page') || (pos && pos.page) || 1, 10);
   if (page > 1) viewer.currentPageNumber = Math.min(page, viewer.pagesCount);
   $('pageNum').value = viewer.currentPageNumber;   // u strany 1 událost pagechanging nepřijde
+  if (params.get('nazev')) window.naStranu(page, params.get('nazev'));
 });
 eventBus.on('pagechanging', e => { $('pageNum').value = e.pageNumber; savePos(); });
 eventBus.on('scalechanging', e => { $('zoomVal').textContent = Math.round(e.scale * 100) + ' %'; savePos(); });
 
+/** Převede záložky pdf.js na uzly; záložku bez platného cíle vynechá.
+ *  @param {object} doc  otevřený dokument pdf.js
+ *  @param {Array} zal  položky z getOutline
+ *  @returns {Promise<Array>} uzly [strana, název, poduzly] */
+const prevedZalozky = async (doc, zal) => (await Promise.all((zal || []).map(async z => {
+  try {
+    const cil = typeof z.dest === 'string' ? await doc.getDestination(z.dest) : z.dest;
+    return [await doc.getPageIndex(cil[0]) + 1, z.title, await prevedZalozky(doc, z.items)];
+  } catch (e) { return null; }
+}))).filter(Boolean);
+let zalozky = null;   // Promise se záložkami otevřeného PDF, načtou se jednou
+
+/** Najde stranu kapitoly podle názvu v právě otevřeném PDF. Strom ve wiki může být z jiné verze webu než PDF.
+ *  @param {number} n  strana podle stromu; platí, když název v záložkách není
+ *  @param {string} nazev  název kapitoly
+ *  @returns {Promise<number>} strana od 1; u stejných názvů ta nejbližší k n */
+async function stranaKapitoly(n, nazev) {
+  const cisty = s => s.replace(/\s+/g, ' ').trim();
+  try {
+    const doc = viewer.pdfDocument;
+    zalozky = zalozky || doc.getOutline().then(z => prevedZalozky(doc, z));
+    const strany = (await zalozky).flatMap(function vse(u) { return [u, ...u[2].flatMap(vse)]; })
+      .filter(u => cisty(u[1]) === cisty(nazev)).map(u => u[0]);
+    return strany.length ? strany.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a)) : n;
+  } catch (e) { return n; }
+}
+
 /** Skočí na stranu; volá ji strom kapitol z wiki.
  *  @param {number} n  strana od 1
- *  @returns {void} nic; než se PDF načte, stranu si zapamatuje */
-window.naStranu = n => {
-  if (viewer.pagesCount) viewer.currentPageNumber = Math.min(n, viewer.pagesCount);
-  else params.set('page', n);
+ *  @param {string} [nazev]  název kapitoly; má přednost před číslem strany
+ *  @returns {Promise<void>} nic; než se PDF načte, cíl si zapamatuje */
+window.naStranu = async (n, nazev) => {
+  if (!viewer.pagesCount) {
+    params.set('page', n);
+    if (nazev) params.set('nazev', nazev); else params.delete('nazev');
+    return;
+  }
+  const cil = nazev ? await stranaKapitoly(n, nazev) : n;
+  viewer.currentPageNumber = Math.min(cil, viewer.pagesCount);
 };
 
 /** Změní zoom tak, aby místo pod kurzorem zůstalo na místě.
@@ -209,16 +243,7 @@ async function nactiKapitoly(doc) {
       if (k && k.length) return k;
     } catch (e) { /* zkusí se záložky v PDF */ }
   }
-  /** Převede záložky pdf.js na uzly; záložku bez platného cíle vynechá.
-   *  @param {Array} zal  položky z getOutline
-   *  @returns {Promise<Array>} uzly [strana, název, poduzly] */
-  const preved = async zal => (await Promise.all((zal || []).map(async z => {
-    try {
-      const cil = typeof z.dest === 'string' ? await doc.getDestination(z.dest) : z.dest;
-      return [await doc.getPageIndex(cil[0]) + 1, z.title, await preved(z.items)];
-    } catch (e) { return null; }
-  }))).filter(Boolean);
-  return preved(await doc.getOutline());
+  return prevedZalozky(doc, await doc.getOutline());
 }
 
 /** Sestaví seznam kapitol a zapíše řádky do pole radky.

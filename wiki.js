@@ -1147,9 +1147,9 @@
       (function setSrc() {
         if ((!frame.isConnected || !frame.clientWidth) && tries++ < 40) return setTimeout(setSrc, 50);
         // vlastní prohlížeč (pdf.js) — pamatuje si stránku a zoom po refreshi
-        const skok = cekaCast && cekaCast.strana && cekaCast.src === src ? cekaCast.strana : 0;
+        const skok = cekaCast && cekaCast.strana && cekaCast.src === src ? cekaCast : null;
         if (skok) cekaCast = null;
-        frame.src = adresaPdf(src, skok);
+        frame.src = skok ? adresaPdf(src, skok.strana, skok.nazev) : adresaPdf(src);
       })();
       return;
     }
@@ -1612,7 +1612,7 @@
    *  @param {Object} u  uzel kapitoly (key, r, i)
    *  @returns {Promise<void>} nic */
   async function otevriCast(u) {
-    cekaCast = { src: u.r.src, i: u.i, strana: u.strana };
+    cekaCast = { src: u.r.src, i: u.i, strana: u.strana, nazev: u.label };
     aktivniCast = u.id;
     await openKey(u.key, u.r);
     renderSidebar();
@@ -1623,9 +1623,11 @@
   /** Adresa prohlížeče PDF.
    *  @param {string} src  cesta k PDF
    *  @param {number} [strana]  strana od 1; bez ní se otevře naposledy čtená
+   *  @param {string} [nazev]  název kapitoly; prohlížeč podle něj stranu upřesní, když je PDF novější než strom
    *  @returns {string} adresa pro iframe */
-  function adresaPdf(src, strana) {
-    return 'pdfviewer.html?file=' + encodeURIComponent(encodePath(src)) + (strana ? '&page=' + strana : '');
+  function adresaPdf(src, strana, nazev) {
+    return 'pdfviewer.html?file=' + encodeURIComponent(encodePath(src)) + (strana ? '&page=' + strana : '')
+      + (strana && nazev ? '&nazev=' + encodeURIComponent(nazev) : '');
   }
 
   /** Posune vykreslený dokument na čekající nadpis. Při změně výšky textu
@@ -1637,8 +1639,8 @@
     if (cekaCast.strana) {
       const ram = telo.querySelector('.pdf-frame');
       if (!ram || !ram.getAttribute('src')) return;   // stranu si vezme renderResourceInto
-      if (ram.contentWindow.naStranu) ram.contentWindow.naStranu(cekaCast.strana);
-      else ram.src = adresaPdf(cekaCast.src, cekaCast.strana);
+      if (ram.contentWindow.naStranu) ram.contentWindow.naStranu(cekaCast.strana, cekaCast.nazev);
+      else ram.src = adresaPdf(cekaCast.src, cekaCast.strana, cekaCast.nazev);
       cekaCast = null;
       return;
     }
@@ -2129,6 +2131,13 @@
   });
   els.topicList.addEventListener('keydown', klavesyStromu);
   void nactiKapitolyPdf();
+  // záložka otevřená přes nové zveřejnění webu by ve stromu ukazovala staré strany PDF
+  let kapitolyCas = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || Date.now() - kapitolyCas < 60000) return;
+    kapitolyCas = Date.now();
+    void nactiKapitolyPdf();
+  });
   // Ctrl +/−/0 zoomuje PDF, nad kterým je myš, i když se do něj předtím nekliklo
   window.addEventListener('keydown', e => {
     const ram = document.querySelector('.pdf-frame:hover');
