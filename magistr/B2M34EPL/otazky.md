@@ -565,7 +565,29 @@ Měřítkem je **Debyeova teplota** $\Theta_D = \hbar\omega_D/k_B$ [[5, s. 23]](
 
 **📝 Vysvětlení**
 
-S anharmonickými kmity: střední výchylka roste s teplotou lineárně, $\langle x\rangle = \dfrac{3b}{4a^2}k_BT$ pro potenciál $V(x) = ax^2 - bx^3 - cx^4$ [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44).
+**✔ Harmonické a anharmonické kmity**
+
+**Anharmonické = neharmonické.** Rozhoduje tvar potenciální energie mezi atomy [[5, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=35).
+- **Harmonické:** síla je přesně úměrná výchylce (Hookův zákon), potenciál je **parabola** [[5, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=35). Atom kmitá stejně daleko na obě strany *[vlastní úvaha]*.
+- **Anharmonické:** skutečný potenciál je **nesymetrický**, navíc má členy $x^3$ a $x^4$ [[5, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=35), [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44). K sobě jdou atomy stlačit těžko, od sebe se oddálí snáz *[vlastní úvaha]*.
+
+![](magistr/B2M34EPL/img/roztaznost-potencial.svg)
+
+*Překresleno podle* [[5, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=35); [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44)
+
+- **Vlevo:** vodorovné čáry jsou energie kmitu při teplotách $T_1 < T_2 < T_3 < T_4$, červené body střední poloha atomu. U paraboly by zůstala v $R_0$, u skutečného potenciálu se posouvá doprava *[vlastní úvaha]*.
+- **Vpravo:** pro $V(x) = ax^2 - bx^3 - cx^4$ vychází $\langle x\rangle = \dfrac{3b}{4a^2}k_BT$, výchylka tedy roste s teplotou lineárně [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44). Parabola má $b = 0$, proto $\langle x\rangle = 0$ a krystal by se neroztahoval [[5, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=36).
+- **Platnost přímky:** jde o klasický výpočet pro vyšší teploty. Při nízkých $T$ jsou kmity zamrzlé a roztažnost klesá k nule *[mimo podklady předmětu]*.
+
+**✔ Co ještě anharmonicita způsobuje**
+
+- **Konečná tepelná vodivost:** fonony se srážejí mezi sebou. V harmonickém krystalu by se neovlivňovaly a vodivost by byla nekonečná [[5, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=36), [[5, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=39).
+- **Tlumení zvukových vln** [[5, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=36).
+- **Měrné teplo při vysokých $T$** se odchýlí od $3Nk_B$ [[5, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=36). Einsteinův i Debyeův model (ot. 15) počítají s harmonickými kmity, roztažnost z nich proto nevyjde *[vlastní úvaha]*.
+
+**✔ Příklady**
+
+Čím silnější vazba, tím menší roztažnost. Hodnoty $\alpha$ v $10^{-6}$ K⁻¹ [[5, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=49): diamant 1,2; wolfram 4,5; ocel 12; hliník 23,6; polymery kolem 100 až 200. Některé látky se při ohřevu naopak smršťují, např. křemík kolem 70 K [[5, s. 47]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=47).
 
 **✔ Dle přednášky**
 
@@ -573,7 +595,7 @@ V harmonickém přiblížení by se střední vzdálenost atomů s teplotou nem�
 
 **Zdroje k otázce**
 
-- [5] *Kmity krystalové mříže*: [[5, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=36), [[5, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=40), [[5, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=43), [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44)
+- [5] *Kmity krystalové mříže*: [[5, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=35), [[5, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=36), [[5, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=39), [[5, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=40), [[5, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=43), [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44), [[5, s. 47]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=47), [[5, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=49)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
