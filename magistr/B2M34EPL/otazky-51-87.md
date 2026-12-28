@@ -507,15 +507,42 @@ Na povrchu je přerušena periodicita krystalu → **nenasycené (volné) vazby*
 > $$n_0\,p_0 = n_i^2 = N_cN_v\exp\left(-\frac{E_g}{k_BT}\right)$$
 > V nedegenerovaném polovodiči platí Maxwellova-Boltzmannova statistika a v součinu $n_0p_0$ se **$E_F$ vykrátí**. Součin proto nezávisí na dotaci, jen na materiálu a teplotě [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19).
 
+>
+> **Proč fyzikálně:** páry elektron-díra stále vznikají teplem a zanikají rekombinací. Vznik závisí jen na teplotě a materiálu, zánik je úměrný součinu $n\,p$ [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7). V rovnováze jsou obě rychlosti stejné, proto je součin $n_0p_0$ daný. Když dotací přibude elektronů, díry častěji rekombinují a ubude jich ve stejném poměru. *[mimo podklady předmětu]*
+
 **📝 Vysvětlení**
 
+**✔ Proč to platí fyzikálně**
+
+1. **Vznik párů (generace):** teplo občas vytrhne elektron z vazby, vznikne volný elektron a díra. Kolik jich za sekundu vznikne, záleží na teplotě a šířce zakázaného pásu $E_g$. Na dotaci skoro nezáleží, protože příměsí je proti atomům křemíku velmi málo, např. 1 na 5 milionů při $10^{16}$ cm⁻³. *[mimo podklady předmětu]*
+2. **Zánik párů (rekombinace):** elektron se musí potkat s dírou. Čím víc je elektronů a čím víc děr, tím častěji se to stane, rychlost je $R = r\,n\,p$ [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7), kde $r$ je koeficient rekombinace.
+3. **Rovnováha:** kolik párů vznikne, tolik jich zanikne: $G = r\,n_0p_0$, tedy $n_0p_0 = G/r$. Pravá strana závisí jen na teplotě a materiálu, značí se $n_i^2$. *[mimo podklady předmětu]*
+
+**✔ Co se stane po dotaci donory**
+
+Donory přidají elektrony. Díry se s nimi potkávají častěji a rekombinují rychleji, než vznikají, takže jich ubývá. Ustálí se to, až je součin $n_0p_0$ zase stejný. *[mimo podklady předmětu]*
+
+- **Čistý křemík při 300 K:** $n_0 = p_0 = n_i \approx 10^{10}$ cm⁻³. *[mimo podklady předmětu]*
+- **S donory $N_D = 10^{16}$ cm⁻³:** $n_0 \approx 10^{16}$ cm⁻³, $p_0 = n_i^2/n_0 \approx 10^{20}/10^{16} = 10^4$ cm⁻³. Elektronů je milionkrát víc, děr milionkrát méně. *[vlastní výpočet podle vzorce výše]*
+
+**✔ Totéž pohledem přes Fermiho hladinu**
+
+Elektrony musí překonat vzdálenost $E_c - E_F$, díry $E_F - E_v$ [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11). Dotace posune $E_F$ blíž k jednomu pásu a o stejný kus dál od druhého. Součet obou vzdáleností je vždy $E_g$, proto se součin $n_0p_0$ nezmění. *[vlastní úvaha]*
+
+**✔ Kdy to neplatí**
+
+- **Mimo rovnováhu** (osvětlení, proud přes přechod PN): páry přibývají i jinak než teplem, $np \neq n_i^2$ [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4).
+- **V degenerovaném polovodiči:** elektronů je tolik, že si překážejí kvůli Pauliho principu. Neplatí Maxwellova-Boltzmannova statistika a $E_F$ se v součinu nevykrátí. *[mimo podklady předmětu]*
+
+**✔ Shrnutí a odvození**
+
 **Zákon působících hmot:** $$n_0\,p_0 = n_i^2 = N_cN_v\exp\left(-\frac{E_g}{k_BT}\right)$$
-**Proč:** v nedegenerovaném polovodiči lze Fermiho-Diracovu funkci nahradit Maxwell-Boltzmannovou [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10) → $n_0 = N_c e^{-(E_c - E_F)/kT}$, $p_0 = N_v e^{-(E_F - E_v)/kT}$ [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11); v součinu se $E_F$ **vykrátí** [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19). Součin tedy nezávisí na dotaci, jen na materiálu ($E_g$, $m^*$) a teplotě. Platí jen v **termodynamické rovnováze** [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4).
+**Matematicky:** v nedegenerovaném polovodiči lze Fermiho-Diracovu funkci nahradit Maxwell-Boltzmannovou [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10) → $n_0 = N_c e^{-(E_c - E_F)/kT}$, $p_0 = N_v e^{-(E_F - E_v)/kT}$ [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11); v součinu se $E_F$ **vykrátí** [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19). Součin tedy nezávisí na dotaci, jen na materiálu ($E_g$, $m^*$) a teplotě. Platí jen v **termodynamické rovnováze** [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4).
 
 **Zdroje k otázce**
 
 - [11] *Nosiče náboje v polovodiči*: [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10), [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11), [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19)
-- [13] *Generace a rekombinace*: [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4)
+- [13] *Generace a rekombinace*: [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4), [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
