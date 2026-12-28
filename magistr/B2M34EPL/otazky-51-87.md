@@ -167,20 +167,44 @@ GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčn�
 > $$f_{MB}(E) = \exp\left(-\frac{E - E_F}{k_BT}\right)$$
 > Klesající exponenciála, pro $E = E_F$ má hodnotu 1 [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6); při 300 K je $k_BT \approx 26$ meV. Použitelná je pro $E - E_F > 4k_BT \approx 0{,}1$ eV jako aproximace Fermiho-Diracovy funkce [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5).
 >
-> ![](magistr/B2M34EPL/img/slide-FD-MB.png)
+> ![](magistr/B2M34EPL/img/maxwell-boltzmann.svg)
 >
-> *Převzato z* [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)
+> *Vlastní obrázek podle* [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5)
 
 **📝 Vysvětlení**
+
+**✔ Jak ji nakreslit**
+
+1. Vodorovně $E - E_F$, svisle $f(E)$. V bodě $E = E_F$ je hodnota 1 [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6).
+2. O každých $k_BT \approx 26$ meV doprava klesne na 37 %: 1 → 0,37 → 0,14 → 0,05 → 0,02. *[vlastní výpočet podle vzorce výše]*
+3. Vlevo od $E_F$ roste nad 1 bez omezení [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6).
+
+**✔ Co znamená**
+
+Udává střední počet částic v jednom stavu s energií $E$. *[mimo podklady předmětu]* V jednom stavu může být nejvýš jeden elektron [[11, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=5), hodnota nad 1 proto pro elektrony nemá smysl. Správná je Fermiho-Diracova funkce, ta má v $E_F$ hodnotu 0,5 a nad 1 se nedostane [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6).
+
+**✔ Proč se přesto používá**
+
+Od $4k_BT \approx 0{,}1$ eV nad $E_F$ se obě funkce liší o méně než 2 %. *[vlastní výpočet podle vzorce výše]* Exponenciála se snadno integruje a vychází z ní $n_0 = N_c e^{-(E_c - E_F)/k_BT}$ [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11).
+
+**✔ Shrnutí**
 
 $$f_{MB}(E) = \exp\left(-\frac{E - E_F}{k_BT}\right)$$
 Klesající exponenciála [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), v semilogaritmickém měřítku přímka se sklonem $-1/k_BT$ *[vlastní úvaha]*. Pro $E = E_F$ dává 1, pro $E < E_F$ by vycházela > 1 [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6). Je to tedy jen aproximace Fermiho-Diracovy funkce pro $E - E_F > 4k_BT$ [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5) (nedegenerovaný polovodič [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10)). Platí pro rozlišitelné klasické částice [[11, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=5).
 
-Na slidu [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8) je podmínka napsaná s opačným znaménkem ($E_F - E > 4k_BT$), správně ji uvádí [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5).
+**✔ Jak číst slide 8**
+
+![](magistr/B2M34EPL/img/slide-FD-MB.png)
+
+*Převzato z* [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)
+
+- **Osy jsou prohozené:** energie jde nahoru a obsazení doprava, aby graf seděl vedle pásového diagramu. Křivka je Fermiho-Diracova, Maxwellova-Boltzmannova je tam jen jako vzorec [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8).
+- **Opačné znaménko v podmínce:** na slidu je $E_F - E > 4k_BT$ [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), správně je $E - E_F > 4k_BT$ [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5).
+- **Slide 6:** Boseho-Einsteinova funkce je tam zapsaná s $1 - \exp(\ldots)$ ve jmenovateli [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), správně je $\exp(\ldots) - 1$. *[mimo podklady předmětu]*
 
 **Zdroje k otázce**
 
-- [11] *Nosiče náboje v polovodiči*: [[11, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=5), [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10)
+- [11] *Nosiče náboje v polovodiči*: [[11, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=5), [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10), [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)
 - [12] *Pohyb nosičů náboje v polovodiči*: [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
