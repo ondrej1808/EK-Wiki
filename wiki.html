@@ -415,7 +415,7 @@
         <button class="sidebar-toggle" id="sidebarToggleBtn" type="button" title="Skrýt postranní panel" aria-label="Skrýt postranní panel">⮜</button>
         <a class="back" href="index.html">← Rozcestník</a>
         <h1>SZZ Viki</h1>
-        <p class="sub">Poznámky, PDFka a shrnutí — staticky z GitHub Pages.</p>
+        <p class="sub" id="lastUpdate">Poslední aktualizace: …</p>
         <input id="topicFilter" type="search" placeholder="Hledat soubor, kapitolu nebo otázku" autocomplete="off" />
         <div class="tree-tools">
           <button type="button" id="treeCollapseBtn">Sbalit vše</button>
@@ -457,5 +457,22 @@
   </div>
 
   <script src="wiki.js"></script>
+  <script>
+    /**
+     * Vypíše do postranního panelu datum a čas posledního zveřejnění webu.
+     * Čas bere z hlavičky Last-Modified (GitHub Pages ji nastaví při každém nasazení), bez sítě z document.lastModified.
+     * Bez parametrů. Vrací Promise bez hodnoty; mění text #lastUpdate.
+     */
+    async function showLastUpdate() {
+      let cas = document.lastModified;
+      try {
+        const odpoved = await fetch('wiki.html', { method: 'HEAD', cache: 'no-store' });
+        cas = odpoved.headers.get('Last-Modified') || cas;
+      } catch (e) { /* offline: zůstane čas načtené stránky */ }
+      document.getElementById('lastUpdate').textContent = 'Poslední aktualizace: '
+        + new Date(cas).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    showLastUpdate();
+  </script>
 </body>
 </html>
