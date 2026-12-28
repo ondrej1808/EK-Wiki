@@ -1100,17 +1100,48 @@ Na slidu ([[8, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf
 
 **📝 Vysvětlení**
 
+**✔ K čemu to je**
+
+Je to stručný zápis, **jak jsou uspořádané atomy na povrchu krystalu**. Povrch vypadá jinak než vnitřek: povrchovým atomům chybí sousedé, proto se přeskupí [[8, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34). Když se tím změní i krok, po kterém se vzor opakuje, jde o **rekonstrukci** [[8, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34). Když se změní jen délky vazeb a krok zůstane, jde o **relaxaci** [[8, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34).
+
+**✔ Příklad: povrch Si(100)**
+
+![](magistr/B2M34EPL/img/rekonstrukce-si100.svg)
+
+*Vlastní obrázek podle* [[8, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34), *hodnoty pro Si* *[mimo podklady předmětu]*
+
+- **Před:** každý povrchový atom má 2 volné (nenasycené) vazby, což je energeticky nevýhodné. *[mimo podklady předmětu]*
+- **Po:** sousední atomy se spojí do dvojic (dimerů) a každému zbude 1 volná vazba. *[mimo podklady předmětu]*
+- **Zápis:** v jednom směru se vzor opakuje až po dvou atomech, proto (2×1) a $M = \begin{pmatrix}2&0\\0&1\end{pmatrix}$. *[vlastní úvaha]*
+
+**✔ Jak číst matici**
+
+- $\vec a_1, \vec a_2$ = krok opakování na **ideálním** (nezměněném) povrchu [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).
+- $\vec b_1, \vec b_2$ = **skutečný** krok opakování na rekonstruovaném povrchu [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).
+- Řádek matice říká, kolik kroků $\vec a_1$ a $\vec a_2$ je v jednom kroku $\vec b$ [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).
+- Nezměněný povrch (1×1) má $M = \begin{pmatrix}1&0\\0&1\end{pmatrix}$ [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).
+
 ![](magistr/B2M34EPL/img/paste-63a2c5c8521ed804a804d9da09ab8b746219a9e0.jpg)
 
 *Převzato z* [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35)
 
 Po složkách: $\vec b_1 = m_{11}\vec a_1 + m_{12}\vec a_2$, $\vec b_2 = m_{21}\vec a_1 + m_{22}\vec a_2$ [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35). Plocha rekonstruované buňky vůči původní je $|\det M|$ [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).
 
-Další příklad: $(\sqrt2\times\sqrt2)R45°$ má $M = \begin{pmatrix}1&1\\-1&1\end{pmatrix}$ [[8, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36). Alternativou je Woodova notace $p/c(\tfrac{b_1}{a_1}\times\tfrac{b_2}{a_2})R\theta$-X [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35), příklady [[9, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=1), [[9, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=2), [[9, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=3).
+Další příklad: $(\sqrt2\times\sqrt2)R45°$ má $M = \begin{pmatrix}1&1\\-1&1\end{pmatrix}$ [[8, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36). První řádek znamená $\vec b_1 = \vec a_1 + \vec a_2$ [[8, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36). To je úhlopříčka čtverce, proto délka $\sqrt2$ a natočení o 45°. *[vlastní úvaha]*
+
+Alternativou je Woodova notace $p/c(\tfrac{b_1}{a_1}\times\tfrac{b_2}{a_2})R\theta$-X [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35), příklady [[9, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=1), [[9, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=2), [[9, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=3).
+
+Woodova notace jde použít, jen když jsou oba vektory natočené o stejný úhel, matice je obecnější. *[mimo podklady předmětu]*
+
+**✔ Kde se to používá**
+
+- **Epitaxe:** nové atomy sedají na povrch, proto záleží na jeho uspořádání. Při růstu MBE se podle rekonstrukce pozná čistota a teplota povrchu. *[mimo podklady předmětu]*
+- **Měření:** difrakce elektronů (LEED, RHEED) ukáže body navíc a z nich se určí matice. *[mimo podklady předmětu]*
+- **Rozhraní a kontakty:** volné vazby tvoří na povrchu elektronové stavy, které zhoršují součástky. *[mimo podklady předmětu]*
 
 **Zdroje k otázce**
 
-- [8] *Poruchy v krystalech (defekty)*: [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35), [[8, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36)
+- [8] *Poruchy v krystalech (defekty)*: [[8, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34), [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35), [[8, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36)
 - [9] *Příklady Woodovy notace, určování poruch*: [[9, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=1), [[9, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=2), [[9, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=3)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
