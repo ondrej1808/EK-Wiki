@@ -167,7 +167,7 @@ GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčn�
 > $$f_{MB}(E) = \exp\left(-\frac{E - E_F}{k_BT}\right)$$
 > Klesající exponenciála, pro $E = E_F$ má hodnotu 1 [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6); při 300 K je $k_BT \approx 26$ meV. Použitelná je pro $E - E_F > 4k_BT \approx 0{,}1$ eV jako aproximace Fermiho-Diracovy funkce [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5).
 >
-> ![](magistr/B2M34EPL/img/maxwell-boltzmann.svg)
+> <iframe src="sim/epl_mb_fd.html" data-pdf="magistr/B2M34EPL/img/maxwell-boltzmann.svg" title="Maxwell-Boltzmann a Fermi-Dirac s posuvníkem teploty" style="width:100%;height:520px;border:0"></iframe>
 >
 > *Vlastní obrázek podle* [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5)
 
@@ -256,7 +256,35 @@ $$f_{FD}(E) = \frac{1}{1 + \exp\left(\frac{E - E_F}{k_BT}\right)}$$
 > $$\vec j_n = e\,n\,\mu_n\vec E + e\,D_n\,\nabla n$$
 > První člen je **drift** v elektrickém poli, druhý **difúze** způsobená gradientem koncentrace [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40). Platí $D_n = \mu_nk_BT/e$ [[12, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=42).
 
+>
+> **Co znamenají značky**
+>
+> - $\vec j_n$: **proudová hustota elektronů**, proud na jednotku plochy, A/m² [[12, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=35)
+> - $e$: **elementární náboj**, $1{,}602\cdot10^{-19}$ C, bere se kladně *[mimo podklady předmětu]*
+> - $n$: **koncentrace elektronů** ve vodivostním pásu, počet v jednotce objemu, m⁻³ [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40)
+> - $\mu_n$: **pohyblivost elektronů**, driftová rychlost na jednotku pole, m²/(V·s) [[12, s. 41]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=41)
+> - $\vec E$: **intenzita elektrického pole**, V/m [[12, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=39)
+> - $D_n$: **difúzní koeficient elektronů**, jak rychle se elektrony samy rozptylují, m²/s [[12, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=39)
+> - $\nabla n$: **gradient koncentrace** (grad $n$), směr a strmost růstu koncentrace, $\mathrm{m^{-4}}$ [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40)
+> - $k_B$: **Boltzmannova konstanta**, $1{,}381\cdot10^{-23}$ J/K *[mimo podklady předmětu]*
+> - $T$: **teplota**, K [[12, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=42)
+
 **📝 Vysvětlení**
+
+**✔ Co říkají oba členy**
+
+- **Driftový proud** $e\,n\,\mu_n\vec E$: pole táhne elektrony proti svému směru, ale jejich náboj je záporný, proto proud teče ve směru pole. Driftová rychlost má velikost $v_n = \mu_nE$ [[12, s. 41]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=41).
+- **Difúzní proud** $e\,D_n\,\nabla n$: elektrony se samy přesouvají z místa s větší koncentrací tam, kde je jich méně, i bez pole. Protože jsou záporné, proud teče opačně, tedy ve směru růstu $n$. *[mimo podklady předmětu]*
+- **Pohyblivost** $\mu_n = e\tau_n/m_n^*$: $\tau_n$ je relaxační doba (střední doba mezi srážkami) a $m_n^*$ efektivní hmotnost elektronu [[12, s. 41]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=41).
+- **Příklad, křemík při 300 K:** $\mu_n \approx 1400$ cm²/(V·s), z Einsteinova vztahu $D_n = \mu_nk_BT/e \approx 1400\cdot0{,}0259 \approx 36$ cm²/s. *[mimo podklady předmětu]*
+
+**✔ Další značky v textu níže**
+
+- $E_{Fn}$: **kvazifermiho hladina elektronů**, obdoba Fermiho hladiny mimo rovnováhu. *[mimo podklady předmětu]*
+- $p$, $\mu_p$, $D_p$, $\vec j_p$: totéž pro **díry** [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40). Difúzní člen má minus, protože díra má kladný náboj a proud teče ve směru jejího pohybu. *[mimo podklady předmětu]*
+- $T_e$, $T_L$: **teplota elektronů** a **teplota mřížky** [[12, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=37).
+
+**✔ Shrnutí**
 
 Drift-difúzní aproximace [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40):
 $$\vec j_n = e\,n\,\mu_n\vec E + e\,D_n\,\nabla n$$
@@ -266,7 +294,7 @@ Obecně z Boltzmannovy rovnice vychází ještě třetí člen s gradientem tepl
 
 **Zdroje k otázce**
 
-- [12] *Pohyb nosičů náboje v polovodiči*: [[12, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=37), [[12, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=39), [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40), [[12, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=42)
+- [12] *Pohyb nosičů náboje v polovodiči*: [[12, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=35), [[12, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=37), [[12, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=39), [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40), [[12, s. 41]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=41), [[12, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=42)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 

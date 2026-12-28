@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxwell-Boltzmann a Fermi-Dirac podle teploty (EPL, otázka 56)</title>
+<!-- Rozdělovací funkce s posuvníkem teploty 0 až 500 K. Vkládá se do otazky-51-87.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--plocha:#fff;--ram:#dbe3ee;--mb:#1d4ed8;--fd:#ea580c;--ok:#15803d;--okp:#dcfce7}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--plocha:#131c2e;--ram:#2b3a57;--mb:#60a5fa;--fd:#fb923c;--ok:#4ade80;--okp:#14352a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+label{display:inline-flex;gap:6px;align-items:center}
+input{accent-color:var(--mb)}input[type=checkbox]{width:16px;height:16px;margin:0}
+#T{flex:1;min-width:140px}#hod{font-size:18px;font-weight:700;min-width:4.2em}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:3px 10px;cursor:pointer}
+button:hover{border-color:var(--mb)}
+svg{width:100%;display:block;touch-action:pan-y}text{fill:var(--fg);font-size:14px}
+#pop{border-left:3px solid var(--mb);padding:5px 10px;min-height:4.4em;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div class="rada"><label for="T">Teplota</label><input id="T" type="range" min="0" max="500" step="5" value="300"><span id="hod"></span></div>
+  <div class="rada"><button data-t="0">0 K</button><button data-t="77">77 K</button><button data-t="300">300 K</button><button data-t="500">500 K</button><label><input type="checkbox" id="mb" checked> <span style="color:var(--mb);font-weight:600">Maxwell-Boltzmann</span></label><label><input type="checkbox" id="fd" checked> <span style="color:var(--fd);font-weight:600">Fermi-Dirac</span></label></div>
+  <svg id="g" viewBox="0 0 640 330" role="img" aria-label="Rozdělovací funkce v závislosti na energii"></svg>
+  <div id="pop"></div>
+</div>
+<script>
+'use strict';
+const KB=.0861733,E0=-150,E1=250,YM=2; /* kB v meV/K, rozsah E - EF v meV, horní mez osy f */
+/** Maxwellova-Boltzmannova funkce. @param e E - EF v meV @param T teplota v K @returns {number} při T = 0 limita (nekonečno, 1, 0) */
+const fMB=(e,T)=>T?Math.exp(-e/(KB*T)):e<0?Infinity:e>0?0:1;
+/** Fermiho-Diracova funkce, parametry jako fMB. @returns {number} při T = 0 skok z 1 na 0, v EF 0,5 */
+const fFD=(e,T)=>T?1/(1+Math.exp(e/(KB*T))):e<0?1:e>0?0:.5;
+if(typeof document!=='undefined'&&document.getElementById('g')){
+  const E=id=>document.getElementById(id),X=e=>50+(e-E0)/(E1-E0)*575,Y=f=>280-f/YM*262,c=(x,n)=>x.toFixed(n).replace('.',',');let mys=null;
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  /** SVG úsečka. @returns {string} */
+  const L=(x1,y1,x2,y2,b,w,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${b}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+  /** SVG křivka funkce f při teplotě T, oříznutá na rozsah osy. @returns {string} */
+  function krivka(f,T,b,d){
+    let p='',po=null;for(let e=E0;e<=E1;e+=.5){const v=f(e,T);if(v>YM*1.02){po=null;continue;}p+=(po===null?'M':'L')+X(e).toFixed(1)+','+Y(v).toFixed(1);po=v;}
+    if(!T&&f===fMB)p=`M${X(0)},${Y(YM)}V${Y(0)}H${X(E1)}`;
+    return `<path d="${p}" fill="none" stroke="${b}" stroke-width="3.4" stroke-linejoin="round"${d?` stroke-dasharray="${d}"`:''}/>`;
+  }
+  /** Překreslí graf a popis podle posuvníku, voleb a polohy ukazatele. */
+  function kresli(){
+    const T=+E('T').value,k=KB*T,m=E('mb').checked,d=E('fd').checked;let o=`<rect x="${X(4*k)}" y="${Y(YM)}" width="${X(E1)-X(4*k)}" height="262" fill="var(--okp)"/>`;
+    for(const v of[0,.5,1,1.5,2])o+=L(50,Y(v),625,Y(v),v?'var(--ram)':'var(--tlum)',v===1?2:1)+`<text x="43" y="${Y(v)+5}" text-anchor="end">${c(v,v%1?1:0)}</text>`;
+    for(const e of[-100,0,100,200])o+=L(X(e),280,X(e),285,'var(--tlum)',1)+`<text x="${X(e)}" y="300" text-anchor="middle">${e<0?'−100':e||'E_F'}</text>`;
+    o=o.replace('>E_F<','>0 (E = E<tspan dy="3" font-size="10">F</tspan>)<');
+    o+=L(X(0),Y(YM),X(0),280,'var(--tlum)',1.3,'5 4')+`<text x="338" y="322" text-anchor="middle">E − E<tspan dy="3" font-size="10">F</tspan><tspan dy="-3"> (meV)</tspan></text><text x="8" y="16" font-style="italic">f(E)</text>`;
+    o+=`<text x="${X(4*k)<430?(X(4*k)+625)/2:617}" y="40" text-anchor="${X(4*k)<430?'middle':'end'}" style="fill:var(--ok);font-weight:600">${T?'dál než 4kT: splývají':'splývají všude nad E'+'<tspan dy="3" font-size="10">F</tspan>'}</text>`;
+    if(m)o+=krivka(fMB,T,'var(--mb)','');if(d)o+=krivka(fFD,T,'var(--fd)',m?'8 5':'');
+    if(m&&T)o+=`<circle cx="${X(0)}" cy="${Y(1)}" r="5" fill="var(--mb)"/>`;if(d)o+=`<circle cx="${X(0)}" cy="${Y(.5)}" r="5" fill="var(--fd)"/>`;
+    if(mys!==null){const e=Math.round(mys),P=(v,b)=>v<=YM?`<circle cx="${X(e)}" cy="${Y(v)}" r="5" fill="var(--plocha)" stroke="${b}" stroke-width="2.5"/>`:'',t=v=>v===Infinity?'∞':v>=100?'>100':v&&v<.001?'<0,001'.replace('<','&lt;'):c(v,3),r=e>60;
+      o+=L(X(e),Y(YM),X(e),280,'var(--fg)',1)+(m?P(fMB(e,T),'var(--mb)'):'')+(d?P(fFD(e,T),'var(--fd)'):'');
+      const x=X(e)+(r?-10:10),z=(y,s,b)=>`<text x="${x}" y="${y}" text-anchor="${r?'end':'start'}" style="fill:${b};font-weight:600;paint-order:stroke;stroke:var(--plocha);stroke-width:5px">${s}</text>`;
+      o+=z(70,`${e<0?'−'+-e:e} meV`,'var(--fg)')+(m?z(89,'MB '+t(fMB(e,T)),'var(--mb)'):'')+(d?z(108,'FD '+t(fFD(e,T)),'var(--fd)'):'');}
+    E('g').innerHTML=o;E('hod').textContent=T+' K';
+    E('pop').innerHTML=T?`<b>kT = ${c(k,1)} meV.</b> O každých ${c(k,1)} meV nad E<sub>F</sub> klesne MB na 37 %. Obě funkce splývají od 4kT = ${c(4*k,0)} meV. ${T<150?'Při nízké teplotě je přechod úzký a strmý, nad E<sub>F</sub> není skoro nic obsazené.':T>350?'Při vyšší teplotě je přechod široký, obsazené jsou i stavy výš nad E<sub>F</sub>.':'Kolem 300 K sahá přechod asi 0,1 eV na obě strany od E<sub>F</sub>.'}`
+      :'<b>T = 0 K, kT = 0.</b> Fermi-Dirac je skok: pod E<sub>F</sub> je vše obsazené (1), nad E<sub>F</sub> nic (0). MB jde pod E<sub>F</sub> do nekonečna, pro elektrony tedy nedává smysl. Křivky jsou kreslené jako limita T → 0.';
+  }
+  E('T').oninput=E('mb').onchange=E('fd').onchange=kresli;
+  for(const b of document.querySelectorAll('button'))b.onclick=()=>{E('T').step=1;E('T').value=b.dataset.t;kresli();};
+  E('g').onpointermove=e=>{const r=E('g').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640;mys=x>=50&&x<=625?E0+(x-50)/575*(E1-E0):null;kresli();};
+  E('g').onpointerleave=()=>{mys=null;kresli();};
+  kresli();
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>
