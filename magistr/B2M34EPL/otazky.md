@@ -1321,8 +1321,38 @@ Shrnutí: Laue – polychromatické záření, nehybný monokrystal [[4, s. 46]]
 > **⚡ Rychlá odpověď**
 >
 > Určuje **intenzitu** difrakčních maxim: $I \sim |F_{hkl}|^2$ [[4, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22), $F_{hkl} = \sum_j f_j\,e^{-i\vec G_{hkl}\cdot\vec r_j}$ [[4, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20). Je-li $F = 0$, reflexe **vymizí**, i když splňuje Braggovu podmínku. Např. u BCC chybí reflexe s lichým $h + k + l$ [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).
+>
+> ![](magistr/B2M34EPL/img/strukturni-faktor.svg)
+>
+> *Vlastní obrázek podle* [[4, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20), [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23), [[4, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24)
 
 **📝 Vysvětlení**
+
+**✔ Co je na obrázku**
+
+- **Rozdělení rolí:** Braggova rovnice určuje, **kde** čára může být. Strukturní faktor určuje, **jak je silná** a jestli tam vůbec je [[4, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=17), [[4, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22).
+- **Nahoře vlevo, BCC (100):** mezi rovinami rohových atomů leží přesně v polovině rovina středových atomů. Jejich vlna je posunutá o půl vlnové délky, obě vlny se odečtou a čára chybí [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).
+- **Nahoře vpravo, BCC (200):** posun je celá vlnová délka, vlny se sečtou. Amplituda je $2f$, intenzita $4f^2$ [[4, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22), [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).
+- **Dole:** tři mřížky se stejnou mřížkovou konstantou. Polohy možných čar jsou stejné, ale u BCC zbudou jen se sudým $h+k+l$ a u FCC jen se samými sudými nebo samými lichými indexy [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23), [[4, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24).
+- **Použití:** podle toho, které čáry chybí, se pozná typ mřížky [[4, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=21). Železo (BCC) má čáry (110), (200), (211), ale ne (100) [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23). Měď (FCC) má první čáru (111). *[mimo podklady předmětu]*
+
+**✔ Výpočet pro BCC**
+
+Buňka má 2 atomy: v rohu $(0,0,0)$ a ve středu $(\tfrac12,\tfrac12,\tfrac12)$ [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).
+
+$$F_{hkl} = f\left[1 + e^{-i\pi(h+k+l)}\right]$$ [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23)
+
+- (100): $1 + e^{-i\pi} = 1 - 1 = 0$, čára chybí [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).
+- (200): $1 + e^{-2i\pi} = 1 + 1 = 2$, čára je silná [[4, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).
+
+**✔ Co znamenají značky**
+
+- $f_j$: atomový rozptylový faktor, jak silně rozptyluje atom $j$ [[4, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=19). Roste s počtem elektronů atomu. *[mimo podklady předmětu]*
+- $\vec r_j$: poloha atomu $j$ v buňce [[4, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20).
+- $\vec G_{hkl}\cdot\vec r_j$: fázový posun vlny od atomu $j$. *[vlastní úvaha]*
+- $I$: intenzita, tedy jas bodu nebo výška čáry [[4, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22).
+
+**✔ Definice**
 
 Strukturní faktor zahrnuje vliv počtu, druhu a rozmístění atomů v buňce na intenzitu difraktovaného záření [[4, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=17). Je to součet amplitud vln rozptýlených jednotlivými atomy buňky [[4, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20).
 
