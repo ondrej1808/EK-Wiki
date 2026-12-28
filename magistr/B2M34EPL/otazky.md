@@ -708,6 +708,13 @@ stavu, označte plochy
 
 Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\alpha$ (neomezená mísitelnost, např. Si–Ge, Cu–Ni) [[6, s. 51]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=51), [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52), mezi nimi koexistuje tavenina s krystaly. Složení fází se odečte na vodorovné přímce (konodě): $x_S$ na solidu, $x_L$ na likvidu [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52); množství dává **pákové pravidlo** [[6, s. 51]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=51).
 
+**✔ Proč jsou v diagramu dvě čáry**
+
+Čistá látka ztuhne při jediné teplotě, směs tuhne **postupně v rozmezí teplot** [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52):
+
+- **Likvidus:** nad ním je všechno tekuté, při chlazení tu tuhnutí **začíná** [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+- **Solidus:** pod ním je všechno pevné, tuhnutí tu **končí** [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+
 **✔ Konkrétní příklady**
 
 **Ge–Si** [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52): Ge taje při 1211 K, Si při 1687 K. Chladíme taveninu se 70 % Si, hodnoty jsou odečtené z grafu [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52):
@@ -721,6 +728,19 @@ Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\alpha$ (n
 ![](magistr/B2M34EPL/img/slide-ge-si.png)
 
 *Převzato z* [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52)
+
+**✔ Proč se při tuhnutí mění složení taveniny**
+
+Si se váže pevněji než Ge, proto taje při vyšší teplotě. Při stejné teplotě je ho proto víc v krystalu a Ge je víc v tavenině. *[mimo podklady předmětu]* Směs se 70 % Si tuhne takto (hodnoty z grafu [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52)):
+
+1. První krystal si vezme víc Si, má ho asi 87 % [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+2. Si v tavenině **ubude**, zbylá tavenina je bohatší na Ge. *[vlastní úvaha]*
+3. Tavenina s víc Ge tuhne při **nižší** teplotě, proto se musí dál chladit [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+4. Opakuje se to až do 1485 K, kde má poslední kapka asi 35 % Si [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+
+Mění se i krystal, z 87 % na 70 % Si. Při pomalém chlazení se atomy v krystalu stihnou přeskupit, takže má nakonec všude stejných 70 %. *[mimo podklady předmětu]*
+
+**Pozor, není to rychlostí tuhnutí.** Čas v diagramu není, platí pro rovnováhu, tedy pro velmi pomalé chlazení. Při rychlém chlazení se atomy přeskupit nestihnou: střed krystalu zůstane bohatší na Si a okraj na Ge. *[mimo podklady předmětu]*
 
 **Zdroje k otázce**
 
