@@ -12,11 +12,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Kombinační:** výstup závisí jen na okamžitých vstupech, nemá paměť (hradla, multiplexor, sčítačka).\n• **Sekvenční:** má vnitřní stav, výstup závisí na vstupech i historii.\n• **Čítač** je sekvenční, protože si musí pamatovat, kolik napočítal."
+     "text": "• **Kombinační:** výstup závisí jen na okamžitých vstupech, nemá paměť (hradla, multiplexor, sčítačka).\n• **Sekvenční:** má vnitřní stav, výstup závisí na vstupech i historii.\n• **Čítač** je sekvenční, protože si musí pamatovat, kolik napočítal.\n• **Výstupní funkce:** kombinační $y = f(x)$; sekvenční $y = f(x, z)$ a příští stav $z' = g(x, z)$."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 2](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [Přednáška 1, s. 6](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=6)"
+     "text": "[Skripta, s. 2](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [Přednáška 1, s. 6](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=6), [Skripta, s. 1](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=6), [Přednáška 1, s. 7](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=7)"
     }
    ]
   },
@@ -31,7 +31,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Kombinační cesty mají různá zpoždění, takže před ustálením vznikají **hazardy (glitche)**. Mezi hranami hodin se vše ustálí a klopné obvody vzorkují až hotovou hodnotu. Chování je proto **deterministické** a bloky lze skládat a časově ověřovat po cestách."
+     "text": "Kombinační cesty mají různá zpoždění, takže před ustálením vznikají **hazardy (glitche)**. Bez hodin by takový zákmit mohla zachytit paměť a stav by se pokazil. Mezi hranami hodin se vše ustálí a klopné obvody vzorkují až hotovou hodnotu. Chování je proto **deterministické** a bloky lze skládat a časově ověřovat po cestách."
     },
     {
      "title": "📖 Zdroj",
@@ -88,7 +88,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Metastabilita:** vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Vyloučit ji nelze.\n• **Dva klopné obvody za sebou** dají prvnímu celou periodu na ustálení; $\\mathrm{MTBF} \\sim e^{t_r/\\tau}/(T_0 f_{clk} f_{data})$.\n• **Vícebitová sběrnice:** bity se ustálí v různých taktech, proto Grayův kód, handshake nebo asynchronní FIFO."
+     "text": "• **Metastabilita:** vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Vyloučit ji nelze: obvod má mezi 0 a 1 labilní rovnovážný bod a asynchronní vstup ho vždy může trefit.\n• **Dva klopné obvody za sebou** dají prvnímu celou periodu na ustálení; $\\mathrm{MTBF} \\sim e^{t_r/\\tau}/(T_0 f_{clk} f_{data})$.\n• **Vícebitová sběrnice:** bity se ustálí v různých taktech, proto Grayův kód, handshake nebo asynchronní FIFO.\n• **Proč exponenciálně:** odchylka od labilního bodu sama roste jako $e^{t/\\tau}$, takže pravděpodobnost, že se obvod za čas $t_r$ ještě nerozhodl, klesá jako $e^{-t_r/\\tau}$ <i>[mimo podklady předmětu]</i>."
     },
     {
      "title": "📖 Zdroj",
@@ -658,11 +658,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**EXTI** detekuje hranu (<code>RTSR</code>/<code>FTSR</code>), má masku <code>IMR</code> a příznak <code>PR</code> a žádá NVIC o přerušení; port vybírá <code>SYSCFG-&gt;EXTICR</code>. Na konci ISR smaž příznak zápisem 1 (<code>EXTI-&gt;PR = 1&lt;&lt;x</code>), jinak se ISR spouští stále dokola."
+     "text": "GPIO pin je jen datový vstup: neumí detekovat hranu ani žádat o přerušení. **EXTI** detekuje hranu (<code>RTSR</code>/<code>FTSR</code>), má masku <code>IMR</code> a příznak <code>PR</code> a žádá NVIC o přerušení; port vybírá <code>SYSCFG-&gt;EXTICR</code>. Na konci ISR smaž příznak zápisem 1 (<code>EXTI-&gt;PR = 1&lt;&lt;x</code>), jinak se ISR spouští stále dokola."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [Skripta, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54)"
+     "text": "[Skripta, s. 48](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [Přednáška 2, s. 41](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41), [Skripta, s. 49](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54)"
     }
    ]
   },
@@ -696,7 +696,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$T_{upd} = \\dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$\nVzorec je z. Pro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9."
+     "text": "$T_{upd} = \\dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$\nPro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9."
     },
     {
      "title": "📖 Zdroj",
@@ -829,7 +829,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Přímé adresy registrů → registrové struktury CMSIS → knihovna LL → HAL. Každá vyšší úroveň vyměňuje **výkon a kontrolu** za **přenositelnost a pohodlí**."
+     "text": "Přímé adresy registrů → registrové struktury CMSIS → knihovna LL → HAL. Každá vyšší úroveň vyměňuje **výkon a kontrolu** za **přenositelnost a pohodlí**.\n• **Adresy registrů:** maximální výkon a kontrola, ale kód jen pro jeden čip.\n• **CMSIS:** čitelnější, stále blízko hardwaru.\n• **LL:** tenké inline funkce, kompromis mezi HAL a registry.\n• **HAL:** nejpohodlnější a nejpřenositelnější, ale větší kód a menší kontrola nad časováním <i>[mimo podklady předmětu]</i>."
     },
     {
      "title": "📖 Zdroj",
@@ -924,11 +924,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Preprocesor** (<code>.i</code>) → **překladač** (<code>.s</code>) → **assembler** (<code>.o</code>) → **linker** (<code>.elf</code>, z něj <code>.bin</code>/<code>.hex</code>). Linker spojí objekty a knihovny a umístí sekce na adresy. Oddělení umožní vyvolat každou fázi samostatně a moduly překládat a testovat zvlášť."
+     "text": "**Preprocesor** (<code>.i</code>) → **překladač** (<code>.s</code>) → **assembler** (<code>.o</code>) → **linker** (<code>.elf</code>, z něj <code>.bin</code>/<code>.hex</code>).\n• **Preprocesor:** vloží hlavičky a rozvine makra.\n• **Překladač:** zkontroluje a optimalizuje C a vytvoří assembler.\n• **Assembler:** strojový kód, sekce a tabulka symbolů.\n• **Linker:** spojí objekty a knihovny a umístí sekce na adresy.\nOddělení umožní vyvolat každou fázi samostatně a moduly překládat a testovat zvlášť."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 59](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [Přednáška 3, s. 9](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9), [Skripta, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=65), [Přednáška 3, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=14), [Skripta, s. 72](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=77)"
+     "text": "[Skripta, s. 59](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [Přednáška 3, s. 9](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9), [Skripta, s. 60](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=65), [Přednáška 3, s. 11](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=11), [Skripta, s. 63](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=68), [Přednáška 3, s. 30](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=30), [Přednáška 3, s. 13](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=13), [Přednáška 3, s. 14](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=14), [Skripta, s. 72](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=77)"
     }
    ]
   },
@@ -1342,7 +1342,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**MISRA-C** je soubor pravidel pro C v bezpečnostně kritických systémech (automobily, letectví, zdravotnictví, průmysl). Vyhýbá se **nedefinovanému**, **nespecifikovanému** a **implementačně závislému** chování."
+     "text": "**MISRA-C** je soubor pravidel pro C v bezpečnostně kritických systémech (automobily, letectví, zdravotnictví, průmysl). Smluvně nebo normativně se vyžaduje pro vozidla (ISO 26262), letectví (DO-178C), zdravotnické prostředky (IEC 62304) a funkční bezpečnost obecně (IEC 61508). Vyhýbá se **nedefinovanému**, **nespecifikovanému** a **implementačně závislému** chování."
     },
     {
      "title": "📖 Zdroj",
@@ -1456,7 +1456,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Breakpoint (FPB):** zastaví při vykonání instrukce na dané adrese.\n• **Watchpoint (DWT):** zastaví při přístupu k datové adrese; hodí se, když nevíš, kdo přepisuje proměnnou."
+     "text": "• **Breakpoint (FPB):** zastaví při vykonání instrukce na dané adrese; hodí se k zastavení na místě v kódu a ke krokování.\n• **Watchpoint (DWT):** zastaví při přístupu k datové adrese; hodí se, když nevíš, kdo přepisuje proměnnou."
     },
     {
      "title": "📖 Zdroj",
@@ -1988,7 +1988,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Jedno přerušení stojí ≈ 40 taktů. Při 168 MHz: **1 Msps** ≈ $4\\cdot10^7$ taktů/s ≈ 24 % jádra jen za přesun vzorků, **10 ksps** ≈ 0,24 % *[vlastní výpočet podle**]*. Řešením je DMA s jedním přerušením na blok."
+     "text": "Jedno přerušení stojí ≈ 40 taktů. Při 168 MHz: **1 Msps** ≈ $4\\cdot10^7$ taktů/s ≈ 24 % jádra jen za přesun vzorků, **10 ksps** ≈ 0,24 % <i>[vlastní výpočet]</i>. Řešením je DMA s jedním přerušením na blok."
     },
     {
      "title": "📖 Zdroj",
@@ -3014,7 +3014,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Je **otevřená a bez licenčních poplatků**, **modulární** (malý základ RV32I + rozšíření), bez historické zátěže a dovoluje vlastní instrukce."
+     "text": "Je **otevřená a bez licenčních poplatků**, **modulární** (malý základ RV32I + rozšíření), bez historické zátěže a dovoluje vlastní instrukce.\nARM i x86 jsou proprietární. Zajímavé je to proto, že vlastní čip může navrhnout kdokoli a výrobce není vázaný na jednoho dodavatele."
     },
     {
      "title": "📖 Zdroj",
@@ -3109,7 +3109,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Když instrukce potřebuje výsledek právě načítaný <code>LDR</code>, pipeline čeká (load-use stall). Kompilátor mezi ně **přesune nezávislou instrukci**, která čekací slot vyplní; výsledek je stejný."
+     "text": "Když instrukce potřebuje výsledek právě načítaný <code>LDR</code>, pipeline čeká (load-use stall). Kompilátor mezi ně **přesune nezávislou instrukci**, která čekací slot vyplní; výsledek je stejný.\n<pre>LDR R1, [R0]\nSUB R4, R5, R6    ; přesunutá nezávislá instrukce\nADD R2, R1, R3    ; R1 už je k dispozici</pre>"
     },
     {
      "title": "📖 Zdroj",
@@ -3185,7 +3185,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Míchá **16bitové** (kompaktní) a **32bitové** (plná funkčnost) instrukce. Kód má asi 74 % velikosti sady ARM (čistý Thumb 65 %) a přitom úplnou sadu instrukcí."
+     "text": "Jediná sada stačí, protože v jednom proudu míchá **16bitové** (kompaktní) a **32bitové** (plná funkčnost) instrukce. Nemusí se přepínat režim <i>[mimo podklady předmětu]</i>. **Sweet spot:** kód má asi 74 % velikosti sady ARM (čistý Thumb 65 %) a přitom úplnou sadu instrukcí."
     },
     {
      "title": "📖 Zdroj",
@@ -3375,7 +3375,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "<code>x0</code> je vždy 0 a zápis se zahodí. Běžné operace jsou pak jen zvláštní případy obecných instrukcí (<code>MV</code>, <code>LI</code>, <code>NOP</code>, <code>BEQZ</code>, <code>J</code>, <code>NEG</code>), takže ISA je menší a dekodér jednodušší."
+     "text": "<code>x0</code> je vždy 0 a zápis se zahodí. Běžné operace jsou pak jen zvláštní případy obecných instrukcí (<code>MV</code>, <code>LI</code>, <code>NOP</code>, <code>BEQZ</code>, <code>J</code>, <code>NEG</code>), takže ISA je menší a dekodér jednodušší.\nPříklady: <code>MV rd, rs</code> = <code>ADDI rd, rs, 0</code>; <code>NOP</code> = <code>ADDI x0, x0, 0</code>; <code>NEG rd, rs</code> = <code>SUB rd, x0, rs</code>."
     },
     {
      "title": "📖 Zdroj",
@@ -3451,7 +3451,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Vyšší $f$ vyžaduje i vyšší $V$, takže při $V \\sim f$ je $P \\sim f^3$: dvojnásobný takt znamená asi osminásobný příkon *[vlastní výpočet podle**]<i> a teplo nelze odvést. Dvě pomalejší jádra dají teoreticky stejný výkon za zlomek energie </i>[vlastní úvaha]*."
+     "text": "Vyšší $f$ vyžaduje i vyšší $V$, takže při $V \\sim f$ je $P \\sim f^3$: dvojnásobný takt znamená asi osminásobný příkon <i>[vlastní výpočet]</i> a teplo nelze odvést. Dvě pomalejší jádra dají teoreticky stejný výkon za zlomek energie <i>[vlastní úvaha]</i>."
     },
     {
      "title": "📖 Zdroj",
@@ -4325,7 +4325,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Hardware:** R0–R3, R12, LR, PC, xPSR (caller-saved, nutné při každém přerušení).\n• **RTOS v PendSV:** R4–R11 a PSP do TCB.\n• Důvod: krátká latence přerušení; zbytek je potřeba jen při přepnutí úlohy *[vlastní úvaha podle**]*."
+     "text": "• **Hardware:** R0–R3, R12, LR, PC, xPSR (caller-saved, nutné při každém přerušení).\n• **RTOS v PendSV:** R4–R11 a PSP do TCB.\n• Důvod: krátká latence přerušení; zbytek je potřeba jen při přepnutí úlohy <i>[vlastní úvaha]</i>."
     },
     {
      "title": "📖 Zdroj",
@@ -4382,7 +4382,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "L drží mutex, H na něj čeká a **M (mutex nepotřebuje) preemptuje L**. L nemůže mutex uvolnit, takže H nepřímo čeká na M a doba blokování je neomezená (Mars Pathfinder)."
+     "text": "L drží mutex, H na něj čeká a **M (mutex nepotřebuje) preemptuje L**. L nemůže mutex uvolnit, takže H nepřímo čeká na M a doba blokování je neomezená (Mars Pathfinder).\n<pre>čas →\nL: [zamkne]......stojí.......[uvolní]\nH:         [čeká na mutex...........][běží]\nM:            [=běží dlouho=]</pre>"
     },
     {
      "title": "📖 Zdroj",
@@ -4705,7 +4705,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Frekvence snižuje výkon lineárně, ale úloha běží déle, takže energie na operaci ($\\propto CV^2$) se nezmění *[vlastní výpočet podle**]*. Napětí působí **kvadraticky**: poloviční napětí = čtvrtina dynamické spotřeby."
+     "text": "Frekvence snižuje výkon lineárně, ale úloha běží déle, takže energie na operaci ($\\propto CV^2$) se nezmění <i>[vlastní výpočet]</i>. Napětí působí **kvadraticky**: poloviční napětí = čtvrtina dynamické spotřeby."
     },
     {
      "title": "📖 Zdroj",
@@ -4838,7 +4838,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Řada L:** přepíná rozsah napětí za běhu (~5 µs), cílem je účinnost na baterii.\n• **Řada F:** změna napětí jen při vypnutém PLL, tedy řádově stovky µs."
+     "text": "• **Řada L:** přepíná rozsah napětí za běhu (~5 µs), cílem je účinnost na baterii.\n• **Řada F:** změna napětí jen při vypnutém PLL, tedy řádově stovky µs.\n• **Proč:** řada L je navržená na baterii, řada F na výpočetní výkon <i>[vlastní úvaha]</i>."
     },
     {
      "title": "📖 Zdroj",
@@ -5009,7 +5009,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• $t_{BE} = \\dfrac{\\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$; hlubší režim se vyplatí při delším spánku než $t_{BE}$.\n• **Stop:** krátké periody buzení, zachování RAM. **Standby:** dlouhé periody a malý stav."
+     "text": "• **Odvození:** hlubší režim ušetří za spánek $(P_{mělčí} - P_{hlubší})\\,t$, ale probuzení stojí navíc $\\Delta E_{wake}$. Rovnost obou dá:\n• $t_{BE} = \\dfrac{\\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$; hlubší režim se vyplatí při delším spánku než $t_{BE}$.\n• **Stop:** krátké periody buzení, zachování RAM. **Standby:** dlouhé periody a malý stav."
     },
     {
      "title": "📖 Zdroj",
@@ -5123,7 +5123,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "1. Náboj cyklu: $0{,}25 + 10{,}0 + 0{,}5 + 0{,}899 = 11{,}649$ mAs za 900 s.\n2. $I_{avg} = 11{,}649/900 \\approx$ **12,9 µA**.\n3. Životnost $220~\\text{mAh}/0{,}01294~\\text{mA} \\approx 17\\,000$ h ≈ **1,9 roku**. Dominuje vzorkování (86 %) *[vlastní výpočet podle**]*."
+     "text": "1. Náboj cyklu: $0{,}25 + 10{,}0 + 0{,}5 + 0{,}899 = 11{,}649$ mAs za 900 s.\n2. $I_{avg} = 11{,}649/900 \\approx$ **12,9 µA**.\n3. Životnost $220~\\text{mAh}/0{,}01294~\\text{mA} \\approx 17\\,000$ h ≈ **1,9 roku**. Dominuje vzorkování (86 %) <i>[vlastní výpočet]</i>."
     },
     {
      "title": "📖 Zdroj",
@@ -5370,7 +5370,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$N_{cyc} = \\dfrac{f_{CPU}}{f_s}$ je počet taktů mezi dvěma vzorky, např. 168 MHz / 48 kHz = **3500** *[vlastní výpočet podle**]*. Do něj se algoritmus musí vejít."
+     "text": "$N_{cyc} = \\dfrac{f_{CPU}}{f_s}$ je počet taktů mezi dvěma vzorky, např. 168 MHz / 48 kHz = **3500** <i>[vlastní výpočet]</i>. Do něj se algoritmus musí vejít."
     },
     {
      "title": "📖 Zdroj",
@@ -5674,7 +5674,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Na vzorek **N operací MAC**; musí platit $N \\cdot c_{MAC} + \\text{režie} \\le f_{CPU}/f_s$ *[vlastní úvaha podle**]*. Rozpočet tak přímo omezuje délku filtru."
+     "text": "Na vzorek **N operací MAC**; musí platit $N \\cdot c_{MAC} + \\text{režie} \\le f_{CPU}/f_s$ <i>[vlastní úvaha]</i>. Rozpočet tak přímo omezuje délku filtru."
     },
     {
      "title": "📖 Zdroj",
@@ -5731,7 +5731,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **FIR:** vždy stabilní, lineární fáze, ale mnoho koeficientů.\n• **IIR:** řádově méně koeficientů, ale nelineární fáze a riziko nestability; skládá se z biquadů."
+     "text": "• **FIR:** vždy stabilní, lineární fáze, ale mnoho koeficientů.\n• **IIR:** řádově méně koeficientů, ale nelineární fáze a riziko nestability; skládá se z biquadů.\n• **Volba:** FIR, když je nutná lineární fáze a jistá stabilita a výkon stačí; IIR, když rozhoduje úspora výpočtu a fáze nevadí (řízení, ekvalizér)."
     },
     {
      "title": "📖 Zdroj",
@@ -5807,7 +5807,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. **Okénkování** potlačí spektrální únik, který vznikne při necelém počtu period v okně; cenou je širší hlavní lalok."
+     "text": "Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. Spektrální únik vznikne při necelém počtu period v bloku, protože konce na sebe nenavazují. **Okénkování** plynule utlumí okraje bloku k nule, a tím skok odstraní; cenou je širší hlavní lalok."
     },
     {
      "title": "📖 Zdroj",
@@ -6111,11 +6111,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Malé modely**, **kvantizace** (int8) a **efektivní runtime** (TFLite Micro, CMSIS-NN). Bez kteréhokoli z nich se model na MCU nevejde nebo nepoběží dost rychle <i>[vlastní úvaha]</i>."
+     "text": "**Malé modely**, **kvantizace** (int8) a **efektivní runtime** (TFLite Micro, CMSIS-NN). Bez kteréhokoli z nich se model na MCU nevejde nebo nepoběží dost rychle <i>[vlastní úvaha]</i>.\n• **Malý model:** jinak se váhy nevejdou do Flash a aktivace do RAM <i>[vlastní úvaha]</i>.\n• **Kvantizace:** jinak je model 4× větší a nevyužije rychlé celočíselné SIMD.\n• **Runtime:** spustí síť bez operačního systému s optimalizovanými operacemi."
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Skripta, s. 214](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=219), [Přednáška 12, s. 7](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=7), [Přednáška 12, s. 11](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=11)"
+     "text": "[Skripta, s. 214](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=219), [Přednáška 12, s. 7](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=7), [Přednáška 12, s. 11](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=11), [Skripta, s. 217](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [Přednáška 12, s. 26](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=26), [Přednáška 12, s. 22](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=22)"
     }
    ]
   },
@@ -6244,7 +6244,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Trénink:** mění váhy, dopředný i zpětný průchod, float32, GB paměti, PC nebo GPU.\n• **Inference:** pevné váhy, jen dopředný průchod, int8, kB paměti.\n• MCU nemá pro trénink paměť, výkon ani data."
+     "text": "• **Trénink:** mění váhy, dopředný i zpětný průchod, velké dávky, float32, GB paměti, PC nebo GPU.\n• **Inference:** pevné váhy, jen dopředný průchod, jeden vzorek, int8, kB paměti, běží na MCU.\n• MCU nemá pro trénink paměť, výkon ani data."
     },
     {
      "title": "📖 Zdroj",
@@ -6624,7 +6624,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Kamera → **DCMI** → **DMA** do RAM → zmenšení na 96×96 → inference → rozhodnutí. **Dvojitý buffer:** jeden snímek se plní, druhý se zpracovává, data se nepřepíší."
+     "text": "Kamera → **DCMI** → **DMA** do RAM → zmenšení na 96×96 → inference → rozhodnutí. **Dvojitý buffer:** jeden snímek se plní, druhý se zpracovává, data se nepřepíší.\n• **DCMI:** rozhraní, které přijímá paralelní data z kamery.\n• **DMA:** přenese snímek do RAM bez zátěže jádra."
     },
     {
      "title": "📖 Zdroj",

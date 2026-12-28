@@ -258,7 +258,7 @@ Pak je nutná **kritická sekce** (`__disable_irq()` / `__enable_irq()` nebo mas
 
 > **⚡ Rychlá odpověď**
 >
-> **EXTI** detekuje hranu (`RTSR`/`FTSR`), má masku `IMR` a příznak `PR` a žádá NVIC o přerušení; port vybírá `SYSCFG->EXTICR`. Na konci ISR smaž příznak zápisem 1 (`EXTI->PR = 1<<x`), jinak se ISR spouští stále dokola [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[1, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54).
+> GPIO pin je jen datový vstup: neumí detekovat hranu ani žádat o přerušení [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[3, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41). **EXTI** detekuje hranu (`RTSR`/`FTSR`), má masku `IMR` a příznak `PR` a žádá NVIC o přerušení; port vybírá `SYSCFG->EXTICR`. Na konci ISR smaž příznak zápisem 1 (`EXTI->PR = 1<<x`), jinak se ISR spouští stále dokola [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[1, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54).
 
 **📝 Vysvětlení**
 
@@ -295,9 +295,9 @@ Díky tomu je **přenositelný**: funguje stejně bez ohledu na výrobce a tvoř
 
 > **⚡ Rychlá odpověď**
 >
-> $T_{upd} = \dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$
+> $T_{upd} = \dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$ [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
 >
-> Vzorec je z [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47). Pro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms) [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9 [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55).
+> Pro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms) [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9 [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55).
 
 ### 2. Střída PWM a plynulá změna
 

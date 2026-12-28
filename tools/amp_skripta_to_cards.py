@@ -39,6 +39,7 @@ def na_html(text):
     text = re.sub(r"`([^`\n]+)`", lambda m: schovej(f"<code>{kod(m[1])}</code>"), text)
     # citace jdou do zvláštní části Zdroj; s nimi i čárky mezi nimi a mezera před tečkou
     text = re.sub(r"[ \t]*" + CITACE.pattern + r"(?:,[ \t]*" + CITACE.pattern + ")*", "", text)
+    text = text.replace(" podle**]*", "]*")  # „*[vlastní výpočet podle* [[…]]*]*“ už citaci nemá
     text = html.escape(text, quote=False)
     text = re.sub(r"^- ", "• ", text, flags=re.M)
     text = re.sub(r"(?<![*\w])\*([^*\n]+)\*(?!\*)", r"<i>\1</i>", text)

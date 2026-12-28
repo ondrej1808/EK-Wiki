@@ -146,6 +146,7 @@ Po obnovení VDD tak systém zná čas a uchovaná data *[vlastní úvaha podle*
 >
 > - **Řada L:** přepíná rozsah napětí za běhu (~5 µs), cílem je účinnost na baterii [[1, s. 185]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=190), [[11, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=22).
 > - **Řada F:** změna napětí jen při vypnutém PLL, tedy řádově stovky µs [[1, s. 185]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=190), [[11, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=22).
+> - **Proč:** řada L je navržená na baterii, řada F na výpočetní výkon *[vlastní úvaha]*.
 
 **📝 Vysvětlení**
 
@@ -282,6 +283,7 @@ Od nejhlubšího režimu, ve kterém ještě fungují:
 
 > **⚡ Rychlá odpověď**
 >
+> - **Odvození:** hlubší režim ušetří za spánek $(P_{mělčí} - P_{hlubší})\,t$, ale probuzení stojí navíc $\Delta E_{wake}$. Rovnost obou dá [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40):
 > - $t_{BE} = \dfrac{\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$; hlubší režim se vyplatí při delším spánku než $t_{BE}$ [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40).
 > - **Stop:** krátké periody buzení, zachování RAM. **Standby:** dlouhé periody a malý stav [[1, s. 188]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=193), [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40), [[11, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=41).
 

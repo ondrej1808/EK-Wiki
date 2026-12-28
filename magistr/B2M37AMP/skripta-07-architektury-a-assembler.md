@@ -62,6 +62,8 @@ Rozdělení na fáze umožní **zřetězení**: každá fáze zpracovává jinou
 > **⚡ Rychlá odpověď**
 >
 > Je **otevřená a bez licenčních poplatků**, **modulární** (malý základ RV32I + rozšíření), bez historické zátěže a dovoluje vlastní instrukce [[1, s. 134]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=139), [[1, s. 149]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=154), [[8, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=10), [[8, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=62).
+>
+> ARM i x86 jsou proprietární. Zajímavé je to proto, že vlastní čip může navrhnout kdokoli a výrobce není vázaný na jednoho dodavatele [[1, s. 134]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=139), [[1, s. 149]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=154), [[8, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=62).
 
 **📝 Vysvětlení**
 
@@ -144,6 +146,12 @@ To podpořilo RISC: omezit sadu na minimum rychlých jednotných instrukcí a zb
 > **⚡ Rychlá odpověď**
 >
 > Když instrukce potřebuje výsledek právě načítaný `LDR`, pipeline čeká (load-use stall). Kompilátor mezi ně **přesune nezávislou instrukci**, která čekací slot vyplní; výsledek je stejný [[1, s. 139]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=144), [[8, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=23).
+>
+> ```
+> LDR R1, [R0]
+> SUB R4, R5, R6    ; přesunutá nezávislá instrukce
+> ADD R2, R1, R3    ; R1 už je k dispozici
+> ```
 
 **📝 Vysvětlení**
 
@@ -221,7 +229,7 @@ Každý profil volí jiný bod kompromisu **spotřeba × výkon × determinismus
 
 > **⚡ Rychlá odpověď**
 >
-> Míchá **16bitové** (kompaktní) a **32bitové** (plná funkčnost) instrukce. Kód má asi 74 % velikosti sady ARM (čistý Thumb 65 %) a přitom úplnou sadu instrukcí [[1, s. 142]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [[8, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=34).
+> Jediná sada stačí, protože v jednom proudu míchá **16bitové** (kompaktní) a **32bitové** (plná funkčnost) instrukce. Nemusí se přepínat režim *[mimo podklady předmětu]*. **Sweet spot:** kód má asi 74 % velikosti sady ARM (čistý Thumb 65 %) a přitom úplnou sadu instrukcí [[1, s. 142]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [[8, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=34).
 
 **📝 Vysvětlení**
 
@@ -388,6 +396,8 @@ K minimalizaci patří i to, že RISC-V **nemá příznaky** (podmíněný skok 
 > **⚡ Rychlá odpověď**
 >
 > `x0` je vždy 0 a zápis se zahodí. Běžné operace jsou pak jen zvláštní případy obecných instrukcí (`MV`, `LI`, `NOP`, `BEQZ`, `J`, `NEG`), takže ISA je menší a dekodér jednodušší [[1, s. 149]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=154), [[8, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=65).
+>
+> Příklady: `MV rd, rs` = `ADDI rd, rs, 0`; `NOP` = `ADDI x0, x0, 0`; `NEG rd, rs` = `SUB rd, x0, rs` [[1, s. 149]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=154).
 
 **📝 Vysvětlení**
 

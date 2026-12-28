@@ -326,6 +326,7 @@ Navazuje to přímo na **DMA**: ADC plní blok (přerušení HT/TC), CMSIS-DSP h
 >
 > - **FIR:** vždy stabilní, lineární fáze, ale mnoho koeficientů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37).
 > - **IIR:** řádově méně koeficientů, ale nelineární fáze a riziko nestability; skládá se z biquadů [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37), [[12, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=38).
+> - **Volba:** FIR, když je nutná lineární fáze a jistá stabilita a výkon stačí; IIR, když rozhoduje úspora výpočtu a fáze nevadí (řízení, ekvalizér) [[1, s. 204]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=209), [[12, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=37).
 
 **📝 Vysvětlení**
 
@@ -394,7 +395,7 @@ Výsledek pro 1024 bodů na STM32F407: ručně 410 000 taktů (2,44 ms), CMSIS f
 
 > **⚡ Rychlá odpověď**
 >
-> Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. **Okénkování** potlačí spektrální únik, který vznikne při necelém počtu period v okně; cenou je širší hlavní lalok [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46).
+> Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. Spektrální únik vznikne při necelém počtu period v bloku, protože konce na sebe nenavazují. **Okénkování** plynule utlumí okraje bloku k nule, a tím skok odstraní; cenou je širší hlavní lalok [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211), [[12, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=45), [[12, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=46).
 
 **📝 Vysvětlení**
 

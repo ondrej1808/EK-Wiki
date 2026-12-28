@@ -60,6 +60,10 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 225]](pdfviewer.html?file=magi
 > **⚡ Rychlá odpověď**
 >
 > **Malé modely**, **kvantizace** (int8) a **efektivní runtime** (TFLite Micro, CMSIS-NN) [[1, s. 214]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=219), [[13, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=7), [[13, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=11). Bez kteréhokoli z nich se model na MCU nevejde nebo nepoběží dost rychle *[vlastní úvaha]*.
+>
+> - **Malý model:** jinak se váhy nevejdou do Flash a aktivace do RAM *[vlastní úvaha]*.
+> - **Kvantizace:** jinak je model 4× větší a nevyužije rychlé celočíselné SIMD [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=26).
+> - **Runtime:** spustí síť bez operačního systému s optimalizovanými operacemi [[1, s. 214]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=219), [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=22).
 
 **📝 Vysvětlení**
 
@@ -163,8 +167,8 @@ V konvoluční vrstvě se **stejný malý filtr** (např. 3×3×C vah) aplikuje 
 
 > **⚡ Rychlá odpověď**
 >
-> - **Trénink:** mění váhy, dopředný i zpětný průchod, float32, GB paměti, PC nebo GPU [[1, s. 216]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=221), [[13, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=17).
-> - **Inference:** pevné váhy, jen dopředný průchod, int8, kB paměti [[1, s. 216]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=221), [[13, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=17).
+> - **Trénink:** mění váhy, dopředný i zpětný průchod, velké dávky, float32, GB paměti, PC nebo GPU [[1, s. 216]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=221), [[13, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=17).
+> - **Inference:** pevné váhy, jen dopředný průchod, jeden vzorek, int8, kB paměti, běží na MCU [[1, s. 216]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=221), [[13, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=17).
 > - MCU nemá pro trénink paměť, výkon ani data [[1, s. 216]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=221), [[13, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=17).
 
 **📝 Vysvětlení**
@@ -491,6 +495,9 @@ Signál vzorkovaný 16 kHz se rozdělí na rámce 30 ms s krokem 10 ms a násob�
 > **⚡ Rychlá odpověď**
 >
 > Kamera → **DCMI** → **DMA** do RAM → zmenšení na 96×96 → inference → rozhodnutí. **Dvojitý buffer:** jeden snímek se plní, druhý se zpracovává, data se nepřepíší [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=55), [[13, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=56).
+>
+> - **DCMI:** rozhraní, které přijímá paralelní data z kamery [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=55).
+> - **DMA:** přenese snímek do RAM bez zátěže jádra [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=55), [[13, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=56).
 
 **📝 Vysvětlení**
 

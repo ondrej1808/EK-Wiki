@@ -24,6 +24,7 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 32]](pdfviewer.html?file=magis
 > - **Kombinační:** výstup závisí jen na okamžitých vstupech, nemá paměť (hradla, multiplexor, sčítačka) [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=6).
 > - **Sekvenční:** má vnitřní stav, výstup závisí na vstupech i historii [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=6).
 > - **Čítač** je sekvenční, protože si musí pamatovat, kolik napočítal [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7).
+> - **Výstupní funkce:** kombinační $y = f(x)$; sekvenční $y = f(x, z)$ a příští stav $z' = g(x, z)$ [[1, s. 1]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=6), [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=7).
 
 **📝 Vysvětlení**
 
@@ -37,7 +38,7 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 32]](pdfviewer.html?file=magis
 
 > **⚡ Rychlá odpověď**
 >
-> Kombinační cesty mají různá zpoždění, takže před ustálením vznikají **hazardy (glitche)**. Mezi hranami hodin se vše ustálí a klopné obvody vzorkují až hotovou hodnotu. Chování je proto **deterministické** a bloky lze skládat a časově ověřovat po cestách [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=11).
+> Kombinační cesty mají různá zpoždění, takže před ustálením vznikají **hazardy (glitche)**. Bez hodin by takový zákmit mohla zachytit paměť a stav by se pokazil. Mezi hranami hodin se vše ustálí a klopné obvody vzorkují až hotovou hodnotu. Chování je proto **deterministické** a bloky lze skládat a časově ověřovat po cestách [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=11).
 
 **📝 Vysvětlení**
 
@@ -87,9 +88,10 @@ Podmínka hold periodu **neobsahuje**. Jde o souboj dvou zpoždění po **téže
 
 > **⚡ Rychlá odpověď**
 >
-> - **Metastabilita:** vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Vyloučit ji nelze [[1, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=11), [[2, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=12).
+> - **Metastabilita:** vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Vyloučit ji nelze: obvod má mezi 0 a 1 labilní rovnovážný bod a asynchronní vstup ho vždy může trefit [[1, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=11), [[2, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=12).
 > - **Dva klopné obvody za sebou** dají prvnímu celou periodu na ustálení; $\mathrm{MTBF} \sim e^{t_r/\tau}/(T_0 f_{clk} f_{data})$ [[1, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=11), [[1, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=12), [[2, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=13).
 > - **Vícebitová sběrnice:** bity se ustálí v různých taktech, proto Grayův kód, handshake nebo asynchronní FIFO [[1, s. 7]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=12), [[1, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=22), [[1, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=23), [[2, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=13), [[2, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=50).
+> - **Proč exponenciálně:** odchylka od labilního bodu sama roste jako $e^{t/\tau}$, takže pravděpodobnost, že se obvod za čas $t_r$ ještě nerozhodl, klesá jako $e^{-t_r/\tau}$ *[mimo podklady předmětu]*.
 
 **📝 Vysvětlení**
 

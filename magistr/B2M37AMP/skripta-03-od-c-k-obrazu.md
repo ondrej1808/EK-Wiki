@@ -22,6 +22,11 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 83]](pdfviewer.html?file=magis
 > **⚡ Rychlá odpověď**
 >
 > Přímé adresy registrů → registrové struktury CMSIS → knihovna LL → HAL [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=8). Každá vyšší úroveň vyměňuje **výkon a kontrolu** za **přenositelnost a pohodlí** [[1, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=63).
+>
+> - **Adresy registrů:** maximální výkon a kontrola, ale kód jen pro jeden čip [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=8).
+> - **CMSIS:** čitelnější, stále blízko hardwaru [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=8).
+> - **LL:** tenké inline funkce, kompromis mezi HAL a registry [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=8).
+> - **HAL:** nejpohodlnější a nejpřenositelnější, ale větší kód a menší kontrola nad časováním *[mimo podklady předmětu]*.
 
 **📝 Vysvětlení**
 
@@ -114,7 +119,14 @@ MISRA-C používání maker omezuje a dává přednost jazykovým prostředkům 
 
 > **⚡ Rychlá odpověď**
 >
-> **Preprocesor** (`.i`) → **překladač** (`.s`) → **assembler** (`.o`) → **linker** (`.elf`, z něj `.bin`/`.hex`) [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9). Linker spojí objekty a knihovny a umístí sekce na adresy [[1, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=65), [[4, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=14). Oddělení umožní vyvolat každou fázi samostatně [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9) a moduly překládat a testovat zvlášť [[1, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=77).
+> **Preprocesor** (`.i`) → **překladač** (`.s`) → **assembler** (`.o`) → **linker** (`.elf`, z něj `.bin`/`.hex`) [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9).
+>
+> - **Preprocesor:** vloží hlavičky a rozvine makra [[1, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=65), [[4, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=11).
+> - **Překladač:** zkontroluje a optimalizuje C a vytvoří assembler [[1, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=68), [[4, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=30).
+> - **Assembler:** strojový kód, sekce a tabulka symbolů [[4, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=13).
+> - **Linker:** spojí objekty a knihovny a umístí sekce na adresy [[1, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=65), [[4, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=14).
+>
+> Oddělení umožní vyvolat každou fázi samostatně [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9) a moduly překládat a testovat zvlášť [[1, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=77).
 
 **📝 Vysvětlení**
 
@@ -482,7 +494,7 @@ Rekurze má hloubku závislou na datech, takže nelze staticky ohraničit spotř
 
 > **⚡ Rychlá odpověď**
 >
-> **MISRA-C** je soubor pravidel pro C v bezpečnostně kritických systémech (automobily, letectví, zdravotnictví, průmysl). Vyhýbá se **nedefinovanému**, **nespecifikovanému** a **implementačně závislému** chování [[1, s. 79]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=84), [[4, s. 90]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=90).
+> **MISRA-C** je soubor pravidel pro C v bezpečnostně kritických systémech (automobily, letectví, zdravotnictví, průmysl). Smluvně nebo normativně se vyžaduje pro vozidla (ISO 26262), letectví (DO-178C), zdravotnické prostředky (IEC 62304) a funkční bezpečnost obecně (IEC 61508). Vyhýbá se **nedefinovanému**, **nespecifikovanému** a **implementačně závislému** chování [[1, s. 79]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=84), [[4, s. 90]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=90).
 
 **📝 Vysvětlení**
 
@@ -579,7 +591,7 @@ SWD je dnešní standard na Cortex-M [[1, s. 81]](pdfviewer.html?file=magistr/B2
 
 > **⚡ Rychlá odpověď**
 >
-> - **Breakpoint (FPB):** zastaví při vykonání instrukce na dané adrese [[1, s. 81]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=86), [[1, s. 82]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=87), [[4, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=97).
+> - **Breakpoint (FPB):** zastaví při vykonání instrukce na dané adrese; hodí se k zastavení na místě v kódu a ke krokování [[1, s. 81]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=86), [[1, s. 82]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=87), [[4, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=97).
 > - **Watchpoint (DWT):** zastaví při přístupu k datové adrese; hodí se, když nevíš, kdo přepisuje proměnnou [[1, s. 81]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=86), [[1, s. 82]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=87), [[4, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=97).
 
 **📝 Vysvětlení**

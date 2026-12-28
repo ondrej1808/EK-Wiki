@@ -358,6 +358,13 @@ Hardware tedy ukládá jen to, co potřebuje každé přerušení, a latence zů
 > **⚡ Rychlá odpověď**
 >
 > L drží mutex, H na něj čeká a **M (mutex nepotřebuje) preemptuje L**. L nemůže mutex uvolnit, takže H nepřímo čeká na M a doba blokování je neomezená (Mars Pathfinder) [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), [[10, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=53).
+>
+> ```
+> čas →
+> L: [zamkne]......stojí.......[uvolní]
+> H:         [čeká na mutex...........][běží]
+> M:            [=běží dlouho=]
+> ```
 
 **📝 Vysvětlení**
 
