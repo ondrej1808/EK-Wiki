@@ -228,6 +228,12 @@ Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů) [[1, s. 5
 
 Pro srovnání: čtvercové vrstvy nejsou nejtěsnější, řazení AAAA dá prostou kubickou mřížku a ABAB mřížku BCC [[1, s. 62]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62).
 
+**✔ Příklad z praxe: lopatky leteckého motoru**
+
+- **Turbína (horká část): fcc.** Niklová superslitina, fcc základ γ s vytvrzujícími částicemi γ′ (Ni₃Al, uspořádaná struktura odvozená z fcc). *[mimo podklady předmětu]*
+- **Monokrystal:** lopatka bývá odlitá jako jeden krystal, podélnou osou ve směru [001]. Nemá hranice zrn, a proto se za vysoké teploty méně deformuje tečením (creep). Směr [001] má navíc nízký modul pružnosti, takže je menší tepelné pnutí. *[mimo podklady předmětu]*
+- **Ventilátor a kompresor (chladnější část): hlavně hcp.** Titanová slitina Ti-6Al-4V: převažuje fáze α (hcp), zbytek je fáze β (bcc). Novější lopatky ventilátoru bývají i z uhlíkového kompozitu. *[mimo podklady předmětu]*
+
 **Zdroje k otázce**
 
 - [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=52), [[1, s. 54]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54), [[1, s. 62]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62), [[1, s. 63]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=63)
