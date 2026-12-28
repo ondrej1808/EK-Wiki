@@ -1585,11 +1585,36 @@ Pořadí podle energie vazby: kovalentní 4–6·10⁵ J/mol, kovová a iontová
 > - **sp²:** rovina, 120° (grafit, grafen) [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)
 > - **sp:** přímka, 180° (acetylen, CO₂) *[mimo podklady předmětu]*
 >
+> <iframe src="sim/epl_hybridizace.html" title="Hybridní orbitaly ve 3D" style="width:100%;height:640px;border:0"></iframe>
+>
 > ![](magistr/B2M34EPL/img/hybridizace.svg)
 >
 > *Vlastní obrázek podle* [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*, sp* *[mimo podklady předmětu]*
 
 **📝 Vysvětlení**
+
+**✔ Co je na obrázku**
+
+- **Barevně:** hybridní orbitaly. Všechny u jednoho atomu jsou stejné a míří co nejdál od sebe, proto vycházejí úhly 109,5°, 120° a 180°. Tvoří vazby σ. *[mimo podklady předmětu]*
+- **Šedě:** orbitaly p, které se nesmíchaly. Tvoří vazby π [[3, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=20). U grafitu jsou jejich elektrony delokalizované a vedou proud ve vrstvě [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23).
+
+**✔ Proč u sp² a sp něco zbyde**
+
+Uhlík má ve druhé vrstvě 1 orbital s a 3 orbitaly p, dohromady 4 [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21). Kolik se jich smíchá, tolik vznikne hybridních. *[mimo podklady předmětu]*
+
+- **sp³:** smíchá se s a 3× p, vzniknou 4 orbitaly, nezbyde nic [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21).
+- **sp²:** smíchá se s a 2× p, vzniknou 3 orbitaly, zbyde 1× p [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23).
+- **sp:** smíchá se s a 1× p, vzniknou 2 orbitaly, zbydou 2× p. *[mimo podklady předmětu]*
+
+**✔ Proč to atom dělá**
+
+Uhlík má v základním stavu jen 2 nespárované elektrony, je tedy dvojvazný. Jeden elektron přejde z 2s do 2p a po hybridizaci má uhlík 4 stejné orbitaly, tedy 4 vazby [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21). Energie uvolněná dvěma vazbami navíc je větší než energie potřebná k přesunu elektronu. *[mimo podklady předmětu]*
+
+**✔ Zjednodušení v obrázku**
+
+Rovina sp² je nakreslená šikmo, proto úhly na papíře nevypadají jako přesných 120°. Každý hybridní orbital má i malý lalok na opačné straně jádra, ten se pro přehlednost vynechává. *[mimo podklady předmětu]*
+
+**✔ Shrnutí**
 
 Orbitaly s a p jednoho atomu mají různou energii. Hybridizací se energeticky sjednotí a vzniknou rovnocenné hybridní orbitaly: uhlík v základním stavu je dvojvazný, po excitaci a hybridizaci má 4 rovnocenné orbitaly sp³ [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21).
   
@@ -1618,10 +1643,25 @@ Typy hybridizace:
 - **sp²:** 3 orbitaly v rovině po 120° a jeden zbylý 2p, jehož delokalizované elektrony vedou proud ve vrstvě: grafit [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23).
 - **sp:** 2 orbitaly, 180°: acetylen, CO₂ *[mimo podklady předmětu]*.
 
+**✔ DLC (bonus): grafen, grafit a benzen**
+
+Ke zkoušce to není nutné, ale ukazuje to, co hybridizace dělá s materiálem. *[vlastní úvaha]*
+
+![](magistr/B2M34EPL/img/grafen-grafit.svg)
+
+*Vlastní obrázek podle* [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*, hodnota 0,335 nm* *[mimo podklady předmětu]*
+
+- **Grafen je rovný**, protože uhlík je sp² a všechny tři vazby leží v rovině po 120° [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23). Je to jedna vrstva atomů. Orbitaly p z ní ale trčí nahoru a dolů a skutečný list je jemně zvlněný. *[mimo podklady předmětu]*
+- **Ze sp³ vyjde cikcak:** úhel 109° 28′ [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22) se do roviny nevejde, atomy jdou střídavě nahoru a dolů. Je to jedna vrstva diamantu. *[mimo podklady předmětu]*
+- **Grafit jsou vrstvy grafenu na sobě.** Uvnitř vrstvy drží silné vazby σ a π, mezi vrstvami jen slabé van der Waalsovy síly. Šedé orbitaly p vrstvy k sobě nevážou, na vzdálenost 0,335 nm se skoro nepřekrývají. *[mimo podklady předmětu]*
+- **Důsledky:** vrstvy grafitu po sobě kloužou (tužka) a jdou odlupovat lepicí páskou (tak byl získán grafen). Podél vrstev vede grafit mnohem lépe než kolmo na ně. *[mimo podklady předmětu]*
+- **Benzen:** 6 uhlíků sp² v kruhu, každý má jeden orbital p. Těch 6 elektronů patří celému kruhu, tvoří oblak nad ním a pod ním [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23). Neběhají mezi polohami ortho a para, to jsou jen názvy pro polohu dvou skupin na kruhu. *[mimo podklady předmětu]*
+- **Důkaz u benzenu:** všechny vazby v kruhu mají stejnou délku 139 pm *[mimo podklady předmětu]*, tedy mezi jednoduchou (154 pm) a dvojnou (133 pm) [[3, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=24).
+
 **Zdroje k otázce**
 
 - [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=56)
-- [3] *Meziatomové vazby v pevných látkách*: [[3, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=17), [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)
+- [3] *Meziatomové vazby v pevných látkách*: [[3, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=17), [[3, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=20), [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23), [[3, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=24)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
@@ -1712,12 +1752,37 @@ Objemový (3D) polovodič, parabolický pás: $g_c(E) = \frac{1}{2\pi^2}\left(\f
 >
 > V konstantním elektrickém poli $\mathcal E$ roste $k$ elektronu lineárně: $\hbar\,\dfrac{dk}{dt} = -e\mathcal E$ [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28). Na hranici Brillouinovy zóny se elektron Braggovsky odrazí (přejde z $\pi/a$ na $-\pi/a$), takže jeho rychlost i poloha **periodicky kmitají** s periodou $T_B = \dfrac{2\pi\hbar}{e\mathcal E a}$ *[mimo podklady předmětu]*.
 
+> <iframe src="sim/epl_bloch.html" title="Blochovy oscilace" style="width:100%;height:640px;border:0"></iframe>
+>
+> ![](magistr/B2M34EPL/img/bloch-oscilace.svg)
+>
+> *Vlastní obrázek podle* [[10, s. 18]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=18), [[10, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=25), [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28)
+
 **📝 Vysvětlení**
 
 Na elektron v ideálním krystalu působí stálá síla, a přesto se nepohybuje stále jedním směrem, ale kmitá na místě *[mimo podklady předmětu]*. Příčinou je periodická závislost $E(k)$ [[10, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=24).
+
+**✔ Co se děje krok za krokem**
+
+Čísla odpovídají obrázku. Síla na elektron je $-e\mathcal E$, obrázek je kreslený pro pole mířící doleva, takže síla míří doprava a $k$ roste. Pro opačné pole je vše zrcadlově. *[mimo podklady předmětu]*
+
+1. **Zrychluje.** Stálá síla zvětšuje $k$ [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28). Sklon křivky $E(k)$ roste, a sklon je rychlost [[10, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=25).
+2. **Největší rychlost** je uprostřed cesty, tam je křivka nejstrmější. Dál se křivka narovnává a elektron zpomaluje, i když síla táhne pořád stejně. *[mimo podklady předmětu]*
+3. **Hranice zóny.** Vlna má délku $\lambda = 2\pi/k = 2a$ a odráží se od atomů [[10, s. 18]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=18). Sklon je nulový, elektron stojí. Stavy $\pi/a$ a $-\pi/a$ jsou tentýž stav, proto v grafu bod přeskočí doleva. *[mimo podklady předmětu]*
+4. **Vrací se.** Vlevo je sklon záporný, elektron jede proti síle. V horní části pásu má zápornou efektivní hmotnost. *[mimo podklady předmětu]*
+5. **Zpátky na začátku**, $k = 0$, a znovu od kroku 1. *[mimo podklady předmětu]*
+
 **✔ Odvození**
 
 Konstantní pole $\mathcal E$: $\hbar\, dk/dt = -e\mathcal E$ [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28) → $k$ roste lineárně. Když dosáhne hranice Brillouinovy zóny ($\pi/a$), objeví se na $-\pi/a$ (Braggův odraz) [[10, s. 18]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=18). Rychlost $v = \frac1\hbar \frac{dE}{dk}$ [[10, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=25) proto osciluje → elektron kmitá v prostoru s periodou $T_B = 2\pi\hbar/(e\mathcal E a)$. V reálném krystalu je rozptyl rychlejší → pozorují se hlavně v supermřížkách *[mimo podklady předmětu]*.
+
+**✔ Proč to v běžném krystalu nevidíme**
+
+Elektron se musí dostat až na hranici zóny bez srážky, tedy perioda $T_B$ musí být kratší než doba mezi srážkami, řádově 0,1 ps. *[mimo podklady předmětu]*
+
+- **Se srážkami** má rychlost v čase tvar pily: mezi srážkami elektron zrychluje, srážkou rychlost spadne. Průměr je driftová rychlost, tedy běžný proud. *[mimo podklady předmětu]*
+- **Běžný krystal**, $a = 0{,}5$ nm, pole 10 kV/cm: $T_B \approx 8{,}3$ ps. Elektron se mezitím mnohokrát srazí a kmitání nevznikne, teče obyčejný proud. *[vlastní výpočet podle vzorce výše]*
+- **Supermřížka** (střídání tenkých vrstev, např. GaAs/AlGaAs), $a = 10$ nm, stejné pole: $T_B \approx 0{,}41$ ps. Větší $a$ znamená užší zónu, elektron je na hranici dřív. Při silnějším poli a nízké teplotě se kmitání dá změřit. *[vlastní výpočet podle vzorce výše]*
 
 **Zdroje k otázce**
 

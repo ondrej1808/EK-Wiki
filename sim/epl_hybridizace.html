@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybridní orbitaly ve 3D (EPL, otázka 41)</title>
+<!-- Otočné hybridní orbitaly sp3, sp2, sp a zbylé orbitaly p. Vkládá se do otazky.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--plocha:#fff;--ram:#dbe3ee;--osa:#2563eb}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--plocha:#131c2e;--ram:#2b3a57;--osa:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+input{width:16px;height:16px;margin:0;accent-color:var(--osa)}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:4px 11px;cursor:pointer}
+button:hover{border-color:var(--osa)} button[aria-pressed=true]{border-color:var(--osa);color:var(--osa);font-weight:600}
+#v{width:100%;max-width:460px;aspect-ratio:1/.86;display:block;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#v:active{cursor:grabbing}
+#text{min-height:4.2em;text-align:center;max-width:520px;margin:4px auto 0}
+#nap{color:var(--tlum);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div class="rada" id="rezimy"></div>
+  <div class="rada"><label><input type="checkbox" id="zb" checked> Zbylé orbitaly p</label><label><input type="checkbox" id="uh" checked> Úhel</label><label><input type="checkbox" id="tv"> Tvar (spojnice konců)</label><label><input type="checkbox" id="ml"> Malé laloky</label><button id="toc" aria-pressed="false">Otáčet samo</button></div>
+  <canvas id="v" role="img" aria-label="3D model hybridních orbitalů"></canvas>
+  <div id="text"></div>
+  <div id="nap">Barevně = hybridní orbitaly (vazby σ), šedě = zbylé orbitaly p (vazby π). Otáčíš tažením myší nebo prstem přímo v obrázku.</div>
+</div>
+<script>
+'use strict';
+const S3=1/Math.sqrt(3),BARVY=[[37,99,235],[22,163,74],[234,88,12],[147,51,234]],SEDA=[148,163,184];
+/** Hybridizace: h = směry hybridních orbitalů, p = osy zbylých orbitalů p, u = popis úhlu. */
+const TYP={
+ sp3:{n:'sp³',h:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(c=>c*S3)),p:[],u:'109,5°',t:'<b>s + 3× p → 4 orbitaly sp³.</b> Míří do rohů čtyřstěnu, nezbyde žádný orbital p. Příklad: diamant, Si, CH₄.'},
+ sp2:{n:'sp²',h:[0,120,240].map(a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180),0]),p:[[0,0,1]],u:'120°',t:'<b>s + 2× p → 3 orbitaly sp².</b> Leží v jedné rovině, zbylý orbital p je na ni kolmý. Příklad: grafit, grafen, benzen.'},
+ sp:{n:'sp',h:[[0,1,0],[0,-1,0]],p:[[0,0,1],[1,0,0]],u:'180°',t:'<b>s + p → 2 orbitaly sp.</b> Leží v přímce, zbylé dva orbitaly p jsou kolmé na ni i na sebe. Příklad: acetylen, CO₂.'}};
+const skal=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],kriz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const n=Math.hypot(...a);return a.map(c=>c/n);};
+/** Síť laloku (kapka otočená kolem směru). @param d jednotkový směr @param L délka @param W poloměr @param barva RGB @param alfa krytí @returns {object[]} čtyřúhelníky {q: vrcholy, barva, alfa} */
+function lalok(d,L,W,barva,alfa){
+  const u=norm(kriz(d,Math.abs(d[2])<.9?[0,0,1]:[1,0,0])),w=kriz(d,u),N=16,K=20,b=(i,j)=>{const f=Math.PI*i/N,l=L*(1-Math.cos(f))/2,r=W*Math.sin(f)*Math.sin(f/2)**1.3,g=2*Math.PI*j/K;return d.map((c,m)=>c*l+(u[m]*Math.cos(g)+w[m]*Math.sin(g))*r);},o=[];
+  for(let i=0;i<N;i++)for(let j=0;j<K;j++)o.push({q:[b(i,j),b(i+1,j),b(i+1,j+1),b(i,j+1)],barva,alfa});
+  return o;
+}
+/** Všechny plochy zvoleného typu. @param k klíč TYP @param zb se zbylými p @param ml s malými laloky @returns {object[]} */
+function plochy(k,zb,ml){
+  const T=TYP[k],o=[];T.h.forEach((d,i)=>{o.push(...lalok(d,1,.27,BARVY[i],1));if(ml)o.push(...lalok(d.map(c=>-c),.3,.12,BARVY[i],1));});
+  if(zb)for(const d of T.p)o.push(...lalok(d,.8,.22,SEDA,.55),...lalok(d.map(c=>-c),.8,.22,SEDA,.55));
+  return o;
+}
+/** Natočí bod p podle pohledu. @param az,el úhly ve stupních @returns {number[]} [vpravo, nahoru, k divákovi] */
+function natoc(p,az,el){const a=az*Math.PI/180,e=el*Math.PI/180,h=p[0]*Math.cos(a)+p[1]*Math.sin(a),b=-p[0]*Math.sin(a)+p[1]*Math.cos(a);return [b,p[2]*Math.cos(e)-h*Math.sin(e),h*Math.cos(e)+p[2]*Math.sin(e)];}
+
+if(typeof document!=='undefined'&&document.getElementById('v')){
+  const E=id=>document.getElementById(id),C=E('v'),g=C.getContext('2d'),SV=norm([-.45,.65,.75]);let k='sp3',az=25,el=14,sit=[],bezi=false,ceka=0;
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  /** Překreslí plátno podle typu, pohledu a zaškrtnutých voleb. */
+  function kresli(){
+    const w=C.clientWidth,h=C.clientHeight,r=Math.min(2,devicePixelRatio||1);if(!w)return;if(C.width!==Math.round(w*r)){C.width=Math.round(w*r);C.height=Math.round(h*r);}
+    g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);const M=h*.44,X=p=>[w/2+p[0]*M,h/2-p[1]*M],st=getComputedStyle(document.documentElement),fg=st.getPropertyValue('--fg'),pl=st.getPropertyValue('--plocha'),T=TYP[k];
+    const f=[];for(const s of sit){const q=s.q.map(p=>natoc(p,az,el)),a=q[2].map((c,i)=>c-q[0][i]),b=q[3].map((c,i)=>c-q[1][i]),n=kriz(a,b),l=Math.hypot(...n);if(l<1e-9)continue;let m=n.map(c=>c/l);if(m[2]<0)m=m.map(c=>-c);
+      f.push({z:(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4,q,s,j:.45+.6*Math.max(0,skal(m,SV)),o:Math.max(0,skal(m,SV))**18});}
+    f.push({z:.03,jadro:true});
+    const cara=(p,q,b,sir,cr)=>{for(let i=0;i<16;i++){const c=t=>p.map((v,m)=>v+(q[m]-v)*t),u=natoc(c(i/16),az,el),v=natoc(c((i+1)/16),az,el);if(!cr||i%2===0)f.push({z:(u[2]+v[2])/2,cara:[u,v],b,sir});}};
+    if(E('tv').checked)T.h.forEach((a,i)=>T.h.forEach((b,j)=>{if(j>i)cara(a,b,fg,1.6,false);}));
+    f.sort((a,b)=>a.z-b.z);
+    for(const x of f){g.beginPath();
+      if(x.jadro){g.arc(w/2,h/2,5,0,7);g.fillStyle=fg;g.fill();continue;}
+      if(x.cara){g.moveTo(...X(x.cara[0]));g.lineTo(...X(x.cara[1]));g.strokeStyle=x.b;g.lineWidth=x.sir;g.stroke();continue;}
+      x.q.forEach((p,i)=>i?g.lineTo(...X(p)):g.moveTo(...X(p)));g.closePath();
+      const c=x.s.barva.map(v=>Math.round(Math.min(255,v*x.j+(255-v*x.j)*x.o*.55)));g.fillStyle=`rgba(${c},${x.s.alfa})`;g.fill();if(x.s.alfa===1){g.strokeStyle=g.fillStyle;g.lineWidth=.8;g.stroke();}}
+    if(E('uh').checked){
+      const a=T.h[0],b=T.h[1],kol=norm(k==='sp'?[1,0,1]:kriz(kriz(a,b),a)),U=k==='sp'?Math.PI:Math.acos(skal(a,b)),R=.52,bod=t=>natoc(a.map((c,i)=>R*(c*Math.cos(t)+kol[i]*Math.sin(t))),az,el);
+      g.beginPath();for(let i=0;i<=40;i++){const p=X(bod(U*i/40));i?g.lineTo(...p):g.moveTo(...p);}g.strokeStyle=fg;g.lineWidth=2;g.stroke();
+      const m=X(bod(U/2).map(c=>c*1.3));g.font='700 17px system-ui,"Segoe UI",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=5;g.lineJoin='round';g.strokeStyle=pl;g.strokeText(T.u,...m);g.fillStyle=fg;g.fillText(T.u,...m);}
+  }
+  /** Sestaví síť podle voleb, vypíše popis a překreslí. */
+  function vse(){sit=plochy(k,E('zb').checked,E('ml').checked);E('text').innerHTML=TYP[k].t;kresli();}
+  /** Naplánuje jedno překreslení na příští snímek. */
+  function brzy(){if(!ceka)ceka=requestAnimationFrame(()=>{ceka=0;kresli();});}
+  const B=Object.keys(TYP).map(x=>{const b=document.createElement('button');b.textContent=TYP[x].n;b.setAttribute('aria-pressed',x===k);b.onclick=()=>{k=x;[az,el]=x==='sp3'?[25,14]:x==='sp2'?[-20,32]:[28,22];B.forEach(c=>c.setAttribute('aria-pressed',c===b));vse();};E('rezimy').append(b);return b;});
+  for(const x of['zb','uh','tv','ml'])E(x).onchange=vse;
+  /** Zapne (s = true) nebo vypne samovolné otáčení, 24 stupňů za sekundu. */
+  function toc(s){if(s===bezi)return;bezi=s;E('toc').setAttribute('aria-pressed',s);if(!s)return;let p0=null;const f=x=>{if(!bezi)return;if(p0!==null)az+=Math.min(100,x-p0)*.024;p0=x;kresli();requestAnimationFrame(f);};requestAnimationFrame(f);}
+  E('toc').onclick=()=>toc(!bezi);
+  let tah=null;
+  C.onpointerdown=e=>{e.preventDefault();try{C.setPointerCapture(e.pointerId);}catch(x){/* ukazatel už není aktivní */}toc(false);tah=[e.clientX,e.clientY,az,el];};
+  addEventListener('pointermove',e=>{if(tah){az=tah[2]-(e.clientX-tah[0])*.6;el=Math.max(-90,Math.min(90,tah[3]+(e.clientY-tah[1])*.6));brzy();}});
+  addEventListener('pointerup',()=>tah=null);addEventListener('pointercancel',()=>tah=null);
+  vse();
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{kresli();try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>
