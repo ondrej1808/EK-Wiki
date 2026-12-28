@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Směry v buňce křemíku (EPL)</title>
+<!-- 3D buňka křemíku se zaškrtávacími směry <100>, <110>, <111>. Vkládá se do otazky.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--plocha:#fff;--ram:#dbe3ee;--osa:#2563eb;--vaz:#b6c2d2;--s0:#2563eb;--s1:#15803d;--s2:#dc2626}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--plocha:#131c2e;--ram:#2b3a57;--osa:#60a5fa;--vaz:#475569;--s0:#60a5fa;--s1:#4ade80;--s2:#f87171}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:6px}
+label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
+#volby .rada>label:first-child{font-weight:700;min-width:11.5em}
+input{width:16px;height:16px;margin:0}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:4px 9px;cursor:pointer}
+button:hover{border-color:var(--osa)} button[aria-pressed=true]{border-color:var(--osa);color:var(--osa);font-weight:600}
+.ov{text-decoration:overline}
+#v{width:100%;max-width:520px;display:block;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#v:active{cursor:grabbing}
+#seznam{min-height:1.5em}#seznam div{margin:3px 0}#seznam b{display:inline-block;min-width:3.6em}
+#nap{color:var(--tlum);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div id="volby"></div>
+  <div class="rada" id="dalsi"><label><input type="checkbox" id="rov"> Rovina kolmá na směr</label><label><input type="checkbox" id="vaz" checked> Vazby</label></div>
+  <div class="rada" id="pohledy"><span>Pohled:</span></div>
+  <svg id="v" viewBox="0 0 420 380" role="img" aria-label="3D buňka křemíku se směry"></svg>
+  <div id="seznam"></div>
+  <div id="nap">Modře = atomy v rozích a středech stěn, oranžově = 4 vnitřní atomy. Obtažené atomy leží přímo na šipce. a = 0,543 nm. Otáčíš tažením myší nebo prstem přímo v obrázku.</div>
+</div>
+<script>
+'use strict';
+const A0=.5431; /* mřížková konstanta Si v nm */
+/** Směry: d = indexy, o = výchozí bod šipky (v jednotkách a), f = rodina. */
+const SM=[
+ {d:[1,0,0],o:[0,0,0],f:0},{d:[0,1,0],o:[0,0,0],f:0},{d:[0,0,1],o:[0,0,0],f:0},
+ {d:[1,1,0],o:[0,0,0],f:1},{d:[1,0,1],o:[0,0,0],f:1},{d:[0,1,1],o:[0,0,0],f:1},
+ {d:[1,1,1],o:[0,0,0],f:2},{d:[-1,1,1],o:[1,0,0],f:2},{d:[1,-1,1],o:[0,1,0],f:2},{d:[1,1,-1],o:[0,0,1],f:2}];
+const ROD=[['⟨100⟩ hrany krychle','X'],['⟨110⟩ úhlopříčky stěn','K'],['⟨111⟩ tělesové úhlopříčky','L']];
+const ZAK=[[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]];
+/** Atomy v buňce včetně hranic. @returns {object[]} {p, vnitrni} */
+const ATOMY=(()=>{const a=[];for(const z of ZAK)for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++){const p=[z[0]+i,z[1]+j,z[2]+k];if(p.every(c=>c<=1))a.push({p,vnitrni:false});}
+  for(const z of ZAK)a.push({p:z.map(c=>c+.25),vnitrni:true});return a;})();
+const vzd=(a,b)=>Math.hypot(...a.map((c,i)=>c-b[i]));
+/** Leží bod p na úsečce směru s? @returns {boolean} */
+const naSipce=(p,s)=>{const r=p.map((c,i)=>c-s.o[i]),n=s.d.reduce((q,c)=>q+c*c,0),t=r.reduce((q,c,i)=>q+c*s.d[i],0)/n;return t>-1e-9&&t<1+1e-9&&vzd(r,s.d.map(c=>c*t))<1e-9;};
+/** Popis indexů s pruhem nad zápornými. @param html true = HTML, false = tspan do SVG @returns {string} */
+const jmeno=(s,html)=>'['+s.d.map(c=>c<0?(html?`<span class="ov">${-c}</span>`:`<tspan text-decoration="overline">${-c}</tspan>`):c).join('')+']';
+/** Průnik roviny kolmé na směr (středem krychle) s krychlí. @returns {number[][]} vrcholy mnohoúhelníku po obvodu */
+function rovina(d){
+  const f=p=>p.reduce((q,c,i)=>q+(c-.5)*d[i],0),b=[];
+  for(let i=0;i<8;i++)for(const e of[1,2,4])if(!(i&e)){const P=[i,i|e].map(n=>[n&1,n>>1&1,n>>2&1]),[u,w]=P.map(f);if(u*w<=0&&u!==w){const t=u/(u-w),q=P[0].map((c,j)=>c+(P[1][j]-c)*t);if(!b.some(x=>vzd(x,q)<1e-6))b.push(q);}}
+  const n=Math.hypot(...d),k=d.map(c=>c/n),h=Math.abs(k[2])<.9?[0,0,1]:[1,0,0],kr=(a,c)=>[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]],u=kr(h,k),w=kr(k,u),s=(a,c)=>a.reduce((q,x,i)=>q+(x-.5)*c[i],0);
+  return b.sort((x,y)=>Math.atan2(s(x,w),s(x,u))-Math.atan2(s(y,w),s(y,u)));
+}
+/** Vykreslí buňku. @param zap zapnuté směry (prvky SM) @param az,el pohled ve stupních @param rov kreslit kolmé roviny @param vaz kreslit vazby @returns {string} obsah svg */
+function kresli(zap,az,el,rov,vaz){
+  const a=az*Math.PI/180,e=el*Math.PI/180,M=205,B=c=>`var(--s${c})`;
+  const pr=p=>{const [x,y,z]=p.map(c=>c-.5),h=x*Math.cos(a)+y*Math.sin(a),b=-x*Math.sin(a)+y*Math.cos(a);return [210+b*M,190-(z*Math.cos(e)-h*Math.sin(e))*M,h*Math.cos(e)+z*Math.sin(e)];};
+  const c=[],mez=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t);
+  /* čára rozdělená na n dílů, aby se správně zakrývala s atomy */
+  const cara=(p,q,b,w,n,cr='')=>{for(let i=0;i<n;i++){const u=pr(mez(p,q,i/n)),v=pr(mez(p,q,(i+1)/n));c.push([(u[2]+v[2])/2,`<line x1="${u[0].toFixed(1)}" y1="${u[1].toFixed(1)}" x2="${v[0].toFixed(1)}" y2="${v[1].toFixed(1)}" stroke="${b}" stroke-width="${w}" stroke-linecap="round"${cr}/>`]);}};
+  for(let i=0;i<8;i++)for(const n of[1,2,4])if(!(i&n))cara(...[i,i|n].map(k=>[k&1,k>>1&1,k>>2&1]),'var(--tlum)',1.3,8);
+  if(vaz)for(const u of ATOMY)if(u.vnitrni)for(const w of ATOMY)if(!w.vnitrni&&vzd(u.p,w.p)<.45)cara(u.p,w.p,'var(--vaz)',4,4);
+  let vrch='';
+  if(rov)for(const s of zap)vrch+=`<polygon points="${rovina(s.d).map(p=>pr(p).slice(0,2).map(x=>x.toFixed(1)).join()).join(' ')}" fill="${B(s.f)}" fill-opacity=".16" stroke="${B(s.f)}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  for(const s of zap){
+    const k=s.o.map((v,i)=>v+s.d[i]),p=pr(s.o),q=pr(k),u=q[0]-p[0],w=q[1]-p[1],h=Math.hypot(u,w);
+    if(h<16){vrch+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="17" fill="none" stroke="${B(s.f)}" stroke-width="3"/><text x="${(q[0]+22).toFixed(1)}" y="${(q[1]-14).toFixed(1)}" font-size="16" font-weight="700" fill="${B(s.f)}" stroke="var(--plocha)" stroke-width="4" paint-order="stroke">${jmeno(s,false)} míří k tobě</text>`;continue;}
+    cara(s.o,mez(s.o,k,.95),B(s.f),4.5,24);
+    const n=[u/h,w/h],z=[q[0]-n[0]*17,q[1]-n[1]*17];
+    vrch+=`<polygon points="${q[0].toFixed(1)},${q[1].toFixed(1)} ${(z[0]-n[1]*8).toFixed(1)},${(z[1]+n[0]*8).toFixed(1)} ${(z[0]+n[1]*8).toFixed(1)},${(z[1]-n[0]*8).toFixed(1)}" fill="${B(s.f)}"/>`;
+    const t=pr(mez(s.o,k,.8)),str=n[0]<0?-1:1;
+    vrch+=`<text x="${(t[0]+n[1]*20*str).toFixed(1)}" y="${(t[1]-n[0]*20*str+5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="${B(s.f)}" stroke="var(--plocha)" stroke-width="4" paint-order="stroke">${jmeno(s,false)}</text>`;
+  }
+  for(const t of ATOMY){const q=pr(t.p),s=zap.find(x=>naSipce(t.p,x));c.push([q[2]+.001,(s?`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="14" fill="none" stroke="${B(s.f)}" stroke-width="3"/>`:'')+`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="10.5" fill="url(#g${+t.vnitrni})" stroke="${t.vnitrni?'#7c2d12':'#1e3a8a'}" stroke-width=".8"/>`]);}
+  for(const [d,n] of [[[1.24,0,0],'x'],[[0,1.16,0],'y'],[[0,0,1.13],'z']]){const q=pr(d);if(Math.hypot(q[0]-pr([0,0,0])[0],q[1]-pr([0,0,0])[1])>30)vrch+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+5).toFixed(1)}" text-anchor="middle" font-size="16" font-style="italic" fill="var(--tlum)">${n}</text>`;}
+  return '<defs>'+[['#dbeafe','#3b82f6','#1e3a8a'],['#ffedd5','#f97316','#7c2d12']].map((b,i)=>`<radialGradient id="g${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${b[0]}"/><stop offset=".45" stop-color="${b[1]}"/><stop offset="1" stop-color="${b[2]}"/></radialGradient>`).join('')+'</defs>'+c.sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')+vrch;
+}
+
+if(typeof document!=='undefined'&&document.getElementById('v')){
+  const E=id=>document.getElementById(id),cis=x=>x.toFixed(3).replace('.',','),bod=p=>'('+p.join(', ')+')';let az=28,el=16,raf=0;const zap=new Set([SM[0],SM[3],SM[6]]);
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  /** Překreslí buňku, seznam zapnutých směrů a stav zaškrtávátek. */
+  function vse(){
+    const Z=SM.filter(s=>zap.has(s));E('v').innerHTML=kresli(Z,az,el,E('rov').checked,E('vaz').checked);
+    E('seznam').innerHTML=Z.map(s=>{const k=s.o.map((v,i)=>v+s.d[i]),r=ATOMY.filter(t=>naSipce(t.p,s)).map(t=>vzd(t.p,s.o)).sort((x,y)=>x-y),m=r.slice(1).map((x,i)=>x-r[i]);
+      return `<div><b style="color:var(--s${s.f})">${jmeno(s,true)}</b> od ${bod(s.o)} do ${bod(k)}, délka ${cis(vzd(s.o,k)*A0)} nm, nejbližší atomy na šipce ${cis(Math.min(...m)*A0)} nm od sebe, v zóně Γ → ${ROD[s.f][1]}</div>`;}).join('')||'Zaškrtni aspoň jeden směr.';
+    SM.forEach((s,i)=>E('c'+i).checked=zap.has(s));
+    ROD.forEach((r,f)=>{const n=SM.filter(s=>s.f===f),q=n.filter(s=>zap.has(s)).length;E('r'+f).checked=q===n.length;E('r'+f).indeterminate=q>0&&q<n.length;});
+  }
+  ROD.forEach((r,f)=>{const d=document.createElement('div');d.className='rada';
+    d.innerHTML=`<label style="color:var(--s${f})"><input type="checkbox" id="r${f}" style="accent-color:var(--s${f})"> ${r[0]}</label>`+SM.map((s,i)=>s.f===f?`<label><input type="checkbox" id="c${i}" style="accent-color:var(--s${f})"> <span>${jmeno(s,true)}</span></label>`:'').join('');E('volby').append(d);
+    E('r'+f).onchange=e=>{SM.filter(s=>s.f===f).forEach(s=>e.target.checked?zap.add(s):zap.delete(s));vse();};});
+  SM.forEach((s,i)=>E('c'+i).onchange=e=>{e.target.checked?zap.add(s):zap.delete(s);vse();});
+  E('rov').onchange=E('vaz').onchange=vse;
+  for(const [n,a1,e1] of [['Šikmo',28,16],['Podél [100]',0,0],['Podél [110]',45,0],['Podél [111]',45,35.264]]){const b=document.createElement('button');b.textContent=n;E('pohledy').append(b);
+    b.onclick=()=>{toc(false);cancelAnimationFrame(raf);const a0=((az+180)%360+360)%360-180,e0=el;let t0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){az=a1;el=e1;vse();return;}
+      const k=x=>{t0??=x;const u=Math.min(1,(x-t0)/800),h=u*u*(3-2*u);az=a0+(a1-a0)*h;el=e0+(e1-e0)*h;vse();if(u<1)raf=requestAnimationFrame(k);};raf=requestAnimationFrame(k);};}
+  const T=document.createElement('button');T.textContent='Otáčet samo';T.setAttribute('aria-pressed',false);E('pohledy').append(T);let bezi=false;
+  /** Zapne (s = true) nebo vypne samovolné otáčení kolem svislé osy, 24 stupňů za sekundu. */
+  function toc(s){if(s===bezi)return;bezi=s;T.setAttribute('aria-pressed',s);if(!s)return;cancelAnimationFrame(raf);let p0=null;
+    const k=x=>{if(!bezi)return;if(p0!==null)az+=Math.min(100,x-p0)*.024;p0=x;vse();requestAnimationFrame(k);};requestAnimationFrame(k);}
+  T.onclick=()=>toc(!bezi);
+  let tah=null;
+  E('v').onpointerdown=e=>{cancelAnimationFrame(raf);e.preventDefault();try{E('v').setPointerCapture(e.pointerId);}catch(x){/* ukazatel už není aktivní */}toc(false);tah=[e.clientX,e.clientY,az,el];};
+  addEventListener('pointermove',e=>{if(tah){az=tah[2]-(e.clientX-tah[0])*.6;el=Math.max(-90,Math.min(90,tah[3]+(e.clientY-tah[1])*.6));vse();}});
+  addEventListener('pointerup',()=>tah=null);addEventListener('pointercancel',()=>tah=null);
+  vse();
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>

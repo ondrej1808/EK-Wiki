@@ -1434,6 +1434,12 @@ Křemík má mřížku FCC ($a = 0{,}543$ nm *[mimo podklady předmětu]*), jej�
 - **X:** střed čtvercové stěny ve směru $[100]$ [[10, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19), $k = 2\pi/a \approx 11{,}6\ \mathrm{nm^{-1}}$ *[vlastní výpočet]*. Minimum vodivostního pásu je asi v 85 % cesty od Γ k X, proto má křemík **nepřímý přechod** [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8), poloha 85 % *[mimo podklady předmětu]*.
 - **L:** střed šestiúhelníkové stěny ve směru $[111]$ [[10, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19).
 
+**✔ Směry v buňce křemíku**
+
+Směr [hkl] v krystalu odpovídá v zóně cestě z Γ: ⟨100⟩ → X, ⟨110⟩ → K, ⟨111⟩ → L *[mimo podklady předmětu]*. Směr má indexy podle toho, o kolik hran krychle se posuneš v osách x, y, z. Pruh nad číslem znamená záporný směr *[mimo podklady předmětu]*.
+
+<iframe src="sim/epl_smery_si.html" title="Směry v buňce křemíku ve 3D" style="width:100%;height:800px;border:0"></iframe>
+
 **Zdroje k otázce**
 
 - [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=49)
