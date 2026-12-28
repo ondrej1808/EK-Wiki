@@ -858,6 +858,27 @@ U eutektika se 40 % Cu je ze 100 atomů 40 Cu a 60 Ag. Atom Ag je těžší (107
 
 *Převzato z* [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59)
 
+**✔ Příklad chlazení slitiny Sn–Pb**
+
+Smícháme 10 kg Pb a 90 kg Sn a chladíme z 500 °C. Slitina má 90 hm. % Sn, eutektikum 62 hm. % Sn. Jako první proto tuhne cín. *[mimo podklady předmětu]*
+
+1. **500 až asi 219 °C:** všechno je tekuté, jen se to ochlazuje. *[mimo podklady předmětu]*
+2. **Asi 219 °C** (odhad proložením přímkou): začnou růst krystaly $\beta$, skoro čistý cín s nejvýš asi 2,5 % Pb. *[vlastní výpočet, hodnoty mimo podklady předmětu]*
+3. **219 až 183 °C:** cínu v tavenině ubývá, takže je bohatší na olovo. Slitina je **kašovitá**, krystaly plavou v tavenině. *[mimo podklady předmětu]*
+4. **Těsně nad 183 °C** dá pákové pravidlo podíl krystalů $\dfrac{90 - 62}{97{,}5 - 62} \approx 79\,\%$. Je tam tedy asi 79 kg krystalů a 21 kg taveniny (13 kg Sn + 8 kg Pb, eutektické složení). *[vlastní výpočet, hodnoty mimo podklady předmětu]*
+5. **183 °C:** teplota se zastaví, dokud zbylých 21 kg neztuhne jako jemná směs $\alpha + \beta$. *[mimo podklady předmětu]*
+6. **Pod 183 °C:** vše je pevné, velká zrna cínu obklopuje jemné eutektikum. *[mimo podklady předmětu]*
+
+**✔ Čím je speciální pájka Sn63Pb37**
+
+Je to **eutektická slitina** (63 je zaokrouhlených 61,9 hm. % Sn). *[mimo podklady předmětu]*
+
+- **Ztuhne naráz při 183 °C**, nemá kašovitý stav. Sn90Pb10 je kašovitá v rozmezí asi 36 °C, Sn60Pb40 mezi 183 a asi 190 °C. *[mimo podklady předmětu]*
+- **Spolehlivý spoj:** když se součástka pohne v kašovité pájce, spoj popraská. U Sn63Pb37 je to riziko nejmenší. *[mimo podklady předmětu]*
+- **Taje nejníž** ze všech slitin Sn–Pb, součástky proto zahřívá nejméně. *[mimo podklady předmětu]*
+
+V nové elektronice se olovo většinou nesmí používat (RoHS), pájí se např. slitinou SAC305 (Sn–Ag–Cu), která taje kolem 217 °C. *[mimo podklady předmětu]*
+
 **Zdroje k otázce**
 
 - [6] *Skupenské stavy (fáze) látek*: [[6, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=29), [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55), [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59)
