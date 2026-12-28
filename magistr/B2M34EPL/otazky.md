@@ -624,11 +624,32 @@ $v = k - f + 2$. [[6, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazo
 
 *Vlastní pomůcka, vztah* [[6, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=17)
 
+**✔ Co říká počet stupňů volnosti**
+
+**Kolik veličin můžu měnit nezávisle na sobě, aniž nějaká fáze zmizí nebo přibude** [[6, s. 15]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=15). Ostatní veličiny si soustava určí sama. Pro čistou látku jde jen o teplotu a tlak [[6, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=19):
+
+- **$v = 2$, jen kapalina:** měním $T$ i $p$, každou zvlášť. V $p,T$ diagramu **plocha** [[6, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=19).
+- **$v = 1$, voda + pára:** měním jednu, druhá se musí přizpůsobit. V diagramu **čára** [[6, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=19).
+- **$v = 0$, led + voda + pára:** nemůžu změnit nic. V diagramu **bod** [[6, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=19).
+
+**Jak to použít:** u vody s párou ($v = 1$) stačí změřit jednu veličinu, při 100 °C je tlak 101 kPa. U samotné vody ($v = 2$) teplota tlak neurčí. *[vlastní úvaha]*
+
+**Co neříká:** kolik které fáze v soustavě je ani jak dlouho přeměna trvá. *[vlastní úvaha]*
+
 **✔ Konkrétní příklady**
 
 - **Čistá voda** ($k = 1$): jen kapalina $v = 2$. [[6, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=19) Led + voda $v = 1$: zvolíme tlak a teplota tání je tím daná (při 101 kPa 0 °C) *[mimo podklady předmětu]*. Led + voda + pára $v = 0$: jen 0 °C a 610 Pa ([[6, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=22)).
 - **Ge–Si, tavenina + krystal** ($k = 2$, $f = 2$): $v = 2$. Při pevném tlaku zbývá jedna volnost: zvolíme $T$ a složení obou fází je dané [[6, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=29) *[použití na Ge–Si: vlastní úvaha]*.
 - **Ag–Cu v eutektickém bodě** ($k = 2$, $f = 3$): $v = 1$. [[6, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=29) Při pevném tlaku $v = 0$, proto eutektikum tuhne při jediné teplotě, asi 1050 K ([[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59)).
+
+**✔ Co se děje při ohřívání: pára + voda**
+
+Pára + voda mají $v = 1 - 2 + 2 = 1$ [[6, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=17). Když držíme tlak, je tím jediná volba vyčerpaná a teplota je daná. Tlak je pořád 101 kPa a ohříváme:
+
+1. Teplota **zůstane na 100 °C**, i když teplo pořád dodáváme. *[mimo podklady předmětu]*
+2. Teplo se spotřebuje na vypařování: vody ubývá a páry přibývá. *[mimo podklady předmětu]*
+3. Pořád jsou tam 2 fáze, mění se jen jejich **množství**. To Gibbsův zákon neřeší. *[vlastní úvaha]*
+4. Až se vypaří poslední kapka, zbude jen pára. Teď je $f = 1$, $v = 2$ a teplota může začít růst. *[vlastní úvaha]*
 
 **Zdroje k otázce**
 
