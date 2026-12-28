@@ -66,6 +66,32 @@ Hallovo napětí $U_H = \dfrac{IB}{qnt}$ ($t$ = tloušťka), Hallova konstanta $
 
 **📝 Vysvětlení**
 
+**✔ Jak číst graf E(k)**
+
+![](magistr/B2M34EPL/img/ek-prime-neprime.svg)
+
+*Vlastní obrázek podle* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8)*, tvar křivek je zjednodušený*
+
+- **Svisle** je energie elektronu, **vodorovně** vlnový vektor $k$ [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Není to poloha v krystalu. *[vlastní úvaha]*
+- **Γ** je $k = 0$. Doprava roste $k$ ve směru [100] k bodu X, doleva ve směru [111] k bodu L [[10, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19). Jsou to dva různé směry, proto graf není souměrný. *[vlastní úvaha]*
+- **Křivky** jsou dovolené stavy, **šedě** je zakázaný pás. Elektrony se drží na dně modré křivky, díry na vrcholu červených. *[mimo podklady předmětu]*
+- **Zakřivení určuje efektivní hmotnost:** úzká křivka = lehká částice, plochá = těžká [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28).
+
+**✔ Přímý a nepřímý polovodič**
+
+- **Přímý (GaAs):** dno vodivostního pásu je přímo nad vrcholem valenčního, obojí v Γ [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). K přechodu stačí foton. *[mimo podklady předmětu]*
+- **Nepřímý (Si):** dno je posunuté směrem k X [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). K přechodu je potřeba foton i fonon. *[mimo podklady předmětu]*
+- **Proč fonon:** musí se zachovat energie i $k$. Foton má skoro nulové $k$, elektron proto posune jen svisle. Posun do strany dodá kmit mřížky. Takový přechod je málo pravděpodobný, a proto se křemík nehodí na LED. *[mimo podklady předmětu]*
+
+**✔ Postup kreslení**
+
+1. Osy $E$ a $k$, na vodorovné body L, Γ, X [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).
+2. Dva kopce valenčního pásu s vrcholem v Γ, užší jsou lehké díry [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).
+3. Vodivostní pás: u Si dno kousek před X, u GaAs v Γ [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).
+4. Vyznačit $E_g$ a přechod: u GaAs svisle, u Si svisle a do strany. *[vlastní úvaha]*
+
+**✔ Hodnoty pro Si**
+
 Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\Gamma$ ($k = 0$), minimum vodivostního pásu leží mimo $\Gamma$ ve směru [100] blízko bodu $X$ [[11, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3), [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8) (~85 % cesty, 6 ekvivalentních minim – „doliny“) *[mimo podklady předmětu]*. $E_g \approx 1{,}12$ eV (300 K) [[10, s. 46]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46). Ve valenčním pásu v $\Gamma$ degenerují pásy **lehkých a těžkých děr** (+ odštěpený pás) [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Optický přechod vyžaduje účast fononu *[mimo podklady předmětu]*.
 
 *Převzato z* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44); [[11, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3)
@@ -73,7 +99,7 @@ Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\Gamma$ 
 **Zdroje k otázce**
 
 - [4] *Reciproká mřížka*: [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8)
-- [10] *Pásový model polovodičů*: [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [[10, s. 46]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46)
+- [10] *Pásový model polovodičů*: [[10, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19), [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28), [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [[10, s. 46]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46)
 - [11] *Nosiče náboje v polovodiči*: [[11, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
@@ -89,6 +115,16 @@ Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\Gamma$ 
 > *Převzato z* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)
 
 **📝 Vysvětlení**
+
+**✔ Srovnání s křemíkem**
+
+![](magistr/B2M34EPL/img/ek-prime-neprime.svg)
+
+*Vlastní obrázek podle* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8)*, tvar křivek je zjednodušený*
+
+Jak graf číst a jak ho nakreslit, je popsáno v otázce 53. *[vlastní úvaha]*
+
+**✔ Hodnoty pro GaAs**
 
 GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\Gamma$ ($k = 0$) [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), $E_g \approx 1{,}43$ eV [[10, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=3). Dolina $\Gamma$ je úzká, má velké zakřivení, a proto malou efektivní hmotnost [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28) ($m^* \approx 0{,}067\,m_0$ *[mimo podklady předmětu]*). Boční dolina leží 0,31 eV nad $\Gamma$ [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8). Lehké a těžké díry mají v $\Gamma$ stejnou energii [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Přímý přechod dává účinnou emisi světla (LED, lasery) *[mimo podklady předmětu]*.
 
