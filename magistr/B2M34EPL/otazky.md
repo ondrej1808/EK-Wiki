@@ -802,6 +802,46 @@ Tavenina se mění na krystal o stejném složení, bez mezikroků a bez vzniku 
 
 $\alpha$ = tuhý roztok B v A, $\beta$ = tuhý roztok A v B (omezená rozpustnost, zelené křivky **solvus**), červeně **likvidus**, modře **solidus** [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55). V bodě E se tavenina při konstantní teplotě $T_E$ mění na směs obou tuhých roztoků: $\mathrm{L} \to \alpha + \beta$ (3 fáze v rovnováze) [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55), [[6, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=29). Při nulové rozpustnosti v tuhém stavu oblasti $\alpha$ a $\beta$ zmizí *[vlastní úvaha]*.
 
+**✔ Čím se liší od otázky 19**
+
+V kapalině se látky smísí úplně, **v pevném stavu jen trochu** [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55). U Ag–Cu proto vzniknou dva různé krystaly [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59):
+
+- **$\alpha$** = krystal stříbra, který pojme jen trochu mědi [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59).
+- **$\beta$** = krystal mědi, který pojme jen trochu stříbra [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59).
+
+Co se do krystalu nevejde, vytvoří druhý krystal, proto je dole oblast $\alpha + \beta$. *[vlastní úvaha]*
+
+**Proč má diagram tvar V:** měď přidaná do stříbra sníží teplotu tání a stříbro přidané do mědi také. Obě klesající čáry likvidu se potkají v nejnižším bodě, a to je eutektický bod E [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59).
+
+**✔ Co se děje při chlazení (Ag–Cu)**
+
+Směs přesně se 40 % Cu [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59):
+
+1. Až do 1050 K je všechno tekuté [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59).
+2. Při 1050 K ztuhne všechno **při jediné teplotě**, $\mathrm{L} \to \alpha + \beta$ [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59). Vznikne jemná směs obou druhů krystalků *[mimo podklady předmětu]*.
+
+Směs s 20 % Cu, hodnoty odečtené z grafu [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59):
+
+1. Asi při 1135 K začnou růst krystaly $\alpha$, skoro čisté Ag [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59).
+2. Stříbra v tavenině ubývá, obsah mědi v ní roste až na 40 %. *[vlastní úvaha]*
+3. Při 1050 K zbylá tavenina ztuhne naráz jako eutektikum. *[vlastní úvaha]*
+
+**✔ Postup kreslení**
+
+1. Osy $x_B$ (0 až 1) a $T$, na krajích body $T_A$ a $T_B$ [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55).
+2. Z obou krajů likvidus dolů do společného bodu E (tvar V) [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55).
+3. Přes E vodorovná čára v $T_E$, která nedosahuje až k okrajům [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55).
+4. Její konce spojit nahoru s $T_A$ a $T_B$ (solidus) a dolů k okrajům (solvus) [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55).
+5. Popsat plochy: L nahoře, L + $\alpha$ a L + $\beta$ pod rameny V, $\alpha$ a $\beta$ u krajů, $\alpha + \beta$ dole [[6, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=55).
+
+**✔ Co znamenají procenta na ose**
+
+Je to **podíl atomů** ze všech atomů (molární zlomek), ne hmotnost a ne poměr Cu ku Ag [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59):
+
+$$x_{Cu} = \frac{N_{Cu}}{N_{Ag} + N_{Cu}}$$ [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59)
+
+U eutektika se 40 % Cu je ze 100 atomů 40 Cu a 60 Ag. Atom Ag je těžší (107,9 proti 63,5), proto v hmotnosti vyjde méně, $\dfrac{40 \cdot 63{,}5}{40 \cdot 63{,}5 + 60 \cdot 107{,}9} \approx 28\,\%$ Cu. *[mimo podklady předmětu]* Tabulky a popisy pájek uvádějí obvykle hmotnostní procenta. *[mimo podklady předmětu]*
+
 **✔ Konkrétní příklady**
 
 **Ag–Cu** [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59), hodnoty odečtené z grafu:
