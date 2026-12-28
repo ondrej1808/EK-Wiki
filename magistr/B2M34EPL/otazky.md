@@ -708,6 +708,18 @@ stavu, označte plochy
 
 Nad **likvidem** je jen tavenina L, pod **solidem** jen tuhý roztok $\alpha$ (neomezená mísitelnost, např. Si–Ge, Cu–Ni) [[6, s. 51]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=51), [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52), mezi nimi koexistuje tavenina s krystaly. Složení fází se odečte na vodorovné přímce (konodě): $x_S$ na solidu, $x_L$ na likvidu [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52); množství dává **pákové pravidlo** [[6, s. 51]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=51).
 
+**✔ Co je tavenina a tuhý roztok**
+
+- **Tavenina (L)** = látka roztavená teplem, tedy **kapalina**. Atomy Ge a Si jsou promíchané, volně se pohybují a nemají pevná místa. Příklad: roztavený křemík v kelímku, ze kterého se táhne ingot. *[mimo podklady předmětu]*
+- **Tuhý roztok ($\alpha$)** = **pevný krystal**, ve kterém jsou atomy obou látek promíchané v **jedné společné mřížce**. Při 70 % Si je na 7 z 10 míst mřížky křemík, na zbylých Ge. Nejsou to zrnka Ge vedle zrnek Si, je to jedna fáze. *[mimo podklady předmětu]*
+
+Tuhý roztok může být:
+
+- **substituční:** cizí atom nahradí původní atom v mřížce (Ge–Si, Cu–Ni, bor nebo fosfor v křemíku), *[mimo podklady předmětu]*
+- **intersticiální:** malý atom se vejde do mezery mezi atomy (uhlík v železe). *[mimo podklady předmětu]*
+
+Ge a Si se mísí v libovolném poměru, protože mají stejnou mřížku, podobně velké atomy (mřížkové konstanty se liší asi o 4 %) a oba 4 valenční elektrony. Látky, které si takhle podobné nejsou, se v pevném stavu mísí jen omezeně, např. Ag–Cu s eutektikem. *[mimo podklady předmětu]*
+
 **✔ Proč jsou v diagramu dvě čáry**
 
 Čistá látka ztuhne při jediné teplotě, směs tuhne **postupně v rozmezí teplot** [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52):
