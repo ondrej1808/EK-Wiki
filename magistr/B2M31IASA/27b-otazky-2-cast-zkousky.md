@@ -9,8 +9,9 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 **Značení:** $U_T = kT/q$ je teplotní napětí (25,85 mV při 300 K), $U_{T0}$ prahové napětí tranzistoru MOS, $U_{BE}$ ($U_{EB}$) napětí báze–emitor, $n$ činitel sklonu ve slabé inverzi, $IC$ inverzní faktor, $g_m$ strmost (transkonduktance), $p$ Laplaceův operátor, $f_c$ mezní kmitočet sítě nebo hodinový kmitočet SC obvodů, $f_T$ tranzitní kmitočet, $SR$ rychlost přeběhu (slew rate, největší rychlost změny výstupního napětí $du/dt$, ve V/µs), $G_I$ přenos ideální operační sítě, φ₁ a φ₂ fáze hodin, $D$ vstupní číslo převodníku.
 
 
-<div style="margin:0.75em 0 1em;padding:0.65em 1em;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
-<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#41):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a>
+<div style="margin:0.75em 0 1em;padding:0.75em 1em;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;">
+<strong>📺 YouTube playlist – IASA zkouškové otázky (#01–#41):</strong> <a href="https://www.youtube.com/playlist?list=PLYhDWPXk-xl8" target="_blank" rel="noopener">IASA – Zkouškové otázky (animovaná videa se schématy, kapitolami a CZ/EN titulky) ↗</a><br>
+<strong>🎬 Celovečerák (všech 41 otázek v jednom videu · 3:02:39):</strong> <a href="https://youtu.be/GdoYCeIFxR8" target="_blank" rel="noopener">IASA druhá část zkoušky kolorizováno ↗</a>
 </div>
 ## 21. Mikropříkonové obvody, silná a slabá inverze
 > **Znění:** Mikropříkonové obvody: motivace použití versus technologické a obvodové limity. Stručně vysvětlete pojmy silná a slabá inverze a inverzní faktor. Jak lze nastavit pracovní režim tranzistorů do oblasti silné a slabé inverze?
