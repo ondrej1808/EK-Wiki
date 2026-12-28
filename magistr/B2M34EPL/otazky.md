@@ -1055,6 +1055,8 @@ Pozor na slide [[8, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruch
 > - **Skluz:** pohyb dislokace **ve skluzové rovině** postupným přepojováním vazeb [[8, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=16), [[8, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=17). Stačí smykové napětí, bez difúze *[mimo podklady předmětu]*.
 > - **Šplhání:** pohyb **kolmo ke skluzové rovině**. Nadbytečná polorovina se zkrátí pohlcením vakance, nebo prodlouží jejím vznikem [[8, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=25). Je to difúzní proces, hlavně za vysokých teplot *[mimo podklady předmětu]*.
 >
+> <iframe src="sim/epl_dislokace.html" title="Animace skluzu a šplhání dislokace" style="width:100%;height:760px;border:0"></iframe>
+>
 > ![](magistr/B2M34EPL/img/dislokace-pohyb.svg)
 >
 > *Vlastní obrázek podle* [[8, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=17); [[8, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=25)

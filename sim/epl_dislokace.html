@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skluz a šplhání dislokace (EPL, otázka 28)</title>
+<!-- Animace hranové dislokace: skluz celým krystalem a šplhání nahoru/dolů. Vkládá se do otazky.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--vaz:#cbd5e1;--plocha:#fff;--ram:#dbe3ee;--osa:#2563eb;--at:#93c5fd;--ato:#1d4ed8;--pol:#fca5a5;--polo:#dc2626;--vak:#15803d}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--vaz:#475569;--plocha:#131c2e;--ram:#2b3a57;--osa:#60a5fa;--at:#1d4ed8;--ato:#93c5fd;--pol:#b91c1c;--polo:#f87171;--vak:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:4px 9px;cursor:pointer}
+button:hover{border-color:var(--osa)} button[aria-pressed=true]{border-color:var(--osa);color:var(--osa);font-weight:600}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--osa)}
+#hraj{min-width:7em}
+#panely{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.p{border:1px solid var(--ram);border-radius:6px;padding:8px;text-align:center;min-width:0}
+.p svg{width:100%;max-width:420px;display:block;margin:auto}
+.p b,.p small{display:block}.p small{color:var(--tlum)}
+.krok{min-height:2.8em;margin-top:4px}
+#nap{color:var(--tlum);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div class="rada"><button id="hraj">Pozastavit</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Průběh animace"><button id="nahoru" aria-pressed="true">Šplhání nahoru</button><button id="dolu" aria-pressed="false">Šplhání dolů</button></div>
+  <div id="panely">
+    <div class="p"><b>Skluz</b><small>ve skluzové rovině, atomy se nepřesouvají difúzí</small><svg id="a" viewBox="0 0 330 240" role="img" aria-label="Animace skluzu dislokace"></svg><div class="krok" id="ka"></div></div>
+    <div class="p"><b>Šplhání</b><small>kolmo na skluzovou rovinu, je potřeba vakance</small><svg id="b" viewBox="0 0 330 240" role="img" aria-label="Animace šplhání dislokace"></svg><div class="krok" id="kb"></div></div>
+  </div>
+  <div id="nap">Červeně = nadbytečná polorovina, ⊥ = dislokace, čárkovaně = skluzová rovina, V = vakance.</div>
+</div>
+<script>
+'use strict';
+/** Omezí x na 0..1 a vyhladí náběh a doběh. @returns {number} */
+const hl=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+const usek=(x1,y1,x2,y2,b,w,c='')=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${b}" stroke-width="${w}" stroke-linecap="round"${c?` stroke-dasharray="${c}"`:''}/>`;
+/** Atom na [x, y]; cerv = patří nadbytečné polorovině. @returns {string} SVG */
+const atom=(x,y,cerv)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8.5" fill="var(--${cerv?'pol':'at'})" stroke="var(--${cerv?'polo':'ato'})" stroke-width="1.4"/>`;
+/** Značka hranové dislokace ⊥ se středem příčky v [x, y]. @returns {string} SVG */
+const znak=(x,y)=>usek(x,y-13,x,y,'var(--polo)',3.4)+usek(x-9,y,x+9,y,'var(--polo)',3.4);
+const sipka=(x1,y,x2,b)=>{const s=Math.sign(x2-x1);return usek(x1,y,x2-s*6,y,b,2.6)+`<polygon points="${x2},${y} ${x2-s*10},${y-5} ${x2-s*10},${y+5}" fill="${b}"/>`;};
+
+/** Skluz v čase t (0..1). Horní část se za dislokací posune o jednu meziatomovou vzdálenost (Peierlsův model). @returns {{svg:string,krok:string}} */
+function skluz(t){
+  const N=9,A=30,x0=45,rov=128,sir=.8,d=-2.2+12.4*Math.max(0,Math.min(1,(t-.06)/.84));
+  const s=i=>t<.06?0:t>.9?1:.5-Math.atan((i-d)/sir)/Math.PI;
+  const X=(i,h)=>x0+(i+(h?1:-1)*s(i)/2)*A;
+  const Y=r=>rov-A*(r+.5);            /* r >= 0 nad rovinou, r < 0 pod ní */
+  let o=usek(8,rov,322,rov,'var(--tlum)',1.4,'6 4'),stred=-1;
+  if(d>-.5&&d<N-.5)stred=Math.round(d);
+  for(let i=0;i<N;i++){
+    o+=usek(X(i,1),Y(0),X(i,1),Y(3),i===stred?'var(--polo)':'var(--vaz)',i===stred?4:1.6)+usek(X(i,0),Y(-1),X(i,0),Y(-3),'var(--vaz)',1.6);
+    if(i!==stred){const j=i<d?i+1:i;if(j<N)o+=usek(X(i,1),Y(0),X(j,0),Y(-1),'var(--vaz)',1.6);}
+  }
+  for(let i=0;i<N;i++)for(let r=-3;r<4;r++)o+=atom(X(i,r>=0),Y(r),r>=0&&i===stred);
+  if(stred>=0)o+=znak(X(stred,1),rov+3);
+  if(t>.02&&t<.92)o+=sipka(110,10,220,'var(--fg)')+sipka(220,232,110,'var(--fg)');
+  if(t>.92){const x=X(N-1,1)+14;o+=usek(x,14,x,rov-4,'var(--osa)',2.4)+usek(x-A,rov+4,x-A,218,'var(--osa)',2.4)+usek(x-A,rov,x,rov,'var(--osa)',2.4);}
+  const krok=t<.12?'Smykové napětí tlačí horní část doprava.':stred>=0?'Přepojuje se vždy jen jedna řada vazeb, dislokace postupuje.':t>.88?'Dislokace vyšla ven. Horní část je posunutá o jednu meziatomovou vzdálenost, zůstal schod.':'Dislokace vstupuje do krystalu z povrchu.';
+  return {svg:o,krok};
+}
+
+const CESTA=[[-3,3],[-3,2],[-2,2],[-2,1],[-1,1]]; /* místa [řada, sloupec], kudy putuje vakance */
+/** Poloha uzlu [řada, sloupec] ve stavu, kdy polorovina (sloupec 0) končí v řadě k (0 nebo 1). @returns {number[]} */
+function uzel(r,i,k){return [165+(r>=k?i*.93:(i-(i>0?.5:-.5))*1.07)*36,128-30*(r+.5)];}
+/** Šplhání v čase t (0..1); dolu = opačný děj, tedy vznik vakance. @returns {{svg:string,krok:string}} */
+function splhani(t,dolu){
+  const f=dolu?1-t:t,n=CESTA.length-1;
+  const dif=Math.max(0,Math.min(1,(f-.08)/.47))*n,h=Math.min(n,Math.floor(dif)),z=h<n?hl((dif-h-.35)/.65):0;
+  const skok=hl((f-.6)/.12),rel=hl((f-.75)/.13);
+  const U=(r,i)=>{const a=uzel(r,i,0),b=uzel(r,i,1);return a.map((v,q)=>v+(b[q]-v)*rel);};
+  const m=(a,b,q)=>a.map((v,j)=>v+(b[j]-v)*q);
+  let o=usek(8,128,322,128,'var(--tlum)',1.4,'6 4'),at='';
+  const vak=CESTA[h],dal=CESTA[h+1],je=(c,r,i)=>c&&c[0]===r&&c[1]===i;
+  for(let i=-4;i<=4;i++){
+    let pred=null;
+    for(let r=3;r>=-3;r--){
+      if(i===0&&(r<0||(r===0&&skok>0))){pred=null;continue;}
+      let p=U(r,i),plny=true;
+      if(je(vak,r,i)){if(skok>=1)plny=true;else plny=false;}
+      else if(je(dal,r,i)&&z>0)p=m(p,U(...vak),z);
+      if(pred&&plny)o+=usek(...pred,...p,i===0?'var(--polo)':'var(--vaz)',i===0?4:1.6);
+      pred=plny?p:null;
+      if(plny)at+=atom(...p,i===0);
+    }
+  }
+  if(skok<1){
+    const v=U(...vak),c=z>0?U(...dal):v;
+    const kr=(q,s)=>`<g opacity="${s}"><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="var(--plocha)" stroke="var(--vak)" stroke-width="1.8" stroke-dasharray="3 3"/><text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--vak)">V</text></g>`;
+    if(z<1&&skok===0)at=kr(v,1-z)+(z>0?kr(c,z):'')+at;
+    if(skok>0)at=kr(v,1-skok)+at+atom(...m(U(0,0),v,skok),true);
+  }
+  const yk=131-30*skok;
+  o+=at+znak(165,yk);
+  if(f>.9)o+=dolu?'':usek(320,128,320,103,'var(--polo)',2.6)+'<polygon points="320,95 315,105 325,105" fill="var(--polo)"/>';
+  if(dolu&&t>.9)o+=usek(320,98,320,122,'var(--polo)',2.6)+'<polygon points="320,130 315,120 325,120" fill="var(--polo)"/>';
+  const krok=dolu
+    ?(f>.88?'Polorovina končí nad skluzovou rovinou.':f>.72?'Mřížka se rozestoupí.':f>.58?'Sousední atom přeskočí na konec poloroviny a zůstane po něm vakance (emise).':f>.06?'Polorovina je o atom delší, dislokace klesla. Vakance oddifunduje pryč.':'Hotovo: dislokace je o řadu níž.')
+    :(f<.56?'Vakance difunduje k hraně poloroviny: do prázdného místa vždy přeskočí sousední atom.':f<.74?'Krajní atom poloroviny přeskočí do vakance a ta zanikne (anihilace).':f<.88?'Polorovina je o atom kratší, mřížka se srovná.':'Hotovo: dislokace je o řadu výš.');
+  return {svg:o,krok};
+}
+
+/* ---------- ovládání ---------- */
+if(typeof document!=='undefined'&&document.getElementById('a')){
+  const E=id=>document.getElementById(id),DOBA=11000,STOP=1500;let t=0,bezi=!matchMedia('(prefers-reduced-motion: reduce)').matches,dolu=false,pred=null,ceka=0;
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  /** Překreslí oba panely podle t a směru šplhání. */
+  function vse(){const a=skluz(t),b=splhani(t,dolu);E('a').innerHTML=a.svg;E('b').innerHTML=b.svg;if(E('ka').textContent!==a.krok)E('ka').textContent=a.krok;if(E('kb').textContent!==b.krok)E('kb').textContent=b.krok;E('t').value=Math.round(t*1000);E('hraj').textContent=bezi?'Pozastavit':'Přehrát';}
+  /** Jeden snímek: posune čas, na konci chvíli počká a začne znovu. @param x čas v ms */
+  function snimek(x){if(!bezi){pred=null;return;}const dt=pred===null?0:Math.min(100,x-pred);pred=x;
+    if(t>=1){ceka+=dt;if(ceka>STOP){t=0;ceka=0;}}else t=Math.min(1,t+dt/DOBA);
+    vse();requestAnimationFrame(snimek);}
+  /** Spustí (s = true) nebo zastaví animaci. */
+  function spust(s){const byl=bezi;bezi=s;if(s&&!byl){pred=null;if(t>=1)t=0;requestAnimationFrame(snimek);}vse();}
+  /** Přepne směr šplhání (d = true je dolů) a začne od začátku. */
+  function smer(d){dolu=d;t=0;ceka=0;E('nahoru').setAttribute('aria-pressed',!d);E('dolu').setAttribute('aria-pressed',d);spust(true);}
+  E('hraj').onclick=()=>spust(!bezi);E('t').oninput=e=>{t=e.target.value/1000;spust(false);};
+  E('nahoru').onclick=()=>smer(false);E('dolu').onclick=()=>smer(true);
+  vse();if(bezi)requestAnimationFrame(snimek);
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>
