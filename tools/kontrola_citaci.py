@@ -60,7 +60,7 @@ def bloky(text):
             continue
         if odst.startswith('$$'):
             ven.append(('vzorec', odst))
-        elif re.match(r'!\[|<img', odst):
+        elif re.match(r'!\[|<img|<iframe', odst):
             ven.append(('obrazek', odst))
         elif odst.startswith('|'):
             ven.append(('tabulka', odst))

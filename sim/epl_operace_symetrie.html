@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operace symetrie v krystalu (EPL, otázka 5)</title>
+<!-- Inverze, rotace a reflexe ve 3D + proč chybí pětičetná osa. Vkládá se do otazky.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--obrys:#cbd5e1;--plocha:#fff;--ram:#dbe3ee;--osa:#2563eb;--rov:#93c5fd;--ano:#15803d;--ne:#b45309}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--obrys:#475569;--plocha:#131c2e;--ram:#2b3a57;--osa:#60a5fa;--rov:#1d4ed8;--ano:#4ade80;--ne:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:4px 9px;cursor:pointer}
+button:hover{border-color:var(--osa)} button[aria-pressed=true]{border-color:var(--osa);color:var(--osa);font-weight:600}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--osa)}
+#panely,#dlazby{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#dlazby{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:8px}
+.p{border:1px solid var(--ram);border-radius:6px;padding:6px;text-align:center;min-width:0}
+.p svg{width:100%;display:block;touch-action:pan-y}#panely svg{cursor:grab}
+.p b,.p small{display:block}.p small{color:var(--tlum)}
+#nap{color:var(--tlum);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div class="rada"><button id="hraj">Provést operaci</button><input id="t" type="range" min="0" max="100" step="1" value="0" aria-label="Průběh operace"><button id="zpet">Zpět</button></div>
+  <div class="rada">Osa rotace: <span id="osy" class="rada" style="margin:0"></span></div>
+  <div id="panely"></div>
+  <div id="dlazby"></div>
+  <div id="nap">Šedý obrys = výchozí poloha. Oranžový bod = sledovaný atom, prázdný kroužek = odkud vyšel. Tažením myší změníš pohled.</div>
+</div>
+<script>
+'use strict';
+const HRANOL={2:[[.8,.5],[-.8,.5],[-.8,-.5],[.8,-.5]]};
+for(const n of[3,4,6])HRANOL[n]=[...Array(n)].map((_,i)=>{const f=(i+.5)*2*Math.PI/n;return [.88*Math.cos(f),.88*Math.sin(f)];});
+/** Vrcholy hranolu s podstavou pro n-četnou osu a výškou 1,24. @returns {number[][]} nejdřív dolní, potom horní podstava */
+const hranol=n=>[-.62,.62].flatMap(z=>HRANOL[n].map(([x,y])=>[x,y,z]));
+/** Pravotočivě otočí bod p kolem osy z o f stupňů. @returns {number[]} */
+const kolemZ=(p,f)=>{const r=f*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]];};
+/* f(p, t, n): poloha bodu p v části t = 0..1 operace */
+const OP=[
+ {id:'inv',nazev:'Inverze',pod:'podle bodu',map:'(x, y, z) → (−x, −y, −z)',f:(p,t)=>p.map(x=>x*(1-2*t))},
+ {id:'rot',nazev:'Rotace',pod:'podle přímky (osy)',map:'',f:(p,t,n)=>kolemZ(p,360/n*t)},
+ {id:'ref',nazev:'Reflexe',pod:'podle roviny',map:'(x, y, z) → (x, y, −z)',f:(p,t)=>[p[0],p[1],p[2]*(1-2*t)]}];
+/** Vykreslí operaci o. @param o položka OP @param t průběh 0..1 @param n četnost osy (jen rotace) @param az,el pohled ve stupních @returns {string} obsah <svg viewBox="0 0 220 220"> */
+function kresli(o,t,n,az,el){
+  const A=az*Math.PI/180,E=el*Math.PI/180,M=70;
+  const pr=p=>{const r=p[0]*Math.cos(A)+p[1]*Math.sin(A),q=-p[0]*Math.sin(A)+p[1]*Math.cos(A);return [110+q*M,112-(p[2]*Math.cos(E)-r*Math.sin(E))*M,r*Math.cos(E)+p[2]*Math.sin(E)];};
+  const L=(p,q,b,w,c)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${b}" stroke-width="${w}" stroke-linecap="round"${c?` stroke-dasharray="${c}"`:''}/>`;
+  const K=(p,r,f,s)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="2"`:''}/>`;
+  const v=hranol(o.id==='rot'?n:4),m=v.length/2,hr=[];
+  for(let i=0;i<m;i++)hr.push([i,(i+1)%m],[i+m,(i+1)%m+m],[i,i+m]);
+  const w0=v.map(pr),w=v.map(p=>pr(o.f(p,t,n)));
+  let s='';
+  for(const [i,j] of hr)s+=L(w0[i],w0[j],'var(--obrys)',6);
+  if(o.id==='ref')s+=`<polygon points="${[[1,1],[-1,1],[-1,-1],[1,-1]].map(([x,y])=>pr([x,y,0]).slice(0,2).map(c=>c.toFixed(1)).join()).join(' ')}" fill="var(--rov)" fill-opacity=".45" stroke="var(--osa)" stroke-width="1.5"/>`;
+  if(o.id==='rot')s+=L(pr([0,0,-1.15]),pr([0,0,1.15]),'var(--osa)',2.4,'7 4');
+  for(const [i,j] of hr)s+=L(w[i],w[j],'var(--fg)',1.5);
+  w.forEach(p=>s+=K(p,3.6,'var(--fg)'));
+  if(o.id==='inv')s+=K(pr([0,0,0]),5.5,'var(--osa)');
+  /* dráha sledovaného atomu */
+  const a=v[m],d=[];for(let k=0;k<=24;k++)d.push(pr(o.f(a,k/24,n)).slice(0,2).map(c=>c.toFixed(1)).join());
+  s+=`<polyline points="${d.join(' ')}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>`;
+  return s+K(w0[m],6,'var(--plocha)','#f59e0b')+K(w[m],6.5,'#f59e0b');
+}
+/** Pravidelné n-úhelníky kolem společného vrcholu: kolik se jich vejde beze zbytku. @returns {{svg:string,k:number,uhel:number,mezera:number}} svg pro viewBox 0 0 120 120 */
+function dlazba(n){
+  const uhel=180-360/n,k=Math.floor(360/uhel+1e-9),mezera=360-k*uhel,a={3:46,4:40,5:31,6:27}[n];let s='';
+  for(let i=0;i<k;i++){let x=60,y=60,f=i*uhel+90+mezera/2,b=[];for(let j=0;j<n;j++){b.push(x.toFixed(1)+','+y.toFixed(1));x+=a*Math.cos(f*Math.PI/180);y+=a*Math.sin(f*Math.PI/180);f+=360/n;}
+    s+=`<polygon points="${b.join(' ')}" fill="var(--rov)" fill-opacity=".45" stroke="var(--fg)" stroke-width="1.4" stroke-linejoin="round"/>`;}
+  if(mezera>1){const r=30,u=q=>[60+r*Math.cos(q*Math.PI/180),60+r*Math.sin(q*Math.PI/180)].map(c=>c.toFixed(1)).join();s+=`<polygon points="60,60 ${u(90-mezera/2)} ${u(90+mezera/2)}" fill="#dc2626"/>`;}
+  return {svg:s+'<circle cx="60" cy="60" r="3" fill="var(--fg)"/>',k,uhel,mezera};
+}
+
+/* ---------- ovládání ---------- */
+if(typeof document!=='undefined'&&document.getElementById('panely')){
+  const E=id=>document.getElementById(id);let t=0,n=4,az=28,el=20,raf=0;
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  const P=OP.map(o=>{const p=document.createElement('div');p.className='p';p.innerHTML=`<b>${o.nazev}</b><small>${o.pod}</small><svg viewBox="0 0 220 220" role="img" aria-label="${o.nazev} ${o.pod}"></svg><small class="map"></small>`;E('panely').append(p);return p;});
+  for(const k of[3,4,6,5]){const d=dlazba(k),p=document.createElement('div');p.className='p';
+    p.innerHTML=`<svg viewBox="0 0 120 120" role="img" aria-label="${k}-úhelníky kolem bodu"></svg><b style="color:var(--${d.mezera>1?'ne':'ano'})">n = ${k} ${d.mezera>1?'✗':'✓'}</b><small>${d.k} × ${d.uhel}° = ${d.k*d.uhel}°</small><small>${d.mezera>1?'zbývá mezera '+d.mezera+'°':'beze zbytku'}</small>`;
+    p.querySelector('svg').innerHTML=d.svg;E('dlazby').append(p);}
+  /** Překreslí tři panely podle t, n a pohledu. */
+  function vse(){OP.forEach((o,i)=>{P[i].querySelector('svg').innerHTML=kresli(o,t,n,az,el);P[i].querySelector('.map').textContent=o.map||`${n}-četná osa: 360°/${n} = ${360/n}°`;});E('t').value=Math.round(t*100);}
+  /** Plynule přejde do průběhu c (0..1); při omezeném pohybu hned. */
+  function jed(c){cancelAnimationFrame(raf);const a=t;let t0;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){t=c;vse();return;}
+    const krok=x=>{t0??=x;const u=Math.min(1,(x-t0)/1800);t=u<1?a+(c-a)*u*u*(3-2*u):c;vse();if(u<1)raf=requestAnimationFrame(krok);};raf=requestAnimationFrame(krok);}
+  E('hraj').onclick=()=>{t=0;jed(1);};E('zpet').onclick=()=>{az=28;el=20;jed(0);};
+  E('t').oninput=e=>{cancelAnimationFrame(raf);t=e.target.value/100;vse();};
+  const B=[2,3,4,6].map(k=>{const b=document.createElement('button');b.textContent=k+'-četná';b.setAttribute('aria-pressed',k===n);b.onclick=()=>{n=k;B.forEach(x=>x.setAttribute('aria-pressed',x===b));t=0;jed(1);};E('osy').append(b);return b;});
+  let tah=null;
+  E('panely').onpointerdown=e=>{if(e.target.closest('svg'))tah=[e.clientX,e.clientY,az,el];};
+  addEventListener('pointermove',e=>{if(tah){az=tah[2]-(e.clientX-tah[0])*.6;el=Math.max(-85,Math.min(85,tah[3]+(e.clientY-tah[1])*.6));vse();}});
+  addEventListener('pointerup',()=>tah=null);addEventListener('pointercancel',()=>tah=null);
+  vse();
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>

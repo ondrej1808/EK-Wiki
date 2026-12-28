@@ -104,18 +104,37 @@ Orientaci určuje **zárodek (seed)**: ingot při Czochralského růstu převezm
 
 > **⚡ Rychlá odpověď**
 >
-> - **Bodové operace:** identita, rotace o $360°/n$ ($n = 1, 2, 3, 4, 6$) [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), reflexe (zrcadlení v rovině), inverze (symetrie přes bod) [[1, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=24), rotační inverze [[19, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/X-bodove-grupy-en.pdf&page=29).
+> - **Symetrie podle bodu = inverze:** všem souřadnicím se změní znaménko, $(x,y,z) \to (-x,-y,-z)$. Každý atom přejde do protějšího bodu [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [[1, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=24). **Příklad:** NaCl, křemík (střed leží uprostřed vazby Si–Si). Nemá ji GaAs *[mimo podklady předmětu]*.
+> - **Symetrie podle přímky = rotace:** po otočení krystalu kolem osy o $360°/n$ vypadá krystal stejně, $n = 1, 2, 3, 4, 6$ [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20). Chybí $n = 5$: z pravidelných pětiúhelníků nejde beze zbytku složit mřížka *[mimo podklady předmětu]*. **Příklad:** NaCl a Cu podél [100] $n = 4$, Si podél [111] $n = 3$, vrstva grafenu $n = 6$ *[mimo podklady předmětu]*.
+> - **Symetrie podle roviny = reflexe:** zrcadlení, změní se znaménko souřadnice kolmé na rovinu, $(x,y,z) \to (x,y,-z)$ [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [[1, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=23). **Příklad:** NaCl podle roviny (100), GaAs podle roviny (110). Nemá ji křemen *[mimo podklady předmětu]*.
+> - **Další bodové operace:** identita ($n = 1$, krystal se nezmění) [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), rotační inverze (rotace + inverze) [[19, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/X-bodove-grupy-en.pdf&page=29).
 > - **S posunem:** translace, šroubová osa (rotace + posun), skluzová rovina (zrcadlení + posun) [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [[1, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=25), [[1, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=28).
+>
+> <iframe src="sim/epl_operace_symetrie.html" data-pdf="magistr/B2M34EPL/img/operace-symetrie.svg" title="Inverze, rotace a reflexe ve 3D" style="width:100%;height:720px;border:0"></iframe>
+>
+> *Vlastní vizualizace podle* [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)
 
 **📝 Vysvětlení**
 
-inverze: symetrie přes bod  
-reflexe: symetrie přes rovinu  
-rotace: symetrie přes rotační osu [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)
+Původní obrázek z přednášky ke všem třem bodovým operacím [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)
 
 ![](magistr/B2M34EPL/img/paste-4729d78f76c8867efe4b1bd6607a0a7c22e9f2a4.jpg)
 
 *Převzato z* [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)
+
+**✔ Příklady ke každé symetrii**
+
+- **Inverze:** NaCl (střed v každém iontu), Si (uprostřed vazby Si–Si). *Chybí:* GaAs: na jednom konci vazby je Ga, na druhém As. *[mimo podklady předmětu]*
+- **Rotace** $n = 2$: rombická síra (3 kolmé osy). *Chybí:* triklinické krystaly. *[mimo podklady předmětu]*
+- **Rotace** $n = 3$: Si, GaAs a NaCl podél [111], křemen podél osy $c$. *Chybí:* rombická síra. *[mimo podklady předmětu]*
+- **Rotace** $n = 4$: NaCl, Cu, W podél [100]. *Chybí:* GaAs: podél [100] je jen rotační inverze. *[mimo podklady předmětu]*
+- **Rotace** $n = 6$: vrstva grafenu, osa středem šestiúhelníku. *Chybí:* všechny kubické krystaly. *[mimo podklady předmětu]*
+- **Rotace** $n = 5$: žádný krystal s mřížkou, jen kvazikrystaly (Al–Mn). *[mimo podklady předmětu]*
+- **Reflexe:** NaCl podle (100), Si a GaAs podle (110). *Chybí:* křemen, proto má levou a pravou formu. *[mimo podklady předmětu]*
+- **Rotační inverze:** GaAs podél [100]: otočení o 90° + inverze prohodí 4 vazby atomu. *[mimo podklady předmětu]*
+- **Translace:** každý ideální krystal, posun o mřížkový vektor. *Chybí:* sklo (amorfní látka). *[mimo podklady předmětu]*
+- **Šroubová osa:** křemen podél $c$: otočení o 120° + posun o $c/3$. *[mimo podklady předmětu]*
+- **Skluzová rovina:** Si: rovnoběžně s (100), zrcadlení + posun. *[mimo podklady předmětu]*
 
 **✔ Dle přednášky**
 
@@ -127,7 +146,7 @@ Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **r
 
 **Zdroje k otázce**
 
-- [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [[1, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=24), [[1, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=25), [[1, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=28), [[1, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=30), [[1, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=33), [[1, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=39)
+- [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [[1, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=23), [[1, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=24), [[1, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=25), [[1, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=28), [[1, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=30), [[1, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=33), [[1, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=39)
 - [19] *Symmetry Definitions*: [[19, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/X-bodove-grupy-en.pdf&page=29)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
@@ -141,6 +160,12 @@ Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **r
 > ![](magistr/B2M34EPL/img/tikz-kubicka.svg)
 >
 > *Překresleno podle* [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)
+>
+> **4 trojčetné osy:** krychli otočíme kolem tělesové úhlopříčky o 120° a kryje se s původní polohou. Za otáčku se to stane 3× (**trojčetná**) a úhlopříčky jsou **4** *[vlastní úvaha]*.
+>
+> <iframe src="sim/epl_osy_symetrie.html?s=kubicka" data-pdf="magistr/B2M34EPL/img/osy-kubicka.svg" title="Čtyři trojčetné osy krychle" style="width:100%;height:560px;border:0"></iframe>
+>
+> *Vlastní vizualizace podle* [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)
 
 **📝 Vysvětlení**
 
@@ -160,13 +185,21 @@ Přehled všech soustav:
 - **Hexagonální:** $a = b \neq c$, $\alpha = \beta = 90°$, $\gamma = 120°$; 6-četná osa [[1, s. 38]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)
 - **Kubická:** $a = b = c$, $\alpha = \beta = \gamma = 90°$; 4 trojčetné osy [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)
 
+**✔ Osy symetrie ostatních soustav**
+
+$n$-četná osa: po otočení o $360°/n$ se mřížka kryje s původní polohou [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20). Tělesová úhlopříčka je osou symetrie jen u kubické a trigonální soustavy, u ostatních vede osa podél hrany buňky *[vlastní úvaha]*.
+
+<iframe src="sim/epl_osy_symetrie.html?s=ostatni" data-pdf="magistr/B2M34EPL/img/osy-ostatni.svg" title="Osy symetrie ostatních krystalových soustav" style="width:100%;height:560px;border:0"></iframe>
+
+*Vlastní vizualizace podle* [[1, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36); [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37); [[1, s. 38]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)
+
 **✔ Dle přednášky**
 
 Kubická soustava: $a = b = c$, $\alpha = \beta = \gamma = 90°$ [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37). Bravaisovy mřížky: prostá (P), prostorově centrovaná (BCC/I), plošně centrovaná (FCC/F). Nejvyšší symetrie (4 trojčetné osy podél tělesových úhlopříček) [[1, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34), [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37).
 
 **Zdroje k otázce**
 
-- [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34), [[1, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36), [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37), [[1, s. 38]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)
+- [1] VOVES, J. aj. *Elektronika pevných látek: krystaly*: [[1, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [[1, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34), [[1, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36), [[1, s. 37]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37), [[1, s. 38]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
@@ -182,6 +215,10 @@ Kubická soustava: $a = b = c$, $\alpha = \beta = \gamma = 90°$ [[1, s. 37]](pd
 > ![](magistr/B2M34EPL/img/tikz-nejtesnejsi.svg)
 >
 > *Překresleno podle* [[1, s. 62]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62); [[1, s. 63]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=63); [[1, s. 54]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54)
+>
+> <iframe src="sim/epl_nejtesnejsi.html" data-pdf="magistr/B2M34EPL/img/nejtesnejsi-3d.svg" title="Nejtěsnější uspořádání hcp a fcc ve 3D" style="width:100%;height:480px;border:0"></iframe>
+>
+> *Vlastní vizualizace podle* [[1, s. 62]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62); [[1, s. 63]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=63); [[1, s. 54]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54)
 
 **📝 Vysvětlení**
 

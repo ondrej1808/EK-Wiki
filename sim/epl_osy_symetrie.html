@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osy symetrie krystalových soustav (EPL, otázka 6)</title>
+<!-- ?s=kubicka  krychle a její 4 tělesové úhlopříčky;  ?s=ostatni  zbylých 6 soustav. Vkládá se do otazky.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--obrys:#cbd5e1;--plocha:#fff;--ram:#dbe3ee;--osa:#2563eb;--ano:#15803d;--ne:#b45309}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--obrys:#475569;--plocha:#131c2e;--ram:#2b3a57;--osa:#60a5fa;--ano:#4ade80;--ne:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--osa)} button[aria-pressed=true]{border-color:var(--osa);color:var(--osa);font-weight:600}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--osa)}
+#panely{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:660px){.k #panely{grid-template-columns:repeat(4,minmax(0,1fr))}.o #panely{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.p{border:1px solid var(--ram);border-radius:6px;padding:6px;text-align:center;min-width:0}
+.p svg{width:100%;display:block;touch-action:pan-y;cursor:grab}
+.p b{display:block}.p small{display:block;color:var(--tlum);min-height:1.4em}
+.stav{font-weight:600}
+#nap{color:var(--tlum);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div class="rada" id="tlacitka"></div>
+  <div class="rada"><label for="uhel">Otočení</label><input id="uhel" type="range" min="0" max="360" step="1" value="0"><b id="uhelTxt" style="min-width:3em;text-align:right">0°</b></div>
+  <div id="panely"></div>
+  <div id="nap"></div>
+</div>
+<script>
+'use strict';
+/* ---------- vektory ---------- */
+/** Skalární součin vektorů a, b. @returns {number} */
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+/** Vektorový součin a × b. @returns {number[]} */
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+/** a + k·b. @returns {number[]} */
+const add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]);
+/** Jednotkový vektor ve směru a. @returns {number[]} */
+const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l);};
+/** Otočí bod p kolem jednotkové osy k procházející počátkem o úhel f (stupně). @returns {number[]} */
+function otoc(p,k,f){const r=f*Math.PI/180,c=Math.cos(r),s=Math.sin(r),x=cross(k,p),d=dot(k,p)*(1-c);return p.map((v,i)=>v*c+x[i]*s+k[i]*d);}
+
+/* ---------- tělesa ---------- */
+/** Rovnoběžnostěn z hran a, b, c se středem v počátku. @returns {{v:number[][],s:number[][]}} vrcholy a stěny (indexy) */
+function bunka(a,b,c){
+  const v=[];for(let i=0;i<8;i++)v.push([0,1,2].map(j=>(i&1?a[j]:-a[j])/2+(i&2?b[j]:-b[j])/2+(i&4?c[j]:-c[j])/2));
+  return {v,s:[[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6],[0,1,3,2],[4,5,7,6]]};
+}
+/** Šestiboký hranol (3 hexagonální buňky) s poloměrem r a výškou h. @returns {{v:number[][],s:number[][]}} */
+function hranol(r,h){
+  const v=[];for(const z of[-h/2,h/2])for(let i=0;i<6;i++)v.push([r*Math.cos(i*Math.PI/3),r*Math.sin(i*Math.PI/3),z]);
+  const s=[[0,1,2,3,4,5],[6,7,8,9,10,11]];for(let i=0;i<6;i++)s.push([i,(i+1)%6,(i+1)%6+6,i+6]);
+  return {v,s};
+}
+const K=bunka([1.3,0,0],[0,1.3,0],[0,0,1.3]);
+/** Vektor délky d svírající s osou z úhel t a s osou x azimut f (stupně). @returns {number[]} */
+const smer=(d,t,f)=>{const q=Math.PI/180;return [d*Math.sin(t*q)*Math.cos(f*q),d*Math.sin(t*q)*Math.sin(f*q),d*Math.cos(t*q)];};
+/* n = četnost osy (0 = žádná), osy = [popis, směr], bod = index sledovaného rohu */
+const KUB=[[7,'[111]'],[6,'[1̄11]'],[5,'[11̄1]'],[3,'[111̄]']].map(([i,t],k)=>({nazev:(k+1)+'. úhlopříčka',pod:'směr '+t,n:3,t:K,osy:[['',norm(K.v[i])]],roh:i,bod:i^1}));
+const OST=[
+ {nazev:'Tetragonální',pod:'a = b ≠ c, úhly 90°',n:4,t:bunka([1.05,0,0],[0,1.05,0],[0,0,1.6]),osy:[['c',[0,0,1]]],bod:7},
+ {nazev:'Hexagonální',pod:'a = b ≠ c, γ = 120°',n:6,t:hranol(.85,1.3),osy:[['c',[0,0,1]]],bod:6},
+ {nazev:'Trigonální',pod:'a = b = c, úhly stejné ≠ 90°',n:3,t:bunka(smer(1.15,42,0),smer(1.15,42,120),smer(1.15,42,240)),osy:[['tělesová úhlopříčka',[0,0,1]]],roh:7,bod:6},
+ {nazev:'Ortorombická',pod:'a ≠ b ≠ c, úhly 90°',n:2,t:bunka([.95,0,0],[0,1.3,0],[0,0,1.7]),osy:[['c',[0,0,1]],['a',[1,0,0]],['b',[0,1,0]]],bod:7},
+ {nazev:'Monoklinická',pod:'a ≠ b ≠ c, β ≠ 90°',n:2,t:bunka([1.2,0,0],[0,.9,0],[-.5,0,1.45]),osy:[['b',[0,1,0]]],bod:7},
+ {nazev:'Triklinická',pod:'a ≠ b ≠ c, α ≠ β ≠ γ',n:0,t:bunka([1.2,0,0],[.35,.95,0],[-.4,.35,1.4]),osy:[['c (jen na zkoušku)',norm([-.4,.35,1.4])]],bod:7}];
+
+/* ---------- kreslení ---------- */
+const HR=['#dc2626','#0d9488','#9333ea'];
+/** Kamera: jednotkové vektory doprava, nahoru a k pozorovateli. @param osa směr osy @param u 0 = ze strany, 1 = podél osy @param az,el otočení tažením (stupně) */
+function kamera(osa,u,az,el){
+  const f0=smer(1,90-el,az),z=[0,0,1],up1=Math.abs(osa[2])>.9?[0,1,0]:z;
+  const o=dot(osa,f0)<0?osa.map(x=>-x):osa;
+  const f=norm(add(f0.map(x=>x*(1-u)),o,u)),h=add(z.map(x=>x*(1-u)),up1,u),r=norm(cross(h,f));
+  return [r,cross(f,r),f];
+}
+/** SVG jedné soustavy. @param d popis tělesa @param io index osy @param fi otočení (stupně) @param cam výsledek kamera() @param typ 'P'|'I'|'F' atomy krychle nebo '' @returns {string} obsah <svg viewBox="0 0 220 220"> */
+function kresli(d,io,fi,cam,typ){
+  const osa=d.osy[io][1],M=66;
+  const pr=p=>[110+dot(p,cam[0])*M,110-dot(p,cam[1])*M,dot(p,cam[2])];
+  const L=(p,q,barva,w,car)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${barva}" stroke-width="${w}" stroke-linecap="round"${car?` stroke-dasharray="${car}"`:''}/>`;
+  /* hrany tělesa otočeného o úhel f: [i, j, je vidět] */
+  const hrany=f=>{
+    const v=d.t.v.map(p=>otoc(p,osa,f)),h=new Map();
+    for(const s of d.t.s){
+      let st=[0,0,0];for(const i of s)st=add(st,v[i],1/s.length);
+      let nn=cross(add(v[s[1]],v[s[0]],-1),add(v[s[2]],v[s[1]],-1));if(dot(nn,st)<0)nn=nn.map(x=>-x);
+      const vid=dot(norm(nn),cam[2])>.001;
+      s.forEach((i,k)=>{const j=s[(k+1)%s.length],kl=Math.min(i,j)+'-'+Math.max(i,j);h.set(kl,h.get(kl)||vid);});
+    }
+    return [v.map(pr),[...h].map(([k,w])=>[...k.split('-').map(Number),w])];
+  };
+  let o='';
+  const [v0,h0]=hrany(0);for(const [i,j,w] of h0)if(w)o+=L(v0[i],v0[j],'var(--obrys)',7);
+  const [v,h]=hrany(fi);let b=0;
+  for(const [i,j,w] of h.sort((x,y)=>x[2]-y[2])){
+    const u=d.roh!==undefined&&(i===d.roh||j===d.roh);
+    o+=L(v[i],v[j],u?HR[b++]:'var(--fg)',u?3.6:1.6,w?'':'2 5');
+  }
+  /* osy: aktivní modře, ostatní šedě */
+  d.osy.forEach(([,k],i)=>{const m=Math.max(...d.t.v.map(p=>Math.abs(dot(p,k))))+.32,A=pr(k.map(x=>x*m)),B=pr(k.map(x=>-x*m));
+    o+=L(A,B,i===io?'var(--osa)':'var(--tlum)',i===io?2.2:1.2,'7 4');if(i===io&&Math.hypot(A[0]-110,A[1]-110)<12)o+=`<circle cx="110" cy="110" r="5" fill="var(--osa)"/>`;});
+  /* atomy krychle */
+  if(typ){
+    const a=.65,at=d.t.v.map(p=>[p,'var(--fg)']);
+    if(typ==='I')at.push([[0,0,0],'#ea580c']);
+    if(typ==='F')for(const k of[0,1,2])for(const z of[-a,a]){const p=[0,0,0];p[k]=z;at.push([p,'#ea580c']);}
+    for(const [p,c] of at){const q=pr(otoc(p,osa,fi));o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(4.2+q[2]*.7).toFixed(1)}" fill="${c}"/>`;}
+  }
+  const q=v[d.bod];o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="6" fill="#f59e0b" stroke="var(--plocha)" stroke-width="1.5"/>`;
+  return o;
+}
+/** Kryje se těleso s výchozí polohou při otočení fi (stupně) kolem n-četné osy? @returns {boolean} */
+const kryje=(n,fi)=>{const k=360/(n||1),r=fi%k;return Math.min(r,k-r)<.01;};
+
+/* ---------- ovládání ---------- */
+if(typeof document!=='undefined'&&document.getElementById('panely')){
+  const E=id=>document.getElementById(id),kub=new URLSearchParams(location.search).get('s')!=='ostatni',D=kub?KUB:OST;
+  let fi=0,u=0,az=28,el=20,typ=kub?'P':'',raf=0,podel=false;
+  const io=D.map(()=>0);
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  E('sim').className=kub?'k':'o';
+  /** Přidá do lišty tlačítko s textem t a obsluhou f. @returns {HTMLButtonElement} */
+  const tl=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);E('tlacitka').append(b);return b;};
+  const panely=D.map((d,i)=>{
+    const p=document.createElement('div');p.className='p';
+    p.innerHTML=`<b>${d.nazev}</b><small>${d.pod}</small><svg viewBox="0 0 220 220" role="img" aria-label="${d.nazev}, ${d.n?d.n+'-četná osa':'bez osy symetrie'}"></svg><small class="osa"></small><div class="stav"></div>`;
+    if(d.osy.length>1){const b=document.createElement('button');b.textContent='Další osa';b.onclick=()=>{io[i]=(io[i]+1)%d.osy.length;vse();};p.append(b);}
+    E('panely').append(p);return p;});
+  /** Překreslí všechny panely podle aktuálního stavu. */
+  function vse(){
+    D.forEach((d,i)=>{const p=panely[i],k=d.osy[io[i]];
+      p.querySelector('svg').innerHTML=kresli(d,io[i],fi,kamera(k[1],u,az,el),typ);
+      if(!kub)p.querySelector('.osa').textContent=d.n?`${d.n}-četná osa: ${k[0]}`:'žádná osa symetrie';
+      const a=kryje(d.n,fi),s=p.querySelector('.stav');s.textContent=fi<.5?'výchozí poloha':a?'✓ kryje se':'✗ nekryje se';s.style.color=fi<.5?'var(--tlum)':a?'var(--ano)':'var(--ne)';});
+    E('uhel').value=Math.round(fi);E('uhelTxt').textContent=Math.round(fi)+'°';
+  }
+  /** Plynule přejde na otočení f2 a pohled u2 za ms milisekund; při omezeném pohybu hned. */
+  function jed(f2,u2,ms){
+    cancelAnimationFrame(raf);const f1=fi,u1=u;let t0;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){fi=f2;u=u2;vse();return;}
+    const krok=t=>{t0??=t;const x=Math.min(1,(t-t0)/ms),e=x*x*(3-2*x);fi=x<1?f1+(f2-f1)*e:f2;u=u1+(u2-u1)*e;vse();if(x<1)raf=requestAnimationFrame(krok);};
+    raf=requestAnimationFrame(krok);
+  }
+  if(kub)tl('Otočit o 120°',()=>{fi=Math.round(fi/120)*120%360;jed(fi+120,+podel,1500);});
+  else for(const k of[60,90,120,180])tl(k+'°',()=>{fi=0;jed(k,+podel,1300);});
+  tl('Pohled podél osy',b=>{podel=!podel;b.setAttribute('aria-pressed',podel);jed(fi,+podel,1000);}).setAttribute('aria-pressed',false);
+  if(kub){const B=[['P','P'],['BCC','I'],['FCC','F']].map(([t,k])=>{const b=tl(t,()=>{typ=k;B.forEach(x=>x.setAttribute('aria-pressed',x===b));vse();});b.setAttribute('aria-pressed',k==='P');return b;});}
+  tl('Zpět',()=>{az=28;el=20;jed(0,+podel,600);});
+  E('uhel').oninput=e=>{cancelAnimationFrame(raf);u=+podel;fi=+e.target.value;vse();};
+  E('nap').textContent='Modrá čárkovaná = osa. Šedý obrys = výchozí poloha. Oranžový bod = jeden sledovaný roh. Tažením myší změníš pohled.';
+  let tah=null;
+  E('panely').onpointerdown=e=>{if(e.target.closest('svg')&&!podel)tah=[e.clientX,e.clientY,az,el];};
+  addEventListener('pointermove',e=>{if(tah){az=tah[2]-(e.clientX-tah[0])*.6;el=Math.max(-85,Math.min(85,tah[3]+(e.clientY-tah[1])*.6));vse();}});
+  addEventListener('pointerup',()=>tah=null);addEventListener('pointercancel',()=>tah=null);
+  vse();
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>
