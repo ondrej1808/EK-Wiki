@@ -1155,8 +1155,44 @@ Woodova notace jde použít, jen když jsou oba vektory natočené o stejný úh
 >
 > $$\vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3,\qquad \vec b_1 = 2\pi\frac{\vec a_2\times\vec a_3}{\vec a_1\cdot(\vec a_2\times\vec a_3)}\ \text{(ostatní cyklicky)}$$
 > Platí $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$ [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1). Vektor $\vec G_{hkl}$ je kolmý na rovinu (hkl) a $|\vec G_{hkl}| = 2\pi/d_{hkl}$ [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10), [[4, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26), [[4, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=27).
+>
+> ![](magistr/B2M34EPL/img/reciproka-vektor.svg)
+>
+> *Vlastní obrázek podle* [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1), [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10)
 
 **📝 Vysvětlení**
+
+**✔ K čemu je reciproká mřížka**
+
+Popisuje, **v jakém směru a po jaké vzdálenosti se krystal opakuje**. Hodí se pro všechno, co se v krystalu chová jako vlna (rentgen, elektrony, kmity mřížky), protože vlnový vektor $k$ má stejnou jednotku 1/nm a dá se s ní přímo porovnat. *[vlastní úvaha]*
+
+- **Zjištění struktury krystalu (difrakce):** paprsek vznikne, jen když se vlnový vektor změní přesně o některé $\vec G$, tedy $\Delta\vec k = \vec G$ [[4, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26), [[4, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=27). Z polohy bodu na detektoru se spočítá $d$. Např. křemík, roviny (111), záření Cu Kα (0,154 nm): bod je při $2\theta \approx 28{,}4°$, z toho $d = 0{,}314$ nm. *[mimo podklady předmětu]*
+- **Pásová struktura:** základní buňka reciproké mřížky je 1. Brillouinova zóna [[4, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=2). Graf $E(k)$ se kreslí v ní, dál se opakuje. Na hranici zóny vzniká zakázaný pás. Podle polohy minima a maxima v zóně má GaAs přímý přechod a křemík nepřímý. *[mimo podklady předmětu]*
+- **Kmity mřížky (fonony):** závislost $\omega(q)$ (ot. 13) se kreslí ve stejné zóně. Osa končí na $\pm\pi/a$, což je polovina reciprokého vektoru $2\pi/a$. *[vlastní úvaha]*
+
+**✔ Co se na obrázku děje**
+
+- **Vlevo** je skutečný krystal. Oranžové čáry jsou soustava rovnoběžných rovin (210) s rozestupem $d_{210}$ [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10).
+- **Vpravo** je reciproká mřížka spočítaná z vektorů $\vec a$ [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1). Každý její bod zastupuje jednu soustavu rovin: směr od počátku je kolmice na roviny, vzdálenost od počátku je $2\pi/d$ [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10), [[4, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26).
+- Bod pro roviny (210) najdeš tak, že jdeš z počátku $2\times\vec b_1$ a $1\times\vec b_2$ [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1).
+- **Hustší roviny (menší $d$) = delší $\vec G$** [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10). Proto se mřížka jmenuje reciproká (převrácená). *[vlastní úvaha]*
+
+**✔ Co znamenají značky**
+
+- $\vec a_1, \vec a_2, \vec a_3$: základní vektory **reálné** mřížky, tedy krok od atomu k atomu (nm) [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1).
+- $\vec b_1, \vec b_2, \vec b_3$: základní vektory **reciproké** mřížky (1/nm) [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1).
+- $h, k, l$: Millerovy indexy roviny, celá čísla [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10).
+- $\vec G_{hkl}$: vektor reciproké mřížky, z počátku do bodu $hkl$ [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1), [[4, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26).
+- $d_{hkl}$: vzdálenost sousedních rovnoběžných rovin (hkl) [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10).
+- $\vec a_2\times\vec a_3$: vektorový součin, vektor kolmý na $\vec a_2$ i $\vec a_3$, jeho délka je plocha rovnoběžníku, který svírají. *[mimo podklady předmětu]*
+- $V = \vec a_1\cdot(\vec a_2\times\vec a_3)$: objem elementární buňky. *[mimo podklady předmětu]*
+- $\delta_{ij}$: Kroneckerovo delta, 1 pro $i = j$, jinak 0. *[mimo podklady předmětu]* Vztah $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$ proto říká, že $\vec b_1$ je kolmý na $\vec a_2$ i $\vec a_3$ [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1).
+
+**✔ Příklad: křemík, roviny (111)**
+
+$a = 0{,}543$ nm, tedy $|\vec b| = 2\pi/a \approx 11{,}6$ nm⁻¹ (kubická buňka). *[mimo podklady předmětu]* Délka $|\vec G_{111}| = \sqrt3\cdot 11{,}6 \approx 20{,}0$ nm⁻¹ a rozestup rovin $d_{111} = 2\pi/20{,}0 \approx 0{,}314$ nm [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10).
+
+**✔ Vzorce**
 
 Vektory reciproké mřížky [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1):
 $$\vec b_1 = 2\pi\frac{\vec a_2\times\vec a_3}{V},\quad \vec b_2 = 2\pi\frac{\vec a_3\times\vec a_1}{V},\quad \vec b_3 = 2\pi\frac{\vec a_1\times\vec a_2}{V}$$
@@ -1170,7 +1206,7 @@ V krystalografii se píše i bez $2\pi$: $a^* = (b\times c)/V$ *[mimo podklady p
 
 **Zdroje k otázce**
 
-- [4] *Reciproká mřížka*: [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1), [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10), [[4, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26), [[4, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=27)
+- [4] *Reciproká mřížka*: [[4, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=1), [[4, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=2), [[4, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=10), [[4, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=26), [[4, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=27)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
