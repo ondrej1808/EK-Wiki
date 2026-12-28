@@ -151,7 +151,7 @@ Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **r
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## otázka 6: Vyberte jednu z krystalových soustav a popište její vlastnosti
+## Otázka 6: Vyberte jednu z krystalových soustav a popište její vlastnosti
 
 > **⚡ Rychlá odpověď**
 >
@@ -262,7 +262,7 @@ BCC: atomy ve vrcholech + 1 uprostřed krychle [[1, s. 53]](pdfviewer.html?file=
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## otázka 9: Nakreslete základní buňku kubické, plošně centrované mřížky
+## Otázka 9: Nakreslete základní buňku kubické, plošně centrované mřížky
 
 > **⚡ Rychlá odpověď**
 >
@@ -312,7 +312,7 @@ FCC: atomy ve vrcholech + uprostřed stěn [[1, s. 54]](pdfviewer.html?file=magi
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 11. : Jak vznikne sfaleritová mřížka, nakreslete jeden atom v této mřížce s jeho nejbližšími sousedy
+## Otázka 11: Jak vznikne sfaleritová mřížka, nakreslete jeden atom v této mřížce s jeho nejbližšími sousedy
 
 > **⚡ Rychlá odpověď**
 >
@@ -350,8 +350,7 @@ Geometrie je stejná, liší se jen obsazení:
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 12: Jak vznikne diamantová mřížka, nakreslete jeden atom v této mřížce s jeho nejbližšími
-sousedy
+## Otázka 12: Jak vznikne diamantová mřížka, nakreslete jeden atom v této mřížce s jeho nejbližšími sousedy
 
 > **⚡ Rychlá odpověď**
 >
@@ -599,7 +598,7 @@ V harmonickém přiblížení by se střední vzdálenost atomů s teplotou nem�
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 17. : Napište Gibsův fázový zákon, co vyjadřuje
+## Otázka 17: Napište Gibsův fázový zákon, co vyjadřuje
 
 > **⚡ Rychlá odpověď**
 >
@@ -657,7 +656,7 @@ Pára + voda mají $v = 1 - 2 + 2 = 1$ [[6, s. 17]](pdfviewer.html?file=magistr/
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 18. : Nakreslete p,T diagram jednosložkové soustavy, označte plochy a významné body
+## Otázka 18: Nakreslete p,T diagram jednosložkové soustavy, označte plochy a významné body
 
 > **⚡ Rychlá odpověď**
 >
@@ -690,8 +689,7 @@ V **trojném bodě** jsou v rovnováze pevná látka, kapalina a sytá pára (vo
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 19. : Nakreslete x,T diagram dvousložkové soustavy úplně mísitelné v kapalném i tuhém
-stavu, označte plochy
+## Otázka 19: Nakreslete x,T diagram dvousložkové soustavy úplně mísitelné v kapalném i tuhém stavu, označte plochy
 
 > **⚡ Rychlá odpověď**
 >
@@ -760,7 +758,7 @@ Mění se i krystal, z 87 % na 70 % Si. Při pomalém chlazení se atomy v kryst
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 20. : Co je to kongruentní krystalizace
+## Otázka 20: Co je to kongruentní krystalizace
 
 > **⚡ Rychlá odpověď**
 >
@@ -787,8 +785,7 @@ Tavenina se mění na krystal o stejném složení, bez mezikroků a bez vzniku 
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 21.: Nakreslete x,T diagram dvousložkové eutektické slitiny omezeně mísitelné v tuhém
-stavu, označte plochy
+## Otázka 21: Nakreslete x,T diagram dvousložkové eutektické slitiny omezeně mísitelné v tuhém stavu, označte plochy
 
 > **⚡ Rychlá odpověď**
 >
@@ -827,7 +824,7 @@ $\alpha$ = tuhý roztok B v A, $\beta$ = tuhý roztok A v B (omezená rozpustnos
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 22. : Jaké jsou podmínky vzniku substitučního tuhého roztoku
+## Otázka 22: Jaké jsou podmínky vzniku substitučního tuhého roztoku
 
 > **⚡ Rychlá odpověď**
 >
@@ -862,7 +859,7 @@ Atomy příměsi nahrazují původní atomy v uzlech mřížky (uspořádaně ne
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 23. : Vysvětlete metodu zonálního čištění krystalu
+## Otázka 23: Vysvětlete metodu zonálního čištění krystalu
 
 > **⚡ Rychlá odpověď**
 >
@@ -890,7 +887,7 @@ Segregační koeficienty příměsí v **křemíku**:
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 24. : Nakreslete jednotlivé typy bodový poruch v krystalu
+## Otázka 24: Nakreslete jednotlivé typy bodový poruch v krystalu
 
 > **⚡ Rychlá odpověď**
 >
@@ -975,7 +972,7 @@ Pozor na slide [[8, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruch
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 28. : Popište mechanismus skluzu a mechanismus šplhání dislokací
+## Otázka 28: Popište mechanismus skluzu a mechanismus šplhání dislokací
 
 > **⚡ Rychlá odpověď**
 >
@@ -1015,7 +1012,7 @@ Na slidu ([[8, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 29. : Popište maticovou notaci rekonstruovaného povrchu krystalu
+## Otázka 29: Popište maticovou notaci rekonstruovaného povrchu krystalu
 
 > **⚡ Rychlá odpověď**
 >
@@ -1040,7 +1037,7 @@ Další příklad: $(\sqrt2\times\sqrt2)R45°$ má $M = \begin{pmatrix}1&1\\-1&1
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 30. : Uveďte definici vektoru reciproké mřížky
+## Otázka 30: Uveďte definici vektoru reciproké mřížky
 
 > **⚡ Rychlá odpověď**
 >
@@ -1065,7 +1062,7 @@ V krystalografii se píše i bez $2\pi$: $a^* = (b\times c)/V$ *[mimo podklady p
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 31. : Nakreslete a popište odvození Braggovy difrakční rovnice
+## Otázka 31: Nakreslete a popište odvození Braggovy difrakční rovnice
 
 > **⚡ Rychlá odpověď**
 >
@@ -1088,7 +1085,7 @@ Odvození: vlny odražené od dvou sousedních rovin vzdálených $d$ mají drá
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 32. : Popište metodu Evaldovy konstrukce
+## Otázka 32: Popište metodu Evaldovy konstrukce
 
 > **⚡ Rychlá odpověď**
 >
@@ -1114,7 +1111,7 @@ Postup: do reciproké mřížky zakreslíme vlnový vektor dopadající vlny $\v
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 33. :  Vyjmenujte a charakterizujte jednotlivé roentgenové difrakční metody
+## Otázka 33: Vyjmenujte a charakterizujte jednotlivé roentgenové difrakční metody
 
 > **⚡ Rychlá odpověď**
 >
@@ -1171,7 +1168,7 @@ Shrnutí: Laue – polychromatické záření, nehybný monokrystal [[4, s. 46]]
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 34. : Jak se v difrakčním obraze projeví tzv. strukturní factor
+## Otázka 34: Jak se v difrakčním obraze projeví tzv. strukturní factor
 
 > **⚡ Rychlá odpověď**
 >
@@ -1193,7 +1190,7 @@ V přednášce se strukturní faktor značí $S_{hkl}$ a znaménko v exponentu s
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 35. : Jakou energii by měli mít elektrony pro difrakční analýzu krystalu, proč
+## Otázka 35: Jakou energii by měli mít elektrony pro difrakční analýzu krystalu, proč
 
 > **⚡ Rychlá odpověď**
 >
@@ -1215,7 +1212,7 @@ Elektrony mají náboj, silně interagují s elektrony krystalu a proniknou jen 
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 36. : Co to je Brillouinova zóna, jak vznikne, proč se zavádí?
+## Otázka 36: Co to je Brillouinova zóna, jak vznikne, proč se zavádí?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1268,7 +1265,7 @@ Křemík má mřížku FCC ($a = 0{,}543$ nm *[mimo podklady předmětu]*), jej�
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 37. : Co je to Madelungova konstanta?
+## Otázka 37: Co je to Madelungova konstanta?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1291,7 +1288,7 @@ Ve vzorci je Madelungova konstanta označená $\alpha$, $R$ je vzdálenost nejbl
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 38. : Charakterizujte σ vazbu a π vazbu
+## Otázka 38: Charakterizujte σ vazbu a π vazbu
 
 > **⚡ Rychlá odpověď**
 >
@@ -1329,7 +1326,7 @@ Boční překryv orbitalů je menší než čelní *[mimo podklady předmětu]*.
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 39. : Jaký je vztah mezi elektronegativitou a iontovou vazbou?
+## Otázka 39: Jaký je vztah mezi elektronegativitou a iontovou vazbou?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1368,8 +1365,7 @@ Přechod je plynulý, hranice jsou jen dohodnuté [[3, s. 28]](pdfviewer.html?fi
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 40. : Charakterizujte vlastnosti krystalů podle toho, jaké vazby se v nich
-vyskytují.
+## Otázka 40: Charakterizujte vlastnosti krystalů podle toho, jaké vazby se v nich vyskytují.
 
 > **⚡ Rychlá odpověď**
 >
@@ -1396,7 +1392,7 @@ Pořadí podle energie vazby: kovalentní 4–6·10⁵ J/mol, kovová a iontová
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 41. : Co je hybridizace orbitalů, uveďte příklady
+## Otázka 41: Co je hybridizace orbitalů, uveďte příklady
 
 > **⚡ Rychlá odpověď**
 >
@@ -1441,7 +1437,7 @@ Typy hybridizace:
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 42. : Jaké typy vazeb se vyskytují v krystalu GaAs
+## Otázka 42: Jaké typy vazeb se vyskytují v krystalu GaAs
 
 > **⚡ Rychlá odpověď**
 >
@@ -1458,7 +1454,7 @@ Rozdíl elektronegativit je $2{,}0 - 1{,}6 = 0{,}4$ [[3, s. 32]](pdfviewer.html?
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 43. : Jaké typy vazeb se vyskytují v krystalu Si?
+## Otázka 43: Jaké typy vazeb se vyskytují v krystalu Si?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1475,7 +1471,7 @@ Každý atom sdílí valenční elektrony se 4 sousedy [[3, s. 17]](pdfviewer.ht
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 44. : Jak vzniká Van der Waalsova vazba?
+## Otázka 44: Jak vzniká Van der Waalsova vazba?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1494,8 +1490,7 @@ Každý atom sdílí valenční elektrony se 4 sousedy [[3, s. 17]](pdfviewer.ht
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 45. : Nakreslete průběh hustoty stavů v objemovém polovodiči, co vyja-
-dřuje hustota stavů?
+## Otázka 45: Nakreslete průběh hustoty stavů v objemovém polovodiči, co vyjadřuje hustota stavů?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1523,7 +1518,7 @@ Objemový (3D) polovodič, parabolický pás: $g_c(E) = \frac{1}{2\pi^2}\left(\f
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 46. : Vysvětlete princip vzniku Blochových oscilací.
+## Otázka 46: Vysvětlete princip vzniku Blochových oscilací.
 
 > **⚡ Rychlá odpověď**
 >
@@ -1542,7 +1537,7 @@ Konstantní pole $\mathcal E$: $\hbar\, dk/dt = -e\mathcal E$ [[10, s. 28]](pdfv
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## Otázka 47. : Co je to Blochova funkce, z čeho vyplývá?
+## Otázka 47: Co je to Blochova funkce, z čeho vyplývá?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1562,7 +1557,7 @@ kde $u_{\vec k}$ má periodicitu mřížky [[10, s. 16]](pdfviewer.html?file=mag
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## 48. : Co je to Kronig-Penneyho model polovodiče?
+## Otázka 48: Co je to Kronig-Penneyho model polovodiče?
 
 > **⚡ Rychlá odpověď**
 >
@@ -1583,7 +1578,7 @@ Vyjde podmínka $\cos[k(a+b)] = r(E)$. Dovolené jsou jen energie, pro které je
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## 49. : Popište vliv tlaku na pásovou strukturu polovodičů.
+## Otázka 49: Popište vliv tlaku na pásovou strukturu polovodičů.
 
 > **⚡ Rychlá odpověď**
 >
@@ -1601,7 +1596,7 @@ Praktické využití: **pnutý křemík** na SiGe v CMOS. Díry v PMOS jsou 2× 
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
-## 50. : Popište vliv teploty na pásovou strukturu polovodičů.
+## Otázka 50: Popište vliv teploty na pásovou strukturu polovodičů.
 
 > **⚡ Rychlá odpověď**
 >
