@@ -889,6 +889,8 @@ V nové elektronice se olovo většinou nesmí používat (RoHS), pájí se nap�
 
 > **⚡ Rychlá odpověď**
 >
+> **Substituční tuhý roztok** = krystal, ve kterém atomy příměsi **nahradily** část původních atomů v uzlech mřížky [[6, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=44). Vzniká, když platí:
+>
 > **Humeova-Rotheryho pravidla:**
 > - rozdíl atomových poloměrů < 15 % [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)
 > - podobná elektronegativita [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)
@@ -897,13 +899,26 @@ V nové elektronice se olovo většinou nesmí používat (RoHS), pájí se nap�
 
 **📝 Vysvětlení**
 
-Atomy příměsi nahrazují původní atomy v uzlech mřížky (uspořádaně nebo neuspořádaně) [[6, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=44).  
-  
-**Humeova-Rotheryho pravidla:**  
-1. rozdíl atomových poloměrů $< 15\,\%$ [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)  
-2. blízká pozice v periodické tabulce (podobná elektronegativita) [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)  
-3. shodná krystalová struktura čistých složek [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)  
-4. shodná valence [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32)
+**✔ Co je substituční tuhý roztok**
+
+Substituce = nahrazení. Mřížka zůstane stejná, jen v některých uzlech sedí jiný atom, uspořádaně nebo neuspořádaně [[6, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=44). Příklad: v krystalu křemíku je na některých místech germanium (SiGe) [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+
+- **Substituční:** cizí atom sedí **na místě** původního, má podobnou velikost [[6, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=44), [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32).
+- **Intersticiální:** cizí atom sedí **v mezeře** mezi atomy, je mnohem menší, např. uhlík v železe [[6, s. 45]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=45), [[8, s. 31]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=31).
+
+**✔ Humeova-Rotheryho pravidla a proč platí**
+
+Cizí atom se musí původnímu dost podobat, aby mřížku nenarušil. *[vlastní úvaha]*
+
+1. **Rozdíl atomových poloměrů $< 15\,\%$** [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32). Moc velký nebo malý atom by mřížku deformoval. *[mimo podklady předmětu]*
+2. **Podobná elektronegativita**, blízká pozice v periodické tabulce [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32). Při velkém rozdílu si atomy předají elektrony a vznikne sloučenina. *[mimo podklady předmětu]*
+3. **Stejná krystalová struktura** čistých složek [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32), aby šlo plynule přejít od čistého A k čistému B. *[mimo podklady předmětu]*
+4. **Stejná valence** [[8, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=32), tedy stejný počet valenčních elektronů pro vazby. *[mimo podklady předmětu]*
+
+**✔ Souvislost s otázkami 19 a 21**
+
+- **Splněno všechno:** látky se mísí v libovolném poměru, diagram s likvidem a solidem jako u Si–Ge (ot. 19) [[6, s. 52]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=52).
+- **Splněno jen částečně:** látky se mísí omezeně, diagram s eutektikem jako u Ag–Cu (ot. 21) [[6, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P05a-fazove-prechody.pdf&page=59).
 
 **✔ Konkrétní příklady**
 
