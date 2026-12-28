@@ -1584,6 +1584,10 @@ Pořadí podle energie vazby: kovalentní 4–6·10⁵ J/mol, kovová a iontová
 > - **sp³:** tetraedr, 109,5° (diamant, Si, CH₄) [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)
 > - **sp²:** rovina, 120° (grafit, grafen) [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)
 > - **sp:** přímka, 180° (acetylen, CO₂) *[mimo podklady předmětu]*
+>
+> ![](magistr/B2M34EPL/img/hybridizace.svg)
+>
+> *Vlastní obrázek podle* [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*, sp* *[mimo podklady předmětu]*
 
 **📝 Vysvětlení**
 
