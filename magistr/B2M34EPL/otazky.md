@@ -399,6 +399,8 @@ Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ t�
 > ![](magistr/B2M34EPL/img/fonon-akusticka.svg)
 >
 > *Překresleno podle* [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8)
+>
+> Stačí kreslit pravou půlku: $E(q) = E(-q)$, levá je její zrcadlový obraz [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2).
 
 **📝 Vysvětlení**
 
@@ -421,6 +423,15 @@ Dvě FCC mřížky ze **stejných atomů** (Si, Ge, C) posunuté o $\tfrac14$ t�
 
 *Vlastní obrázek podle* [[5, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=6)
 
+**✔ Proč stačí kreslit pravou půlku**
+
+**$E(q) = E(-q)$ platí pro fonony vždy**, levá půlka je zrcadlový obraz pravé [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8).
+- **Znaménko $q$ je jen směr šíření:** $+q$ je vlna doprava, $-q$ stejně dlouhá vlna doleva. Atomy i vazby mezi nimi jsou stejné, takže obě kmitají se stejnou frekvencí *[vlastní úvaha]*.
+- **Ze vzorce** pro řetízek stejných atomů: $\omega = 2\sqrt{C/M}\,\left|\sin\dfrac{qa}{2}\right|$ ($C$ = tuhost vazby, $M$ = hmotnost atomu). Absolutní hodnota dá pro $+q$ i $-q$ totéž [[5, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=1).
+- **Platí i bez středu symetrie** (GaAs): pohyb atomů puštěný pozpátku udělá z vlny doprava vlnu doleva se stejnou energií *[mimo podklady předmětu]*.
+- **Celá zóna** od $-\pi/a$ do $\pi/a$: písmeno V se zaoblenými konci, v nule ostrý hrot, na obou krajích vodorovné maximum [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2).
+- **Pozor u grafů Si a GaAs:** nalevo a napravo od Γ jsou dva **různé směry** v krystalu, např. [111] a [100], ne $-q$ a $+q$. Proto takový graf symetrický není [[5, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=10).
+
 **✔ Jak si větve zapamatovat**
 
 - **Akustická = zvuk = spolu.** Při $q = 0$ je vlna nekonečně dlouhá, celý krystal se jen posune. Pružiny mezi atomy se nenapnou, energie je nulová, proto větev **začíná v nule (dole)** [[5, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=6), [[5, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9) *[vlastní úvaha]*.
@@ -439,7 +450,7 @@ Akustická větev: sousední atomy kmitají **ve fázi**. $\omega(0) = 0$, pro m
 **Zdroje k otázce**
 
 - [4] *Reciproká mřížka*: [[4, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=2)
-- [5] *Kmity krystalové mříže*: [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2), [[5, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=6), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8), [[5, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9), [[5, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=14)
+- [5] *Kmity krystalové mříže*: [[5, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=1), [[5, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=2), [[5, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=6), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=8), [[5, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=9), [[5, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=10), [[5, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=14)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
