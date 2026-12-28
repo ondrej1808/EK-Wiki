@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekonstrukce povrchu ve 3D (EPL, otázka 29)</title>
+<!-- Povrch Si(100) 1x1 -> 2x1 a přidané atomy (2x2), (√2x√2)R45 s vektory a, b a maticí M. Vkládá se do otazky.md přes iframe. -->
+<style>
+:root{--fg:#0f172a;--tlum:#64748b;--plocha:#fff;--ram:#dbe3ee;--osa:#2563eb;--b:#dc2626;--vaz:#94a3b8}
+.tma{--fg:#e8eefb;--tlum:#9fb0cb;--plocha:#131c2e;--ram:#2b3a57;--osa:#60a5fa;--b:#f87171;--vaz:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:transparent}
+#sim{background:var(--plocha);border:1px solid var(--ram);border-radius:8px;padding:10px}
+.rada{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--ram);border-radius:6px;padding:4px 9px;cursor:pointer}
+button:hover{border-color:var(--osa)} button[aria-pressed=true]{border-color:var(--osa);color:var(--osa);font-weight:600}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--osa)}
+#v{width:100%;max-width:640px;display:block;margin:auto;touch-action:pan-y;cursor:grab}
+#popis{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:center;min-height:4.4em}
+#text{flex:1 1 260px;max-width:420px}
+.mat{display:inline-grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:2px 8px;border:solid var(--fg);border-width:0 1.5px;border-radius:10px;text-align:center;vertical-align:middle}
+#nap{color:var(--tlum);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="sim">
+  <div class="rada" id="rezimy"></div>
+  <div class="rada" id="posun"><label for="s">Před</label><input id="s" type="range" min="0" max="100" value="0" aria-label="Průběh rekonstrukce"><span>Po</span><button id="hraj">Spojit atomy</button></div>
+  <div class="rada" id="pohledy"></div>
+  <svg id="v" viewBox="0 0 520 330" role="img" aria-label="3D model povrchu krystalu"></svg>
+  <div id="popis"><div>M = <span class="mat" id="m"></span></div><div id="text"></div></div>
+  <div id="nap"></div>
+</div>
+<script>
+'use strict';
+const H=Math.SQRT2/4; /* rozteč vrstev Si(100), jednotka = a1 = 3,84 Å */
+/** Lineární přechod a -> b pro s = 0..1. @returns {number} */
+const mix=(a,b,s)=>a+(b-a)*s;
+/** Povrch Si(100), 6 x 4 povrchových atomů a tři vrstvy pod nimi. @param s 0 = ideální (1x1), 1 = dvojice (2x1) @returns {{at:object[],va:object[]}} atomy a vazby */
+function kremik(s){
+  const at=[],va=[],P=(i,j)=>[i+(i%2?-1:1)*.195*s,j,-.0586*s];
+  for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+    const p=P(i,j),k=i%2?-1:1;
+    at.push({p,t:0,r:.17});
+    for(const d of[-.5,.5])va.push({a:p,b:[i,j+d,-H],t:'vaz'});
+    /* vnitřní volná vazba se stočí k sousedovi, vnější zůstane volná */
+    va.push({a:p,b:[mix(i+k*.36,i+k*.5,s),j,mix(.26,p[2],s)],t:s>.98?'dim':'vol'},{a:p,b:[mix(i-k*.36,p[0]-k*.17,s),j,mix(.26,p[2]+.4,s)],t:'vol'});
+  }
+  for(let i=0;i<6;i++)for(let j=0;j<5;j++){const p=[i,j-.5,-H];at.push({p,t:1,r:.14});for(const d of[-.5,.5])va.push({a:p,b:[i+d,j-.5,-2*H],t:'vaz'});}
+  for(let i=0;i<7;i++)for(let j=0;j<5;j++){const p=[i-.5,j-.5,-2*H];at.push({p,t:1,r:.14});for(const d of[-.5,.5])if(j+d>0&&j+d<5)va.push({a:p,b:[i-.5,j-.5+d,-3*H],t:'vaz'});}
+  return {at,va};
+}
+/** Čtvercový povrch s přidanými atomy. @param je funkce (i, j) -> má atom i, j na sobě přidaný atom @returns {{at:object[],va:object[]}} */
+function adsorbat(je){
+  const at=[];
+  for(let i=0;i<6;i++)for(let j=0;j<4;j++){at.push({p:[i,j,0],t:1,r:.46});if(je(i,j))at.push({p:[i,j,.66],t:2,r:.24});}
+  return {at,va:[]};
+}
+const REZ={
+  si:{n:'Si(100): (1×1) → (2×1)',z:.0,o:[2,1]},
+  p22:{n:'(2×2)',z:.66,o:[2,0],m:[2,0,0,2],je:(i,j)=>i%2===0&&j%2===0,t:'Přidaný atom sedí na každém druhém atomu v obou směrech. b₁ = 2a₁, b₂ = 2a₂. Buňka je 4× větší.'},
+  r45:{n:'(√2×√2)R45°',z:.66,o:[3,1],m:[1,1,-1,1],je:(i,j)=>(i+j)%2===0,t:'Přidané atomy sedí šachovnicově. b₁ = a₁ + a₂ (úhlopříčka), b₂ = −a₁ + a₂. Buňka je 2× větší a pootočená o 45°.'}
+};
+const POHL={Šikmo:[-68,28],'Z boku':[-90,4],Shora:[-90,90]};
+/** Vykreslí scénu. @param rez klíč REZ @param s průběh rekonstrukce 0..1 @param az,el pohled ve stupních (el 90 = shora) @returns {string} obsah svg */
+function kresli(rez,s,az,el){
+  const R=REZ[rez],m=rez==='si'?kremik(s):adsorbat(R.je),A=az*Math.PI/180,E=el*Math.PI/180,M=72;
+  const pr=([x0,y0,z])=>{const x=x0-2.5,y=y0-1.5,a=x*Math.cos(A)+y*Math.sin(A),b=-x*Math.sin(A)+y*Math.cos(A);return [260+b*M,150-((z+(rez==='si'?.45:0))*Math.cos(E)-a*Math.sin(E))*M,a*Math.cos(E)+z*Math.sin(E)];};
+  const L=(p,q,b,w,d='')=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${b}" stroke-width="${w}" stroke-linecap="round"${d?` stroke-dasharray="${d}"`:''}/>`;
+  const c=[];
+  for(const a of m.at){const q=pr(a.p);c.push([q[2],`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(a.r*M).toFixed(1)}" fill="url(#g${a.t})" stroke="${['#1e3a8a','#475569','#7c2d12'][a.t]}" stroke-width=".8"/>`]);}
+  for(const v of m.va){const p=pr(v.a),q=pr(v.b);c.push([(p[2]+q[2])/2-.02,v.t==='vaz'?L(p,q,'var(--vaz)',3):v.t==='dim'?L(p,q,'var(--fg)',6):L(p,q,'var(--b)',3,'5 4')]);}
+  let o=c.sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('');
+  /* buňka a vektory navrch */
+  const sip=(p,d,b,n,l)=>{const P=pr(p),Q=pr([p[0]+d[0],p[1]+d[1],p[2]]),u=Q[0]-P[0],w=Q[1]-P[1],h=Math.hypot(u,w);if(h<14)return '';const e=[u/h,w/h],k=[Q[0]-e[0]*11,Q[1]-e[1]*11];
+    const T=[(P[0]+Q[0])/2+l*e[1]*17,(P[1]+Q[1])/2-l*e[0]*17];
+    return L(P,k,b,3.4)+`<polygon points="${Q[0].toFixed(1)},${Q[1].toFixed(1)} ${(k[0]-e[1]*6).toFixed(1)},${(k[1]+e[0]*6).toFixed(1)} ${(k[0]+e[1]*6).toFixed(1)},${(k[1]-e[0]*6).toFixed(1)}" fill="${b}"/><text x="${T[0].toFixed(1)}" y="${(T[1]+5).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="${b}" stroke="var(--plocha)" stroke-width="4" paint-order="stroke">${n}</text>`;};
+  const bun=(p,u,v,b)=>`<polygon points="${[[0,0],[1,0],[1,1],[0,1]].map(([i,j])=>pr([p[0]+i*u[0]+j*v[0],p[1]+i*u[1]+j*v[1],p[2]]).slice(0,2).map(x=>x.toFixed(1)).join()).join(' ')}" fill="${b}" fill-opacity=".2" stroke="${b}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  const vek=(p,u,v,b,n)=>bun(p,u,v,b)+sip(p,u,b,n+'₁',-1)+sip(p,v,b,n+'₂',1);
+  if(rez==='si'){const p=[2+.195*s,1,-.0586*s];o+=s<.98?(s<.02?vek([2,1,0],[1,0],[0,1],'var(--osa)','a'):''):vek(p,[2,0],[0,1],'var(--b)','b');}
+  else{const M2=R.m;o+=vek([rez==='p22'?0:0,rez==='p22'?2:2,.46],[1,0],[0,1],'var(--osa)','a')+vek([...R.o,.9],[M2[0],M2[1]],[M2[2],M2[3]],'var(--b)','b');}
+  return '<defs>'+[['#dbeafe','#3b82f6','#1e3a8a'],['#f8fafc','#cbd5e1','#64748b'],['#ffedd5','#f97316','#7c2d12']].map((b,i)=>`<radialGradient id="g${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${b[0]}"/><stop offset=".45" stop-color="${b[1]}"/><stop offset="1" stop-color="${b[2]}"/></radialGradient>`).join('')+'</defs>'+o;
+}
+
+if(typeof document!=='undefined'&&document.getElementById('v')){
+  const E=id=>document.getElementById(id),klid=matchMedia('(prefers-reduced-motion: reduce)').matches;let rez='si',s=0,[az,el]=POHL.Šikmo,raf=0,rs=0;
+  try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+  /** Překreslí model, matici a popis podle režimu, průběhu a pohledu. */
+  function vse(){
+    E('v').innerHTML=kresli(rez,s,az,el);
+    const si=rez==='si',m=si?(s>.98?[2,0,0,1]:[1,0,0,1]):REZ[rez].m;
+    E('m').innerHTML=m.map(x=>`<span>${String(x).replace('-','−')}</span>`).join('');
+    E('text').textContent=si?(s<.02?'Ideální povrch: každý atom má 2 volné vazby (červené). Vzor se opakuje po každém atomu.':s>.98?'Atomy se spojily do dvojic, každému zbyla 1 volná vazba. Ve směru a₁ se vzor opakuje až po dvou atomech: b₁ = 2a₁, b₂ = a₂.':'Sousední atomy se k sobě naklánějí, jejich volné vazby se spojují.'):REZ[rez].t;
+    E('nap').textContent=(si?'Modře = povrchové atomy, šedě = atomy pod povrchem, červeně čárkovaně = volné vazby.':'Šedě = atomy ideálního povrchu, oranžově = přidané atomy.')+' Tažením myší otáčíš.';
+    E('posun').style.visibility=si?'visible':'hidden';E('s').value=Math.round(s*100);E('hraj').textContent=s>.5?'Vrátit zpět':'Spojit atomy';
+  }
+  /** Plynule mění hodnotu 0..1 po dobu ms. @param f voláno s průběhem @param uloz voláno s id snímku */
+  function plynule(ms,f,uloz){let t0;if(klid){f(1);vse();return;}const k=x=>{t0??=x;const u=Math.min(1,(x-t0)/ms);f(u*u*(3-2*u));vse();if(u<1)uloz(requestAnimationFrame(k));};uloz(requestAnimationFrame(k));}
+  const skup=(kam,jm,vol,f)=>{const B=jm.map(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',k===vol);b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));f(k);};E(kam).append(b);return b;});return B;};
+  skup('rezimy',Object.keys(REZ).map(k=>[k,REZ[k].n]),'si',k=>{rez=k;cancelAnimationFrame(rs);vse();});
+  const PB=skup('pohledy',Object.keys(POHL).map(k=>[k,k]),'Šikmo',k=>{cancelAnimationFrame(raf);const a=[((az+270)%360+360)%360-270,el],c=POHL[k];plynule(800,u=>{az=mix(a[0],c[0],u);el=mix(a[1],c[1],u);},id=>raf=id);});
+  E('s').oninput=e=>{cancelAnimationFrame(rs);s=e.target.value/100;vse();};
+  E('hraj').onclick=()=>{cancelAnimationFrame(rs);const a=s,c=s>.5?0:1;plynule(1800,u=>s=mix(a,c,u),id=>rs=id);};
+  let tah=null;
+  E('v').onpointerdown=e=>{cancelAnimationFrame(raf);tah=[e.clientX,e.clientY,az,el];};
+  addEventListener('pointermove',e=>{if(tah){az=tah[2]-(e.clientX-tah[0])*.5;el=Math.max(0,Math.min(90,tah[3]+(e.clientY-tah[1])*.5));PB.forEach(x=>x.setAttribute('aria-pressed',false));vse();}});
+  addEventListener('pointerup',()=>tah=null);addEventListener('pointercancel',()=>tah=null);
+  vse();
+  /** Nastaví výšku iframe podle obsahu (stejný původ), aby ve wiki nevznikl druhý posuvník. */
+  const vyska=()=>{try{if(frameElement)frameElement.style.height=Math.ceil(E('sim').getBoundingClientRect().height)+2+'px';}catch(e){/* cizí původ */}};
+  new ResizeObserver(vyska).observe(E('sim'));
+}
+</script>
+</body>
+</html>

@@ -1097,6 +1097,9 @@ Na slidu ([[8, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf
 > Matice $M$ vyjadřuje mřížkové vektory **rekonstruovaného povrchu** $\vec b_1, \vec b_2$ pomocí vektorů **ideálního povrchu** $\vec a_1, \vec a_2$ [[8, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35):
 > $$\begin{pmatrix}\vec b_1\\ \vec b_2\end{pmatrix} = \begin{pmatrix}m_{11}&m_{12}\\ m_{21}&m_{22}\end{pmatrix}\begin{pmatrix}\vec a_1\\ \vec a_2\end{pmatrix}$$
 > Např. rekonstrukce $(2\times2)$: $M = \begin{pmatrix}2&0\\0&2\end{pmatrix}$ [[8, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36).
+>
+> <iframe src="sim/epl_rekonstrukce.html" title="3D model rekonstrukce povrchu" style="width:100%;height:560px;border:0"></iframe>
+>
 
 **📝 Vysvětlení**
 
