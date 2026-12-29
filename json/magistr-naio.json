@@ -11,7 +11,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Lineární ($V_{DS} < V_{GS}-V_T$): $I_D=\\mu C_{ox}\\frac WL((V_{GS}-V_T)V_{DS}-\\frac{V_{DS}^2}{2})$. Saturace ($V_{DS}\\ge V_{GS}-V_T$): $I_D=\\frac12\\mu C_{ox}\\frac WL(V_{GS}-V_T)^2(1+\\lambda V_{DS})$, kde $V_{GS}-V_T$ je napětí hradla nad prahem (na slidech i $V_{OV}$ nebo $V_{eff}$).\n\nZdroj: [03, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4); [03, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [Kapitola 4 (IASA), s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13)",
+     "text": "**Lineární oblast** ($V_{GS}>V_T$, $V_{DS} < V_{GS}-V_T$):$$\\begin{aligned}I_D=\\;&\\mu C_{ox}\\frac{W}{L}\\;\\cdot\\\\&\\cdot\\left((V_{GS}-V_T)V_{DS}-\\frac{V_{DS}^2}{2}\\right)\\end{aligned}$$**Saturace** ($V_{DS}\\ge V_{GS}-V_T$):$$\\begin{aligned}I_D=\\;&\\frac12\\mu C_{ox}\\frac{W}{L}\\;\\cdot\\\\&\\cdot(V_{GS}-V_T)^2(1+\\lambda V_{DS})\\end{aligned}$$$V_{GS}-V_T$ je napětí hradla nad prahem (na slidech i $V_{OV}$ nebo $V_{eff}$).\n\nZdroj: [03, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4); [03, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [Kapitola 4 (IASA), s. 13](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13)",
      "image": {
       "src": "magistr/B2M34NAIO/img/mosfet-vystupni.svg"
      }
@@ -211,7 +211,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Na zdroji kaskody je $v_s=i_xr_{o2}$, $v_{gs4}=-v_s$. $v_x=(i_x+g_{m4}i_xr_{o2})r_{o4}+i_xr_{o2}$, tedy $R_{out}=r_{o4}+r_{o2}+g_{m4}r_{o4}r_{o2}\\approx g_{m4}r_{o4}r_{o2}$.\n\nZdroj: [03, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24); [03, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22)"
+     "text": "Na zdroji kaskody je $v_s=i_xr_{o2}$, $v_{gs4}=-v_s$.$$v_x=(i_x+g_{m4}i_xr_{o2})r_{o4}+i_xr_{o2}$$$$\\begin{aligned}R_{out}&=r_{o4}+r_{o2}+g_{m4}r_{o4}r_{o2}\\\\&\\approx g_{m4}r_{o4}r_{o2}\\end{aligned}$$\nZdroj: [03, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24); [03, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22)"
     }
    ]
   },
@@ -805,7 +805,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\sigma^2(\\Delta P)=\\frac{A_P^2}{WL}+S_P^2D^2$. První člen je náhodný (poloviční σ = 4× plocha), druhý systematický podle vzdálenosti $D$. Jeden tranzistor: $\\sigma_{VT}=\\frac{A_{VT}}{\\sqrt{2WL}}$.\n\nZdroj: [02, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14); [06, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=27)"
+     "text": "$$\\sigma^2(\\Delta P)=\\frac{A_P^2}{WL}+S_P^2D^2$$První člen je náhodný (poloviční σ = 4× plocha), druhý systematický podle vzdálenosti $D$. Jeden tranzistor:$$\\sigma_{VT}=\\frac{A_{VT}}{\\sqrt{2WL}}$$\nZdroj: [02, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14); [06, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=27)"
     }
    ]
   },
@@ -926,7 +926,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\Delta I=k_0\\frac WL(a^2-b^2)$, $a-b=V_{id}$, $a+b=2(V_{cm}-V_c-V_t)$. Tedy $\\Delta V_o=2Rk_0\\frac WL(V_{cm}-V_c-V_t)V_{id}=Rg_mV_{id}$.\n\nZdroj: [04, s. 4–6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4)"
+     "text": "$$\\Delta I=k_0\\frac{W}{L}(a^2-b^2)$$$a-b=V_{id}$, $a+b=2(V_{cm}-V_c-V_t)$. Tedy:$$\\begin{aligned}\\Delta V_o&=2Rk_0\\frac{W}{L}(V_{cm}-V_c-V_t)V_{id}\\\\&=Rg_mV_{id}\\end{aligned}$$\nZdroj: [04, s. 4–6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4)"
     }
    ]
   },
@@ -954,7 +954,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$V_{in(min)}=V_{SS}+\\sqrt{I_5/\\beta_1}+V_{T1max}+V_{DS5(sat)}$; $V_{in(max)}=V_{DD}-\\sqrt{I_5/\\beta_3}-\\lvert V_{T03}\\rvert_{max}+V_{T1min}$, $\\beta=K'S$.\n\nZdroj: [05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)"
+     "text": "$$\\begin{aligned}V_{in(min)}=\\;&V_{SS}+\\sqrt{\\frac{I_5}{\\beta_1}}\\\\&+V_{T1max}+V_{DS5(sat)}\\end{aligned}$$$$\\begin{aligned}V_{in(max)}=\\;&V_{DD}-\\sqrt{\\frac{I_5}{\\beta_3}}\\\\&-\\lvert V_{T03}\\rvert_{max}+V_{T1min}\\end{aligned}$$$\\beta=K'S$\n\nZdroj: [05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)"
     }
    ]
   },
@@ -1058,7 +1058,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$p_1\\approx-\\frac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$, $p_2\\approx-\\frac{g_{m6}}{C_L}$, $z_1=+\\frac{g_{m6}}{C_C}$, $GB=\\frac{g_{m1}}{C_C}$ [rad/s].\n\nZdroj: [05, s. 19–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)",
+     "text": "$$p_1\\approx-\\frac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$$$$p_2\\approx-\\frac{g_{m6}}{C_L},\\qquad z_1=+\\frac{g_{m6}}{C_C}$$$$GB=\\frac{g_{m1}}{C_C}\\ \\text{[rad/s]}$$\nZdroj: [05, s. 19–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)",
      "image": {
       "src": "magistr/B2M34NAIO/img/oz-maly-signal.svg"
      }
