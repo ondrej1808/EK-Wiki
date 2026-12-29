@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<rect x="60" y="210" width="540" height="110" fill="#eef3fa" stroke="#111" stroke-width="2"/>
+<text x="330" y="300" font-size="16" text-anchor="middle" fill="#111">substrát P</text>
+<path d="M90,210 V235 Q90,262 117,262 H203 Q230,262 230,235 V210 Z" fill="#bcd4ee" stroke="#111" stroke-width="2"/>
+<text x="160" y="243" font-size="16" text-anchor="middle" fill="#111" font-weight="bold">n+</text>
+<polyline points="135,210 135,70" fill="none" stroke="#111" stroke-width="2"/>
+<text x="135" y="60" font-size="16" text-anchor="middle" fill="#111">source</text>
+<path d="M430,210 V235 Q430,262 457,262 H543 Q570,262 570,235 V210 Z" fill="#bcd4ee" stroke="#111" stroke-width="2"/>
+<text x="500" y="243" font-size="16" text-anchor="middle" fill="#111" font-weight="bold">n+</text>
+<polyline points="525,210 525,70" fill="none" stroke="#111" stroke-width="2"/>
+<text x="525" y="60" font-size="16" text-anchor="middle" fill="#111">drain</text>
+<rect x="200" y="92" width="260" height="118" fill="#fbf6df" stroke="#b9ac6a" stroke-width="1.5"/>
+<path d="M215,155 H445 V204 H405 V182 H215 Z" fill="#f5c469" stroke="#111" stroke-width="2"/>
+<rect x="215" y="105" width="230" height="30" fill="#e58a7f" stroke="#111" stroke-width="2"/>
+<polyline points="330,105 330,50" fill="none" stroke="#111" stroke-width="2"/>
+<text x="330" y="40" font-size="16" text-anchor="middle" fill="#111">řídicí hradlo</text>
+<text x="300" y="175" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">plovoucí hradlo</text>
+<text x="612" y="125" font-size="15" text-anchor="start" fill="#7d7128">oxid SiO<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="607,120 452,146" fill="none" stroke="#b9ac6a" stroke-width="1.5"/>
+<text x="612" y="165" font-size="15" text-anchor="start" fill="#c0392b">tenký</text>
+<text x="612" y="184" font-size="15" text-anchor="start" fill="#c0392b">tunelový oxid</text>
+<polyline points="607,172 450,206" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="418,236 418,198" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="418.0,195.0 423.0,207.0 413.0,207.0" fill="#c0392b"/>
+<polyline points="432,198 432,236" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<polygon points="432.0,239.0 427.0,227.0 437.0,227.0" fill="#1f5fa8"/>
+<text x="330" y="340" font-size="15" text-anchor="middle" fill="#c0392b">elektrony tunelují oběma směry: zápis i mazání elektricky</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="90" y="78" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">A</text>
+<polyline points="90,88 90,295" fill="none" stroke="#111" stroke-width="2"/>
+<text x="140" y="78" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Ā</text>
+<polyline points="140,88 140,295" fill="none" stroke="#111" stroke-width="2"/>
+<text x="210" y="78" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">B</text>
+<polyline points="210,88 210,295" fill="none" stroke="#111" stroke-width="2"/>
+<text x="260" y="78" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">B̄</text>
+<polyline points="260,88 260,295" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="70,120 330,120" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M330,105 H348 A15,15 0 0 1 348,135 H330 Z" fill="#e8eef7" stroke="#111" stroke-width="2"/>
+<polyline points="363,120 610,120" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="70,170 330,170" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M330,155 H348 A15,15 0 0 1 348,185 H330 Z" fill="#e8eef7" stroke="#111" stroke-width="2"/>
+<polyline points="363,170 610,170" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="70,220 330,220" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M330,205 H348 A15,15 0 0 1 348,235 H330 Z" fill="#e8eef7" stroke="#111" stroke-width="2"/>
+<polyline points="363,220 610,220" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="70,270 330,270" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M330,255 H348 A15,15 0 0 1 348,285 H330 Z" fill="#e8eef7" stroke="#111" stroke-width="2"/>
+<polyline points="363,270 610,270" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="500,95 500,300" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M482,300 Q500,308 518,300 Q516,322 500,334 Q484,322 482,300 Z" fill="#e8eef7" stroke="#111" stroke-width="2"/>
+<polyline points="500,334 500,348" fill="none" stroke="#111" stroke-width="2"/>
+<text x="500" y="368" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">F<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="580,95 580,300" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M562,300 Q580,308 598,300 Q596,322 580,334 Q564,322 562,300 Z" fill="#e8eef7" stroke="#111" stroke-width="2"/>
+<polyline points="580,334 580,348" fill="none" stroke="#111" stroke-width="2"/>
+<text x="580" y="368" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">F<tspan dy="4" font-size="75%">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="83,113 97,127" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,127 97,113" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,113 147,127" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,127 147,113" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,113 217,127" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,127 217,113" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,113 267,127" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,127 267,113" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,113 507,127" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,127 507,113" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,113 587,127" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,127 587,113" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,163 97,177" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,177 97,163" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,163 147,177" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,177 147,163" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,163 217,177" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,177 217,163" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,163 267,177" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,177 267,163" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,163 507,177" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,177 507,163" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,163 587,177" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,177 587,163" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,213 97,227" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,227 97,213" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,213 147,227" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,227 147,213" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,213 217,227" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,227 217,213" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,213 267,227" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,227 267,213" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,213 507,227" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,227 507,213" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,213 587,227" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,227 587,213" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,263 97,277" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="83,277 97,263" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,263 147,277" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="133,277 147,263" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,263 217,277" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="203,277 217,263" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,263 267,277" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="253,277 267,263" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,263 507,277" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="493,277 507,263" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,263 587,277" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="573,277 587,263" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="190" y="30" font-size="17" text-anchor="middle" fill="#c0392b" font-weight="bold">matice AND: programovatelná</text>
+<text x="540" y="30" font-size="17" text-anchor="middle" fill="#c0392b" font-weight="bold">matice OR: programovatelná</text>
+<circle cx="70" cy="350" r="5" fill="#111" stroke="#111" stroke-width="2"/>
+<text x="84" y="356" font-size="15" text-anchor="start" fill="#111">pevné spojení</text>
+<polyline points="223,343 237,357" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="223,357 237,343" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="246" y="356" font-size="15" text-anchor="start" fill="#111">programovatelná propojka</text>
+</svg>

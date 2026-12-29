@@ -428,6 +428,7 @@
           resources: [
             { type: 'note', label: '⭐ Přehled ke zkoušce, tahák, plán', src: MG_NAIO + '00-prehled-zkouska.md' },
             { type: 'pdf',  label: '⭐ Všechny poznámky 0–15', src: MG_NAIO + 'pdf/NAIO-priprava-ke-zkousce.pdf' },
+            { type: 'pdf',  label: '⭐ Rámcové otázky NIS 2020 s odpověďmi', src: MG_NAIO + 'pdf/NAIO-ramcove-otazky-NIS.pdf' },
             { type: 'cards', label: 'Kartičky (100)', src: 'set=json/magistr-naio.json&subject=NAIO' },
             { type: 'note', label: '1 – MOSFET a gm/ID', src: MG_NAIO + '01-mosfet-gm-id.md' },
             { type: 'note', label: '2 – Postup návrhu, PVT, mismatch', src: MG_NAIO + '02-postup-navrhu-pvt-mismatch.md' },
@@ -444,6 +445,7 @@
             { type: 'note', label: '15 – Assertions (PSL)', src: MG_NAIO + '15-assertions.md' },
             { type: 'note', label: '11 – Cvičný test s řešením (AI)', src: MG_NAIO + '11-cvicny-test.md' },
             { type: 'note', label: '12 – Ústní otázky (AI)', src: MG_NAIO + '12-ustni-otazky.md', dir: '⭐ Ke zkoušce' },
+            { type: 'note', label: '16 – Rámcové otázky NIS 2020', src: MG_NAIO + '16-ramcove-otazky-nis.md', dir: '⭐ Ke zkoušce' },
             { type: 'pdf',  label: 'Přednáška 1 – Úvod, opakování', src: MG_NAIO + 'pdf/P01-uvod-opakovani.pdf' },
             { type: 'pdf',  label: 'Přednáška 2 – Postup návrhu, ASIC', src: MG_NAIO + 'pdf/P02-postup-navrhu.pdf' },
             { type: 'pdf',  label: 'Přednáška 3 – Proudová zrcadla, zesilovací stupně', src: MG_NAIO + 'pdf/P03-proudova-zrcadla.pdf' },
