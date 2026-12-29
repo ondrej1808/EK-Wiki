@@ -7,12 +7,20 @@ Druhá polovina otázek (za semestrálním testem). Odpovědi sestavené z před
 > **⚡ Rychlá odpověď**
 >
 > V **silném magnetickém poli** a při nízké teplotě ($\hbar\omega_c \gg k_BT$, $\omega_c\tau \gg 1$) *[mimo podklady předmětu]*. Cyklotronový pohyb elektronu v rovině kolmé na $\vec B$ se kvantuje [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48):
-> $$E_n = \left(n + \tfrac12\right)\hbar\omega_c + \frac{\hbar^2k_z^2}{2m^*},\qquad \omega_c = \frac{eB}{m^*}$$
+> $$E_n = \left(n + \tfrac12\right)\hbar\omega_c + \frac{\hbar^2k_z^2}{2m^*}$$
+> Cyklotronová frekvence [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48):
+> $$\omega_c = \frac{eB}{m^*}$$
+>
+> ![](magistr/B2M34EPL/img/landau-hladiny.svg)
+>
+> *Vlastní obrázek podle* [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48)
 
 **📝 Vysvětlení**
 
 V **silném magnetickém poli** $\vec B$ (a při nízké teplotě, kdy $\hbar\omega_c \gg k_BT$ a elektron stihne oběhnout dráhu mezi srážkami, $\omega_c\tau \gg 1$) *[mimo podklady předmětu]*. Lorentzova síla nutí elektrony obíhat po **cyklotronových drahách** v rovině kolmé na $\vec B$ → pohyb v této rovině se kvantuje a spojitá disperze se rozpadne na diskrétní **Landauovy hladiny** [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48):
-$$E_n = \left(n + \tfrac12\right)\hbar\omega_c + \frac{\hbar^2 k_z^2}{2m^*},\qquad \omega_c = \frac{eB}{m^*}$$
+$$E_n = \left(n + \tfrac12\right)\hbar\omega_c + \frac{\hbar^2 k_z^2}{2m^*}$$
+Cyklotronová frekvence [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48):
+$$\omega_c = \frac{eB}{m^*}$$
 Ve směru $\vec B$ ($k_z$) zůstává pohyb volný [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48). Důsledky [[10, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=48): hustota stavů má ostrá maxima, efektivní šířka zakázaného pásu vzroste o $\tfrac12\hbar(\omega_{c,e}+\omega_{c,h})$ a hladiny se dál štěpí podle spinu (Zeemanovo štěpení, $\pm\tfrac12 g^*\mu_BB$). Projevem je i kvantový Hallův jev a oscilace de Haas–van Alphen *[mimo podklady předmětu]*.
 
 ![](magistr/B2M34EPL/img/slide-landau.png)
@@ -30,18 +38,68 @@ Ve směru $\vec B$ ($k_z$) zůstává pohyb volný [[10, s. 48]](pdfviewer.html?
 > **⚡ Rychlá odpověď**
 >
 > Na nosiče proudu v kolmém magnetickém poli působí **Lorentzova síla** a hromadí je na jedné straně vzorku. Vznikne příčné Hallovo napětí [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
-> $$U_H = \frac{IB}{qnt},\qquad R_H = \frac{1}{qn}$$
+> $$U_H = \frac{IB}{qnt}$$
+> $$R_H = \frac{1}{qn}$$
 > ($t$ = tloušťka). Jeho znaménko určí typ nosičů, velikost jejich koncentraci [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59).
+>
+> ![](magistr/B2M34EPL/img/hall-jev.svg)
+>
+> *Vlastní obrázek podle* [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
 
 **📝 Vysvětlení**
 
-Vodič/polovodič protékaný proudem $I$ (ve směru $x$) v magnetickém poli $B_z$: na nosiče působí **Lorentzova síla** $\vec F = q\vec v\times\vec B$ → nosiče se hromadí na jedné straně vzorku → vznikne příčné **Hallovo pole** $E_y$, které v rovnováze sílu vyrovná: $qE_y = qv_xB_z$ [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10).
+**✔ Odvození krok za krokem**
 
-Hallovo napětí $U_H = \dfrac{IB}{qnt}$ ($t$ = tloušťka), Hallova konstanta $R_H = \dfrac{E_y}{j_xB_z} = \dfrac{1}{qn}$ [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10), [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59).
+Proud teče ve směru $x$, pole $B$ je kolmé na destičku. [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+**1. Magnetická síla** tlačí nosiče k jedné straně [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+$$F_m = qvB$$
+
+**2. Nahromaděný náboj vytvoří příčné pole**, které působí opačně [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+$$F_e = qE_y$$
+
+**3. Ustálení:** síly se vyrovnají [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+$$qE_y = qvB$$
+
+$$E_y = vB$$
+
+**4. Rychlost z proudu** (průřez je šířka krát tloušťka) [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+$$v = \frac{I}{qn\,wt}$$
+
+**5. Napětí = pole krát šířka**, šířka se vykrátí [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+$$U_H = E_y\,w = \frac{IB}{qnt}$$
+
+**6. Hallova konstanta** [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59)
+
+$$R_H = \frac{E_y}{j_xB} = \frac{1}{qn}$$
+
+**Značky**
+
+- $q$: náboj nosiče, C (elektron záporný, díra kladný) [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59)
+- $v$: driftová rychlost, m/s [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+- $B$: magnetická indukce, T [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+- $n$: koncentrace nosičů, m⁻³ [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59)
+- $w$, $t$: šířka a tloušťka destičky, m [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+- $j_x$: proudová hustota, A/m² [[15, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=10)
+
+**✔ Příklad**
+
+$I = 1$ mA, $B = 0{,}5$ T, $n = 10^{22}$ m⁻³, $t = 0{,}5$ mm. *[zvolené hodnoty]* *[vlastní výpočet]*
+
+$$U_H = \frac{10^{-3}\cdot0{,}5}{1{,}602\cdot10^{-19}\cdot10^{22}\cdot0{,}5\cdot10^{-3}}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$U_H \approx 0{,}62\ \mathrm{mV}$$
 
 **Využití:** znaménko $U_H$ určí **typ nosičů** (n/p), velikost jejich **koncentraci** $n$ [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59), spolu s vodivostí **pohyblivost** $\mu = |R_H|\sigma$ [[12, s. 59]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=59), [[12, s. 60]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=60); Hallovy sondy pro měření $B$ *[mimo podklady předmětu]*.
 
-**Měření vodivosti a koncentrace v praxi:** měrný odpor $\rho = \dfrac{1}{e(n\mu_n + p\mu_p)}$ se měří **čtyřhrotovou metodou** (plošný odpor $R_s = \rho/t$, jednotka Ω/□) [[12, s. 58]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=58), u vzorků libovolného tvaru **metodou van der Pauw**; v kombinaci s Hallovým jevem se určí $n$ i $\mu$ [[12, s. 60]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=60).
+**Měření vodivosti a koncentrace v praxi:** měrný odpor $\rho$ se měří **čtyřhrotovou metodou** (plošný odpor $R_s = \rho/t$, jednotka Ω/□) [[12, s. 58]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=58), u vzorků libovolného tvaru **metodou van der Pauw**; v kombinaci s Hallovým jevem se určí $n$ i $\mu$ [[12, s. 60]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=60).
 
 ![](magistr/B2M34EPL/img/slide-hall.png)
 
@@ -146,6 +204,10 @@ GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčn�
 > - **grupová rychlost** ze sklonu: $v = \dfrac1\hbar\dfrac{dE}{dk}$ [[10, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=25)
 > - odezva na sílu: $\hbar\,\dfrac{dk}{dt} = F$ [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28)
 > - poloha a počet minim, $E_g$, přímý/nepřímý polovodič [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)
+>
+> ![](magistr/B2M34EPL/img/ek-vlastnosti.svg)
+>
+> *Vlastní obrázek podle* [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28)
 
 **📝 Vysvětlení**
 
@@ -238,6 +300,10 @@ $$f_{FD}(E) = \frac{1}{1 + \exp\left(\frac{E - E_F}{k_BT}\right)}$$
 > **⚡ Rychlá odpověď**
 >
 > **Pravděpodobnost, že stav s energií $E$ je obsazen elektronem** v termodynamické rovnováze při teplotě $T$ [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8). Díra ho obsazuje s pravděpodobností $1 - f(E)$ [[11, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=9); na Fermiho hladině je $f(E_F) = \tfrac12$ [[11, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6).
+>
+> ![](magistr/B2M34EPL/img/fermi-dirac-pasy.svg)
+>
+> *Vlastní obrázek podle* [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)
 
 **📝 Vysvětlení**
 
@@ -268,6 +334,10 @@ $$f_{FD}(E) = \frac{1}{1 + \exp\left(\frac{E - E_F}{k_BT}\right)}$$
 > - $\nabla n$: **gradient koncentrace** (grad $n$), směr a strmost růstu koncentrace, $\mathrm{m^{-4}}$ [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40)
 > - $k_B$: **Boltzmannova konstanta**, $1{,}381\cdot10^{-23}$ J/K *[mimo podklady předmětu]*
 > - $T$: **teplota**, K [[12, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=42)
+>
+> ![](magistr/B2M34EPL/img/drift-difuze.svg)
+>
+> *Vlastní obrázek podle* [[12, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=40)
 
 **📝 Vysvětlení**
 
@@ -276,7 +346,20 @@ $$f_{FD}(E) = \frac{1}{1 + \exp\left(\frac{E - E_F}{k_BT}\right)}$$
 - **Driftový proud** $e\,n\,\mu_n\vec E$: pole táhne elektrony proti svému směru, ale jejich náboj je záporný, proto proud teče ve směru pole. Driftová rychlost má velikost $v_n = \mu_nE$ [[12, s. 41]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=41).
 - **Difúzní proud** $e\,D_n\,\nabla n$: elektrony se samy přesouvají z místa s větší koncentrací tam, kde je jich méně, i bez pole. Protože jsou záporné, proud teče opačně, tedy ve směru růstu $n$. *[mimo podklady předmětu]*
 - **Pohyblivost** $\mu_n = e\tau_n/m_n^*$: $\tau_n$ je relaxační doba (střední doba mezi srážkami) a $m_n^*$ efektivní hmotnost elektronu [[12, s. 41]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=41).
-- **Příklad, křemík při 300 K:** $\mu_n \approx 1400$ cm²/(V·s), z Einsteinova vztahu $D_n = \mu_nk_BT/e \approx 1400\cdot0{,}0259 \approx 36$ cm²/s. *[mimo podklady předmětu]*
+
+**✔ Příklad: difúzní koeficient křemíku při 300 K** *[vlastní výpočet]*
+
+$\mu_n \approx 1400$ cm²/(V·s), $k_BT/e \approx 0{,}0259$ V. *[mimo podklady předmětu]* Einsteinův vztah [[12, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=42):
+
+$$D_n = \mu_n\,\frac{k_BT}{e}$$
+
+Dosazení *[vlastní výpočet]*
+
+$$D_n = 1400\cdot0{,}0259$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$D_n \approx 36\ \mathrm{cm^2/s}$$
 
 **✔ Další značky v textu níže**
 
@@ -318,6 +401,10 @@ Obecně z Boltzmannovy rovnice vychází ještě třetí člen s gradientem tepl
 > - $n$: **koncentrace elektronů**, m⁻³, záporný náboj [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
 > - $N_D^+$: **koncentrace ionizovaných donorů**, m⁻³. Donor odevzdal elektron, zůstal kladný [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
 > - $N_A^-$: **koncentrace ionizovaných akceptorů**, m⁻³. Akceptor přijal elektron, je záporný [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
+>
+> ![](magistr/B2M34EPL/img/poisson-pn.svg)
+>
+> *Vlastní obrázek podle* [[12, s. 34]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=34)
 
 **📝 Vysvětlení**
 
@@ -345,18 +432,61 @@ Pro homogenní $\varepsilon$ platí $\nabla^2\psi = -\rho/\varepsilon$, pole je 
 >
 > Podmínkou neutrality $n = p$. Fermiho hladina leží **téměř uprostřed zakázaného pásu**, malý posun určuje poměr efektivních hmotností a teplota [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13):
 > $$E_F = \frac{E_c + E_v}{2} + \frac34k_BT\ln\frac{m_p^*}{m_n^*}$$
+>
+> ![](magistr/B2M34EPL/img/ef-vlastni.svg)
+>
+> *Vlastní obrázek podle* [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13)
 
 **📝 Vysvětlení**
 
-Z podmínky elektrické neutrality $n = p = n_i$ [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13):
-$$E_F = E_i = \frac{E_c + E_v}{2} + \frac{k_BT}{2}\ln\frac{N_v}{N_c} = \frac{E_c + E_v}{2} + \frac{3}{4}k_BT\ln\frac{m_p^*}{m_n^*}$$
-Leží tedy **téměř uprostřed zakázaného pásu**; posun od středu je dán **poměrem efektivních hmotností** (efektivních hustot stavů) děr a elektronů a teplotou [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12), [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13).
+**✔ Odvození krok za krokem**
+
+**1. Neutralita:** elektronů je stejně jako děr [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13)
+
+$$n = p$$
+
+**2. Dosadím koncentrace** [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)
+
+$$N_c\,e^{-(E_c-E_F)/k_BT} = N_v\,e^{-(E_F-E_v)/k_BT}$$
+
+**3. Zlogaritmuji a vyjádřím $E_F$** *[vlastní výpočet]*
+
+$$E_F = \frac{E_c+E_v}{2} + \frac{k_BT}{2}\ln\frac{N_v}{N_c}$$
+
+**4. Hustoty stavů závisí na hmotnostech** [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12)
+
+$$\frac{N_v}{N_c} = \left(\frac{m_p^*}{m_n^*}\right)^{3/2}$$
+
+**Výsledek** [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13)
+
+$$E_F = \frac{E_c+E_v}{2} + \frac34\,k_BT\ln\frac{m_p^*}{m_n^*}$$
+
+**Značky**
+
+- $E_c$, $E_v$: hrany vodivostního a valenčního pásu, eV [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12)
+- $N_c$, $N_v$: efektivní hustoty stavů, m⁻³ [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12)
+- $m_n^*$, $m_p^*$: efektivní hmotnosti elektronů a děr [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12)
+- $k_BT$: tepelná energie, při 300 K 0,0259 eV *[mimo podklady předmětu]*
+
+**✔ Příklad: křemík při 300 K**
+
+Hmotnosti pro hustotu stavů $m_n^* = 1{,}08\,m_0$ a $m_p^* = 0{,}81\,m_0$. *[mimo podklady předmětu]* Posun od středu *[vlastní výpočet]*:
+
+$$\Delta E = 0{,}75\cdot0{,}0259\cdot\ln\frac{0{,}81}{1{,}08}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$\Delta E \approx -0{,}006\ \mathrm{eV}$$
+
+Proti šířce pásu 1,12 eV je to zanedbatelné, $E_F$ je prakticky uprostřed. *[vlastní výpočet]*
+
+**✔ Pozor na slide**
 
 Na slidu [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13) chybí v prvním tvaru u $k_BT\ln(N_v/N_c)$ činitel ½. Že tam patří, plyne z $N_{c,v}\sim (m^*)^{3/2}$ [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12) a z druhého tvaru s ¾ na témže slidu. *[vlastní úvaha]*
 
 **Zdroje k otázce**
 
-- [11] *Nosiče náboje v polovodiči*: [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12), [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13)
+- [11] *Nosiče náboje v polovodiči*: [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11), [[11, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=12), [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=13)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34EPL%7Cmagistr%2FB2M34EPL%2Fliteratura.md).
 
@@ -367,11 +497,35 @@ Na slidu [[11, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-
 > Oddělené Fermiho hladiny pro elektrony ($E_{Fn}$) a díry ($E_{Fp}$), které popisují jejich koncentrace v **nerovnovážném stavu** (injekce, osvětlení, napětí) [[11, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=33), [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5):
 > $$np = n_i^2\exp\frac{E_{Fn} - E_{Fp}}{k_BT}$$
 > V rovnováze splynou: $E_{Fn} = E_{Fp} = E_F$ [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5).
+>
+> ![](magistr/B2M34EPL/img/kvazifermi.svg)
+>
+> *Vlastní obrázek podle* [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5)
 
 **📝 Vysvětlení**
 
 V **nerovnovážném stavu** (injekce, osvětlení, přiložené napětí) už nelze koncentrace popsat jednou Fermiho hladinou [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5). Elektrony ve vodivostním pásu a díry ve valenčním pásu jsou ale každé zvlášť v rovnováze (rychlá relaxace uvnitř pásu) *[mimo podklady předmětu]* → zavádí se zvlášť $E_{Fn}$ a $E_{Fp}$ [[11, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=33):
-$$n = N_c\exp\frac{E_{Fn} - E_c}{k_BT},\qquad p = N_v\exp\frac{E_v - E_{Fp}}{k_BT},\qquad np = n_i^2\exp\frac{E_{Fn} - E_{Fp}}{k_BT}$$
+$$n = N_c\exp\frac{E_{Fn} - E_c}{k_BT}$$
+$$p = N_v\exp\frac{E_v - E_{Fp}}{k_BT}$$
+
+**Součin obou koncentrací** *[vlastní odvození]*
+
+$$np = N_cN_v\,e^{-(E_c-E_v)/k_BT}\cdot e^{(E_{Fn}-E_{Fp})/k_BT}$$
+
+První část je $n_i^2$ *[mimo podklady předmětu]*, proto
+
+$$np = n_i^2\exp\frac{E_{Fn} - E_{Fp}}{k_BT}$$
+
+**✔ Příklad**
+
+Hladiny jsou rozdělené o 0,6 eV při 300 K. *[zvolené hodnoty]* *[vlastní výpočet]*
+
+$$\frac{np}{n_i^2} = \exp\frac{0{,}6}{0{,}0259}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$\frac{np}{n_i^2} \approx 1{,}2\cdot10^{10}$$
+
 V rovnováze $E_{Fn} = E_{Fp} = E_F$ [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5). Gradient kvazifermiho hladiny je hnací síla proudu: $\vec j_n = n\mu_n\nabla E_{Fn}$ *[vlastní odvození]*.
 
 Vzorce pro $n$ a $p$: [[11, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=33) (zde pro nedegenerovaný polovodič, $\gamma = 1$), součin $np$ je z nich *[vlastní odvození]*.
@@ -388,13 +542,56 @@ Vzorce pro $n$ a $p$: [[11, s. 33]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08
 > **⚡ Rychlá odpověď**
 >
 > $$\frac{\partial\Delta n_p}{\partial t} = D_n\frac{\partial^2\Delta n_p}{\partial x^2} - \frac{\Delta n_p}{\tau_n} + G$$
-> Členy vpravo: difúze, rekombinace, generace [[13, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=48). Ustálené řešení bez generace: $\Delta n_p(x) = \Delta n_p(0)\,e^{-x/L_n}$, $L_n = \sqrt{D_n\tau_n}$ [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49).
+> Členy vpravo: difúze, rekombinace, generace [[13, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=48). Ustálené řešení bez generace [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49):
+> $$\Delta n_p(x) = \Delta n_p(0)\,e^{-x/L_n}$$
+> $$L_n = \sqrt{D_n\tau_n}$$
+> $L_n$ je difúzní délka [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49).
+>
+> ![](magistr/B2M34EPL/img/difuzni-delka.svg)
+>
+> *Vlastní obrázek podle* [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49)
 
 **📝 Vysvětlení**
 
-Rovnice kontinuity a rovnice pro proud, s neutralitou a bez pole ($E = 0$) [[13, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=48):
-$$\frac{\partial\Delta n_p}{\partial t} = D_n\frac{\partial^2\Delta n_p}{\partial x^2} - \frac{\Delta n_p}{\tau_n} + G$$
-kde $\Delta n_p = n_p - n_{p0}$ jsou nadbyteční (minoritní) elektrony, $\tau_n$ jejich doba života [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5), [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7). Ustálený stav bez generace: $\Delta n_p(x) = \Delta n_p(0)\,e^{-x/L_n}$, **difúzní délka** $L_n = \sqrt{D_n\tau_n}$ [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49) (na slidu pro díry v typu N).
+**✔ Odkud se rovnice vezme**
+
+Změna počtu elektronů v malém objemu = co přiteče difúzí, minus co zrekombinuje, plus co vznikne. Vychází z rovnice kontinuity a rovnice pro proud, bez elektrického pole [[13, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=48).
+
+**✔ Co znamenají značky**
+
+- $\Delta n_p$: nadbytečné elektrony v typu P, rozdíl $n_p - n_{p0}$, m⁻³ [[13, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=5)
+- $D_n$: difúzní koeficient elektronů, m²/s [[13, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=48)
+- $\tau_n$: doba života elektronů, s [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7)
+- $G$: rychlost generace, m⁻³s⁻¹ [[13, s. 48]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=48)
+- $L_n$: difúzní délka, m [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49)
+
+**✔ Ustálený stav krok za krokem**
+
+**1. Nic se nemění v čase a nic nevzniká** [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49)
+
+$$0 = D_n\frac{d^2\Delta n_p}{dx^2} - \frac{\Delta n_p}{\tau_n}$$
+
+**2. Upravím** *[vlastní výpočet]*
+
+$$\frac{d^2\Delta n_p}{dx^2} = \frac{\Delta n_p}{D_n\tau_n}$$
+
+**3. Řešení, které daleko klesne k nule** [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49) (na slidu pro díry v typu N)
+
+$$\Delta n_p(x) = \Delta n_p(0)\,e^{-x/L_n}$$
+
+**4. Difúzní délka** [[13, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=49)
+
+$$L_n = \sqrt{D_n\tau_n}$$
+
+**✔ Příklad: křemík**
+
+$D_n = 36$ cm²/s (ot. 59), $\tau_n = 1$ µs. *[zvolené hodnoty]* *[vlastní výpočet]*
+
+$$L_n = \sqrt{36\cdot10^{-6}}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$L_n = 6\cdot10^{-3}\ \mathrm{cm} = 60\ \text{µm}$$
 
 **Zdroje k otázce**
 
@@ -406,7 +603,9 @@ kde $\Delta n_p = n_p - n_{p0}$ jsou nadbyteční (minoritní) elektrony, $\tau_
 
 > **⚡ Rychlá odpověď**
 >
-> $$R = \frac{\Delta n}{\tau_n} = \sigma_n\,v_{th}\,N_t\,\Delta n,\qquad \tau_n = \frac{1}{\sigma_n\,v_{th}\,N_t}$$
+> Rychlost a doba života [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12):
+> $$R = \frac{\Delta n}{\tau_n} = \sigma_n\,v_{th}\,N_t\,\Delta n$$
+> $$\tau_n = \frac{1}{\sigma_n\,v_{th}\,N_t}$$
 > Rychlost je přímo úměrná každému ze čtyř činitelů [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12). Limituje ji záchyt **minoritních elektronů** na rekombinačních centrech [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8), [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12). Vzorec platí pro slabou injekci a hluboká centra [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13).
 >
 > **Co znamenají značky**
@@ -417,6 +616,10 @@ kde $\Delta n_p = n_p - n_{p0}$ jsou nadbyteční (minoritní) elektrony, $\tau_
 > - $\sigma_n$: **záchytný průřez pro elektrony**, jak velký terč centrum pro elektron tvoří, m², na slidu „srážkový průřez“ [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
 > - $v_{th}$: **tepelná rychlost elektronů**, roste s teplotou, m/s, na slidu $v_{term}$ [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
 > - $N_t$: **koncentrace rekombinačních center**, m⁻³ [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
+>
+> ![](magistr/B2M34EPL/img/srh-typ-p.svg)
+>
+> *Vlastní obrázek podle* [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12)
 
 **📝 Vysvětlení**
 
@@ -424,14 +627,24 @@ kde $\Delta n_p = n_p - n_{p0}$ jsou nadbyteční (minoritní) elektrony, $\tau_
 
 - Elektron letí rychlostí $v_{th}$ a za sekundu projde objem $\sigma_nv_{th}$. V něm je $\sigma_nv_{th}N_t$ center, tolikrát za sekundu by se zachytil. Převrácená hodnota je doba života $\tau_n$. *[mimo podklady předmětu]*
 - **Víc center** znamená kratší dobu života a rychlejší rekombinaci [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12).
-- **Příklad:** $\sigma_n = 10^{-15}$ cm², $v_{th} = 10^7$ cm/s, $N_t = 10^{14}$ cm⁻³ dá $\tau_n = 1/(10^{-15}\cdot10^7\cdot10^{14}) = 10^{-6}$ s, tedy 1 µs. *[vlastní výpočet, zvolené typické hodnoty]*
 - **Využití:** rychlé diody se záměrně dotují zlatem nebo platinou, aby měly krátkou dobu života. *[mimo podklady předmětu]*
 - $E_t$ v textu níže je **energie hladiny centra** v zakázaném pásu, eV [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12).
+
+**✔ Příklad: doba života**
+
+$\sigma_n = 10^{-15}$ cm², $v_{th} = 10^7$ cm/s, $N_t = 10^{14}$ cm⁻³. *[zvolené hodnoty]* *[vlastní výpočet]*
+
+$$\tau_n = \frac{1}{10^{-15}\cdot10^7\cdot10^{14}}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$\tau_n = 10^{-6}\ \mathrm{s} = 1\ \mathrm{µs}$$
 
 **✔ Shrnutí**
 
 Fononová (SRH) rekombinace přes rekombinační centra. V P-typu při slabé injekci limituje **záchyt minoritních elektronů** [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13) (na slidu pro typ N):
-$$R = \frac{\Delta n}{\tau_n},\qquad \tau_n = \frac{1}{\sigma_n\,v_{th}\,N_t}$$
+$$R = \frac{\Delta n}{\tau_n}$$
+$$\tau_n = \frac{1}{\sigma_n\,v_{th}\,N_t}$$
 Závisí tedy na **koncentraci rekombinačních center $N_t$**, jejich **záchytném průřezu pro elektrony $\sigma_n$**, **tepelné rychlosti $v_{th}$** (teplotě) [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), na **nadbytečné koncentraci elektronů $\Delta n$** [[13, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=7) a na **energetické poloze centra $E_t$** (nejúčinnější jsou hluboká centra blízko středu zakázaného pásu, např. Au v Si) [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13).
 
 **Zdroje k otázce**
@@ -446,6 +659,10 @@ Závisí tedy na **koncentraci rekombinačních center $N_t$**, jejich **záchyt
 >
 > - **Past:** nosič zachytí a po čase ho **uvolní zpět** do téhož pásu; nosič nezaniká, jen se zpozdí. Hladina leží blíž jednomu pásu a komunikuje jen s ním [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8), [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10).
 > - **Rekombinační centrum:** zachytí elektron i díru, **pár zanikne**; zkracuje dobu života. Hluboké hladiny u středu zakázaného pásu [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8), [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10).
+>
+> ![](magistr/B2M34EPL/img/slide-pasti-centra.png)
+>
+> *Převzato z* [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10)
 
 **📝 Vysvětlení**
 
@@ -453,10 +670,6 @@ Obojí jsou hladiny v zakázaném pásu [[13, s. 8]](pdfviewer.html?file=magistr
 - **Past** ($K < 1$ [[13, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=9)): nosič je zachycen a po čase **uvolněn zpět** do téhož pásu [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8). Nosiče nezanikají, jen se zpožďují, což zpomalí přechodové děje *[mimo podklady předmětu]*. Elektronová past leží v horní polovině zakázaného pásu, děrová v dolní [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10).  
 - **Rekombinační centrum** ($K > 1$ [[13, s. 9]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=9)): zachytí elektron i díru, **pár zanikne** a zkrátí se doba života [[13, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=8), [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12). Je to hluboká hladina, nejúčinnější blízko středu zakázaného pásu [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10), [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12).
 - **Mělké hladiny** ($E_C - E_D \sim k_BT$) jsou běžné příměsi, donory a akceptory. Pasti i centra patří mezi hluboké hladiny ($E_C - E_T \gg k_BT$) [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10).
-
-![](magistr/B2M34EPL/img/slide-pasti-centra.png)
-
-*Převzato z* [[13, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=10)
 
 **Zdroje k otázce**
 
@@ -469,14 +682,14 @@ Obojí jsou hladiny v zakázaném pásu [[13, s. 8]](pdfviewer.html?file=magistr
 > **⚡ Rychlá odpověď**
 >
 > **Třičásticový** proces: energie uvolněná rekombinací elektronu s dírou se předá **třetímu nosiči** [[13, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=22). Rychlost $R = C_nn^2p + C_pnp^2$ [[13, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=24), uplatní se proto při silné dotaci nebo injekci. Opačný proces je nárazová ionizace [[13, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=22).
+>
+> ![](magistr/B2M34EPL/img/auger.svg)
+>
+> *Vlastní obrázek podle* [[13, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=22)
 
 **📝 Vysvětlení**
 
 **Třičásticový** proces: elektron rekombinuje s dírou a uvolněnou energii (~$E_g$) **předá třetímu nosiči** (elektronu nebo díře) [[13, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=22), který se dostane vysoko do pásu a energii pak ztratí srážkami (teplo) [[13, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=23). Rychlost $R_{Auger} = C_n n^2p + C_p np^2$ [[13, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=24) – roste se **třetí mocninou koncentrace**, proto je významná při **silné dotaci** nebo **silné injekci/excitaci** (emitory, lasery). Opačný proces k **nárazové ionizaci** [[13, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=22).
-
-![](magistr/B2M34EPL/img/slide-auger.png)
-
-*Převzato z* [[13, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=22)
 
 **Zdroje k otázce**
 
@@ -489,6 +702,10 @@ Obojí jsou hladiny v zakázaném pásu [[13, s. 8]](pdfviewer.html?file=magistr
 > **⚡ Rychlá odpověď**
 >
 > Povrch přerušuje periodicitu krystalu. **Nenasycené vazby** [[13, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=21) a nečistoty vytvoří povrchové stavy v zakázaném pásu, které působí jako rekombinační centra. Popisuje se rychlostí povrchové rekombinace $s$ [[13, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=20), potlačuje se pasivací (SiO₂) *[mimo podklady předmětu]*.
+>
+> ![](magistr/B2M34EPL/img/povrchove-stavy.svg)
+>
+> *Vlastní obrázek podle* [[13, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=20), [[13, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=21)
 
 **📝 Vysvětlení**
 
@@ -523,7 +740,19 @@ Na povrchu je přerušena periodicita krystalu → **nenasycené (volné) vazby*
 Donory přidají elektrony. Díry se s nimi potkávají častěji a rekombinují rychleji, než vznikají, takže jich ubývá. Ustálí se to, až je součin $n_0p_0$ zase stejný. *[mimo podklady předmětu]*
 
 - **Čistý křemík při 300 K:** $n_0 = p_0 = n_i \approx 10^{10}$ cm⁻³. *[mimo podklady předmětu]*
-- **S donory $N_D = 10^{16}$ cm⁻³:** $n_0 \approx 10^{16}$ cm⁻³, $p_0 = n_i^2/n_0 \approx 10^{20}/10^{16} = 10^4$ cm⁻³. Elektronů je milionkrát víc, děr milionkrát méně. *[vlastní výpočet podle vzorce výše]*
+- **S donory $N_D = 10^{16}$ cm⁻³:** $n_0 \approx 10^{16}$ cm⁻³. *[mimo podklady předmětu]*
+
+Koncentrace děr *[vlastní výpočet]*
+
+$$p_0 = \frac{n_i^2}{n_0}$$
+
+$$p_0 = \frac{(10^{10})^2}{10^{16}}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$p_0 = 10^4\ \mathrm{cm^{-3}}$$
+
+Elektronů je milionkrát víc, děr milionkrát méně. *[vlastní výpočet]*
 
 **✔ Totéž pohledem přes Fermiho hladinu**
 
@@ -534,10 +763,29 @@ Elektrony musí překonat vzdálenost $E_c - E_F$, díry $E_F - E_v$ [[11, s. 11
 - **Mimo rovnováhu** (osvětlení, proud přes přechod PN): páry přibývají i jinak než teplem, $np \neq n_i^2$ [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4).
 - **V degenerovaném polovodiči:** elektronů je tolik, že si překážejí kvůli Pauliho principu. Neplatí Maxwellova-Boltzmannova statistika a $E_F$ se v součinu nevykrátí. *[mimo podklady předmětu]*
 
-**✔ Shrnutí a odvození**
+**✔ Odvození krok za krokem**
 
-**Zákon působících hmot:** $$n_0\,p_0 = n_i^2 = N_cN_v\exp\left(-\frac{E_g}{k_BT}\right)$$
-**Matematicky:** v nedegenerovaném polovodiči lze Fermiho-Diracovu funkci nahradit Maxwell-Boltzmannovou [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10) → $n_0 = N_c e^{-(E_c - E_F)/kT}$, $p_0 = N_v e^{-(E_F - E_v)/kT}$ [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11); v součinu se $E_F$ **vykrátí** [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19). Součin tedy nezávisí na dotaci, jen na materiálu ($E_g$, $m^*$) a teplotě. Platí jen v **termodynamické rovnováze** [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4).
+**1. Koncentrace elektronů**, Maxwellova-Boltzmannova statistika [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10), [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)
+
+$$n_0 = N_c\,e^{-(E_c-E_F)/k_BT}$$
+
+**2. Koncentrace děr** [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)
+
+$$p_0 = N_v\,e^{-(E_F-E_v)/k_BT}$$
+
+**3. Součin:** exponenty se sečtou a $E_F$ se vykrátí [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19)
+
+$$n_0p_0 = N_cN_v\,e^{-(E_c-E_v)/k_BT}$$
+
+**Výsledek** (zákon působících hmot), $E_g = E_c - E_v$ [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19)
+
+$$n_0p_0 = n_i^2 = N_cN_v\,e^{-E_g/k_BT}$$
+
+- $N_c$, $N_v$: efektivní hustoty stavů, cm⁻³ [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)
+- $E_c$, $E_v$: hrany pásů, eV [[11, s. 11]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)
+- $n_i$: vlastní koncentrace nosičů, cm⁻³ [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19)
+
+Maxwellova-Boltzmannova statistika smí nahradit Fermiho-Diracovu, jen když je polovodič nedegenerovaný [[11, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8). Vztah platí jen v termodynamické rovnováze [[13, s. 4]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=4).
 
 **Zdroje k otázce**
 
@@ -574,13 +822,19 @@ Vlivy se skládají podle **Matthiessenova pravidla** $\dfrac1\mu = \sum_i\dfrac
 > **⚡ Rychlá odpověď**
 >
 > Limituje ji záchyt **minoritních děr**, protože centra jsou elektrony téměř stále obsazená [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13):
-> $$R = \frac{\Delta p}{\tau_p},\qquad \tau_p = \frac{1}{\sigma_pv_{th}N_t}$$
+> $$R = \frac{\Delta p}{\tau_p}$$
+> $$\tau_p = \frac{1}{\sigma_pv_{th}N_t}$$
 > Závisí na $\Delta p$, koncentraci center $N_t$, záchytném průřezu pro díry $\sigma_p$, tepelné rychlosti $v_{th}$ a energetické poloze centra [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12), [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13).
+>
+> ![](magistr/B2M34EPL/img/srh-typ-n.svg)
+>
+> *Vlastní obrázek podle* [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13)
 
 **📝 Vysvětlení**
 
 V N-typu jsou elektrony **majoritní** – rekombinační centra jsou jimi téměř stále obsazená, takže rychlost SRH rekombinace je limitována **záchytem minoritních děr** [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13):
-$$R = \frac{\Delta p}{\tau_p},\qquad \tau_p = \frac{1}{\sigma_p\,v_{th}\,N_t}$$
+$$R = \frac{\Delta p}{\tau_p}$$
+$$\tau_p = \frac{1}{\sigma_p\,v_{th}\,N_t}$$
 Závisí na **koncentraci center $N_t$**, **záchytném průřezu pro díry $\sigma_p$**, **tepelné rychlosti** (teplotě), **nadbytečné koncentraci minoritních děr $\Delta p$** (= nadbytečných elektronů) [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13) a **energetické poloze $E_t$** centra [[13, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=12). Na koncentraci majoritních elektronů při slabé injekci prakticky nezávisí [[13, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P10-generace-rekombinace.pdf&page=13).
 
 **Zdroje k otázce**
@@ -595,6 +849,10 @@ Závisí na **koncentraci center $N_t$**, **záchytném průřezu pro díry $\si
 >
 > - **Nedegenerovaný:** $E_F$ leží v zakázaném pásu dál než ~$4k_BT$ od okrajů pásů [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5); stačí Maxwellova-Boltzmannova statistika [[11, s. 10]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10), platí $np = n_i^2$ [[11, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=19).
 > - **Degenerovaný:** silná dotace (~$10^{19}$ cm⁻³), $E_F$ je u okraje pásu nebo přímo v pásu; nutná Fermiho-Diracova statistika [[11, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=20), chová se skoro jako kov *[mimo podklady předmětu]*.
+>
+> ![](magistr/B2M34EPL/img/degenerovany.svg)
+>
+> *Vlastní obrázek podle* [[12, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5)
 
 **📝 Vysvětlení**
 
@@ -636,6 +894,10 @@ Při malém poli lineární nárůst $v = \mu E$ [[12, s. 51]](pdfviewer.html?fi
 > - **Elektronová (atomová):** posun elektronového obalu vůči jádru [[14, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=12).
 > - **Iontová:** vzájemný posun kationtů a aniontů [[14, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=12).
 > - **Orientační (dipólová):** natáčení permanentních dipólů do směru pole [[14, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=12); závisí na teplotě, $\alpha_o = \dfrac{p_0^2}{3k_BT}$ [[14, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=17), [[14, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=19).
+>
+> ![](magistr/B2M34EPL/img/slide-2026-mechanizmy-polarizace.png)
+>
+> *Převzato z* [[14, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=12)
 
 **📝 Vysvětlení**
 
@@ -649,10 +911,6 @@ Celkem (Langevinova–Debyeova rovnice): $\alpha = \alpha_e + \alpha_i + \alpha_
 
 Další mechanismus je prostorová (mezivrstvová, Maxwellova-Wagnerova) polarizace: hromadění náboje na rozhraních a poruchách, jen při nízkých frekvencích *[mimo podklady předmětu]*.
 
-![](magistr/B2M34EPL/img/slide-2026-mechanizmy-polarizace.png)
-
-*Převzato z* [[14, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=12)
-
 **Zdroje k otázce**
 
 - [14] *Statické elektrické pole v dielektriku*: [[14, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=12), [[14, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=14), [[14, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=16), [[14, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=17), [[14, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=19), [[14, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=20)
@@ -664,6 +922,10 @@ Další mechanismus je prostorová (mezivrstvová, Maxwellova-Wagnerova) polariz
 > **⚡ Rychlá odpověď**
 >
 > S rostoucí frekvencí **schodovitě klesá**, protože mechanismy postupně přestávají stíhat sledovat pole: nejdřív orientační (MHz–GHz), pak iontová (IR, ~$10^{13}$ Hz), nakonec elektronová (UV, ~$10^{15}$ Hz) [[14, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=16), [[14, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=20).
+>
+> ![](magistr/B2M34EPL/img/polarizace-frekvence.svg)
+>
+> *Vlastní obrázek podle* [[14, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=20)
 
 **📝 Vysvětlení**
 
@@ -674,10 +936,6 @@ S rostoucí frekvencí jednotlivé mechanismy **přestávají stíhat** sledovat
 - **elektronová** v ultrafialové oblasti, také s rezonančním zákmitem [[14, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=20).
 
 Nad UV zůstává $\varepsilon_r \to 1$. Prostorová polarizace, pokud se uplatní, mizí ještě dřív než orientační (Hz až kHz) *[mimo podklady předmětu]*.
-
-![](magistr/B2M34EPL/img/slide-2026-polarizace-frekvence.png)
-
-*Převzato z* [[14, s. 20]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=20)
 
 **Zdroje k otázce**
 
@@ -724,6 +982,10 @@ Při prvním zapnutí pole vychází z počátku **panenská křivka** *[mimo po
 > - **Nepřímý jev:** přiložené elektrické pole krystal deformuje [[14, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=32).
 >
 > Podmínkou je krystal **bez středu symetrie** [[14, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=24) (křemen *[mimo podklady předmětu]*, PZT, BaTiO₃ [[14, s. 36]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=36)).
+>
+> ![](magistr/B2M34EPL/img/piezo-jev.svg)
+>
+> *Vlastní obrázek podle* [[14, s. 32]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=32)
 
 **📝 Vysvětlení**
 
@@ -748,6 +1010,10 @@ Obecně $P_i = \sum_{j=1}^{6} d_{ij}X_j$ ($j$ = 1–3 tah/tlak, 4–6 smyk) [[14
 > - **Výbojový:** částečné výboje v dutinách erodují materiál [[14, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=43).
 > - **Elektrolytický:** pohyb iontů a vlhkost vytvoří vodivé cesty [[14, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=43).
 > - **Elektromechanický:** přitažlivá síla elektrod izolant stlačí [[14, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=43).
+>
+> ![](magistr/B2M34EPL/img/slide-2026-prurazy.png)
+>
+> *Převzato z* [[14, s. 45]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=45)
 
 **📝 Vysvětlení**
 
@@ -762,10 +1028,6 @@ Podle doby namáhání: lavinový, elektromechanický a tepelný jsou rychlé (n
 
 Elektrická pevnost závisí na homogenitě, geometrii, typu namáhání (DC/AC/puls) a okolí (vlhkost, teplota) [[14, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=42).
 
-![](magistr/B2M34EPL/img/slide-2026-prurazy.png)
-
-*Převzato z* [[14, s. 45]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=45)
-
 **Zdroje k otázce**
 
 - [14] *Statické elektrické pole v dielektriku*: [[14, s. 42]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=42), [[14, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=43), [[14, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=44), [[14, s. 45]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=45)
@@ -777,12 +1039,16 @@ Elektrická pevnost závisí na homogenitě, geometrii, typu namáhání (DC/AC/
 > **⚡ Rychlá odpověď**
 >
 > **Wiedemannův-Franzův zákon:** náboj i teplo přenášejí volné elektrony, proto [[15, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=5)
-> $$\frac{\kappa}{\sigma} = L\,T,\qquad L = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 \approx 2{,}45\times10^{-8}\ \mathrm{W\,\Omega\,K^{-2}}$$
+> $$\frac{\kappa}{\sigma} = L\,T$$
+> Lorenzovo číslo [[15, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=5):
+> $$L = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 \approx 2{,}45\times10^{-8}\ \mathrm{W\,\Omega\,K^{-2}}$$
 
 **📝 Vysvětlení**
 
 **Wiedemannův-Franzův zákon:** v kovech přenášejí náboj i teplo hlavně **volné elektrony**, proto je poměr tepelné (elektronové) a elektrické vodivosti úměrný teplotě [[15, s. 2]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=2), [[15, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=5):
-$$\frac{\kappa}{\sigma} = L\,T,\qquad L = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 \approx 2{,}45\times10^{-8}\ \mathrm{W\,\Omega\,K^{-2}}$$
+$$\frac{\kappa}{\sigma} = L\,T$$
+Lorenzovo číslo [[15, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=5):
+$$L = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 \approx 2{,}45\times10^{-8}\ \mathrm{W\,\Omega\,K^{-2}}$$
 ($L$ = Lorenzovo číslo) [[15, s. 5]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=5), [[15, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=6). Dobré elektrické vodiče jsou i dobré tepelné vodiče (Ag, Cu) [[15, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=7).
 
 Změřené hodnoty $L$ jsou při 273 K od 2,12·10⁻⁸ (Na) do 2,64·10⁻⁸ W Ω K⁻² (Pb), tedy blízko teorii [[15, s. 7]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=7). Klasický Drudeho výpočet dá $\frac32\left(\frac{k_B}{e}\right)^2$, hodnotu s $\pi^2/3$ dostaneme až se střední rychlostí [[15, s. 6]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=6).
@@ -800,14 +1066,14 @@ Změřené hodnoty $L$ jsou při 273 K od 2,12·10⁻⁸ (Na) do 2,64·10⁻⁸ 
 > 1. Kolem **každého bodu reciproké mřížky** opíšeme Fermiho kouli [[15, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=14) o poloměru $k_F = (3\pi^2n)^{1/3}$ *[mimo podklady předmětu]*.
 > 2. Body ležící uvnitř alespoň $n$ koulí patří do **$n$-té Brillouinovy zóny** (obsazené stavy v $n$-tém pásu) [[15, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=14).
 > 3. Části ploch přeneseme o vektory $\vec G$ do 1. zóny [[15, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=13).
+>
+> ![](magistr/B2M34EPL/img/slide-harrison.png)
+>
+> *Převzato z* [[15, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=14)
 
 **📝 Vysvětlení**
 
 Konstrukce Fermiho ploch v **modelu téměř volných elektronů**: kolem **každého bodu reciproké mřížky** se opíše **Fermiho koule** o poloměru $k_F$ [[15, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=14) (daném koncentrací valenčních elektronů, $k_F = (3\pi^2n)^{1/3}$ *[mimo podklady předmětu]*). Bod $\vec k$, který leží **uvnitř alespoň $n$ koulí, patří do $n$-té Brillouinovy zóny** (je obsazen v $n$-tém pásu) [[15, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=14). Části ploch v jednotlivých zónách se pak posunutím o vektory $\vec G$ přenesou do 1. BZ (redukované schéma) [[15, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=13). Vznikají tak „kapsy“ elektronů a děr [[15, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=13), [[15, s. 15]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=15).
-
-![](magistr/B2M34EPL/img/slide-harrison.png)
-
-*Převzato z* [[15, s. 14]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=14)
 
 **Zdroje k otázce**
 
@@ -824,12 +1090,54 @@ Konstrukce Fermiho ploch v **modelu téměř volných elektronů**: kolem **kaž
 > 3. Pro $N$ atomů v objemu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27), [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28):
 >
 > $$\chi = \frac{\mu_0N\mu}{B} = -\frac{\mu_0NZe^2}{6m}\langle r^2\rangle$$
+>
+> ![](magistr/B2M34EPL/img/larmor-diamagnet.svg)
+>
+> *Vlastní obrázek podle* [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
 
 **📝 Vysvětlení**
 
-V magnetickém poli $B$ konají elektrony atomu **Larmorovu precesi** s $\omega_L = \dfrac{eB}{2m}$ [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27). $Z$ elektronů tak vytváří proud $I = -Ze\dfrac{\omega_L}{2\pi} = -\dfrac{Ze^2B}{4\pi m}$ [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27).
-Magnetický moment proudové smyčky $\mu = I\cdot\pi\langle\rho^2\rangle = -\dfrac{Ze^2B}{4m}\langle\rho^2\rangle$, kde $\langle\rho^2\rangle = \langle x^2 + y^2\rangle = \tfrac23\langle r^2\rangle$ (sférická symetrie) [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27).
-Pro $N$ atomů v objemu [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28): $$\chi = \frac{\mu_0 N\mu}{B} = -\frac{\mu_0 N Z e^2}{6m}\langle r^2\rangle$$
+**✔ Odvození krok za krokem**
+
+**1. Larmorova precese** v poli $B$ [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+
+$$\omega_L = \frac{eB}{2m}$$
+
+**2. Proud, který $Z$ elektronů vytvoří** (náboj krát počet oběhů za sekundu) [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+
+$$I = -Ze\,\frac{\omega_L}{2\pi}$$
+
+$$I = -\frac{Ze^2B}{4\pi m}$$
+
+**3. Magnetický moment = proud krát plocha** [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+
+$$\mu = I\,\pi\langle\rho^2\rangle$$
+
+$$\mu = -\frac{Ze^2B}{4m}\langle\rho^2\rangle$$
+
+**4. Kulově symetrický atom:** kolmo na pole připadají dvě osy ze tří [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+
+$$\langle\rho^2\rangle = \frac23\langle r^2\rangle$$
+
+**5. Susceptibilita pro $N$ atomů v objemu** [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28)
+
+$$\chi = \frac{\mu_0N\mu}{B}$$
+
+**Výsledek** [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28)
+
+$$\chi = -\frac{\mu_0NZe^2}{6m}\langle r^2\rangle$$
+
+**Značky**
+
+- $Z$: počet elektronů v atomu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+- $e$, $m$: náboj (C) a hmotnost (kg) elektronu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+- $\rho$: vzdálenost elektronu od osy pole, m [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+- $r$: vzdálenost elektronu od jádra, m [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27)
+- $N$: počet atomů v jednotce objemu, m⁻³ [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28)
+- $\mu_0$: permeabilita vakua, H/m *[mimo podklady předmětu]*
+
+**✔ Vlastnosti**
+
 **Záporná** [[15, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=26), [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28), malá (~$10^{-6}$) a **nezávislá na teplotě** – indukovaný moment působí proti poli (Lenzovo pravidlo) *[mimo podklady předmětu]*.
 
 Na slidu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=27) chybí u výsledku minus a zlomek ⅔ je obráceně (správně $\langle\rho^2\rangle = \tfrac23\langle r^2\rangle$ *[vlastní úvaha]*). Správné znaménko má [[15, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=28).
@@ -846,10 +1154,19 @@ Na slidu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&pag
 >
 > $$\chi = \frac{C}{T}$$
 > Susceptibilita paramagnetik je kladná a **nepřímo úměrná teplotě**, protože tepelný pohyb ruší natočení magnetických momentů do směru pole [[15, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=29), [[15, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=40).
+>
+> ![](magistr/B2M34EPL/img/curie-zakon.svg)
+>
+> *Vlastní obrázek podle* [[15, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=29)
 
 **📝 Vysvětlení**
 
-$$\chi = \frac{C}{T},\qquad C = \frac{\mu_0 N\mu_{eff}^2}{3k_B},\quad \mu_{eff} = g_J\sqrt{J(J+1)}\,\mu_B$$
+Curieův zákon [[15, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=29):
+$$\chi = \frac{C}{T}$$
+Curieova konstanta [[15, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=29):
+$$C = \frac{\mu_0 N\mu_{eff}^2}{3k_B}$$
+Efektivní magnetický moment atomu [[15, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=29):
+$$\mu_{eff} = g_J\sqrt{J(J+1)}\,\mu_B$$
 Susceptibilita paramagnetika je **kladná** a **nepřímo úměrná teplotě** – tepelný pohyb ruší uspořádání permanentních magnetických momentů do směru pole [[15, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=29). (Pro feromagnetika nad $T_C$: **Curieův-Weissův** zákon $\chi = C/(T - T_C)$ [[15, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=55).)
 
 Slide [[15, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=40) uvádí molární susceptibilitu bez $\mu_0$. Tvar výše je objemová susceptibilita v SI *[vlastní úvaha]*.
@@ -867,6 +1184,10 @@ Slide [[15, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=4
 > - **Přímá výměna:** přímý překryv vlnových funkcí sousedních atomů [[15, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=49).
 > - **Supervýměna:** přes nemagnetický aniont (O²⁻) [[15, s. 50]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=50).
 > - **RKKY:** přes vodivostní elektrony [[15, s. 51]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=51), dalekodosahová, osciluje se vzdáleností *[mimo podklady předmětu]*.
+>
+> ![](magistr/B2M34EPL/img/vymenna-interakce.svg)
+>
+> *Vlastní obrázek podle* [[15, s. 49]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=49), [[15, s. 50]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=50), [[15, s. 51]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=51)
 
 **📝 Vysvětlení**
 
@@ -888,6 +1209,10 @@ Kromě nich existuje dvojná výměna (double exchange) v manganitech *[mimo pod
 >
 > - **Blochova stěna:** magnetizace se stáčí v rovině stěny [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56); objemové materiály *[mimo podklady předmětu]*.
 > - **Néelova stěna:** magnetizace se stáčí v rovině kolmé ke stěně [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56); tenké vrstvy *[mimo podklady předmětu]*.
+>
+> ![](magistr/B2M34EPL/img/slide-domenove-steny.png)
+>
+> *Převzato z* [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56)
 
 **📝 Vysvětlení**
 
@@ -895,10 +1220,6 @@ Doménová stěna je přechodová oblast, ve které se směr magnetizace postupn
 - **Blochova stěna** – magnetizace se stáčí **v rovině stěny** (rotuje kolem normály stěny) [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56) → nevznikají magnetické póly na stěně; typická pro objemové materiály *[mimo podklady předmětu]*.  
 - **Néelova stěna** – magnetizace se stáčí **v rovině kolmé ke stěně** (v rovině vzorku) [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56); výhodná v **tenkých vrstvách** *[mimo podklady předmětu]*.  
 Podle úhlu mezi doménami: 180° a 90° stěny [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56).
-
-![](magistr/B2M34EPL/img/slide-domenove-steny.png)
-
-*Převzato z* [[15, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P12-kovy.pdf&page=56)
 
 **Zdroje k otázce**
 
@@ -914,6 +1235,10 @@ Podle úhlu mezi doménami: 180° a 90° stěny [[15, s. 56]](pdfviewer.html?fil
 > - **nulový elektrický odpor** [[16, s. 1]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=1), [[16, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=3),
 > - **ideální diamagnetismus** (Meissnerův jev, $\chi = -1$): pole je vytlačeno z objemu [[16, s. 12]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=12), [[16, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=13),
 > - Cooperovy páry a zakázaný pás $2\Delta$, kvantování magnetického toku $\Phi_0 = h/2e$ [[16, s. 39]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=39), [[16, s. 40]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=40).
+>
+> ![](magistr/B2M34EPL/img/supra-stav.svg)
+>
+> *Vlastní obrázek podle* [[16, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=3), [[16, s. 13]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=13)
 
 **📝 Vysvětlení**
 
@@ -936,6 +1261,10 @@ Pod **kritickou teplotou $T_c$** [[16, s. 1]](pdfviewer.html?file=magistr/B2M34E
 > - **teplota** $T < T_c$ [[16, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=16)
 > - **magnetické pole** $B < B_c(T) = B_c(0)\left[1 - (T/T_c)^2\right]$ [[16, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=16)
 > - **proudová hustota** $J < J_c$ [[16, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=16)
+>
+> ![](magistr/B2M34EPL/img/kriticka-plocha.svg)
+>
+> *Vlastní obrázek podle* [[16, s. 16]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=16), [[16, s. 17]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=17)
 
 **📝 Vysvětlení**
 
@@ -957,6 +1286,10 @@ Po překročení kterékoli z nich přejde materiál do normálního stavu [[16,
 >
 > - **1. druhu:** většina čistých kovů (Hg, Pb, Al) [[16, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=23); jedno, nízké kritické pole $H_c$ [[16, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=8). Pod ním dokonalý diamagnetismus, nad ním skokem normální stav [[16, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=21).
 > - **2. druhu:** slitiny a sloučeniny (NbTi, Nb₃Sn, YBCO) [[16, s. 18]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=18); dvě kritická pole. Mezi $H_{c1}$ a $H_{c2}$ je **smíšený stav**, pole proniká v kvantovaných vírech [[16, s. 18]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=18), [[16, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=19). Vysoké $H_{c2}$, vhodné pro magnety [[16, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=23), [[16, s. 24]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=24).
+>
+> ![](magistr/B2M34EPL/img/supravodice-druhy.svg)
+>
+> *Vlastní obrázek podle* [[16, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=23)
 
 **📝 Vysvětlení**
 
@@ -984,17 +1317,43 @@ Slide [[16, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pd
 > Cooperovy páry tunelují tenkou bariérou mezi dvěma supravodiči [[16, s. 54]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=54), [[16, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=55).
 > - **Stejnosměrný:** bez napětí teče supravodivý proud $I = I_c\sin\varphi$ [[16, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=55).
 > - **Střídavý:** při konstantním napětí $V$ proud osciluje s frekvencí $f = \dfrac{2eV}{h}$ [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56), tj. 483,6 GHz při 1 mV *[vlastní úvaha]*.
+>
+> ![](magistr/B2M34EPL/img/josephson.svg)
+>
+> *Vlastní obrázek podle vztahů níže* *[vlastní úvaha]*
 
 **📝 Vysvětlení**
 
 Josephsonův přechod: dva supravodiče oddělené tenkou bariérou (izolant ~1 nm). **Cooperovy páry tunelují** a vlnové funkce na obou stranách jsou korelované (fázový rozdíl $\varphi$) [[16, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=55).  
 - **Stejnosměrný jev:** **bez přiloženého napětí** teče supravodivý proud $I = I_c\sin\varphi$ až do kritického proudu $I_c$ [[16, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=55).  
-- **Střídavý jev:** při **konstantním napětí $V$** se fáze mění $\dfrac{d\varphi}{dt} = \dfrac{2eV}{\hbar}$ → proud **osciluje** [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56) s frekvencí $f = \dfrac{2eV}{h} \approx 483{,}6$ GHz/mV (vyzařování) *[vlastní výpočet podle vztahu z* [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56)*]*.  
-Využití: SQUID (měření velmi slabých mag. polí), napěťový etalon [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56), supravodivé qubity *[mimo podklady předmětu]*.
+- **Střídavý jev:** při **konstantním napětí $V$** proud **osciluje** [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56).
 
-![](magistr/B2M34EPL/img/slide-josephson-dc.png)
+**✔ Frekvence krok za krokem**
 
-*Převzato z* [[16, s. 55]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=55)
+**1. Napětí mění rozdíl fází** [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56)
+
+$$\frac{d\varphi}{dt} = \frac{2eV}{\hbar}$$
+
+**2. Jeden kmit = změna fáze o $2\pi$** *[vlastní výpočet]*
+
+$$f = \frac{1}{2\pi}\cdot\frac{2eV}{\hbar} = \frac{2eV}{h}$$
+
+- $\varphi$: rozdíl fází vlnových funkcí obou supravodičů [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56)
+- $2e$: náboj Cooperova páru, C [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56)
+- $V$: napětí na přechodu, V [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56)
+- $h$: Planckova konstanta, $6{,}626\cdot10^{-34}$ J·s *[mimo podklady předmětu]*
+
+**3. Dosazení pro 1 mV** *[vlastní výpočet]*
+
+$$f = \frac{2\cdot1{,}602\cdot10^{-19}\cdot10^{-3}}{6{,}626\cdot10^{-34}}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$f \approx 4{,}836\cdot10^{11}\ \mathrm{Hz} = 483{,}6\ \mathrm{GHz}$$
+
+**✔ Využití**
+
+SQUID (měření velmi slabých mag. polí), napěťový etalon [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56), supravodivé qubity *[mimo podklady předmětu]*.
 
 Na slidu [[16, s. 56]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P13-supravodivost.pdf&page=56) je 483,5 MHz při napětí 1 mV. Správně to platí pro 1 µV, při 1 mV vychází 483,6 GHz *[vlastní úvaha]*.
 

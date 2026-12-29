@@ -78,8 +78,10 @@
      "typ": "vzorec",
      "zkouska": "1",
      "otazka": "Jaká je vzdálenost sousedních rovin $(hkl)$ v kubickém krystalu? Spočítej ji pro Si (111), $a = 0{,}543$ nm.",
-     "jadro": "$d = \\dfrac{a}{\\sqrt{h^2 + k^2 + l^2}}$, pro Si (111) $d = 0{,}543/\\sqrt3 = 0{,}314$ nm.",
+     "jadro": "$d = \\dfrac{a}{\\sqrt{h^2+k^2+l^2}}$, pro Si (111) **0,314 nm**.",
      "body": [
+      "dosazení: $d = \\dfrac{0{,}543}{\\sqrt{1^2+1^2+1^2}}$",
+      "výsledek: $d = 0{,}314$ nm",
       "$a$ = hrana krychle (mřížková konstanta)",
       "směr $[hkl]$ je v kubickém krystalu kolmý na rovinu $(hkl)$"
      ],
@@ -1023,8 +1025,10 @@
      "typ": "vzorec",
      "zkouska": "31",
      "otazka": "Pod jakým úhlem $\\theta$ odrazí roviny Si (111) záření $\\lambda = 0{,}154$ nm? Vzdálenost rovin je 0,314 nm, $n = 1$.",
-     "jadro": "$\\sin\\theta = \\dfrac{\\lambda}{2d} = 0{,}245$, tedy **$\\theta \\approx 14{,}2°$**.",
+     "jadro": "$\\sin\\theta = \\dfrac{n\\lambda}{2d}$, vyjde **$\\theta \\approx 14{,}2°$**.",
      "body": [
+      "dosazení: $\\sin\\theta = \\dfrac{0{,}154}{2\\cdot0{,}314}$",
+      "výsledek: $\\sin\\theta \\approx 0{,}245$",
       "0,154 nm je běžná rentgenka s mědí"
      ],
      "zdroj": "P03, s. 12; příklad mimo podklady"
@@ -1932,8 +1936,9 @@
      "typ": "vzorec",
      "zkouska": "68",
      "otazka": "Si má $n_i \\approx 10^{10}$ cm⁻³. Kolik je děr, když ho dotuješ $10^{16}$ donory na cm³?",
-     "jadro": "$p_0 = \\dfrac{n_i^2}{n_0} = \\dfrac{10^{20}}{10^{16}} =$ **$10^4$ cm⁻³**.",
+     "jadro": "$p_0 = \\dfrac{n_i^2}{n_0}$, vyjde **$10^4$ cm⁻³**.",
      "body": [
+      "dosazení: $p_0 = \\dfrac{(10^{10})^2}{10^{16}}$",
       "všechny donory jsou při 300 K ionizované, $n_0 = 10^{16}$ cm⁻³"
      ],
      "zdroj": "Vztah P08, s. 19; příklad mimo podklady"
@@ -2146,8 +2151,10 @@
      "typ": "vzorec",
      "zkouska": "78",
      "otazka": "Odhadni tepelnou vodivost mědi při 300 K z její elektrické vodivosti $6\\cdot10^7$ S/m.",
-     "jadro": "$\\kappa = L\\,T\\,\\sigma = 2{,}45\\cdot10^{-8}\\cdot300\\cdot6\\cdot10^7 \\approx$ **440 W/(m·K)**.",
+     "jadro": "$\\kappa = L\\,T\\,\\sigma$, vyjde asi **440 W/(m·K)**.",
      "body": [
+      "$L = 2{,}45\\cdot10^{-8}$ W·Ω/K²",
+      "dosazení: $\\kappa = 2{,}45\\cdot10^{-8}\\cdot300\\cdot6\\cdot10^7$",
       "tabulková hodnota je asi 400 W/(m·K)"
      ],
      "zdroj": "Vztah P12, s. 5; hodnoty mědi mimo podklady"
