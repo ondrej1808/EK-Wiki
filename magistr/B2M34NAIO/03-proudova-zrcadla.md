@@ -45,7 +45,7 @@ Poměr nezávisí na $V_{TH}$, $\mu$ ani teplotě, protože ty jsou u obou tranz
 
 ![Tři proudová zrcadla](magistr/B2M34NAIO/img/proudova-zrcadla.svg)
 
-*Překresleno podle: a) [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); b) [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); c) wide-swing je mimo přednášky*
+*Překresleno podle: a) [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); b) [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); c) [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)*
 
 Malosignálově [[3, s. 13–14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13): dioda M1 je odpor $1/g_{m1}$, na hradle M2 není signál ($v_{gs2}=0$), a proto [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=14)
 
@@ -55,21 +55,21 @@ $$
 
 **Zdroje ke kapitole**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=2), [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5), [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 13–14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13), [[3, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=14), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=2), [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5), [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 13–14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13), [[3, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=14), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22), [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
 ## Porovnání zapojení
 
-| | Jednoduché | Kaskódové | Wide-swing kaskóda *[mimo podklady předmětu]* |
+| | Jednoduché | Kaskódové | Wilsonovo |
 |---|---|---|---|
-| $R_{out}$ | $r_o$ | $\approx g_{m4}r_{o4}r_{o2}$ | $\approx g_{m4}r_{o4}r_{o2}$ |
-| $V_{OUT,min}$ | $V_{DSAT}$ | $V_{TH}+2V_{DSAT}$ | $2V_{DSAT}$ |
-| $V_{IN}$ | $V_{GS}$ | $2V_{GS}$ | $V_{GS}$ |
+| $R_{out}$ | $r_o$ | $\approx g_{m4}r_{o4}r_{o2}$ | asi polovina kaskody |
+| $V_{OUT,min}$ | $V_{DSAT}$ | $V_{TH}+2V_{DSAT}$ | $V_{TH}+2V_{DSAT}$ (viz rámeček níže) |
+| $V_{IN}$ | $V_{GS}$ | $2V_{GS}$ | $2V_{GS}$ |
 | Chyba z $V_{DS}$ | velká | velmi malá | velmi malá |
-| Navíc | – | 2 tranzistory | 2 tranzistory + předpětí $V_B$ |
+| Navíc | – | 2 tranzistory | 2 tranzistory |
 
-Jednoduché a kaskódové zrcadlo jsou v přednášce 03 [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 22–23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22), wide-swing ne. **Tabulka přednášky [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31):**
+Jednoduché a kaskódové zrcadlo jsou v přednášce 03 [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 22–23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22), Wilsonovo [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30). Řádky $V_{IN}$ a chyba z $V_{DS}$ jsou *[vlastní úvaha]*. **Tabulka přednášky [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31):**
 
 | Zrcadlo | $r_{out}$ | $V_{OUT,min}$ | Přesnost |
 |---|---|---|---|
@@ -87,7 +87,7 @@ $V_{ON}=V_{DSAT}$. Přesný výstupní odpor kaskody [[3, s. 24]](pdfviewer.html
 
 **Proč má klasická kaskóda tak velké minimum:** hradlo M4 je na $2V_{GS}=2V_{TH}+2V_{DSAT}$. Drain M2 je o $V_{GS4}$ níž, tedy na $V_{TH}+V_{DSAT}$, ačkoli by stačilo $V_{DSAT}$. Zbytečně se ztrácí jedno $V_{TH}$ *[vlastní odvození podle* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)*]*.
 
-**Wide-swing:** hradla kaskod se napájejí z $V_B=V_{TH}+2V_{DSAT}$, takže M1 i M2 mají $V_{DS}=V_{DSAT}$ (v praxi o 50–100 mV víc). Předpětí $V_B$ dělá např. diodový tranzistor s poměrem W/L čtyřikrát menším: jeho $V_{GS}-V_T$ je při stejném proudu dvojnásobné *[mimo podklady předmětu]*.
+**Wilson proti kaskodě:** zapojení je skoro stejné, jen dioda dole není ve vstupní větvi (M1), ale ve výstupní (M2) [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30). Kaskoda výstupní proud jen odstíní, Wilson ho **měří a opravuje**: $I_{OUT}$ stoupne → stoupne $V_{GS2}$ → M1 se víc otevře → hradlo M4 klesne → $I_{OUT}$ se vrátí. Dioda M3 srovná $V_{DS1}$ s $V_{DS2}$, takže zmizí systematická chyba *[vlastní úvaha]*.
 
 ### Odvození $R_{out}$ kaskódy
 
