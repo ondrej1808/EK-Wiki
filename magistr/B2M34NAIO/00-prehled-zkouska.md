@@ -94,7 +94,7 @@ Zisk [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page
 **MOSFET** ($\beta = \mu C_{ox}$ v A/V²; $U_T = kT/q \approx 25{,}9$ mV při 300 K [[19, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10); $n \approx 1{,}3$ až $1{,}5$ [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4))
 
 $$
-IC=\frac{I_D}{I_\square\,W/L},\quad I_\square = 2n\beta U_T^2,\quad W=\frac{I_D L}{I_\square\, IC},\quad \frac{g_m}{I_D}\Big|_{WI}=\frac{1}{nU_T},\quad \frac{g_m}{I_D}\Big|_{SI}=\frac{2}{V_{OV}}
+IC=\frac{I_D}{I_\square\,W/L},\quad I_\square = 2n\beta U_T^2,\quad W=\frac{I_D L}{I_\square\, IC},\quad \frac{g_m}{I_D}\Big|_{WI}=\frac{1}{nU_T},\quad \frac{g_m}{I_D}\Big|_{SI}=\frac{2}{V_{GS}-V_T}
 $$
 
 Inverzní koeficient a $I_\square$ [[10, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16), šířka [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19), slabá inverze [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), silná inverze [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17).

@@ -4,7 +4,7 @@
 >
 > - Oblast určuje IC: slabá inverze pod 0,1, střední 0,1–10, silná nad 10. **Saturace** je něco jiného: $V_{DS}>V_{DSAT}$ [[19, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13), [[3, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6).
 > - Silná inverze: $I_D=\frac{K'}{2}S(V_{GS}-V_T)^2$, $g_m=\sqrt{2K'SI_D}$, $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7).
-> - $g_m/I_D$ má maximum $\frac{1}{nU_T}\approx28$ V⁻¹ ve slabé inverzi, v silné je $\frac{2}{V_{OV}}$ [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17).
+> - $g_m/I_D$ má maximum $\frac{1}{nU_T}\approx28$ V⁻¹ ve slabé inverzi, v silné je $\frac{2}{V_{GS}-V_T}$ [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17).
 > - Zisk $=\frac{g_m}{I_D}\cdot I_Dr_{out}$: první činitel volí IC, druhý L [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12).
 > - Rozměr: $W=\frac{I_DL}{I_\square IC}$ [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19).
 
@@ -43,15 +43,25 @@
 
 *Překresleno podle: [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12)*
 
+> [!warning] Různé značky pro totéž napětí
+>
+> **$V_{GS}-V_T$** říká, o kolik je napětí na hradle nad prahovým. V těchto poznámkách se píše takhle, na slidech ale najdeš i:
+>
+> - **$V_{eff}$** v přednášce o zrcadlech [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)
+> - **$V_{OV}$** (anglicky *overdrive voltage*) ve cvičeních [[11, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=13), [[12, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=4)
+> - **$V_{DSAT}$, $V_{ON}$**: nejmenší $V_{DS}$ pro saturaci. V silné inverzi se rovná $V_{GS}-V_T$, ve slabé ne: tam je asi 100 mV, i když je $V_{GS}$ pod prahem *[vlastní úvaha]*.
+>
+> $V_T$ a $V_{TH}$ jsou totéž prahové napětí. Pozor na $U_T=kT/q$, to je **teplotní** napětí, asi 26 mV.
+
 | Oblast | Podmínka | Proud |
 |---|---|---|
-| Podprahová (slabá inverze, WI) | $V_{GS}<V_{TH}$, $V_{DS}\gtrsim 4U_T$ | $I_D\approx I_0\frac{W}{L}e^{(V_{GS}-V_{TH})/(nU_T)}$, difúze |
-| Lineární (triodová) | $V_{OV}>0$, $V_{DS}<V_{OV}$ | $\mu C_{ox}\frac{W}{L}\left(V_{OV}V_{DS}-\frac{V_{DS}^2}{2}\right)$ |
-| Saturace (silná inverze, SI) | $V_{DS}\ge V_{OV}$ | $\frac12\mu C_{ox}\frac{W}{L}V_{OV}^2(1+\lambda V_{DS})$ |
+| Podprahová (slabá inverze, WI) | $V_{GS}<V_T$, $V_{DS}\gtrsim 4U_T$ | $I_D\approx I_0\frac{W}{L}e^{(V_{GS}-V_T)/(nU_T)}$, difúze |
+| Lineární (triodová) | $V_{GS}>V_T$, $V_{DS}<V_{GS}-V_T$ | $\mu C_{ox}\frac{W}{L}\left((V_{GS}-V_T)V_{DS}-\frac{V_{DS}^2}{2}\right)$ |
+| Saturace (silná inverze, SI) | $V_{DS}\ge V_{GS}-V_T$ | $\frac12\mu C_{ox}\frac{W}{L}(V_{GS}-V_T)^2(1+\lambda V_{DS})$ |
 
 Oblasti [[3, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6), saturace [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), lineární a podprahová oblast [[16, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13), [[16, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=14) (tam s korekčními členy modelu BSIM, tady zjednodušeno).
 
-$V_{OV}=V_{GS}-V_{TH}$ je překročení prahu (V), $\mu$ pohyblivost (m²/Vs), $C_{ox}=\varepsilon_{ox}/t_{ox}$ kapacita oxidu na plochu (F/m²), $\lambda$ modulace délky kanálu (1/V) [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12). U PMOS platí totéž s absolutními hodnotami *[vlastní úvaha]*.
+$V_{GS}-V_T$ je napětí hradla nad prahem (V), $\mu$ pohyblivost (m²/Vs), $C_{ox}=\varepsilon_{ox}/t_{ox}$ kapacita oxidu na plochu (F/m²), $\lambda$ modulace délky kanálu (1/V) [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12). U PMOS platí totéž s absolutními hodnotami *[vlastní úvaha]*.
 
 > [!important] Chyták
 >
@@ -59,8 +69,9 @@ $V_{OV}=V_{GS}-V_{TH}$ je překročení prahu (V), $\mu$ pohyblivost (m²/Vs), $
 
 **Zdroje ke kapitole**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5), [[3, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6)
-- [12] BARRI, D. *Differential Pair (DP) in ICs*: [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14), [[12, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=16)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5), [[3, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)
+- [11] BARRI, D. *Current Mirrors (CM) in ICs*: [[11, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=13)
+- [12] BARRI, D. *Differential Pair (DP) in ICs*: [[12, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=4), [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14), [[12, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=16)
 - [16] *Model tranzistoru MOSFET*: [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12), [[16, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13), [[16, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=14)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
@@ -106,7 +117,7 @@ $$
 
 | Parametr | Definice | Silná inverze | Slabá inverze |
 |---|---|---|---|
-| $g_m$ (S) | $\partial I_D/\partial V_{GS}$ | $\sqrt{2\mu C_{ox}\frac{W}{L}I_D}=\frac{2I_D}{V_{OV}}$ | $\frac{I_D}{nU_T}$ |
+| $g_m$ (S) | $\partial I_D/\partial V_{GS}$ | $\sqrt{2\mu C_{ox}\frac{W}{L}I_D}=\frac{2I_D}{V_{GS}-V_T}$ | $\frac{I_D}{nU_T}$ |
 | $g_{ds}=1/r_o$ (S) | $\partial I_D/\partial V_{DS}$ | $\lambda I_D=I_D/V_A$ | $I_D/V_A$ |
 | $g_{mb}$ (S) | $\partial I_D/\partial V_{BS}$ | $(n-1)g_m$ | $(n-1)g_m$ |
 
@@ -119,7 +130,7 @@ Earlyho napětí $V_A=1/\lambda$ (V) je přibližně **úměrné L**, proto $r_o
 > **Kapacity v saturaci:** $C_{gs}\approx\frac23WLC_{ox}+WC_{ov}$, $C_{gd}\approx WC_{ov}$ (jen přesah hradla): [[16, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=16), rov. 4.4.59, a [[16, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=15), rov. 4.4.55.
 >
 > **Tranzitní kmitočet** (proudové zesílení nakrátko klesne na 1):
-> $f_T=\dfrac{g_m}{2\pi(C_{gs}+C_{gd})}\approx\dfrac{3\mu V_{OV}}{4\pi L^2}$ v silné inverzi *[vlastní odvození podle* [[16, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=16)*]*.
+> $f_T=\dfrac{g_m}{2\pi(C_{gs}+C_{gd})}\approx\dfrac{3\mu (V_{GS}-V_T)}{4\pi L^2}$ v silné inverzi *[vlastní odvození podle* [[16, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=16)*]*.
 >
 > **Vlastní zisk** $A_i=g_mr_o=\frac{g_m}{I_D}V_A$ je největší zisk jednoho tranzistoru s ideální proudovou zátěží *[vlastní odvození podle* [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)*]*.
 
@@ -162,14 +173,14 @@ $$
 | Oblast | IC | $g_m/I_D$ | $V_{DSAT}$ | Použití |
 |---|---|---|---|---|
 | WI | < 0,1 | $\frac{1}{nU_T}\approx$ 25–30 V⁻¹ | ≈ 100 mV | diferenční pár (max. $g_m$ na proud) |
-| MI | 0,1–10 | $\approx\frac{1}{nU_T+V_{OV}/2}$, okolo 15–25 | 100–240 mV | kompromis, nízké napájení |
-| SI | > 10 | $\frac{2}{V_{OV}}=\sqrt{\frac{2\mu C_{ox}W/L}{I_D}}$, 6–10 | 200–300 mV | proudová zrcadla |
+| MI | 0,1–10 | $\approx\frac{1}{nU_T+(V_{GS}-V_T)/2}$, okolo 15–25 | 100–240 mV | kompromis, nízké napájení |
+| SI | > 10 | $\frac{2}{V_{GS}-V_T}=\sqrt{\frac{2\mu C_{ox}W/L}{I_D}}$, 6–10 | 200–300 mV | proudová zrcadla |
 
 Oblasti a vztahy pro slabou a střední inverzi [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), silná inverze [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17), hodnoty a použití [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14), volba pro zrcadla [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17).
 
-**Kvadratický zákon selhává ve WI a MI**, proto se návrh nedělá z $V_{OV}$, ale z nasimulované křivky $g_m/I_D$ [[10, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=14).
+**Kvadratický zákon selhává ve WI a MI**, proto se návrh nedělá z $V_{GS}-V_T$, ale z nasimulované křivky $g_m/I_D$ [[10, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=14).
 
-**Odvození pro SI:** vydělím $g_m=\mu C_{ox}\frac WLV_{OV}$ proudem $I_D=\frac12\mu C_{ox}\frac WLV_{OV}^2$ a dostanu $\frac{2}{V_{OV}}$. Odtud pomůcka $V_{DSAT}\approx\frac{2}{g_m/I_D}$ [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17), [[11, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=13).
+**Odvození pro SI:** vydělím $g_m=\mu C_{ox}\frac WL(V_{GS}-V_T)$ proudem $I_D=\frac12\mu C_{ox}\frac WL(V_{GS}-V_T)^2$ a dostanu $\frac{2}{V_{GS}-V_T}$. Odtud pomůcka $V_{DSAT}\approx\frac{2}{g_m/I_D}$ [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17), [[11, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=13).
 
 > [!warning] Mimo podklady: spojitý vztah pro ruční výpočet (EKV)
 >

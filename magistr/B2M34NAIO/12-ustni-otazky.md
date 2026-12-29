@@ -214,13 +214,13 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](p
 
 ## MOSFET a gm/ID
 
-### Proč se navrhuje přes gm/ID a ne přes $V_{OV}$?
+### Proč se navrhuje přes gm/ID a ne přes $V_{GS}-V_T$?
 
 > **⚡ Rychlá odpověď**
 >
 > Kvadratický zákon platí jen v silné inverzi. $g_m/I_D$ je spojité přes všechny oblasti, bere se ze simulace a přímo vstupuje do zisku [[10, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=14), [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15).
 
-**Zkratky:** $V_{OV}$ = překročení prahu, $V_{GS}-V_{TH}$ · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $I_\square$ = technologický proud pro W/L = 1 · $K'$ = technologická konstanta $\mu C_{ox}$ (A/V²)
+**Zkratky:** $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $I_\square$ = technologický proud pro W/L = 1 · $K'$ = technologická konstanta $\mu C_{ox}$ (A/V²)
 
 **📝 Vysvětlení**
 
@@ -242,11 +242,11 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](p
 >
 > $\frac{1}{nU_T}$, u HV NMOS asi 28 V⁻¹, dosažené ve slabé inverzi [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4). BJT má $\frac{1}{U_T}\approx38{,}7$ V⁻¹ *[mimo podklady předmětu]*.
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $n$ = sklonový součinitel ve slabé inverzi, asi 1,3–1,5 · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · **HV** = vysokonapěťový tranzistor (tlustší oxid) · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **BJT** = bipolární tranzistor · $V_{OV}$ = překročení prahu, $V_{GS}-V_{TH}$
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $n$ = sklonový součinitel ve slabé inverzi, asi 1,3–1,5 · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · **HV** = vysokonapěťový tranzistor (tlustší oxid) · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **BJT** = bipolární tranzistor · $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$)
 
 **📝 Vysvětlení**
 
-Ve slabé inverzi je proud exponenciální jako u BJT [[19, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=14), ale hradlo ovládá povrchový potenciál jen z části ($1/n$), protože tvoří kapacitní dělič s ochuzenou vrstvou [[19, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=8). Proto $g_m=\frac{I_D}{nU_T}$ [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15). V silné inverzi už jen $\frac{g_m}{I_D}=\frac{2}{V_{OV}}$, tedy 6–10 V⁻¹ [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17), [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14).
+Ve slabé inverzi je proud exponenciální jako u BJT [[19, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=14), ale hradlo ovládá povrchový potenciál jen z části ($1/n$), protože tvoří kapacitní dělič s ochuzenou vrstvou [[19, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=8). Proto $g_m=\frac{I_D}{nU_T}$ [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15). V silné inverzi už jen $\frac{g_m}{I_D}=\frac{2}{V_{GS}-V_T}$, tedy 6–10 V⁻¹ [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17), [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14).
 
 **Zdroje k otázce**
 
@@ -282,11 +282,11 @@ $A_i=g_mr_o$ a $r_o=V_A/I_D$ [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO
 >
 > **Saturace** se týká napětí: $V_{DS}>V_{DSAT}$ [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23). **Silná inverze** se týká proudové hustoty: IC > 10 [[19, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
 
-**Zkratky:** $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · $V_{OV}$ = překročení prahu, $V_{GS}-V_{TH}$
+**Zkratky:** $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$)
 
 **📝 Vysvětlení**
 
-Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **slabé inverzi a zároveň v saturaci** [[12, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=16), [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25). Ve slabé inverzi je $V_{DSAT}\approx4U_T\approx100$ mV [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16), v silné zhruba $V_{OV}$, tedy 200–300 mV [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17).
+Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **slabé inverzi a zároveň v saturaci** [[12, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=16), [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25). Ve slabé inverzi je $V_{DSAT}\approx4U_T\approx100$ mV [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16), v silné zhruba $V_{GS}-V_T$, tedy 200–300 mV [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17).
 
 **Zdroje k otázce**
 

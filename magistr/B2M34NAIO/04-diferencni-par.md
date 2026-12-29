@@ -106,7 +106,7 @@ $$
 I_{D1}-I_{D2}=\sqrt{2I_{TAIL}K}\;V_{ID}\sqrt{1-\frac{K}{2I_{TAIL}}V_{ID}^2}
 $$
 
-Celý proud se překlopí při $\lvert V_{ID}\rvert=\sqrt{I_{TAIL}/K}=\sqrt2\,V_{OV}$ *[vlastní odvození podle* [[17, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2)*]*. Zkreslení je hlavně 3. harmonická [[17, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3). Linearitu zlepší **degenerační odpory** ve zdrojích: $g_m'=\frac{g_m}{1+g_mR}$ [[17, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=4).
+Celý proud se překlopí při $\lvert V_{ID}\rvert=\sqrt{I_{TAIL}/K}=\sqrt2\,(V_{GS}-V_T)$ *[vlastní odvození podle* [[17, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2)*]*. Zkreslení je hlavně 3. harmonická [[17, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3). Linearitu zlepší **degenerační odpory** ve zdrojích: $g_m'=\frac{g_m}{1+g_mR}$ [[17, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=4).
 
 Ve slabé inverzi je to $\tanh\!\left(\frac{V_{ID}}{2nU_T}\right)$ [[19, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18), překlopení stačí asi 100–150 mV *[vlastní výpočet]*.
 

@@ -87,7 +87,7 @@ $V_{ON}=V_{DSAT}$. Přesný výstupní odpor kaskody [[3, s. 24]](pdfviewer.html
 
 **Proč má klasická kaskóda tak velké minimum:** hradlo M4 je na $2V_{GS}=2V_{TH}+2V_{DSAT}$. Drain M2 je o $V_{GS4}$ níž, tedy na $V_{TH}+V_{DSAT}$, ačkoli by stačilo $V_{DSAT}$. Zbytečně se ztrácí jedno $V_{TH}$ *[vlastní odvození podle* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)*]*.
 
-**Wide-swing:** hradla kaskod se napájejí z $V_B=V_{TH}+2V_{DSAT}$, takže M1 i M2 mají $V_{DS}=V_{DSAT}$ (v praxi o 50–100 mV víc). Předpětí $V_B$ dělá např. diodový tranzistor s poměrem W/L čtyřikrát menším: jeho $V_{OV}$ je při stejném proudu dvojnásobné *[mimo podklady předmětu]*.
+**Wide-swing:** hradla kaskod se napájejí z $V_B=V_{TH}+2V_{DSAT}$, takže M1 i M2 mají $V_{DS}=V_{DSAT}$ (v praxi o 50–100 mV víc). Předpětí $V_B$ dělá např. diodový tranzistor s poměrem W/L čtyřikrát menším: jeho $V_{GS}-V_T$ je při stejném proudu dvojnásobné *[mimo podklady předmětu]*.
 
 ### Odvození $R_{out}$ kaskódy
 
@@ -132,7 +132,7 @@ $$
 \frac{\Delta I}{I}\approx(\lambda_2V_{DS2}-\lambda_1V_{DS1})+\frac{KP_2-KP_1}{KP}-\frac{2(V_{T2}-V_{T1})}{V_{GS}-V_T}
 $$
 
-(Slide uvádí jen rozdíly; koeficient u $V_T$ je z derivace kvadratického zákona, $g_m/I_D=2/V_{OV}$.) *[vlastní úvaha]* Graf na [[3, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=9): pro $\lambda$ = 0,01 / 0,015 / 0,02 V⁻¹ je chyba při 5 V asi 5 / 7 / 9,5 %.
+(Slide uvádí jen rozdíly; koeficient u $V_T$ je z derivace kvadratického zákona, $g_m/I_D=2/(V_{GS}-V_T)$.) *[vlastní úvaha]* Graf na [[3, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=9): pro $\lambda$ = 0,01 / 0,015 / 0,02 V⁻¹ je chyba při 5 V asi 5 / 7 / 9,5 %.
 
 **Reference s odporem na VDD [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8):** $I_{REF}=\frac{V_{DD}-V_{GS}}{R}$. Citlivost $S^{I}_{VDD}\approx1$: o kolik procent se změní VDD, o tolik se změní i proud. Proto se používá referenční zdroj ([kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md)) [[9, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3).
 

@@ -246,7 +246,7 @@
      "id": "par-prevodni",
      "typ": "nakresli",
      "otazka": "Nakresli závislost proudů obou větví páru na $V_{ID}$ v silné inverzi. Kdy se celý proud překlopí?",
-     "jadro": "Dvě křivky, které se kříží v nule na $I_5/2$. Celý proud teče jednou větví při $\\lvert V_{ID}\\rvert=\\sqrt2\\,V_{OV}$, kde $V_{OV}$ je klidové překročení prahu.",
+     "jadro": "Dvě křivky, které se kříží v nule na $I_5/2$. Celý proud teče jednou větví při $\\lvert V_{ID}\\rvert=\\sqrt2\\,(V_{GS}-V_T)$, kde $V_{GS}-V_T$ je klidové napětí hradla nad prahem.",
      "proc": "Za touto mezí už další vstup proud nezmění. Tehdy výstup přebíhá rychlostí danou zdrojem $I_5$.",
      "obrazek": "magistr/B2M34NAIO/img/dif-par-prevod.svg",
      "zdroj": "[IAS-OTA (IASA), s. 2](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2); mimo NAIO"
@@ -1290,7 +1290,7 @@
     {
      "id": "gmid-proc",
      "typ": "vysvetli",
-     "otazka": "Proč se ve cvičení navrhuje přes $g_m/I_D$ a ne přes $V_{OV}$?",
+     "otazka": "Proč se ve cvičení navrhuje přes $g_m/I_D$ a ne přes $V_{GS}-V_T$?",
      "jadro": "Kvadratický zákon platí jen v silné inverzi. $g_m/I_D$ je spojité přes všechny oblasti, odečte se ze simulace a přímo vstupuje do zisku.",
      "body": [
       "$\\lvert A_V\\rvert=\\frac{g_m}{I_D}\\cdot I_Dr_{out}$",
@@ -1350,7 +1350,7 @@
      "id": "vdsat-velikost",
      "typ": "odhad",
      "otazka": "Jak velké je přibližně $V_{DSAT}$ ve slabé inverzi a jak velké v silné?",
-     "jadro": "Ve slabé asi $4U_T\\approx$ **100 mV** a s proudem se skoro nemění. V silné zhruba $V_{OV}$, u zrcadel 200–300 mV.",
+     "jadro": "Ve slabé asi $4U_T\\approx$ **100 mV** a s proudem se skoro nemění. V silné zhruba $V_{GS}-V_T$, u zrcadel 200–300 mV.",
      "zdroj": "[cvičení 004, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=13); 004, s. 17"
     },
     {
