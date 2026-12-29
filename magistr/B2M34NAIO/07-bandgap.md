@@ -85,6 +85,12 @@ při $I_1=I_2$ a $A_2=N A_1$. Vypadlo $J_S$, tedy veškerá závislost na proces
 
 *Překresleno podle: [[9, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12)*
 
+**Kde je které $V_{BE}$** (fialově, vždy od báze k emitoru)**:**
+
+- $V_{BE1}$: z báze Q1 do jeho emitoru, tedy až na horní konec $R_1$.
+- $V_{BE2}$: z báze Q2 do jeho emitoru, tedy na horní konec $R_2$. Je menší, protože Q2 má větší plochu.
+- $\Delta V_{BE}$: na odporu $R_2$. Báze jsou spojené, proto $V_{BE1}=V_{BE2}+\Delta V_{BE}$ *[vlastní odvození]*.
+
 **Funkce krok za krokem:**
 1. OZ řídí báze tak, aby kolektory měly stejné napětí. Protože $R_3=R_4$, je $I_1=I_2=I$ [[9, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12).
 2. Q2 má 8× větší plochu, tedy menší $V_{BE}$. Rozdíl $\Delta V_{BE}$ zůstane na $R_2$: $I_2=\Delta V_{BE}/R_2$, **proud je PTAT** [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14).
