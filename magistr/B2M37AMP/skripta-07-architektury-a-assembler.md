@@ -48,6 +48,10 @@ Oba procesory implementují **stejnou ISA x86-64** a ISA je stabilní rozhraní,
 
 **📝 Vysvětlení**
 
+![Tři instrukce v pětistupňové pipeline](magistr/B2M37AMP/img/s07-pipeline.svg)
+
+*Vlastní obrázek podle* [[1, s. 134]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=139), [[8, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=9)*.*
+
 Každá instrukce v jakékoli ISA musí projít stejnými logickými kroky. Proto mají moderní procesory podobnou kostru [[1, s. 134]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=139), [[8, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=9):
 1. **Fetch:** načtení instrukce z paměti podle PC, posun PC [[1, s. 134]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=139), [[8, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=9).
 2. **Decode:** dekódování opkódu, čtení zdrojových registrů, generování řídicích signálů [[1, s. 134]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=139), [[8, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=9).
@@ -149,15 +153,22 @@ To podpořilo RISC: omezit sadu na minimum rychlých jednotných instrukcí a zb
 >
 > ```
 > LDR R1, [R0]
-> SUB R4, R5, R6    ; přesunutá nezávislá instrukce
-> ADD R2, R1, R3    ; R1 už je k dispozici
+> ; přesunutá instrukce, na R1 nečeká
+> SUB R4, R5, R6
+> ; R1 už je k dispozici
+> ADD R2, R1, R3
 > ```
 
 **📝 Vysvětlení**
 
+![Čekání po LDR a jeho odstranění přeskupením](magistr/B2M37AMP/img/s07-hazard.svg)
+
+*Vlastní obrázek podle* [[1, s. 139]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=144), [[8, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=23)*.*
+
 ```
 LDR R1, [R0]      ; načtení
-ADD R2, R1, R3    ; potřebuje R1 hned → load-use stall
+; potřebuje R1 hned → load-use stall
+ADD R2, R1, R3
 SUB R4, R5, R6    ; nezávislá
 ```
 
@@ -300,7 +311,8 @@ Průchod polem:
 Smyčka načte prvek a zároveň posune ukazatel, čítač jde dolů k nule [[1, s. 147]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=152), [[8, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=54).
 
 ```
-loop:  LDR  R1, [R0], #4   ; načti prvek a posuň ukazatel na další
+; načti prvek a posuň ukazatel na další
+loop:  LDR  R1, [R0], #4
        ADD  R2, R2, R1
        SUBS R3, R3, #1
        BNE  loop
@@ -339,9 +351,12 @@ V sadě Thumb-2 už každá instrukce pole podmínky nenese a podmíněné vykon
 > **⚡ Rychlá odpověď**
 >
 > ```
->     LDR  R0, [R1]       ; načti hodnotu z adresy v R1
->     ADDS R0, R0, #1     ; uprav (inkrement)
->     STR  R0, [R1]       ; ulož zpět
+> ; načti hodnotu z adresy v R1
+> LDR  R0, [R1]
+> ; uprav: přičti 1
+> ADDS R0, R0, #1
+> ; ulož zpět
+> STR  R0, [R1]
 > ```
 >
 > Vzor plyne z load/store architektury: aritmetika běží jen mezi registry [[1, s. 145]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=150), [[1, s. 146]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=151), [[8, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=45). Sekvence **není atomická**: pro sdílenou proměnnou je potřeba kritická sekce [[1, s. 78]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=83), [[4, s. 86]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=86) nebo `LDREX`/`STREX` [[1, s. 158]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=163), [[9, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=38).

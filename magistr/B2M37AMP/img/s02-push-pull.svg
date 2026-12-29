@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 236" width="380" height="236" font-family="Arial, sans-serif">
+<rect width="380" height="236" fill="#fff"/>
+<text x="76" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">Push-pull</text>
+<text x="280" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">Open-drain (I²C)</text>
+<text x="60" y="36" text-anchor="middle" font-size="12" fill="#111">VDD</text>
+<polyline points="60,40 60,52" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="34" y="52" width="52" height="34" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="60.0" y="65.8" text-anchor="middle" font-size="12.5" fill="#111">spínač</text>
+<text x="60.0" y="80.8" text-anchor="middle" font-size="12.5" fill="#111">P</text>
+<polyline points="60,86 60,122" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="34" y="122" width="52" height="34" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="60.0" y="135.8" text-anchor="middle" font-size="12.5" fill="#111">spínač</text>
+<text x="60.0" y="150.8" text-anchor="middle" font-size="12.5" fill="#111">N</text>
+<polyline points="60,156 60,172" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="51,172 69,172" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="54,176 66,176" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="57,180 63,180" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="60" cy="104" r="3" fill="#111"/>
+<polyline points="130.7,100.7 138,104 130.7,107.3 130.7,100.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="60,104 138,104" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="112" y="98" text-anchor="middle" font-size="12" fill="#111">výstup</text>
+<polyline points="164,26 164,226" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="212" y="36" text-anchor="middle" font-size="12" fill="#111">VDD</text>
+<polyline points="212,40 212,46" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="212,82 212,88" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="206" y="46" width="12" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="223" y="68.0" text-anchor="start" font-size="12" fill="#111">pull-up</text>
+<polyline points="186,88 372,88" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="212" cy="88" r="3" fill="#111"/>
+<text x="340" y="82" text-anchor="middle" font-size="12" fill="#111">SDA</text>
+<circle cx="244" cy="88" r="3" fill="#111"/>
+<polyline points="244,88 244,112" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="208" y="112" width="72" height="44" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="244.0" y="130.8" text-anchor="middle" font-size="12.5" fill="#111">zařízení A</text>
+<text x="244.0" y="145.8" text-anchor="middle" font-size="12.5" fill="#111">spínač N</text>
+<polyline points="244,156 244,172" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="235,172 253,172" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="238,176 250,176" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="241,180 247,180" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="330" cy="88" r="3" fill="#111"/>
+<polyline points="330,88 330,112" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="294" y="112" width="72" height="44" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="330.0" y="130.8" text-anchor="middle" font-size="12.5" fill="#111">zařízení B</text>
+<text x="330.0" y="145.8" text-anchor="middle" font-size="12.5" fill="#111">spínač N</text>
+<polyline points="330,156 330,172" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="321,172 339,172" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="324,176 336,176" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="327,180 333,180" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="76" y="202" text-anchor="middle" font-size="12" fill="#111">budí 1 i 0</text>
+<text x="272" y="202" text-anchor="middle" font-size="12" fill="#111">zařízení budí jen 0,</text>
+<text x="272" y="218" text-anchor="middle" font-size="12" fill="#111">jedničku dělá pull-up</text>
+</svg>

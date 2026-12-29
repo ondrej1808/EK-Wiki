@@ -161,7 +161,16 @@ TC se čeká před přepnutím směru RS-485, vypnutím USART nebo uspáním. P�
 
 **📝 Vysvětlení**
 
-Přijímač se synchronizuje jen na **hranu start bitu** a vzorkuje uprostřed symbolu [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40), chyba se pak sčítá celý rámec. U 8N1 se střed stop bitu vzorkuje po 9,5 bitu a posun musí být menší než půl bitu: $0{,}5/9{,}5 = $ **5,3 %** celkem teoreticky *[vlastní výpočet]*. Část spotřebuje nejistota vzorkování (1/16 bitu), proto se v praxi počítá asi **±2 % na každou stranu** [[7, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43). Delší rámec = menší tolerance.
+Přijímač se synchronizuje jen na **hranu start bitu** a vzorkuje uprostřed symbolu [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40). Chyba se pak sčítá celý rámec. Hledám největší rozdíl rychlostí, při kterém se ještě trefí do stop bitu:
+
+$$\delta_{max} = \frac{0{,}5}{9{,}5}$$
+
+- 0,5 bitu: dovolený posun, vzorek je uprostřed bitu
+- 9,5 bitu: vzdálenost od hrany start bitu do středu stop bitu (start + 8 dat + půl stopu)
+
+$$\delta_{max} = 0{,}053 = 5{,}3\ \%$$
+
+**Výsledek: 5,3 % celkem teoreticky** *[vlastní výpočet]*. Část spotřebuje nejistota vzorkování (1/16 bitu), proto se v praxi počítá asi **±2 % na každou stranu** [[7, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43). Delší rámec = menší tolerance.
 
 ### 13. Co limituje rychlost I²C?
 
@@ -171,7 +180,19 @@ Přijímač se synchronizuje jen na **hranu start bitu** a vzorkuje uprostřed s
 
 **📝 Vysvětlení**
 
-**Náběžná hrana.** Výstupy jsou s otevřeným kolektorem, do 1 táhne vodič jen pull-up [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), který nabíjí kapacitu sběrnice: $t_r = 0{,}8473\,R_P C_b$ [[28, s. 50]](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=50), [[7, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=27). Pro 4,7 kΩ a 100 pF je to 398 ns *[vlastní výpočet]*: na 100 kHz (max. 1000 ns) stačí, na 400 kHz (max. 300 ns) ne [[28, s. 44]](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=44). Menší $R_P$ hranu zrychlí, ale omezuje ho proud 3 mA [[7, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=27). Dále brzdí **clock stretching** a potvrzování [[1, s. 122]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=127), [[7, s. 20]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=20).
+**Náběžná hrana.** Výstupy jsou s otevřeným kolektorem, do 1 táhne vodič jen pull-up [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), který nabíjí kapacitu sběrnice [[28, s. 50]](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=50), [[7, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=27):
+
+$$t_r = 0{,}8473 \cdot R_P \cdot C_b$$
+
+- $t_r$: doba náběhu z 30 na 70 % (s)
+- $R_P$ = 4,7 kΩ: pull-up
+- $C_b$ = 100 pF: kapacita vodičů a vstupů
+
+$$t_r = 0{,}8473 \cdot 4700\ \Omega \cdot 100\ \text{pF} = 398\ \text{ns}$$
+
+**Výsledek: 398 ns** *[vlastní výpočet]*. Na 100 kHz (max. 1000 ns) stačí, na 400 kHz (max. 300 ns) ne [[28, s. 44]](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=44).
+
+Menší $R_P$ hranu zrychlí, ale omezuje ho proud 3 mA [[7, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=27). Dále brzdí **clock stretching** a potvrzování [[1, s. 122]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=127), [[7, s. 20]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=20).
 
 ### 14. Jakou hodnotu mají vymazané buňky EEPROM?
 

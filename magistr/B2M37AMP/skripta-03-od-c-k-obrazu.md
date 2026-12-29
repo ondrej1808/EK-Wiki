@@ -42,6 +42,7 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 83]](pdfviewer.html?file=magis
 > **⚡ Rychlá odpověď**
 >
 > - **Síla:** generuje kód, který C neumí (`##` slepí tokeny, podmíněný překlad, X-makra) [[1, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=66), [[4, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=19), [[4, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=24).
+> - **Příklad `##`:** po `#define ISR(n) void n##_IRQHandler(void)` se `ISR(TIM2)` přepíše na `void TIM2_IRQHandler(void)` *[vlastní příklad podle* [[1, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=66)*]*.
 > - **Nebezpečí:** žádná typová kontrola, vícenásobné vyhodnocení argumentu (`MAX(i++, j)`), nesrozumitelné chyby, debugger makra nevidí [[1, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=67), [[4, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=27).
 
 **📝 Vysvětlení**
@@ -130,6 +131,10 @@ MISRA-C používání maker omezuje a dává přednost jazykovým prostředkům 
 
 **📝 Vysvětlení**
 
+![Fáze překladu od zdrojového kódu po ELF](magistr/B2M37AMP/img/s03-preklad.svg)
+
+*Vlastní obrázek podle* [[1, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=64), [[4, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=9)*.*
+
 1. **Preprocesor:** vloží hlavičky (`#include`), rozvine makra a odstraní komentáře. Výstupem je čistý C kód (`.i`) [[1, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=65), [[4, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=11).
 2. **Překladač:** lexikální, syntaktická a sémantická analýza, mezikód, optimalizace a generování assembleru (`.s`) [[1, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=68), [[4, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=30).
 3. **Assembler:** převod na strojový kód. Vznikne objektový soubor (`.o`) se sekcemi, tabulkou symbolů a relokacemi [[4, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=13).
@@ -162,7 +167,12 @@ Na zásobník se ukládá **LR**, jinak by vnořené volání ztratilo návratov
 **📝 Vysvětlení**
 
 ```c
-int sum(const int *a, int n) { int s = 0; for (int i = 0; i < n; i++) s += a[i]; return s; }
+int sum(const int *a, int n) {
+    int s = 0;
+    for (int i = 0; i < n; i++)
+        s += a[i];
+    return s;
+}
 ```
 
 - **Zmizí index a rámec zásobníku:** stačí registry r0–r3, žádný `push`/`pop`, návrat přes `bx lr` [[1, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [[1, s. 66]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=71), [[4, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=41).
@@ -269,6 +279,10 @@ Na **rozhraní funkcí** musí být SP dělitelný 8 [[1, s. 70]](pdfviewer.html
 > - **Hlídání přetečení:** strážní vzorek na dně (canary) nebo MPU [[1, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=76), [[1, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=82), [[4, s. 83]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=83), u ARMv8-M registr PSPLIM [[10, s. 81]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=81).
 
 **📝 Vysvětlení**
+
+![Rámec funkce na zásobníku](magistr/B2M37AMP/img/s03-ramec-funkce.svg)
+
+*Vlastní obrázek podle* [[1, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [[4, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=38)*.*
 
 Zásobník roste dolů. Typický rámec od vyšších adres:
 1. argumenty nad 4 (uložené volajícím), [[1, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=70), [[1, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=76), [[4, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec03-2026.pdf&page=38)

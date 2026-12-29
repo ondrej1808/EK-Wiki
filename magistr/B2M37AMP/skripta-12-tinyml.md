@@ -300,6 +300,10 @@ Výstupem tréninku je **sada naučených vah** spolu s popisem sítě [[1, s. 2
 
 **📝 Vysvětlení**
 
+![Symetrická a asymetrická kvantizace na int8](magistr/B2M37AMP/img/s12-kvantizace.svg)
+
+*Vlastní obrázek podle* [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=27)*.*
+
 Afinní kvantizace: $r = S\,(q - Z)$ [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=27)
 - **scale $S$:** krok, tedy reálná hodnota jednoho LSB [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=27); $S = (r_{max} - r_{min})/(q_{max} - q_{min})$ *[vlastní úvaha]*,
 - **zero-point $Z$:** celé číslo, které odpovídá reálné **nule** [[1, s. 217]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=222), [[13, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=27).
@@ -389,6 +393,10 @@ Součin dvou int8 je až 16bitový a **součet stovek až tisíců** součinů (
 > **Tensor arena** je jeden předem alokovaný blok RAM pro všechny aktivace. Tenzory mají omezenou životnost a paměť se znovu použije, takže velikost určuje **maximum současně živých tenzorů**, ne součet [[1, s. 220]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=225), [[13, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=38).
 
 **📝 Vysvětlení**
+
+![Životnost tenzorů a velikost areny](magistr/B2M37AMP/img/s12-arena.svg)
+
+*Vlastní obrázek podle* [[1, s. 220]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=225), [[13, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=38)*.*
 
 **Tensor arena** je **jeden předem alokovaný souvislý blok RAM**, ze kterého runtime (TFLM) přiděluje paměť pro **všechny tenzory aktivací** a mezivýsledky během inference (plus pomocné buffery) [[1, s. 220]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=225), [[13, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=38).
 
@@ -515,6 +523,10 @@ Signál vzorkovaný 16 kHz se rozdělí na rámce 30 ms s krokem 10 ms a násob�
 
 **📝 Vysvětlení**
 
+![Inverted residual blok](magistr/B2M37AMP/img/s12-residual.svg)
+
+*Vlastní obrázek podle* [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57)*.*
+
 Skládá se z:
 1. **1×1 pointwise konvoluce, expanze:** rozšíří počet kanálů ($t$-krát, typicky 6×), + ReLU6, [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57)
 2. **3×3 depthwise konvoluce:** prostorová filtrace **každého kanálu zvlášť**, + ReLU6, [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57)
@@ -523,7 +535,22 @@ Skládá se z:
 
 „Inverted“ znamená úzký → široký → úzký (opak klasického bottlenecku) [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57).
 
-**Méně parametrů:** plná konvoluce 3×3 se 64 vstupními a 64 výstupními kanály má $9 \cdot 64 \cdot 64 \approx 37\,000$ vah, rozdělená na depthwise a 1×1 zhruba 10× méně [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57). Přesně $9 \cdot 64 + 64 \cdot 64 = 4672$, tedy 7,9× méně *[vlastní výpočet podle* [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228)*]*. Mezi bloky se předávají jen **úzké tenzory**, takže je menší i paměť aktivací *[vlastní úvaha]*.
+**Méně parametrů:** porovnám počet vah pro 64 vstupních a 64 výstupních kanálů [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57).
+
+Plná konvoluce 3×3 má filtr přes všechny kanály:
+
+$$9 \cdot 64 \cdot 64 = 36\,864$$
+
+Depthwise 3×3 má jeden filtr na kanál, míchání kanálů udělá 1×1:
+
+$$9 \cdot 64 + 64 \cdot 64 = 4672$$
+
+- 9: vah v okně 3×3
+- 64: počet kanálů
+
+$$\frac{36\,864}{4672} = 7{,}9$$
+
+**Výsledek: 7,9× méně vah** *[vlastní výpočet podle* [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228)*]*, skripta uvádějí zhruba 10× [[1, s. 223]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=228), [[13, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=57). Mezi bloky se předávají jen **úzké tenzory**, takže je menší i paměť aktivací *[vlastní úvaha]*.
 
 **Kompromis a NPU:** na CPU rozhoduje počet MAC, proto se depthwise vyplatí. NPU má velké pole MAC jednotek a tentýž model na něm běží při zlomku energie [[1, s. 224]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=229), [[13, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec12-2026.pdf&page=58). Rozhoduje tam **aritmetická intenzita**, tedy počet operací na přenesený bajt [[1, s. 161]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=166), [[9, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=58). Depthwise ji má nízkou, pole nevytíží a brzdí ji přenosy, takže se může vyplatit **plná konvoluce** s víc parametry a menším počtem vrstev *[vlastní úvaha]*.
 

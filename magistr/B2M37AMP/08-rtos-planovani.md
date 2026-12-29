@@ -27,18 +27,24 @@ SemaphoreHandle_t i2c_mutex;
 void EXTI15_10_IRQHandler(void) {
     BaseType_t woken = pdFALSE;
     EXTI->PR = (1u << 13);
-    // Z ISR se vzdy vola varianta ...FromISR() (nesmi blokovat!)
+    // Z ISR se vzdy vola varianta ...FromISR()
+    // (nesmi blokovat!)
     xSemaphoreGiveFromISR(btn_sem, &woken);
     portYIELD_FROM_ISR(woken);
 }
 
 void task_sensor(void *arg) {
     for (;;) {
-        // Ceka ve stavu BLOCKED (0 % CPU), dokud ISR neda semafor
-        if (xSemaphoreTake(btn_sem, portMAX_DELAY) == pdTRUE) {
-            if (xSemaphoreTake(i2c_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {
-                uint16_t val = i2c_read_sensor();
-                xSemaphoreGive(i2c_mutex); // vzdy uvolnit mutex!
+        // Ceka ve stavu BLOCKED (0 % CPU),
+        // dokud ISR neda semafor
+        if (xSemaphoreTake(btn_sem,
+                portMAX_DELAY) == pdTRUE) {
+            if (xSemaphoreTake(i2c_mutex,
+                pdMS_TO_TICKS(100)) == pdTRUE) {
+                uint16_t val;
+                val = i2c_read_sensor();
+                // vzdy uvolnit mutex!
+                xSemaphoreGive(i2c_mutex);
                 update_display(val);
             }
         }

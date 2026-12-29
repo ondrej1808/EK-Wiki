@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 262" width="380" height="262" font-family="Arial, sans-serif">
+<rect width="380" height="262" fill="#fff"/>
+<rect x="20" y="14" width="70" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="55.0" y="32.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">registr 1</text>
+<text x="55.0" y="47.8" text-anchor="middle" font-size="12" fill="#111">D → Q</text>
+<rect x="145" y="14" width="90" height="44" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="32.8" text-anchor="middle" font-size="12.5" fill="#111">logika</text>
+<text x="190.0" y="47.8" text-anchor="middle" font-size="12.5" fill="#111">t<tspan dy="3" font-size="10.0">comb</tspan><tspan dy="-3">&#8203;</tspan></text>
+<rect x="290" y="14" width="70" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="325.0" y="32.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">registr 2</text>
+<text x="325.0" y="47.8" text-anchor="middle" font-size="12" fill="#111">D → Q</text>
+<polyline points="137.7,32.7 145,36 137.7,39.3 137.7,32.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="90,36 145,36" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="282.7,32.7 290,36 282.7,39.3 282.7,32.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="235,36 290,36" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="55,58 55,74 325,74 325,58" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="70" text-anchor="middle" font-size="12" fill="#111">společné hodiny</text>
+<text x="4" y="104" text-anchor="start" font-size="12" fill="#111" font-weight="bold">CLK</text>
+<polyline points="40,112 50,112 50,90 170,90 170,112 290,112 290,90 380,90" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="4" y="148" text-anchor="start" font-size="11" fill="#111" font-weight="bold">D reg. 2</text>
+<rect x="50" y="130" width="180" height="24" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="140.0" y="146.3" text-anchor="middle" font-size="12" fill="#111">mění se</text>
+<rect x="230" y="130" width="114" height="24" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="260" y="146" text-anchor="middle" font-size="11.5" fill="#111">nová data</text>
+<polyline points="50,88 50,224" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polyline points="290,88 290,224" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polyline points="82.7,174.7 90,178 82.7,181.3 82.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="57.3,181.3 50,178 57.3,174.7 57.3,181.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="50,178 90,178" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="70.0" y="173" text-anchor="middle" font-size="12" fill="#111">t<tspan dy="3" font-size="9.5">cq</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="222.7,174.7 230,178 222.7,181.3 222.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="97.3,181.3 90,178 97.3,174.7 97.3,181.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="90,178 230,178" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="160.0" y="173" text-anchor="middle" font-size="12" fill="#111">t<tspan dy="3" font-size="9.5">comb,max</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="282.7,174.7 290,178 282.7,181.3 282.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="237.3,181.3 230,178 237.3,174.7 237.3,181.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="230,178 290,178" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="260.0" y="173" text-anchor="middle" font-size="12" fill="#111">≥ t<tspan dy="3" font-size="9.5">su</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="318.7,174.7 326,178 318.7,181.3 318.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="297.3,181.3 290,178 297.3,174.7 297.3,181.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="290,178 326,178" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="308.0" y="173" text-anchor="middle" font-size="12" fill="#111">t<tspan dy="3" font-size="9.5">h</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="282.7,204.7 290,208 282.7,211.3 282.7,204.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="57.3,211.3 50,208 57.3,204.7 57.3,211.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="50,208 290,208" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="170.0" y="203" text-anchor="middle" font-size="12" fill="#111">T<tspan dy="3" font-size="9.5">clk</tspan><tspan dy="-3">&#8203;</tspan> ≥ t<tspan dy="3" font-size="9.5">cq</tspan><tspan dy="-3">&#8203;</tspan> + t<tspan dy="3" font-size="9.5">comb,max</tspan><tspan dy="-3">&#8203;</tspan> + t<tspan dy="3" font-size="9.5">su</tspan><tspan dy="-3">&#8203;</tspan></text>
+<text x="190" y="236" text-anchor="middle" font-size="12" fill="#111">setup: delší T<tspan dy="3" font-size="9.5">clk</tspan><tspan dy="-3">&#8203;</tspan> pomůže</text>
+<text x="190" y="254" text-anchor="middle" font-size="12" fill="#b00020">hold: t<tspan dy="3" font-size="9.5">cq</tspan><tspan dy="-3">&#8203;</tspan> + t<tspan dy="3" font-size="9.5">comb,min</tspan><tspan dy="-3">&#8203;</tspan> ≥ t<tspan dy="3" font-size="9.5">h</tspan><tspan dy="-3">&#8203;</tspan>, T<tspan dy="3" font-size="9.5">clk</tspan><tspan dy="-3">&#8203;</tspan> v podmínce není</text>
+</svg>

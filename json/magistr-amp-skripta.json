@@ -31,7 +31,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Kombinační cesty mají různá zpoždění, takže před ustálením vznikají **hazardy (glitche)**. Bez hodin by takový zákmit mohla zachytit paměť a stav by se pokazil. Mezi hranami hodin se vše ustálí a klopné obvody vzorkují až hotovou hodnotu. Chování je proto **deterministické** a bloky lze skládat a časově ověřovat po cestách."
+     "text": "Kombinační cesty mají různá zpoždění, takže před ustálením vznikají **hazardy (glitche)**. Bez hodin by takový zákmit mohla zachytit paměť a stav by se pokazil. Mezi hranami hodin se vše ustálí a klopné obvody vzorkují až hotovou hodnotu. Chování je proto **deterministické** a bloky lze skládat a časově ověřovat po cestách.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-hazard.svg",
+      "caption": "Zákmity logiky skončí před další hranou hodin"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -50,7 +54,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Setup** $t_{su}$: data stabilní před hranou. **Hold** $t_h$: stabilní po hraně. $t_{cq}$: zpoždění hrana → Q.\n• $f_{max} = 1/(t_{cq} + t_{comb,max} + t_{su})$\n• O setupu rozhoduje nejdelší cesta, o holdu nejkratší: $t_{cq} + t_{comb,min} \\ge t_h$."
+     "text": "• **Setup** $t_{su}$: data stabilní před hranou. **Hold** $t_h$: stabilní po hraně. $t_{cq}$: zpoždění hrana → Q.\n• $f_{max} = 1/(t_{cq} + t_{comb,max} + t_{su})$\n• O setupu rozhoduje nejdelší cesta, o holdu nejkratší: $t_{cq} + t_{comb,min} \\ge t_h$.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-setup-hold.svg",
+      "caption": "Cesta mezi dvěma registry a časová podmínka setup a hold"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -69,7 +77,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Podmínka setup obsahuje periodu $T_{clk}$, takže pomalejší hodiny pomohou. Podmínka hold ji neobsahuje: nová data po téže hraně doběhnou příliš brzy a registr je zachytí při jakékoli frekvenci. Náprava je zpomalit nejkratší cestu (vložit zpoždění)."
+     "text": "Podmínka setup obsahuje periodu $T_{clk}$, takže pomalejší hodiny pomohou. Podmínka hold ji neobsahuje: nová data po téže hraně doběhnou příliš brzy a registr je zachytí při jakékoli frekvenci. Náprava je zpomalit nejkratší cestu (vložit zpoždění).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-setup-hold.svg",
+      "caption": "Cesta mezi dvěma registry a časová podmínka setup a hold"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -88,7 +100,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Metastabilita:** vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Vyloučit ji nelze: obvod má mezi 0 a 1 labilní rovnovážný bod a asynchronní vstup ho vždy může trefit.\n• **Dva klopné obvody za sebou** dají prvnímu celou periodu na ustálení; $\\mathrm{MTBF} \\sim e^{t_r/\\tau}/(T_0 f_{clk} f_{data})$.\n• **Vícebitová sběrnice:** bity se ustálí v různých taktech, proto Grayův kód, handshake nebo asynchronní FIFO.\n• **Proč exponenciálně:** odchylka od labilního bodu sama roste jako $e^{t/\\tau}$, takže pravděpodobnost, že se obvod za čas $t_r$ ještě nerozhodl, klesá jako $e^{-t_r/\\tau}$ <i>[mimo podklady předmětu]</i>."
+     "text": "• **Metastabilita:** vstup se změní v okně setup/hold a klopný obvod zůstane neurčitě dlouho mezi 0 a 1. Vyloučit ji nelze: obvod má mezi 0 a 1 labilní rovnovážný bod a asynchronní vstup ho vždy může trefit.\n• **Dva klopné obvody za sebou** dají prvnímu celou periodu na ustálení; $\\mathrm{MTBF} \\sim e^{t_r/\\tau}/(T_0 f_{clk} f_{data})$.\n• **Vícebitová sběrnice:** bity se ustálí v různých taktech, proto Grayův kód, handshake nebo asynchronní FIFO.\n• **Proč exponenciálně:** odchylka od labilního bodu sama roste jako $e^{t/\\tau}$, takže pravděpodobnost, že se obvod za čas $t_r$ ještě nerozhodl, klesá jako $e^{-t_r/\\tau}$ <i>[mimo podklady předmětu]</i>.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-synchronizer.svg",
+      "caption": "Dva klopné obvody za sebou jako synchronizér"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -107,7 +123,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Moore:** výstup závisí **jen na stavu**, $y = f(z)$. Objeví se až po hraně hodin, tedy o takt později, zato je stabilní po celý takt.\n• **Mealy:** výstup závisí na **stavu i vstupu**, $y = f(z, x)$. Reaguje v témže taktu a obvykle potřebuje méně stavů, ale kopíruje zákmity vstupu."
+     "text": "• **Moore:** výstup závisí **jen na stavu**, $y = f(z)$. Objeví se až po hraně hodin, tedy o takt později, zato je stabilní po celý takt.\n• **Mealy:** výstup závisí na **stavu i vstupu**, $y = f(z, x)$. Reaguje v témže taktu a obvykle potřebuje méně stavů, ale kopíruje zákmity vstupu.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-moore-mealy.svg",
+      "caption": "Blokové schéma Mooreova a Mealyho automatu"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -145,7 +165,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Datová cesta** zpracovává data (registry, ALU, multiplexory, sběrnice), **řadič** jí generuje řídicí signály. Procesor vznikne, když řadič cyklicky provádí **fetch → decode → execute** podle programu v paměti."
+     "text": "**Datová cesta** zpracovává data (registry, ALU, multiplexory, sběrnice), **řadič** jí generuje řídicí signály. Procesor vznikne, když řadič cyklicky provádí **fetch → decode → execute** podle programu v paměti.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-datova-cesta.svg",
+      "caption": "Řadič řídí datovou cestu procesoru"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -164,7 +188,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Výhody:** jednoduchá synchronizace, determinismus, snadná časová analýza. **Cena:** spotřeba hodinového stromu, skew a jitter, tempo podle nejpomalejší cesty, EMI.\n• **Čtyřfázový handshake:** req = 1 → ack = 1 → req = 0 → ack = 0.\n• V procesoru: AHB <code>HREADY</code>, AXI <code>VALID</code>/<code>READY</code>, přechod mezi hodinovými doménami, DMA požadavky."
+     "text": "• **Výhody:** jednoduchá synchronizace, determinismus, snadná časová analýza. **Cena:** spotřeba hodinového stromu, skew a jitter, tempo podle nejpomalejší cesty, EMI.\n• **Čtyřfázový handshake:** req = 1 → ack = 1 → req = 0 → ack = 0.\n• V procesoru: AHB <code>HREADY</code>, AXI <code>VALID</code>/<code>READY</code>, přechod mezi hodinovými doménami, DMA požadavky.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-handshake.svg",
+      "caption": "Čtyři kroky handshake s req a ack"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -221,7 +249,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **<code>BL</code>** (Branch with Link) = instrukce volání funkce: uloží návratovou adresu do LR a skočí na funkci.\n• **LR** (Link Register, R14) = registr s návratovou adresou; návrat je <code>BX LR</code>.\nLR uchová jen jednu návratovou adresu a vnořené <code>BL</code> ji přepíše. **Zásobník** (LIFO, vrchol v SP) ji uloží přes <code>PUSH {LR}</code> a vrátí přes <code>POP {PC}</code>; pořadí LIFO odpovídá vnořování volání."
+     "text": "• **<code>BL</code>** (Branch with Link) = instrukce volání funkce: uloží návratovou adresu do LR a skočí na funkci.\n• **LR** (Link Register, R14) = registr s návratovou adresou; návrat je <code>BX LR</code>.\nLR uchová jen jednu návratovou adresu a vnořené <code>BL</code> ji přepíše. **Zásobník** (LIFO, vrchol v SP) ji uloží přes <code>PUSH {LR}</code> a vrátí přes <code>POP {PC}</code>; pořadí LIFO odpovídá vnořování volání.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-vnorene-volani.svg",
+      "caption": "Co je v LR a na zásobníku při vnořeném volání"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -316,7 +348,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **AHB:** rychlá, pro Flash, SRAM, DMA a GPIO.\n• **APB:** pomalejší, jednodušší a úsporná, pro UART, TIM, SPI, I2C; připojená mostem.\n• **Bus matrix** propojuje více masterů s více slave, umožní souběžné přenosy a při kolizi arbitruje."
+     "text": "• **AHB:** rychlá, pro Flash, SRAM, DMA a GPIO.\n• **APB:** pomalejší, jednodušší a úsporná, pro UART, TIM, SPI, I2C; připojená mostem.\n• **Bus matrix** propojuje více masterů s více slave, umožní souběžné přenosy a při kolizi arbitruje.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-bus-matrix.svg",
+      "caption": "Bus matrix a souběžné přenosy"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -430,7 +466,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **M** sníží vstup na 1–2 MHz, **N** násobí na VCO, **P** dělí na SYSCLK (Q pro USB). U STM32F401 musí VCO kmitat na 192–432 MHz.\n• $8/8 = 1$ MHz, $1\\cdot 336 = 336$ MHz, $336/2 = 168$ MHz; USB $336/7 = 48$ MHz."
+     "text": "• **M** sníží vstup na 1–2 MHz, **N** násobí: oscilátor VCO kmitá na $f_{in}\\cdot N$.\n• **Proč se na konci zase dělí:** VCO umí kmitat jen ve svém rozsahu 192–432 MHz, jádro ale potřebuje nižší takt. Proto **P** dělí na SYSCLK a **Q** na USB.\n• Za M: $8/8 = 1$ MHz\n• VCO: $1\\cdot 336 = 336$ MHz\n• SYSCLK: $336/2 = 168$ MHz\n• USB: $336/7 = 48$ MHz",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-pll.svg",
+      "caption": "Děličky a násobička PLL s frekvencemi"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -487,7 +527,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **MODER:** režim (00 vstup, 01 výstup, 10 AF, 11 analog).\n• **OTYPER:** push-pull / open-drain. **OSPEEDR:** strmost hran. **PUPDR:** pull-up / pull-down.\n• Registrů je víc, protože pin má víc nezávislých bloků (budič, pull rezistory, vstup, multiplexor)."
+     "text": "• **MODER:** režim (00 vstup, 01 výstup, 10 AF, 11 analog).\n• **OTYPER:** push-pull / open-drain. **OSPEEDR:** strmost hran. **PUPDR:** pull-up / pull-down.\n• Registrů je víc, protože pin má víc nezávislých bloků (budič, pull rezistory, vstup, multiplexor).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-gpio.svg",
+      "caption": "Vnitřní zapojení pinu GPIO a jeho registry"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -506,7 +550,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Push-pull** aktivně budí 1 i 0; **open-drain** jen 0 a jedničku dělá pull-up.\n• **I2C** potřebuje open-drain kvůli wired-AND: více zařízení na lince bez zkratu, ACK, arbitráž a clock stretching."
+     "text": "• **Push-pull** aktivně budí 1 i 0; **open-drain** jen 0 a jedničku dělá pull-up.\n• **I2C** potřebuje open-drain kvůli wired-AND: více zařízení na lince bez zkratu, ACK, arbitráž a clock stretching.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-push-pull.svg",
+      "caption": "Výstup push-pull a open-drain"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -525,7 +573,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "<code>ODR |= …</code> je čtení, úprava a zápis; přerušení uprostřed způsobí, že se jeho změna přepíše starou kopií. **BSRR** nastaví (dolních 16 b) nebo vynuluje (horních 16 b) piny jedním **atomickým** zápisem, nuly nic nemění."
+     "text": "<code>ODR |= …</code> je čtení, úprava a zápis; přerušení uprostřed způsobí, že se jeho změna přepíše starou kopií. **BSRR** nastaví (dolních 16 b) nebo vynuluje (horních 16 b) piny jedním **atomickým** zápisem, nuly nic nemění.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-odr-soubeh.svg",
+      "caption": "Ztracená změna při čti–uprav–zapiš"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -563,7 +615,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Alternativní funkce připojí pin přes multiplexor k interní periferii (TIM, UART, SPI): MODER = 10 a číslo AF v <code>AFRL</code>/<code>AFRH</code>. Bez ní by signál periferie zůstal uvnitř čipu a pin by řídil jen ODR."
+     "text": "Alternativní funkce připojí pin přes multiplexor k interní periferii (TIM, UART, SPI): MODER = 10 a číslo AF v <code>AFRL</code>/<code>AFRH</code>. Bez ní by signál periferie zůstal uvnitř čipu a pin by řídil jen ODR.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-gpio.svg",
+      "caption": "Vnitřní zapojení pinu GPIO a jeho registry"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -601,7 +657,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Hardware uloží **R0–R3, R12, LR, PC, xPSR**, tedy caller-saved registry podle AAPCS, stav a návratovou adresu. R4–R11 si ukládá překladač, proto může být ISR obyčejná C-funkce."
+     "text": "Hardware uloží **R0–R3, R12, LR, PC, xPSR**, tedy caller-saved registry podle AAPCS, stav a návratovou adresu. R4–R11 si ukládá překladač, proto může být ISR obyčejná C-funkce.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-ramec-vyjimky.svg",
+      "caption": "Co uloží při výjimce hardware a co software"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -620,7 +680,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Preempce:** přerušení s vyšší prioritou (nižším číslem) přeruší běžící ISR s nižší prioritou. Urgentní událost tak nečeká, latence vysokých priorit je omezená.\n• **Tail-chaining:** pokud po skončení ISR čeká další přerušení, přejde se do něj rovnou, bez obnovení a nového uložení kontextu (asi 6 taktů místo 12 + 12).\n• **Late-arrival:** přijde-li během ukládání kontextu přerušení s vyšší prioritou, uložený rámec se použije pro něj a obslouží se jako první.\nVšechny tři mechanismy jsou v hardwaru NVIC, takže latence je krátká (12 taktů) a **deterministická**."
+     "text": "• **Preempce:** přerušení s vyšší prioritou (nižším číslem) přeruší běžící ISR s nižší prioritou. Urgentní událost tak nečeká, latence vysokých priorit je omezená.\n• **Tail-chaining:** pokud po skončení ISR čeká další přerušení, přejde se do něj rovnou, bez obnovení a nového uložení kontextu (asi 6 taktů místo 12 + 12).\n• **Late-arrival:** přijde-li během ukládání kontextu přerušení s vyšší prioritou, uložený rámec se použije pro něj a obslouží se jako první.\nVšechny tři mechanismy jsou v hardwaru NVIC, takže latence je krátká (12 taktů) a **deterministická**.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-nvic.svg",
+      "caption": "Preempce, tail-chaining a late-arrival na časové ose"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -658,7 +722,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "GPIO pin je jen datový vstup: neumí detekovat hranu ani žádat o přerušení. **EXTI** detekuje hranu (<code>RTSR</code>/<code>FTSR</code>), má masku <code>IMR</code> a příznak <code>PR</code> a žádá NVIC o přerušení; port vybírá <code>SYSCFG-&gt;EXTICR</code>. Na konci ISR smaž příznak zápisem 1 (<code>EXTI-&gt;PR = 1&lt;&lt;x</code>), jinak se ISR spouští stále dokola."
+     "text": "GPIO pin je jen datový vstup: neumí detekovat hranu ani žádat o přerušení. **EXTI** detekuje hranu (<code>RTSR</code>/<code>FTSR</code>), má masku <code>IMR</code> a příznak <code>PR</code> a žádá NVIC o přerušení; port vybírá <code>SYSCFG-&gt;EXTICR</code>. Na konci ISR smaž příznak zápisem 1 (<code>EXTI-&gt;PR = 1&lt;&lt;x</code>), jinak se ISR spouští stále dokola.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-exti.svg",
+      "caption": "Cesta události z pinu do obsluhy přerušení"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -696,7 +764,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$T_{upd} = \\dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$\nPro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9."
+     "text": "Čítač projde hodnoty 0 až ARR, to je $ARR+1$ kroků. Jeden krok trvá $(PSC+1)/f_{TIM}$. Vynásobením:\n$T_{upd} = \\dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$\nPro 1 ms při 84 MHz:\n• $(PSC+1)(ARR+1) = 84\\,000\\,000 \\cdot 0{,}001 = 84\\,000$\n• **PSC = 83:** krok trvá 1 µs\n• **ARR = 999:** 1000 kroků = 1 ms\n• jiná možnost: PSC = 8399 (10 kHz) a ARR = 9",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-citac.svg",
+      "caption": "Čítač čítá od 0 do ARR a přeteče"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -715,7 +787,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$D = \\dfrac{CCR}{ARR+1}$ (PWM mód 1). Plynulou změnu zajistí **preload** (<code>OCxPE</code>, <code>ARPE</code>): nová hodnota se převezme až při update události na začátku další periody."
+     "text": "$D = \\dfrac{CCR}{ARR+1}$ (PWM mód 1). Plynulou změnu zajistí **preload** (<code>OCxPE</code>, <code>ARPE</code>): nová hodnota se převezme až při update události na začátku další periody.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-pwm.svg",
+      "caption": "Čítač, hodnota CCR a výstup PWM"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -734,7 +810,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Hranově:** čítač jen nahoru, puls začíná na začátku periody.\n• **Středově:** nahoru a dolů, pulsy symetrické kolem středu, poloviční frekvence při stejném ARR.\n• **Motory → středově:** sousední kanály spínají souměrně a rušení je menší; proud ve středu periody je ustálený, vhodný pro ADC."
+     "text": "• **Hranově:** čítač jen nahoru, puls začíná na začátku periody.\n• **Středově:** nahoru a dolů, pulsy symetrické kolem středu, poloviční frekvence při stejném ARR.\n• **Motory → středově:** sousední kanály spínají souměrně a rušení je menší; proud ve středu periody je ustálený, vhodný pro ADC.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-pwm-stred.svg",
+      "caption": "Hranově a středově zarovnaná PWM"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -753,7 +833,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Mrtvý čas** (<code>BDTR DTG</code>) je pauza mezi vypnutím jednoho a zapnutím druhého tranzistoru polomůstku. Tranzistor nevypíná okamžitě a bez pauzy by oba krátce vedly a zkratovaly napájení (shoot-through)."
+     "text": "**Mrtvý čas** (<code>BDTR DTG</code>) je pauza mezi vypnutím jednoho a zapnutím druhého tranzistoru polomůstku. Tranzistor nevypíná okamžitě a bez pauzy by oba krátce vedly a zkratovaly napájení (shoot-through).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-dead-time.svg",
+      "caption": "Mrtvý čas mezi sepnutím dvou tranzistorů"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -772,7 +856,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Na hraně hardware uloží čítač do CCR; perioda je $(CCR_n - CCR_{n-1})/f_{cnt}$, pozor na přetečení čítače. Dále je důležitá volba PSC a zákmity (filtr <code>ICxF</code>)."
+     "text": "Na hraně hardware uloží čítač do CCR; perioda je $(CCR_n - CCR_{n-1})/f_{cnt}$, pozor na přetečení čítače. Dále je důležitá volba PSC a zákmity (filtr <code>ICxF</code>).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-capture.svg",
+      "caption": "Měření periody pomocí input capture"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -791,7 +879,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Master časovač při události (update, compare) vyšle **TRGO**, který spustí, resetuje nebo taktuje slave časovač, ADC či DAC. Časově kritická koordinace tak běží v hardwaru, bez CPU a bez jitteru."
+     "text": "Master časovač při události (update, compare) vyšle **TRGO**, který spustí, resetuje nebo taktuje slave časovač, ADC či DAC. Časově kritická koordinace tak běží v hardwaru, bez CPU a bez jitteru.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-trgo.svg",
+      "caption": "TRGO spouští další periferie"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -810,7 +902,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Pořadí hran signálů A a B posunutých o 90° určuje směr; časovač (<code>SMS = 011</code>) podle něj sám čítá nahoru nebo dolů (×4). Poloha je přímo v CNT, takže přerušení nepotřebuje a neztratí puls."
+     "text": "Pořadí hran signálů A a B posunutých o 90° určuje směr; časovač (<code>SMS = 011</code>) podle něj sám čítá nahoru nebo dolů (×4). Poloha je přímo v CNT, takže přerušení nepotřebuje a neztratí puls.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-enkoder.svg",
+      "caption": "Signály A a B enkodéru a směr čítání"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -848,7 +944,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Síla:** generuje kód, který C neumí (<code>##</code> slepí tokeny, podmíněný překlad, X-makra).\n• **Nebezpečí:** žádná typová kontrola, vícenásobné vyhodnocení argumentu (<code>MAX(i++, j)</code>), nesrozumitelné chyby, debugger makra nevidí."
+     "text": "• **Síla:** generuje kód, který C neumí (<code>##</code> slepí tokeny, podmíněný překlad, X-makra).\n• **Příklad <code>##</code>:** po <code>#define ISR(n) void n##_IRQHandler(void)</code> se <code>ISR(TIM2)</code> přepíše na <code>void TIM2_IRQHandler(void)</code> <i>[vlastní příklad]</i>.\n• **Nebezpečí:** žádná typová kontrola, vícenásobné vyhodnocení argumentu (<code>MAX(i++, j)</code>), nesrozumitelné chyby, debugger makra nevidí."
     },
     {
      "title": "📖 Zdroj",
@@ -924,7 +1020,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Preprocesor** (<code>.i</code>) → **překladač** (<code>.s</code>) → **assembler** (<code>.o</code>) → **linker** (<code>.elf</code>, z něj <code>.bin</code>/<code>.hex</code>).\n• **Preprocesor:** vloží hlavičky a rozvine makra.\n• **Překladač:** zkontroluje a optimalizuje C a vytvoří assembler.\n• **Assembler:** strojový kód, sekce a tabulka symbolů.\n• **Linker:** spojí objekty a knihovny a umístí sekce na adresy.\nOddělení umožní vyvolat každou fázi samostatně a moduly překládat a testovat zvlášť."
+     "text": "**Preprocesor** (<code>.i</code>) → **překladač** (<code>.s</code>) → **assembler** (<code>.o</code>) → **linker** (<code>.elf</code>, z něj <code>.bin</code>/<code>.hex</code>).\n• **Preprocesor:** vloží hlavičky a rozvine makra.\n• **Překladač:** zkontroluje a optimalizuje C a vytvoří assembler.\n• **Assembler:** strojový kód, sekce a tabulka symbolů.\n• **Linker:** spojí objekty a knihovny a umístí sekce na adresy.\nOddělení umožní vyvolat každou fázi samostatně a moduly překládat a testovat zvlášť.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s03-preklad.svg",
+      "caption": "Fáze překladu od zdrojového kódu po ELF"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1095,7 +1195,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Rámec (od vyšších adres):** argumenty 5+ (v rámci volajícího), LR a callee-saved registry, lokální proměnné, prostor pro hlubší volání.\n• **Hlídání přetečení:** strážní vzorek na dně (canary) nebo MPU, u ARMv8-M registr PSPLIM."
+     "text": "• **Rámec (od vyšších adres):** argumenty 5+ (v rámci volajícího), LR a callee-saved registry, lokální proměnné, prostor pro hlubší volání.\n• **Hlídání přetečení:** strážní vzorek na dně (canary) nebo MPU, u ARMv8-M registr PSPLIM.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s03-ramec-funkce.svg",
+      "caption": "Rámec funkce na zásobníku"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1551,7 +1655,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Startup zkopíruje **<code>.data</code> z Flash do RAM**, vynuluje **<code>.bss</code>**, zavolá <code>SystemInit</code> a pak <code>main</code>. Počáteční hodnoty musí být ve Flash, protože obsah RAM není po zapnutí definovaný."
+     "text": "Startup zkopíruje **<code>.data</code> z Flash do RAM**, vynuluje **<code>.bss</code>**, zavolá <code>SystemInit</code> a pak <code>main</code>. Počáteční hodnoty musí být ve Flash, protože obsah RAM není po zapnutí definovaný.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s04-data-bss.svg",
+      "caption": "Kopie .data z Flash do RAM a nulování .bss"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1627,7 +1735,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Run adresa (VMA)** je v RAM, protože tam program proměnné čte a mění.\n• **Load adresa (LMA)** je ve Flash, kde je uložená počáteční hodnota (trvalá).\nKopii provede **startup kód** (<code>Reset_Handler</code>) před <code>main</code> pomocí symbolů z linker scriptu (<code>_sidata</code> → <code>_sdata</code>..<code>_edata</code>)."
+     "text": "• **Run adresa (VMA)** je v RAM, protože tam program proměnné čte a mění.\n• **Load adresa (LMA)** je ve Flash, kde je uložená počáteční hodnota (trvalá).\nKopii provede **startup kód** (<code>Reset_Handler</code>) před <code>main</code> pomocí symbolů z linker scriptu (<code>_sidata</code> → <code>_sdata</code>..<code>_edata</code>).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s04-data-bss.svg",
+      "caption": "Kopie .data z Flash do RAM a nulování .bss"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1741,7 +1853,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "<code>ODR |= …</code> je <code>LDR</code> → <code>ORR</code> → <code>STR</code>; změna z ISR mezi čtením a zápisem se ztratí. Zápis do **BSRR** je jeden zápis bez čtení, proto je atomický."
+     "text": "<code>ODR |= …</code> je <code>LDR</code> → <code>ORR</code> → <code>STR</code>; změna z ISR mezi čtením a zápisem se ztratí. Zápis do **BSRR** je jeden zápis bez čtení, proto je atomický.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-odr-soubeh.svg",
+      "caption": "Ztracená změna při čti–uprav–zapiš"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1779,7 +1895,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Bus matrix** je crossbar mezi více mastery a slave zařízeními; přenosy různými cestami běží **současně** (jádro čte Flash, DMA zapisuje do SRAM2). Souběh zmizí, když dva mastery chtějí **stejný slave**: jeden čeká."
+     "text": "**Bus matrix** je crossbar mezi více mastery a slave zařízeními; přenosy různými cestami běží **současně** (jádro čte Flash, DMA zapisuje do SRAM2). Souběh zmizí, když dva mastery chtějí **stejný slave**: jeden čeká.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s01-bus-matrix.svg",
+      "caption": "Bus matrix a souběžné přenosy"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1798,7 +1918,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Zatímco běží **datová fáze** jednoho přenosu, na adresních vodičích už je **adresa dalšího**. Sběrnice tak předává slovo prakticky každý takt."
+     "text": "Zatímco běží **datová fáze** jednoho přenosu, na adresních vodičích už je **adresa dalšího**. Sběrnice tak předává slovo prakticky každý takt.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s04-ahb.svg",
+      "caption": "Zřetězená adresní a datová fáze na AHB"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1931,7 +2055,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Fragmentace** = volná paměť je rozdrobená na malé nesouvislé bloky (externí) nebo je blok větší než požadavek (interní). Při běhu bez restartu narůstá, až alokace náhle **selže**, i když součet volné paměti stačí."
+     "text": "**Fragmentace** = volná paměť je rozdrobená na malé nesouvislé bloky (externí) nebo je blok větší než požadavek (interní). Při běhu bez restartu narůstá, až alokace náhle **selže**, i když součet volné paměti stačí.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s04-fragmentace.svg",
+      "caption": "Fragmentovaná halda"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1988,7 +2116,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Jedno přerušení stojí ≈ 40 taktů. Při 168 MHz: **1 Msps** ≈ $4\\cdot10^7$ taktů/s ≈ 24 % jádra jen za přesun vzorků, **10 ksps** ≈ 0,24 % <i>[vlastní výpočet]</i>. Řešením je DMA s jedním přerušením na blok."
+     "text": "Jedno přerušení stojí ≈ 40 taktů. Při 168 MHz jen přesun vzorků zabere:\n• **1 Msps:** $10^6 \\cdot 40 = 4\\cdot10^7$ taktů/s ≈ **24 %** jádra\n• **10 ksps:** $10^4 \\cdot 40 = 4\\cdot10^5$ taktů/s ≈ **0,24 %** <i>[vlastní výpočet]</i>\nŘešením je DMA s jedním přerušením na blok."
     },
     {
      "title": "📖 Zdroj",
@@ -2083,7 +2211,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**HT** přijde po naplnění první poloviny bufferu: CPU ji zpracuje, zatímco DMA plní druhou (ping-pong). Samotné TC nestačí, protože DMA hned po něm začne přepisovat začátek bufferu."
+     "text": "**HT** přijde po naplnění první poloviny bufferu: CPU ji zpracuje, zatímco DMA plní druhou (ping-pong). Samotné TC nestačí, protože DMA hned po něm začne přepisovat začátek bufferu.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-pingpong.svg",
+      "caption": "Ping-pong buffer s přerušením HT a TC"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2102,7 +2234,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Po posledním prvku se čítač **NDTR sám obnoví** a adresa se vrátí na začátek bufferu. DMA běží dál bez zásahu CPU, které jen zpracovává poloviny (HT/TC)."
+     "text": "Po posledním prvku se čítač **NDTR sám obnoví** a adresa se vrátí na začátek bufferu. DMA běží dál bez zásahu CPU, které jen zpracovává poloviny (HT/TC).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-pingpong.svg",
+      "caption": "Ping-pong buffer s přerušením HT a TC"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2140,7 +2276,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Binárně vážený DAC potřebuje pro 12 bitů odpory v poměru 1 : 2048 s velmi přesným MSB, což se na čipu těžko vyrábí. **R-2R** vystačí se **dvěma hodnotami** se snadnou shodou a pravidelnou strukturou."
+     "text": "Binárně vážený DAC potřebuje pro 12 bitů odpory v poměru 1 : 2048 s velmi přesným MSB, což se na čipu těžko vyrábí. **R-2R** vystačí se **dvěma hodnotami** se snadnou shodou a pravidelnou strukturou.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-r2r.svg",
+      "caption": "Čtyřbitový převodník R-2R"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2159,7 +2299,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Glitch:** při <code>0111…1 → 1000…0</code> se bity nepřepnou současně a vznikne krátká špička.\n• **Nemonotonicita:** kvůli nepřesné váze MSB dá vyšší kód nižší výstup.\n• **Termometrické kódování** jen přidává stejné prvky, takže je vždy monotónní s minimálním glitchem."
+     "text": "• **Glitch:** při <code>0111…1 → 1000…0</code> se bity nepřepnou současně a vznikne krátká špička.\n• **Nemonotonicita:** kvůli nepřesné váze MSB dá vyšší kód nižší výstup.\n• **Termometrické kódování** jen přidává stejné prvky, takže je vždy monotónní s minimálním glitchem.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-glitch.svg",
+      "caption": "Glitch při přechodu 0111 na 1000"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2197,7 +2341,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Rekonstrukční filtr** je dolní propust za DAC: odstraní obrazy spektra kolem násobků $f_s$ a vyhladí schody. **Anti-aliasing** je dolní propust před ADC. Je to tatáž teorie v opačném směru."
+     "text": "**Rekonstrukční filtr** je dolní propust za DAC: odstraní obrazy spektra kolem násobků $f_s$ a vyhladí schody. **Anti-aliasing** je dolní propust před ADC. Je to tatáž teorie v opačném směru.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-rekonstrukce.svg",
+      "caption": "Schody z DAC a průběh za filtrem"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2216,7 +2364,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$f_{out} = f_s/N_{tab}$: stačí změnit **periodu časovače**, který udává takt. Jemně se při pevném $f_s$ ladí metodou **DDS**."
+     "text": "$f_{out} = f_s/N_{tab}$: stačí změnit **periodu časovače**, který udává takt. Jemně se při pevném $f_s$ ladí metodou **DDS**.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-dac-retez.svg",
+      "caption": "Tabulka, DMA, DAC a časovač"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2235,7 +2387,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "SAR hledá výsledek **půlením intervalu** od MSB a na **každý bit potřebuje jeden krok**. Proto $N$ bitů = $N$ taktů, u STM32 plus doba vzorkování."
+     "text": "SAR hledá výsledek **půlením intervalu** od MSB a na **každý bit potřebuje jeden krok**. Proto $N$ bitů = $N$ taktů, u STM32 plus doba vzorkování.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-sar.svg",
+      "caption": "Postupné půlení rozsahu u SAR"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2254,7 +2410,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Složka nad $f_s/2$ se po vzorkování jeví jako nižší frekvence $|f - k f_s|$. Její vzorky jsou **identické** se skutečným nízkým kmitočtem, takže je software nerozliší. Pomůže jen analogová dolní propust před ADC nebo vyšší $f_s$."
+     "text": "Složka nad $f_s/2$ se po vzorkování jeví jako nižší frekvence $|f - k f_s|$. Její vzorky jsou **identické** se skutečným nízkým kmitočtem, takže je software nerozliší. Pomůže jen analogová dolní propust před ADC nebo vyšší $f_s$.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-aliasing.svg",
+      "caption": "Signál 900 Hz vzorkovaný 1 kHz vypadá jako 100 Hz"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2311,7 +2471,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Vzorkovací kondenzátor se nabíjí s $\\tau = (R_{src}+R_{ADC})\\,C_{ADC}$ a na chybu pod ¼ LSB potřebuje $t_{vz} \\ge \\tau \\ln 2^{n+2}$ (12 b: asi $9{,}7\\tau$). Velký odpor zdroje proto vyžaduje delší <code>SMPR</code>, nebo sledovač."
+     "text": "Vzorkovací kondenzátor se nabíjí s $\\tau = (R_{src}+R_{ADC})\\,C_{ADC}$ a na chybu pod ¼ LSB potřebuje $t_{vz} \\ge \\tau \\ln 2^{n+2}$ (12 b: asi $9{,}7\\tau$). Velký odpor zdroje proto vyžaduje delší <code>SMPR</code>, nebo sledovač.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-adc-vstup.svg",
+      "caption": "Nabíjení vzorkovacího kondenzátoru přes odpor zdroje"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2349,7 +2513,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Časovač** (TRGO určí $f_s$) → **ADC** (převod, EOC) → **DMA** (<code>DR</code> do RAM, cirkulárně) → **buffer** (zpracování po polovinách). Producent je ADC s DMA, konzument je aplikace (CPU)."
+     "text": "**Časovač** (TRGO určí $f_s$) → **ADC** (převod, EOC) → **DMA** (<code>DR</code> do RAM, cirkulárně) → **buffer** (zpracování po polovinách). Producent je ADC s DMA, konzument je aplikace (CPU).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-adc-retez.svg",
+      "caption": "Časovač, ADC, DMA, buffer a procesor"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2406,7 +2574,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "DMA plní A, po **HT** pokračuje do B a CPU čte A; po **TC** se vrátí na A a CPU čte B. Okna se nepřekryjí, pokud CPU stihne polovinu dřív, než DMA naplní druhou."
+     "text": "DMA plní A, po **HT** pokračuje do B a CPU čte A; po **TC** se vrátí na A a CPU čte B. Okna se nepřekryjí, pokud CPU stihne polovinu dřív, než DMA naplní druhou.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-pingpong.svg",
+      "caption": "Ping-pong buffer s přerušením HT a TC"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2425,7 +2597,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "DMA zapisuje přímo do SRAM a obchází D-cache, takže CPU čte staré řádky z cache. **Náprava:** po příjmu invalidate před čtením, před vysíláním clean, nebo buffer v necacheované oblasti (MPU)."
+     "text": "DMA zapisuje přímo do SRAM a obchází D-cache, takže CPU čte staré řádky z cache. **Náprava:** po příjmu invalidate před čtením, před vysíláním clean, nebo buffer v necacheované oblasti (MPU).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s05-cache.svg",
+      "caption": "DMA zapíše do SRAM, procesor čte starou kopii z cache"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2501,7 +2677,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Informace je v **rozdílu napětí** dvou vodičů. Rušení i posun zemí působí na oba stejně (common mode) a v rozdílu se odečtou. Výsledek: menší rozkmit, vyšší rychlost a delší dosah (RS-485, CAN, USB)."
+     "text": "Informace je v **rozdílu napětí** dvou vodičů. Rušení i posun zemí působí na oba stejně (common mode) a v rozdílu se odečtou. Výsledek: menší rozkmit, vyšší rychlost a delší dosah (RS-485, CAN, USB).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-diferencial.svg",
+      "caption": "Rušení se v rozdílu dvou vodičů odečte"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2539,7 +2719,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Každý slave má vlastní vodič **CS** (aktivní v 0), ostatní nechají MISO ve vysoké impedanci. Neškáluje, protože každé další zařízení potřebuje další pin (3 + N vodičů)."
+     "text": "Každý slave má vlastní vodič **CS** (aktivní v 0), ostatní nechají MISO ve vysoké impedanci. Neškáluje, protože každé další zařízení potřebuje další pin (3 + N vodičů).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-spi.svg",
+      "caption": "Zapojení SPI se třemi zařízeními"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2558,7 +2742,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Zařízení linku jen stahují do 0 a jedničku dělá pull-up (**wired-AND**). Více zařízení tak může vysílat bez zkratu a funguje **arbitráž, ACK i clock stretching**."
+     "text": "Zařízení linku jen stahují do 0 a jedničku dělá pull-up (**wired-AND**). Více zařízení tak může vysílat bez zkratu a funguje **arbitráž, ACK i clock stretching**.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-push-pull.svg",
+      "caption": "Výstup push-pull a open-drain"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2577,7 +2765,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Clock stretching:** pomalý slave drží SCL v 0 a master čeká.\n• **ACK:** přijímač po každém bajtu stáhne SDA (přijato). **NACK:** SDA zůstane v 1 (nepotvrzeno, konec čtení)."
+     "text": "• **Clock stretching:** pomalý slave drží SCL v 0 a master čeká.\n• **ACK:** přijímač po každém bajtu stáhne SDA (přijato). **NACK:** SDA zůstane v 1 (nepotvrzeno, konec čtení).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-i2c-ack.svg",
+      "caption": "Devátý takt s ACK a clock stretching"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2615,7 +2807,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Napájení:** linka je v klidu v 1 a přes diodu nabíjí v zařízení kondenzátor (parazitní napájení), ze kterého běží během pulsů do 0.\n• **Data:** délka pulsu v časovém slotu, krátký (~6 µs) = 1, dlouhý (~60 µs) = 0. Začíná reset a presence pulsem."
+     "text": "• **Napájení:** linka je v klidu v 1 a přes diodu nabíjí v zařízení kondenzátor (parazitní napájení), ze kterého běží během pulsů do 0.\n• **Data:** délka pulsu v časovém slotu, krátký (~6 µs) = 1, dlouhý (~60 µs) = 0. Začíná reset a presence pulsem.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-1wire.svg",
+      "caption": "Napájení po datovém vodiči a délka pulsů 1-Wire"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2672,7 +2868,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Start bit (0), datové bity (LSB první, typicky 8), stop bit (1). Hodiny se nepřenášejí, přijímač se chytí na start bit a vzorkuje podle vlastních hodin. Proto stejný baud; odchylka nad ≈ 2 % na stranu způsobí chyby."
+     "text": "Start bit (0), datové bity (LSB první, typicky 8), stop bit (1). Hodiny se nepřenášejí, přijímač se chytí na start bit a vzorkuje podle vlastních hodin. Proto stejný baud; odchylka nad ≈ 2 % na stranu způsobí chyby.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-uart.svg",
+      "caption": "Rámec UART a okamžiky vzorkování"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2710,7 +2910,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Rušení působí na oba těsně vedené vodiče **stejně** a rozdíl $V_A - V_B$ souhlasnou složku odečte. Kroucení střídá orientaci smyček, takže se indukovaná napětí ruší."
+     "text": "Rušení působí na oba těsně vedené vodiče **stejně** a rozdíl $V_A - V_B$ souhlasnou složku odečte. Kroucení střídá orientaci smyček, takže se indukovaná napětí ruší.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-diferencial.svg",
+      "caption": "Rušení se v rozdílu dvou vodičů odečte"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2729,7 +2933,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Na dlouhém vedení se vlna od konce s jinou impedancí **odráží**. Rezistor $Z_0$ (~120 Ω) na **obou koncích** ji pohltí. Odbočky jsou nezakončené a odrážejí také, proto lineární sběrnice s co nejkratšími odbočkami, ne hvězda."
+     "text": "Na dlouhém vedení se vlna od konce s jinou impedancí **odráží**. Rezistor $Z_0$ (~120 Ω) na **obou koncích** ji pohltí. Odbočky jsou nezakončené a odrážejí také, proto lineární sběrnice s co nejkratšími odbočkami, ne hvězda.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-zakonceni.svg",
+      "caption": "Zakončení sběrnice na obou koncích"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2748,7 +2956,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Izolace:** přenos bez vodivého spojení; nutná při různých potenciálech zemí, v průmyslu a v medicíně.\n• **Level shifting:** jen různé úrovně (3,3 V / 5 V) při **společné zemi**, jeden N-MOSFET na vodič + pull-upy na obou stranách."
+     "text": "• **Izolace:** přenos bez vodivého spojení; nutná při různých potenciálech zemí, v průmyslu a v medicíně.\n• **Level shifting:** jen různé úrovně (3,3 V / 5 V) při **společné zemi**, jeden N-MOSFET na vodič + pull-upy na obou stranách.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-level-shift.svg",
+      "caption": "Převod úrovní a galvanická izolace"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2786,7 +2998,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Uzly vysílají ID bit po bitu a čtou sběrnici; kdo vyšle recesivní 1 a přečte dominantní 0, odstoupí. **Nejnižší ID** pokračuje bez poškození zprávy. Nejvyšší priorita čeká nejvýš na dokončení rozběhnutého rámce."
+     "text": "Uzly vysílají ID bit po bitu a čtou sběrnici; kdo vyšle recesivní 1 a přečte dominantní 0, odstoupí. **Nejnižší ID** pokračuje bez poškození zprávy. Nejvyšší priorita čeká nejvýš na dokončení rozběhnutého rámce.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-can-arbitraz.svg",
+      "caption": "Arbitráž dvou uzlů na CAN"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2862,7 +3078,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Oddělovač:** snadná resynchronizace, ale v datech se musí escapovat.\n• **Délka:** efektivní, ale poškozená délka rozbije synchronizaci.\n• **COBS:** odstraní z dat nulové bajty, nula je pak jednoznačný oddělovač; režie nejvýš 1 B na 254 B."
+     "text": "• **Oddělovač:** snadná resynchronizace, ale v datech se musí escapovat.\n• **Délka:** efektivní, ale poškozená délka rozbije synchronizaci.\n• **COBS:** odstraní z dat nulové bajty, nula je pak jednoznačný oddělovač; režie nejvýš 1 B na 254 B.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-ramcovani.svg",
+      "caption": "Tři způsoby rámcování"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2938,7 +3158,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Automat zpracovává bajty po jednom: <code>START → HLAVIČKA → DÉLKA → DATA → CRC</code>. Při chybě nebo timeoutu se vrátí na začátek a hledá další start, takže se po ztrátě bajtu znovu synchronizuje a nikdy neuvízne."
+     "text": "Automat zpracovává bajty po jednom: <code>START → HLAVIČKA → DÉLKA → DATA → CRC</code>. Při chybě nebo timeoutu se vrátí na začátek a hledá další start, takže se po ztrátě bajtu znovu synchronizuje a nikdy neuvízne.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s06-automat.svg",
+      "caption": "Stavový automat příjmu rámce"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -2995,7 +3219,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Každá instrukce musí projít stejnými kroky: **fetch** (načtení podle PC), **decode** (dekódování, čtení registrů), **execute** (ALU), **memory** (load/store), **writeback** (zápis výsledku). Fáze lze zřetězit."
+     "text": "Každá instrukce musí projít stejnými kroky: **fetch** (načtení podle PC), **decode** (dekódování, čtení registrů), **execute** (ALU), **memory** (load/store), **writeback** (zápis výsledku). Fáze lze zřetězit.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s07-pipeline.svg",
+      "caption": "Tři instrukce v pětistupňové pipeline"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -3109,7 +3337,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Když instrukce potřebuje výsledek právě načítaný <code>LDR</code>, pipeline čeká (load-use stall). Kompilátor mezi ně **přesune nezávislou instrukci**, která čekací slot vyplní; výsledek je stejný.\n<pre>LDR R1, [R0]\nSUB R4, R5, R6    ; přesunutá nezávislá instrukce\nADD R2, R1, R3    ; R1 už je k dispozici</pre>"
+     "text": "Když instrukce potřebuje výsledek právě načítaný <code>LDR</code>, pipeline čeká (load-use stall). Kompilátor mezi ně **přesune nezávislou instrukci**, která čekací slot vyplní; výsledek je stejný.\n<pre>LDR R1, [R0]\n; přesunutá instrukce, na R1 nečeká\nSUB R4, R5, R6\n; R1 už je k dispozici\nADD R2, R1, R3</pre>",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s07-hazard.svg",
+      "caption": "Čekání po LDR a jeho odstranění přeskupením"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -3318,7 +3550,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "<pre>    LDR  R0, [R1]       ; načti hodnotu z adresy v R1\n    ADDS R0, R0, #1     ; uprav (inkrement)\n    STR  R0, [R1]       ; ulož zpět</pre>\nVzor plyne z load/store architektury: aritmetika běží jen mezi registry. Sekvence **není atomická**: pro sdílenou proměnnou je potřeba kritická sekce nebo <code>LDREX</code>/<code>STREX</code>."
+     "text": "<pre>; načti hodnotu z adresy v R1\nLDR  R0, [R1]\n; uprav: přičti 1\nADDS R0, R0, #1\n; ulož zpět\nSTR  R0, [R1]</pre>\nVzor plyne z load/store architektury: aritmetika běží jen mezi registry. Sekvence **není atomická**: pro sdílenou proměnnou je potřeba kritická sekce nebo <code>LDREX</code>/<code>STREX</code>."
     },
     {
      "title": "📖 Zdroj",
@@ -3527,7 +3759,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$S(N) = \\dfrac{1}{(1-p) + p/N}$. Pro $N \\to \\infty$ je $S_{max} = \\dfrac{1}{1-p} = \\dfrac{1}{0{,}1} = 10$.\nI s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává. Pro 8 jader: $S = 1/(0{,}1 + 0{,}9/8) \\approx 4{,}7$."
+     "text": "$S(N) = \\dfrac{1}{(1-p) + p/N}$, kde $p$ je podíl, který lze počítat souběžně, a $N$ počet jader.\n• $N \\to \\infty$: člen $p/N$ zmizí, $S_{max} = \\dfrac{1}{1-0{,}9} = 10$\n• $N = 8$: $S = \\dfrac{1}{0{,}1 + 0{,}9/8} \\approx 4{,}7$\nI s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s08-amdahl.svg",
+      "caption": "Zrychlení podle Amdahla pro p = 0,9"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -3622,7 +3858,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Řádek cache je **Modified, Exclusive, Shared, nebo Invalid** a cache sledují sběrnici. Před zápisem do sdíleného řádku se kopie ostatních **invalidují**; další čtenář dostane aktuální data od vlastníka."
+     "text": "Řádek cache je **Modified, Exclusive, Shared, nebo Invalid** a cache sledují sběrnici. Před zápisem do sdíleného řádku se kopie ostatních **invalidují**; další čtenář dostane aktuální data od vlastníka.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s08-mesi.svg",
+      "caption": "Stavy řádku MESI při zápisu a čtení"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -3641,7 +3881,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Dvě jádra zapisují **různé proměnné ve stejném řádku cache**, a ten se mezi nimi přehazuje. **Prevence:** proměnné zarovnat na samostatné řádky, <code>alignas(32)</code> u Cortex-M7, 64 B u výkonných procesorů."
+     "text": "Dvě jádra zapisují **různé proměnné ve stejném řádku cache**, a ten se mezi nimi přehazuje. **Prevence:** proměnné zarovnat na samostatné řádky, <code>alignas(32)</code> u Cortex-M7, 64 B u výkonných procesorů.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s08-false-sharing.svg",
+      "caption": "Dvě proměnné v jednom řádku cache a jejich oddělení"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -3831,7 +4075,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Systolické pole** je mřížka MAC buněk, které si data předávají sousedům, takže jednou načtená data se použijí mnohokrát. **Weight-stationary:** váhy zůstávají v buňkách a protékají jen aktivace, takže se váhy nečtou opakovaně z paměti."
+     "text": "**Systolické pole** je mřížka MAC buněk, které si data předávají sousedům, takže jednou načtená data se použijí mnohokrát. **Weight-stationary:** váhy zůstávají v buňkách a protékají jen aktivace, takže se váhy nečtou opakovaně z paměti.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s08-systolic.svg",
+      "caption": "Systolické pole s vahami v buňkách"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4059,7 +4307,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**$C$** = doba běhu (WCET), **$T$** = perioda, **$D$** = relativní termín, **$\\varphi$** = posun první aktivace. Instance aktivovaná v $\\varphi+kT$ musí spotřebovat $C$ do $\\varphi+kT+D$."
+     "text": "**$C$** = doba běhu (WCET), **$T$** = perioda, **$D$** = relativní termín, **$\\varphi$** = posun první aktivace. Instance aktivovaná v $\\varphi+kT$ musí spotřebovat $C$ do $\\varphi+kT+D$.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-cas-ulohy.svg",
+      "caption": "Časová osa periodické úlohy s parametry C, T, D a φ"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4192,7 +4444,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• LL test je **postačující, ne nutný**: nad mezí nelze rozhodnout.\n• **RTA** (nutná i postačující): $R_i = C_i + \\sum_{j \\in hp(i)} \\left\\lceil \\dfrac{R_i}{T_j} \\right\\rceil C_j$, iterace od $C_i$, podmínka $R_i \\le D_i$.\n• Strop = **počet aktivací** úlohy $j$ s vyšší prioritou během $R_i$."
+     "text": "• LL test je **postačující, ne nutný**: nad mezí nelze rozhodnout.\n• **RTA** (nutná i postačující): $R_i = C_i + \\sum_{j \\in hp(i)} \\left\\lceil \\dfrac{R_i}{T_j} \\right\\rceil C_j$, iterace od $C_i$, podmínka $R_i \\le D_i$.\n• Strop = **počet aktivací** úlohy $j$ s vyšší prioritou během $R_i$.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-rta.svg",
+      "caption": "Doba odezvy nejnižší úlohy"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4268,7 +4524,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Kooperativní:** úloha se procesoru vzdá sama; latence závisí na nejdelším úseku jiné úlohy, sdílení dat je jednodušší.\n• **Preemptivní:** plánovač procesor odebere, jakmile je připravena vyšší priorita; sdílená data vyžadují ochranu."
+     "text": "• **Kooperativní:** úloha se procesoru vzdá sama; latence závisí na nejdelším úseku jiné úlohy, sdílení dat je jednodušší.\n• **Preemptivní:** plánovač procesor odebere, jakmile je připravena vyšší priorita; sdílená data vyžadují ochranu.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-koop-preempt.svg",
+      "caption": "Kooperativní a preemptivní plánování"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4306,7 +4566,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Running, Ready, Blocked** (čeká na událost), **Suspended** (<code>vTaskSuspend</code>).\n• Ready ↔ Running (výběr / preempce), Running → Blocked (čekání), Blocked → Ready (událost nebo timeout).\n• **Preempci** vyvolá přechod **Blocked → Ready** úlohy s vyšší prioritou, než má běžící."
+     "text": "• **Running, Ready, Blocked** (čeká na událost), **Suspended** (<code>vTaskSuspend</code>).\n• Ready ↔ Running (výběr / preempce), Running → Blocked (čekání), Blocked → Ready (událost nebo timeout).\n• **Preempci** vyvolá přechod **Blocked → Ready** úlohy s vyšší prioritou, než má běžící.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-stavy.svg",
+      "caption": "Stavy úlohy a přechody mezi nimi"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4344,7 +4608,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "<code>count++</code> je <code>LDR</code> → <code>ADD</code> → <code>STR</code>. Preempce mezi čtením a zápisem způsobí, že se **jedno zvýšení ztratí**. Kritická sekce pod zámkem, nebo krátké maskování přerušení (<code>taskENTER_CRITICAL()</code>) tomu zabrání."
+     "text": "<code>count++</code> je <code>LDR</code> → <code>ADD</code> → <code>STR</code>. Preempce mezi čtením a zápisem způsobí, že se **jedno zvýšení ztratí**. Kritická sekce pod zámkem, nebo krátké maskování přerušení (<code>taskENTER_CRITICAL()</code>) tomu zabrání.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-count-soubeh.svg",
+      "caption": "Ztracené zvýšení při count++"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4382,7 +4650,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "L drží mutex, H na něj čeká a **M (mutex nepotřebuje) preemptuje L**. L nemůže mutex uvolnit, takže H nepřímo čeká na M a doba blokování je neomezená (Mars Pathfinder).\n<pre>čas →\nL: [zamkne]......stojí.......[uvolní]\nH:         [čeká na mutex...........][běží]\nM:            [=běží dlouho=]</pre>"
+     "text": "L drží mutex, H na něj čeká a **M (mutex nepotřebuje) preemptuje L**. L nemůže mutex uvolnit, takže H nepřímo čeká na M a doba blokování je neomezená (Mars Pathfinder).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-inverze.svg",
+      "caption": "Inverze priority: H čeká na mutex, který drží L, a M nepustí L k procesoru"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4401,7 +4673,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Dědění:** reaktivní, vlastník zdědí prioritu až čekající úlohy; uváznutí samo nebrání, blokování až jednou od každé úlohy s nižší prioritou.\n• **Strop:** proaktivní, vlastník dostane strop mutexu hned při zamčení; brání uváznutí, blokování **nejvýše jednou** o jednu kritickou sekci."
+     "text": "• **Dědění:** reaktivní, vlastník zdědí prioritu až čekající úlohy; uváznutí samo nebrání, blokování až jednou od každé úlohy s nižší prioritou.\n• **Strop:** proaktivní, vlastník dostane strop mutexu hned při zamčení; brání uváznutí, blokování **nejvýše jednou** o jednu kritickou sekci.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-dedeni.svg",
+      "caption": "Dědění priority a strop priority"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4420,7 +4696,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "1. **Vzájemné vyloučení** → sdílet bez zámku, frontou zpráv.\n2. **Drž a čekej** → zámek s timeoutem (po vypršení uvolnit držené), nebo nedržet víc než jeden mutex.\n3. **Bez odebrání** → RTOS mutex vlastníkovi neodebere, proto se obchází předchozím bodem.\n4. **Cyklické čekání** → globální pořadí zámků."
+     "text": "1. **Vzájemné vyloučení** → sdílet bez zámku, frontou zpráv.\n2. **Drž a čekej** → zámek s timeoutem (po vypršení uvolnit držené), nebo nedržet víc než jeden mutex.\n3. **Bez odebrání** → RTOS mutex vlastníkovi neodebere, proto se obchází předchozím bodem.\n4. **Cyklické čekání** → globální pořadí zámků.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-deadlock.svg",
+      "caption": "Dvě úlohy čekají na sebe navzájem"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4458,7 +4738,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "ISR smaže příznak a signalizuje úlohu (<code>…GiveFromISR</code>), která provede zpracování. Pravidla: jen funkce **<code>…FromISR</code>**, **nikdy neblokovat** a priorita ISR musí být číselně ≥ <code>configMAX_SYSCALL_INTERRUPT_PRIORITY</code> (stejně nebo méně naléhavá)."
+     "text": "ISR smaže příznak a signalizuje úlohu (<code>…GiveFromISR</code>), která provede zpracování. Pravidla: jen funkce **<code>…FromISR</code>**, **nikdy neblokovat** a priorita ISR musí být číselně ≥ <code>configMAX_SYSCALL_INTERRUPT_PRIORITY</code> (stejně nebo méně naléhavá).",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-odlozene.svg",
+      "caption": "Krátká ISR probudí úlohu"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4515,7 +4799,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "SysTick může přerušit jinou ISR a přepnutí uprostřed ní by skončilo výjimkou UsageFault. **PendSV má nejnižší prioritu**, takže proběhne až po všech přerušeních; SysTick jen nastaví jeho příznak."
+     "text": "SysTick může přerušit jinou ISR a přepnutí uprostřed ní by skončilo výjimkou UsageFault. **PendSV má nejnižší prioritu**, takže proběhne až po všech přerušeních; SysTick jen nastaví jeho příznak.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s09-pendsv.svg",
+      "caption": "PendSV přepne kontext až po všech přerušeních"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4572,7 +4860,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Hardware:** R0–R3, R12, LR, PC, xPSR na PSP. **PendSV:** R4–R11 a výměna PSP v TCB.\n• **EXC_RETURN** (např. <code>0xFFFFFFFD</code>) říká, kam se vrátit: režim Thread, zásobník PSP, rámec s FPU nebo bez."
+     "text": "• **Hardware:** R0–R3, R12, LR, PC, xPSR na PSP. **PendSV:** R4–R11 a výměna PSP v TCB.\n• **EXC_RETURN** (např. <code>0xFFFFFFFD</code>) říká, kam se vrátit: režim Thread, zásobník PSP, rámec s FPU nebo bez.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s02-ramec-vyjimky.svg",
+      "caption": "Co uloží při výjimce hardware a co software"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -4762,7 +5054,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Spotřeba se mění od nA po stovky mA a výdrž určuje **průměr přes celý cyklus** (integrál proudu). **Chyby:** připojený debugger a plovoucí GPIO."
+     "text": "Spotřeba se mění od nA po stovky mA a výdrž určuje **průměr přes celý cyklus** (integrál proudu). **Chyby:** připojený debugger a plovoucí GPIO.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-profil.svg",
+      "caption": "Profil proudu pracovního cyklu"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5009,7 +5305,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Odvození:** hlubší režim ušetří za spánek $(P_{mělčí} - P_{hlubší})\\,t$, ale probuzení stojí navíc $\\Delta E_{wake}$. Rovnost obou dá:\n• $t_{BE} = \\dfrac{\\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$; hlubší režim se vyplatí při delším spánku než $t_{BE}$.\n• **Stop:** krátké periody buzení, zachování RAM. **Standby:** dlouhé periody a malý stav."
+     "text": "• **Odvození:** hlubší režim ušetří za spánek $(P_{mělčí} - P_{hlubší})\\,t$, ale probuzení stojí navíc $\\Delta E_{wake}$. Rovnost obou dá:\n• $t_{BE} = \\dfrac{\\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$; hlubší režim se vyplatí při delším spánku než $t_{BE}$.\n• **Stop:** krátké periody buzení, zachování RAM. **Standby:** dlouhé periody a malý stav.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-break-even.svg",
+      "caption": "Energie režimů Stop a Standby podle délky spánku"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5028,7 +5328,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Vyšší takt zkrátí aktivní okno, a tím i dobu, po kterou teče proud nezávislý na taktu. Systém dřív usne. U krátkých úloh se kvůli ceně zavěšení PLL nevyplatí."
+     "text": "Vyšší takt zkrátí aktivní okno, a tím i dobu, po kterou teče proud nezávislý na taktu. Systém dřív usne. U krátkých úloh se kvůli ceně zavěšení PLL nevyplatí.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-race.svg",
+      "caption": "Náboj při rychlém a pomalém běhu"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5123,7 +5427,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "1. Náboj cyklu: $0{,}25 + 10{,}0 + 0{,}5 + 0{,}899 = 11{,}649$ mAs za 900 s.\n2. $I_{avg} = 11{,}649/900 \\approx$ **12,9 µA**.\n3. Životnost $220~\\text{mAh}/0{,}01294~\\text{mA} \\approx 17\\,000$ h ≈ **1,9 roku**. Dominuje vzorkování (86 %) <i>[vlastní výpočet]</i>."
+     "text": "1. **Náboj cyklu** (čas × proud): start 0,25 + vzorkování 10,0 + výpočet 0,5 + spánek 0,899 = **11,649 mAs**.\n2. **Průměrný proud:** $I_{avg} = 11{,}649/900 = 0{,}0129$ mA = **12,9 µA**.\n3. **Životnost:** $220~\\text{mAh}/0{,}01294~\\text{mA} \\approx 17\\,000$ h ≈ **1,9 roku**.\n4. Dominuje vzorkování: $10/11{,}649 = 86\\ \\%$ <i>[vlastní výpočet]</i>.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-profil.svg",
+      "caption": "Profil proudu pracovního cyklu"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5199,7 +5507,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "1. **PVD** vyvolá přerušení.\n2. Software uloží kritická data do záložních registrů nebo záložní SRAM.\n3. **BOR** resetuje a drží MCU do obnovení napětí.\nChrání integritu dat a bezpečnost řízených zařízení."
+     "text": "1. **PVD** vyvolá přerušení.\n2. Software uloží kritická data do záložních registrů nebo záložní SRAM.\n3. **BOR** resetuje a drží MCU do obnovení napětí.\nChrání integritu dat a bezpečnost řízených zařízení.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-pvd-bor.svg",
+      "caption": "Pokles napájení s prahy PVD a BOR"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5218,7 +5530,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **IWDG:** vlastní LSI, běží i ve Stop a Standby; odhalí zaseknutí, i když vypadnou hlavní hodiny.\n• **WWDG:** takt z APB, ve Stop stojí; odhalí i **příliš brzké** obnovení (mimo okno), má přerušení před resetem."
+     "text": "• **IWDG:** vlastní LSI, běží i ve Stop a Standby; odhalí zaseknutí, i když vypadnou hlavní hodiny.\n• **WWDG:** takt z APB, ve Stop stojí; odhalí i **příliš brzké** obnovení (mimo okno), má přerušení před resetem.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-wwdg.svg",
+      "caption": "Okno, ve kterém se smí obnovit WWDG"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5275,7 +5591,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Problém:** SysTick budí procesor každou 1 ms, i když se nic neděje. **Řešení:** zastavit tik, uspat jádro na jeden dlouhý interval měřený LPTIM/RTC a po probuzení posunout čas RTOS."
+     "text": "**Problém:** SysTick budí procesor každou 1 ms, i když se nic neděje. **Řešení:** zastavit tik, uspat jádro na jeden dlouhý interval měřený LPTIM/RTC a po probuzení posunout čas RTOS.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s10-tickless.svg",
+      "caption": "Buzení tikem a tickless idle"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5446,7 +5766,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**float32:** 1 b znaménko, 8 b exponent (bias 127), 23 b mantisa. **double** je nevhodný, protože FPU na M4F je jen single precision a double se pomalu emuluje."
+     "text": "**float32:** 1 b znaménko, 8 b exponent (bias 127), 23 b mantisa. **double** je nevhodný, protože FPU na M4F je jen single precision a double se pomalu emuluje.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-float.svg",
+      "caption": "Bity čísla −3,5 ve formátu float32"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5503,7 +5827,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Qm.n** má $n$ zlomkových bitů: hodnota = celé číslo$/2^n$, krok $2^{-n}$. Součin má **2n zlomkových bitů**, proto se vrací posunem <code>&gt;&gt; n</code> (se zaokrouhlením a saturací)."
+     "text": "**Qm.n** má $n$ zlomkových bitů: hodnota = celé číslo$/2^n$, krok $2^{-n}$.\n**Proč 2n:** každý činitel je celé číslo dělené $2^n$, dělitelé se vynásobí:\n$\\dfrac{a}{2^n}\\cdot\\dfrac{b}{2^n} = \\dfrac{ab}{2^{2n}}$\nSoučin má tedy **2n zlomkových bitů** a zpět na $n$ se vrací posunem <code>&gt;&gt; n</code> (se zaokrouhlením a saturací)."
     },
     {
      "title": "📖 Zdroj",
@@ -5522,7 +5846,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Wrap-around** přeskočí na opačný konec rozsahu (velká chyba), **saturace** jen ořízne špičku.\n• **Ořezání** zaokrouhluje vždy dolů a vnáší zápornou chybu; **zaokrouhlení** (přičíst $2^{n-1}$) má střední chybu nula."
+     "text": "• **Wrap-around** přeskočí na opačný konec rozsahu (velká chyba), **saturace** jen ořízne špičku.\n• **Ořezání** zaokrouhluje vždy dolů a vnáší zápornou chybu; **zaokrouhlení** (přičíst $2^{n-1}$) má střední chybu nula.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-saturace.svg",
+      "caption": "Přetečení wrap-around a saturace"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5655,7 +5983,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$y[n] = \\sum_{k=0}^{N-1} h[k]\\, x[n-k]$: zpožďovací linka s $N$ vzorky, násobení koeficienty a součet. **Vždy stabilní**, **lineární fáze**."
+     "text": "$y[n] = \\sum_{k=0}^{N-1} h[k]\\, x[n-k]$: zpožďovací linka s $N$ vzorky, násobení koeficienty a součet. **Vždy stabilní**, **lineární fáze**.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-fir.svg",
+      "caption": "Struktura filtru FIR"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5769,7 +6101,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Radix-2:** DFT se dělí na sudé a liché vzorky; pro 1024 je to 10 stupňů po 512 motýlcích.\n• **Butterfly:** $a' = a + W b$, $b' = a - W b$.\n• **Twiddle faktor:** $W_N^k = e^{-j2\\pi k/N}$."
+     "text": "• **Radix-2:** DFT se dělí na sudé a liché vzorky; pro 1024 je to 10 stupňů po 512 motýlcích.\n• **Butterfly:** $a' = a + W b$, $b' = a - W b$.\n• **Twiddle faktor:** $W_N^k = e^{-j2\\pi k/N}$.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-butterfly.svg",
+      "caption": "Motýlek FFT"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5807,7 +6143,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. Spektrální únik vznikne při necelém počtu period v bloku, protože konce na sebe nenavazují. **Okénkování** plynule utlumí okraje bloku k nule, a tím skok odstraní; cenou je širší hlavní lalok."
+     "text": "Spektrum reálného signálu je symetrické, $X[N-k] = X^*[k]$, takže druhá polovina nenese nic nového. Spektrální únik vznikne při necelém počtu period v bloku, protože konce na sebe nenavazují. **Okénkování** plynule utlumí okraje bloku k nule, a tím skok odstraní; cenou je širší hlavní lalok.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-okno.svg",
+      "caption": "Skok na hranici bloku a jeho potlačení oknem"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5883,7 +6223,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Natáčí vektor o klesající úhly $\\arctan(2^{-i})$, takže stačí **posuny a součty**; přesnost je dána počtem iterací. V hardwaru je levný, protože nepotřebuje násobičku."
+     "text": "Natáčí vektor o klesající úhly $\\arctan(2^{-i})$, takže stačí **posuny a součty**; přesnost je dána počtem iterací. V hardwaru je levný, protože nepotřebuje násobičku.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-cordic.svg",
+      "caption": "Natáčení vektoru v algoritmu CORDIC"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5978,7 +6322,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **P** reaguje na velikost odchylky, **I** odstraní trvalou odchylku, **D** reaguje na rychlost změny a tlumí.\n• Samotný P má $u = K_p e$: k nenulovému zásahu potřebuje $e \\ne 0$, proto zbude **trvalá odchylka**."
+     "text": "• **P** reaguje na velikost odchylky, **I** odstraní trvalou odchylku, **D** reaguje na rychlost změny a tlumí.\n• Samotný P má $u = K_p e$: k nenulovému zásahu potřebuje $e \\ne 0$, proto zbude **trvalá odchylka**.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-pid.svg",
+      "caption": "Regulační smyčka s PID"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -5997,7 +6345,7 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• $I_k = I_{k-1} + K_i T_s e_k$, $D_k = K_d \\dfrac{e_k - e_{k-1}}{T_s}$, $u_k = K_p e_k + I_k + D_k$.\n• $T_s$ musí být **konstantní** a dost malá vůči dynamice procesu, proto ISR časovače."
+     "text": "• integrál je součet: $I_k = I_{k-1} + K_i T_s e_k$\n• derivace je rozdíl: $D_k = K_d \\dfrac{e_k - e_{k-1}}{T_s}$\n• výstup: $u_k = K_p e_k + I_k + D_k$\n• $T_s$ musí být **konstantní** a dost malá vůči dynamice procesu, proto ISR časovače."
     },
     {
      "title": "📖 Zdroj",
@@ -6016,7 +6364,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Při nasycení akčního členu integrátor dál roste a po otočení odchylky vznikne **velký překmit**. **Anti-windup:** zastavit integraci při nasycení, omezit integrátor nebo zpětný přepočet."
+     "text": "Při nasycení akčního členu integrátor dál roste a po otočení odchylky vznikne **velký překmit**. **Anti-windup:** zastavit integraci při nasycení, omezit integrátor nebo zpětný přepočet.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s11-windup.svg",
+      "caption": "Překmit bez ochrany a s anti-windupem"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -6377,7 +6729,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$r = S\\,(q - Z)$: **scale** $S$ je velikost kroku, **zero-point** $Z$ je číslo pro reálnou nulu.\n• **Symetrická** ($Z = 0$): váhy, jednodušší MAC.\n• **Asymetrická:** aktivace (po ReLU jen nezáporné), lépe využije rozsah."
+     "text": "$r = S\\,(q - Z)$: **scale** $S$ je velikost kroku, **zero-point** $Z$ je číslo pro reálnou nulu.\n• **Symetrická** ($Z = 0$): váhy, jednodušší MAC.\n• **Asymetrická:** aktivace (po ReLU jen nezáporné), lépe využije rozsah.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s12-kvantizace.svg",
+      "caption": "Symetrická a asymetrická kvantizace na int8"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -6491,7 +6847,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Tensor arena** je jeden předem alokovaný blok RAM pro všechny aktivace. Tenzory mají omezenou životnost a paměť se znovu použije, takže velikost určuje **maximum současně živých tenzorů**, ne součet."
+     "text": "**Tensor arena** je jeden předem alokovaný blok RAM pro všechny aktivace. Tenzory mají omezenou životnost a paměť se znovu použije, takže velikost určuje **maximum současně živých tenzorů**, ne součet.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s12-arena.svg",
+      "caption": "Životnost tenzorů a velikost areny"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -6643,7 +7003,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Blok:** 1×1 expanze → 3×3 depthwise → 1×1 lineární projekce + zkratka (úzký → široký → úzký).\n• **Méně parametrů:** depthwise + 1×1 místo plné konvoluce, podle skript zhruba 10× méně.\n• **NPU:** tentýž model poběží při zlomku energie, depthwise ale pole MAC vytíží hůř než plná konvoluce <i>[vlastní úvaha]</i>."
+     "text": "• **Blok:** 1×1 expanze → 3×3 depthwise → 1×1 lineární projekce + zkratka (úzký → široký → úzký).\n• **Méně parametrů:** depthwise + 1×1 místo plné konvoluce, podle skript zhruba 10× méně.\n• **NPU:** tentýž model poběží při zlomku energie, depthwise ale pole MAC vytíží hůř než plná konvoluce <i>[vlastní úvaha]</i>.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s12-residual.svg",
+      "caption": "Inverted residual blok"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -6776,7 +7140,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Lokální pole i **uložené LR** leží ve stejném rámci na zásobníku. Pole se plní k vyšším adresám, kde LR leží, takže zápis za konec pole ho přepíše a <code>POP {…, PC}</code> skočí na adresu zvolenou útočníkem."
+     "text": "Lokální pole i **uložené LR** leží ve stejném rámci na zásobníku. Pole se plní k vyšším adresám, kde LR leží, takže zápis za konec pole ho přepíše a <code>POP {…, PC}</code> skočí na adresu zvolenou útočníkem.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s13-preteceni.svg",
+      "caption": "Přepsání návratové adresy na zásobníku"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -6909,7 +7277,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "• **Zásobník:** guard region bez přístupu pod jeho dnem vyvolá MemManage fault hned při přetečení.\n• **Klíče:** oblast jen pro privilegovaný přístup (AP <code>001</code>); neprivilegovaná aplikace ji nepřečte."
+     "text": "• **Zásobník:** guard region bez přístupu pod jeho dnem vyvolá MemManage fault hned při přetečení.\n• **Klíče:** oblast jen pro privilegovaný přístup (AP <code>001</code>); neprivilegovaná aplikace ji nepřečte.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s13-guard.svg",
+      "caption": "Guard region pod zásobníkem"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -6985,7 +7357,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Překladač vloží mezi buffer a návratovou adresu **kontrolní hodnotu** a před návratem ji ověří; při změně volá <code>__stack_chk_fail</code>. Musí být **náhodná** (TRNG), jinak ji útočník do vstupu prostě dopíše."
+     "text": "Překladač vloží mezi buffer a návratovou adresu **kontrolní hodnotu** a před návratem ji ověří; při změně volá <code>__stack_chk_fail</code>. Musí být **náhodná** (TRNG), jinak ji útočník do vstupu prostě dopíše.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s13-canary.svg",
+      "caption": "Canary mezi polem a návratovou adresou"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -7061,7 +7437,11 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Každá fáze **ověří podpis další, než jí předá řízení**: ROM → bootloader → aplikace. Kořen musí být **neměnný** (ROM, OTP), protože ho už nikdo neověřuje; jeho přepsáním by padl celý řetěz."
+     "text": "Každá fáze **ověří podpis další, než jí předá řízení**: ROM → bootloader → aplikace. Kořen musí být **neměnný** (ROM, OTP), protože ho už nikdo neověřuje; jeho přepsáním by padl celý řetěz.",
+     "image": {
+      "src": "magistr/B2M37AMP/img/s13-retez-duvery.svg",
+      "caption": "Řetěz důvěry od ROM k aplikaci"
+     }
     },
     {
      "title": "📖 Zdroj",

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" width="380" height="220" font-family="Arial, sans-serif">
+<rect width="380" height="220" fill="#fff"/>
+<text x="8" y="16" text-anchor="start" font-size="12.5" fill="#b00020" font-weight="bold">Bez přeskupení: ADD čeká</text>
+<text x="8" y="39" text-anchor="start" font-size="11.5" fill="#111">LDR R1, [R0]</text>
+<rect x="166" y="23" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="178.5" y="38.3" text-anchor="middle" font-size="11.5" fill="#111">F</text>
+<rect x="191" y="23" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="203.5" y="38.3" text-anchor="middle" font-size="11.5" fill="#111">D</text>
+<rect x="216" y="23" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="228.5" y="38.3" text-anchor="middle" font-size="11.5" fill="#111">E</text>
+<rect x="241" y="23" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="253.5" y="38.3" text-anchor="middle" font-size="11.5" fill="#111">M</text>
+<rect x="266" y="23" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="278.5" y="38.3" text-anchor="middle" font-size="11.5" fill="#111">W</text>
+<text x="8" y="63" text-anchor="start" font-size="11.5" fill="#111">ADD R2, R1, R3</text>
+<rect x="191" y="47" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="203.5" y="62.3" text-anchor="middle" font-size="11.5" fill="#111">F</text>
+<rect x="216" y="47" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="228.5" y="62.3" text-anchor="middle" font-size="11.5" fill="#111">D</text>
+<rect x="266" y="47" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="278.5" y="62.3" text-anchor="middle" font-size="11.5" fill="#111">E</text>
+<rect x="291" y="47" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="303.5" y="62.3" text-anchor="middle" font-size="11.5" fill="#111">M</text>
+<rect x="316" y="47" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="328.5" y="62.3" text-anchor="middle" font-size="11.5" fill="#111">W</text>
+<rect x="241" y="47" width="25" height="22" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<text x="253.5" y="62.3" text-anchor="middle" font-size="12.5" fill="#111">–</text>
+<text x="8" y="100" text-anchor="start" font-size="12.5" fill="#1f5fbf" font-weight="bold">Po přeskupení: bez čekání</text>
+<text x="8" y="123" text-anchor="start" font-size="11.5" fill="#111">LDR R1, [R0]</text>
+<rect x="166" y="107" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="178.5" y="122.3" text-anchor="middle" font-size="11.5" fill="#111">F</text>
+<rect x="191" y="107" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="203.5" y="122.3" text-anchor="middle" font-size="11.5" fill="#111">D</text>
+<rect x="216" y="107" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="228.5" y="122.3" text-anchor="middle" font-size="11.5" fill="#111">E</text>
+<rect x="241" y="107" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="253.5" y="122.3" text-anchor="middle" font-size="11.5" fill="#111">M</text>
+<rect x="266" y="107" width="25" height="22" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="278.5" y="122.3" text-anchor="middle" font-size="11.5" fill="#111">W</text>
+<text x="8" y="147" text-anchor="start" font-size="11.5" fill="#111">SUB R4, R5, R6</text>
+<rect x="191" y="131" width="25" height="22" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="203.5" y="146.3" text-anchor="middle" font-size="11.5" fill="#111">F</text>
+<rect x="216" y="131" width="25" height="22" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="228.5" y="146.3" text-anchor="middle" font-size="11.5" fill="#111">D</text>
+<rect x="241" y="131" width="25" height="22" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="253.5" y="146.3" text-anchor="middle" font-size="11.5" fill="#111">E</text>
+<rect x="266" y="131" width="25" height="22" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="278.5" y="146.3" text-anchor="middle" font-size="11.5" fill="#111">M</text>
+<rect x="291" y="131" width="25" height="22" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="303.5" y="146.3" text-anchor="middle" font-size="11.5" fill="#111">W</text>
+<text x="8" y="171" text-anchor="start" font-size="11.5" fill="#111">ADD R2, R1, R3</text>
+<rect x="216" y="155" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="228.5" y="170.3" text-anchor="middle" font-size="11.5" fill="#111">F</text>
+<rect x="241" y="155" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="253.5" y="170.3" text-anchor="middle" font-size="11.5" fill="#111">D</text>
+<rect x="266" y="155" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="278.5" y="170.3" text-anchor="middle" font-size="11.5" fill="#111">E</text>
+<rect x="291" y="155" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="303.5" y="170.3" text-anchor="middle" font-size="11.5" fill="#111">M</text>
+<rect x="316" y="155" width="25" height="22" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="328.5" y="170.3" text-anchor="middle" font-size="11.5" fill="#111">W</text>
+<text x="190" y="196" text-anchor="middle" font-size="12" fill="#111">R1 je hotový až po fázi M instrukce LDR,</text>
+<text x="190" y="212" text-anchor="middle" font-size="12" fill="#111">mezeru vyplní nezávislá instrukce SUB</text>
+</svg>

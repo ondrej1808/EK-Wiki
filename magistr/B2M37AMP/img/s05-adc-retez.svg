@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 170" width="380" height="170" font-family="Arial, sans-serif">
+<rect width="380" height="170" fill="#fff"/>
+<rect x="6" y="28" width="80" height="46" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="46.0" y="47.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">časovač</text>
+<text x="46.0" y="62.8" text-anchor="middle" font-size="12.5" fill="#111">určí f<tspan dy="3" font-size="10.0">s</tspan><tspan dy="-3">&#8203;</tspan></text>
+<rect x="102" y="28" width="80" height="46" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="142.0" y="47.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">ADC</text>
+<text x="142.0" y="62.8" text-anchor="middle" font-size="12.5" fill="#111">převod</text>
+<rect x="198" y="28" width="80" height="46" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="238.0" y="47.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">DMA</text>
+<text x="238.0" y="62.8" text-anchor="middle" font-size="12.5" fill="#111">přenos</text>
+<rect x="294" y="28" width="80" height="46" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="334.0" y="47.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">buffer</text>
+<text x="334.0" y="62.8" text-anchor="middle" font-size="12.5" fill="#111">v RAM</text>
+<polyline points="94.7,47.7 102,51 94.7,54.3 94.7,47.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="86,51 102,51" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="190.7,47.7 198,51 190.7,54.3 190.7,47.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="182,51 198,51" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="286.7,47.7 294,51 286.7,54.3 286.7,47.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="278,51 294,51" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="94" y="20" text-anchor="middle" font-size="12" fill="#111">TRGO</text>
+<text x="190" y="20" text-anchor="middle" font-size="12" fill="#111">DR, EOC</text>
+<polyline points="104,82 104,88 276,88 276,82" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="104" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">producent</text>
+<polyline points="337.3,108.7 334,116 330.7,108.7 337.3,108.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="334,74 334,116" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="326" y="104" text-anchor="end" font-size="12" fill="#111">HT / TC</text>
+<rect x="268" y="116" width="106" height="40" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="321.0" y="132.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">CPU</text>
+<text x="321.0" y="147.8" text-anchor="middle" font-size="12.5" fill="#111">konzument</text>
+<text x="8" y="132" text-anchor="start" font-size="12" fill="#111">Vzorky jdou do bufferu</text>
+<text x="8" y="148" text-anchor="start" font-size="12" fill="#111">bez účasti procesoru.</text>
+</svg>

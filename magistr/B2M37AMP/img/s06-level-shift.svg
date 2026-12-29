@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 226" width="380" height="226" font-family="Arial, sans-serif">
+<rect width="380" height="226" fill="#fff"/>
+<text x="80" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">3,3 V</text>
+<text x="300" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">5 V</text>
+<polyline points="80,20 80,28" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="300,20 300,28" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="80,28 80,34" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="80,78 80,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="74" y="34" width="12" height="44" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="69" y="60.0" text-anchor="end" font-size="12" fill="#111">pull-up</text>
+<polyline points="300,28 300,34" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="300,78 300,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="294" y="34" width="12" height="44" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="311" y="60.0" text-anchor="start" font-size="12" fill="#111">pull-up</text>
+<polyline points="8,84 160,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="220,84 372,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="80" cy="84" r="3" fill="#111"/>
+<circle cx="300" cy="84" r="3" fill="#111"/>
+<text x="26" y="100" text-anchor="start" font-size="12" fill="#111">SDA 3,3 V</text>
+<text x="354" y="100" text-anchor="end" font-size="12" fill="#111">SDA 5 V</text>
+<rect x="160" y="66" width="60" height="36" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="88.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">N-MOS</text>
+<polyline points="80,24 190,24 190,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="196" y="48" text-anchor="start" font-size="12" fill="#111">G</text>
+<text x="152" y="78" text-anchor="middle" font-size="12" fill="#111">S</text>
+<text x="228" y="78" text-anchor="middle" font-size="12" fill="#111">D</text>
+<text x="190" y="122" text-anchor="middle" font-size="12" fill="#111">stačí při společné zemi</text>
+<polyline points="8,134 372,134" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="190" y="152" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">Galvanická izolace</text>
+<rect x="20" y="164" width="110" height="36" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="75.0" y="178.8" text-anchor="middle" font-size="12.5" fill="#111">strana 1</text>
+<text x="75.0" y="193.8" text-anchor="middle" font-size="12.5" fill="#111">zem 1</text>
+<rect x="250" y="164" width="110" height="36" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="305.0" y="178.8" text-anchor="middle" font-size="12.5" fill="#111">strana 2</text>
+<text x="305.0" y="193.8" text-anchor="middle" font-size="12.5" fill="#111">zem 2</text>
+<rect x="160" y="160" width="60" height="44" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="186.3" text-anchor="middle" font-size="12" fill="#111">bariéra</text>
+<polyline points="152.7,178.7 160,182 152.7,185.3 152.7,178.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="130,182 160,182" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="242.7,178.7 250,182 242.7,185.3 242.7,178.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="220,182 250,182" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="221" text-anchor="middle" font-size="12" fill="#111">nutná, když se potenciály zemí liší</text>
+</svg>

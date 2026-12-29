@@ -35,8 +35,22 @@ Vykonávání instrukcí v procesoru lze zrychlit na úrovni mikroarchitektury, 
 Skutečná hodnota čísla je $x = X / 2^n = X \cdot 2^{-n}$ a aritmetika probíhá v celočíselné ALU [[1, s. 200]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=205), [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16); krok je $\Delta = 2^{-n}$. Při násobení $Q_n \times Q_n$ vzniká $Q_{2n}$, posun zpět je o $n$ bitů [[12, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=17) se zaokrouhlením $+2^{n-1}$ a proti přetečení (*wrap-around*) se používá **saturace** [[1, s. 201]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=206).
 
 **Čísla vyjádřitelná formátem Q8.2** (celkem $m + n = 10$ bitů ve dvojkovém doplňku):
-- **Krok (rozlišení):** $\Delta = 2^{-2} = 0{,}25$ *[vlastní výpočet podle* [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16)*]*
-- **Rozsah:** $\left[-2^{m-1},\; 2^{m-1} - 2^{-n}\right] = \left[-2^7,\; 2^7 - 2^{-2}\right] = \left[-128,\; 127{,}75\right]$ ($1024$ hodnot) *[vlastní výpočet podle* [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16)*]*.
+- $m$ = 8: bitů celé části včetně znaménka
+- $n$ = 2: bitů za desetinnou čárkou
+
+**Krok (rozlišení):**
+
+$$\Delta = 2^{-n} = 2^{-2} = 0{,}25$$
+
+**Nejmenší číslo:**
+
+$$x_{min} = -2^{m-1} = -2^7 = -128$$
+
+**Největší číslo** je o jeden krok menší než $2^{m-1}$:
+
+$$x_{max} = 2^{m-1} - 2^{-n} = 128 - 0{,}25 = 127{,}75$$
+
+**Výsledek: −128 až 127,75 po 0,25**, celkem $2^{10} = 1024$ hodnot *[vlastní výpočet podle* [[12, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=16)*]*.
 
 > [!note] Poznámka k alternativní konvenci
 > Pokud by se znaménkový bit nepočítal do $m$ ($1 + 8 + 2 = 11$ bitů), rozsah by byl $[-256,\; 255{,}75]$ s krokem $0{,}25$; pro bezznaménkové `UQ8.2` ($10$ bitů) pak $[0,\; 255{,}75]$ *[vlastní úvaha]*.
@@ -139,14 +153,34 @@ Oba vodiče jsou **open-drain** s externími **pull-up rezistory** $\rightarrow$
 
 ## Varianta B, 8. (3 b) Zapojení LED a tlačítka, PWM 1 kHz / 25 % při 16 MHz a pseudokód
 
-$$(\text{PSC} + 1)(\text{ARR} + 1) = \frac{16 \cdot 10^6}{1000} = 16\,000 \implies \mathbf{PSC = 15,\; ARR = 999,\; CCR = 250}$$
+**Krok 1: kolik taktů má perioda** [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
 
-Předdělička a perioda jsou zvolené tak, aby vyšel krok 1 µs *[vlastní výpočet podle* [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)*]*; 25 % z 1000 kroků je 250 [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52).
+$$(PSC+1)(ARR+1) = \frac{f_{TIM}}{f_{PWM}}$$
+
+- $f_{TIM}$ = 16 MHz: takt časovače
+- $f_{PWM}$ = 1 kHz: frekvence PWM
+
+$$\frac{16\,000\,000}{1000} = 16\,000$$
+
+**Krok 2: rozdělení na PSC a ARR**
+
+Zvolím krok čítače 1 µs, tedy dělení 16. Zbude 1000 kroků na periodu:
+
+$$16\,000 = 16 \cdot 1000$$
+
+**Výsledek: PSC = 15, ARR = 999** *[vlastní výpočet]*.
+
+**Krok 3: střída 25 %** [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52)
+
+$$CCR = D \cdot (ARR+1) = 0{,}25 \cdot 1000 = 250$$
+
+**Výsledek: CCR = 250** *[vlastní výpočet]*.
 
 - `SW_Push` mezi `PC0` (vstup + pull-up [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=47)) a `GND`; anody LED přes samostatné předřadné rezistory ($330\,\Omega$) na `PC6` (`TIM3_CH1`, AF2 [[23, s. 47]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=47)), katody na `GND` *[zapojení a hodnota odporu jsou vlastní návrh]*.
 
 ```c
-static uint8_t pwm_enabled = 0; // 0 = LED zhasnuta, 1 = PWM 25 %
+// 0 = LED zhasnuta, 1 = PWM 25 %
+static uint8_t pwm_enabled = 0;
 
 void tim_init(void) {
     RCC_ENABLE_CLOCK(GPIOC);
@@ -154,10 +188,15 @@ void tim_init(void) {
     GPIO_SET_MODE(GPIOC, PIN0, MODE_INPUT);
     GPIO_SET_PULL(GPIOC, PIN0, PULL_UP);
     GPIO_SET_MODE(GPIOC, PIN6, MODE_AF);
-    GPIO_SET_OTYPE(GPIOC, PIN6, OTYPE_PUSHPULL);
+    GPIO_SET_OTYPE(GPIOC, PIN6,
+                   OTYPE_PUSHPULL);
     GPIO_SET_AF(GPIOC, PIN6, AF2_TIM3_CH1);
 
-    TIM3->CR1  = 0; TIM3->PSC = 15; TIM3->ARR = 999; TIM3->CCR1 = 250; TIM3->CNT = 0;
+    TIM3->CR1  = 0;
+    TIM3->PSC  = 15;
+    TIM3->ARR  = 999;
+    TIM3->CCR1 = 250;
+    TIM3->CNT  = 0;
     TIM3->CCMR1 = PWM_MODE_1 | OC1PE_ENABLE;
     TIM3->CR1  |= ARPE_ENABLE;
     TIM3->CCER &= ~CC1E_ENABLE;
@@ -222,9 +261,18 @@ Obecné registry, `SP`, `LR`, `PC`, `xPSR` a maskovací registry podle [[1, s. 2
 
 ## Varianta A, 2. Převod čísla 162 do hexadecimální soustavy
 
-$$162_{10} = \mathbf{\texttt{0xA2}} = \texttt{0b1010\_0010} \qquad (10 \cdot 16 + 2 = 162)$$
+Dělím šestnácti. Každý zbytek je jedna hexadecimální číslice, první zbytek je ta nejnižší:
 
-Dělením šestnácti: $162 : 16 = 10$ (číslice A), zbytek 2 *[vlastní výpočet, převody soustav jsou mimo podklady předmětu]*.
+- $162 : 16 = 10$, zbytek $2$ → číslice **2**
+- $10 : 16 = 0$, zbytek $10$ → číslice **A**
+
+Zbytky přečtu odspodu:
+
+$$162_{10} = \texttt{0xA2}$$
+
+Každá hexadecimální číslice jsou 4 bity: A = 1010, 2 = 0010, tedy `0b1010_0010`.
+
+**Zkouška:** $10 \cdot 16 + 2 = 162$ *[vlastní výpočet, převody soustav jsou mimo podklady předmětu]*.
 
 ---
 
@@ -279,10 +327,14 @@ Dělením šestnácti: $162 : 16 = 10$ (číslice A), zbytek 2 *[vlastní výpo�
 ```c
 volatile uint8_t tick_flag = 0;
 
-void tim_handler(void) { TIM_CLEAR_FLAG(); tick_flag = 1; }
+void tim_handler(void) {
+    TIM_CLEAR_FLAG();
+    tick_flag = 1;
+}
 
 int main(void) {
-    RCC_ENABLE_CLOCK(GPIOA); RCC_ENABLE_CLOCK(GPIOC);
+    RCC_ENABLE_CLOCK(GPIOA);
+    RCC_ENABLE_CLOCK(GPIOC);
     GPIO_SET_MODE(GPIOA, PIN0, MODE_ANALOG);
     GPIO_SET_MODE(GPIOC, PIN0, MODE_OUTPUT);
     GPIO_SET_MODE(GPIOC, PIN1, MODE_OUTPUT);
@@ -292,8 +344,10 @@ int main(void) {
         if (tick_flag) {
             tick_flag = 0;
             uint8_t  level = ADC_READ() >> 10;
-            uint32_t mask  = (1u << level) - 1u;
-            GPIOC->BSRR    = (((~mask) & 0x07u) << 16) | (mask & 0x07u);
+            uint32_t mask = (1u << level) - 1u;
+            uint32_t zhas = ~mask & 0x07u;
+            GPIOC->BSRR = (zhas << 16)
+                        | (mask & 0x07u);
         }
     }
 }

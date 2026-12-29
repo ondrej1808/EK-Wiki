@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 184" width="380" height="184" font-family="Arial, sans-serif">
+<rect width="380" height="184" fill="#fff"/>
+<polyline points="366.7,112.7 374,116 366.7,119.3 366.7,112.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="16,116 374,116" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="362" y="134" text-anchor="middle" font-size="12" fill="#111">čas</text>
+<polyline points="24,60 24,122" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="24" y="136" text-anchor="middle" font-size="12.5" fill="#111">0</text>
+<rect x="74" y="90" width="44" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="96.0" y="107.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">C</text>
+<polyline points="77.3,80.7 74,88 70.7,80.7 77.3,80.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="74,54 74,88" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="180.7,69.3 184,62 187.3,69.3 180.7,69.3" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="184,114 184,62" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="224" y="90" width="44" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="246.0" y="107.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">C</text>
+<polyline points="227.3,80.7 224,88 220.7,80.7 227.3,80.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="224,54 224,88" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="330.7,69.3 334,62 337.3,69.3 330.7,69.3" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="334,114 334,62" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<polyline points="364,54 364,116" fill="none" stroke="#1f5fbf" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="74" y="46" text-anchor="middle" font-size="12" fill="#1f5fbf">aktivace</text>
+<text x="224" y="46" text-anchor="middle" font-size="12" fill="#1f5fbf">aktivace</text>
+<text x="184" y="56" text-anchor="middle" font-size="12" fill="#b00020">termín</text>
+<text x="334" y="56" text-anchor="middle" font-size="12" fill="#b00020">termín</text>
+<polyline points="66.7,76.7 74,80 66.7,83.3 66.7,76.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="31.3,83.3 24,80 31.3,76.7 31.3,83.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="24,80 74,80" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="49.0" y="75" text-anchor="middle" font-size="12" fill="#111">φ</text>
+<polyline points="176.7,138.7 184,142 176.7,145.3 176.7,138.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="81.3,145.3 74,142 81.3,138.7 81.3,145.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="74,142 184,142" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="129.0" y="156" text-anchor="middle" font-size="12" fill="#111">D</text>
+<polyline points="216.7,22.7 224,26 216.7,29.3 216.7,22.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="81.3,29.3 74,26 81.3,22.7 81.3,29.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="74,26 224,26" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="149.0" y="21" text-anchor="middle" font-size="12" fill="#111">T</text>
+<text x="74" y="132" text-anchor="middle" font-size="12" fill="#111">φ</text>
+<text x="224" y="132" text-anchor="middle" font-size="12" fill="#111">φ + T</text>
+<text x="190" y="178" text-anchor="middle" font-size="12" fill="#111">C se musí vejít mezi aktivaci a termín</text>
+</svg>

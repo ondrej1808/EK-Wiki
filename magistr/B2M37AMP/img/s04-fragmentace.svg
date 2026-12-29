@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 170" width="380" height="170" font-family="Arial, sans-serif">
+<rect width="380" height="170" fill="#fff"/>
+<rect x="14" y="34" width="60" height="38" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="44.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">obsaz.</text>
+<rect x="74" y="34" width="40" height="38" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="94.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">2 kB</text>
+<rect x="114" y="34" width="50" height="38" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="139.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">obsaz.</text>
+<rect x="164" y="34" width="40" height="38" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="184.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">2 kB</text>
+<rect x="204" y="34" width="70" height="38" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="239.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">obsaz.</text>
+<rect x="274" y="34" width="40" height="38" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="294.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">2 kB</text>
+<rect x="314" y="34" width="52" height="38" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="340.0" y="57.3" text-anchor="middle" font-size="12" fill="#111">obsaz.</text>
+<text x="190" y="20" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">halda po delším běhu</text>
+<text x="190" y="92" text-anchor="middle" font-size="12" fill="#111">volno celkem 6 kB, největší kus 2 kB</text>
+<text x="14" y="128" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">malloc(4 kB):</text>
+<rect x="120" y="110" width="80" height="28" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<text x="160.0" y="128.3" text-anchor="middle" font-size="12.5" fill="#111">4 kB</text>
+<text x="210" y="128" text-anchor="start" font-size="12" fill="#b00020">nikam se nevejde → NULL</text>
+<text x="190" y="160" text-anchor="middle" font-size="12" fill="#111">pool s bloky stejné velikosti tenhle problém nemá</text>
+</svg>

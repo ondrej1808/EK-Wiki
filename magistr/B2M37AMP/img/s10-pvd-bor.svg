@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 208" width="380" height="208" font-family="Arial, sans-serif">
+<rect width="380" height="208" fill="#fff"/>
+<polyline points="50,14 50,160 372,160" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="44" y="26" text-anchor="end" font-size="12" fill="#111" font-weight="bold">VDD</text>
+<polyline points="50,34 120,34 270,130 366,130" fill="none" stroke="#1f5fbf" stroke-width="2.4"/>
+<polyline points="50,66 366,66" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="44" y="70" text-anchor="end" font-size="12" fill="#b00020">PVD</text>
+<polyline points="50,108 366,108" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="44" y="112" text-anchor="end" font-size="12" fill="#b00020">BOR</text>
+<circle cx="170" cy="66" r="4" fill="#b00020"/>
+<polyline points="170,66 170,176" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="235.6" cy="108" r="4" fill="#b00020"/>
+<polyline points="235.6,108 235.6,176" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="180" y="60" text-anchor="start" font-size="12" fill="#111">1. přerušení</text>
+<text x="248" y="102" text-anchor="start" font-size="12" fill="#111">2. reset</text>
+<polyline points="227.7,172.7 235,176 227.7,179.3 227.7,172.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="177.3,179.3 170,176 177.3,172.7 177.3,179.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="170,176 235,176" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="202.5" y="190" text-anchor="middle" font-size="12" fill="#111">čas na uložení</text>
+<text x="316" y="150" text-anchor="middle" font-size="11.5" fill="#111">MCU stojí v resetu</text>
+<text x="190" y="206" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">PVD musí být výš než BOR</text>
+</svg>

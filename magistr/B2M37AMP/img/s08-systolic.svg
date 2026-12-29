@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 224" width="380" height="224" font-family="Arial, sans-serif">
+<rect width="380" height="224" fill="#fff"/>
+<text x="8" y="57" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">x1</text>
+<polyline points="52.7,49.7 60,53 52.7,56.3 52.7,49.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="28,53 60,53" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="60" y="34" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="88.0" y="49.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="88.0" y="64.8" text-anchor="middle" font-size="12" fill="#111">w11</text>
+<polyline points="136.7,49.7 144,53 136.7,56.3 136.7,49.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="116,53 144,53" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="91.3,80.7 88,88 84.7,80.7 91.3,80.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="88,72 88,88" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="144" y="34" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="172.0" y="49.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="172.0" y="64.8" text-anchor="middle" font-size="12" fill="#111">w12</text>
+<polyline points="220.7,49.7 228,53 220.7,56.3 220.7,49.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="200,53 228,53" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="175.3,80.7 172,88 168.7,80.7 175.3,80.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="172,72 172,88" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="228" y="34" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="256.0" y="49.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="256.0" y="64.8" text-anchor="middle" font-size="12" fill="#111">w13</text>
+<polyline points="259.3,80.7 256,88 252.7,80.7 259.3,80.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="256,72 256,88" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="8" y="111" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">x2</text>
+<polyline points="52.7,103.7 60,107 52.7,110.3 52.7,103.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="28,107 60,107" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="60" y="88" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="88.0" y="103.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="88.0" y="118.8" text-anchor="middle" font-size="12" fill="#111">w21</text>
+<polyline points="136.7,103.7 144,107 136.7,110.3 136.7,103.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="116,107 144,107" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="91.3,134.7 88,142 84.7,134.7 91.3,134.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="88,126 88,142" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="144" y="88" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="172.0" y="103.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="172.0" y="118.8" text-anchor="middle" font-size="12" fill="#111">w22</text>
+<polyline points="220.7,103.7 228,107 220.7,110.3 220.7,103.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="200,107 228,107" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="175.3,134.7 172,142 168.7,134.7 175.3,134.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="172,126 172,142" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="228" y="88" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="256.0" y="103.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="256.0" y="118.8" text-anchor="middle" font-size="12" fill="#111">w23</text>
+<polyline points="259.3,134.7 256,142 252.7,134.7 259.3,134.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="256,126 256,142" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="8" y="165" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">x3</text>
+<polyline points="52.7,157.7 60,161 52.7,164.3 52.7,157.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="28,161 60,161" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="60" y="142" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="88.0" y="157.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="88.0" y="172.8" text-anchor="middle" font-size="12" fill="#111">w31</text>
+<polyline points="136.7,157.7 144,161 136.7,164.3 136.7,157.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="116,161 144,161" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="91.3,188.7 88,196 84.7,188.7 91.3,188.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="88,180 88,196" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="144" y="142" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="172.0" y="157.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="172.0" y="172.8" text-anchor="middle" font-size="12" fill="#111">w32</text>
+<polyline points="220.7,157.7 228,161 220.7,164.3 220.7,157.7" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<polyline points="200,161 228,161" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<polyline points="175.3,188.7 172,196 168.7,188.7 175.3,188.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="172,180 172,196" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="228" y="142" width="56" height="38" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="256.0" y="157.8" text-anchor="middle" font-size="12" fill="#111">MAC</text>
+<text x="256.0" y="172.8" text-anchor="middle" font-size="12" fill="#111">w33</text>
+<polyline points="259.3,188.7 256,196 252.7,188.7 259.3,188.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="256,180 256,196" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="88" y="210" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">y1</text>
+<text x="172" y="210" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">y2</text>
+<text x="256" y="210" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">y3</text>
+<text x="294" y="60" text-anchor="start" font-size="12" fill="#1f5fbf">→ aktivace</text>
+<text x="294" y="78" text-anchor="start" font-size="12" fill="#b00020">↓ součty</text>
+<text x="294" y="104" text-anchor="start" font-size="12" fill="#111">váhy zůstávají</text>
+<text x="294" y="119" text-anchor="start" font-size="12" fill="#111">v buňkách</text>
+<text x="172" y="20" text-anchor="middle" font-size="12" fill="#111">každá buňka přičte w · x a pošle dál</text>
+</svg>

@@ -47,11 +47,18 @@ Registry a jejich role podle [[1, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/p
 
 ## [Test 2026 – Var. A] Převod čísla 162 do hexadecimální soustavy (1 b)
 
-Postupným dělením $16$: $162 \div 16 = 10$ (zbytek $2$), $10 \div 16 = 0$ (zbytek $10 = \texttt{A}$) *[vlastní výpočet]*.
+Dělím šestnácti. Každý zbytek je jedna hexadecimální číslice, první zbytek je ta nejnižší:
 
-$$162_{10} = \mathbf{\texttt{0xA2}} = \texttt{0b1010\_0010} \qquad (10 \cdot 16 + 2 = 162)$$
+- $162 : 16 = 10$, zbytek $2$ → číslice **2**
+- $10 : 16 = 0$, zbytek $10$ → číslice **A**
 
-Dělením šestnácti, každý zbytek je jedna hexadecimální číslice *[vlastní výpočet, převody soustav jsou mimo podklady předmětu]*.
+Zbytky přečtu odspodu:
+
+$$162_{10} = \texttt{0xA2}$$
+
+Každá hexadecimální číslice jsou 4 bity: A = 1010, 2 = 0010, tedy `0b1010_0010`.
+
+**Zkouška:** $10 \cdot 16 + 2 = 162$ *[vlastní výpočet, převody soustav jsou mimo podklady předmětu]*.
 
 ---
 
@@ -67,10 +74,14 @@ U load-store (ARM Cortex-M) pracují ALU instrukce výhradně s registry a do pa
 Napište bezpečné C příkazy (bez ovlivnění ostatních bitů), které v registru `REG`: (a) nastaví bity 5 a 2 na 1, (b) vynulují bit 7, (c) negují bit 3, (d) zapíší 2bitovou hodnotu `0b10` do bitů `[11:10]` *[zadání je cvičná otázka (AI)]*.
 
 ```c
-REG |=  (1u << 5) | (1u << 2);            // (a) nastaveni bitu 5 a 2
-REG &= ~(1u << 7);                        // (b) vynulovani bitu 7
-REG ^=  (1u << 3);                        // (c) negace (toggle) bitu 3
-REG  =  (REG & ~(3u << 10)) | (2u << 10); // (d) smazat [11:10], zapsat 0b10
+// (a) nastaveni bitu 5 a 2
+REG |=  (1u << 5) | (1u << 2);
+// (b) vynulovani bitu 7
+REG &= ~(1u << 7);
+// (c) negace (toggle) bitu 3
+REG ^=  (1u << 3);
+// (d) smazat [11:10], zapsat 0b10
+REG  =  (REG & ~(3u << 10)) | (2u << 10);
 ```
 
 Nastavení, vynulování a přepis pole maskou odpovídá zápisům do registrů ve skriptech [[1, s. 31]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=36), [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[2, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=65), konkrétní masky jsou *[vlastní výpočet]*.

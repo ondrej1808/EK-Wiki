@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 176" width="380" height="176" font-family="Arial, sans-serif">
+<rect width="380" height="176" fill="#fff"/>
+<rect x="6" y="24" width="80" height="44" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="46.0" y="42.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">HSE</text>
+<text x="46.0" y="57.8" text-anchor="middle" font-size="12.5" fill="#111">8 MHz</text>
+<rect x="102" y="24" width="80" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="142.0" y="42.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">: M = 8</text>
+<text x="142.0" y="57.8" text-anchor="middle" font-size="12.5" fill="#111">1 MHz</text>
+<rect x="198" y="24" width="80" height="44" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="238.0" y="42.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">× N = 336</text>
+<text x="238.0" y="57.8" text-anchor="middle" font-size="12.5" fill="#111">336 MHz</text>
+<rect x="294" y="24" width="80" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="334.0" y="42.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">: P = 2</text>
+<text x="334.0" y="57.8" text-anchor="middle" font-size="12.5" fill="#111">168 MHz</text>
+<polyline points="94.7,42.7 102,46 94.7,49.3 94.7,42.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="86,46 102,46" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="190.7,42.7 198,46 190.7,49.3 190.7,42.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="182,46 198,46" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="286.7,42.7 294,46 286.7,49.3 286.7,42.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="278,46 294,46" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="334" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">SYSCLK</text>
+<polyline points="286.7,128.7 294,132 286.7,135.3 286.7,128.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="238,68 238,132 294,132" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="294" y="110" width="80" height="44" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="334.0" y="128.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">: Q = 7</text>
+<text x="334.0" y="143.8" text-anchor="middle" font-size="12.5" fill="#111">48 MHz</text>
+<text x="334" y="170" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">USB</text>
+<text x="142" y="86" text-anchor="middle" font-size="12" fill="#111">vstup PLL</text>
+<text x="142" y="101" text-anchor="middle" font-size="12" fill="#111">1 až 2 MHz</text>
+<text x="230" y="104" text-anchor="end" font-size="12" fill="#111">VCO</text>
+<text x="230" y="119" text-anchor="end" font-size="12" fill="#111">192 až 432 MHz</text>
+</svg>

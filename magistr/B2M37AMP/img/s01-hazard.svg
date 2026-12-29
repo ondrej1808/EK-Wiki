@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200" font-family="Arial, sans-serif">
+<rect width="380" height="200" fill="#fff"/>
+<text x="74" y="38" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">hodiny</text>
+<polyline points="80,46 100,46 100,20 160,20 160,46 220,46 220,20 280,20 280,46 340,46 340,20 370,20" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="74" y="92" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">logika</text>
+<polyline points="80,98 114,98 114,72 122,72 122,98 130,98 130,72 142,72 142,98 150,98 150,72 220,72 220,72 234,72 234,98 242,98 242,72 250,72 250,98 260,98 260,72 268,72 268,98 370,98" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="74" y="142" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">registr Q</text>
+<polyline points="80,150 106,150 106,150 226,150 226,124 346,124 346,150 370,150" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="100,14 100,156" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polyline points="220,14 220,156" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polyline points="340,14 340,156" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="132" y="116" text-anchor="middle" font-size="12" fill="#b00020">zákmity</text>
+<text x="190" y="176" text-anchor="middle" font-size="12" fill="#111">zákmity skončí před další hranou,</text>
+<text x="190" y="192" text-anchor="middle" font-size="12" fill="#111">registr uloží až ustálenou hodnotu</text>
+</svg>

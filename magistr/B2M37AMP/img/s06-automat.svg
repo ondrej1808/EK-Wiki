@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 206" width="380" height="206" font-family="Arial, sans-serif">
+<rect width="380" height="206" fill="#fff"/>
+<rect x="8" y="18" width="100" height="42" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="58.0" y="35.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">START</text>
+<text x="58.0" y="50.8" text-anchor="middle" font-size="12" fill="#111">hledá značku</text>
+<rect x="140" y="18" width="100" height="42" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="35.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">HLAVIČKA</text>
+<text x="190.0" y="50.8" text-anchor="middle" font-size="12" fill="#111">typ</text>
+<rect x="272" y="18" width="100" height="42" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="322.0" y="35.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">DÉLKA</text>
+<text x="322.0" y="50.8" text-anchor="middle" font-size="12" fill="#111">≤ buffer?</text>
+<rect x="272" y="92" width="100" height="42" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="322.0" y="109.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">DATA</text>
+<text x="322.0" y="124.8" text-anchor="middle" font-size="12" fill="#111">čítá bajty</text>
+<rect x="140" y="92" width="100" height="42" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="109.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">CRC</text>
+<text x="190.0" y="124.8" text-anchor="middle" font-size="12" fill="#111">souhlasí?</text>
+<rect x="8" y="92" width="100" height="42" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="58.0" y="109.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">HOTOVO</text>
+<text x="58.0" y="124.8" text-anchor="middle" font-size="12" fill="#111">předat rámec</text>
+<polyline points="132.7,35.7 140,39 132.7,42.3 132.7,35.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="108,39 140,39" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="264.7,35.7 272,39 264.7,42.3 264.7,35.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="240,39 272,39" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="325.3,84.7 322,92 318.7,84.7 325.3,84.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="322,60 322,92" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="247.3,116.3 240,113 247.3,109.7 247.3,116.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="272,113 240,113" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="115.3,116.3 108,113 115.3,109.7 115.3,116.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="140,113 108,113" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="36.7,67.3 40,60 43.3,67.3 36.7,67.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="40,92 40,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="322,134 322,156 84,156" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polyline points="190,134 190,156" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polyline points="84,156 84,134" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polyline points="80.7,67.3 84,60 87.3,67.3 80.7,67.3" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="84,92 84,60" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="200" y="174" text-anchor="middle" font-size="12" fill="#b00020">chyba nebo timeout v kterémkoli stavu</text>
+<text x="200" y="190" text-anchor="middle" font-size="12" fill="#b00020">→ zpět na START, hledá další začátek</text>
+</svg>

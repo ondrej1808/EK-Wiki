@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 178" width="380" height="178" font-family="Arial, sans-serif">
+<rect width="380" height="178" fill="#fff"/>
+<text x="8" y="18" text-anchor="start" font-size="12.5" fill="#b00020" font-weight="bold">S tikem: probuzení každou 1 ms</text>
+<polyline points="20,66 372,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="24" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="53" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="82" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="111" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="140" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="169" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="198" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="227" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="256" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="285" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="314" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="343" y="36" width="8" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<text x="8" y="96" text-anchor="start" font-size="12.5" fill="#1f5fbf" font-weight="bold">Tickless idle: tik se zastaví</text>
+<polyline points="20,144 372,144" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="24" y="114" width="12" height="30" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<rect x="340" y="114" width="16" height="30" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<polyline points="330.7,130.7 338,134 330.7,137.3 330.7,130.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="45.3,137.3 38,134 45.3,130.7 45.3,137.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="38,134 338,134" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="188.0" y="129" text-anchor="middle" font-size="12" fill="#111">jeden dlouhý spánek, čas měří LPTIM nebo RTC</text>
+<text x="190" y="168" text-anchor="middle" font-size="12" fill="#111">po probuzení se čas RTOS posune o prospanou dobu</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 176" width="380" height="176" font-family="Arial, sans-serif">
+<rect width="380" height="176" fill="#fff"/>
+<rect x="10" y="58" width="110" height="52" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="65.0" y="80.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">master časovač</text>
+<text x="65.0" y="95.8" text-anchor="middle" font-size="12.5" fill="#111">update / compare</text>
+<rect x="240" y="12" width="130" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="305.0" y="30.799999999999997" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">slave časovač</text>
+<text x="305.0" y="45.8" text-anchor="middle" font-size="12.5" fill="#111">start, reset, takt</text>
+<polyline points="180,84 180,34" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="232.7,30.7 240,34 232.7,37.3 232.7,30.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="180,34 240,34" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="240" y="62" width="130" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="305.0" y="80.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">ADC</text>
+<text x="305.0" y="95.8" text-anchor="middle" font-size="12.5" fill="#111">začátek převodu</text>
+<polyline points="180,84 180,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="232.7,80.7 240,84 232.7,87.3 232.7,80.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="180,84 240,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="240" y="112" width="130" height="44" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="305.0" y="130.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">DAC</text>
+<text x="305.0" y="145.8" text-anchor="middle" font-size="12.5" fill="#111">nový vzorek</text>
+<polyline points="180,84 180,134" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="232.7,130.7 240,134 232.7,137.3 232.7,130.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="180,134 240,134" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="120,84 180,84" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="180" cy="84" r="3" fill="#111"/>
+<text x="150" y="78" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">TRGO</text>
+<text x="120" y="168" text-anchor="middle" font-size="12" fill="#111">procesor se neúčastní</text>
+</svg>

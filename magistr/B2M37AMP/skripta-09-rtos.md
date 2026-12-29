@@ -91,6 +91,10 @@ Pro **analýzu** je rozdíl zásadní. Sporadickou úlohu lze v nejhorším př�
 > **⚡ Rychlá odpověď**
 >
 > **$C$** = doba běhu (WCET), **$T$** = perioda, **$D$** = relativní termín, **$\varphi$** = posun první aktivace. Instance aktivovaná v $\varphi+kT$ musí spotřebovat $C$ do $\varphi+kT+D$ [[1, s. 168]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=173), [[10, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=14).
+>
+> ![Časová osa periodické úlohy s parametry C, T, D a φ](magistr/B2M37AMP/img/s09-cas-ulohy.svg)
+>
+> *Vlastní obrázek podle* [[1, s. 168]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=173), [[10, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=14)*.*
 
 **📝 Vysvětlení**
 
@@ -100,14 +104,6 @@ Pro **analýzu** je rozdíl zásadní. Sporadickou úlohu lze v nejhorším př�
 - **$\varphi$:** fáze (offset) první aktivace [[1, s. 168]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=173), [[10, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=14).
 
 Aktivace nastávají v časech $\varphi, \varphi+T, \varphi+2T, \ldots$. Každá instance aktivovaná v $\varphi+kT$ musí doběhnout (spotřebovat $C$) do $\varphi+kT+D$ [[1, s. 168]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=173), [[10, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=14).
-
-```
- aktivace        deadline     další aktivace
-   |<---- D ------->|              |
-   |<-------------- T ------------>|
-   [== C ==]                        [== C ==]
- φ                               φ+T
-```
 
 ### 2. Proč WCET a ne průměr
 
@@ -200,11 +196,32 @@ $U \le 1$ je **nutná podmínka**: pokud $U > 1$, úlohy potřebují víc času,
 
 **📝 Vysvětlení**
 
+![Doba odezvy nejnižší úlohy](magistr/B2M37AMP/img/s09-rta.svg)
+
+*Vlastní obrázek podle* [[1, s. 170]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175), [[10, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32)*.*
+
 Liuův–Laylandův test je **postačující, ne nutná podmínka**. Pokud je $U$ pod mezí, sada je jistě plánovatelná. Pokud je nad mezí, **test nerozhodne** [[1, s. 169]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=174), [[10, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=28). Např. harmonické periody jsou při RMS plánovatelné až do $U=1$ [[10, s. 29]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=29).
 
 **Analýza doby odezvy (RTA)** spočítá přesnou nejhorší dobu odezvy každé úlohy [[1, s. 170]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175), [[10, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32):
-$R_i = C_i + \sum_{j \in hp(i)} \left\lceil \dfrac{R_i}{T_j} \right\rceil C_j$
-a řeší se iterací od $R_i^{(0)} = C_i$ do ustálení. Sada je plánovatelná, právě když $R_i \le D_i$ pro všechna $i$ (nutná i postačující podmínka pro pevné priority) [[1, s. 170]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175), [[10, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32).
+
+$$R_i = C_i + \sum_{j \in hp(i)} \left\lceil \frac{R_i}{T_j} \right\rceil C_j$$
+
+- $R_i$: nejhorší doba odezvy úlohy $i$
+- $C_i$: její vlastní doba běhu
+- $hp(i)$: úlohy s vyšší prioritou
+- $T_j$, $C_j$: jejich perioda a doba běhu
+
+$R_i$ je na obou stranách, proto se dosazuje opakovaně od $R_i = C_i$, dokud se výsledek nepřestane měnit. Sada je plánovatelná, právě když $R_i \le D_i$ pro všechna $i$ (nutná i postačující podmínka pro pevné priority) [[1, s. 170]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175), [[10, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32).
+
+**Příklad z obrázku:** $(C, T)$ = (1, 4), (2, 6), (3, 12), hledám $R_3$ *[vlastní výpočet]*.
+
+- $R = 3$: $3 + 1\cdot1 + 1\cdot2 = 6$
+- $R = 6$: $3 + 2\cdot1 + 1\cdot2 = 7$
+- $R = 7$: $3 + 2\cdot1 + 2\cdot2 = 9$
+- $R = 9$: $3 + 3\cdot1 + 2\cdot2 = 10$
+- $R = 10$: $3 + 3\cdot1 + 2\cdot2 = 10$, už se nemění
+
+**Výsledek:** $R_3 = 10 \le 12$, úloha termín stihne.
 
 **Člen se stropem** $\lceil R_i/T_j \rceil$ je **počet aktivací** úlohy $j$ s vyšší prioritou během intervalu $R_i$ [[1, s. 170]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=175), [[10, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=32). Každá aktivace přeruší úlohu $i$ a přidá interferenci $C_j$. Zaokrouhluje se nahoru, protože i částečně začatá perioda přinese celou instanci *[vlastní úvaha]*.
 
@@ -266,6 +283,10 @@ $U = 0{,}9 \le 1$, takže nutná podmínka je splněná. Ale $0{,}9 > \ln 2 \app
 
 **📝 Vysvětlení**
 
+![Kooperativní a preemptivní plánování](magistr/B2M37AMP/img/s09-koop-preempt.svg)
+
+*Vlastní obrázek podle* [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=40)*.*
+
 - **Kooperativní:** úloha se procesoru **vzdá sama** (`yield`, blokování). Plánovač ji nemůže přerušit, takže latence vysoké priority závisí na nejdelším úseku jiné úlohy. Je to méně souběhu a jednodušší sdílení dat [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=40).
 - **Preemptivní:** plánovač **odebere procesor** běžící úloze, jakmile je připravena úloha s vyšší prioritou (po přerušení nebo tiku). Odezva vysokých priorit nezávisí na nižších úlohách, ale sdílená data vyžadují ochranu (mutex, kritická sekce) [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=40).
 
@@ -284,6 +305,10 @@ $U = 0{,}9 \le 1$, takže nutná podmínka je splněná. Ale $0{,}9 > \ln 2 \app
 > - **Preempci** vyvolá přechod **Blocked → Ready** úlohy s vyšší prioritou, než má běžící [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=44).
 
 **📝 Vysvětlení**
+
+![Stavy úlohy a přechody mezi nimi](magistr/B2M37AMP/img/s09-stavy.svg)
+
+*Vlastní obrázek podle* [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=44)*.*
 
 - **Running:** právě běží (jen jedna na jádro) [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=44).
 - **Ready:** připravena, čeká na procesor [[1, s. 171]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=176), [[10, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=44).
@@ -332,6 +357,10 @@ Hardware tedy ukládá jen to, co potřebuje každé přerušení, a latence zů
 
 **📝 Vysvětlení**
 
+![Ztracené zvýšení při count++](magistr/B2M37AMP/img/s09-count-soubeh.svg)
+
+*Vlastní obrázek podle* [[1, s. 172]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=177), [[10, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=49)*.*
+
 `count++` se přeloží na `LDR` → `ADD` → `STR` [[1, s. 172]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=177), [[10, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=49). Příklad: úloha A načte `count = 5`. Před zápisem ji preemptuje B, která načte 5, zvýší a zapíše 6. A pak dokončí a zapíše také 6. **Jedno zvýšení se ztratilo** (lost update) *[vlastní příklad podle* [[1, s. 172]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=177), [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178)*]*.
 
 **Kritická sekce** zajistí, že celá sekvence proběhne nedělitelně vůči ostatním, kdo s `count` pracují. Mezi úlohami ji chrání mutex [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), u několika instrukcí a při sdílení s ISR maskování přerušení (`taskENTER_CRITICAL()`) [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 66]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=66). Jedinou proměnnou lze zvýšit i atomicky přes `LDREX`/`STREX` [[10, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=49).
@@ -359,23 +388,13 @@ Hardware tedy ukládá jen to, co potřebuje každé přerušení, a latence zů
 >
 > L drží mutex, H na něj čeká a **M (mutex nepotřebuje) preemptuje L**. L nemůže mutex uvolnit, takže H nepřímo čeká na M a doba blokování je neomezená (Mars Pathfinder) [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), [[10, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=53).
 >
-> ```
-> čas →
-> L: [zamkne]......stojí.......[uvolní]
-> H:         [čeká na mutex...........][běží]
-> M:            [=běží dlouho=]
-> ```
+> ![Inverze priority: H čeká na mutex, který drží L, a M nepustí L k procesoru](magistr/B2M37AMP/img/s09-inverze.svg)
+>
+> *Vlastní obrázek podle* [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), [[10, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=53)*.*
 
 **📝 Vysvětlení**
 
 Tři úlohy: **H** (vysoká), **M** (střední), **L** (nízká). L má mutex, H ho potřebuje [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), [[10, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=53).
-
-```
-čas →
-L: [lock]==        ......(stojí)......      ==[unlock]
-H:        [chce mutex → blokována ..................][běží]
-M:              [=========== běží dlouho ===========]
-```
 
 1. L vezme mutex [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), [[10, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=53).
 2. Aktivuje se H a preemptuje L. H potřebuje mutex, takže se zablokuje (čeká na L) [[1, s. 173]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=178), [[10, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=53).
@@ -390,6 +409,10 @@ M:              [=========== běží dlouho ===========]
 > - **Strop:** proaktivní, vlastník dostane strop mutexu hned při zamčení; brání uváznutí, blokování **nejvýše jednou** o jednu kritickou sekci [[1, s. 174]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=179), [[10, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=55), [[10, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=56).
 
 **📝 Vysvětlení**
+
+![Dědění priority a strop priority](magistr/B2M37AMP/img/s09-dedeni.svg)
+
+*Vlastní obrázek podle* [[1, s. 174]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=179), [[10, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=56)*.*
 
 | | Dědění priority (PIP) | Strop priority (PCP / ICPP) |
 |---|---|---|
@@ -410,6 +433,10 @@ Princip obou protokolů je ve skriptech [[1, s. 173]](pdfviewer.html?file=magist
 > 4. **Cyklické čekání** → globální pořadí zámků [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=60).
 
 **📝 Vysvětlení**
+
+![Dvě úlohy čekají na sebe navzájem](magistr/B2M37AMP/img/s09-deadlock.svg)
+
+*Vlastní obrázek podle* [[1, s. 174]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=179), [[10, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=60)*.*
 
 Deadlock vzniká, jen když platí **všechny čtyři** podmínky [[1, s. 174]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=179), [[10, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=59):
 1. **Vzájemné vyloučení:** zdroj drží nejvýše jedna úloha [[1, s. 174]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=179), [[10, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=59). *Prevence:* nesdílet paměť, ale posílat zprávy frontou [[1, s. 174]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=179).
@@ -440,6 +467,10 @@ Deadlock vzniká, jen když platí **všechny čtyři** podmínky [[1, s. 174]](
 > ISR smaže příznak a signalizuje úlohu (`…GiveFromISR`), která provede zpracování [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=65). Pravidla: jen funkce **`…FromISR`**, **nikdy neblokovat** [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180) a priorita ISR musí být číselně ≥ `configMAX_SYSCALL_INTERRUPT_PRIORITY` (stejně nebo méně naléhavá) [[10, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=43), [[10, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=47), [[10, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=65).
 
 **📝 Vysvětlení**
+
+![Krátká ISR probudí úlohu](magistr/B2M37AMP/img/s09-odlozene.svg)
+
+*Vlastní obrázek podle* [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=65)*.*
 
 **Vzor:** ISR jen **potvrdí příznak** a **signalizuje úlohu** (`vTaskNotifyGiveFromISR`, `xSemaphoreGiveFromISR`, `xQueueSendFromISR`), pak skončí [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=57), [[10, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=62), [[10, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=65). Obslužná úloha čeká blokovaně a provede náročné zpracování [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=65). Na konci ISR může `portYIELD_FROM_ISR(woken)` vyvolat přepnutí, aby se úloha spustila hned a nečekala na tik [[1, s. 175]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=180), [[10, s. 65]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=65).
 
@@ -503,6 +534,10 @@ Jsou klíčové, protože přepnutí kontextu = uložení registrů a změna PSP
 
 **📝 Vysvětlení**
 
+![PendSV přepne kontext až po všech přerušeních](magistr/B2M37AMP/img/s09-pendsv.svg)
+
+*Vlastní obrázek podle* [[1, s. 176]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=181), [[10, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=72)*.*
+
 Požadavek na přepnutí může vzniknout, když běží **jiné přerušení**. Kdybychom přepnuli kontext přímo v něm, vrátili bychom se do režimu Thread s rozpracovanou obsluhou a nastala by výjimka UsageFault [[10, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=72). Přepnutí by navíc bylo drahou operací uvnitř obsluhy přerušení [[1, s. 178]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=183).
 
 **PendSV má nejnižší prioritu**, takže se vykoná, **až všechna ostatní přerušení doběhnou**, zpravidla řetězením (tail-chaining) [[1, s. 176]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=181), [[10, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=72). SysTick, ISR nebo API jen **nastaví příznak PendSV** a samotné přepnutí proběhne bezpečně [[1, s. 178]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=183), [[10, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=42), [[10, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=72), a to jednou, i když ho požadovalo víc zdrojů *[vlastní úvaha]*.
@@ -535,6 +570,10 @@ RTOS udržuje **bitovou mapu připravených priorit** (bit $p$ = 1, pokud existu
 > - **EXC_RETURN** (např. `0xFFFFFFFD`) říká, kam se vrátit: režim Thread, zásobník PSP [[1, s. 177]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=182), [[10, s. 76]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=76), rámec s FPU nebo bez [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77).
 
 **📝 Vysvětlení**
+
+![Co uloží při výjimce hardware a co software](magistr/B2M37AMP/img/s02-ramec-vyjimky.svg)
+
+*Vlastní obrázek podle* [[1, s. 172]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=177), [[10, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=45)*.*
 
 - **Hardware** při vstupu do PendSV uloží na PSP běžící úlohy **R0–R3, R12, LR, PC, xPSR** [[1, s. 172]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=177), [[10, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=45) (při použití FPU i S0–S15 a FPSCR [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77)).
 - **Obsluha PendSV** uloží **R4–R11** (při FPU i S16–S31 [[10, s. 77]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=77)) na PSP staré úlohy, uloží PSP do TCB, vybere novou úlohu, načte její PSP a obnoví R4–R11 [[1, s. 177]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=182), [[10, s. 76]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec09-2026.pdf&page=76).

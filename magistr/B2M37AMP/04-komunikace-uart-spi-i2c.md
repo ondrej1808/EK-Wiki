@@ -43,20 +43,42 @@ Asynchronní rozhraní bod-bod **bez vodiče hodin** (shodný *baud rate*, start
 Diferenciální pár (rozdíl napětí dvou vodičů) potlačuje soufázové rušení, protože to působí na oba vodiče stejně [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129), [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47). Zakončovací odpory rovné charakteristické impedanci vedení ($120\,\Omega$) na obou koncích brání odrazům signálu [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=45), [[7, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=48).
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Výpočet `USART_BRR` a neblokující příjem přes kruhový buffer (FIFO)
-Pro $f_{\text{PCLK}} = 16\text{ MHz}$, oversampling $16\times$ a rychlost $115\,200\text{ Bd}$ podle vztahu [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40), [[22, s. 519]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=519):
+**Krok 1: dělič USARTDIV** [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40), [[22, s. 519]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=519)
 
-$$\text{USARTDIV} = \frac{16\,000\,000}{16 \cdot 115\,200} = 8{,}6806 \implies \text{Mantisa} = 8,\quad \text{Zlomek} = \text{round}(0{,}6806 \cdot 16) = 11 = \texttt{0xB} \implies \texttt{BRR = 0x008B}$$
+$$USARTDIV = \frac{f_{PCLK}}{16 \cdot baud}$$
+
+- $f_{PCLK}$ = 16 MHz: takt periferie
+- 16: vzorků na jeden bit (oversampling)
+- $baud$ = 115 200 Bd: přenosová rychlost
+
+$$USARTDIV = \frac{16\,000\,000}{16 \cdot 115\,200} = 8{,}6806$$
+
+**Krok 2: celá část a zlomek**
+
+- celá část (mantisa): $8$ → `0x8`
+- zlomek v šestnáctinách: $0{,}6806 \cdot 16 = 10{,}9 \approx 11$ → `0xB`
+
+**Krok 3: složení registru**
+
+Zlomek je v dolních 4 bitech, mantisa nad ním.
+
+**Výsledek: BRR = `0x008B`** *[vlastní výpočet]*.
 
 ```c
-#define FIFO_SIZE 64 // mocnina 2 -> rychle modulo maskou (FIFO_SIZE - 1)
+// mocnina 2 -> rychle modulo maskou (FIFO_SIZE
+// - 1)
+#define FIFO_SIZE 64
 volatile uint8_t rx_buf[FIFO_SIZE];
 volatile uint8_t rx_head = 0, rx_tail = 0;
 
 void USART2_IRQHandler(void) {
     if (USART2->SR & USART_SR_RXNE) {
-        uint8_t byte = (uint8_t)USART2->DR; // ctenim DR se maze RXNE
-        uint8_t next = (rx_head + 1u) & (FIFO_SIZE - 1u);
-        if (next != rx_tail) {              // kontrola preteceni FIFO
+        // ctenim DR se maze RXNE
+        uint8_t byte = (uint8_t)USART2->DR;
+        uint8_t next = rx_head + 1u;
+        next &= FIFO_SIZE - 1u;
+        // kontrola preteceni FIFO
+        if (next != rx_tail) {
             rx_buf[rx_head] = byte;
             rx_head = next;
         }

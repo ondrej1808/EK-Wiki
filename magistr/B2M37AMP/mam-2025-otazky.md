@@ -152,13 +152,16 @@ Soubor „MAM 2025 Otázky, příklady“ (P. Skalický, katedra radioelektronik
 **74164, vyslání 56h (MSB první)**, zadání [[46, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=9), postup podle řešení [[46, s. 20]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=20):
 
 ```c
-/** Vysune bajt do 74164. x = data, MSB prvni. Nic nevraci. */
+/** Vysune bajt do 74164.
+ *  x = data, MSB prvni. Nic nevraci. */
 void zapis164(uint8_t x)
 {
     CLK(0);
     for (int i = 0; i < 8; i++) {
-        AB((x & 0x80) ? 1 : 0);   // data pred hranou (t_su)
-        CLK(1); CLK(0);           // posun na nabezne hrane
+        // data pred hranou (t_su)
+        AB((x & 0x80) ? 1 : 0);
+        // posun na nabezne hrane
+        CLK(1); CLK(0);
         x <<= 1;
     }
 }
@@ -167,15 +170,20 @@ void zapis164(uint8_t x)
 **74165, čtení SER, A až H (9 bitů)**, zadání [[46, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=9), postup podle řešení [[46, s. 20]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=20):
 
 ```c
-/** Precte 9 bitu ze 74165. Vraci H (bit 8) az A (bit 1) a SER (bit 0). */
+/** Precte 9 bitu ze 74165.
+ *  Vraci H (bit 8) az A (bit 1)
+ *  a SER (bit 0). */
 uint16_t cti165(void)
 {
     uint16_t v = 0;
     CLK(0);
-    LD(0); LD(1);                 // paralelni nacteni, H je hned na QH
+    // paralelni nacteni, H je hned na QH
+    LD(0); LD(1);
     for (int i = 0; i < 9; i++) {
-        v = (v << 1) | QH();      // NEJDRIV cist,
-        CLK(1); CLK(0);           // potom posunout
+        // NEJDRIV cist,
+        v = (v << 1) | QH();
+        // potom posunout
+        CLK(1); CLK(0);
     }
     return v;
 }
@@ -247,12 +255,19 @@ Zadání: [[46, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky
 
 $x = (-1)^s \cdot 1{,}f \cdot 2^{e-127}$ [[12, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec11-2026.pdf&page=13), [[1, s. 199]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=204). Pozor, zadání uvádí **nejdřív exponent**, znaménko je první bit druhé skupiny (norma se v zadání jmenuje chybně 768 [[46, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=15)). Hodnoty v tabulce jsou *[vlastní výpočet]*.
 
-| Exponent | s, zlomek | Výpočet | Hodnota | Zápis v paměti |
-|---|---|---|---|---|
-| 1000 0000 = 128 | 1, 1100… | $-1{,}75 \cdot 2^1$ | **−3,5** | `0xC0600000` |
-| 1000 0011 = 131 | 0, 0000… | $1 \cdot 2^4$ | **16** | `0x41800000` |
-| 0111 1111 = 127 | 1, 0000… | $-1 \cdot 2^0$ | **−1** | `0xBF800000` |
-| 0111 1110 = 126 | 1, 1000… | $-1{,}5 \cdot 2^{-1}$ | **−0,75** | `0xBF400000` |
+| Exponent | s, zlomek | Výpočet |
+|---|---|---|
+| 1000 0000 = 128 | 1, 1100… | $-1{,}75 \cdot 2^1$ |
+| 1000 0011 = 131 | 0, 0000… | $1 \cdot 2^4$ |
+| 0111 1111 = 127 | 1, 0000… | $-1 \cdot 2^0$ |
+| 0111 1110 = 126 | 1, 1000… | $-1{,}5 \cdot 2^{-1}$ |
+
+| Výpočet | Hodnota | Zápis v paměti |
+|---|---|---|
+| $-1{,}75 \cdot 2^1$ | **−3,5** | `0xC0600000` |
+| $1 \cdot 2^4$ | **16** | `0x41800000` |
+| $-1 \cdot 2^0$ | **−1** | `0xBF800000` |
+| $-1{,}5 \cdot 2^{-1}$ | **−0,75** | `0xBF400000` |
 
 ### D3. Programy 1 a 2: součet a součet v BCD
 
@@ -261,24 +276,31 @@ Zadání programů 1 až 7: [[46, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/p
 **1. Součet dvou 16bitových čísel.** Výsledek má až 17 bitů *[vlastní výpočet]*.
 
 ```c
-/** Secte dve 16bitova cisla bez znamenka. Vraci 17bitovy soucet v uint32_t. */
-uint32_t soucet16(uint16_t a, uint16_t b) { return (uint32_t)a + b; }
+/** Secte dve 16bitova cisla bez znamenka.
+ *  a, b = scitance. Vraci 17 bitu. */
+uint32_t soucet16(uint16_t a, uint16_t b) {
+    return (uint32_t)a + b;
+}
 ```
 ```asm
-soucet16:  ADD  R0, R0, R1      ; a v R0, b v R1 (AAPCS), vysledek v R0
+; a v R0, b v R1 (AAPCS), vysledek v R0
+soucet16:  ADD  R0, R0, R1
            BX   LR
 ```
 
 **2. Součet v BCD** (4 číslice). Číslice nad 9 se opravuje přičtením 6. Trik: přičti šestky předem a tam, kde přenos nevznikl, je zase odečti *[vlastní úvaha]*.
 
 ```c
-/** Secte dve 4mistna BCD cisla. Vraci BCD soucet (az 5 cislic). */
+/** Secte dve 4mistna BCD cisla.
+ *  Vraci BCD soucet (az 5 cislic). */
 uint32_t soucet_bcd(uint32_t a, uint32_t b)
 {
     uint32_t t = a + 0x6666u;
     uint32_t s = t + b;
-    uint32_t bez = ~(s ^ t ^ b) & 0x11110u;   // cislice, kde prenos nevznikl
-    return s - ((bez >> 2) | (bez >> 3));     // odecti tam 6
+    // cislice, kde prenos nevznikl
+    uint32_t bez = ~(s ^ t ^ b) & 0x11110u;
+    // odecti tam 6
+    return s - ((bez >> 2) | (bez >> 3));
 }
 ```
 ```asm
@@ -290,7 +312,8 @@ soucet_bcd: MOVW R2, #0x6666
             MVN  R3, R3
             MOVW R2, #0x1110
             MOVT R2, #0x0001
-            AND  R3, R3, R2     ; mista bez prenosu
+            ; mista bez prenosu
+            AND  R3, R3, R2
             LSR  R2, R3, #2
             ORR  R2, R2, R3, LSR #3
             SUB  R0, R0, R2
@@ -304,8 +327,13 @@ Kontrola: `0x4567 + 0x5678` dá `0x10245` (4567 + 5678 = 10 245). Ověřeno na 2
 **3. Násobení bez znaménka** [[46, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=16): výsledek má 32 bitů [[1, s. 145]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=150).
 
 ```c
-/** Vynasobi dve 16bitova cisla bez znamenka. Vraci 32bitovy soucin. */
-uint32_t nasob(uint16_t a, uint16_t b) { return (uint32_t)a * b; }  // pretypovat PRED nasobenim
+/** Vynasobi dve 16bitova cisla.
+ *  a, b = cinitele bez znamenka.
+ *  Vraci 32bitovy soucin. */
+// pretypovat PRED nasobenim
+uint32_t nasob(uint16_t a, uint16_t b) {
+    return (uint32_t)a * b;
+}
 ```
 ```asm
 nasob:     MUL  R0, R0, R1
@@ -315,10 +343,16 @@ nasob:     MUL  R0, R0, R1
 **4. a 5. Násobení 2,125** [[46, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=16)**.** $2{,}125 = 17/8 = 2 + \frac18$ *[vlastní výpočet]*.
 
 ```c
-/** x * 2,125 nasobenim. Vraci celou cast (az 18 bitu). */
-uint32_t k_nasob(uint16_t x) { return ((uint32_t)x * 17u) >> 3; }
-/** x * 2,125 posuny. Vraci celou cast (az 18 bitu). */
-uint32_t k_posun(uint16_t x) { return ((uint32_t)x << 1) + (x >> 3); }
+/** x * 2,125 nasobenim (17/8).
+ *  Vraci celou cast (az 18 bitu). */
+uint32_t k_nasob(uint16_t x) {
+    return ((uint32_t)x * 17u) >> 3;
+}
+/** x * 2,125 posuny (2x + x/8).
+ *  Vraci celou cast (az 18 bitu). */
+uint32_t k_posun(uint16_t x) {
+    return ((uint32_t)x << 1) + (x >> 3);
+}
 ```
 ```asm
 k_posun:   LSR  R1, R0, #3
@@ -332,15 +366,34 @@ Pro $x = 1000$ vyjde 2125, pro 65 535 vyjde 139 261 (přesně 139 261,875). Výs
 
 **6. Kolik bitů na mantisu a exponent?** Zadání [[46, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=16) čtu jako 4 platné desetinné číslice a rozsah $10^{-3}$ až $10^{3}$ *[vlastní úvaha]*:
 
-- mantisa: $\log_2 10^4 = 13{,}3 \Rightarrow$ **14 bitů** (+ 1 znaménko), *[vlastní výpočet]*
-- exponent: $\log_2 10^3 = 9{,}97 \Rightarrow$ mocniny 2 od −10 do +10, to je 21 hodnot $\Rightarrow$ **5 bitů** *[vlastní výpočet]*.
+**Mantisa:** musí rozlišit $10^4$ hodnot.
+
+$$n = \log_2 10^4 = 13{,}3$$
+
+Zaokrouhlím nahoru: **14 bitů** (+ 1 znaménko) *[vlastní výpočet]*.
+
+**Exponent:** rozsah $10^{-3}$ až $10^3$ převedu na mocniny dvou.
+
+$$\log_2 10^3 = 9{,}97 \approx 10$$
+
+Potřebuji mocniny −10 až +10, to je 21 hodnot.
+
+$$2^4 = 16 < 21 \le 2^5 = 32$$
+
+Vychází **5 bitů** *[vlastní výpočet]*.
 
 Celkem 20 bitů včetně znaménka, prakticky 24 *[vlastní úvaha]*.
 
 **7. Čítač × šestimístná konstanta, displej 6 míst** [[46, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/mam_2025-otazky_registry_pameti_cisla.pdf&page=16)
 
-1. **Čítač:** pro plných 6 míst displeje stačí $10^6 < 2^{20}$, tedy **20 bitů**. Kdyby se měl displej zaplnit i s nejmenší konstantou 0,00001, musí čítač dojít k $10^{11}$, to je **37 bitů** *[vlastní výpočet]*.
-2. **Aritmetika:** konstanta se uloží jako celé číslo 0–999 999 (20 bitů) a zvlášť počet desetinných míst. Součin $20 + 20 =$ **40 bitů**, prakticky `uint64_t`. Vlastní pohyblivá čárka potřebuje mantisu aspoň 20 bitů a malý desítkový exponent *[vlastní výpočet]*.
+1. **Čítač** *[vlastní výpočet]*:
+   - 6 míst displeje znamená čísla do $10^6$
+   - $2^{19} = 524\,288$ nestačí, $2^{20} = 1\,048\,576$ stačí → **20 bitů**
+   - s nejmenší konstantou 0,00001 musí dojít až k $10^{11}$; $\log_2 10^{11} = 36{,}5$ → **37 bitů**
+2. **Aritmetika** *[vlastní výpočet]*:
+   - konstanta se uloží jako celé číslo 0–999 999 (20 bitů) a zvlášť počet desetinných míst
+   - délky činitelů se sčítají: $20 + 20 =$ **40 bitů**, prakticky `uint64_t`
+   - vlastní pohyblivá čárka potřebuje mantisu aspoň 20 bitů a malý desítkový exponent
 3. **Číslice:** součin vyděl mocninou 10 podle zadané polohy desetinné tečky (se zaokrouhlením), pak šestkrát `cislice = n % 10; n /= 10;`. Bez dělení postupným odečítáním mocnin deseti nebo algoritmem double-dabble. Číslice jdou přes tabulku segmentů na displej *[vlastní úvaha]*.
 
 Oficiální řešení části D v souboru není, postupy výše jsou vlastní *[vlastní úvaha]*.

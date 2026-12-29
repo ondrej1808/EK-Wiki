@@ -42,6 +42,10 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 32]](pdfviewer.html?file=magis
 
 **📝 Vysvětlení**
 
+![Zákmity logiky skončí před další hranou hodin](magistr/B2M37AMP/img/s01-hazard.svg)
+
+*Vlastní obrázek podle* [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=11)*.*
+
 V obvodu bez hodin mají různé cesty různé zpoždění (počet hradel, délka spojů). Výstup se proto ustálí postupně a mezitím projde nežádoucími přechodnými hodnotami (**hazardy, glitche**). Pokud by takový glitch zachytila paměť, stav by se náhodně pokazil [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=11).
 
 **Synchronní návrh** povoluje změnu stavu jen na hraně společných hodin. Mezi hranami mají všechny kombinační cesty čas se ustálit a klopné obvody vzorkují až ustálenou hodnotu [[1, s. 2]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=7), [[2, s. 11]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=11).
@@ -59,6 +63,10 @@ V obvodu bez hodin mají různé cesty různé zpoždění (počet hradel, délk
 
 **📝 Vysvětlení**
 
+![Cesta mezi dvěma registry a časová podmínka setup a hold](magistr/B2M37AMP/img/s01-setup-hold.svg)
+
+*Vlastní obrázek podle* [[1, s. 3]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=8), [[2, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=8)*.*
+
 - $t_{su}$ (**setup**): jak dlouho **před** hranou musí být vstup D stabilní [[1, s. 3]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=8), [[2, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=8).
 - $t_h$ (**hold**): jak dlouho **po** hraně musí D zůstat stabilní [[1, s. 3]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=8), [[2, s. 8]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=8).
 - $t_{cq}$ (**clock-to-Q**): zpoždění od hrany do změny výstupu Q [[1, s. 3]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=8).
@@ -75,6 +83,10 @@ O **setup** rozhoduje **nejdelší** (kritická) cesta. O **hold** rozhoduje **n
 > Podmínka setup obsahuje periodu $T_{clk}$, takže pomalejší hodiny pomohou [[1, s. 4]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9). Podmínka hold ji neobsahuje: nová data po téže hraně doběhnou příliš brzy a registr je zachytí při jakékoli frekvenci. Náprava je zpomalit nejkratší cestu (vložit zpoždění) [[1, s. 5]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=10).
 
 **📝 Vysvětlení**
+
+![Cesta mezi dvěma registry a časová podmínka setup a hold](magistr/B2M37AMP/img/s01-setup-hold.svg)
+
+*Vlastní obrázek podle* [[1, s. 4]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9)*.*
 
 Podmínka setup obsahuje periodu $T_{clk}$. Zpomalením hodin dostane signál víc času doběhnout, takže porušení zmizí [[1, s. 4]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=9), [[1, s. 5]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=10).
 
@@ -94,6 +106,10 @@ Podmínka hold periodu **neobsahuje**. Jde o souboj dvou zpoždění po **téže
 > - **Proč exponenciálně:** odchylka od labilního bodu sama roste jako $e^{t/\tau}$, takže pravděpodobnost, že se obvod za čas $t_r$ ještě nerozhodl, klesá jako $e^{-t_r/\tau}$ *[mimo podklady předmětu]*.
 
 **📝 Vysvětlení**
+
+![Dva klopné obvody za sebou jako synchronizér](magistr/B2M37AMP/img/s01-synchronizer.svg)
+
+*Vlastní obrázek podle* [[1, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=11), [[2, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=12)*.*
 
 Metastabilita vzniká, když se vstup změní v okně setup/hold. Typicky jde o asynchronní signál (tlačítko, jiná hodinová doména). Klopný obvod se pak ocitne v neustáleném stavu mezi 0 a 1 a rozhodnutí může trvat neomezeně dlouho [[1, s. 6]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=11), [[2, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=12).
 
@@ -121,6 +137,12 @@ U **vícebitové sběrnice** se jednotlivé bity mohou ustálit v různých takt
 > - **Moore:** výstup závisí **jen na stavu**, $y = f(z)$. Objeví se až po hraně hodin, tedy o takt později, zato je stabilní po celý takt [[1, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=14), [[1, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=15), [[2, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=17).
 > - **Mealy:** výstup závisí na **stavu i vstupu**, $y = f(z, x)$. Reaguje v témže taktu a obvykle potřebuje méně stavů, ale kopíruje zákmity vstupu [[1, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=14), [[1, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=15), [[2, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=17).
 
+**📝 Vysvětlení**
+
+![Blokové schéma Mooreova a Mealyho automatu](magistr/B2M37AMP/img/s01-moore-mealy.svg)
+
+*Vlastní obrázek podle* [[1, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=14), [[2, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=17)*.*
+
 Pro řadič procesoru se zpravidla volí Mooreův automat, protože řídicí signály musí být stabilní po celý takt [[1, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=15).
 
 ### 2. Čtyři kroky syntézy obvodového řadiče
@@ -140,6 +162,10 @@ Pro řadič procesoru se zpravidla volí Mooreův automat, protože řídicí si
 
 **📝 Vysvětlení**
 
+![Řadič řídí datovou cestu procesoru](magistr/B2M37AMP/img/s01-datova-cesta.svg)
+
+*Vlastní obrázek podle* [[1, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=21), [[2, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=43)*.*
+
 **Datová cesta** zpracovává data: registry, ALU, multiplexory, sběrnice, paměť. **Řadič** (stavový automat) generuje řídicí signály, které určují, co datová cesta v daném taktu udělá (výběr registrů, operace ALU, zápis) [[1, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=20), [[1, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=21), [[2, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=43).
 
 Procesor vznikne, když řadič cyklicky provádí **fetch** (načtení instrukce z paměti podle PC), **decode** (dekódování), **execute** (provedení v ALU nebo na sběrnici) a **writeback** (uložení výsledku) [[1, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=21), [[2, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=45). Program v paměti tak určuje posloupnost činností jedné univerzální datové cesty (koncept uloženého programu) [[1, s. 16]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=21).
@@ -153,6 +179,10 @@ Procesor vznikne, když řadič cyklicky provádí **fetch** (načtení instrukc
 > - V procesoru: AHB `HREADY`, AXI `VALID`/`READY`, přechod mezi hodinovými doménami, DMA požadavky [[1, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=22), [[1, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=23), [[1, s. 94]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=99), [[2, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=50).
 
 **📝 Vysvětlení**
+
+![Čtyři kroky handshake s req a ack](magistr/B2M37AMP/img/s01-handshake.svg)
+
+*Vlastní obrázek podle* [[1, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=22), [[2, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=47)*.*
 
 **Výhody:** jednoduchá synchronizace, determinismus a snadná časová analýza [[1, s. 17]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=22), [[2, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=47).
 
@@ -214,16 +244,25 @@ Porovnání řadičů je ve skriptech a na slidu [[1, s. 25]](pdfviewer.html?fil
 
 **📝 Vysvětlení**
 
+![Co je v LR a na zásobníku při vnořeném volání](magistr/B2M37AMP/img/s01-vnorene-volani.svg)
+
+*Vlastní obrázek podle* [[1, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=26), [[2, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=34)*.*
+
 **`BL` (Branch with Link)** volá funkci: uloží adresu následující instrukce do **LR (Link Register, R14)** a skočí. Funkce se vrátí přes `BX LR`, tedy skokem na adresu v LR [[1, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=26), [[1, s. 142]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=147), [[2, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=34), [[8, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=35), [[8, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec07-2026.pdf&page=49).
 
 Příklad: `main` volá A a ta volá B *[vlastní příklad]*:
 
 ```
-main:  BL   A       ; LR = návrat do main, skok do A
+; LR = návrat do main, skok do A
+main:  BL   A
        ...
-A:     PUSH {LR}    ; schovej návrat do main na zásobník
-       BL   B       ; LR se přepíše: teď je v něm návrat do A
-       POP  {PC}    ; vyzvedni návrat do main a skoč tam
+; schovej návrat do main na zásobník
+A:     PUSH {LR}
+       ; LR se přepíše: teď je v něm návrat do
+       ; A
+       BL   B
+       ; vyzvedni návrat do main a skoč tam
+       POP  {PC}
 B:     ...
        BX   LR      ; návrat do A
 ```
@@ -311,6 +350,10 @@ Registry periferií mají adresy ve stejném adresním prostoru jako paměť (u 
 
 **📝 Vysvětlení**
 
+![Bus matrix a souběžné přenosy](magistr/B2M37AMP/img/s01-bus-matrix.svg)
+
+*Vlastní obrázek podle* [[1, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=35), [[2, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=63)*.*
+
 Jedna sdílená sběrnice by byla úzkým hrdlem, proto je rozdělená podle rychlosti:
 - **AHB:** rychlá a zřetězená. Připojuje jádro, DMA, Flash, SRAM a rychlé periferie [[1, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=35), [[2, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=63), u STM32F401 i GPIO [[22, s. 118]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=118).
 - **APB:** pomalejší, jednodušší a úspornější, pro běžné periferie (UART, TIM, I2C). Na AHB je připojená přes **most** (bridge) [[1, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=35), [[2, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec01-2026.pdf&page=63) a má vlastní děličku hodin [[3, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=9).
@@ -344,10 +387,13 @@ U vnořeného volání se LR uloží na zásobník (`PUSH {R4-R7, LR}`) a návra
 **📝 Vysvětlení**
 
 ```c
-RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;   // povolení hodin GPIOA
-GPIOA->MODER |= (1U << (5*2));          // PA5 = výstup
+// povolení hodin GPIOA
+RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+// PA5 = výstup
+GPIOA->MODER |= (1U << (5*2));
 while (1) {
-    GPIOA->ODR ^= (1U << 5);            // přepnutí LED
+    // přepnutí LED
+    GPIOA->ODR ^= (1U << 5);
     for (volatile int i = 0; i < 500000; i++);
 }
 ```

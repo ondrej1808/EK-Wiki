@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 204" width="380" height="204" font-family="Arial, sans-serif">
+<rect width="380" height="204" fill="#fff"/>
+<polyline points="40,14 40,92 372,92" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="34" y="26" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">I</text>
+<rect x="40" y="76" width="40" height="16" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="40" y="12" width="40" height="64" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="88" y="52" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">80 MHz, 1 ms</text>
+<polyline points="40,102 40,180 372,180" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="34" y="114" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">I</text>
+<rect x="40" y="164" width="230" height="16" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<rect x="40" y="153" width="230" height="11" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="160" y="140" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">8 MHz, 10 ms</text>
+<text x="100" y="82" text-anchor="start" font-size="12" fill="#111">pak spánek 999 ms</text>
+<text x="282" y="172" text-anchor="start" font-size="12" fill="#111">pak spánek</text>
+<rect x="250" y="20" width="14" height="12" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="270" y="30" text-anchor="start" font-size="11.5" fill="#111">roste s taktem</text>
+<rect x="250" y="38" width="14" height="12" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<text x="270" y="48" text-anchor="start" font-size="11.5" fill="#111">stálý proud</text>
+<text x="190" y="200" text-anchor="middle" font-size="11.5" fill="#111">stálý proud teče kratší dobu, náboj je menší (bez měřítka)</text>
+</svg>

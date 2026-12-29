@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 196" width="380" height="196" font-family="Arial, sans-serif">
+<rect width="380" height="196" fill="#fff"/>
+<text x="8" y="32" text-anchor="start" font-size="12" fill="#111" font-weight="bold">SysTick</text>
+<polyline points="70,42 374,42" fill="none" stroke="#999" stroke-width="0.8"/>
+<text x="8" y="68" text-anchor="start" font-size="12" fill="#111" font-weight="bold">jiná ISR</text>
+<polyline points="70,78 374,78" fill="none" stroke="#999" stroke-width="0.8"/>
+<text x="8" y="104" text-anchor="start" font-size="12" fill="#111" font-weight="bold">PendSV</text>
+<polyline points="70,114 374,114" fill="none" stroke="#999" stroke-width="0.8"/>
+<text x="8" y="140" text-anchor="start" font-size="12" fill="#111" font-weight="bold">úlohy</text>
+<polyline points="70,150 374,150" fill="none" stroke="#999" stroke-width="0.8"/>
+<rect x="70" y="126" width="50" height="24" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="95.0" y="142.3" text-anchor="middle" font-size="11.5" fill="#111">úloha A</text>
+<rect x="120" y="54" width="40" height="24" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="140.0" y="70.3" text-anchor="middle" font-size="11.5" fill="#111">ISR</text>
+<rect x="160" y="18" width="50" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="185.0" y="34.3" text-anchor="middle" font-size="11.5" fill="#111">tik</text>
+<rect x="210" y="54" width="40" height="24" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="230.0" y="70.3" text-anchor="middle" font-size="11.5" fill="#111">ISR</text>
+<rect x="250" y="90" width="60" height="24" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="280.0" y="106.3" text-anchor="middle" font-size="11.5" fill="#111">přepne</text>
+<rect x="310" y="126" width="62" height="24" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="341.0" y="142.3" text-anchor="middle" font-size="11.5" fill="#111">úloha B</text>
+<polyline points="241.7,98.7 249,102 241.7,105.3 241.7,98.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="206,42 206,102 249,102" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="200" y="98" text-anchor="end" font-size="12" fill="#b00020">jen příznak</text>
+<text x="190" y="174" text-anchor="middle" font-size="12" fill="#111">PendSV má nejnižší prioritu, proto počká na dokončení</text>
+<text x="190" y="190" text-anchor="middle" font-size="12" fill="#111">všech přerušení a teprve pak přepne kontext</text>
+</svg>

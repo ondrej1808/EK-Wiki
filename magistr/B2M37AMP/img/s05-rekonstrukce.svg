@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 206" width="380" height="206" font-family="Arial, sans-serif">
+<rect width="380" height="206" fill="#fff"/>
+<polyline points="30,14 30,110 372,110" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="30,62.0 47,62.0 47,40.8 64,40.8 64,27.8 81,27.8 81,27.8 98,27.8 98,40.8 115,40.8 115,62.0 132,62.0 132,83.2 149,83.2 149,96.2 166,96.2 166,96.2 183,96.2 183,83.2 200,83.2 200,62.0 217,62.0 217,40.8 234,40.8 234,27.8 251,27.8 251,27.8 268,27.8 268,40.8 285,40.8 285,62.0 302,62.0 302,83.2 319,83.2 319,96.2 336,96.2 336,96.2 353,96.2 353,83.2 370,83.2" fill="none" stroke="#888" stroke-width="1.4"/>
+<polyline points="38,62.0 41,58.0 44,54.1 47,50.2 50,46.6 53,43.0 56,39.8 59,36.8 62,34.1 65,31.7 68,29.8 71,28.2 74,27.0 77,26.3 80,26.0 83,26.2 86,26.7 89,27.8 92,29.2 95,31.0 98,33.3 101,35.8 104,38.7 107,41.9 110,45.4 113,49.0 116,52.8 119,56.7 122,60.7 125,64.7 128,68.6 131,72.5 134,76.2 137,79.8 140,83.2 143,86.3 146,89.0 149,91.5 152,93.6 155,95.3 158,96.6 161,97.5 164,97.9 167,97.9 170,97.5 173,96.6 176,95.3 179,93.6 182,91.5 185,89.0 188,86.3 191,83.2 194,79.8 197,76.2 200,72.5 203,68.6 206,64.7 209,60.7 212,56.7 215,52.8 218,49.0 221,45.4 224,41.9 227,38.7 230,35.8 233,33.3 236,31.0 239,29.2 242,27.8 245,26.7 248,26.2 251,26.0 254,26.3 257,27.0 260,28.2 263,29.8 266,31.7 269,34.1 272,36.8 275,39.8 278,43.0 281,46.6 284,50.2 287,54.1 290,58.0 293,62.0 296,66.0 299,69.9 302,73.8 305,77.4 308,81.0 311,84.2 314,87.2 317,89.9 320,92.3 323,94.2 326,95.8 329,97.0 332,97.7 335,98.0 338,97.8 341,97.3 344,96.2 347,94.8 350,93.0 353,90.7 356,88.2 359,85.3 362,82.1 365,78.6 368,75.0" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<text x="150" y="28" text-anchor="start" font-size="12" fill="#555">schody z DAC</text>
+<text x="212" y="100" text-anchor="start" font-size="12" fill="#1f5fbf">za filtrem</text>
+<rect x="8" y="122" width="108" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="62.0" y="140.3" text-anchor="middle" font-size="12" fill="#111">DAC</text>
+<rect x="136" y="122" width="108" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="140.3" text-anchor="middle" font-size="12" fill="#111">dolní propust</text>
+<polyline points="128.7,132.7 136,136 128.7,139.3 128.7,132.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="116,136 136,136" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="264" y="122" width="108" height="28" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="318.0" y="140.3" text-anchor="middle" font-size="12" fill="#111">hladký signál</text>
+<polyline points="256.7,132.7 264,136 256.7,139.3 256.7,132.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="244,136 264,136" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="8" y="164" width="108" height="28" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="62.0" y="182.3" text-anchor="middle" font-size="12" fill="#111">vstupní signál</text>
+<rect x="136" y="164" width="108" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="190.0" y="182.3" text-anchor="middle" font-size="12" fill="#111">dolní propust</text>
+<polyline points="128.7,174.7 136,178 128.7,181.3 128.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="116,178 136,178" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="264" y="164" width="108" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="318.0" y="182.3" text-anchor="middle" font-size="12" fill="#111">ADC</text>
+<polyline points="256.7,174.7 264,178 256.7,181.3 256.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="244,178 264,178" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="203" text-anchor="middle" font-size="12" fill="#111">filtr je vždy na analogové straně</text>
+</svg>

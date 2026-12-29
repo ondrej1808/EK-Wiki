@@ -40,6 +40,10 @@ Paměti (Flash, SRAM) i periferie mají adresy ve stejném 32bitovém prostoru (
 
 **📝 Vysvětlení**
 
+![Kopie .data z Flash do RAM a nulování .bss](magistr/B2M37AMP/img/s04-data-bss.svg)
+
+*Vlastní obrázek podle* [[1, s. 88]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=93), [[5, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=23)*.*
+
 Startup kód (`Reset_Handler`) před `main()`:
 1. **zkopíruje `.data`** (inicializované globální proměnné) z Flash do RAM, [[1, s. 88]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=93), [[5, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=23)
 2. **vynuluje `.bss`** (neinicializované a nulové globální proměnné), [[1, s. 88]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=93), [[5, s. 23]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=23)
@@ -103,6 +107,12 @@ Kompilátor a assembler vyrobí objektové soubory, které mají sekce (`.text`,
 >
 > Kopii provede **startup kód** (`Reset_Handler`) před `main` pomocí symbolů z linker scriptu (`_sidata` → `_sdata`..`_edata`) [[1, s. 88]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=93), [[5, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=24).
 
+**📝 Vysvětlení**
+
+![Kopie .data z Flash do RAM a nulování .bss](magistr/B2M37AMP/img/s04-data-bss.svg)
+
+*Vlastní obrázek podle* [[1, s. 88]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=93), [[5, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=24)*.*
+
 ### 3. Automatická registrace ovladačů přes vlastní sekci
 
 > **⚡ Rychlá odpověď**
@@ -145,7 +155,9 @@ Na bare-metal není operační systém, takže funkce libc jako `printf` končí
 
 ```c
 int _write(int fd, char *buf, int len) {
-    for (int i = 0; i < len; i++) uart_putc(buf[i]);  // nebo HAL_UART_Transmit
+    // nebo HAL_UART_Transmit
+    for (int i = 0; i < len; i++)
+        uart_putc(buf[i]);
     return len;
 }
 ```
@@ -194,6 +206,10 @@ Periferie se cacheovat nesmí, protože mají vedlejší účinky a každý př�
 
 **📝 Vysvětlení**
 
+![Ztracená změna při čti–uprav–zapiš](magistr/B2M37AMP/img/s02-odr-soubeh.svg)
+
+*Vlastní obrázek podle* [[1, s. 92]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=97), [[5, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=37)*.*
+
 `GPIOA->ODR |= (1<<5);` se rozloží na `LDR` (čti ODR) → `ORR` → `STR` (zapiš). Pokud mezi čtením a zápisem přijde ISR, která změní jiný bit ODR (např. pin 6), hlavní program pak zapíše **starou kopii** a změnu z ISR zruší [[1, s. 92]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=97), [[5, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=37).
 
 **BSRR:** zápis `GPIOA->BSRR = (1<<5)` nastaví pin 5 a `GPIOA->BSRR = (1<<(5+16))` ho vynuluje [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48), [[5, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=37). Je to jediný zápis bez předchozího čtení, nuly nic nemění, takže hazard zmizí [[1, s. 92]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=97), [[5, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=37).
@@ -233,6 +249,10 @@ Cortex-M4 používá AHB-Lite a APB propojené mostem [[1, s. 93]](pdfviewer.htm
 
 **📝 Vysvětlení**
 
+![Bus matrix a souběžné přenosy](magistr/B2M37AMP/img/s01-bus-matrix.svg)
+
+*Vlastní obrázek podle* [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=42)*.*
+
 Bus matrix je **křížový přepínač** (crossbar) mezi více mastery (jádro přes I-Code, D-Code a S-bus, DMA1, DMA2, u F407 i Ethernet a USB) a více slave zařízeními (Flash, SRAM1, SRAM2, AHB periferie a mosty na APB) [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=42). Když jádro čte Flash a DMA zapisuje do SRAM2, jdou přenosy různými cestami **současně** [[1, s. 94]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=99), [[5, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=42).
 
 Souběh **zmizí**, když dva mastery přistupují ke **stejnému slave** (např. jádro i DMA do stejné banky SRAM) [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=43). Arbitr pak pustí jednoho a druhý čeká (bus stall) [[1, s. 95]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=100), [[5, s. 51]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=51). Proto se buffery rozdělují do různých bank [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=43).
@@ -244,6 +264,10 @@ Souběh **zmizí**, když dva mastery přistupují ke **stejnému slave** (např
 > Zatímco běží **datová fáze** jednoho přenosu, na adresních vodičích už je **adresa dalšího**. Sběrnice tak předává slovo prakticky každý takt [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=44).
 
 **📝 Vysvětlení**
+
+![Zřetězená adresní a datová fáze na AHB](magistr/B2M37AMP/img/s04-ahb.svg)
+
+*Vlastní obrázek podle* [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=44)*.*
 
 AHB přenos má **adresní fázi** a **datovou fázi**. Zřetězení znamená, že se překrývají: během dat prvního přenosu už master klade adresu druhého. Sběrnice tak předává **slovo prakticky každý takt** [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=44). Navíc umí burst, souvislý blok 4, 8 nebo 16 slov s předvídatelnými adresami [[1, s. 93]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=98), [[5, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=44).
 
@@ -363,6 +387,10 @@ Doba běhu je **proměnlivá**, protože jde o lineární hledání v seznamu a 
 > **Fragmentace** = volná paměť je rozdrobená na malé nesouvislé bloky (externí) nebo je blok větší než požadavek (interní). Při běhu bez restartu narůstá, až alokace náhle **selže**, i když součet volné paměti stačí [[1, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=102), [[5, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=63).
 
 **📝 Vysvětlení**
+
+![Fragmentovaná halda](magistr/B2M37AMP/img/s04-fragmentace.svg)
+
+*Vlastní obrázek podle* [[1, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=102), [[5, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=63)*.*
 
 **Fragmentace** znamená, že volná paměť je rozdrobená na mnoho malých nesouvislých bloků mezi obsazenými [[1, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=102), [[5, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=63).
 - **Vnější:** celkově je volné paměti dost, ale žádný souvislý blok není dost velký [[1, s. 97]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=102), [[5, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec04-2026.pdf&page=63).

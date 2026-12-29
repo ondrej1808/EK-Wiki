@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 250" width="380" height="250" font-family="Arial, sans-serif">
+<rect width="380" height="250" fill="#fff"/>
+<rect x="6" y="14" width="92" height="36" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="52.0" y="28.799999999999997" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">ODR, BSRR</text>
+<text x="52.0" y="43.8" text-anchor="middle" font-size="12.5" fill="#111">data</text>
+<rect x="6" y="68" width="92" height="36" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="52.0" y="82.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">TIM, UART…</text>
+<text x="52.0" y="97.8" text-anchor="middle" font-size="12.5" fill="#111">číslo AF: AFR</text>
+<rect x="128" y="26" width="66" height="66" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="161.0" y="55.8" text-anchor="middle" font-size="12.5" fill="#111">výběr</text>
+<text x="161.0" y="70.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">MODER</text>
+<polyline points="122.1,36.6 128,42 120.0,42.8 122.1,36.6" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="98,32 128,42" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="120.0,75.2 128,76 122.1,81.4 120.0,75.2" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="98,86 128,76" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="222" y="28" width="96" height="62" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="270.0" y="48.3" text-anchor="middle" font-size="12.5" fill="#111">výstupní budič</text>
+<text x="270.0" y="63.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">OTYPER</text>
+<text x="270.0" y="78.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">OSPEEDR</text>
+<polyline points="214.7,55.7 222,59 214.7,62.3 214.7,55.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="194,59 222,59" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="336.7,55.7 344,59 336.7,62.3 336.7,55.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="318,59 344,59" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="222" y="108" width="96" height="36" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="270.0" y="122.80000000000001" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">PUPDR</text>
+<text x="270.0" y="137.8" text-anchor="middle" font-size="12.5" fill="#111">pull-up / down</text>
+<polyline points="318,126 354,126" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="354,69 354,226" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="354" cy="59" r="10" fill="#dff2df" stroke="#111" stroke-width="1.4"/>
+<text x="354" y="40" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">pin</text>
+<rect x="222" y="160" width="96" height="34" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="270.0" y="173.8" text-anchor="middle" font-size="12.5" fill="#111">Schmittův</text>
+<text x="270.0" y="188.8" text-anchor="middle" font-size="12.5" fill="#111">obvod</text>
+<polyline points="325.3,180.3 318,177 325.3,173.7 325.3,180.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="354,177 318,177" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="105.3,180.3 98,177 105.3,173.7 105.3,180.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="222,177 98,177" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="6" y="160" width="92" height="34" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="52.0" y="173.8" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">IDR</text>
+<text x="52.0" y="188.8" text-anchor="middle" font-size="12.5" fill="#111">čtení</text>
+<polyline points="105.3,229.3 98,226 105.3,222.7 105.3,229.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="354,226 98,226" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="6" y="209" width="92" height="34" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="52.0" y="230.3" text-anchor="middle" font-size="12.5" fill="#111">ADC / DAC</text>
+<text x="226" y="220" text-anchor="middle" font-size="12" fill="#111">analogový režim</text>
+</svg>

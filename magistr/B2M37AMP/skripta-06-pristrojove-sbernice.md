@@ -53,6 +53,10 @@ Senzor na desce (I2C, 2 vodiče, pomalu), displej (SPI, rychle) [[1, s. 122]](pd
 
 **📝 Vysvětlení**
 
+![Rušení se v rozdílu dvou vodičů odečte](magistr/B2M37AMP/img/s06-diferencial.svg)
+
+*Vlastní obrázek podle* [[1, s. 120]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=125), [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47)*.*
+
 Informace je v **rozdílu napětí** dvou vodičů (A − B), ne v napětí proti zemi [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129). Rušení i posun zemí působí na oba vodiče **stejně** (souhlasné rušení, common mode) a v rozdílu se **odečtou** [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129), [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47). Platí to jen v rozsahu společného napětí přijímače: RS-485 −7 až +12 V, CAN −2 až +7 V [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47).
 
 Opačné proudy ve dvojici navíc snižují **vyzařování** [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47). RS-485 tak zvládne 100 kbit/s na 1200 m [[7, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=45); diferenciální páry mají i CAN, USB a Ethernet [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129).
@@ -86,6 +90,10 @@ Opačné proudy ve dvojici navíc snižují **vyzařování** [[7, s. 47]](pdfvi
 
 **📝 Vysvětlení**
 
+![Zapojení SPI se třemi zařízeními](magistr/B2M37AMP/img/s06-spi.svg)
+
+*Vlastní obrázek podle* [[1, s. 120]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=125), [[7, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=12)*.*
+
 SPI vybírá slave **samostatným vodičem CS/SS** (chip select, aktivní v 0). Master stáhne CS konkrétního zařízení a jen to komunikuje na MISO, ostatní mají MISO ve vysoké impedanci [[1, s. 120]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=125), [[7, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=12).
 
 **Neškáluje:** každé další zařízení potřebuje **další pin CS** na masteru (N zařízení = 3 + N vodičů) [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=12). Alternativou je daisy-chain, který ale vyžaduje podporu zařízení a každý zápis znamená přenos celého řetězu [[7, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=18).
@@ -97,6 +105,10 @@ SPI vybírá slave **samostatným vodičem CS/SS** (chip select, aktivní v 0). 
 > Zařízení linku jen stahují do 0 a jedničku dělá pull-up (**wired-AND**). Více zařízení tak může vysílat bez zkratu a funguje **arbitráž, ACK i clock stretching** [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=24).
 
 **📝 Vysvětlení**
+
+![Výstup push-pull a open-drain](magistr/B2M37AMP/img/s02-push-pull.svg)
+
+*Vlastní obrázek podle* [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=24)*.*
 
 Na SDA a SCL je víc zařízení a každé může linku jen **stáhnout do 0**. Úroveň 1 zajistí pull-up rezistor. Vzniká **wired-AND**: linka je v 1, jen když ji nikdo netáhne do 0 [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=24).
 
@@ -115,6 +127,10 @@ Umožní to:
 > - **ACK:** přijímač po každém bajtu stáhne SDA (přijato). **NACK:** SDA zůstane v 1 (nepotvrzeno, konec čtení) [[7, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=21).
 
 **📝 Vysvětlení**
+
+![Devátý takt s ACK a clock stretching](magistr/B2M37AMP/img/s06-i2c-ack.svg)
+
+*Vlastní obrázek podle* [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=25)*.*
 
 - **Clock stretching:** pomalé zařízení **podrží SCL v 0** i poté, co ho master uvolnil. Master kontroluje, zda SCL skutečně vystoupala do 1, a dokud čte 0, čeká. Pomalé zařízení tak získá potřebný čas bez ztráty dat [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 25]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=25). Master potřebuje časový limit, protože zaseknuté zařízení může sběrnici zablokovat [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126), [[7, s. 28]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=28).
 - **ACK/NACK:** po každém bajtu přijímač v 9. taktu stáhne SDA (ACK = přijato) [[7, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=21). NACK (SDA zůstane v 1) ukončuje čtení [[7, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=21), [[7, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=22) nebo znamená, že zařízení s danou adresou neodpovědělo *[vlastní úvaha podle* [[1, s. 121]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=126)*]*. Master tak ví, zda přenos uspěl, a může opakovat nebo skončit (STOP).
@@ -156,6 +172,10 @@ Tabulka vychází ze srovnání ve skriptech a na slidech [[1, s. 122]](pdfviewe
 > - **Data:** délka pulsu v časovém slotu, krátký (~6 µs) = 1, dlouhý (~60 µs) = 0. Začíná reset a presence pulsem [[7, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=32).
 
 **📝 Vysvětlení**
+
+![Napájení po datovém vodiči a délka pulsů 1-Wire](magistr/B2M37AMP/img/s06-1wire.svg)
+
+*Vlastní obrázek podle* [[1, s. 123]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=128), [[7, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=32)*.*
 
 Linka je open-drain s pull-upem a v klidu je v 1. Zařízení si z ní nabíjí interní **kondenzátor (parazitní napájení)** přes diodu a během krátkých pulsů do 0 z něj běží [[1, s. 123]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=128), [[7, s. 33]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=33).
 
@@ -207,6 +227,10 @@ To je přesně vzor z kapitoly 5: **cirkulární DMA s HT/TC (dvojitý buffer)**
 
 **📝 Vysvětlení**
 
+![Rámec UART a okamžiky vzorkování](magistr/B2M37AMP/img/s06-uart.svg)
+
+*Vlastní obrázek podle* [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40)*.*
+
 Rámec: v klidu je linka v 1. Po **start bitu** (0) následují **datové bity** (LSB první) a **stop bit** (1) [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40). U STM32F401 má datové slovo 8 nebo 9 bitů a stop bity mohou být 0,5; 1; 1,5 nebo 2 [[22, s. 508]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=508); volitelně se přidává parita [[7, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=41).
 
 Hodiny se nepřenášejí. Přijímač se synchronizuje na sestupnou hranu start bitu a pak vzorkuje bity **ve středu** podle dohodnuté doby bitu ($1/\text{baud}$), s 16× převzorkováním [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40). Proto se obě strany musí dohodnout na **stejném baudu** [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129). Rozdíl taktů se během rámce sčítá a smí posunout vzorkování nejvýš o ½ bitu, takže při odchylce nad ≈ 2 % na stranu vzniknou chyby [[7, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=40), [[7, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=43) (chybný stop bit hlásí příznak FE [[7, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=41)).
@@ -237,6 +261,10 @@ Hodnoty v tabulce jsou ze slidů [[7, s. 44]](pdfviewer.html?file=magistr/B2M37A
 
 **📝 Vysvětlení**
 
+![Rušení se v rozdílu dvou vodičů odečte](magistr/B2M37AMP/img/s06-diferencial.svg)
+
+*Vlastní obrázek podle* [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129), [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47)*.*
+
 Oba vodiče kroucené dvojice vedou těsně u sebe, takže vnější elektromagnetické rušení i posun zemí na ně působí **stejně** (souhlasná složka $V_{cm}$). Přijímač vyhodnocuje jen **rozdíl** $V_A - V_B$, ve kterém se souhlasná složka odečte. Kroucení navíc střídá orientaci smyček, takže indukovaná napětí se vzájemně ruší [[1, s. 124]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=129), [[7, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=47).
 
 ### 4. Zakončení impedancí $Z_0$; odbočky a topologie
@@ -246,6 +274,10 @@ Oba vodiče kroucené dvojice vedou těsně u sebe, takže vnější elektromagn
 > Na dlouhém vedení se vlna od konce s jinou impedancí **odráží**. Rezistor $Z_0$ (~120 Ω) na **obou koncích** ji pohltí. Odbočky jsou nezakončené a odrážejí také, proto lineární sběrnice s co nejkratšími odbočkami, ne hvězda [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=48).
 
 **📝 Vysvětlení**
+
+![Zakončení sběrnice na obou koncích](magistr/B2M37AMP/img/s06-zakonceni.svg)
+
+*Vlastní obrázek podle* [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=48)*.*
 
 Na dlouhém vedení (zpoždění srovnatelné s dobou hrany) se signál chová jako vlna. Na konci vedení s jinou impedancí se hrana **odrazí** a zkreslí následující bity. **Zakončovací rezistor = $Z_0$** (~120 Ω u RS-485 a CAN) na **obou koncích** energii hrany pohltí [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=48). Na obou proto, že vysílat může kterýkoli uzel a vlny jdou oběma směry *[vlastní úvaha]*.
 
@@ -259,6 +291,10 @@ Na dlouhém vedení (zpoždění srovnatelné s dobou hrany) se signál chová j
 > - **Level shifting:** jen různé úrovně (3,3 V / 5 V) při **společné zemi** [[7, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=49), jeden N-MOSFET na vodič + pull-upy na obou stranách [[7, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=27).
 
 **📝 Vysvětlení**
+
+![Převod úrovní a galvanická izolace](magistr/B2M37AMP/img/s06-level-shift.svg)
+
+*Vlastní obrázek podle* [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=49)*.*
 
 **Galvanická izolace** (optočlen, digitální izolátor kapacitní nebo magnetický) přenáší signál bez vodivého spojení [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=49). Řeší:
 - **zemní smyčky a rozdíly potenciálů zemí** mezi vzdálenými uzly, které by mohly vysílač zničit [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=49),
@@ -301,6 +337,10 @@ Oproti adresování uzlů (první tři body plynou z toho, že se adresují data
 > Uzly vysílají ID bit po bitu a čtou sběrnici; kdo vyšle recesivní 1 a přečte dominantní 0, odstoupí. **Nejnižší ID** pokračuje bez poškození zprávy. Nejvyšší priorita čeká nejvýš na dokončení rozběhnutého rámce [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=55).
 
 **📝 Vysvětlení**
+
+![Arbitráž dvou uzlů na CAN](magistr/B2M37AMP/img/s06-can-arbitraz.svg)
+
+*Vlastní obrázek podle* [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=55)*.*
 
 Sběrnice má **dominantní (0)** a **recesivní (1)** úroveň, jde o wired-AND. Vysílat smí víc uzlů současně. Každý vysílá ID bit po bitu a zároveň čte sběrnici. Uzel, který vyšle recesivní 1, ale přečte dominantní 0, **prohrál**: přestane vysílat a stane se přijímačem [[1, s. 125]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=130), [[7, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=54), [[7, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=55).
 
@@ -365,6 +405,10 @@ Sběrnice (UART) přenáší jen **proud bajtů** bez struktury. Přijímač nev
 > - **COBS:** odstraní z dat nulové bajty, nula je pak jednoznačný oddělovač; režie nejvýš 1 B na 254 B [[1, s. 249]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=254), [[7, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=71).
 
 **📝 Vysvětlení**
+
+![Tři způsoby rámcování](magistr/B2M37AMP/img/s06-ramcovani.svg)
+
+*Vlastní obrázek podle* [[1, s. 249]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=254), [[7, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=71)*.*
 
 - **Oddělovač (delimiter):** hranici rámce označuje vyhrazený bajt (např. 0x7E nebo 0x00). Resynchronizace je snadná (počká se na oddělovač), ale **bajt se nesmí objevit v datech**, takže je nutná úniková sekvence (byte stuffing). Ta mění délku a v nejhorším případě ji zdvojnásobí [[1, s. 249]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=254), [[7, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=71).
 - **Délkový prefix:** hlavička obsahuje délku. Je kompaktní, ale po ztrátě bajtu přijímač **ztratí synchronizaci** a špatně přečte i další rámce, proto se kombinuje s úvodní značkou (SOF) a CRC [[1, s. 249]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=254), [[7, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=71).
@@ -432,6 +476,10 @@ Data ze sběrnice mohou být poškozená nebo **záměrně podvržená** útočn
 > Automat zpracovává bajty po jednom: `START → HLAVIČKA → DÉLKA → DATA → CRC`. Při chybě nebo timeoutu se vrátí na začátek a hledá další start, takže se po ztrátě bajtu znovu synchronizuje a nikdy neuvízne [[1, s. 128]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=133), [[1, s. 250]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=255), [[7, s. 75]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=75).
 
 **📝 Vysvětlení**
+
+![Stavový automat příjmu rámce](magistr/B2M37AMP/img/s06-automat.svg)
+
+*Vlastní obrázek podle* [[1, s. 128]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=133), [[7, s. 75]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=75)*.*
 
 Parser je **stavový automat**, který zpracovává bajty po jednom: `ČEKEJ_START → DÉLKA → DATA → CRC → (platný rámec) → ČEKEJ_START` [[1, s. 128]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=133), [[1, s. 250]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=255). Každý bajt posune stav. Při chybě (neplatná délka, špatný CRC, **timeout** mezi bajty) se automat **vrátí do výchozího stavu** a hledá další start [[7, s. 75]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=75).
 

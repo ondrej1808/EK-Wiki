@@ -22,13 +22,35 @@ Otázky jsou kontrolní otázky ze skript [[1, s. 117]](pdfviewer.html?file=magi
 
 > **⚡ Rychlá odpověď**
 >
-> Jedno přerušení stojí ≈ 40 taktů [[6, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=14). Při 168 MHz: **1 Msps** ≈ $4\cdot10^7$ taktů/s ≈ 24 % jádra jen za přesun vzorků [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15), **10 ksps** ≈ 0,24 % *[vlastní výpočet podle* [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15)*]*. Řešením je DMA s jedním přerušením na blok [[1, s. 101]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=106).
+> Jedno přerušení stojí ≈ 40 taktů [[6, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=14). Při 168 MHz jen přesun vzorků zabere:
+>
+> - **1 Msps:** $10^6 \cdot 40 = 4\cdot10^7$ taktů/s ≈ **24 %** jádra [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15)
+> - **10 ksps:** $10^4 \cdot 40 = 4\cdot10^5$ taktů/s ≈ **0,24 %** *[vlastní výpočet podle* [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15)*]*
+>
+> Řešením je DMA s jedním přerušením na blok [[1, s. 101]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=106).
 
 **📝 Vysvětlení**
 
-Jedno přerušení stojí vstup (≈ 12 taktů), obsluhu (≈ 15 taktů) a výstup (≈ 10 taktů), dohromady **≈ 40 taktů** [[6, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=14):
-- **10 ksps:** $10^4 \cdot 40 = 4\cdot10^5$ taktů/s, tedy asi **0,24 %** jádra při 168 MHz a 0,5 % při 84 MHz *[vlastní výpočet podle* [[6, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=14), [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15)*]*. Snadno zvládnutelné.
-- **1 Msps:** $10^6 \cdot 40 = 4\cdot10^7$ taktů/s, tedy **24 %** jádra při 168 MHz [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15) a 48 % při 84 MHz *[vlastní výpočet]*, a to se ještě nic nezpracovalo. Delší obsluha nebo vyšší kadence jádro zahltí [[1, s. 101]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=106).
+Jedno přerušení stojí vstup (≈ 12 taktů), obsluhu (≈ 15 taktů) a výstup (≈ 10 taktů), dohromady **≈ 40 taktů** [[6, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=14). Hledám, jakou část jádra to zabere:
+
+$$z = \frac{f_s \cdot n}{f_{CPU}}$$
+
+- $z$: zatížení jádra (bez jednotky)
+- $f_s$: počet vzorků za sekundu
+- $n$ = 40: taktů na jedno přerušení
+- $f_{CPU}$ = 168 MHz: takt jádra
+
+**10 ksps:**
+
+$$z = \frac{10^4 \cdot 40}{168 \cdot 10^6} = 0{,}24\ \%$$
+
+Snadno zvládnutelné. Při 84 MHz je to 0,5 % *[vlastní výpočet podle* [[6, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=14), [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15)*]*.
+
+**1 Msps** [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15):
+
+$$z = \frac{10^6 \cdot 40}{168 \cdot 10^6} = 24\ \%$$
+
+Při 84 MHz je to 48 % *[vlastní výpočet]*, a to se ještě nic nezpracovalo. Delší obsluha nebo vyšší kadence jádro zahltí [[1, s. 101]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=106).
 
 Režie na vzorek je konstantní, takže zatížení roste lineárně s rychlostí [[6, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=15). Řešením je DMA, kde procesor zasáhne jen jednou za celý blok nebo jeho polovinu [[1, s. 101]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=106).
 
@@ -99,6 +121,10 @@ V **různých bankách** (SRAM1 a SRAM2) běží přístupy přes bus matrix **s
 
 **📝 Vysvětlení**
 
+![Ping-pong buffer s přerušením HT a TC](magistr/B2M37AMP/img/s05-pingpong.svg)
+
+*Vlastní obrázek podle* [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110)*.*
+
 **Half-transfer (HT)** přerušení přijde, když DMA naplní **první polovinu** bufferu. Software ji může zpracovat, zatímco DMA plní druhou polovinu. Po **transfer-complete (TC)** se zpracuje druhá polovina, zatímco DMA (v cirkulárním režimu) znovu plní první [[1, s. 105]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=110), [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118).
 
 Samotné TC nestačí. V cirkulárním režimu DMA hned po TC začne přepisovat začátek bufferu [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108). Bez HT by software čekal na celý blok, latence by se zdvojnásobila a souběh by zmizel [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118), [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69). HT dává **dvojité bufferování** v jednom bufferu (ping-pong) a na zpracování poloviny je čas $(N/2)/f_s$ [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69).
@@ -110,6 +136,10 @@ Samotné TC nestačí. V cirkulárním režimu DMA hned po TC začne přepisovat
 > Po posledním prvku se čítač **NDTR sám obnoví** a adresa se vrátí na začátek bufferu. DMA běží dál bez zásahu CPU, které jen zpracovává poloviny (HT/TC) [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[6, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=26).
 
 **📝 Vysvětlení**
+
+![Ping-pong buffer s přerušením HT a TC](magistr/B2M37AMP/img/s05-pingpong.svg)
+
+*Vlastní obrázek podle* [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[6, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=26)*.*
 
 V cirkulárním režimu se po přenosu posledního prvku **čítač (NDTR) automaticky znovu nastaví** na původní počet a **adresa** paměti se vrátí na **začátek bufferu**. DMA pokračuje bez zastavení a bez nutnosti, aby procesor kanál znovu konfiguroval a spouštěl [[1, s. 103]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=108), [[6, s. 26]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=26).
 
@@ -147,6 +177,10 @@ RC filtr zanáší zpoždění a zvlnění a rozlišení je svázané s nosnou f
 
 **📝 Vysvětlení**
 
+![Čtyřbitový převodník R-2R](magistr/B2M37AMP/img/s05-r2r.svg)
+
+*Vlastní obrázek podle* [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[6, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=38)*.*
+
 **Binárně vážený** DAC potřebuje rezistory $R, 2R, 4R, \ldots, 2^{N-1}R$. Pro 12 bitů je rozptyl hodnot 1 : 2048, což nelze vyrobit dostatečně přesně [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111), [[6, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=38); váha MSB musí sedět asi na 0,05 % [[6, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=40).
 
 **R-2R** používá jen **dvě hodnoty** ($R$ a $2R$) [[1, s. 106]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=111) a snadno se vyrábí [[6, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=38). Shoda stejných odporů je na čipu snazší než přesný velký poměr a struktura je pravidelná *[vlastní úvaha]*.
@@ -160,6 +194,10 @@ RC filtr zanáší zpoždění a zvlnění a rozlišení je svázané s nosnou f
 > - **Termometrické kódování** jen přidává stejné prvky, takže je vždy monotónní s minimálním glitchem [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112), [[6, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=40).
 
 **📝 Vysvětlení**
+
+![Glitch při přechodu 0111 na 1000](magistr/B2M37AMP/img/s05-glitch.svg)
+
+*Vlastní obrázek podle* [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112), [[6, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=40)*.*
 
 **Major-carry glitch:** při přechodu kódu, kde se mění všechny bity (např. `0111…1` → `1000…0`, uprostřed rozsahu), se bity nepřepnou přesně současně. Krátce vznikne mezikód, např. `0000` nebo `1111`, a na výstupu je velký krátký špičkový puls (glitch) [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112), [[6, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=40).
 
@@ -188,6 +226,10 @@ RC filtr zanáší zpoždění a zvlnění a rozlišení je svázané s nosnou f
 
 **📝 Vysvětlení**
 
+![Schody z DAC a průběh za filtrem](magistr/B2M37AMP/img/s05-rekonstrukce.svg)
+
+*Vlastní obrázek podle* [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112)*.*
+
 DAC dává **schodovitý signál** (zero-order hold). Spektrum obsahuje kromě užitečného pásma i **obrazy (images)** kolem násobků $f_s$. **Rekonstrukční filtr** (dolní propust za DAC, mezní kmitočet < $f_s/2$) obrazy odstraní a vyhladí schody. Vznikne spojitý signál [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112), [[6, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=41).
 
 U ADC je **anti-aliasingový filtr** (dolní propust **před** ADC) zrcadlovým protějškem [[1, s. 107]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=112), [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114). Utlumí složky nad $f_s/2$, které by se jinak přeložily do užitečného pásma [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [[6, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=53). Oba filtry vycházejí z Nyquistova teorému, jeden na vstupu a druhý na výstupu digitálního systému.
@@ -199,6 +241,10 @@ U ADC je **anti-aliasingový filtr** (dolní propust **před** ADC) zrcadlovým 
 > $f_{out} = f_s/N_{tab}$: stačí změnit **periodu časovače**, který udává takt. Jemně se při pevném $f_s$ ladí metodou **DDS** [[1, s. 108]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113), [[6, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44).
 
 **📝 Vysvětlení**
+
+![Tabulka, DMA, DAC a časovač](magistr/B2M37AMP/img/s05-dac-retez.svg)
+
+*Vlastní obrázek podle* [[1, s. 108]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113), [[6, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44)*.*
 
 Výstupní frekvence je $f_{out} = f_s/N_{tab}$, kde $f_s$ udává časovač a $N_{tab}$ je počet vzorků v tabulce. Stačí změnit **periodu časovače** (ARR nebo PSC) a tabulka zůstane stejná [[1, s. 108]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113), [[6, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=43), [[6, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44). Jemnější změna s pevným $f_s$ se dělá metodou **DDS** (fázový akumulátor s krokem) [[1, s. 108]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113), [[6, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44).
 
@@ -220,6 +266,10 @@ Výstupní frekvence je $f_{out} = f_s/N_{tab}$, kde $f_s$ udává časovač a $
 
 **📝 Vysvětlení**
 
+![Postupné půlení rozsahu u SAR](magistr/B2M37AMP/img/s05-sar.svg)
+
+*Vlastní obrázek podle* [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [[6, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49)*.*
+
 SAR (successive approximation register) určuje výsledek **binárním hledáním**: v každém kroku nastaví jeden bit (od MSB), porovná napětí interního DAC se vstupem a bit ponechá nebo smaže. Na **každý bit je potřeba jeden krok**, takže doba převodu roste **lineárně** s počtem bitů [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [[6, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=48). U STM32: 12 bitů = 12 taktů ADC + doba vzorkování [[6, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=49), [[22, s. 222]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=222).
 
 ### 2. Aliasing
@@ -229,6 +279,10 @@ SAR (successive approximation register) určuje výsledek **binárním hledání
 > Složka nad $f_s/2$ se po vzorkování jeví jako nižší frekvence $|f - k f_s|$. Její vzorky jsou **identické** se skutečným nízkým kmitočtem, takže je software nerozliší. Pomůže jen analogová dolní propust před ADC nebo vyšší $f_s$ [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [[1, s. 110]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115), [[6, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52).
 
 **📝 Vysvětlení**
+
+![Signál 900 Hz vzorkovaný 1 kHz vypadá jako 100 Hz](magistr/B2M37AMP/img/s05-aliasing.svg)
+
+*Vlastní obrázek podle* [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [[6, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52)*.*
 
 **Aliasing:** složka s frekvencí $f > f_s/2$ se po vzorkování jeví jako nižší frekvence $|f - k f_s|$ v základním pásmu [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114), [[6, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=52). Například při $f_s = 1~\text{kHz}$ se signál 900 Hz jeví jako 100 Hz *[vlastní výpočet]*.
 
@@ -266,7 +320,34 @@ Místo toho se ADC spouští **hardwarově** výstupem časovače (TRGO) jako ex
 
 **📝 Vysvětlení**
 
-Při vzorkování se nabíjí vzorkovací kondenzátor ADC ($C_{ADC}$ ≈ 4 pF) přes odpor zdroje $R_{src}$ a vnitřní odpor spínače ($R_{ADC}$ ≈ 6 kΩ). Časová konstanta je $\tau = (R_{src}+R_{ADC})\,C_{ADC}$. Pro chybu pod ¼ LSB je potřeba čas $t_{vz} \ge \tau \ln 2^{n+2}$ [[6, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57), [[23, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=106), [[23, s. 108]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=108), pro 12 bitů asi $9{,}7\tau$ *[vlastní výpočet]*.
+![Nabíjení vzorkovacího kondenzátoru přes odpor zdroje](magistr/B2M37AMP/img/s05-adc-vstup.svg)
+
+*Vlastní obrázek podle* [[1, s. 110]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115), [[6, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57)*.*
+
+Při vzorkování se přes odpory nabíjí vzorkovací kondenzátor [[6, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57). Jak rychle, určuje časová konstanta:
+
+$$\tau = (R_{src}+R_{ADC})\,C_{ADC}$$
+
+- $\tau$: časová konstanta (s)
+- $R_{src}$: odpor zdroje signálu (Ω)
+- $R_{ADC}$ ≈ 6 kΩ: odpor spínače uvnitř ADC [[23, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=106)
+- $C_{ADC}$ ≈ 4 pF: vzorkovací kondenzátor [[23, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=106)
+
+Kondenzátor se napětí jen přibližuje. Pro chybu pod ¼ LSB musí vzorkování trvat aspoň [[6, s. 57]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=57), [[23, s. 108]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=108):
+
+$$t_{vz} \ge \tau \ln 2^{n+2}$$
+
+- $n$ = 12: počet bitů
+
+$$t_{vz} \ge \tau \ln 2^{14} = 9{,}7\,\tau$$
+
+**Příklad:** pro $R_{src}$ = 10 kΩ:
+
+$$\tau = 16\ \text{k}\Omega \cdot 4\ \text{pF} = 64\ \text{ns}$$
+
+$$t_{vz} \ge 9{,}7 \cdot 64\ \text{ns} = 0{,}62\ \mu s$$
+
+Při $f_{ADC}$ = 21 MHz je to 13,0 taktu, tedy nastavit nejbližší vyšší počet *[vlastní výpočet]*.
 
 Při **velké impedanci zdroje** musí být delší doba vzorkování (`SMPR`), jinak vznikne systematická chyba [[1, s. 110]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115). Alternativou je oddělovací zesilovač (OZ jako sledovač) nebo kondenzátor na vstupu *[mimo podklady předmětu]*.
 
@@ -287,6 +368,10 @@ Průměrováním (decimací) $2^k$ vzorků získáme až $k/2$ efektivních bit�
 > **Časovač** (TRGO určí $f_s$) → **ADC** (převod, EOC) → **DMA** (`DR` do RAM, cirkulárně) → **buffer** (zpracování po polovinách). Producent je ADC s DMA, konzument je aplikace (CPU) [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116), [[6, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61).
 
 **📝 Vysvětlení**
+
+![Časovač, ADC, DMA, buffer a procesor](magistr/B2M37AMP/img/s05-adc-retez.svg)
+
+*Vlastní obrázek podle* [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116), [[6, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=61)*.*
 
 1. **Časovač** generuje přesné periodické **TRGO**, a tím určuje vzorkovací frekvenci [[1, s. 110]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115), [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116).
 2. **ADC** na trigger provede převod a nastaví EOC, čímž vyšle požadavek na DMA [[1, s. 111]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=116).
@@ -341,6 +426,10 @@ Samo to **nestačí**:
 
 **📝 Vysvětlení**
 
+![Ping-pong buffer s přerušením HT a TC](magistr/B2M37AMP/img/s05-pingpong.svg)
+
+*Vlastní obrázek podle* [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118), [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69)*.*
+
 Buffer je rozdělen na dvě poloviny A a B. DMA plní A, pak vyvolá **HT** a pokračuje do B. CPU po HT zpracovává A. Po **TC** DMA přeskočí zpět na A a CPU zpracovává B [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118), [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69).
 
 V každém okamžiku DMA píše do jiné poloviny, než kterou CPU čte [[1, s. 113]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=118). Okna se nepřekryjí, **pokud CPU stihne zpracovat polovinu do lhůty** $(N/2)/f_s$ [[6, s. 69]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=69). U STM32 lze také použít dvojitý buffer s dvěma adresami (`DBM`, `M0AR`/`M1AR`) a bitem `CT`, který říká, kterou DMA právě plní [[22, s. 176]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=176).
@@ -352,6 +441,10 @@ V každém okamžiku DMA píše do jiné poloviny, než kterou CPU čte [[1, s. 
 > DMA zapisuje přímo do SRAM a obchází D-cache, takže CPU čte staré řádky z cache. **Náprava:** po příjmu invalidate před čtením, před vysíláním clean, nebo buffer v necacheované oblasti (MPU) [[1, s. 114]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=119), [[6, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=71).
 
 **📝 Vysvětlení**
+
+![DMA zapíše do SRAM, procesor čte starou kopii z cache](magistr/B2M37AMP/img/s05-cache.svg)
+
+*Vlastní obrázek podle* [[1, s. 114]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=119), [[6, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=71)*.*
 
 DMA zapisuje **přímo do SRAM** a obchází D-cache. CPU ale čte buffer přes cache, kde jsou ještě **staré řádky** z dřívějšího přístupu. Cache o změně v paměti neví, takže CPU vidí stará data (nekoherence cache) [[1, s. 114]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=119), [[6, s. 71]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=71).
 

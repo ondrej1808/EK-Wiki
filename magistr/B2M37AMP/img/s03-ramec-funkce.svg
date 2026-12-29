@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" width="380" height="220" font-family="Arial, sans-serif">
+<rect width="380" height="220" fill="#fff"/>
+<rect x="40" y="26" width="160" height="28" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="120.0" y="44.3" text-anchor="middle" font-size="12" fill="#111">argumenty 5 a další</text>
+<rect x="40" y="54" width="160" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="120.0" y="72.3" text-anchor="middle" font-size="12" fill="#111">LR (návratová adresa)</text>
+<rect x="40" y="82" width="160" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="120.0" y="100.3" text-anchor="middle" font-size="12" fill="#111">callee-saved R4–R11</text>
+<rect x="40" y="110" width="160" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="120.0" y="128.3" text-anchor="middle" font-size="12" fill="#111">lokální proměnné</text>
+<rect x="40" y="138" width="160" height="28" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="120.0" y="156.3" text-anchor="middle" font-size="12" fill="#111">hlubší volání</text>
+<rect x="40" y="166" width="160" height="28" fill="#ffdcdc" stroke="#111" stroke-width="1.2"/>
+<text x="120.0" y="184.3" text-anchor="middle" font-size="12" fill="#111">strážní vzorek</text>
+<text x="120" y="18" text-anchor="middle" font-size="12" fill="#111">vyšší adresy</text>
+<text x="120" y="210" text-anchor="middle" font-size="12" fill="#111">dno zásobníku (nižší adresy)</text>
+<polyline points="25.3,184.7 22,192 18.7,184.7 25.3,184.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="22,30 22,192" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="210" y="44" text-anchor="start" font-size="12" fill="#111">patří volajícímu</text>
+<polyline points="204,56 210,56 210,136 204,136" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="216" y="100" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">rámec funkce</text>
+<polyline points="208.3,143.3 201,140 208.3,136.7 208.3,143.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="234,140 201,140" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="238" y="144" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">SP</text>
+<text x="210" y="178" text-anchor="start" font-size="12" fill="#b00020">přepsaný vzorek nebo</text>
+<text x="210" y="193" text-anchor="start" font-size="12" fill="#b00020">zásah do MPU = přetečení</text>
+</svg>

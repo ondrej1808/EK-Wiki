@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 204" width="380" height="204" font-family="Arial, sans-serif">
+<rect width="380" height="204" fill="#fff"/>
+<text x="10" y="40" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">H</text>
+<polyline points="26,50 374,50" fill="none" stroke="#999" stroke-width="0.8"/>
+<text x="10" y="72" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">M</text>
+<polyline points="26,82 374,82" fill="none" stroke="#999" stroke-width="0.8"/>
+<text x="10" y="104" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">L</text>
+<polyline points="26,114 374,114" fill="none" stroke="#999" stroke-width="0.8"/>
+<rect x="26.0" y="90" width="50.0" height="24" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="51.0" y="106.3" text-anchor="middle" font-size="11.5" fill="#111">zamkne</text>
+<rect x="76.0" y="26" width="34.0" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="93.0" y="42.3" text-anchor="middle" font-size="11.5" fill="#111">běží</text>
+<rect x="110.0" y="90" width="32.0" height="24" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<rect x="142.0" y="58" width="140.0" height="24" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="212.0" y="74.3" text-anchor="middle" font-size="11.5" fill="#111">běží dlouho</text>
+<rect x="282.0" y="90" width="44.0" height="24" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="304.0" y="106.3" text-anchor="middle" font-size="11.5" fill="#111">uvolní</text>
+<rect x="326.0" y="26" width="46.0" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="349.0" y="42.3" text-anchor="middle" font-size="11.5" fill="#111">běží</text>
+<polyline points="110,38 326,38" fill="none" stroke="#b00020" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="218" y="34" text-anchor="middle" font-size="12" fill="#b00020">H čeká na mutex</text>
+<text x="212" y="110" text-anchor="middle" font-size="12" fill="#111">L stojí, mutex dál drží</text>
+<polyline points="366.7,122.7 374,126 366.7,129.3 366.7,122.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="26,126 374,126" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="366" y="142" text-anchor="middle" font-size="12" fill="#111">čas</text>
+<text x="190" y="156" text-anchor="middle" font-size="12" fill="#111">H = vysoká, M = střední, L = nízká priorita</text>
+<text x="190" y="174" text-anchor="middle" font-size="12" fill="#111">M mutex nepotřebuje, ale nepustí L k procesoru,</text>
+<text x="190" y="190" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">takže H čeká i na M</text>
+</svg>

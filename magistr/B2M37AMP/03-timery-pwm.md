@@ -17,29 +17,65 @@
 
 ## [Test 2026 – Var. B] Zapojení LED a tlačítka, PWM 1 kHz / 25 % při 16 MHz (3 b)
 
-Pro $f_{\text{TIM}} = 16\text{ MHz}$, $f_{\text{PWM}} = 1\text{ kHz}$ a $D = 25\,\%$ platí $(\text{PSC}+1)(\text{ARR}+1) = 16\,000$ [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47):
-- **$\text{PSC} = 15$** ($f_{\text{CNT}} = 1\text{ MHz}$), **$\text{ARR} = 999$** ($f_{\text{PWM}} = 1\text{ kHz}$), **$\text{CCR} = 250$** ($D = 250/1000 = 25\,\%$) *[vlastní výpočet podle* [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52)*]*.
+**Krok 1: kolik taktů má perioda** [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
+
+$$(PSC+1)(ARR+1) = \frac{f_{TIM}}{f_{PWM}}$$
+
+- $f_{TIM}$ = 16 MHz: takt časovače
+- $f_{PWM}$ = 1 kHz: frekvence PWM
+
+$$\frac{16\,000\,000}{1000} = 16\,000$$
+
+**Krok 2: rozdělení na PSC a ARR**
+
+Zvolím krok čítače 1 µs, tedy dělení 16. Zbude 1000 kroků na periodu:
+
+$$16\,000 = 16 \cdot 1000$$
+
+**Výsledek: PSC = 15, ARR = 999** *[vlastní výpočet]*.
+
+**Krok 3: střída 25 %** [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52)
+
+$$CCR = D \cdot (ARR+1) = 0{,}25 \cdot 1000 = 250$$
+
+**Výsledek: CCR = 250** *[vlastní výpočet]*.
+
+
 - **Zapojení:** Tlačítko `SW_Push` mezi `PC0` (vstup + pull-up [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=47)) a `GND`; anody LED přes samostatné předřadné rezistory ($R \approx 330\,\Omega$) na `PC6` (`TIM3_CH1`, AF2 [[23, s. 47]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=47)), katody na `GND` *[zapojení a hodnota odporu jsou vlastní návrh]*.
 
 ```c
 static uint8_t pwm_on = 0;
 
 void tim_init(void) {
-    RCC_ENABLE_CLOCK(GPIOC); RCC_ENABLE_CLOCK(TIM3);
-    GPIO_SET_MODE(GPIOC, PIN0, MODE_INPUT); GPIO_SET_PULL(GPIOC, PIN0, PULL_UP);
-    GPIO_SET_MODE(GPIOC, PIN6, MODE_AF);    GPIO_SET_AF(GPIOC, PIN6, AF2_TIM3_CH1);
+    RCC_ENABLE_CLOCK(GPIOC);
+    RCC_ENABLE_CLOCK(TIM3);
+    GPIO_SET_MODE(GPIOC, PIN0, MODE_INPUT);
+    GPIO_SET_PULL(GPIOC, PIN0, PULL_UP);
+    GPIO_SET_MODE(GPIOC, PIN6, MODE_AF);
+    GPIO_SET_AF(GPIOC, PIN6, AF2_TIM3_CH1);
 
-    TIM3->CR1  = 0; TIM3->PSC = 15; TIM3->ARR = 999; TIM3->CCR1 = 250; TIM3->CNT = 0;
+    TIM3->CR1  = 0;
+    TIM3->PSC  = 15;
+    TIM3->ARR  = 999;
+    TIM3->CCR1 = 250;
+    TIM3->CNT  = 0;
     TIM3->CCMR1 = PWM_MODE_1 | OC1PE_ENABLE;
     TIM3->CR1  |= ARPE_ENABLE;
-    TIM3->CCER &= ~CC1E_ENABLE; // vystup zakazan -> LED nesviti
+    // vystup zakazan -> LED nesviti
+    TIM3->CCER &= ~CC1E_ENABLE;
     TIM3->EGR   = UG_UPDATE;
 }
 
 void btn_handler(void) {
     pwm_on = !pwm_on;
-    if (pwm_on) { TIM3->CNT = 0; TIM3->CCER |=  CC1E_ENABLE; TIM3->CR1 |=  CEN_ENABLE; }
-    else        { TIM3->CR1 &= ~CEN_ENABLE; TIM3->CCER &= ~CC1E_ENABLE; }
+    if (pwm_on) {
+        TIM3->CNT = 0;
+        TIM3->CCER |= CC1E_ENABLE;
+        TIM3->CR1 |= CEN_ENABLE;
+    } else {
+        TIM3->CR1 &= ~CEN_ENABLE;
+        TIM3->CCER &= ~CC1E_ENABLE;
+    }
 }
 ```
 

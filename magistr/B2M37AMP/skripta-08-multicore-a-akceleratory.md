@@ -40,7 +40,24 @@ Dennardovo škálování **skončilo kolem roku 2005**. Napětí nelze dál sni�
 
 **📝 Vysvětlení**
 
-Dynamický výkon roste lineárně s $f$. Vyšší takt ale obvykle vyžaduje i **vyšší napětí** $V$, které vstupuje druhou mocninou [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159), [[9, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9). Pro $V \sim f$ proto vychází $P \sim f^3$ a dvojnásobný takt znamená asi **osminásobný příkon** *[vlastní výpočet podle* [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159), [[9, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9)*]*. Příkon se celý mění na teplo, takže by se čip přehřál, nebo by vyčerpal baterii [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159).
+Dynamický výkon je [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159), [[9, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9):
+
+$$P \approx C \cdot V^2 \cdot f$$
+
+- $P$: příkon (W)
+- $C$: spínaná kapacita (F)
+- $V$: napájecí napětí (V)
+- $f$: takt (Hz)
+
+Vyšší takt obvykle vyžaduje i **vyšší napětí** [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159), [[9, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9). Když napětí roste stejně jako takt ($V \sim f$):
+
+$$P \sim f^2 \cdot f = f^3$$
+
+Dvojnásobný takt pak znamená:
+
+$$2^3 = 8$$
+
+**Výsledek: asi osminásobný příkon** *[vlastní výpočet podle* [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159), [[9, s. 9]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=9)*]*. Celý se mění na teplo, takže by se čip přehřál, nebo by vyčerpal baterii [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159).
 
 Naopak dvě jádra na poloviční frekvenci a nižším napětí dají teoreticky stejný výkon za zlomek energie *[vlastní úvaha podle* [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159)*]*. Víc jader je proto jednou ze dvou cest dál [[1, s. 154]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=159), [[9, s. 13]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=13).
 
@@ -99,9 +116,18 @@ V **embedded** je to ještě naléhavější: energie z **baterie** je zásadní
 
 > **⚡ Rychlá odpověď**
 >
-> $S(N) = \dfrac{1}{(1-p) + p/N}$. Pro $N \to \infty$ je $S_{max} = \dfrac{1}{1-p} = \dfrac{1}{0{,}1} = 10$ [[1, s. 155]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19).
+> $S(N) = \dfrac{1}{(1-p) + p/N}$, kde $p$ je podíl, který lze počítat souběžně, a $N$ počet jader [[1, s. 155]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19).
 >
-> I s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává [[1, s. 155]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [[9, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=18), [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19). Pro 8 jader: $S = 1/(0{,}1 + 0{,}9/8) \approx 4{,}7$ [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19).
+> - $N \to \infty$: člen $p/N$ zmizí, $S_{max} = \dfrac{1}{1-0{,}9} = 10$ [[1, s. 155]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19)
+> - $N = 8$: $S = \dfrac{1}{0{,}1 + 0{,}9/8} \approx 4{,}7$ [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19)
+>
+> I s nekonečným počtem jader je zrychlení nejvýše **10×**, protože sériových 10 % zůstává [[1, s. 155]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [[9, s. 18]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=18).
+
+**📝 Vysvětlení**
+
+![Zrychlení podle Amdahla pro p = 0,9](magistr/B2M37AMP/img/s08-amdahl.svg)
+
+*Vlastní obrázek podle* [[1, s. 155]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=160), [[9, s. 19]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=19)*.*
 
 ### 3. Gustafsonův pohled
 
@@ -170,6 +196,10 @@ AMP dává izolaci a předvídatelnost části pro reálný čas [[1, s. 157]](p
 
 **📝 Vysvětlení**
 
+![Stavy řádku MESI při zápisu a čtení](magistr/B2M37AMP/img/s08-mesi.svg)
+
+*Vlastní obrázek podle* [[1, s. 157]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=162), [[9, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=34)*.*
+
 Každý řádek cache má stav: **Modified** (jen tady, změněný, paměť je zastaralá), **Exclusive** (jen tady, shodný s pamětí), **Shared** (i jinde, shodný s pamětí) nebo **Invalid**. Řadiče cache **odposlouchávají (snooping)** sběrnici nebo používají adresář [[1, s. 157]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=162), [[9, s. 34]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=34), [[9, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=35).
 
 Když jádro chce **zapsat** do řádku ve stavu S, pošle **invalidaci** ostatním cache. Jejich kopie přejdou do I a zapisující má řádek v M. Když jiné jádro pak čte, vlastník řádek nejprve zapíše zpět, takže se zastaralá hodnota nepřečte [[1, s. 157]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=162), [[9, s. 35]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=35), [[9, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=36).
@@ -181,6 +211,10 @@ Když jádro chce **zapsat** do řádku ve stavu S, pošle **invalidaci** ostatn
 > Dvě jádra zapisují **různé proměnné ve stejném řádku cache**, a ten se mezi nimi přehazuje [[1, s. 157]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=162), [[9, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=37). **Prevence:** proměnné zarovnat na samostatné řádky, `alignas(32)` u Cortex-M7, 64 B u výkonných procesorů [[9, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=37).
 
 **📝 Vysvětlení**
+
+![Dvě proměnné v jednom řádku cache a jejich oddělení](magistr/B2M37AMP/img/s08-false-sharing.svg)
+
+*Vlastní obrázek podle* [[1, s. 157]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=162), [[9, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=37)*.*
 
 Dvě jádra zapisují do **různých proměnných**, které ale leží ve **stejném řádku cache**. Koherence pracuje po řádcích, takže každý zápis invaliduje řádek u druhého jádra a řádek se přehazuje mezi cache (ping-pong). Výkon dramaticky klesá, i když data logicky sdílená nejsou [[1, s. 157]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=162), [[9, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=37).
 
@@ -195,9 +229,12 @@ Dvě jádra zapisují do **různých proměnných**, které ale leží ve **stej
 **📝 Vysvětlení**
 
 ```
-retry: LDREX R1, [R0]      ; načti a označ adresu (exkluzivní monitor)
+; načti a označ adresu (exkluzivní monitor)
+retry: LDREX R1, [R0]
        ADD   R1, R1, #1
-       STREX R2, R1, [R0]  ; ulož jen pokud monitor stále platí; R2 = 0 OK, 1 selhání
+       ; ulož jen pokud monitor stále platí; R2
+       ; = 0 OK, 1 selhání
+       STREX R2, R1, [R0]
        CMP   R2, #0
        BNE   retry         ; selhalo → opakuj
 ```
@@ -343,6 +380,10 @@ Je to vhodné pro specializaci, protože jde o **jedinou opakovanou operaci** s 
 > **Systolické pole** je mřížka MAC buněk, které si data předávají sousedům, takže jednou načtená data se použijí mnohokrát. **Weight-stationary:** váhy zůstávají v buňkách a protékají jen aktivace, takže se váhy nečtou opakovaně z paměti [[1, s. 161]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=166), [[9, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=55), [[9, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=56).
 
 **📝 Vysvětlení**
+
+![Systolické pole s vahami v buňkách](magistr/B2M37AMP/img/s08-systolic.svg)
+
+*Vlastní obrázek podle* [[1, s. 161]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=166), [[9, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=55)*.*
 
 **Systolické pole** je mřížka jednoduchých MAC buněk, kterou data protékají v rytmu hodin: vstupy zleva, mezisoučty shora dolů. Každá buňka předává data jen sousedům, takže není potřeba dlouhá sběrnice, a pole $N \times N$ udělá $N^2$ operací MAC za takt [[1, s. 161]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=166), [[9, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=55), [[9, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=56). Příkladem je Google TPU [[1, s. 161]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=166), [[9, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec08-2026.pdf&page=56).
 

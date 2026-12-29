@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" width="380" height="232" font-family="Arial, sans-serif">
+<rect width="380" height="232" fill="#fff"/>
+<rect x="20" y="24" width="170" height="34" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="45.3" text-anchor="middle" font-size="12.5" fill="#111">polovina A</text>
+<rect x="190" y="24" width="170" height="34" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="275.0" y="45.3" text-anchor="middle" font-size="12.5" fill="#111">polovina B</text>
+<text x="190" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">buffer v RAM</text>
+<polyline points="26.7,66.3 30,59 33.3,66.3 26.7,66.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="350,58 350,76 30,76 30,59" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="91" text-anchor="middle" font-size="12" fill="#111">po konci se adresa i NDTR samy vrátí na začátek</text>
+<text x="8" y="124" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">DMA</text>
+<text x="8" y="164" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">CPU</text>
+<rect x="54" y="106" width="106" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="107.0" y="124.3" text-anchor="middle" font-size="12.5" fill="#111">plní A</text>
+<rect x="54" y="146" width="66" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="87.0" y="164.3" text-anchor="middle" font-size="12" fill="#111">čte B</text>
+<polyline points="160,102 160,188" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="154" y="202" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">HT</text>
+<rect x="160" y="106" width="106" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="213.0" y="124.3" text-anchor="middle" font-size="12.5" fill="#111">plní B</text>
+<rect x="160" y="146" width="66" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="193.0" y="164.3" text-anchor="middle" font-size="12" fill="#111">čte A</text>
+<polyline points="266,102 266,188" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="260" y="202" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">TC</text>
+<rect x="266" y="106" width="106" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="319.0" y="124.3" text-anchor="middle" font-size="12.5" fill="#111">plní A</text>
+<rect x="266" y="146" width="66" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="299.0" y="164.3" text-anchor="middle" font-size="12" fill="#111">čte B</text>
+<polyline points="372,102 372,188" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="366" y="202" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">HT</text>
+<text x="190" y="224" text-anchor="middle" font-size="12" fill="#111">CPU musí polovinu stihnout dřív, než se tam DMA vrátí</text>
+</svg>

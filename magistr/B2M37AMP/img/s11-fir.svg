@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 206" width="380" height="206" font-family="Arial, sans-serif">
+<rect width="380" height="206" fill="#fff"/>
+<text x="8" y="36" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">x[n]</text>
+<polyline points="40,32 70,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="70" cy="32" r="3" fill="#111"/>
+<polyline points="73.3,64.7 70,72 66.7,64.7 73.3,64.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="70,32 70,72" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="70" cy="86" r="14" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="70" y="91" text-anchor="middle" font-size="15" fill="#111" font-weight="bold">×</text>
+<text x="88" y="80" text-anchor="start" font-size="12" fill="#111">h[0]</text>
+<polyline points="73.3,118.7 70,126 66.7,118.7 73.3,118.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="70,100 70,126" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="97" y="18" width="38" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="116.0" y="36.3" text-anchor="middle" font-size="12" fill="#111">z^−1</text>
+<polyline points="70,32 97,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="135,32 160,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="160" cy="32" r="3" fill="#111"/>
+<polyline points="163.3,64.7 160,72 156.7,64.7 163.3,64.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="160,32 160,72" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="160" cy="86" r="14" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="160" y="91" text-anchor="middle" font-size="15" fill="#111" font-weight="bold">×</text>
+<text x="178" y="80" text-anchor="start" font-size="12" fill="#111">h[1]</text>
+<polyline points="163.3,118.7 160,126 156.7,118.7 163.3,118.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="160,100 160,126" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="187" y="18" width="38" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="206.0" y="36.3" text-anchor="middle" font-size="12" fill="#111">z^−1</text>
+<polyline points="160,32 187,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="225,32 250,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="250" cy="32" r="3" fill="#111"/>
+<polyline points="253.3,64.7 250,72 246.7,64.7 253.3,64.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="250,32 250,72" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="250" cy="86" r="14" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="250" y="91" text-anchor="middle" font-size="15" fill="#111" font-weight="bold">×</text>
+<text x="268" y="80" text-anchor="start" font-size="12" fill="#111">h[2]</text>
+<polyline points="253.3,118.7 250,126 246.7,118.7 253.3,118.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="250,100 250,126" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="277" y="18" width="38" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="296.0" y="36.3" text-anchor="middle" font-size="12" fill="#111">z^−1</text>
+<polyline points="250,32 277,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="315,32 340,32" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="340" cy="32" r="3" fill="#111"/>
+<polyline points="343.3,64.7 340,72 336.7,64.7 343.3,64.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="340,32 340,72" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="340" cy="86" r="14" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="340" y="91" text-anchor="middle" font-size="15" fill="#111" font-weight="bold">×</text>
+<text x="322" y="80" text-anchor="end" font-size="12" fill="#111">h[3]</text>
+<polyline points="343.3,118.7 340,126 336.7,118.7 343.3,118.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="340,100 340,126" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="50" y="126" width="310" height="30" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="205.0" y="145.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">součet</text>
+<polyline points="208.3,172.7 205,180 201.7,172.7 208.3,172.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="205,156 205,180" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="213" y="178" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">y[n]</text>
+<text x="190" y="200" text-anchor="middle" font-size="12" fill="#111">N koeficientů = N operací MAC na vzorek</text>
+</svg>

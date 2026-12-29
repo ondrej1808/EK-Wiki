@@ -67,16 +67,41 @@ Hardware stabilitu hlídá vlastním čítačem: po určitém počtu stabilních
 
 > **⚡ Rychlá odpověď**
 >
-> - **M** sníží vstup na 1–2 MHz, **N** násobí na VCO, **P** dělí na SYSCLK (Q pro USB) [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41). U STM32F401 musí VCO kmitat na 192–432 MHz [[22, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=106).
-> - $8/8 = 1$ MHz, $1\cdot 336 = 336$ MHz, $336/2 = 168$ MHz; USB $336/7 = 48$ MHz [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41), [[3, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=10).
+> - **M** sníží vstup na 1–2 MHz, **N** násobí: oscilátor VCO kmitá na $f_{in}\cdot N$ [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41).
+> - **Proč se na konci zase dělí:** VCO umí kmitat jen ve svém rozsahu 192–432 MHz [[22, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=106), jádro ale potřebuje nižší takt. Proto **P** dělí na SYSCLK a **Q** na USB [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41).
+> - Za M: $8/8 = 1$ MHz
+> - VCO: $1\cdot 336 = 336$ MHz
+> - SYSCLK: $336/2 = 168$ MHz
+> - USB: $336/7 = 48$ MHz [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41), [[3, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=10)
 
 **📝 Vysvětlení**
+
+![Děličky a násobička PLL s frekvencemi](magistr/B2M37AMP/img/s02-pll.svg)
+
+*Vlastní obrázek podle* [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41), [[22, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=106)*.*
 
 1. **Dělí M:** vstup PLL (fázový závěs) potřebuje kvůli stabilitě frekvenci 1–2 MHz [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41), doporučeny jsou 2 MHz kvůli jitteru [[22, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=106).
 2. **Násobí N:** VCO kmitá na $f_{VCO} = f_{in}\cdot N$ [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41) a u STM32F401 musí být v rozsahu 192–432 MHz [[22, s. 106]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=106).
 3. **Dělí P:** z VCO se získá systémový takt (a přes Q takt pro USB) [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41).
 
-**Ověření:** $8~\text{MHz}/8 = 1~\text{MHz}$, $1\cdot 336 = 336~\text{MHz}$ (VCO v rozsahu), $336/2 = 168~\text{MHz}$ = SYSCLK. Pro USB s Q = 7 vyjde $336/7 = 48~\text{MHz}$ [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41), [[3, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=10).
+**Výpočet pro 168 MHz** [[1, s. 36]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=41), [[3, s. 10]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=10)
+
+$$f_{SYSCLK} = \frac{f_{HSE}}{M} \cdot \frac{N}{P}$$
+
+- $f_{HSE}$ = 8 MHz: krystal
+- M = 8, N = 336, P = 2, Q = 7: děličky a násobička (bez jednotky)
+
+Vstup PLL a VCO:
+
+$$\frac{8\ \text{MHz}}{8} = 1\ \text{MHz}$$
+
+$$1\ \text{MHz} \cdot 336 = 336\ \text{MHz}$$
+
+VCO je v povoleném rozsahu. Výstupy:
+
+$$f_{SYSCLK} = \frac{336\ \text{MHz}}{2} = 168\ \text{MHz}$$
+
+$$f_{USB} = \frac{336\ \text{MHz}}{7} = 48\ \text{MHz}$$
 
 ### 5. Wait states Flash
 
@@ -124,6 +149,10 @@ Ztělesňuje princip **fail-safe / graceful degradation** *[pojmenování mimo p
 
 **📝 Vysvětlení**
 
+![Vnitřní zapojení pinu GPIO a jeho registry](magistr/B2M37AMP/img/s02-gpio.svg)
+
+*Vlastní obrázek podle* [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[3, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=21)*.*
+
 Pin má několik nezávislých hardwarových bloků (budič, pull rezistory, vstupní cesta, multiplexor) a každý se nastavuje zvlášť [[1, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=45), [[3, s. 20]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=20):
 - **MODER** (2 b/pin): režim. 00 = vstup, 01 = výstup, 10 = alternativní funkce, 11 = analog [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[3, s. 21]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=21).
 - **OTYPER** (1 b): typ výstupu, push-pull nebo open-drain [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[3, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=22).
@@ -141,6 +170,10 @@ Dále jsou to IDR a ODR (data) [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP
 
 **📝 Vysvětlení**
 
+![Výstup push-pull a open-drain](magistr/B2M37AMP/img/s02-push-pull.svg)
+
+*Vlastní obrázek podle* [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46)*.*
+
 - **Push-pull:** aktivně táhne do 1 (PMOS) i do 0 (NMOS), je rychlý [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=47), [[3, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=22). Dva takové výstupy na jednom vodiči mohou udělat zkrat *[vlastní úvaha]*.
 - **Open-drain:** aktivně táhne jen do 0 (NMOS). Úroveň 1 zajišťuje externí pull-up rezistor [[1, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=46), [[3, s. 22]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=22).
 
@@ -153,6 +186,10 @@ Dále jsou to IDR a ODR (data) [[1, s. 42]](pdfviewer.html?file=magistr/B2M37AMP
 > `ODR |= …` je čtení, úprava a zápis; přerušení uprostřed způsobí, že se jeho změna přepíše starou kopií. **BSRR** nastaví (dolních 16 b) nebo vynuluje (horních 16 b) piny jedním **atomickým** zápisem, nuly nic nemění [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48).
 
 **📝 Vysvětlení**
+
+![Ztracená změna při čti–uprav–zapiš](magistr/B2M37AMP/img/s02-odr-soubeh.svg)
+
+*Vlastní obrázek podle* [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48)*.*
 
 `GPIOA->ODR |= (1<<5)` se skládá ze tří instrukcí: přečti ODR, uprav bit, zapiš. Když mezi čtení a zápis přijde přerušení, které změní jiný bit téhož ODR, hlavní program pak zapíše starou kopii a změnu z přerušení **přepíše** (lost update) [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48), [[3, s. 24]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=24).
 
@@ -177,6 +214,10 @@ Nejnižší spotřebu má **analogový režim**. Odpojí se Schmittův klopný o
 > Alternativní funkce připojí pin přes multiplexor k interní periferii (TIM, UART, SPI): MODER = 10 a číslo AF v `AFRL`/`AFRH`. Bez ní by signál periferie zůstal uvnitř čipu a pin by řídil jen ODR [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48).
 
 **📝 Vysvětlení**
+
+![Vnitřní zapojení pinu GPIO a jeho registry](magistr/B2M37AMP/img/s02-gpio.svg)
+
+*Vlastní obrázek podle* [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48)*.*
 
 Výstup pinu může řídit buď registr ODR (software), nebo signál interní periferie (TIM, UART, SPI). Multiplexor pinu se přepne na periferii nastavením MODER = 10 a výběrem čísla AF v registru AFRL nebo AFRH [[1, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=45), [[1, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=48), [[3, s. 20]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=20), [[3, s. 27]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=27).
 
@@ -221,6 +262,10 @@ Srovnání v tabulce podle [[1, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf
 
 **📝 Vysvětlení**
 
+![Co uloží při výjimce hardware a co software](magistr/B2M37AMP/img/s02-ramec-vyjimky.svg)
+
+*Vlastní obrázek podle* [[1, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=50)*.*
+
 Hardware uloží **R0–R3, R12, LR, PC, xPSR** (8 slov) [[1, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=50), [[3, s. 32]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=32), u jádra s FPU případně i její registry [[27, s. 40]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/cortex-m4_generic_user_guide.pdf#page=40). Jsou to přesně ty registry, které podle AAPCS smí volaná funkce změnit (caller-saved), plus stav procesoru a návratová adresa [[1, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=50), [[1, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=51).
 
 Registry R4–R11 jsou callee-saved: pokud je ISR použije, uloží si je překladač sám v prologu funkce, stejně jako u každé C-funkce. ISR proto může být **obyčejná C-funkce** bez speciálních atributů a assemblerové obálky. Návrat přes `EXC_RETURN` v LR vyvolá hardwarové obnovení [[1, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=50), [[1, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=51).
@@ -234,6 +279,12 @@ Registry R4–R11 jsou callee-saved: pokud je ISR použije, uloží si je překl
 > - **Late-arrival:** přijde-li během ukládání kontextu přerušení s vyšší prioritou, uložený rámec se použije pro něj a obslouží se jako první [[1, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=52), [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[3, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=40).
 >
 > Všechny tři mechanismy jsou v hardwaru NVIC, takže latence je krátká (12 taktů) a **deterministická** [[1, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=51), [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53).
+
+**📝 Vysvětlení**
+
+![Preempce, tail-chaining a late-arrival na časové ose](magistr/B2M37AMP/img/s02-nvic.svg)
+
+*Vlastní obrázek podle* [[1, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=52), [[3, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=37)*.*
 
 ### 4. `volatile` a kritická sekce
 
@@ -261,6 +312,10 @@ Pak je nutná **kritická sekce** (`__disable_irq()` / `__enable_irq()` nebo mas
 > GPIO pin je jen datový vstup: neumí detekovat hranu ani žádat o přerušení [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[3, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41). **EXTI** detekuje hranu (`RTSR`/`FTSR`), má masku `IMR` a příznak `PR` a žádá NVIC o přerušení; port vybírá `SYSCFG->EXTICR`. Na konci ISR smaž příznak zápisem 1 (`EXTI->PR = 1<<x`), jinak se ISR spouští stále dokola [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[1, s. 49]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=54).
 
 **📝 Vysvětlení**
+
+![Cesta události z pinu do obsluhy přerušení](magistr/B2M37AMP/img/s02-exti.svg)
+
+*Vlastní obrázek podle* [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[3, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41)*.*
 
 GPIO pin je jen datový vstup a sám neumí detekovat hranu ani žádat o přerušení. **EXTI** (External Interrupt Controller) obsahuje detektory hran (`RTSR` náběžná, `FTSR` sestupná), masku (`IMR`) a příznak (`PR`). Přes `SYSCFG->EXTICR` se vybere, který port je připojený k lince EXTIx. Při detekci hrany EXTI nastaví pending bit a pošle požadavek do NVIC [[1, s. 48]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=53), [[3, s. 41]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=41).
 
@@ -295,9 +350,22 @@ Díky tomu je **přenositelný**: funguje stejně bez ohledu na výrobce a tvoř
 
 > **⚡ Rychlá odpověď**
 >
+> Čítač projde hodnoty 0 až ARR, to je $ARR+1$ kroků. Jeden krok trvá $(PSC+1)/f_{TIM}$. Vynásobením:
+>
 > $T_{upd} = \dfrac{(PSC+1)(ARR+1)}{f_{TIM}}$ [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
 >
-> Pro 1 ms při 84 MHz potřebujeme $(PSC+1)(ARR+1) = 84\,000$. Např. **PSC = 83** (čítač na 1 MHz) a **ARR = 999** (1000 tiků = 1 ms) [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47). Jiná možnost je PSC = 8399 (10 kHz) a ARR = 9 [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55).
+> Pro 1 ms při 84 MHz:
+>
+> - $(PSC+1)(ARR+1) = 84\,000\,000 \cdot 0{,}001 = 84\,000$
+> - **PSC = 83:** krok trvá 1 µs
+> - **ARR = 999:** 1000 kroků = 1 ms [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)
+> - jiná možnost: PSC = 8399 (10 kHz) a ARR = 9 [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)
+
+**📝 Vysvětlení**
+
+![Čítač čítá od 0 do ARR a přeteče](magistr/B2M37AMP/img/s02-citac.svg)
+
+*Vlastní obrázek podle* [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55), [[3, s. 47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=47)*.*
 
 ### 2. Střída PWM a plynulá změna
 
@@ -306,6 +374,10 @@ Díky tomu je **přenositelný**: funguje stejně bez ohledu na výrobce a tvoř
 > $D = \dfrac{CCR}{ARR+1}$ (PWM mód 1). Plynulou změnu zajistí **preload** (`OCxPE`, `ARPE`): nová hodnota se převezme až při update události na začátku další periody [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57).
 
 **📝 Vysvětlení**
+
+![Čítač, hodnota CCR a výstup PWM](magistr/B2M37AMP/img/s02-pwm.svg)
+
+*Vlastní obrázek podle* [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)*.*
 
 $D = \dfrac{CCR}{ARR+1}$ (PWM mód 1, hranové zarovnání) [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[3, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=52). Např. ARR = 999 a CCR = 250 dává 25 % [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58).
 
@@ -320,6 +392,10 @@ Změnu bez zákmitu zajistí **preload** (stínové registry, bit `OCxPE` pro CC
 > - **Motory → středově:** sousední kanály spínají souměrně a rušení je menší [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58); proud ve středu periody je ustálený, vhodný pro ADC.
 
 **📝 Vysvětlení**
+
+![Hranově a středově zarovnaná PWM](magistr/B2M37AMP/img/s02-pwm-stred.svg)
+
+*Vlastní obrázek podle* [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57)*.*
 
 - **Hranově zarovnaná (edge-aligned):** čítač počítá jen nahoru a puls je na začátku periody [[1, s. 52]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=57), [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58), [[3, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=55), všechny kanály se tedy zapínají současně.
 - **Středově zarovnaná (center-aligned):** čítač počítá nahoru a pak dolů a pulsy jsou symetrické kolem středu periody [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58), [[3, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=55). Frekvence je při stejném ARR přibližně poloviční *[vlastní odvození]*.
@@ -337,6 +413,10 @@ Pro motory se hodí center-aligned:
 
 **📝 Vysvětlení**
 
+![Mrtvý čas mezi sepnutím dvou tranzistorů](magistr/B2M37AMP/img/s02-dead-time.svg)
+
+*Vlastní obrázek podle* [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58), [[3, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=56)*.*
+
 V polomůstku (dva tranzistory nad sebou) řídí komplementární výstupy CH a CHN horní a dolní spínač [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58), [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59). Tranzistor ale nevypne okamžitě. Kdyby se druhý zapnul současně, byly by chvíli oba sepnuté a vznikl by **zkrat napájení přes můstek** (shoot-through) [[3, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=56), který vede k přehřátí a zničení *[vlastní úvaha]*.
 
 **Mrtvý čas** (registr `BDTR DTG`) vloží mezi vypnutí jednoho a zapnutí druhého krátkou pauzu, kdy jsou oba vypnuté [[1, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=58), [[3, s. 56]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=56).
@@ -348,6 +428,10 @@ V polomůstku (dva tranzistory nad sebou) řídí komplementární výstupy CH a
 > Na hraně hardware uloží čítač do CCR; perioda je $(CCR_n - CCR_{n-1})/f_{cnt}$, pozor na přetečení čítače [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59). Dále je důležitá volba PSC a zákmity (filtr `ICxF`) [[3, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58).
 
 **📝 Vysvětlení**
+
+![Měření periody pomocí input capture](magistr/B2M37AMP/img/s02-capture.svg)
+
+*Vlastní obrázek podle* [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59), [[3, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58)*.*
 
 Na hraně vstupního signálu hardware uloží aktuální hodnotu čítače do CCR (a může vyvolat přerušení nebo DMA). Perioda je $(CCR_n - CCR_{n-1})/f_{cnt}$ [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59), [[3, s. 58]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=58).
 
@@ -364,6 +448,10 @@ Pozor na:
 
 **📝 Vysvětlení**
 
+![TRGO spouští další periferie](magistr/B2M37AMP/img/s02-trgo.svg)
+
+*Vlastní obrázek podle* [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59)*.*
+
 Časovač (master) může při určité události (update, compare) vyslat interní signál **TRGO**. Jiný časovač (slave, přes `SMCR TS`) ho může použít jako start, reset, hodiny nebo gate. Stejný signál může spustit převod ADC nebo DAC (externí trigger) [[1, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=59), [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60), [[3, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=60).
 
 Vzniká tak hardwarově propojený řetězec, který běží **bez zásahu procesoru**, s přesným časováním a bez jitteru ISR [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60).
@@ -377,6 +465,10 @@ Vzniká tak hardwarově propojený řetězec, který běží **bez zásahu proce
 > Pořadí hran signálů A a B posunutých o 90° určuje směr; časovač (`SMS = 011`) podle něj sám čítá nahoru nebo dolů (×4). Poloha je přímo v CNT, takže přerušení nepotřebuje a neztratí puls [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60).
 
 **📝 Vysvětlení**
+
+![Signály A a B enkodéru a směr čítání](magistr/B2M37AMP/img/s02-enkoder.svg)
+
+*Vlastní obrázek podle* [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60)*.*
 
 Kvadraturní signály A a B jsou posunuté o 90°. Pořadí hran (která fáze vede) určuje směr otáčení. Časovač v režimu enkodéru (`SMS = 011`) přímo z hran A a B čítá nahoru nebo dolů (×4 rozlišení) a registr CNT tak přímo obsahuje polohu [[1, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=60), [[3, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec02-2026.pdf&page=61).
 

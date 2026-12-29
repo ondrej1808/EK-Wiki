@@ -30,18 +30,45 @@ Reprezentace reálného čísla s **pevnou řádovou čárkou** uložená jako c
 Místo pevného kroku $+1$ v tabulce se při každém taktu $f_s$ přičítá k $N$-bitovému fázovému akumulátoru krok $\Delta\phi$ (*tuning word*) a horními bity akumulátoru se indexuje sinusová LUT. Výstupní frekvence $f_{\text{out}} = \frac{\Delta\phi}{2^N} f_s$ se tak plynule ladí bez změny periody časovače [[6, s. 44]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=44).
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Generování tónu A4 (440 Hz) z LUT (64 vzorků) při $f_{\text{TIM}} = 16\text{ MHz}$
-$$f_s = N \cdot f_{\text{out}} = 64 \cdot 440\text{ Hz} = 28\,160\text{ Hz}$$
-Vztah $f_s = N \cdot f_{out}$ [[1, s. 108]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113), [[6, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=43). Při $\text{PSC} = 0$ je $\text{ARR} = \text{round}(16\,000\,000 / 28\,160) - 1 = 568 - 1 = \mathbf{567}$, skutečný tón $440{,}14\text{ Hz}$ *[vlastní výpočet podle* [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)*]*.
+**Krok 1: jak často posílat vzorky** [[1, s. 108]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=113), [[6, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=43)
+
+$$f_s = N \cdot f_{out}$$
+
+- $N$ = 64: vzorků v jedné periodě sinu
+- $f_{out}$ = 440 Hz: tón A4
+
+$$f_s = 64 \cdot 440\ \text{Hz} = 28\,160\ \text{Hz}$$
+
+**Krok 2: ARR časovače při PSC = 0** [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)
+
+$$ARR = \frac{f_{TIM}}{f_s} - 1$$
+
+- $f_{TIM}$ = 16 MHz: takt časovače
+
+$$ARR = \frac{16\,000\,000}{28\,160} - 1 = 568{,}2 - 1 \approx 567$$
+
+**Výsledek: PSC = 0, ARR = 567** *[vlastní výpočet]*.
+
+**Krok 3: skutečný tón po zaokrouhlení**
+
+$$f_{out} = \frac{16\,000\,000}{568 \cdot 64} = 440{,}14\ \text{Hz}$$
+
+**Výsledek: chyba 0,14 Hz** *[vlastní výpočet]*.
 
 ```c
-static const uint16_t sin_lut[64] = { /* 64 vzorku 12bitoveho sinu */ };
+static const uint16_t sin_lut[64] = {
+    /* 64 vzorku 12bitoveho sinu */
+};
 static uint8_t idx = 0;
 
 void TIMx_IRQHandler(void) {
     if (TIMx->SR & TIM_SR_UIF) {
-        TIMx->SR &= ~TIM_SR_UIF;          // smazani priznaku zapisem 0
-        DAC->DHR12R1 = sin_lut[idx];      // zapis dalsiho vzorku do DAC
-        idx = (idx + 1u) & 63u;           // modulo 64 bitovou maskou
+        // smazani priznaku zapisem 0
+        TIMx->SR &= ~TIM_SR_UIF;
+        // zapis dalsiho vzorku do DAC
+        DAC->DHR12R1 = sin_lut[idx];
+        // modulo 64 bitovou maskou
+        idx = (idx + 1u) & 63u;
     }
 }
 ```

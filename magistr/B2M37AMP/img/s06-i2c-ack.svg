@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 212" width="380" height="212" font-family="Arial, sans-serif">
+<rect width="380" height="212" fill="#fff"/>
+<text x="38" y="44" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">SCL</text>
+<text x="38" y="98" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">SDA</text>
+<polyline points="44,50 54,50 54,24 68,24 68,50 82,50 82,24 96,24 96,50 110,50 110,24 124,24 124,50 142,50 142,24 158,24 158,50 176,50 176,50 262,50 262,24 278,24 278,50 292,50 292,24 308,24 308,50 322,50" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="61" y="16" text-anchor="middle" font-size="12" fill="#111">6</text>
+<text x="89" y="16" text-anchor="middle" font-size="12" fill="#111">7</text>
+<text x="117" y="16" text-anchor="middle" font-size="12" fill="#111">8</text>
+<text x="150" y="16" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">9</text>
+<text x="284" y="16" text-anchor="middle" font-size="12" fill="#111">1</text>
+<rect x="48" y="74" width="82" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="89.0" y="92.3" text-anchor="middle" font-size="11" fill="#111">data od vysílače</text>
+<rect x="130" y="74" width="40" height="28" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="150.0" y="92.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">ACK</text>
+<rect x="272" y="74" width="82" height="28" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="313.0" y="92.3" text-anchor="middle" font-size="12" fill="#111">další bajt</text>
+<polyline points="170,102 272,102" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="150" y="122" text-anchor="middle" font-size="12" fill="#111">přijímač stáhne SDA do 0</text>
+<text x="150" y="138" text-anchor="middle" font-size="12" fill="#b00020">NACK: SDA zůstane v 1</text>
+<rect x="182" y="46" width="82" height="10" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<polyline points="219.7,65.3 223,58 226.3,65.3 219.7,65.3" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="223,168 223,58" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="223" y="184" text-anchor="middle" font-size="12" fill="#111">clock stretching: pomalý slave drží SCL v 0,</text>
+<text x="223" y="200" text-anchor="middle" font-size="12" fill="#111">master čeká</text>
+</svg>

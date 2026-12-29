@@ -78,6 +78,10 @@ Softwarem ji **snížit nelze**: je daná výrobním procesem a existuje, i kdy�
 
 **📝 Vysvětlení**
 
+![Profil proudu pracovního cyklu](magistr/B2M37AMP/img/s10-profil.svg)
+
+*Vlastní obrázek podle* [[1, s. 183]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [[11, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=14)*.*
+
 Spotřeba se mění o **řády**, od nA ve spánku po stovky mA při vysílání, s krátkými špičkami při probuzení [[1, s. 183]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [[11, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=14). Výdrž baterie určuje **průměr přes celý cyklus**, tedy integrál proudu v čase; jedna hodnota nestačí [[1, s. 183]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [[11, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=14). Měří se přístrojem s velkým dynamickým rozsahem a rychlým vzorkováním (Nordic PPK2, Otii Arc, Joulescope) [[1, s. 183]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=188), [[11, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=14).
 
 **Nejčastější chyby ve spánku:**
@@ -289,9 +293,21 @@ Od nejhlubšího režimu, ve kterém ještě fungují:
 
 **📝 Vysvětlení**
 
+![Energie režimů Stop a Standby podle délky spánku](magistr/B2M37AMP/img/s10-break-even.svg)
+
+*Vlastní obrázek podle* [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40)*.*
+
 Celková energie cyklu je $E = E_{sleep} + E_{wakeup} + E_{active}$ [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194). Hlubší režim ušetří $\Delta P = P_{mělčí} - P_{hlubší}$ za každou sekundu spánku, ale probuzení stojí navíc energii $\Delta E_{wake} = E_{wake,hlubší} - E_{wake,mělčí}$ [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40).
 
-**Break-even:** $t_{BE} = \dfrac{\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$ [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40)
+**Break-even** je délka spánku, při které se úspora právě vyrovná ceně probuzení [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40):
+
+$$(P_{mělčí} - P_{hlubší}) \cdot t_{BE} = \Delta E_{wake}$$
+
+$$t_{BE} = \frac{\Delta E_{wake}}{P_{mělčí} - P_{hlubší}}$$
+
+- $t_{BE}$: hraniční délka spánku (s)
+- $\Delta E_{wake}$: energie navíc na probuzení (J)
+- $P_{mělčí}$, $P_{hlubší}$: příkony ve spánku (W)
 
 Hlubší režim se vyplatí, pokud spánek trvá déle než $t_{BE}$ [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 40]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=40).
 
@@ -305,6 +321,10 @@ Hlubší režim se vyplatí, pokud spánek trvá déle než $t_{BE}$ [[1, s. 189
 > Vyšší takt zkrátí aktivní okno, a tím i dobu, po kterou teče proud nezávislý na taktu [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=12), [[11, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=42). Systém dřív usne [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[1, s. 190]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=195). U krátkých úloh se kvůli ceně zavěšení PLL nevyplatí [[11, s. 43]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=43).
 
 **📝 Vysvětlení**
+
+![Náboj při rychlém a pomalém běhu](magistr/B2M37AMP/img/s10-race.svg)
+
+*Vlastní obrázek podle* [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=12)*.*
 
 Aktivní stav je řádově dražší než spánek, proto je nejlepší být aktivní co nejkratší dobu [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194). Při **vyšším taktu** se úloha dokončí **rychleji**: špičkový proud je sice vyšší, ale plocha pod křivkou proudu, tedy náboj, je menší [[1, s. 189]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=194), [[11, s. 42]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=42). Důvodem je **proud nezávislý na taktu** (regulátor, Flash, oscilátory, svod), který se rozloží na víc cyklů, takže energie na cyklus klesá [[11, s. 12]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=12).
 
@@ -384,23 +404,55 @@ Příklad: senzor s klidovým proudem 50 µA, zapnutý 1 s z 900 s, přispěje p
 
 > **⚡ Rychlá odpověď**
 >
-> 1. Náboj cyklu: $0{,}25 + 10{,}0 + 0{,}5 + 0{,}899 = 11{,}649$ mAs za 900 s [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
-> 2. $I_{avg} = 11{,}649/900 \approx$ **12,9 µA** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
-> 3. Životnost $220~\text{mAh}/0{,}01294~\text{mA} \approx 17\,000$ h ≈ **1,9 roku** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196). Dominuje vzorkování (86 %) *[vlastní výpočet podle* [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)*]*.
+> 1. **Náboj cyklu** (čas × proud): start 0,25 + vzorkování 10,0 + výpočet 0,5 + spánek 0,899 = **11,649 mAs** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
+> 2. **Průměrný proud:** $I_{avg} = 11{,}649/900 = 0{,}0129$ mA = **12,9 µA** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
+> 3. **Životnost:** $220~\text{mAh}/0{,}01294~\text{mA} \approx 17\,000$ h ≈ **1,9 roku** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
+> 4. Dominuje vzorkování: $10/11{,}649 = 86\ \%$ *[vlastní výpočet podle* [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)*]*.
 
 **📝 Vysvětlení**
 
-Náboj za jeden cyklus (900 s):
-- start senzoru: $0{,}05 \cdot 5{,}0 = 0{,}25$ mAs [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)
-- vzorkování: $1{,}00 \cdot 10{,}0 = 10{,}0$ mAs [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)
-- zpracování: $0{,}10 \cdot 5{,}0 = 0{,}5$ mAs [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)
-- spánek: $898{,}85 \cdot 0{,}001 = 0{,}899$ mAs [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)
+![Profil proudu pracovního cyklu](magistr/B2M37AMP/img/s10-profil.svg)
 
-Celkem $Q = 11{,}649$ mAs [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
+*Vlastní obrázek podle* [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)*.*
 
-Průměrný proud: $I_{avg} = 11{,}649 / 900 \approx 0{,}01294~\text{mA} \approx$ **12,9 µA** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
+**Krok 1: náboj jedné fáze**
 
-Životnost: $t = 220~\text{mAh} / 0{,}01294~\text{mA} \approx 17\,000~\text{h} \approx 708$ dní $\approx$ **1,9 roku** (skripta počítají s 13 µA, tedy 16 900 h [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)). Jde o horní odhad, při pulzním odběru využitelná kapacita článku klesá [[11, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=55).
+$$Q = I \cdot t$$
+
+- $Q$: náboj (mAs)
+- $I$: proud ve fázi (mA)
+- $t$: její trvání (s)
+
+Fáze jednoho cyklu [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196):
+
+- start senzoru: $0{,}05 \cdot 5{,}0 = 0{,}25$ mAs
+- vzorkování: $1{,}00 \cdot 10{,}0 = 10{,}0$ mAs
+- zpracování: $0{,}10 \cdot 5{,}0 = 0{,}5$ mAs
+- spánek: $898{,}85 \cdot 0{,}001 = 0{,}899$ mAs
+
+**Výsledek: Q = 11,649 mAs za cyklus** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196).
+
+**Krok 2: průměrný proud** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)
+
+$$I_{avg} = \frac{Q}{T}$$
+
+- $T$ = 900 s: délka cyklu
+
+$$I_{avg} = \frac{11{,}649\ \text{mAs}}{900\ \text{s}} = 0{,}01294\ \text{mA}$$
+
+**Výsledek: 12,9 µA**.
+
+**Krok 3: životnost baterie** [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)
+
+$$t = \frac{C_{bat}}{I_{avg}}$$
+
+- $C_{bat}$ = 220 mAh: kapacita CR2032
+
+$$t = \frac{220\ \text{mAh}}{0{,}01294\ \text{mA}} \approx 17\,000\ \text{h}$$
+
+$$\frac{17\,000\ \text{h}}{24} \approx 708\ \text{dní}$$
+
+**Výsledek: asi 1,9 roku** (skripta počítají s 13 µA, tedy 16 900 h [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)). Jde o horní odhad, při pulzním odběru využitelná kapacita článku klesá [[11, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=55).
 
 Dominuje **vzorkování** (86 % náboje), takže optimalizovat se musí aktivní fáze, ne spánek *[vlastní výpočet podle* [[1, s. 191]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=196)*]*. Slidy počítají jiný rozpočet: STM32F401 ve Standby (3 µA), který se kvůli watchdogu budí každých 20 s. Tam dominuje klidový proud (52 %) a buzení kvůli IWDG (38 %) [[11, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=54).
 
@@ -469,6 +521,10 @@ Práh PVD se volí **nad prahem BOR**, aby software dostal **varování dřív**
 
 **📝 Vysvětlení**
 
+![Pokles napájení s prahy PVD a BOR](magistr/B2M37AMP/img/s10-pvd-bor.svg)
+
+*Vlastní obrázek podle* [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[11, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=59)*.*
+
 1. Napětí klesá (vybitá baterie, odpojení), **PVD** zjistí pokles pod svůj práh a vyvolá **přerušení** [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[11, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=60).
 2. Obsluha **rychle uloží kritická data** a uvede MCU do Standby [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[11, s. 60]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=60). Času je málo, ve slidech ≈ 2,6 ms (10 mA z kondenzátoru 100 µF), a sektor Flash se maže stovky ms. Ukládá se proto do **záložních registrů**, záložní SRAM nebo předem smazané oblasti Flash [[11, s. 61]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=61).
 3. Napětí dál klesne pod práh **BOR**, který MCU **resetuje** a drží v resetu, dokud se napětí neobnoví [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[11, s. 59]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=59).
@@ -483,6 +539,10 @@ Chrání **integritu dat**: zapíšou se, dokud je napětí v pořádku, a reset
 > - **WWDG:** takt z APB, ve Stop stojí; odhalí i **příliš brzké** obnovení (mimo okno), má přerušení před resetem [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[11, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62).
 
 **📝 Vysvětlení**
+
+![Okno, ve kterém se smí obnovit WWDG](magistr/B2M37AMP/img/s10-wwdg.svg)
+
+*Vlastní obrázek podle* [[1, s. 192]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=197), [[11, s. 62]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=62)*.*
 
 | | IWDG (nezávislý) | WWDG (okénkový) |
 |---|---|---|
@@ -533,6 +593,10 @@ Plánovač spustí **idle task**, až když jsou **všechny ostatní úlohy blok
 > **Problém:** SysTick budí procesor každou 1 ms, i když se nic neděje. **Řešení:** zastavit tik, uspat jádro na jeden dlouhý interval měřený LPTIM/RTC a po probuzení posunout čas RTOS [[1, s. 194]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=199), [[11, s. 79]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=79).
 
 **📝 Vysvětlení**
+
+![Buzení tikem a tickless idle](magistr/B2M37AMP/img/s10-tickless.svg)
+
+*Vlastní obrázek podle* [[1, s. 194]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=199), [[11, s. 79]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=79)*.*
 
 **Problém:** periodický **SysTick** (např. 1 kHz) **budí procesor každou 1 ms**, i když nic nečeká. Systém nikdy nespí dlouho, nemůže jít do hlubokého režimu a spotřeba je vysoká [[1, s. 194]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=199), [[11, s. 78]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=78), [[11, s. 79]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=79).
 

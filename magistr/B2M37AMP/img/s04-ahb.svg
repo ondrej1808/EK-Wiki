@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" width="380" height="160" font-family="Arial, sans-serif">
+<rect width="380" height="160" fill="#fff"/>
+<text x="98" y="18" text-anchor="middle" font-size="12" fill="#111">takt 1</text>
+<polyline points="66,24 66,116" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="162" y="18" text-anchor="middle" font-size="12" fill="#111">takt 2</text>
+<polyline points="130,24 130,116" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="226" y="18" text-anchor="middle" font-size="12" fill="#111">takt 3</text>
+<polyline points="194,24 194,116" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="290" y="18" text-anchor="middle" font-size="12" fill="#111">takt 4</text>
+<polyline points="258,24 258,116" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="354" y="18" text-anchor="middle" font-size="12" fill="#111">takt 5</text>
+<polyline points="322,24 322,116" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="50" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">adresa</text>
+<text x="60" y="96" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">data</text>
+<rect x="66" y="30" width="64" height="32" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="98.0" y="50.3" text-anchor="middle" font-size="12.5" fill="#111">A1</text>
+<rect x="130" y="76" width="64" height="32" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="162.0" y="96.3" text-anchor="middle" font-size="12.5" fill="#111">D1</text>
+<rect x="130" y="30" width="64" height="32" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="162.0" y="50.3" text-anchor="middle" font-size="12.5" fill="#111">A2</text>
+<rect x="194" y="76" width="64" height="32" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="226.0" y="96.3" text-anchor="middle" font-size="12.5" fill="#111">D2</text>
+<rect x="194" y="30" width="64" height="32" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="226.0" y="50.3" text-anchor="middle" font-size="12.5" fill="#111">A3</text>
+<rect x="258" y="76" width="64" height="32" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="290.0" y="96.3" text-anchor="middle" font-size="12.5" fill="#111">D3</text>
+<text x="190" y="134" text-anchor="middle" font-size="12" fill="#111">adresa dalšího přenosu jde současně s daty předchozího,</text>
+<text x="190" y="150" text-anchor="middle" font-size="12" fill="#111">takže každý takt projde jedno slovo</text>
+</svg>

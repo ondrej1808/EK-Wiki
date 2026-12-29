@@ -20,12 +20,21 @@ Tři vzorová zadání z oficiální stránky zkoušky (<https://cw.fel.cvut.cz/
 
 *Funkce a vývody:* [[16, s. 3]](https://www.ti.com/lit/ds/symlink/sn74hc273.pdf#page=3), [[16, s. 11]](https://www.ti.com/lit/ds/symlink/sn74hc273.pdf#page=11), [[17, s. 3]](https://www.ti.com/lit/ds/symlink/sn74hc374.pdf#page=3), [[17, s. 8]](https://www.ti.com/lit/ds/symlink/sn74hc374.pdf#page=8), [[18, s. 3]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=3), [[18, s. 8]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=8), [[19, s. 2]](https://www.ti.com/lit/ds/symlink/cd74hc137.pdf#page=2)*. Časy:* [[16, s. 6]](https://www.ti.com/lit/ds/symlink/sn74hc273.pdf#page=6), [[17, s. 5]](https://www.ti.com/lit/ds/symlink/sn74hc374.pdf#page=5), [[18, s. 5]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=5), [[19, s. 5]](https://www.ti.com/lit/ds/symlink/cd74hc137.pdf#page=5), [[19, s. 6]](https://www.ti.com/lit/ds/symlink/cd74hc137.pdf#page=6)*. Zadání dává listy Nexperia, jejich hodnoty se mohou mírně lišit.*
 
-| Obvod | Funkce | Zápis | Reset | Výstup | $t_{su}$ / $t_h$ / $t_W$ (min., 25 °C, 4,5 V) |
-|---|---|---|---|---|---|
-| 74HC273 | 8× klopný obvod D | CP ↑ (11) | `/MR` = 0 (1) | vždy aktivní | 20 / 0 / 16 ns |
-| 74HC374 | 8× D, třístavový | CP ↑ (11) | – | `/OE` = 0 (1) | 20 / 5 / 16 ns |
-| 74HC373 | 8× latch, třístavový | LE = 1 (11) | – | `/OE` = 0 (1) | 10 / 5 / 16 ns (k LE ↓) |
-| 74HC137 | dekodér 3→8 s latchem | `/LE` = 0 (4) | – | invertovaný, `/E1`=0 a E2=1 | 10 / 6 / 10 ns (k `/LE` ↑) |
+| Obvod | Funkce | Zápis | Výstup |
+|---|---|---|---|
+| 74HC273 | 8× klopný obvod D, reset `/MR` = 0 (1) | CP ↑ (11) | vždy aktivní |
+| 74HC374 | 8× D, třístavový | CP ↑ (11) | `/OE` = 0 (1) |
+| 74HC373 | 8× latch, třístavový | LE = 1 (11) | `/OE` = 0 (1) |
+| 74HC137 | dekodér 3→8 s latchem | `/LE` = 0 (4) | negovaný, `/E1` = 0 a E2 = 1 |
+
+Nejkratší časy v ns (25 °C, 4,5 V), u 373 a 137 k hraně LE ↓ a `/LE` ↑:
+
+| Obvod | $t_{su}$ | $t_h$ | $t_W$ |
+|---|---|---|---|
+| 74HC273 | 20 | 0 | 16 |
+| 74HC374 | 20 | 5 | 16 |
+| 74HC373 | 10 | 5 | 16 |
+| 74HC137 | 10 | 6 | 10 |
 
 Při 2 V jsou předstih i šířka pulzu 5× delší (273: $t_{su}$ = 100 ns) [[16, s. 6]](https://www.ti.com/lit/ds/symlink/sn74hc273.pdf#page=6). Pro 3,3 V datový list přesnou hodnotu nedává, leží mezi těmito sloupci. Při 48 MHz trvá takt 20,8 ns, takže k pulzu z dvou po sobě jdoucích zápisů pro jistotu vlož pár `NOP` *[vlastní výpočet]*.
 
@@ -80,25 +89,36 @@ Při 2 V jsou předstih i šířka pulzu 5× delší (273: $t_{su}$ = 100 ns) [[
 ```c
 init():
     zapni hodiny GPIOA
-    PA10 = 1; PA13 = 1; PA9 = 0      // nejdriv klidove urovne (374 odpojen!)
+    // nejdriv klidove urovne (374 odpojen!)
+    PA10 = 1; PA13 = 1; PA9 = 0
     PA9, PA10, PA13 = vystup
-    PA[7..0] = vstup                 // sbernici nikdo nebudi
+    // sbernici nikdo nebudi
+    PA[7..0] = vstup
 
 write(data):
-    PA10 = 1                         // 374 nesmi budit sbernici
+    // 374 nesmi budit sbernici
+    PA10 = 1
     PA13 = 0
     PA[7..0] = vystup
-    PA[7..0] = data                  // ODR = (ODR & ~0xFF) | data
-    PA13 = 1                         // nabezna hrana -> Q = D
-    // data podrzet aspon t_h (TI: 0 ns), splneno samo
+    // ODR = (ODR & ~0xFF) | data
+    PA[7..0] = data
+    // nabezna hrana -> Q = D
+    PA13 = 1
+    // data podrzet aspon t_h (TI: 0 ns),
+    // splneno samo
 
 read():
-    PA[7..0] = vstup                 // PRED /OE = 0, jinak zkrat dvou vystupu
-    PA9 = 1; PA9 = 0                 // nabezna hrana zachyti vstupy
-    PA10 = 0                         // 374 vystavi data na sbernici
-    cekej t_en (desitky ns, par NOP) // + 2 takty synchronizeru IDR
+    // PRED /OE = 0, jinak zkrat dvou vystupu
+    PA[7..0] = vstup
+    // nabezna hrana zachyti vstupy
+    PA9 = 1; PA9 = 0
+    // 374 vystavi data na sbernici
+    PA10 = 0
+    // + 2 takty synchronizeru IDR
+    cekej t_en (desitky ns, par NOP)
     temp = IDR & 0xFF
-    PA10 = 1                         // uvolni sbernici
+    // uvolni sbernici
+    PA10 = 1
     return temp
 ```
 
@@ -156,7 +176,8 @@ read():
 **K čemu je dobrý:** bez něj by program musel přes GPIO postupně nastavit adresu, `/CE`, data a pulz `/WE`. S FSMC stačí jeden zápis do paměti a signály na pinech udělá hardware *[vlastní úvaha]*:
 
 ```c
-*(volatile uint8_t *)0x60000006 = 0xF9;   // cislice 1 na LED1
+// cislice 1 na LED1
+*(volatile uint8_t *)0x60000006 = 0xF9;
 ```
 
 **Co se při tom zápisu stane na pinech** [[15, obr. 3]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start):
@@ -200,10 +221,19 @@ Bity A3–A7 se nedekódují, proto se adresy v celém rozsahu opakují (zrcadl�
 
 **Kódy číslic.** HDSP-7401 má **společnou anodu**, segment svítí při **0** [[20, s. 3]](https://docs.broadcom.com/doc/AV02-2553EN#page=3). Pořadí bitů: bit 0 = A, 1 = B, 2 = C, 3 = D, 4 = E, 5 = F, 6 = G, 7 = DP. Kódy v tabulce jsou odvozené z tvaru číslic *[vlastní odvození]*.
 
-| Číslice | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | zhasnuto |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| spol. anoda (0 svítí) | C0 | F9 | A4 | B0 | 99 | 92 | 82 | F8 | 80 | 90 | FF |
-| spol. katoda (1 svítí) | 3F | 06 | 5B | 4F | 66 | 6D | 7D | 07 | 7F | 6F | 00 |
+| Číslice | spol. anoda (0 svítí) | spol. katoda (1 svítí) |
+|---|---|---|
+| 0 | C0 | 3F |
+| 1 | F9 | 06 |
+| 2 | A4 | 5B |
+| 3 | B0 | 4F |
+| 4 | 99 | 66 |
+| 5 | 92 | 6D |
+| 6 | 82 | 7D |
+| 7 | F8 | 07 |
+| 8 | 80 | 7F |
+| 9 | 90 | 6F |
+| zhasnuto | FF | 00 |
 
 Desetinná tečka u společné anody: `kod & 0x7F`. *[vlastní úvaha]*
 
@@ -211,16 +241,23 @@ Desetinná tečka u společné anody: `kod & 0x7F`. *[vlastní úvaha]*
 #define LED1 (*(volatile uint8_t *)0x60000006)
 #define LED2 (*(volatile uint8_t *)0x60000005)
 #define LED3 (*(volatile uint8_t *)0x60000003)
-KOD[10] = {0xC0,0xF9,0xA4,0xB0,0x99,0x92,0x82,0xF8,0x80,0x90}
+KOD[10] = {0xC0, 0xF9, 0xA4, 0xB0, 0x99,
+           0x92, 0x82, 0xF8, 0x80, 0x90}
 
-main():                              // FSMC uz je inicializovany
-    PA0 = 1; PA0 = vystup            // zhasnuto, dokud v latchich nejsou data
-    LED1 = KOD[1]                    // obycejny zapis do pameti,
-    LED2 = KOD[2]                    // CE/ALE/WE udela FSMC sam
+// FSMC uz je inicializovany
+main():
+    // zhasnuto, dokud v latchich nejsou data
+    PA0 = 1; PA0 = vystup
+    // obycejny zapis do pameti,
+    LED1 = KOD[1]
+    // CE/ALE/WE udela FSMC sam
+    LED2 = KOD[2]
     LED3 = KOD[3]
-    PA0 = 0                          // rozsvit vse najednou
+    // rozsvit vse najednou
+    PA0 = 0
 
-zhasni():  PA0 = 1                   // data v U1-U3 zustavaji
+// data v U1-U3 zustavaji
+zhasni():  PA0 = 1
 rozsvit(): PA0 = 0
 ```
 
@@ -234,7 +271,29 @@ rozsvit(): PA0 = 0
 
 > [!warning] Proud segmentů
 >
-> $I = (V_{CC} - U_F)/R$. Pro žlutý HDSP-7401 je $U_F$ typ. 2,0 V [[20, s. 5]](https://docs.broadcom.com/doc/AV02-2553EN#page=5), takže s 56 Ω vychází asi 23 mA při 3,3 V a 54 mA při 5 V *[vlastní výpočet]*. Segment snese trvale nejvýš 20 mA [[20, s. 4]](https://docs.broadcom.com/doc/AV02-2553EN#page=4). Osm segmentů má při 3,3 V dohromady kolem 186 mA, ale CD74HC373 snese přes VCC/GND nejvýš ±50 mA [[18, s. 4]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=4). Odpory 56 Ω jsou dané zadáním [[15, obr. 3]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start), v reálné desce dej přibližně 330 Ω nebo budič. U zkoušky zapojení neměň, stačí poznámka.
+> **Proud jedním segmentem:**
+>
+> $$I = \frac{V_{CC} - U_F}{R}$$
+>
+> - $V_{CC}$: napájecí napětí (V)
+> - $U_F$ = 2,0 V: úbytek na žluté LED HDSP-7401 [[20, s. 5]](https://docs.broadcom.com/doc/AV02-2553EN#page=5)
+> - $R$ = 56 Ω: odpor ze zadání [[15, obr. 3]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/exam/start)
+>
+> Při 3,3 V:
+>
+> $$I = \frac{3{,}3 - 2{,}0}{56} = 23\ \text{mA}$$
+>
+> Při 5 V:
+>
+> $$I = \frac{5 - 2{,}0}{56} = 54\ \text{mA}$$
+>
+> Segment snese trvale nejvýš 20 mA [[20, s. 4]](https://docs.broadcom.com/doc/AV02-2553EN#page=4), oba proudy jsou tedy moc *[vlastní výpočet]*.
+>
+> **Osm segmentů najednou při 3,3 V:**
+>
+> $$8 \cdot 23{,}2\ \text{mA} = 186\ \text{mA}$$
+>
+> CD74HC373 snese přes VCC/GND nejvýš ±50 mA [[18, s. 4]](https://www.ti.com/lit/ds/symlink/cd74hc373.pdf#page=4). V reálné desce dej přibližně 330 Ω nebo budič. U zkoušky zapojení neměň, stačí poznámka.
 
 **Zdroje k otázce**
 
@@ -285,21 +344,28 @@ rozsvit(): PA0 = 0
 
 ```c
 zobraz(data, col):
-    PA13 = 1                         // zhasni (radky Hi-Z)
+    // zhasni (radky Hi-Z)
+    PA13 = 1
     PA[7..0] = data
-    PA9  = 1; PA9  = 0               // 373: LE 0-1-0, data podrzena
-    PA[7..0] = col                   // staci bity 0-2
-    PA10 = 0; PA10 = 1               // 137: /LE 1-0-1, sloupec podrzen
+    // 373: LE 0-1-0, data podrzena
+    PA9  = 1; PA9  = 0
+    // staci bity 0-2
+    PA[7..0] = col
+    // 137: /LE 1-0-1, sloupec podrzen
+    PA10 = 0; PA10 = 1
     PA13 = 0                         // rozsvit
 
 main():
-    PA13 = 1; PA10 = 1; PA9 = 0      // klidove urovne
+    // klidove urovne
+    PA13 = 1; PA10 = 1; PA9 = 0
     PA[7..0], PA9, PA10, PA13 = vystup
-    DATA[8] = {0xFF,0x81,0x81,0x81,0x81,0x81,0x81,0xFF}
+    DATA[8] = {0xFF, 0x81, 0x81, 0x81,
+               0x81, 0x81, 0x81, 0xFF}
     while (1)
         for i = 0..7
             zobraz(DATA[i], i)
-            delay(1 ms)              // doba svitu sloupce
+            // doba svitu sloupce
+            delay(1 ms)
 ```
 
 **Obnovovací frekvence:** $f = \frac{1}{8 \cdot 1\ \text{ms}} = 125\ \text{Hz}$ *[vlastní výpočet]*, to nebliká (chce se nad 50–100 Hz) *[mimo podklady předmětu]*. Každý sloupec svítí jen 1/8 času, proto je průměrný jas 8× nižší než špičkový.
@@ -310,7 +376,16 @@ main():
 
 > [!tip] Lepší varianta mimo čekání
 >
-> `delay` blokuje jádro. V praxi se `zobraz()` volá z přerušení časovače po 1 ms. Při 48 MHz: PSC = 47, ARR = 999, protože $48\,000\,000/(48 \cdot 1000) = 1000$ Hz *[vlastní výpočet podle* [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55)*]*.
+> `delay` blokuje jádro. V praxi se `zobraz()` volá z přerušení časovače po 1 ms (1000 Hz) [[1, s. 50]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=55):
+>
+> $$(PSC+1)(ARR+1) = \frac{f_{TIM}}{f}$$
+>
+> $$\frac{48\,000\,000}{1000} = 48\,000$$
+>
+> - PSC = 47: krok čítače 1 µs
+> - ARR = 999: 1000 kroků = 1 ms
+>
+> **Kontrola:** $48 \cdot 1000 = 48\,000$ *[vlastní výpočet]*.
 
 > [!warning] Kde se ztrácejí body
 >

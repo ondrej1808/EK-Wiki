@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 206" width="380" height="206" font-family="Arial, sans-serif">
+<rect width="380" height="206" fill="#fff"/>
+<polyline points="40,16 40,156 372,156" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="34" y="28" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">E</text>
+<text x="330" y="172" text-anchor="middle" font-size="12" fill="#111">délka spánku</text>
+<polyline points="40,146 360,30" fill="none" stroke="#b00020" stroke-width="2.2"/>
+<polyline points="40,96 360,72" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<circle cx="213.9" cy="83.0" r="4" fill="#111"/>
+<polyline points="213.9,83.0 213.9,156" fill="none" stroke="#111" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="213.91304347826087" y="172" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">t<tspan dy="3" font-size="10.0">BE</tspan><tspan dy="-3">&#8203;</tspan></text>
+<text x="300" y="32" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">Stop</text>
+<text x="330" y="92" text-anchor="middle" font-size="12.5" fill="#1f5fbf" font-weight="bold">Standby</text>
+<polyline points="48.7,104.3 52,97 55.3,104.3 48.7,104.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="55.3,136.7 52,144 48.7,136.7 55.3,136.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="52,144 52,97" fill="none" stroke="#111" stroke-width="1"/>
+<text x="48" y="82" text-anchor="start" font-size="12" fill="#111">Standby má dražší probuzení</text>
+<text x="118" y="195" text-anchor="middle" font-size="12" fill="#b00020">kratší: Stop</text>
+<text x="300" y="195" text-anchor="middle" font-size="12" fill="#1f5fbf">delší: Standby</text>
+</svg>

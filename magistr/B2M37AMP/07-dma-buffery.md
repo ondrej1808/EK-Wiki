@@ -32,27 +32,41 @@ V normálním režimu DMA přenese `NDTR` prvků a vypne se; v cirkulárním re�
 uint16_t adc_buf[256];
 
 void dma_adc_init(void) {
-    DMA2_Stream0->CR   = 0;                       // nejprve zakazat stream
-    DMA2_Stream0->PAR  = (uint32_t)&ADC1->DR;     // zdroj: pevny registr ADC
-    DMA2_Stream0->M0AR = (uint32_t)adc_buf;       // cil: pole v SRAM
-    DMA2_Stream0->NDTR = 256;                     // pocet prvku
-    DMA2_Stream0->CR   = (0u << CHSEL_Pos)        // kanal 0 = ADC1
-                       | DMA_PSIZE_16BIT | DMA_MSIZE_16BIT
-                       | DMA_MINC                 // inkrementovat jen pamet!
-                       | DMA_DIR_P2M              // periferie -> pamet
-                       | DMA_CIRC                 // cirkularni rezim
-                       | DMA_HTIE | DMA_TCIE      // preruseni HT a TC
-                       | DMA_EN;                  // spustit stream
+    // nejprve zakazat stream
+    DMA2_Stream0->CR   = 0;
+    // zdroj: pevny registr ADC
+    DMA2_Stream0->PAR  = (uint32_t)&ADC1->DR;
+    // cil: pole v SRAM
+    DMA2_Stream0->M0AR = (uint32_t)adc_buf;
+    // pocet prvku
+    DMA2_Stream0->NDTR = 256;
+    // kanal 0 = ADC1
+    DMA2_Stream0->CR   = (0u << CHSEL_Pos)
+                       | DMA_PSIZE_16BIT
+                       | DMA_MSIZE_16BIT
+                       // inkrementovat jen
+                       // pamet!
+                       | DMA_MINC
+                       // periferie -> pamet
+                       | DMA_DIR_P2M
+                       // cirkularni rezim
+                       | DMA_CIRC
+                       // preruseni HT a TC
+                       | DMA_HTIE | DMA_TCIE
+                       // spustit stream
+                       | DMA_EN;
 }
 
 void DMA2_Stream0_IRQHandler(void) {
     if (DMA2->LISR & DMA_LISR_HTIF0) {
         DMA2->LIFCR = DMA_LIFCR_CHTIF0;
-        process_block(&adc_buf[0], 128);          // zpracuj 1. polovinu
+        // zpracuj 1. polovinu
+        process_block(&adc_buf[0], 128);
     }
     if (DMA2->LISR & DMA_LISR_TCIF0) {
         DMA2->LIFCR = DMA_LIFCR_CTCIF0;
-        process_block(&adc_buf[128], 128);        // zpracuj 2. polovinu
+        // zpracuj 2. polovinu
+        process_block(&adc_buf[128], 128);
     }
 }
 ```

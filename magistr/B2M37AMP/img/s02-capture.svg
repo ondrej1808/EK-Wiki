@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 210" width="380" height="210" font-family="Arial, sans-serif">
+<rect width="380" height="210" fill="#fff"/>
+<text x="60" y="34" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">vstup</text>
+<polyline points="70,46 100,46 100,18 160,18 160,46 240,46 240,18 300,18 300,46 350,46" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="60" y="104" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">CNT</text>
+<polyline points="70,60 70,160 372,160" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="70,154 350,70" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="100,18 100,160" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="100" cy="145.0" r="4" fill="#b00020"/>
+<text x="108" y="160.0" text-anchor="start" font-size="12.5" fill="#b00020">CCR<tspan dy="3" font-size="10.0">1</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="240,18 240,160" fill="none" stroke="#b00020" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="240" cy="103.0" r="4" fill="#b00020"/>
+<text x="248" y="118.0" text-anchor="start" font-size="12.5" fill="#b00020">CCR<tspan dy="3" font-size="10.0">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="232.7,174.7 240,178 232.7,181.3 232.7,174.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="107.3,181.3 100,178 107.3,174.7 107.3,181.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="100,178 240,178" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="170.0" y="173" text-anchor="middle" font-size="12" fill="#111">perioda T</text>
+<text x="190" y="203" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">T = (CCR<tspan dy="3" font-size="10.0">2</tspan><tspan dy="-3">&#8203;</tspan> − CCR<tspan dy="3" font-size="10.0">1</tspan><tspan dy="-3">&#8203;</tspan>) / f<tspan dy="3" font-size="10.0">CNT</tspan><tspan dy="-3">&#8203;</tspan></text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 188" width="380" height="188" font-family="Arial, sans-serif">
+<rect width="380" height="188" fill="#fff"/>
+<text x="72" y="46" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">horní</text>
+<polyline points="80,60 100,60 100,26 190,26 190,60 300,60 300,26 370,26" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="72" y="106" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">dolní</text>
+<polyline points="80,120 80,120 80,120 80,120 80,120 208,120 208,86 282,86 282,120 370,120" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="190" y="16" width="18" height="112" fill="#b00020" fill-opacity="0.15" stroke="#b00020" stroke-width="1.2"/>
+<polyline points="195.7,137.3 199.0,130 202.3,137.3 195.7,137.3" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="199.0,150 199.0,130" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<rect x="282" y="16" width="18" height="112" fill="#b00020" fill-opacity="0.15" stroke="#b00020" stroke-width="1.2"/>
+<polyline points="287.7,137.3 291.0,130 294.3,137.3 287.7,137.3" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="291.0,150 291.0,130" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="245" y="164" text-anchor="middle" font-size="12.5" fill="#b00020">mrtvý čas: oba tranzistory vypnuté</text>
+<text x="245" y="181" text-anchor="middle" font-size="11.5" fill="#111">bez něj by oba krátce vedly a zkratovaly napájení</text>
+</svg>

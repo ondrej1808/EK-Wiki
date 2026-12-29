@@ -22,8 +22,30 @@ Tabulka: hodiny a rozptyl LSI podle [[40]](https://cw.fel.cvut.cz/wiki/courses/a
 
 **Příklady ze cvičení (přepočítané):**
 
-- IWDG 200 ms: `PR` = /8, `RLR` = 799 [[40]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/09) → $8 \cdot 800/32\,000 = 0{,}2$ s *[vlastní výpočet podle* [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)*]*.
-- WWDG při PCLK1 = 16 MHz a děličce 8: krok 2,048 ms, maximum $64 \cdot 2{,}048 = 131$ ms. Okno `W = 31 + 0x40` dovolí obnovu v posledních 65,5 ms [[40]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/09); *[vlastní výpočet podle* [[22, s. 429]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=429)*]*.
+**IWDG 200 ms:** `PR` = /8, `RLR` = 799 [[40]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/09). Ověřím čas [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63):
+
+$$T = \frac{presc \cdot (RLR+1)}{f_{LSI}}$$
+
+- $presc$ = 8: předdělička
+- $f_{LSI}$ = 32 kHz: oscilátor watchdogu
+
+$$T = \frac{8 \cdot 800}{32\,000\ \text{Hz}} = 0{,}2\ \text{s}$$
+
+**Výsledek: 200 ms** *[vlastní výpočet]*.
+
+**WWDG při PCLK1 = 16 MHz a děličce 8** [[22, s. 429]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=429). Délka jednoho kroku:
+
+$$T_{krok} = \frac{4096 \cdot 8}{16\,000\,000\ \text{Hz}} = 2{,}048\ \text{ms}$$
+
+Nejdelší čas do resetu je 64 kroků:
+
+$$T_{max} = 64 \cdot 2{,}048\ \text{ms} = 131\ \text{ms}$$
+
+Okno `W = 31 + 0x40` [[40]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/09) dovolí obnovu až v posledních 32 krocích:
+
+$$32 \cdot 2{,}048\ \text{ms} = 65{,}5\ \text{ms}$$
+
+**Výsledek: obnovit v posledních 65,5 ms ze 131 ms** *[vlastní výpočet]*.
 
 > [!warning] Chyták u WWDG
 >
@@ -64,12 +86,18 @@ Kód na cw má místo N, P, Q nuly k doplnění a končí čekáním na `PLLRDY`
 
 **Režimy STM32F4:**
 
-| Režim | Nastavení | Co drží | Probuzení | Naměřeno na cvičení |
-|---|---|---|---|---|
-| Run | – | vše | – | 7,8 mA |
-| Sleep | `SLEEPDEEP = 0`, `WFI` | vše, stojí jen jádro | jakékoli přerušení | 1,59 mA |
-| Stop | `SLEEPDEEP = 1`, `PDDS = 0`, `LPDS = 1` | RAM a registry | EXTI (i RTC) | 0,554 mA |
-| Standby | `SLEEPDEEP = 1`, `PDDS = 1` | jen backup doména | WKUP, RTC, NRST, IWDG → **reset** | 2,1 µA |
+| Režim | Nastavení | Naměřeno na cvičení |
+|---|---|---|
+| Run | – | 7,8 mA |
+| Sleep | `SLEEPDEEP` = 0, `WFI` | 1,59 mA |
+| Stop | `SLEEPDEEP` = 1, `PDDS` = 0, `LPDS` = 1 | 0,554 mA |
+| Standby | `SLEEPDEEP` = 1, `PDDS` = 1 | 2,1 µA |
+
+| Režim | Co drží | Čím se probudí |
+|---|---|---|
+| Sleep | vše, stojí jen jádro | jakékoli přerušení |
+| Stop | RAM a registry | EXTI (i RTC) |
+| Standby | jen backup doména | WKUP, RTC, NRST, IWDG → **reset** |
 
 Nastavení bitů, co režim drží a čím se budí podle [[35]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/10), [[22, s. 80–84]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401_refmanual.pdf#page=80), [[11, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=30), naměřené proudy jsou z tabulky na stránce cvičení [[35]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/10).
 
@@ -117,14 +145,20 @@ Parita, kontrolní součet, CRC a hash podle [[36]](https://cw.fel.cvut.cz/wiki/
 **CRC** je zbytek po dělení polynomu dat generujícím polynomem, místo odčítání se používá XOR. CRC-16-CCITT: $x^{16}+x^{12}+x^5+1$ = `0x1021` [[36]](https://cw.fel.cvut.cz/wiki/courses/amp_mam/labs/11), [[7, s. 72]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec06-2026.pdf&page=72).
 
 ```c
-/** CRC-16 (0x1021, pocatek 0). d = data, n = delka v bajtech. Vraci CRC. */
+/** CRC-16 (0x1021, pocatek 0).
+ *  d = data, n = delka v bajtech.
+ *  Vraci CRC. */
 uint16_t crc16(const uint8_t *d, uint32_t n)
 {
     uint16_t c = 0;
     while (n--) {
         c ^= (uint16_t)(*d++ << 8);
         for (int i = 0; i < 8; i++)
-            c = (c & 0x8000u) ? (uint16_t)((c << 1) ^ 0x1021u) : (uint16_t)(c << 1);
+            if (c & 0x8000u)
+                c = (uint16_t)((c << 1)
+                               ^ 0x1021u);
+            else
+                c = (uint16_t)(c << 1);
     }
     return c;
 }

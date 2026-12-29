@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 178" width="380" height="178" font-family="Arial, sans-serif">
+<rect width="380" height="178" fill="#fff"/>
+<text x="8" y="32" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">ISR</text>
+<text x="8" y="84" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">úloha</text>
+<text x="8" y="136" text-anchor="start" font-size="12" fill="#111" font-weight="bold">jiná úloha</text>
+<polyline points="76,42 374,42" fill="none" stroke="#999" stroke-width="0.8"/>
+<polyline points="76,94 374,94" fill="none" stroke="#999" stroke-width="0.8"/>
+<polyline points="76,146 374,146" fill="none" stroke="#999" stroke-width="0.8"/>
+<rect x="76" y="122" width="60" height="24" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="106.0" y="138.3" text-anchor="middle" font-size="12.5" fill="#111">běží</text>
+<rect x="136" y="18" width="44" height="24" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="158.0" y="34.3" text-anchor="middle" font-size="11.5" fill="#111">krátká</text>
+<rect x="180" y="70" width="110" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="235.0" y="86.3" text-anchor="middle" font-size="12" fill="#111">zpracuje data</text>
+<rect x="290" y="122" width="80" height="24" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="330.0" y="138.3" text-anchor="middle" font-size="12" fill="#111">pokračuje</text>
+<polyline points="139.3,9.7 136,17 132.7,9.7 139.3,9.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="136,6 136,17" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="142" y="13" text-anchor="start" font-size="12" fill="#b00020">přerušení</text>
+<polyline points="183.3,61.7 180,69 176.7,61.7 183.3,61.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="180,42 180,69" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="188" y="60" text-anchor="start" font-size="12" fill="#111">…GiveFromISR</text>
+<text x="190" y="168" text-anchor="middle" font-size="12" fill="#111">ISR jen smaže příznak a pošle signál, nikdy neblokuje</text>
+</svg>

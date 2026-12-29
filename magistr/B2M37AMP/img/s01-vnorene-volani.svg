@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 214" width="380" height="214" font-family="Arial, sans-serif">
+<rect width="380" height="214" fill="#fff"/>
+<rect x="8" y="28" width="116" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="66.0" y="45.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">main: BL A</text>
+<rect x="136" y="28" width="112" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="192.0" y="45.3" text-anchor="middle" font-size="12" fill="#111">návrat do main</text>
+<rect x="260" y="28" width="112" height="26" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="316.0" y="45.3" text-anchor="middle" font-size="12" fill="#111">prázdný</text>
+<rect x="8" y="58" width="116" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="66.0" y="75.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">A: PUSH {LR}</text>
+<rect x="136" y="58" width="112" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="192.0" y="75.3" text-anchor="middle" font-size="12" fill="#111">návrat do main</text>
+<rect x="260" y="58" width="112" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="316.0" y="75.3" text-anchor="middle" font-size="12" fill="#111">návrat do main</text>
+<rect x="8" y="88" width="116" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="66.0" y="105.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">A: BL B</text>
+<rect x="136" y="88" width="112" height="26" fill="#ffdcdc" stroke="#111" stroke-width="1.2"/>
+<text x="192.0" y="105.3" text-anchor="middle" font-size="12" fill="#111">návrat do A</text>
+<rect x="260" y="88" width="112" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="316.0" y="105.3" text-anchor="middle" font-size="12" fill="#111">návrat do main</text>
+<rect x="8" y="118" width="116" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="66.0" y="135.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">B: BX LR</text>
+<rect x="136" y="118" width="112" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="192.0" y="135.3" text-anchor="middle" font-size="12" fill="#111">návrat do A</text>
+<rect x="260" y="118" width="112" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="316.0" y="135.3" text-anchor="middle" font-size="12" fill="#111">návrat do main</text>
+<rect x="8" y="148" width="116" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="66.0" y="165.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">A: POP {PC}</text>
+<rect x="136" y="148" width="112" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="192.0" y="165.3" text-anchor="middle" font-size="12" fill="#111">návrat do A</text>
+<rect x="260" y="148" width="112" height="26" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="316.0" y="165.3" text-anchor="middle" font-size="12" fill="#111">prázdný</text>
+<text x="66" y="18" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">instrukce</text>
+<text x="192" y="18" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">LR</text>
+<text x="316" y="18" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">zásobník</text>
+<text x="190" y="194" text-anchor="middle" font-size="12" fill="#b00020">BL B přepíše LR, návrat do main zůstal na zásobníku</text>
+<text x="190" y="210" text-anchor="middle" font-size="11.5" fill="#111">stav je po provedení instrukce</text>
+</svg>

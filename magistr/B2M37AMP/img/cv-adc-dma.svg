@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 372" width="380" height="372" font-family="Arial, sans-serif" font-size="13" fill="#111">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+  <rect width="380" height="372" fill="#fff"/>
+  <g fill="#eef3fb" stroke="#111" stroke-width="1.2">
+    <rect x="10" y="14" width="78" height="44"/><rect x="151" y="14" width="78" height="44"/><rect x="292" y="14" width="78" height="44"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="49" y="33" font-weight="bold">TIM2</text><text x="49" y="50" font-size="12">10 kHz</text>
+    <text x="190" y="33" font-weight="bold">ADC1</text><text x="190" y="50" font-size="12">4,57 µs</text>
+    <text x="331" y="33" font-weight="bold">DMA2</text><text x="331" y="50" font-size="12">bez CPU</text>
+    <text x="119" y="29" font-size="12">TRGO</text><text x="260" y="29" font-size="12">vzorek</text>
+  </g>
+  <g stroke="#111" stroke-width="1.4" fill="none">
+    <path d="M88 36H150" marker-end="url(#s)"/><path d="M229 36H291" marker-end="url(#s)"/><path d="M331 58V78H190V108" marker-end="url(#s)"/>
+  </g>
+  <text x="200" y="98" font-size="12">zápis do bufferu</text>
+  <g stroke="#111" stroke-width="1.2"><rect x="20" y="110" width="170" height="38" fill="#dbe8ff"/><rect x="190" y="110" width="170" height="38" fill="#ffe6c7"/></g>
+  <g text-anchor="middle"><text x="105" y="134">A: vzorky 0–511</text><text x="275" y="134">B: vzorky 512–1023</text></g>
+  <text x="20" y="180" font-weight="bold">DMA plní:</text>
+  <g stroke="#111" stroke-width="1.2"><rect x="20" y="188" width="170" height="30" fill="#dbe8ff"/><rect x="190" y="188" width="170" height="30" fill="#ffe6c7"/></g>
+  <g text-anchor="middle"><text x="105" y="208">A</text><text x="275" y="208">B</text></g>
+  <text x="20" y="244" font-weight="bold">CPU zpracuje:</text>
+  <g stroke="#111" stroke-width="1.2"><rect x="20" y="252" width="100" height="30" fill="#ffe6c7"/><rect x="190" y="252" width="100" height="30" fill="#dbe8ff"/></g>
+  <g text-anchor="middle"><text x="70" y="272">B (předchozí)</text><text x="240" y="272">A</text></g>
+  <g stroke="#111" stroke-width="1.2" fill="none"><path d="M22 306H188" marker-end="url(#s)"/><path d="M192 306H358" marker-end="url(#s)"/></g>
+  <g text-anchor="middle" font-size="12"><text x="105" y="300">51,2 ms</text><text x="275" y="300">51,2 ms</text></g>
+  <g stroke="#b00020" stroke-width="1.6" stroke-dasharray="5 3"><path d="M190 184V326"/><path d="M360 184V326"/></g>
+  <g fill="#b00020" font-weight="bold" text-anchor="middle"><text x="190" y="342">HT</text><text x="358" y="342">TC</text></g>
+  <path d="M20 352H362" stroke="#111" stroke-width="1.2" marker-end="url(#s)"/><text x="20" y="367" font-size="12">čas</text>
+</svg>

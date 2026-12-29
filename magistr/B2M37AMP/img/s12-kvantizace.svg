@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 222" width="380" height="222" font-family="Arial, sans-serif">
+<rect width="380" height="222" fill="#fff"/>
+<text x="8" y="16" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">Symetrická (váhy), Z = 0</text>
+<polyline points="50,40 330,40" fill="none" stroke="#1f5fbf" stroke-width="2"/>
+<polyline points="50,78 330,78" fill="none" stroke="#b00020" stroke-width="2"/>
+<polyline points="50,40 50,78" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="50" y="34" text-anchor="middle" font-size="12" fill="#1f5fbf">−a</text>
+<text x="50" y="94" text-anchor="middle" font-size="12" fill="#b00020">−127</text>
+<polyline points="330,40 330,78" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="330" y="34" text-anchor="middle" font-size="12" fill="#1f5fbf">+a</text>
+<text x="330" y="94" text-anchor="middle" font-size="12" fill="#b00020">+127</text>
+<polyline points="190,40 190,78" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="190" y="34" text-anchor="middle" font-size="12" fill="#1f5fbf">0</text>
+<text x="190" y="94" text-anchor="middle" font-size="12" fill="#b00020">0</text>
+<text x="356" y="44" text-anchor="start" font-size="12.5" fill="#1f5fbf" font-weight="bold">r</text>
+<text x="356" y="82" text-anchor="start" font-size="12.5" fill="#b00020" font-weight="bold">q</text>
+<text x="8" y="118" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">Asymetrická (aktivace po ReLU), Z = −128</text>
+<polyline points="50,142 330,142" fill="none" stroke="#1f5fbf" stroke-width="2"/>
+<polyline points="50,180 330,180" fill="none" stroke="#b00020" stroke-width="2"/>
+<polyline points="50,142 50,180" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="50" y="136" text-anchor="middle" font-size="12" fill="#1f5fbf">0</text>
+<text x="50" y="196" text-anchor="middle" font-size="12" fill="#b00020">−128</text>
+<polyline points="330,142 330,180" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="330" y="136" text-anchor="middle" font-size="12" fill="#1f5fbf">max</text>
+<text x="330" y="196" text-anchor="middle" font-size="12" fill="#b00020">+127</text>
+<text x="356" y="146" text-anchor="start" font-size="12.5" fill="#1f5fbf" font-weight="bold">r</text>
+<text x="356" y="184" text-anchor="start" font-size="12.5" fill="#b00020" font-weight="bold">q</text>
+<text x="250" y="62" text-anchor="middle" font-size="12" fill="#111">r = S · (q − Z)</text>
+<text x="190" y="164" text-anchor="middle" font-size="12" fill="#111">využije se celý rozsah čísel q</text>
+<text x="190" y="216" text-anchor="middle" font-size="12" fill="#111">S = velikost jednoho kroku</text>
+</svg>

@@ -1,6 +1,6 @@
 """Vygeneruje json/magistr-amp-skripta.json: 381 kontrolních otázek ze skript AMP po kapitolách.
 
-Zdroj: magistr/B2M37AMP/skripta-*.md (blok „⚡ Rychlá odpověď“ = odpověď)
+Zdroj: magistr/B2M37AMP/skripta-*.md (blok „⚡ Rychlá odpověď“ = odpověď, první obrázek otázky = obrázek kartičky)
 a tools/amp_zneni_otazek.json (plné znění otázek z PDF skript, klíč oddíl/číslo, např. 1.3/3).
 Po změně skripta-*.md spustit znovu: python tools/amp_skripta_to_cards.py
 """
@@ -12,6 +12,7 @@ from pathlib import Path
 KOREN = Path(__file__).resolve().parent.parent
 CIL = KOREN / "json" / "magistr-amp-skripta.json"
 ZNENI = KOREN / "tools" / "amp_zneni_otazek.json"
+OBRAZEK = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)(?:\n+\*Vlastní obrázek[^\n]*)?")
 CITACE = re.compile(r"\[\[(\d+), ([^\]]+)\]\]\(((?:pdfviewer\.html\?|https?://)[^)\s]+)\)")
 
 
@@ -80,7 +81,11 @@ def main():
             if not odpoved:
                 raise ValueError(f"{soubor.name}: bez rychlé odpovědi: {nadpis}")
             md = re.sub(r"^> ?", "", odpoved[1], flags=re.M)
+            obrazek = OBRAZEK.search(md) or OBRAZEK.search(telo)
+            md = OBRAZEK.sub("", md)
             casti = [{"title": "⚡ Rychlá odpověď", "text": na_html(md)}]
+            if obrazek:
+                casti[0]["image"] = {"src": obrazek[2], "caption": obrazek[1]}
             if CITACE.search(md):
                 casti.append({"title": "📖 Zdroj", "text": zdroje(md)})
             otazky.append({

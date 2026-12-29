@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" width="380" height="232" font-family="Arial, sans-serif">
+<rect width="380" height="232" fill="#fff"/>
+<polyline points="36,60 36,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="36,66 36,72" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="36,112 36,118" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="30" y="72" width="12" height="40" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="47" y="96.0" text-anchor="start" font-size="12" fill="#111">2R</text>
+<polyline points="36,118 36,124" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="27,124 45,124" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="30,128 42,128" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="33,132 39,132" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="36,60 76,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="76" cy="60" r="3" fill="#111"/>
+<polyline points="76,60 76,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="76,112 76,118" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="70" y="66" width="12" height="46" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="87" y="93.0" text-anchor="start" font-size="12" fill="#111">2R</text>
+<rect x="50" y="118" width="52" height="34" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="76.0" y="131.8" text-anchor="middle" font-size="12" fill="#111">bit 0</text>
+<text x="76.0" y="146.8" text-anchor="middle" font-size="12" fill="#111">0 / 1</text>
+<polyline points="76,152 76,166" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="76,60 82,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="150,60 156,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="82" y="54" width="68" height="12" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="116.0" y="49" text-anchor="middle" font-size="12" fill="#111">R</text>
+<circle cx="156" cy="60" r="3" fill="#111"/>
+<polyline points="156,60 156,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="156,112 156,118" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="150" y="66" width="12" height="46" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="167" y="93.0" text-anchor="start" font-size="12" fill="#111">2R</text>
+<rect x="130" y="118" width="52" height="34" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="156.0" y="131.8" text-anchor="middle" font-size="12" fill="#111">bit 1</text>
+<text x="156.0" y="146.8" text-anchor="middle" font-size="12" fill="#111">0 / 1</text>
+<polyline points="156,152 156,166" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="156,60 162,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="230,60 236,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="162" y="54" width="68" height="12" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="196.0" y="49" text-anchor="middle" font-size="12" fill="#111">R</text>
+<circle cx="236" cy="60" r="3" fill="#111"/>
+<polyline points="236,60 236,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="236,112 236,118" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="230" y="66" width="12" height="46" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="247" y="93.0" text-anchor="start" font-size="12" fill="#111">2R</text>
+<rect x="210" y="118" width="52" height="34" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="236.0" y="131.8" text-anchor="middle" font-size="12" fill="#111">bit 2</text>
+<text x="236.0" y="146.8" text-anchor="middle" font-size="12" fill="#111">0 / 1</text>
+<polyline points="236,152 236,166" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="236,60 242,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="310,60 316,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="242" y="54" width="68" height="12" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="276.0" y="49" text-anchor="middle" font-size="12" fill="#111">R</text>
+<circle cx="316" cy="60" r="3" fill="#111"/>
+<polyline points="316,60 316,66" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="316,112 316,118" fill="none" stroke="#111" stroke-width="1.4"/>
+<rect x="310" y="66" width="12" height="46" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="327" y="93.0" text-anchor="start" font-size="12" fill="#111">2R</text>
+<rect x="290" y="118" width="52" height="34" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="316.0" y="131.8" text-anchor="middle" font-size="12" fill="#111">bit 3</text>
+<text x="316.0" y="146.8" text-anchor="middle" font-size="12" fill="#111">0 / 1</text>
+<polyline points="316,152 316,166" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="358.7,56.7 366,60 358.7,63.3 358.7,56.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="316,60 366,60" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="346" y="50" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">U<tspan dy="3" font-size="10.0">výst</tspan><tspan dy="-3">&#8203;</tspan></text>
+<polyline points="76,166 316,166" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="196" y="182" text-anchor="middle" font-size="12" fill="#111">každý bit přepíná 2R na U<tspan dy="3" font-size="9.5">ref</tspan><tspan dy="-3">&#8203;</tspan>, nebo na zem</text>
+<text x="76" y="34" text-anchor="middle" font-size="12" fill="#111">LSB</text>
+<text x="316" y="34" text-anchor="middle" font-size="12" fill="#111">MSB</text>
+<text x="190" y="206" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">stačí dvě hodnoty odporů: R a 2R</text>
+<text x="190" y="224" text-anchor="middle" font-size="12" fill="#111">každý další bit má dvojnásobnou váhu</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" width="380" height="220" font-family="Arial, sans-serif">
+<rect width="380" height="220" fill="#fff"/>
+<text x="95" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">hranově</text>
+<text x="288" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">středově</text>
+<polyline points="30,94 100,32 100,94" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="100,94 170,32 170,94" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="30,26 30,94 180,94" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="214,26 214,94 374,94" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="214,94 290,32 366,94" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="30,75.4 170,75.4" fill="none" stroke="#1f5fbf" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="214,75.4 366,75.4" fill="none" stroke="#1f5fbf" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="30,112 51.0,112 51.0,140 100.0,140 100.0,112 121.0,112 121.0,140 170.0,140" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="214,112 236.8,112 236.8,140 343.2,140 343.2,112 366.0,112" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="30,56.8 170,56.8" fill="none" stroke="#b00020" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="214,56.8 366,56.8" fill="none" stroke="#b00020" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="30,162 72.0,162 72.0,190 100.0,190 100.0,162 142.0,162 142.0,190 170.0,190" fill="none" stroke="#b00020" stroke-width="1.8"/>
+<polyline points="214,162 259.6,162 259.6,190 320.4,190 320.4,162 366.0,162" fill="none" stroke="#b00020" stroke-width="1.8"/>
+<text x="24" y="130" text-anchor="end" font-size="12" fill="#1f5fbf">K1</text>
+<text x="24" y="180" text-anchor="end" font-size="12" fill="#b00020">K2</text>
+<text x="100" y="212" text-anchor="middle" font-size="12" fill="#111">zapnou se současně</text>
+<text x="290" y="212" text-anchor="middle" font-size="11.5" fill="#111">spínají v různý čas, souměrně</text>
+<polyline points="30,100 30,196" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<polyline points="290,32 290,196" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+</svg>

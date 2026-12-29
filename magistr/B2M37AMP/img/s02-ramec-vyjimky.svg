@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" font-family="Arial, sans-serif">
+<rect width="380" height="300" fill="#fff"/>
+<rect x="30" y="24" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="40.3" text-anchor="middle" font-size="12" fill="#111">xPSR</text>
+<rect x="30" y="48" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="64.3" text-anchor="middle" font-size="12" fill="#111">PC (kam se vrátit)</text>
+<rect x="30" y="72" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="88.3" text-anchor="middle" font-size="12" fill="#111">LR</text>
+<rect x="30" y="96" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="112.3" text-anchor="middle" font-size="12" fill="#111">R12</text>
+<rect x="30" y="120" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="136.3" text-anchor="middle" font-size="12" fill="#111">R3</text>
+<rect x="30" y="144" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="160.3" text-anchor="middle" font-size="12" fill="#111">R2</text>
+<rect x="30" y="168" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="184.3" text-anchor="middle" font-size="12" fill="#111">R1</text>
+<rect x="30" y="192" width="150" height="24" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="208.3" text-anchor="middle" font-size="12" fill="#111">R0</text>
+<rect x="30" y="216" width="150" height="46" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="105.0" y="243.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">R4 až R11</text>
+<text x="105" y="16" text-anchor="middle" font-size="12" fill="#111">vyšší adresy</text>
+<text x="105" y="278" text-anchor="middle" font-size="12" fill="#111">nižší adresy</text>
+<polyline points="190,26 196,26 196,214 190,214" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="204" y="104" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">uloží sám hardware</text>
+<text x="204" y="122" text-anchor="start" font-size="12" fill="#111">při každém přerušení</text>
+<text x="204" y="138" text-anchor="start" font-size="12" fill="#111">(registry, které smí</text>
+<text x="204" y="154" text-anchor="start" font-size="12" fill="#111">C funkce přepsat)</text>
+<polyline points="190,218 196,218 196,260 190,260" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="204" y="228" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">uloží software</text>
+<text x="204" y="244" text-anchor="start" font-size="12" fill="#111">ISR: překladač, jen použité</text>
+<text x="204" y="260" text-anchor="start" font-size="12" fill="#111">přepnutí úlohy: PendSV</text>
+<polyline points="15.3,250.7 12,258 8.7,250.7 15.3,250.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="12,30 12,258" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="295" text-anchor="middle" font-size="12" fill="#111">zásobník roste dolů</text>
+</svg>

@@ -27,19 +27,25 @@
 ```c
 volatile uint8_t tick_flag = 0;
 
-void tim_handler(void) { TIM_CLEAR_FLAG(); tick_flag = 1; }
+void tim_handler(void) {
+    TIM_CLEAR_FLAG();
+    tick_flag = 1;
+}
 
 int main(void) {
     GPIO_INIT_ANALOG(GPIOA, PIN0);
-    GPIO_INIT_OUTPUT(GPIOC, PIN0 | PIN1 | PIN2);
+    GPIO_INIT_OUTPUT(GPIOC,
+                     PIN0 | PIN1 | PIN2);
     ADC_INIT();
     TIM_INIT_PERIODIC(20);
     while (1) {
         if (tick_flag) {
             tick_flag = 0;
             uint8_t  level = ADC_READ() >> 10;
-            uint32_t mask  = (1u << level) - 1u;
-            GPIOC->BSRR    = (((~mask) & 0x07u) << 16) | (mask & 0x07u);
+            uint32_t mask = (1u << level) - 1u;
+            uint32_t zhas = ~mask & 0x07u;
+            GPIOC->BSRR = (zhas << 16)
+                        | (mask & 0x07u);
         }
     }
 }
@@ -66,7 +72,20 @@ SAR ADC zachytí napětí obvodem *sample-and-hold* a půlením intervalu (vnit�
 Softwarové spouštění vnáší časovou nejistotu (*jitter*) [[6, s. 54]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=54); časovač zajistí pravidelné vzorkování [[1, s. 110]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115). *Regular group* (až 16 kanálů, `DR` a DMA) slouží pro průběžný sběr; *injected group* (až 4 prioritní kanály, `JDRx`) umí přerušit regular sekvenci [[1, s. 110]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=115), [[6, s. 55]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec05-2026.pdf&page=55).
 
 ### 3. <span style="color:#d93025;font-weight:700">AI</span> (1 b) Jaké napětí odpovídá 12bitové hodnotě ADC `raw = 1024` při $V_{\text{REF}} = 3{,}3\text{ V}$?
-$$U = \frac{1024}{4096} \cdot 3{,}3\text{ V} = 0{,}825\text{ V} \qquad (1\,\text{LSB} = 3{,}3\text{ V} / 4096 \approx 0{,}806\text{ mV})$$
+**Krok 1: velikost jednoho kroku (LSB)** [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)
+
+$$U_{LSB} = \frac{U_{ref}}{2^n}$$
+
+- $U_{ref}$ = 3,3 V: referenční napětí
+- $n$ = 12: počet bitů převodníku
+
+$$U_{LSB} = \frac{3{,}3\ \text{V}}{4096} = 0{,}806\ \text{mV}$$
+
+**Krok 2: napětí pro raw = 1024**
+
+$$U = raw \cdot U_{LSB} = 1024 \cdot 0{,}806\ \text{mV} = 0{,}825\ \text{V}$$
+
+**Výsledek: 0,825 V**, tedy přesně čtvrtina rozsahu, protože $1024 = 4096/4$.
 
 Dosazeno do vztahu $1\,\text{LSB} = U_{ref}/2^n$ *[vlastní výpočet podle* [[1, s. 109]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=114)*]*.
 

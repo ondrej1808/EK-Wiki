@@ -111,6 +111,10 @@ Obrana se navrhuje podle modelu hrozeb a chrání se úměrně hodnotě aktiva [
 
 **📝 Vysvětlení**
 
+![Přepsání návratové adresy na zásobníku](magistr/B2M37AMP/img/s13-preteceni.svg)
+
+*Vlastní obrázek podle* [[1, s. 228]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=233), [[14, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=14)*.*
+
 Lokální pole funkce leží **na zásobníku** v rámci funkce a **ve stejném rámci leží i uložená návratová adresa** (LR uložený prologem `PUSH {…, LR}`) a uložené registry. Zásobník roste dolů, ale pole se plní **nahoru**, takže **za koncem pole (vyšší adresy) leží uložená návratová adresa** [[1, s. 228]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=233), [[14, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=14), [[14, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=15).
 
 Zápis za konec pole (bez kontroly mezí, např. `strcpy`, `gets`, `memcpy` s délkou od útočníka) **přepíše uložené registry a návratovou adresu**. Při `POP {…, PC}` se pak skočí na **adresu zvolenou útočníkem** [[1, s. 228]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=233), [[1, s. 229]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=234), [[14, s. 14]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=14), [[14, s. 15]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=15).
@@ -219,6 +223,10 @@ Skok na shellcode v RAM pak vyvolá **MemManage fault** a kód se **nespustí** 
 
 **📝 Vysvětlení**
 
+![Guard region pod zásobníkem](magistr/B2M37AMP/img/s13-guard.svg)
+
+*Vlastní obrázek podle* [[1, s. 231]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=236), [[14, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=37)*.*
+
 - **Přetečení zásobníku:** těsně pod dno zásobníku se umístí **guard page**, úzký region bez přístupu (ve slidech 256 B) [[1, s. 231]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=236), [[14, s. 37]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=37). Přetečení tak skončí **okamžitým a lokalizovaným faultem** místo tichého přepsání sousedních dat [[1, s. 231]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=236).
 - **Ochrana klíčů:** oblast s klíči dostane **AP = jen privilegovaný přístup** a XN. Aplikace v neprivilegovaném režimu ji **nemůže přečíst** a pokus vyvolá fault [[1, s. 230]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=235), [[1, s. 231]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=236), [[14, s. 30]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=30), [[14, s. 38]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=38).
 
@@ -281,6 +289,10 @@ Výsledek: chyba nebo kompromitace jedné úlohy vyvolá MemManage fault a **neo
 > Překladač vloží mezi buffer a návratovou adresu **kontrolní hodnotu** a před návratem ji ověří; při změně volá `__stack_chk_fail`. Musí být **náhodná** (TRNG), jinak ji útočník do vstupu prostě dopíše [[1, s. 232]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=237), [[14, s. 45–47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=45).
 
 **📝 Vysvětlení**
+
+![Canary mezi polem a návratovou adresou](magistr/B2M37AMP/img/s13-canary.svg)
+
+*Vlastní obrázek podle* [[1, s. 232]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=237), [[14, s. 45–47]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=45)*.*
 
 Překladač (`-fstack-protector`) vloží do rámce **mezi lokální buffer a uloženou návratovou adresu** kontrolní hodnotu (**canary**, „kanárek“). **Před návratem** z funkce ověří, že se nezměnila. Spojité přetečení ji přepíše dřív než návratovou adresu, takže se zavolá `__stack_chk_fail` a program se řízeně zastaví **místo návratu** na podvrženou adresu [[1, s. 232]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=237), [[14, s. 45]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=45), [[14, s. 46]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=46).
 
@@ -348,6 +360,10 @@ Cílem je najít zranitelnost **dřív než útočník**, tedy „při každém 
 > Každá fáze **ověří podpis další, než jí předá řízení**: ROM → bootloader → aplikace. Kořen musí být **neměnný** (ROM, OTP), protože ho už nikdo neověřuje; jeho přepsáním by padl celý řetěz [[1, s. 233]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=238), [[14, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=53).
 
 **📝 Vysvětlení**
+
+![Řetěz důvěry od ROM k aplikaci](magistr/B2M37AMP/img/s13-retez-duvery.svg)
+
+*Vlastní obrázek podle* [[1, s. 233]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=238), [[14, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=53)*.*
 
 **Chain of trust:** každá fáze spouštění **ověří integritu a autenticitu** (podpis) další fáze **dřív, než jí předá řízení** [[1, s. 233]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=238), [[14, s. 53]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec13-2026.pdf&page=53):
 

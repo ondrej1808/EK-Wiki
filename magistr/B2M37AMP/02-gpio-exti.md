@@ -64,22 +64,35 @@ volatile uint8_t btn_flag = 0;
 
 void EXTI15_10_IRQHandler(void) {
     if (EXTI->PR & (1u << 13)) {
-        EXTI->PR = (1u << 13); // smazani priznaku zapisem 1
-        btn_flag = 1;          // kratka ISR, prace v main()
+        // smazani priznaku zapisem 1
+        EXTI->PR = (1u << 13);
+        // kratka ISR, prace v main()
+        btn_flag = 1;
     }
 }
 
 void init_gpio_exti(void) {
-    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOCEN;
-    RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN;                     // hodiny SYSCFG!
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOCEN;
+    // hodiny SYSCFG!
+    RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN;
 
-    GPIOA->MODER = (GPIOA->MODER & ~(3u << 10)) | (1u << 10); // PA5 vystup
-    GPIOC->MODER &= ~(3u << 26);                              // PC13 vstup
-    GPIOC->PUPDR = (GPIOC->PUPDR & ~(3u << 26)) | (1u << 26); // PC13 pull-up
+    // PA5 vystup
+    GPIOA->MODER &= ~(3u << 10);
+    GPIOA->MODER |= 1u << 10;
+    // PC13 vstup
+    GPIOC->MODER &= ~(3u << 26);
+    // PC13 pull-up
+    GPIOC->PUPDR &= ~(3u << 26);
+    GPIOC->PUPDR |= 1u << 26;
 
-    SYSCFG->EXTICR[3] = (SYSCFG->EXTICR[3] & ~(0xFu << 4)) | (2u << 4); // PC13
-    EXTI->FTSR |= (1u << 13);   // sestupna hrana
-    EXTI->IMR  |= (1u << 13);   // odmaskovat linku 13
+    // PC13
+    SYSCFG->EXTICR[3] &= ~(0xFu << 4);
+    SYSCFG->EXTICR[3] |= 2u << 4;
+    // sestupna hrana
+    EXTI->FTSR |= (1u << 13);
+    // odmaskovat linku 13
+    EXTI->IMR  |= (1u << 13);
     NVIC_EnableIRQ(EXTI15_10_IRQn);
 }
 ```

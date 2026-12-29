@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 212" width="380" height="212" font-family="Arial, sans-serif">
+<rect width="380" height="212" fill="#fff"/>
+<polyline points="46,16 46,146 372,146" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="40" y="28" text-anchor="end" font-size="12.5" fill="#111" font-weight="bold">I</text>
+<polyline points="46,142 70,142 70,90 96,90 96,40 190,40 190,90 226,90 226,142 366,142" fill="#dbe8ff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="66" y="84" text-anchor="middle" font-size="11.5" fill="#111">5 mA</text>
+<text x="143" y="34" text-anchor="middle" font-size="12" fill="#111">10 mA</text>
+<text x="212" y="84" text-anchor="middle" font-size="11.5" fill="#111">5 mA</text>
+<text x="296" y="134" text-anchor="middle" font-size="12" fill="#111">spánek 1 µA</text>
+<text x="83" y="162" text-anchor="middle" font-size="11.5" fill="#111">start</text>
+<text x="143" y="162" text-anchor="middle" font-size="11.5" fill="#111">vzorkování 1 s</text>
+<text x="212" y="162" text-anchor="middle" font-size="11.5" fill="#111">výpočet</text>
+<text x="300" y="162" text-anchor="middle" font-size="11.5" fill="#111">898,85 s</text>
+<text x="143" y="100" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">86 % náboje</text>
+<polyline points="46,122 366,122" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="6 3"/>
+<text x="300" y="116" text-anchor="middle" font-size="12" fill="#b00020">průměr 12,9 µA</text>
+<text x="190" y="186" text-anchor="middle" font-size="12" fill="#111">plocha pod křivkou = náboj; výdrž určuje průměr</text>
+<text x="190" y="204" text-anchor="middle" font-size="11.5" fill="#111">osy nejsou v měřítku</text>
+</svg>

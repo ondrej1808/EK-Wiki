@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" width="380" height="230" font-family="Arial, sans-serif">
+<rect width="380" height="230" fill="#fff"/>
+<polyline points="46,14 46,180 372,180" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="51,166.0 56,154.5 61,145.0 66,136.9 71,130.0 76,124.0 81,118.8 86,114.1 91,110.0 96,106.3 101,103.0 106,100.0 111,97.3 116,94.8 121,92.5 126,90.4 131,88.5 136,86.7 141,85.0 146,83.4 151,82.0 156,80.6 161,79.4 166,78.2 171,77.1 176,76.0 181,75.0 186,74.1 191,73.2 196,72.3 201,71.5 206,70.7 211,70.0 216,69.3 221,68.6 226,68.0 231,67.4 236,66.8 241,66.2 246,65.7 251,65.2 256,64.7 261,64.2 266,63.8 271,63.3 276,62.9 281,62.5 286,62.1 291,61.7 296,61.4 301,61.0 306,60.7 311,60.3 316,60.0 321,59.7 326,59.4 331,59.1 336,58.8 341,58.5 346,58.3 351,58.0 356,57.7 361,57.5 366,57.3" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<polyline points="46,40 370,40" fill="none" stroke="#b00020" stroke-width="1.4" stroke-dasharray="6 3"/>
+<polyline points="51,166 101,26" fill="none" stroke="#999" stroke-width="1.4" stroke-dasharray="3 3"/>
+<circle cx="86" cy="114.1" r="3.5" fill="#1f5fbf"/>
+<text x="86" y="196" text-anchor="middle" font-size="12" fill="#111">8</text>
+<text x="86" y="132.11764705882354" text-anchor="middle" font-size="12" fill="#1f5fbf">4,7</text>
+<circle cx="126" cy="90.4" r="3.5" fill="#1f5fbf"/>
+<text x="126" y="196" text-anchor="middle" font-size="12" fill="#111">16</text>
+<text x="126" y="108.39999999999999" text-anchor="middle" font-size="12" fill="#1f5fbf">6,4</text>
+<circle cx="206" cy="70.7" r="3.5" fill="#1f5fbf"/>
+<text x="206" y="196" text-anchor="middle" font-size="12" fill="#111">32</text>
+<text x="206" y="88.73170731707319" text-anchor="middle" font-size="12" fill="#1f5fbf">7,8</text>
+<circle cx="366" cy="57.3" r="3.5" fill="#1f5fbf"/>
+<text x="366" y="196" text-anchor="middle" font-size="12" fill="#111">64</text>
+<text x="362" y="75.26027397260275" text-anchor="end" font-size="12" fill="#1f5fbf">8,8</text>
+<text x="40" y="114" text-anchor="end" font-size="12" fill="#111">5</text>
+<text x="40" y="44" text-anchor="end" font-size="12" fill="#111">10</text>
+<text x="250" y="34" text-anchor="middle" font-size="12" fill="#b00020">strop 1 / (1 − p) = 10</text>
+<text x="108" y="22" text-anchor="start" font-size="12" fill="#777">ideál</text>
+<text x="210" y="212" text-anchor="middle" font-size="12" fill="#111">počet jader N</text>
+<text x="8" y="100" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">S</text>
+<text x="210" y="227" text-anchor="middle" font-size="12" fill="#111">p = 0,9: sériových 10 % zůstane</text>
+</svg>

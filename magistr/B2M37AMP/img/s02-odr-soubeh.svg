@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 262" width="380" height="262" font-family="Arial, sans-serif">
+<rect width="380" height="262" fill="#fff"/>
+<text x="70" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">hlavní smyčka</text>
+<text x="204" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">přerušení (ISR)</text>
+<text x="328" y="16" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">v paměti</text>
+<rect x="8" y="26" width="124" height="36" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="70.0" y="40.8" text-anchor="middle" font-size="12" fill="#111">LDR: přečte ODR</text>
+<text x="70.0" y="55.8" text-anchor="middle" font-size="12" fill="#111">bity 5 a 0 jsou 0</text>
+<rect x="284" y="26" width="88" height="36" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="328.0" y="48.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">0 … 0</text>
+<rect x="142" y="72" width="124" height="36" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="204.0" y="94.3" text-anchor="middle" font-size="12" fill="#111">nastaví bit 0</text>
+<rect x="284" y="72" width="88" height="36" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="328.0" y="94.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">0 … 1</text>
+<polyline points="331.3,64.7 328,72 324.7,64.7 331.3,64.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="328,62 328,72" fill="none" stroke="#111" stroke-width="1"/>
+<rect x="8" y="118" width="124" height="36" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="70.0" y="132.8" text-anchor="middle" font-size="12" fill="#111">ORR: ve staré kopii</text>
+<text x="70.0" y="147.8" text-anchor="middle" font-size="12" fill="#111">nastaví bit 5</text>
+<rect x="284" y="118" width="88" height="36" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="328.0" y="140.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">0 … 1</text>
+<polyline points="331.3,110.7 328,118 324.7,110.7 331.3,110.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="328,108 328,118" fill="none" stroke="#111" stroke-width="1"/>
+<rect x="8" y="164" width="124" height="36" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="70.0" y="178.8" text-anchor="middle" font-size="12" fill="#111">STR: zapíše</text>
+<text x="70.0" y="193.8" text-anchor="middle" font-size="12" fill="#111">starou kopii</text>
+<rect x="284" y="164" width="88" height="36" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<text x="328.0" y="186.3" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">1 … 0</text>
+<polyline points="331.3,156.7 328,164 324.7,156.7 331.3,156.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="328,154 328,164" fill="none" stroke="#111" stroke-width="1"/>
+<text x="190" y="220" text-anchor="middle" font-size="12.5" fill="#b00020" font-weight="bold">změna bitu 0 z přerušení se ztratila</text>
+<text x="190" y="236" text-anchor="middle" font-size="12.5" fill="#111">BSRR: jediný zápis bez čtení, není co přerušit</text>
+</svg>

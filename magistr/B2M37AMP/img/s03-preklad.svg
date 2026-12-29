@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" width="380" height="232" font-family="Arial, sans-serif">
+<rect width="380" height="232" fill="#fff"/>
+<rect x="8" y="22" width="96" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="56.0" y="40.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">preprocesor</text>
+<text x="112" y="40" text-anchor="start" font-size="12" fill="#111">vloží hlavičky, rozvine makra</text>
+<polyline points="59.3,14.7 56,22 52.7,14.7 59.3,14.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="56,2 56,22" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="64" y="16" text-anchor="start" font-size="12" fill="#1f5fbf">.c, .h</text>
+<rect x="8" y="70" width="96" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="56.0" y="88.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">překladač</text>
+<text x="112" y="88" text-anchor="start" font-size="12" fill="#111">C → assembler, optimalizace</text>
+<polyline points="59.3,62.7 56,70 52.7,62.7 59.3,62.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="56,50 56,70" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="64" y="64" text-anchor="start" font-size="12" fill="#1f5fbf">.i</text>
+<rect x="8" y="118" width="96" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="56.0" y="136.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">assembler</text>
+<text x="112" y="136" text-anchor="start" font-size="12" fill="#111">strojový kód, tabulka symbolů</text>
+<polyline points="59.3,110.7 56,118 52.7,110.7 59.3,110.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="56,98 56,118" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="64" y="112" text-anchor="start" font-size="12" fill="#1f5fbf">.s</text>
+<rect x="8" y="166" width="96" height="28" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="56.0" y="184.3" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">linker</text>
+<text x="112" y="184" text-anchor="start" font-size="12" fill="#111">spojí moduly, přidělí adresy</text>
+<polyline points="59.3,158.7 56,166 52.7,158.7 59.3,158.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="56,146 56,166" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="64" y="160" text-anchor="start" font-size="12" fill="#1f5fbf">.o + knihovny</text>
+<polyline points="59.3,206.7 56,214 52.7,206.7 59.3,206.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="56,194 56,214" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="64" y="210" text-anchor="start" font-size="12" fill="#1f5fbf" font-weight="bold">.elf → .bin / .hex → Flash</text>
+</svg>

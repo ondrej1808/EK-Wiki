@@ -17,37 +17,69 @@ Konečný výřez signálu odpovídá násobení obdélníkovým oknem, což př
 
 $$\Delta f = \frac{f_s}{N}$$
 
-Pro $f_s = 10\,240\text{ Hz}$ a $N = 1024$ je $\Delta f = 10\text{ Hz}$ *[vlastní výpočet podle* [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)*]*.
+- $\Delta f$: rozestup sousedních čar spektra (Hz)
+- $f_s$ = 10 240 Hz: vzorkovací frekvence
+- $N$ = 1024: počet vzorků
+
+$$\Delta f = \frac{10\,240\ \text{Hz}}{1024} = 10\ \text{Hz}$$
+
+**Výsledek: Δf = 10 Hz** *[vlastní výpočet podle* [[1, s. 206]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-skripta-2026.pdf&page=211)*]*.
 
 ### 4. <span style="color:#d93025;font-weight:700">AI</span> (3 b – Praktická úloha) Výpočet `IWDG` (2 s) + úsporný režim `WFI`
-Pro $f_{\text{LSI}} = 32\text{ kHz}$ platí [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63):
+**Krok 1: RLR pro 2 s** [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)
 
-$$T_{\text{IWDG}} = \frac{\text{prescaler} \cdot (\text{RLR} + 1)}{f_{\text{LSI}}}$$
+$$T = \frac{presc \cdot (RLR+1)}{f_{LSI}}$$
 
-Zvolíme $\text{prescaler} = 32$ (`PR = 3`, $f_{\text{cnt}} = 1\text{ kHz}$) $\implies$ **$\text{RLR} = 1999$** ($T_{\text{IWDG}} = 2{,}0\text{ s}$) *[vlastní výpočet podle* [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)*]*. LSI má ale rozptyl 17 až 47 kHz [[23, s. 81]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=81), skutečný čas je tedy 1,4 až 3,8 s *[vlastní výpočet podle* [[11, s. 63]](pdfviewer.html?file=magistr/B2M37AMP/pdf/amp-lec10-2026.pdf&page=63)*]*.
+- $T$ = 2 s: doba do resetu
+- $presc$ = 32: předdělička (`PR = 3`), krok je pak 1 ms
+- $f_{LSI}$ = 32 kHz: oscilátor watchdogu
+
+$$RLR = \frac{2 \cdot 32\,000}{32} - 1 = 1999$$
+
+**Výsledek: RLR = 1999** *[vlastní výpočet]*.
+
+**Krok 2: rozptyl LSI**
+
+LSI má 17 až 47 kHz [[23, s. 81]](https://cw.fel.cvut.cz/wiki/_media/courses/amp_mam/pdf/stm32f401re_datasheet.pdf#page=81).
+
+$$T_{min} = \frac{32 \cdot 2000}{47\,000\ \text{Hz}} = 1{,}4\ \text{s}$$
+
+$$T_{max} = \frac{32 \cdot 2000}{17\,000\ \text{Hz}} = 3{,}8\ \text{s}$$
+
+**Výsledek: skutečný čas je 1,4 až 3,8 s** *[vlastní výpočet]*.
 
 ```c
 volatile uint8_t event_flag = 0;
 
 void iwdg_init_2s(void) {
-    IWDG->KR  = 0x5555u; // odemknout zapis do PR a RLR
-    IWDG->PR  = 3u;      // preddelicka /32 -> 32 kHz / 32 = 1 kHz
+    // odemknout zapis do PR a RLR
+    IWDG->KR  = 0x5555u;
+    // preddelicka /32 -> 32 kHz / 32 = 1 kHz
+    IWDG->PR  = 3u;
     IWDG->RLR = 1999u;   // 2000 ms = 2 s
-    IWDG->KR  = 0xAAAAu; // prvni refresh (nacteni RLR)
-    IWDG->KR  = 0xCCCCu; // spustit IWDG (nelze jiz vypnout bez resetu)
+    // prvni refresh (nacteni RLR)
+    IWDG->KR  = 0xAAAAu;
+    // spustit IWDG (nelze jiz vypnout bez
+    // resetu)
+    IWDG->KR  = 0xCCCCu;
 }
 
 int main(void) {
     system_init();
-    iwdg_init_2s();      // RTC/TIM probouzi MCU kazdou 1 s (< 2 s!)
+    // RTC/TIM probouzi MCU kazdou 1 s (< 2 s!)
+    iwdg_init_2s();
 
     while (1) {
         if (event_flag) {
             event_flag = 0;
             run_measurement_and_fft();
-            IWDG->KR = 0xAAAAu; // refresh watchdogu po uspesne praci
+            // refresh watchdogu po uspesne
+            // praci
+            IWDG->KR = 0xAAAAu;
         }
-        __WFI(); // Wait For Interrupt -> prechod do Sleep/Stop
+        // Wait For Interrupt -> prechod do
+        // Sleep/Stop
+        __WFI();
     }
 }
 ```

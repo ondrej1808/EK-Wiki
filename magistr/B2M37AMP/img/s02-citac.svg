@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 190" width="380" height="190" font-family="Arial, sans-serif">
+<rect width="380" height="190" fill="#fff"/>
+<polyline points="60,140 155,40 155,140" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="155,140 250,40 250,140" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="250,140 345,40 345,140" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<polyline points="60,26 60,140 372,140" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="56,40 365,40" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="54" y="44" text-anchor="end" font-size="12.5" fill="#111">ARR</text>
+<text x="54" y="144" text-anchor="end" font-size="12.5" fill="#111">0</text>
+<text x="30" y="92" text-anchor="middle" font-size="12.5" fill="#111" font-weight="bold">CNT</text>
+<polyline points="158.3,28.7 155,36 151.7,28.7 158.3,28.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="155,14 155,36" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<polyline points="253.3,28.7 250,36 246.7,28.7 253.3,28.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="250,14 250,36" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<polyline points="348.3,28.7 345,36 341.7,28.7 348.3,28.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="345,14 345,36" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="250" y="11" text-anchor="middle" font-size="12" fill="#b00020">update (přetečení)</text>
+<polyline points="242.7,156.7 250,160 242.7,163.3 242.7,156.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="162.3,163.3 155,160 162.3,156.7 162.3,163.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="155,160 250,160" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="202.5" y="174" text-anchor="middle" font-size="12" fill="#111">T<tspan dy="3" font-size="9.5">upd</tspan><tspan dy="-3">&#8203;</tspan> = (ARR + 1) kroků</text>
+<text x="68" y="160" text-anchor="start" font-size="12" fill="#111">krok 1 / f<tspan dy="3" font-size="9.5">CNT</tspan><tspan dy="-3">&#8203;</tspan></text>
+</svg>

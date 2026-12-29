@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 226" width="380" height="226" font-family="Arial, sans-serif">
+<rect width="380" height="226" fill="#fff"/>
+<text x="8" y="16" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">Moore: výstup jen ze stavu</text>
+<rect x="70" y="36" width="84" height="40" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="112.0" y="52.8" text-anchor="middle" font-size="12" fill="#111">příští stav</text>
+<text x="112.0" y="67.8" text-anchor="middle" font-size="12" fill="#111">g(x, z)</text>
+<rect x="186" y="36" width="60" height="40" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="216.0" y="52.8" text-anchor="middle" font-size="12" fill="#111">registr</text>
+<text x="216.0" y="67.8" text-anchor="middle" font-size="12" fill="#111">stavu</text>
+<rect x="280" y="36" width="60" height="40" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="310.0" y="52.8" text-anchor="middle" font-size="12" fill="#111">výstup</text>
+<text x="310.0" y="67.8" text-anchor="middle" font-size="12" fill="#111">f(z)</text>
+<text x="8" y="52" text-anchor="start" font-size="11.5" fill="#111">vstup x</text>
+<polyline points="62.7,54.7 70,58 62.7,61.3 62.7,54.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="8,58 70,58" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="178.7,52.7 186,56 178.7,59.3 178.7,52.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="154,56 186,56" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="272.7,52.7 280,56 272.7,59.3 272.7,52.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="246,56 280,56" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="366.7,52.7 374,56 366.7,59.3 366.7,52.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="340,56 374,56" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="358" y="50" text-anchor="middle" font-size="12.5" fill="#111">y</text>
+<polyline points="262,56 262,90 112,90" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="262" cy="56" r="3" fill="#111"/>
+<polyline points="108.7,83.3 112,76 115.3,83.3 108.7,83.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="112,90 112,76" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="104" text-anchor="middle" font-size="12" fill="#111">stav z</text>
+<text x="8" y="128" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">Mealy: výstup ze stavu i vstupu</text>
+<rect x="70" y="148" width="84" height="40" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="112.0" y="164.8" text-anchor="middle" font-size="12" fill="#111">příští stav</text>
+<text x="112.0" y="179.8" text-anchor="middle" font-size="12" fill="#111">g(x, z)</text>
+<rect x="186" y="148" width="60" height="40" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="216.0" y="164.8" text-anchor="middle" font-size="12" fill="#111">registr</text>
+<text x="216.0" y="179.8" text-anchor="middle" font-size="12" fill="#111">stavu</text>
+<rect x="280" y="148" width="60" height="40" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="310.0" y="164.8" text-anchor="middle" font-size="12" fill="#111">výstup</text>
+<text x="310.0" y="179.8" text-anchor="middle" font-size="12" fill="#111">f(z, x)</text>
+<text x="8" y="164" text-anchor="start" font-size="11.5" fill="#111">vstup x</text>
+<polyline points="62.7,166.7 70,170 62.7,173.3 62.7,166.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="8,170 70,170" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="178.7,164.7 186,168 178.7,171.3 178.7,164.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="154,168 186,168" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="272.7,164.7 280,168 272.7,171.3 272.7,164.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="246,168 280,168" fill="none" stroke="#111" stroke-width="1.4"/>
+<polyline points="366.7,164.7 374,168 366.7,171.3 366.7,164.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="340,168 374,168" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="358" y="162" text-anchor="middle" font-size="12.5" fill="#111">y</text>
+<polyline points="262,168 262,202 112,202" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="262" cy="168" r="3" fill="#111"/>
+<polyline points="108.7,195.3 112,188 115.3,195.3 108.7,195.3" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="112,202 112,188" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="190" y="216" text-anchor="middle" font-size="12" fill="#111">stav z</text>
+<polyline points="57,170 57,138 310,138" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<polyline points="313.3,140.7 310,148 306.7,140.7 313.3,140.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="310,138 310,148" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<circle cx="57" cy="170" r="3" fill="#b00020"/>
+</svg>

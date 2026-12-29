@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 226" width="380" height="226" font-family="Arial, sans-serif">
+<rect width="380" height="226" fill="#fff"/>
+<text x="8" y="16" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">Oddělovač</text>
+<rect x="8" y="22" width="40" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="28.0" y="39.3" text-anchor="middle" font-size="11.5" fill="#111">7E</text>
+<rect x="48" y="22" width="150" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="123.0" y="39.3" text-anchor="middle" font-size="11.5" fill="#111">data</text>
+<rect x="198" y="22" width="50" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="223.0" y="39.3" text-anchor="middle" font-size="11.5" fill="#111">CRC</text>
+<rect x="248" y="22" width="40" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="268.0" y="39.3" text-anchor="middle" font-size="11.5" fill="#111">7E</text>
+<text x="8" y="64" text-anchor="start" font-size="12" fill="#111">7E v datech se musí nahradit únikovou sekvencí</text>
+<text x="8" y="90" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">Délkový prefix</text>
+<rect x="8" y="96" width="40" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="28.0" y="113.3" text-anchor="middle" font-size="11.5" fill="#111">SOF</text>
+<rect x="48" y="96" width="50" height="26" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="73.0" y="113.3" text-anchor="middle" font-size="11.5" fill="#111">délka</text>
+<rect x="98" y="96" width="150" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="173.0" y="113.3" text-anchor="middle" font-size="11.5" fill="#111">data</text>
+<rect x="248" y="96" width="50" height="26" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="273.0" y="113.3" text-anchor="middle" font-size="11.5" fill="#111">CRC</text>
+<text x="8" y="138" text-anchor="start" font-size="12" fill="#b00020">špatná délka = ztráta začátku dalšího rámce</text>
+<text x="8" y="164" text-anchor="start" font-size="12.5" fill="#111" font-weight="bold">COBS</text>
+<text x="112" y="164" text-anchor="start" font-size="12" fill="#111">data 11 22 00 33:</text>
+<rect x="8" y="170" width="40" height="26" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="28.0" y="187.3" text-anchor="middle" font-size="11.5" fill="#111">03</text>
+<rect x="48" y="170" width="40" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="68.0" y="187.3" text-anchor="middle" font-size="11.5" fill="#111">11</text>
+<rect x="88" y="170" width="40" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="108.0" y="187.3" text-anchor="middle" font-size="11.5" fill="#111">22</text>
+<rect x="128" y="170" width="40" height="26" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="148.0" y="187.3" text-anchor="middle" font-size="11.5" fill="#111">02</text>
+<rect x="168" y="170" width="40" height="26" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="188.0" y="187.3" text-anchor="middle" font-size="11.5" fill="#111">33</text>
+<rect x="208" y="170" width="40" height="26" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="228.0" y="187.3" text-anchor="middle" font-size="11.5" fill="#111">00</text>
+<text x="262" y="187" text-anchor="start" font-size="12" fill="#111">00 je jen konec</text>
+<text x="8" y="214" text-anchor="start" font-size="12" fill="#111">zelený bajt = za kolik bajtů je další nula</text>
+</svg>

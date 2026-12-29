@@ -504,8 +504,15 @@
      "id": "mam-float",
      "typ": "odhad",
      "otazka": "Dekóduj float32: s = 1, exponent 1000 0000b, zlomek 1100…0b.",
-     "jadro": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127} = -1{,}75 \\cdot 2^{128-127} = $ **−3,5**, v paměti `0xC0600000`.",
-     "proc": "Zlomek 11b znamená $1/2 + 1/4$, před ním je skrytá jednička: 1,75.",
+     "jadro": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127} = $ **−3,5**, v paměti `0xC0600000`.",
+     "proc": "Jednička před čárkou se neukládá, protože je v normalizovaném čísle vždy.",
+     "body": [
+      "znaménko: $s = 1$, číslo je záporné",
+      "exponent: $e = 128$, tedy $2^{128-127} = 2$",
+      "zlomek 11b: $1/2 + 1/4 = 0{,}75$, se skrytou jedničkou 1,75",
+      "dohromady: $-1{,}75 \\cdot 2 = -3{,}5$"
+     ],
+     "obrazek": "magistr/B2M37AMP/img/s11-float.svg",
      "zdroj": "MAM 2025, s. 15 (D2); odpověď vlastní; prezentace 11, s. 13"
     }
    ]
@@ -854,12 +861,15 @@
      "id": "rcc-pll",
      "typ": "odhad",
      "otazka": "PLL má vstup 8 MHz, M = 8, N = 336, P = 2, Q = 7. Urči VCO, SYSCLK a takt USB.",
-     "jadro": "$8/8 = 1$ MHz, VCO $1 \\cdot 336 = $ **336 MHz**, SYSCLK $336/2 = $ **168 MHz**, USB $336/7 = $ **48 MHz**.",
+     "jadro": "VCO **336 MHz**, SYSCLK **168 MHz**, USB **48 MHz**.",
      "body": [
-      "vstup PLL má být 1–2 MHz",
-      "VCO 192–432 MHz",
+      "vstup PLL: $8/M = 8/8 = 1$ MHz (má být 1–2 MHz)",
+      "VCO: $1 \\cdot N = 336$ MHz (smí 192–432 MHz)",
+      "SYSCLK: $336/P = 336/2 = 168$ MHz",
+      "USB: $336/Q = 336/7 = 48$ MHz",
       "wait states Flash nastavit před zvýšením taktu"
      ],
+     "obrazek": "magistr/B2M37AMP/img/s02-pll.svg",
      "zdroj": "Skripta, s. 36; prezentace 2, s. 10"
     },
     {
@@ -1077,8 +1087,14 @@
      "id": "i2c-ccr",
      "typ": "odhad",
      "otazka": "I²C na STM32F4: PCLK1 = 42 MHz, 100 kHz. Urči CCR a TRISE.",
-     "jadro": "$CCR = f_{PCLK1}/(2 f_{SCL}) = 42\\,000/200 = $ **210**, $TRISE = 42 + 1 = $ **43**.",
+     "jadro": "CCR = **210**, TRISE = **43**.",
      "proc": "CCR je délka půlperiody SCL v taktech PCLK1. TRISE odpovídá nejdelší povolené náběžné hraně 1000 ns.",
+     "body": [
+      "$CCR = f_{PCLK1}/(2 f_{SCL})$",
+      "$CCR = 42\\,000\\,000/(2 \\cdot 100\\,000) = 210$",
+      "$TRISE = t_{r,max} \\cdot f_{PCLK1} + 1$",
+      "$TRISE = 1\\ \\mu s \\cdot 42\\ \\text{MHz} + 1 = 43$"
+     ],
      "zdroj": "Cvičný příklad (AI) č. 3, cvicne-priklady.md; vztah: RM0368, s. 503–504"
     },
     {
@@ -1311,7 +1327,13 @@
      "id": "wdg-iwdg",
      "typ": "odhad",
      "otazka": "IWDG: LSI 32 kHz, dělička 64, požadovaný čas 5 s. Urči RLR a nejkratší skutečný čas při LSI 47 kHz.",
-     "jadro": "$32\\,000/64 = 500$ Hz, $RLR = 5 \\cdot 500 - 1 = $ **2499**. Při 47 kHz: $2500 \\cdot 64/47\\,000 = $ **3,4 s**. Obnovovat se musí častěji.",
+     "jadro": "RLR = **2499**, nejkratší čas **3,4 s**. Obnovovat se musí častěji.",
+     "body": [
+      "takt čítače: $32\\,000/64 = 500$ Hz",
+      "$RLR = 5 \\cdot 500 - 1 = 2499$",
+      "při 47 kHz: $T = 64 \\cdot 2500/47\\,000 = 3{,}4$ s"
+     ],
+     "proc": "Rychlejší LSI odčítá rychleji, proto watchdog resetuje dřív, než je nastaveno.",
      "zdroj": "Cvičný příklad (AI) č. 9, cvicne-priklady.md; vztah: prezentace 10, s. 63"
     },
     {

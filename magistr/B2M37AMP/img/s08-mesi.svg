@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 226" width="380" height="226" font-family="Arial, sans-serif">
+<rect width="380" height="226" fill="#fff"/>
+<text x="150" y="16" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">cache jádra 1</text>
+<text x="256" y="16" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">cache jádra 2</text>
+<text x="342" y="16" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">paměť</text>
+<text x="8" y="46" text-anchor="start" font-size="12" fill="#111">oba čtou</text>
+<rect x="100" y="26" width="98" height="34" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="149.0" y="47.3" text-anchor="middle" font-size="12.5" fill="#111">S: 5</text>
+<rect x="208" y="26" width="98" height="34" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="257.0" y="47.3" text-anchor="middle" font-size="12" fill="#111">S: 5</text>
+<rect x="316" y="26" width="54" height="34" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="343.0" y="47.3" text-anchor="middle" font-size="12.5" fill="#111">5</text>
+<text x="8" y="91" text-anchor="start" font-size="12" fill="#111">jádro 1</text>
+<text x="8" y="106" text-anchor="start" font-size="12" fill="#111">zapíše 7</text>
+<rect x="100" y="78" width="98" height="34" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="149.0" y="99.3" text-anchor="middle" font-size="12.5" fill="#111">M: 7</text>
+<rect x="208" y="78" width="98" height="34" fill="#ffdcdc" stroke="#111" stroke-width="1.2"/>
+<text x="257.0" y="99.3" text-anchor="middle" font-size="12" fill="#111">I: neplatné</text>
+<rect x="316" y="78" width="54" height="34" fill="#ffdcdc" stroke="#111" stroke-width="1.2"/>
+<text x="343.0" y="99.3" text-anchor="middle" font-size="12.5" fill="#111">5</text>
+<text x="8" y="143" text-anchor="start" font-size="12" fill="#111">jádro 2</text>
+<text x="8" y="158" text-anchor="start" font-size="12" fill="#111">čte znovu</text>
+<rect x="100" y="130" width="98" height="34" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="149.0" y="151.3" text-anchor="middle" font-size="12.5" fill="#111">S: 7</text>
+<rect x="208" y="130" width="98" height="34" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="257.0" y="151.3" text-anchor="middle" font-size="12" fill="#111">S: 7</text>
+<rect x="316" y="130" width="54" height="34" fill="#ececec" stroke="#111" stroke-width="1.2"/>
+<text x="343.0" y="151.3" text-anchor="middle" font-size="12.5" fill="#111">7</text>
+<text x="256" y="74" text-anchor="middle" font-size="11.5" fill="#b00020">↑ invalidace</text>
+<text x="150" y="126" text-anchor="middle" font-size="11.5" fill="#1f5fbf">↓ zapíše řádek zpět</text>
+<text x="8" y="190" text-anchor="start" font-size="12" fill="#111">M: jen zde, změněný</text>
+<text x="8" y="207" text-anchor="start" font-size="12" fill="#111">E: jen zde, shodný s pamětí</text>
+<text x="200" y="190" text-anchor="start" font-size="12" fill="#111">S: i jinde, shodný s pamětí</text>
+<text x="200" y="207" text-anchor="start" font-size="12" fill="#111">I: neplatný, musí se načíst</text>
+</svg>

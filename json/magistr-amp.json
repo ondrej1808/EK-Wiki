@@ -537,7 +537,8 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127}$; 1 bit znaménko, 8 exponent, 23 zlomek. Např. $e = 128$, $s = 1$, $f = 0{,}75$ dá −3,5."
+     "image": "magistr/B2M37AMP/img/s11-float.svg",
+     "text": "$x = (-1)^s \\cdot 1{,}f \\cdot 2^{e-127}$\n• $s$: znaménko (1 bit)\n• $e$: exponent (8 bitů)\n• $f$: zlomek (23 bitů)\n**Příklad:** $s = 1$, $e = 128$, $f = 0{,}75$\n• znaménko: $(-1)^1 = -1$\n• mocnina: $2^{128-127} = 2$\n• $x = -1 \\cdot 1{,}75 \\cdot 2 = $ **−3,5**"
     },
     {
      "title": "📖 Zdroj",
@@ -795,7 +796,8 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$PSC = 15$, $ARR = 999$, $CCR = 250$. (1 MHz / 1000 = 1 kHz.)"
+     "image": "magistr/B2M37AMP/img/s02-pwm.svg",
+     "text": "$(PSC+1)(ARR+1) = f_{TIM}/f_{PWM} = 16\\,000\\,000/1000 = 16\\,000$\n• krok 1 µs: $PSC = 16 - 1 = $ **15**\n• zbývá 1000 kroků: $ARR = 1000 - 1 = $ **999**\n• střída: $CCR = 0{,}25 \\cdot 1000 = $ **250**"
     },
     {
      "title": "📖 Zdroj",
@@ -813,7 +815,8 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$PSC = 83$ (krok 1 µs), $ARR = 19\\,999$, $CCR = 1500$."
+     "image": "magistr/B2M37AMP/img/s02-pwm.svg",
+     "text": "• krok 1 µs: $PSC = 84 - 1 = $ **83**\n• perioda 50 Hz = 20 ms = 20 000 kroků: $ARR = $ **19 999**\n• puls 1,5 ms = 1500 kroků: $CCR = $ **1500**"
     },
     {
      "title": "📖 Zdroj",
@@ -1447,7 +1450,8 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$U = 0{,}833 > 0{,}780$, test nerozhodne. Odezvy: $R_1 = 1$, $R_2 = 3$, $R_3 = 10 \\le 12$ → **ano**."
+     "image": "magistr/B2M37AMP/img/s09-rta.svg",
+     "text": "**1. Vytížení:** $U = 1/4 + 2/6 + 3/12 = 0{,}833$\nMez pro 3 úlohy je 0,780, test tedy nerozhodne.\n**2. Doba odezvy:** $R = C + $ (počet aktivací vyšších úloh · jejich $C$)\n• $R_1 = 1 \\le 4$\n• $R_2 = 2 + 1 = 3 \\le 6$\n• $R_3 = 3 + 3\\cdot1 + 2\\cdot2 = 10 \\le 12$\nVšechny termíny vyjdou → **ano**."
     },
     {
      "title": "📖 Zdroj",

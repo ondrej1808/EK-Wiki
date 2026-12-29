@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 190" width="380" height="190" font-family="Arial, sans-serif">
+<rect width="380" height="190" fill="#fff"/>
+<rect x="8" y="30" width="98" height="46" fill="#ffe6c7" stroke="#111" stroke-width="1.2"/>
+<text x="57.0" y="49.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">ROM / OTP</text>
+<text x="57.0" y="64.8" text-anchor="middle" font-size="12" fill="#111">neměnný kořen</text>
+<rect x="142" y="30" width="98" height="46" fill="#dbe8ff" stroke="#111" stroke-width="1.2"/>
+<text x="191.0" y="49.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">bootloader</text>
+<text x="191.0" y="64.8" text-anchor="middle" font-size="12" fill="#111">+ podpis</text>
+<rect x="276" y="30" width="98" height="46" fill="#dff2df" stroke="#111" stroke-width="1.2"/>
+<text x="325.0" y="49.8" text-anchor="middle" font-size="12" fill="#111" font-weight="bold">aplikace</text>
+<text x="325.0" y="64.8" text-anchor="middle" font-size="12" fill="#111">+ podpis</text>
+<polyline points="134.7,49.7 142,53 134.7,56.3 134.7,49.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="106,53 142,53" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="124" y="24" text-anchor="middle" font-size="12" fill="#111">ověří</text>
+<polyline points="268.7,49.7 276,53 268.7,56.3 268.7,49.7" fill="#111" stroke="#111" stroke-width="0.5"/>
+<polyline points="240,53 276,53" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="258" y="24" text-anchor="middle" font-size="12" fill="#111">ověří</text>
+<polyline points="194.3,104.7 191,112 187.7,104.7 194.3,104.7" fill="#b00020" stroke="#b00020" stroke-width="0.5"/>
+<polyline points="191,76 191,112" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<polyline points="325,76 325,94 191,94" fill="none" stroke="#b00020" stroke-width="1.4"/>
+<text x="292" y="110" text-anchor="middle" font-size="12" fill="#b00020">podpis nesedí</text>
+<rect x="136" y="112" width="110" height="30" fill="#ffdcdc" stroke="#b00020" stroke-width="1.2"/>
+<text x="191.0" y="131.3" text-anchor="middle" font-size="12.5" fill="#111">nespustit</text>
+<text x="190" y="164" text-anchor="middle" font-size="12" fill="#111">každá fáze ověří další, než jí předá řízení</text>
+<text x="190" y="181" text-anchor="middle" font-size="12" fill="#111">kořen už nikdo neověřuje, proto nesmí jít přepsat</text>
+</svg>
