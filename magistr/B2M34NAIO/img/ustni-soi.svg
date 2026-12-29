@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="400" height="470" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Běžný čip: tranzistor v substrátu</text>
+<rect x="20" y="100" width="360" height="100" fill="#e8e8e8" stroke="#111" stroke-width="2"/>
+<path d="M70 100 v34 q0 16 16 16 h48 q16 0 16 -16 v-34 z" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<path d="M250 100 v34 q0 16 16 16 h48 q16 0 16 -16 v-34 z" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<polyline points="110,152 110,174" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="110.0,177.0 105.0,165.0 115.0,165.0" fill="#c0392b"/>
+<polyline points="290,152 290,174" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="290.0,177.0 285.0,165.0 295.0,165.0" fill="#c0392b"/>
+<text x="200" y="170" font-size="15" text-anchor="middle" fill="#c0392b">kapacita a svod</text>
+<text x="110" y="119" font-size="16" text-anchor="middle" fill="#111">n+</text>
+<text x="290" y="119" font-size="16" text-anchor="middle" fill="#111">n+</text>
+<rect x="145" y="92" width="110" height="8" fill="#f5c469" stroke="#111" stroke-width="2"/>
+<rect x="145" y="68" width="110" height="24" fill="#d98b7f" stroke="#111" stroke-width="2"/>
+<text x="200" y="86" font-size="15" text-anchor="middle" fill="#111">hradlo</text>
+<text x="110" y="90" font-size="15" text-anchor="middle" fill="#111">source</text>
+<text x="290" y="90" font-size="15" text-anchor="middle" fill="#111">drain</text>
+<text x="200" y="192" font-size="15" text-anchor="middle" fill="#111">substrát P</text>
+<text x="200" y="257" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">SOI: křemík na izolantu</text>
+<rect x="20" y="335" width="360" height="100" fill="#e8e8e8" stroke="#111" stroke-width="2"/>
+<rect x="20" y="335" width="360" height="26" fill="#fff" stroke="#111" stroke-width="2"/>
+<rect x="20" y="361" width="360" height="34" fill="#f5c469" stroke="#111" stroke-width="2"/>
+<text x="200" y="384" font-size="16" text-anchor="middle" fill="#111" font-weight="bold">izolant SiO₂</text>
+<rect x="70" y="335" width="80" height="26" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="150" y="335" width="100" height="26" fill="#f3c5bf" stroke="#111" stroke-width="2"/>
+<rect x="250" y="335" width="80" height="26" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<text x="110" y="354" font-size="16" text-anchor="middle" fill="#111">n+</text>
+<text x="290" y="354" font-size="16" text-anchor="middle" fill="#111">n+</text>
+<rect x="145" y="327" width="110" height="8" fill="#f5c469" stroke="#111" stroke-width="2"/>
+<rect x="145" y="303" width="110" height="24" fill="#d98b7f" stroke="#111" stroke-width="2"/>
+<text x="200" y="321" font-size="15" text-anchor="middle" fill="#111">hradlo</text>
+<text x="110" y="325" font-size="15" text-anchor="middle" fill="#111">source</text>
+<text x="290" y="325" font-size="15" text-anchor="middle" fill="#111">drain</text>
+<text x="200" y="427" font-size="15" text-anchor="middle" fill="#111">substrát (oddělený)</text>
+</svg>

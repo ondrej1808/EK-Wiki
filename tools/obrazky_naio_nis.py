@@ -42,7 +42,7 @@ class Svg:
 
     def text(self, x, y, t, v=16, a="middle", c=CERNA, b=False):
         """Text t na x, y; v: velikost, a: zarovnání, c: barva, b: tučně; X_{Y} je dolní index. Nic nevrací."""
-        t = re.sub(r"_\{([^}]*)\}", r'<tspan dy="4" font-size="75%">\1</tspan><tspan dy="-4">&#8203;</tspan>', t)
+        t = re.sub(r"_\{([^}]*)\}", r'<tspan dy="4" font-size="75%">\1</tspan><tspan dy="-4">&#8203;</tspan>', str(t))
         self.o.append(f'<text x="{x}" y="{y}" font-size="{v}" text-anchor="{a}" fill="{c}"'
                       + (' font-weight="bold"' if b else "") + f">{t}</text>")
 
@@ -72,9 +72,9 @@ class Svg:
         for i, w in enumerate((14, 9, 4)):
             self.cara(x - w, y + 6 * i, x + w, y + 6 * i)
 
-    def uloz(self, jmeno):
-        """Zapíše plátno do img/nis-<jmeno>.svg. Nic nevrací."""
-        with open(os.path.join(IMG, f"nis-{jmeno}.svg"), "w", encoding="utf-8", newline="\n") as h:
+    def uloz(self, jmeno, predpona="nis-"):
+        """Zapíše plátno do img/<predpona><jmeno>.svg; jmeno: název obrázku, predpona: začátek názvu. Nic nevrací."""
+        with open(os.path.join(IMG, f"{predpona}{jmeno}.svg"), "w", encoding="utf-8", newline="\n") as h:
             h.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" '
                     f'height="{self.h}" font-family="Arial, Helvetica, sans-serif">'
                     '<rect width="100%" height="100%" fill="#fff"/>\n' + "\n".join(self.o) + "\n</svg>\n")

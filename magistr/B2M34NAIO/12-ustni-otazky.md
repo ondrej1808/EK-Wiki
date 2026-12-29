@@ -13,6 +13,10 @@
 > **⚡ Rychlá odpověď**
 >
 > Specifikace → zapojení a simulace → layout → DRC a LVS → extrakce parazit → post-layout simulace → GDSII → test [[2, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6). U každého řekni, proč se dá vrátit zpět.
+>
+> ![Postup návrhu](magistr/B2M34NAIO/img/postup-navrhu.svg)
+>
+> *Překresleno podle: [[2, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6)*
 
 **Zkratky:** **IO** = integrovaný obvod · **DRC** = kontrola návrhových pravidel (Design Rule Check) · **LVS** = porovnání layoutu se schématem (Layout vs. Schematic) · **GDSII** = formát dat layoutu pro výrobu masek · **PM** = fázová bezpečnost (Phase Margin)
 
@@ -60,7 +64,12 @@
 > - **Hradlové pole:** střední série, vyrábí se jen kovy [[2, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38)
 > - **FPGA:** malé série, prototyp [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68)
 >
-> Rozhoduje poměr fixních nákladů a ceny kusu: $n_{zvrat}=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}$ [[2, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35), *[vlastní úvaha]*.
+> Rozhoduje poměr fixních nákladů a ceny kusu [[2, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35), *[vlastní úvaha]*:
+> $$n_{zvrat}=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}$$
+>
+> ![Celkové náklady podle počtu kusů](magistr/B2M34NAIO/img/asic-naklady.svg)
+>
+> *Vlastní obrázek podle [[2, s. 73]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)*
 
 **Zkratky:** **ASIC** = zákaznický integrovaný obvod (Application-Specific IC) · **FPGA** = programovatelné hradlové pole (Field-Programmable Gate Array)
 
@@ -70,9 +79,19 @@
 - Ve stejném pořadí klesá čas a cena návrhu, ale zhoršuje se využití plochy a rychlost [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36), [[2, s. 47]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68).
 - FPGA má programovatelné spoje s větším R a C, proto je pomalejší [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68) a má větší spotřebu *[mimo podklady předmětu]*.
 
+**Bod zvratu na číslech** *[vlastní výpočet]*: ASIC 400 000 Kč + 8 Kč/ks, FPGA 5 000 Kč + 200 Kč/ks.
+
+$$
+\begin{aligned}
+n&=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}\\[4pt]
+&=\frac{400\,000-5\,000}{200-8}\\[4pt]
+&=\mathbf{2060}\ \text{kusů}
+\end{aligned}
+$$
+
 **Zdroje k otázce**
 
-- [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35), [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36), [[2, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 47]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68)
+- [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35), [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36), [[2, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 47]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68), [[2, s. 73]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md).
 
@@ -81,6 +100,18 @@
 > **⚡ Rychlá odpověď**
 >
 > Která matice je programovatelná: **PLA** obě; **PAL** jen AND; **PROM** jen OR [[2, s. 62]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=62), [[2, s. 65]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65), [[2, s. 67]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67).
+>
+> ![Struktura PROM pro dva vstupy](magistr/B2M34NAIO/img/nis-prom.svg)
+>
+> *Zjednodušeno podle: [[2, s. 65]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65)*
+>
+> ![Struktura PAL pro dva vstupy](magistr/B2M34NAIO/img/nis-pal.svg)
+>
+> *Zjednodušeno podle: [[2, s. 67]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67)*
+>
+> ![Struktura PLA pro dva vstupy](magistr/B2M34NAIO/img/nis-pla.svg)
+>
+> *Zjednodušeno podle: [[2, s. 62]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=62)*
 
 **Zkratky:** **PLA** = programovatelné obě matice (Programmable Logic Array) · **PAL** = programovatelná jen matice AND (Programmable Array Logic) · **PROM** = programovatelná paměť, volí se matice OR (Programmable Read-Only Memory)
 
@@ -99,6 +130,10 @@ Základ je vždy součet součinů, tedy matice AND a za ní matice OR [[2, s. 5
 > **⚡ Rychlá odpověď**
 >
 > Prahové napětí po tunelování se špatně hlídá, buňku proto odděluje výběrový tranzistor [[2, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=58).
+>
+> ![Buňka EEPROM se dvěma tranzistory](magistr/B2M34NAIO/img/ustni-eeprom-bunka.svg)
+>
+> *Vlastní obrázek podle: [[2, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=58)*
 
 **Zkratky:** **EEPROM** = elektricky mazatelná paměť (Electrically Erasable PROM) · $V_{TH}$, $V_T$ = prahové napětí · **EPROM** = paměť mazaná UV zářením (Erasable PROM) · **UV** = ultrafialové záření
 
@@ -119,6 +154,10 @@ Základ je vždy součet součinů, tedy matice AND a za ní matice OR [[2, s. 5
 > **⚡ Rychlá odpověď**
 >
 > Menší parazitní kapacity a body effect, nižší napájení, žádný latch-up [[1, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58).
+>
+> ![Řez běžným čipem a SOI](magistr/B2M34NAIO/img/ustni-soi.svg)
+>
+> *Vlastní obrázek podle: [[1, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58)*
 
 **Zkratky:** **SOI** = křemík na izolantu (Silicon on Insulator) · **PNPN** = čtyřvrstvá struktura, parazitní tyristor
 
@@ -138,6 +177,10 @@ Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, z
 > **⚡ Rychlá odpověď**
 >
 > Zlepšují rozlišení litografie: **OPC** předkreslí masku, **PSM** využije interferenci s opačnou fází [[1, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55).
+>
+> ![Maska a výsledný tvar bez OPC a s ním](magistr/B2M34NAIO/img/ustni-opc.svg)
+>
+> *Vlastní obrázek podle: [[1, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55)*
 
 **Zkratky:** **OPC** = předkreslení masky proti difrakci (Optical Proximity Correction) · **PSM** = maska s posuvem fáze (Phase Shift Mask) · **EUV** = extrémní ultrafialové záření, litografie 13,5 nm
 
@@ -160,16 +203,42 @@ Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, z
 > **⚡ Rychlá odpověď**
 >
 > Velký odpor při malém úbytku; 1 MΩ při 100 µA by jinak potřeboval 100 V [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33).
+>
+> ![Zesilovač se společným sourcem](magistr/B2M34NAIO/img/nis-cs.svg)
+>
+> *Překresleno podle: [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35)*
 
 **Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $\lambda$ = modulace délky kanálu [1/V] · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **CS** = stupeň se společným sourcem · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
 
 **📝 Vysvětlení**
 
-Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), ale stejnosměrně mu stačí $V_{DSAT}$ [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8). Zisk stupně CS je pak $-\frac{g_{m1}}{g_{ds1}+g_{ds2}}$ [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36). Cena: rozkmit je omezený z obou stran a zisk s proudem klesá jako $1/\sqrt I$ *[vlastní odvození podle* [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)*]*.
+**1. Obyčejný odpor** [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33): na 1 MΩ by při 100 µA byl úbytek
+
+$$
+\begin{aligned}
+U&=R\,I\\[4pt]
+&=1\ \mathrm{M}\Omega \cdot100\ \mu \mathrm{A}\\[4pt]
+&=\mathbf{100}\ \mathrm{V}
+\end{aligned}
+$$
+
+**2. Tranzistor v saturaci** [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8): pro změny signálu má velký odpor, ale stejnosměrně mu stačí $V_{DSAT}$.
+
+$$
+r_{ds}=\frac{1}{\lambda I_D}
+$$
+
+**3. Zisk stupně CS** [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)
+
+$$
+A_V=-\frac{g_{m1}}{g_{ds1}+g_{ds2}}
+$$
+
+**4. Cena:** rozkmit je omezený z obou stran a zisk s proudem klesá jako $1/\sqrt I$ *[vlastní odvození podle* [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)*]*.
 
 **Zdroje k otázce**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33), [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33), [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36), [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).
 
@@ -179,6 +248,10 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s
 >
 > Hlavně kvůli body efektu [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40):
 > $$A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds}}<1$$
+>
+> ![Zesilovač se společným drainem](magistr/B2M34NAIO/img/nis-cd.svg)
+>
+> *Překresleno podle: [[3, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38)*
 
 **Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_s$ = transkonduktance substrátu (body effect) · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
 
@@ -186,11 +259,22 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s
 
 - Výstup je na source, bulk na zemi. Když výstup stoupne, stoupne $V_{SB}$, tím i práh, a tranzistor se přivírá [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39), *[vlastní úvaha]*.
 - $g_{s1}$ je 5–10 % $g_{m1}$, $g_{ds}$ ještě asi desetkrát menší [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40).
-- S $g_{s1}=0{,}1g_{m1}$ vyjde zisk asi 0,9 *[vlastní odvození podle* [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)*]*. Pomůže spojit bulk se source v oddělené jámě *[mimo podklady předmětu]*.
+
+**Příklad** *[vlastní odvození podle* [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)*]*: $g_{m1}$ = 1 mS, $g_{s1}$ = 0,1 mS, $g_{ds}$ = 0,01 mS.
+
+$$
+\begin{aligned}
+A_V&=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds}}\\[4pt]
+&=\frac{1}{1+0{,}1+0{,}01}\\[4pt]
+&=\mathbf{0{,}9}
+\end{aligned}
+$$
+
+Pomůže spojit bulk se source v oddělené jámě *[mimo podklady předmětu]*.
 
 **Zdroje k otázce**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40), [[3, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).
 
@@ -199,16 +283,29 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s
 > **⚡ Rychlá odpověď**
 >
 > Malý vstupní odpor $\approx1/g_m$: zakončení vedení, proudový vstup, kaskoda [[3, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41).
+>
+> ![Zesilovač se společným gatem](magistr/B2M34NAIO/img/nis-cg.svg)
+>
+> *Překresleno podle: [[3, s. 42]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42)*
 
 **Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_s$ = transkonduktance substrátu (body effect) · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
 
 **📝 Vysvětlení**
 
-Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43). **Chyták:** vstupní odpor závisí na zátěži, $r_{in}\approx\frac{1}{g_m+g_s}\left(1+\frac{R_L}{r_{ds}}\right)$. S aktivní zátěží $R_L\approx r_{ds}$ je dvojnásobný, asi $2/g_m$ *[vlastní odvození podle* [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*]*.
+Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43).
+
+**Chyták:** vstupní odpor závisí na zátěži *[vlastní odvození podle* [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*]*.
+
+$$
+r_{in}\approx\frac{1}{g_m+g_s}\left(1+\frac{R_L}{r_{ds}}\right)
+$$
+
+- malá zátěž, $R_L\ll r_{ds}$: $r_{in}\approx1/g_m$
+- aktivní zátěž, $R_L\approx r_{ds}$: závorka je 2, tedy $r_{in}\approx2/g_m$
 
 **Zdroje k otázce**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41), [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41), [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43), [[3, s. 42]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [13](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F13-zesilovaci-stupne.md).
 
@@ -219,6 +316,10 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](p
 > **⚡ Rychlá odpověď**
 >
 > Kvadratický zákon platí jen v silné inverzi. $g_m/I_D$ je spojité přes všechny oblasti, bere se ze simulace a přímo vstupuje do zisku [[10, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=14), [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15).
+>
+> ![Závislost gm/ID a VDSAT na IC](magistr/B2M34NAIO/img/gmid-ic.svg)
+>
+> *Vlastní výpočet z modelu EKV pro n = 1,355; naměřený průběh ze simulace je na [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)*
 
 **Zkratky:** $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $I_\square$ = technologický proud pro W/L = 1 · $K'$ = technologická konstanta $\mu C_{ox}$ [A/V²]
 
@@ -241,6 +342,10 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](p
 > **⚡ Rychlá odpověď**
 >
 > $\frac{1}{nU_T}$, u HV NMOS asi 28 V⁻¹, dosažené ve slabé inverzi [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4). BJT má $\frac{1}{U_T}\approx38{,}7$ V⁻¹ *[mimo podklady předmětu]*.
+>
+> ![Závislost gm/ID a VDSAT na IC](magistr/B2M34NAIO/img/gmid-ic.svg)
+>
+> *Vlastní výpočet z modelu EKV pro n = 1,355; naměřený průběh ze simulace je na [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)*
 
 **Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $n$ = sklonový součinitel ve slabé inverzi, asi 1,3–1,5 · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · **HV** = vysokonapěťový tranzistor (tlustší oxid) · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **BJT** = bipolární tranzistor · $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$)
 
@@ -262,12 +367,40 @@ Ve slabé inverzi je proud exponenciální jako u BJT [[19, s. 14]](pdfviewer.ht
 > **⚡ Rychlá odpověď**
 >
 > Při stálém IC a L ne: $A_i=\frac{g_m}{I_D}V_A$. Při stálém W/L s proudem klesá, protože roste IC *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.
+>
+> ![Vlastní zisk podle proudu](magistr/B2M34NAIO/img/ustni-zisk-proud.svg)
+>
+> *Vlastní výpočet, vstupní vztah [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*
 
 **Zkratky:** **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $V_A$ = Earlyho napětí, $1/\lambda$ · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
 
 **📝 Vysvětlení**
 
-$A_i=g_mr_o$ a $r_o=V_A/I_D$ [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18). Při stálém IC je $g_m\propto I_D$ a proud se vykrátí *[vlastní odvození podle* [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)*]*. Při stálém W/L v silné inverzi je $g_m\propto\sqrt{I_D}$, takže zisk klesá jako $1/\sqrt{I_D}$ *[vlastní odvození podle* [[10, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=13)*]*. Větší zisk dá delší L, protože $V_A\propto L$ [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18).
+**1. Rozepíšu zisk** [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)
+
+$$
+\begin{aligned}
+A_i&=g_m\,r_o\\[4pt]
+&=g_m\cdot\frac{V_A}{I_D}\\[4pt]
+&=\frac{g_m}{I_D}\,V_A
+\end{aligned}
+$$
+
+**2. Stálé IC:** $g_m$ roste stejně jako $I_D$, proud se vykrátí a zisk zůstane *[vlastní odvození podle* [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)*]*.
+
+**3. Stálé W/L v silné inverzi:** $g_m\propto\sqrt{I_D}$ *[vlastní odvození podle* [[10, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=13)*]*
+
+$$
+\begin{aligned}
+A_i&=g_m\,r_o\\[4pt]
+&\propto\sqrt{I_D}\cdot\frac{1}{I_D}\\[4pt]
+&=\frac{1}{\sqrt{I_D}}
+\end{aligned}
+$$
+
+Čtyřikrát větší proud tedy znamená poloviční zisk.
+
+**4. Jak zisk zvětšit:** delší L, protože $V_A\propto L$ [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18).
 
 **Zdroje k otázce**
 
@@ -281,6 +414,10 @@ $A_i=g_mr_o$ a $r_o=V_A/I_D$ [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO
 > **⚡ Rychlá odpověď**
 >
 > **Saturace** se týká napětí: $V_{DS}>V_{DSAT}$ [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23). **Silná inverze** se týká proudové hustoty: IC > 10 [[19, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
+>
+> ![Výstupní charakteristiky NMOS](magistr/B2M34NAIO/img/mosfet-vystupni.svg)
+>
+> *Překresleno podle: [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12)*
 
 **Zkratky:** $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$)
 
@@ -290,11 +427,12 @@ Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **sla
 
 **Zdroje k otázce**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5)
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
 - [11] BARRI, D. *Current Mirrors (CM) in ICs*: [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17)
 - [12] BARRI, D. *Differential Pair (DP) in ICs*: [[12, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=16)
 - [19] ŠUBRT, O. *Mikropříkonové obvody – obvodové řešení, vlastnosti*: [[19, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13), [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16)
+- [16] *Model tranzistoru MOSFET*: [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [1](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F01-mosfet-gm-id.md).
 
@@ -304,15 +442,40 @@ Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **sla
 
 > **⚡ Rychlá odpověď**
 >
-> Chyba proudu zrcadla je $\frac{g_m}{I_D}\Delta V_{TH}$, chci $g_m/I_D$ **malé** [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16). Vstupní offset páru z proudové chyby je $\frac{\Delta I/I}{g_m/I_D}$, chci $g_m/I_D$ **velké** [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
+> - **Zrcadlo:** oba tranzistory mají stejné $V_{GS}$, vadí rozdíl **proudů**. Chci $g_m/I_D$ **malé**, tedy silnou inverzi [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16).
+> - **Pár:** oba tranzistory mají stejný proud, vadí rozdíl **napětí**. Chci $g_m/I_D$ **velké**, tedy slabou inverzi [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
+>
+> ![Zrcadlo a pár: stejná přímka čtená dvěma směry](magistr/B2M34NAIO/img/ustni-zrcadlo-par.svg)
+>
+> *Vlastní obrázek, sklon přímky je $g_m/I_D$ [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)*
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $V_{TH}$, $V_T$ = prahové napětí · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci
+**Zkratky:** $g_m/I_D$ = účinnost tranzistoru [1/V] · $\Delta V_{TH}$ = rozdíl prahových napětí [V] · $\Delta I/I$ = poměrný rozdíl proudů [–] · $V_{OS}$ = vstupní offset [V] · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci [V]
 
 **📝 Vysvětlení**
 
-- Zrcadlo má na vstupu stejné $V_{GS}$ a vadí mu rozdíl proudů. Příklad: 1 mV při 25 V⁻¹ dá 2,5 %, při 8 V⁻¹ jen 0,8 % *[vlastní odvození podle* [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)*]*.
-- U páru se chyba přepočítává na vstupní napětí. Navíc velké $g_m/I_D$ dá největší zisk na proud [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
-- Cena silné inverze: větší $V_{DSAT}$, tedy menší napěťová rezerva [[19, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=12).
+**1. Zrcadlo: kolik proudu udělá rozdíl prahů 1 mV?** Vztah [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), čísla *[vlastní výpočet]*.
+
+$$
+\frac{\Delta I}{I}=\frac{g_m}{I_D}\,\Delta V_{TH}
+$$
+
+- slabá inverze: $25\ \mathrm{V^{-1}}\cdot1\ \mathrm{mV}=2{,}5\ \%$
+- silná inverze: $8\ \mathrm{V^{-1}}\cdot1\ \mathrm{mV}=0{,}8\ \%$, tedy třikrát menší chyba
+
+**2. Pár: kolik napětí na vstupu udělá rozdíl proudů 2 %?** Vztah [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17), čísla *[vlastní výpočet]*.
+
+$$
+V_{OS}=\frac{\Delta I/I}{g_m/I_D}
+$$
+
+- slabá inverze: $0{,}02\,/\,25\ \mathrm{V^{-1}}=0{,}8\ \mathrm{mV}$
+- silná inverze: $0{,}02\,/\,8\ \mathrm{V^{-1}}=2{,}5\ \mathrm{mV}$, tedy třikrát větší offset
+
+**3. Co k tomu dodat**
+
+- Rozdíl prahů samotného páru jde do offsetu celý, inverze ho nezmenší. Pomůže jen větší plocha *[vlastní úvaha]*.
+- Velké $g_m/I_D$ dá páru i největší zisk na proud [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
+- Cena silné inverze je větší $V_{DSAT}$, tedy menší napěťová rezerva [[19, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=12).
 
 **Zdroje k otázce**
 
@@ -325,12 +488,27 @@ Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **sla
 > **⚡ Rychlá odpověď**
 >
 > Efektivní délka se liší o konstantu [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3) a $V_{TH}$ závisí na L *[mimo podklady předmětu]*, takže poměr nesedí [[18, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22). Stejné jednotky se zkreslí stejně [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28).
+>
+> ![Poměr délkou a poměr počtem jednotek](magistr/B2M34NAIO/img/ustni-pomer-delek.svg)
+>
+> *Vlastní obrázek podle: [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3), [[3, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11)*
 
 **Zkratky:** $V_{TH}$, $V_T$ = prahové napětí
 
 **📝 Vysvětlení**
 
-Skutečný rozměr je $L-\Delta L$ [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3). Pro L = 1 a 2 µm a $\Delta L$ = 0,1 µm vyjde poměr $1{,}9/0{,}9=2{,}11$ místo 2 *[vlastní odvození podle* [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3)*]*. Pět stejných jednotek proti jedné má poměr přesně 5, protože se $\Delta W$ i $\Delta L$ vykrátí [[3, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11).
+Skutečná délka je kratší o $\Delta L$ [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3). Chci poměr 2 : 1 a $\Delta L$ = 0,1 µm *[vlastní odvození podle* [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3)*]*:
+
+$$
+\begin{aligned}
+\text{poměr}&=\frac{L_2-\Delta L}{L_1-\Delta L}\\[4pt]
+&=\frac{2-0{,}1}{1-0{,}1}\\[4pt]
+&=\frac{1{,}9}{0{,}9}\\[4pt]
+&=\mathbf{2{,}11}
+\end{aligned}
+$$
+
+Pět stejných jednotek proti jedné má poměr přesně 5, protože se $\Delta W$ i $\Delta L$ vykrátí [[3, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11).
 
 **Zdroje k otázce**
 
@@ -346,6 +524,10 @@ Skutečný rozměr je $L-\Delta L$ [[16, s. 3]](pdfviewer.html?file=magistr/B2M3
 > **⚡ Rychlá odpověď**
 >
 > Kaskoda nebo výstupní tranzistor přejde do triody, $R_{out}$ se zhroutí a proud klesá [[3, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21).
+>
+> ![Výstupní proud a odpor tří zrcadel](magistr/B2M34NAIO/img/zrcadla-charakteristiky.svg)
+>
+> *Vlastní výpočet kvadratickým modelem bez body efektu: všechny tranzistory stejné, $I_{REF}$ = 100 µA, $V_{ON}$ = 0,1 V [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16), $V_T$ = 0,6 V, $\lambda$ = 0,046 V⁻¹, VDD = 2,5 V [[3, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15); zdroj $I_{REF}$ má odpor $r_{ds}$ = 217 kΩ*
 
 **Zkratky:** $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · $K'$ = technologická konstanta $\mu C_{ox}$ [A/V²] · $V_{TH}$, $V_T$ = prahové napětí · $V_{ON}$ = saturační napětí tranzistoru, totéž co $V_{DSAT}$
 
@@ -355,7 +537,7 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$ [[3, s. 8]](
 
 **Zdroje k otázce**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31), [[3, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15), [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md).
 
@@ -368,6 +550,10 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$ [[3, s. 8]](
 > | jednoduché | $r_{ds}$ | $V_{ON}$ [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31) |
 > | kaskódové | $g_mr_{ds}^2$ | $V_T+2V_{ON}$ [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31) |
 > | Wilsonovo | řádově totéž, asi polovina [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30) | $V_T+2V_{ON}$ (tabulka přednášky píše $2V_{ON}$ [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31)) |
+>
+> ![Tři proudová zrcadla](magistr/B2M34NAIO/img/proudova-zrcadla.svg)
+>
+> *Překresleno podle: a) [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); b) [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); c) [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)*
 
 **Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $V_{ON}$ = saturační napětí tranzistoru, totéž co $V_{DSAT}$ · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $V_{TH}$, $V_T$ = prahové napětí · $\lambda$ = modulace délky kanálu [1/V]
 
@@ -379,7 +565,7 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$ [[3, s. 8]](
 
 **Zdroje k otázce**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22), [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [3](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F03-proudova-zrcadla.md).
 
@@ -388,12 +574,33 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$ [[3, s. 8]](
 > **⚡ Rychlá odpověď**
 >
 > Vzroste taky asi o 10 % (citlivost ≈ 1) [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), proto se dělá bandgap [[9, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3).
+>
+> ![Jednoduchá proudová reference](magistr/B2M34NAIO/img/nis-reference.svg)
+>
+> *Překresleno podle: [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)*
 
 **Zkratky:** **VDD** = kladné napájení
 
 **📝 Vysvětlení**
 
-$I_{REF}=\frac{V_{DD}-V_{GS}}{R}$ [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8). Protože se $V_{GS}$ skoro nemění, je skutečná citlivost dokonce $\frac{V_{DD}}{V_{DD}-V_{GS}}$, tedy o něco **větší** než 1. Pro 2,5 V a $V_{GS}$ = 0,7 V vyjde asi 14 % *[vlastní odvození podle* [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)*]*. K tomu se přidá rozptyl odporu ±20 % [[9, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3).
+**1. Proud reference** [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)
+
+$$
+I_{REF}=\frac{V_{DD}-V_{GS}}{R}
+$$
+
+**2. Příklad:** VDD vzroste z 2,5 V na 2,75 V, $V_{GS}$ = 0,7 V se skoro nemění *[vlastní odvození podle* [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)*]*.
+
+$$
+\begin{aligned}
+\frac{I_2}{I_1}&=\frac{V_{DD2}-V_{GS}}{V_{DD1}-V_{GS}}\\[4pt]
+&=\frac{2{,}75-0{,}7}{2{,}5-0{,}7}\\[4pt]
+&=\frac{2{,}05}{1{,}8}\\[4pt]
+&=\mathbf{1{,}14}
+\end{aligned}
+$$
+
+Proud vzroste o **14 %**, tedy o něco víc než napájení. K tomu se přidá rozptyl odporu ±20 % [[9, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3).
 
 **Zdroje k otázce**
 
@@ -407,6 +614,10 @@ $I_{REF}=\frac{V_{DD}-V_{GS}}{R}$ [[3, s. 8]](pdfviewer.html?file=magistr/B2M34N
 > **⚡ Rychlá odpověď**
 >
 > Dva stejné tranzistory v sérii se společným hradlem se chovají jako jeden s délkou 2L [[11, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10).
+>
+> ![Tři způsoby násobení proudu](magistr/B2M34NAIO/img/zrcadla-pomery.svg)
+>
+> *Překresleno podle: [[11, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10)*
 
 **📝 Vysvětlení**
 
@@ -425,15 +636,30 @@ Dolní tranzistor je v triodě, horní v saturaci a dohromady mají $W/(2L)$, te
 > **⚡ Rychlá odpověď**
 >
 > Zrcadlo převrátí proud druhé větve a přičte ho [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13); bez něj by byl zisk poloviční *[vlastní úvaha]*.
+>
+> ![Diferenční pár s aktivní zátěží](magistr/B2M34NAIO/img/diferencni-par.svg)
+>
+> *Překresleno podle: [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)*
 
 **Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $I_5$ = proud zdroje diferenčního páru (M5) · $\lambda$ = modulace délky kanálu [1/V]
 
 **📝 Vysvětlení**
 
-Při vstupu $\pm\frac{v_{id}}{2}$ je společný zdroj střídavá zem. M2 dá do výstupu $g_m\frac{v_{id}}2$ a M1 přes M3/M4 stejný proud ve stejném smyslu. Součet $g_mv_{id}$ teče do $r_{ds2}\parallel r_{ds4}$ [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13), [[5, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=15), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26):
+Při vstupu $\pm\frac{v_{id}}{2}$ je společný zdroj střídavá zem [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13), [[5, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=15), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26).
+
+**1. Proudy do výstupu**
+
+- M2 přímo: $g_m\frac{v_{id}}2$
+- M1 přes zrcadlo M3/M4: také $g_m\frac{v_{id}}2$, ve stejném smyslu
+- součet: $g_mv_{id}$
+
+**2. Zisk:** součet teče do $r_{ds2}\parallel r_{ds4}$, každý tranzistor má proud $I_5/2$.
 
 $$
-A_v=g_{m1}(r_{ds2}\parallel r_{ds4})=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)}
+\begin{aligned}
+A_v&=g_{m1}(r_{ds2}\parallel r_{ds4})\\
+&=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)}
+\end{aligned}
 $$
 
 **Zdroje k otázce**
@@ -448,21 +674,60 @@ $$
 > **⚡ Rychlá odpověď**
 >
 > Dole $V_{DSAT}$ zdroje a $V_{GS}$ páru, nahoře $V_{GS}$ zátěže a saturace páru [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27).
+>
+> ![Rozsah souhlasného vstupního napětí](magistr/B2M34NAIO/img/ustni-icmr.svg)
+>
+> *Vlastní obrázek, čísla z příkladu [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12)*
 
 **Zkratky:** **ICMR** = rozsah souhlasného vstupního napětí (Input Common-Mode Range) · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · $V_{TH}$, $V_T$ = prahové napětí · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · **VDD** = kladné napájení
 
 **📝 Vysvětlení**
 
+Čísla jsou z příkladu přednášky [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12): napájení ±2,5 V, prahy 0,55 až 0,85 V. Do meze dosazuji nejhorší prahy [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27).
+
+**1. Dolní mez:** zdroj M5 a $V_{GS}$ páru, $V_{T1}$ největší.
+
 $$
-V_{in(min)}=V_{SS}+V_{DS5(sat)}+V_{GS1},\qquad V_{in(max)}=V_{DD}-\lvert V_{GS3}\rvert+V_{T1}
+\begin{aligned}
+V_{GS1}&=V_{T1}+V_{ON1}\\[4pt]
+&=0{,}85+0{,}30\\[4pt]
+&=\mathbf{1{,}15}\ \mathrm{V}
+\end{aligned}
 $$
 
-Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rvert_{max}$ a $V_{T1min}$ [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27). NMOS pár proto nezpracuje signál u země, PMOS pár u VDD [[19, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=21).
+$$
+\begin{aligned}
+V_{min}&=V_{SS}+V_{DS5(sat)}+V_{GS1}\\[4pt]
+&=-2{,}5+0{,}35+1{,}15\\[4pt]
+&=\mathbf{-1}\ \mathrm{V}
+\end{aligned}
+$$
+
+**2. Horní mez:** $V_{GS}$ zátěže, $V_{T3}$ největší a $V_{T1}$ nejmenší.
+
+$$
+\begin{aligned}
+\lvert V_{GS3}\rvert&=\lvert V_{T3}\rvert+V_{ON3}\\[4pt]
+&=0{,}85+0{,}20\\[4pt]
+&=\mathbf{1{,}05}\ \mathrm{V}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{max}&=V_{DD}-\lvert V_{GS3}\rvert+V_{T1}\\[4pt]
+&=2{,}5-1{,}05+0{,}55\\[4pt]
+&=\mathbf{2}\ \mathrm{V}
+\end{aligned}
+$$
+
+NMOS pár proto nezpracuje signál u země, PMOS pár u VDD [[19, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=21).
 
 **Zdroje k otázce**
 
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)
 - [19] ŠUBRT, O. *Mikropříkonové obvody – obvodové řešení, vlastnosti*: [[19, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=21)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).
 
@@ -472,14 +737,50 @@ Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rver
 >
 > Pro souhlasný signál má každá polovina ve zdroji $2R_{ss}$, zisk je $\frac{Rg_m}{1+2g_mR_{ss}}$ [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8). Diferenční zisk je $Rg_m$ [[4, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6) a poměr dá [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)
 > $$CMRR\approx2g_mR_{ss}$$
+>
+> ![Polovina páru pro rozdílový a souhlasný signál](magistr/B2M34NAIO/img/ustni-cmrr.svg)
+>
+> *Vlastní obrázek podle: [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*
 
 **Zkratky:** **CMRR** = potlačení souhlasného signálu (Common-Mode Rejection Ratio) · $R_{ss}$ = výstupní odpor zdroje proudu páru · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S]
 
 **📝 Vysvětlení**
 
-- Zdroj $R_{ss}$ nese proud obou polovin, proto ho každá vidí jako dvojnásobný *[vlastní odvození podle* [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*]*.
-- Diferenční signál společným zdrojem nehýbe, $R_{ss}$ se tam neuplatní *[vlastní úvaha]*.
-- Zlepší ho větší odpor zdroje (delší L, kaskoda) a symetrie. Na vyšších kmitočtech klesá, protože zdroj přemostí parazitní kapacita *[mimo podklady předmětu]*.
+**1. Rozdílový signál** [[4, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6): společný zdroj se nehýbe, $R_{ss}$ se neuplatní.
+
+$$
+A_d=R\,g_m
+$$
+
+**2. Souhlasný signál** [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8): $R_{ss}$ nese proud obou polovin, každá ho proto vidí jako $2R_{ss}$.
+
+$$
+\begin{aligned}
+A_{cm}&=\frac{R\,g_m}{1+2g_mR_{ss}}\\[4pt]
+&\approx\frac{R}{2R_{ss}}
+\end{aligned}
+$$
+
+**3. Poměr** [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)
+
+$$
+\begin{aligned}
+CMRR&=\frac{A_d}{A_{cm}}\\[4pt]
+&=1+2g_mR_{ss}\\[4pt]
+&\approx2g_mR_{ss}
+\end{aligned}
+$$
+
+**4. Příklad** *[vlastní výpočet]*: $g_m$ = 210 µS, $R_{ss}$ = 625 kΩ.
+
+$$
+\begin{aligned}
+CMRR&=2\cdot210\ \mu \mathrm{S}\cdot625\ \mathrm{k}\Omega \\[4pt]
+&=\mathbf{262}\ (48\ \mathrm{dB})
+\end{aligned}
+$$
+
+Zlepší ho větší odpor zdroje (delší L, kaskoda) a symetrie. Na vyšších kmitočtech klesá, protože zdroj přemostí parazitní kapacita *[mimo podklady předmětu]*.
 
 **Zdroje k otázce**
 
@@ -492,6 +793,10 @@ Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rver
 > **⚡ Rychlá odpověď**
 >
 > Má jediný uzel s velkou impedancí; dominantní pól dělá $C_L$ [[4, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14), [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16).
+>
+> ![Vliv větší zátěže na oba typy OZ](magistr/B2M34NAIO/img/ustni-bode-cl.svg)
+>
+> *Vlastní obrázek, tady platí horní graf [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)*
 
 **Zkratky:** **OTA** = transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud · $C_L$ = zatěžovací kapacita na výstupu · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S]
 
@@ -512,6 +817,10 @@ Dominantní pól je $\frac{1}{r_{out}C_L}$ a jednotkový zisk leží na $\omega_
 > **⚡ Rychlá odpověď**
 >
 > U plně diferenčního výstupu se zátěží z proudových zdrojů, jehož souhlasná úroveň není ničím určená [[4, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12).
+>
+> ![Plně diferenční OTA se smyčkou CMFB](magistr/B2M34NAIO/img/nis-fd-ota.svg)
+>
+> *Překresleno podle: [[6, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=39)*
 
 **Zkratky:** **CMFB** = zpětná vazba držící souhlasnou úroveň výstupů (Common-Mode Feedback)
 
@@ -536,7 +845,31 @@ Horní a dolní proudové zdroje se nikdy přesně neshodnou. Rozdíl teče do v
 
 **📝 Vysvětlení**
 
-$A_{v2}=g_{m6}(r_{ds6}\parallel r_{ds7}\parallel R_L)$ *[vlastní odvození podle* [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*]* a nejmenší odpor rozhoduje. Ve cvičení s $R_L$ = 100 kΩ měl 2. stupeň zisk jen 2,3 (7,3 dB), ačkoli samotné tranzistory by daly mnohem víc *[vlastní výsledek, domácí úkol hw05]*.
+**1. Zisk 2. stupně** *[vlastní odvození podle* [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*]*: z paralelních odporů rozhoduje nejmenší.
+
+$$
+A_{v2}=g_{m6}\,(r_{ds6}\parallel r_{ds7}\parallel R_L)
+$$
+
+**2. Čísla ze cvičení** *[vlastní výsledek, domácí úkol hw05]*: $R_L$ = 100 kΩ, odpor na výstupu vyjde 99 kΩ.
+
+$$
+\begin{aligned}
+g_m&=\frac{g_m}{I_D}\,I_D\\[4pt]
+&=9{,}26\cdot2{,}52\ \mu \mathrm{A}\\[4pt]
+&=\mathbf{23{,}3}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+A_{v2}&=g_m\,r_{out}\\[4pt]
+&=23{,}3\ \mu \mathrm{S}\cdot99\ \mathrm{k}\Omega \\[4pt]
+&=\mathbf{2{,}3}\ (7{,}3\ \mathrm{dB})
+\end{aligned}
+$$
+
+Delší L zvětší jen $r_{ds}$, a ty tu nic neurčují.
 
 **Zdroje k otázce**
 
@@ -551,16 +884,44 @@ $A_{v2}=g_{m6}(r_{ds6}\parallel r_{ds7}\parallel R_L)$ *[vlastní odvození podl
 >
 > $V_{GS}$ 2. stupně neodpovídá napětí na diodě zátěže. Řeší se stejnou proudovou hustotou M6 a M3/M4 [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25):
 > $$\frac{S_6}{S_4}=2\,\frac{S_7}{S_5}$$
+>
+> ![Dvoustupňový OZ: číslování a funkce tranzistorů](magistr/B2M34NAIO/img/oz-cislovani.svg)
+>
+> *Překresleno podle: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15), bez číselných hodnot*
 
 **Zkratky:** $S$ = poměr rozměrů W/L daného tranzistoru · $I_6$ = proud 2. stupně (M6) · $I_5$ = proud zdroje diferenčního páru (M5)
 
 **📝 Vysvětlení**
 
-V klidu má být $V_{SG6}=V_{SG4}$. Pak je $I_6=\frac{S_6}{S_4}\cdot\frac{I_5}{2}$ [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25) a zároveň $I_7=\frac{S_7}{S_5}I_5$. Z rovnosti $I_6=I_7$ plyne podmínka [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25). Když neplatí, výstup bez zpětné vazby se přilepí k napájení. Vzniká i bez mismatche, na rozdíl od náhodného offsetu *[vlastní úvaha]*.
+**1. V klidu** má být $V_{SG6}=V_{SG4}$. M4 vede polovinu $I_5$, proto [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
+
+$$
+I_6=\frac{S_6}{S_4}\cdot\frac{I_5}{2}
+$$
+
+**2. Zdroj M7** kopíruje proud M5:
+
+$$
+I_7=\frac{S_7}{S_5}\,I_5
+$$
+
+**3. Z rovnosti $I_6=I_7$** plyne podmínka [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
+
+$$
+\frac{S_6}{S_4}=2\,\frac{S_7}{S_5}
+$$
+
+**4. Kontrola na příkladu přednášky** *[vlastní výpočet]*: $S_6$ = 94, $S_4$ = 15, $S_7$ = 14, $S_5$ = 4,5.
+
+- levá strana: 94/15 = 6,27
+- pravá strana: 2 · 14/4,5 = 6,22 ✓
+
+Když podmínka neplatí, výstup bez zpětné vazby se přilepí k napájení. Vzniká i bez mismatche, na rozdíl od náhodného offsetu *[vlastní úvaha]*.
 
 **Zdroje k otázce**
 
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).
 
@@ -569,6 +930,10 @@ V klidu má být $V_{SG6}=V_{SG4}$. Pak je $I_6=\frac{S_6}{S_4}\cdot\frac{I_5}{2
 > **⚡ Rychlá odpověď**
 >
 > Na straně páru, která vede přímo do STAGE1 (dvě inverze za sebou). V číslování přednášky je to **M2** [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24).
+>
+> ![Dvoustupňový OZ: číslování a funkce tranzistorů](magistr/B2M34NAIO/img/oz-cislovani.svg)
+>
+> *Překresleno podle: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15), bez číselných hodnot*
 
 **Zkratky:** **OZ** = operační zesilovač · **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · **OTA** = transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud
 
@@ -579,6 +944,7 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 **Zdroje k otázce**
 
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).
 
@@ -592,20 +958,44 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 > - min. ICMR → M5 [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)
 > - PM a max. výstup → M6 [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9)
 > - min. výstup → M7 [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9)
+>
+> ![Dvoustupňový OZ: číslování a funkce tranzistorů](magistr/B2M34NAIO/img/oz-cislovani.svg)
+>
+> *Překresleno podle: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15), bez číselných hodnot*
 
 **Zkratky:** **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate) · $I_5$ = proud zdroje diferenčního páru (M5) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · **ICMR** = rozsah souhlasného vstupního napětí (Input Common-Mode Range) · **PM** = fázová bezpečnost (Phase Margin) · $C_C$ = kompenzační (Millerova) kapacita · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $S$ = poměr rozměrů W/L daného tranzistoru · $K'$ = technologická konstanta $\mu C_{ox}$ [A/V²] · $C_L$ = zatěžovací kapacita na výstupu · $I_6$ = proud 2. stupně (M6)
 
 **📝 Vysvětlení**
 
-- $I_5=SR\cdot C_C$ a $g_{m1}=GB\cdot C_C$, odtud $S_1=\frac{g_{m1}^2}{K_1'I_5}$ [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7). GB dosazuj v rad/s [[6, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11).
-- $C_C>0{,}22C_L$ a $g_{m6}=10g_{m1}$ zajistí PM 60° [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12).
-- $S_6=S_4\frac{g_{m6}}{g_{m4}}$ a $S_7=\frac{I_6}{I_5}S_5$ drží nulový systematický offset [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25).
+**1. Z rychlosti přeběhu proud** [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5)
+
+$$
+I_5=SR\cdot C_C
+$$
+
+**2. Z kmitočtu GB pár M1, M2** [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7); GB dosazuj v rad/s [[6, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11)
+
+$$
+g_{m1}=GB\cdot C_C,\qquad S_1=\frac{g_{m1}^2}{K_1'I_5}
+$$
+
+**3. Pro PM 60°** [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12)
+
+$$
+C_C>0{,}22\,C_L,\qquad g_{m6}=10\,g_{m1}
+$$
+
+**4. Pro nulový systematický offset** [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
+
+$$
+\begin{gathered}S_6=S_4\,\frac{g_{m6}}{g_{m4}}\\[6pt] S_7=S_5\,\frac{I_6}{I_5}\end{gathered}
+$$
 
 **Zdroje k otázce**
 
 - [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9)
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)
-- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5), [[6, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), [[6, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5), [[6, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), [[6, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12), [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).
 
@@ -614,6 +1004,10 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 > **⚡ Rychlá odpověď**
 >
 > Menší $I_5$ a $I_6$, větší $S_{1}$ a $S_6$, delší L, kaskody [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17), [[6, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30).
+>
+> ![Kaskódovaný první stupeň](magistr/B2M34NAIO/img/oz-kaskoda.svg)
+>
+> *Překresleno podle: [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31)*
 
 **Zkratky:** $I_5$ = proud zdroje diferenčního páru (M5) · $I_6$ = proud 2. stupně (M6) · $S$ = poměr rozměrů W/L daného tranzistoru · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $\lambda$ = modulace délky kanálu [1/V] · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate)
 
@@ -628,7 +1022,7 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$ [[6,
 **Zdroje k otázce**
 
 - [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=9)
-- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14), [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17), [[6, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30), [[6, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=32)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14), [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17), [[6, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30), [[6, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=32), [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md).
 
@@ -639,15 +1033,34 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$ [[6,
 > **⚡ Rychlá odpověď**
 >
 > $C_C$ se Millerovým jevem zvětší v uzlu 1. stupně (pól dolů) a na vysokých kmitočtech propojí drain a hradlo M6, takže výstup vidí odpor $1/g_{m6}$ (pól nahoru) [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20):
-> $$p_1\approx-\frac{1}{g_{m6}R_IR_{II}C_C},\qquad p_2\approx-\frac{g_{m6}}{C_L}$$
+> $$\begin{gathered}p_1\approx-\frac{1}{g_{m6}R_IR_{II}C_C}\\[6pt] p_2\approx-\frac{g_{m6}}{C_L}\end{gathered}$$
+>
+> ![Přenos OZ bez kompenzace a s ní](magistr/B2M34NAIO/img/oz-prenos-kompenzace.svg)
+>
+> *Vlastní výpočet pro příklad z přednášky; $C_I$ = 0,2 pF je můj odhad*
 
 **Zkratky:** $C_C$ = kompenzační (Millerova) kapacita · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $R_I$, $R_{II}$ = odpor na výstupu 1. a 2. stupně · $C_L$ = zatěžovací kapacita na výstupu · **PM** = fázová bezpečnost (Phase Margin) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
 
 **📝 Vysvětlení**
 
-- Bez kompenzace mají oba uzly velký odpor, póly leží blízko sebe a PM ≈ 0 [[5, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17), [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21).
-- V uzlu I se $C_C$ jeví jako $C_C(1+g_{m6}R_{II})$ *[vlastní odvození podle* [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)*]*.
-- Po rozštěpení je do průchodu nulou jen jeden pól a $GB=A_v\lvert p_1\rvert=\frac{g_{m1}}{C_C}$ [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21).
+**1. Bez kompenzace** mají oba uzly velký odpor, póly leží blízko sebe a PM ≈ 0 [[5, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17), [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21).
+
+**2. S $C_C$ jde první pól dolů:** v uzlu I se kapacita jeví zvětšená *[vlastní odvození podle* [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)*]*
+
+$$
+C_{ekv}=C_C\,(1+g_{m6}R_{II})
+$$
+
+**3. Druhý pól jde nahoru:** na vysokých kmitočtech $C_C$ spojí drain a hradlo M6, výstup vidí jen $1/g_{m6}$ [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20).
+
+**4. Výsledek:** do průchodu nulou je jen jeden pól [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)
+
+$$
+\begin{aligned}
+GB&=A_v\,\lvert p_1\rvert\\[4pt]
+&=\frac{g_{m1}}{C_C}
+\end{aligned}
+$$
 
 **Zdroje k otázce**
 
@@ -660,6 +1073,10 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$ [[6,
 > **⚡ Rychlá odpověď**
 >
 > Zvedá modul a ubírá fázi, tedy posune průchod nulou dál a zmenší PM *[vlastní úvaha]*. Leží na $z_1=+\frac{g_{m6}}{C_C}$ [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19).
+>
+> ![Malosignálový model dvoustupňového OZ](magistr/B2M34NAIO/img/oz-maly-signal.svg)
+>
+> *Překresleno podle: [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); $R_Z$ je navíc*
 
 **Zkratky:** **PM** = fázová bezpečnost (Phase Margin) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $C_C$ = kompenzační (Millerova) kapacita · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
 
@@ -680,12 +1097,28 @@ Vzniká přímou cestou signálu přes $C_C$ dopředu, která jde proti invertuj
 >
 > - **Jednostupňový:** na $C_L$ je dominantní pól; PM roste, GBW klesá [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16), *[vlastní úvaha]*.
 > - **Dvoustupňový:** klesne $p_2$; PM klesá [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), *[vlastní úvaha]*.
+>
+> ![Vliv větší zátěže na oba typy OZ](magistr/B2M34NAIO/img/ustni-bode-cl.svg)
+>
+> *Vlastní obrázek podle: [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)*
 
 **Zkratky:** $C_L$ = zatěžovací kapacita na výstupu · **OZ** = operační zesilovač · **PM** = fázová bezpečnost (Phase Margin) · **GBW** = totéž co GB, součin zisku a šířky pásma · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $C_C$ = kompenzační (Millerova) kapacita
 
 **📝 Vysvětlení**
 
-U jednostupňového je $GB=\frac{g_{m1}}{C_L}$ [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16), takže se průchod nulou vzdálí od vedlejších pólů. U dvoustupňového je $GB=\frac{g_{m1}}{C_C}$ [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21) a na $C_L$ skoro nezávisí, ale $p_2=-\frac{g_{m6}}{C_L}$ [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20) se k němu přiblíží. Oprava: větší $C_C$ nebo $g_{m6}$ [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17).
+**1. Jednostupňový** [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16): GB klesne a vzdálí se od vedlejších pólů, PM roste.
+
+$$
+GB=\frac{g_{m1}}{C_L}
+$$
+
+**2. Dvoustupňový** [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21): GB zůstane, ale pól $p_2$ se k němu přiblíží, PM klesá.
+
+$$
+GB=\frac{g_{m1}}{C_C},\qquad p_2=-\frac{g_{m6}}{C_L}
+$$
+
+**3. Oprava:** větší $C_C$ nebo $g_{m6}$ [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17).
 
 **Zdroje k otázce**
 
@@ -705,7 +1138,13 @@ U jednostupňového je $GB=\frac{g_{m1}}{C_L}$ [[4, s. 16]](pdfviewer.html?file=
 
 **📝 Vysvětlení**
 
-$GB=\frac{g_{m1}}{C_C}$ a $SR=\frac{I_5}{C_C}$ [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26). Abych je udržel, musím zvětšit $g_{m1}$ i $I_5$, tedy spotřebu *[vlastní úvaha]*. Proto volím $C_C$ těsně nad mezí $0{,}22C_L$ s rezervou na parazity [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4).
+Kapacita je ve jmenovateli obou rychlostí [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26):
+
+$$
+GB=\frac{g_{m1}}{C_C},\qquad SR=\frac{I_5}{C_C}
+$$
+
+Abych je udržel, musím zvětšit $g_{m1}$ i $I_5$, tedy spotřebu *[vlastní úvaha]*. Proto volím $C_C$ těsně nad mezí $0{,}22C_L$ s rezervou na parazity [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4).
 
 **Zdroje k otázce**
 
@@ -721,6 +1160,10 @@ $GB=\frac{g_{m1}}{C_C}$ a $SR=\frac{I_5}{C_C}$ [[5, s. 26]](pdfviewer.html?file=
 > **⚡ Rychlá odpověď**
 >
 > Nulový teplotní koeficient nastane, když se součet rovná extrapolovanému napětí zakázaného pásu křemíku [[22]](https://en.wikipedia.org/wiki/Bandgap_voltage_reference) plus malý člen s $U_T$ *[mimo podklady předmětu]*.
+>
+> ![CTAT, PTAT a výsledná křivost](magistr/B2M34NAIO/img/bgr-teplota.svg)
+>
+> *Překresleno podle: [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10); výsledná parabola [[9, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=23)*
 
 **Zkratky:** $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · $V_{BE}$ = napětí báze–emitor · **PTAT** = roste úměrně absolutní teplotě (Proportional To Absolute Temperature)
 
@@ -730,7 +1173,7 @@ $V_{REF}=V_{BE}+M\,U_T$ [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C
 
 **Zdroje k otázce**
 
-- [9] BARRI, D. *Bandgap Reference (Introduction)*: [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10)
+- [9] BARRI, D. *Bandgap Reference (Introduction)*: [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10), [[9, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=23)
 - [22] *Bandgap voltage reference*: [[22]](https://en.wikipedia.org/wiki/Bandgap_voltage_reference)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md).
@@ -740,6 +1183,10 @@ $V_{REF}=V_{BE}+M\,U_T$ [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C
 > **⚡ Rychlá odpověď**
 >
 > Vyrovná kolektorová napětí, a tím proudy [[9, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12), *[vlastní úvaha]*.
+>
+> ![Brokawova buňka](magistr/B2M34NAIO/img/brokaw.svg)
+>
+> *Překresleno podle: [[9, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12)*
 
 **Zkratky:** **OZ** = operační zesilovač · $\Delta V_{BE}$ = rozdíl napětí báze–emitor dvou tranzistorů · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · $N$ = poměr ploch bipolárních tranzistorů
 
@@ -758,6 +1205,10 @@ Se stejnými odpory $R_3=R_4$ znamená stejné kolektorové napětí stejné pro
 > **⚡ Rychlá odpověď**
 >
 > Obvod má i stabilní stav s nulovým proudem. Startup ho z něj vyvede a potom se odpojí *[mimo podklady předmětu]*.
+>
+> ![Startovací obvod](magistr/B2M34NAIO/img/bgr-startup.svg)
+>
+> *Mimo přednášky: vlastní schéma; náběh ve cvičení jen v simulaci [[14, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=18)*
 
 **Zkratky:** **OZ** = operační zesilovač · **VDD** = kladné napájení
 
@@ -781,11 +1232,33 @@ Bez proudu jsou obě větve stejné, OZ vidí nulový rozdíl a nic ho nenutí s
 
 **📝 Vysvětlení**
 
+**1. Výstup** *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*: odpory jsou tam jen jako poměr.
+
 $$
 V_{BGR}=V_{BE1}+2\frac{R_1}{R_2}U_T\ln N
 $$
 
-Změna všech odporů o +20 % sníží proud o 17 %, a $V_{BE}$ tedy klesne o $U_T\ln1{,}2\approx4{,}7$ mV *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*. Odpory se skládají ze stejných jednotek, aby seděl poměr [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28), *[vlastní úvaha]*.
+**2. Všechny odpory vzrostou o 20 %:** poměr zůstane, klesne proud *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*
+
+$$
+\begin{aligned}
+\frac{I_2}{I_1}&=\frac{1}{1{,}2}\\[4pt]
+&=0{,}83\\[4pt]
+&\Rightarrow\text{o }17\ \%\text{ méně}
+\end{aligned}
+$$
+
+**3. Vliv na $V_{BE}$** *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*
+
+$$
+\begin{aligned}
+\Delta V_{BE1}&=-U_T\ln1{,}2\\[4pt]
+&=-25{,}85\ \mathrm{mV}\cdot0{,}182\\[4pt]
+&=\mathbf{-4{,}7}\ \mathrm{mV}
+\end{aligned}
+$$
+
+Proti výstupu 1,2 V je to jen 0,4 % *[vlastní výpočet]*. Odpory se skládají ze stejných jednotek, aby seděl poměr [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28), *[vlastní úvaha]*.
 
 **Zdroje k otázce**
 
@@ -799,6 +1272,10 @@ Změna všech odporů o +20 % sníží proud o 17 %, a $V_{BE}$ tedy klesne o $U
 > **⚡ Rychlá odpověď**
 >
 > Vyruší se jen lineární člen [[22]](https://en.wikipedia.org/wiki/Bandgap_voltage_reference), v $V_{BE}$ zůstane $T\ln T$ *[mimo podklady předmětu]*.
+>
+> ![CTAT, PTAT a výsledná křivost](magistr/B2M34NAIO/img/bgr-teplota.svg)
+>
+> *Překresleno podle: [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10); výsledná parabola [[9, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=23)*
 
 **Zkratky:** $V_{BE}$ = napětí báze–emitor · **CTAT** = s teplotou klesá (Complementary To Absolute Temperature) · **PTAT** = roste úměrně absolutní teplotě (Proportional To Absolute Temperature)
 
@@ -808,7 +1285,7 @@ Vrchol leží tam, kde se sklony CTAT a PTAT právě rovnají [[9, s. 15]](pdfvi
 
 **Zdroje k otázce**
 
-- [9] BARRI, D. *Bandgap Reference (Introduction)*: [[9, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=15)
+- [9] BARRI, D. *Bandgap Reference (Introduction)*: [[9, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=15), [[9, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=10), [[9, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=23)
 - [14] BARRI, D. *Bandgap Reference (BGR) Theory + Simulation*: [[14, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=17)
 - [22] *Bandgap voltage reference*: [[22]](https://en.wikipedia.org/wiki/Bandgap_voltage_reference)
 
@@ -821,6 +1298,10 @@ Vrchol leží tam, kde se sklony CTAT a PTAT právě rovnají [[9, s. 15]](pdfvi
 > **⚡ Rychlá odpověď**
 >
 > Větší WL, PMOS vstup, chopper [[16, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23), *[mimo podklady předmětu]*.
+>
+> ![Spektrum vstupního šumu](magistr/B2M34NAIO/img/sum-spektrum.svg)
+>
+> *Vlastní ilustrační graf: bílá složka 53 nV/√Hz z příkladu níže, lomový kmitočet $f_c$ = 2 kHz je zvolený; složky podle [[16, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23)*
 
 **Zkratky:** **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · $K_f$ = konstanta blikavého šumu · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S]
 
@@ -840,18 +1321,38 @@ Hustota je $\frac{K_f}{C_{ox}WL}\cdot\frac1f$, takže rozhoduje **plocha**, ne p
 > **⚡ Rychlá odpověď**
 >
 > Náhodný mismatch a gradienty vyššího řádu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27), [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14).
+>
+> ![Uspořádání shodných tranzistorů](magistr/B2M34NAIO/img/matching.svg)
+>
+> *Překresleno podle: [[15, s. 29–30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29); 2D rozložení [[6, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21)*
 
 **Zkratky:** **ABBA** = prokládání se společným těžištěm obou tranzistorů · $V_{TH}$, $V_T$ = prahové napětí · $A_{VT}$ = Pelgromova konstanta technologie [mV·µm]
 
 **📝 Vysvětlení**
 
-ABBA má shodná těžiště, takže se vyruší lineární gradient: pozice A = 0 + 3, B = 1 + 2 [[15, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29). Kvadratický gradient už ne ($0+9\ne1+4$) *[vlastní odvození podle* [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14)*]*. Náhodný mismatch klesá jen s plochou, $\sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}}$: poloviční σ stojí čtyřnásobnou plochu [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14), [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38).
+**1. Lineární gradient** (hodnoty 0, 1, 2, 3) se vyruší, těžiště jsou stejná [[15, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29)
+
+- A: 0 + 3 = 3
+- B: 1 + 2 = 3 ✓
+
+**2. Kvadratický gradient** (hodnoty 0, 1, 4, 9) už ne *[vlastní odvození podle* [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14)*]*
+
+- A: 0 + 9 = 9
+- B: 1 + 4 = 5 ✗
+
+**3. Náhodný mismatch** klesá jen s plochou [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14), [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)
+
+$$
+\sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}}
+$$
+
+Poloviční σ stojí čtyřnásobnou plochu.
 
 **Zdroje k otázce**
 
 - [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14)
-- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)
-- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27), [[15, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38), [[6, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21)
+- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27), [[15, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29), [[15, s. 29–30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).
 
@@ -860,6 +1361,10 @@ ABBA má shodná těžiště, takže se vyruší lineární gradient: pozice A =
 > **⚡ Rychlá odpověď**
 >
 > Stejné okolí krajních prstů; na VSS/VDD, aby byly zavřené a neplavaly [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28), [[15, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=30).
+>
+> ![Uspořádání shodných tranzistorů](magistr/B2M34NAIO/img/matching.svg)
+>
+> *Překresleno podle: [[15, s. 29–30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29); 2D rozložení [[6, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21)*
 
 **Zkratky:** **VSS** = záporné napájení nebo zem · **VDD** = kladné napájení · **STI** = izolační příkop z oxidu (Shallow Trench Isolation) · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **VSSA** = zem analogové části · **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · **VDDA** = kladné napájení analogové části · **LVS** = porovnání layoutu se schématem (Layout vs. Schematic)
 
@@ -870,7 +1375,8 @@ Krajní prst se jinak leptá a má jiné mechanické napětí od STI [[15, s. 28
 **Zdroje k otázce**
 
 - [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24)
-- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=6), [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28), [[15, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=30), [[15, s. 34]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34)
+- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=6), [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28), [[15, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=30), [[15, s. 34]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34), [[15, s. 29–30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=21)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).
 
@@ -879,6 +1385,10 @@ Krajní prst se jinak leptá a má jiné mechanické napětí od STI [[15, s. 28
 > **⚡ Rychlá odpověď**
 >
 > Dlouhý kov připojený jen k hradlu; dioda nebo přeskok do vyššího kovu u hradla [[20]](https://en.wikipedia.org/wiki/Antenna_effect), [[15, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=43).
+>
+> ![Anténní efekt a obrana](magistr/B2M34NAIO/img/antenna.svg)
+>
+> *Mimo přednášky: vlastní schéma; ve cvičení je jen pravidlo [[15, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13)*
 
 **📝 Vysvětlení**
 
@@ -886,7 +1396,7 @@ Při plazmovém leptání sbírá kov náboj a ten projde tenkým oxidem [[20]](
 
 **Zdroje k otázce**
 
-- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=43)
+- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=43), [[15, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13)
 - [20] *Antenna effect*: [[20]](https://en.wikipedia.org/wiki/Antenna_effect)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [9](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F09-layout.md).
@@ -896,6 +1406,10 @@ Při plazmovém leptání sbírá kov náboj a ten projde tenkým oxidem [[20]](
 > **⚡ Rychlá odpověď**
 >
 > Posun $V_{TH}$ u hrany jámy; u páru jde rozdíl $V_{TH}$ přímo do offsetu [[15, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
+>
+> ![Odraz iontů a posun prahu u hrany jámy](magistr/B2M34NAIO/img/ustni-wpe.svg)
+>
+> *Vlastní obrázek, hodnoty podle [[15, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [[15, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=33), tvar křivky je jen přibližný*
 
 **Zkratky:** **WPE** = vliv blízké hrany jámy na práh (Well Proximity Effect) · $V_{TH}$, $V_T$ = prahové napětí
 
@@ -952,6 +1466,10 @@ Kapacita na výstupu 1. stupně a na výstupu OZ posune póly, nesymetrické odp
 > **⚡ Rychlá odpověď**
 >
 > Corners pro globální extrémy, Monte Carlo pro mismatch a výtěžnost. Potřebuji obojí [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9), [[2, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10).
+>
+> ![Corners a Monte Carlo](magistr/B2M34NAIO/img/corners.svg)
+>
+> *Vlastní obrázek k [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9) a [[2, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10)*
 
 **Zkratky:** **FS** = NMOS rychlý, PMOS pomalý · **PM** = fázová bezpečnost (Phase Margin) · **SS** = NMOS i PMOS pomalé (slow)
 
@@ -973,6 +1491,10 @@ Kapacita na výstupu 1. stupně a na výstupu OZ posune póly, nesymetrické odp
 > **⚡ Rychlá odpověď**
 >
 > Width, space, enclosure, overlap, extension [[2, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23).
+>
+> ![Pět pravidel DRC](magistr/B2M34NAIO/img/ustni-drc.svg)
+>
+> *Vlastní obrázek podle: [[2, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)*
 
 **Zkratky:** **DRC** = kontrola návrhových pravidel (Design Rule Check)
 
@@ -1031,6 +1553,10 @@ Zachycuje vlastnost ze specifikace ve spustitelné podobě a hlásí porušení 
 > **⚡ Rychlá odpověď**
 >
 > Black box vidí jen výstupy, chyba se tam musí dostat. White box kontroluje vnitřní stavy [[7, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10).
+>
+> ![Black box a white box](magistr/B2M34NAIO/img/ustni-black-white-box.svg)
+>
+> *Vlastní obrázek podle: [[7, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10)*
 
 **📝 Vysvětlení**
 
@@ -1085,6 +1611,10 @@ Code, FSM, expression a toggle coverage měří **implementaci** a nástroj je s
 > **⚡ Rychlá odpověď**
 >
 > Náhodné stimuly v povolených mezích, model a komparátor, funkční pokrytí; opakovatelnost přes semínko [[7, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=38), [[7, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=39), [[7, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=41).
+>
+> ![Náhodná verifikace s omezením](magistr/B2M34NAIO/img/ustni-crv.svg)
+>
+> *Vlastní obrázek podle: [[7, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=38), [[7, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=39)*
 
 **📝 Vysvětlení**
 

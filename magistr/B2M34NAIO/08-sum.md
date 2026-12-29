@@ -89,8 +89,33 @@ $$
 
 **Příklad.** $g_{m1}$ = 12,57 µS, $g_{m3}$ = 7,5 µS, $\gamma=\frac23$, 300 K (návrh z [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md)) *[vlastní zadání]*:
 
+**1. Příspěvek zátěže** jako násobek šumu páru
+
 $$
-\frac{\overline{v^2}}{\Delta f}=2\cdot\frac{1{,}656\cdot10^{-20}\cdot0{,}667}{12{,}57\cdot10^{-6}}\cdot1{,}597=2{,}81\cdot10^{-15}\ \text{V}^2/\text{Hz}\ \Rightarrow\ 53\ \text{nV}/\sqrt{\text{Hz}}
+\begin{aligned}
+k&=1+\frac{g_{m3}}{g_{m1}}\\[4pt]
+&=1+\frac{7{,}5}{12{,}57}\\[4pt]
+&=\mathbf{1{,}597}
+\end{aligned}
+$$
+
+**2. Hustota šumu na vstupu:** dvojka je za dva tranzistory páru, $4kT$ = 1,656·10⁻²⁰ J.
+
+$$
+\begin{aligned}
+\frac{\overline{v^2}}{\Delta f}&=2\cdot\frac{4kT\gamma}{g_{m1}}\cdot k\\[4pt]
+&=2\cdot\frac{1{,}656\cdot10^{-20}\cdot0{,}667}{12{,}57\cdot10^{-6}}\cdot1{,}597\\[4pt]
+&=\mathbf{2}{,}81\cdot10^{-15}\ \mathrm{V}^{2}/\mathrm{Hz}
+\end{aligned}
+$$
+
+**3. Odmocnina** dá obvyklou jednotku
+
+$$
+\begin{aligned}
+v_n&=\sqrt{2{,}81\cdot10^{-15}}\\[4pt]
+&=\mathbf{53}\ \mathrm{nV}/\sqrt{\mathrm{Hz}}
+\end{aligned}
 $$
 
 *Vlastní výpočet, vstupní vztah [[16, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23)*

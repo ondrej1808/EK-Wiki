@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350" width="400" height="350" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="90" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">rozdílový</text>
+<text x="90" y="42" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">signál</text>
+<polyline points="40,170 58,170" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="58,155 58,185" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="64,152 64,188" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="64,158 82,158 82,138" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="64,182 82,182 82,202" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="66,182 76,182" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="79.0,182.0 67.0,187.0 67.0,177.0" fill="#111"/>
+<text x="92" y="176" font-size="15" text-anchor="start" fill="#111" font-weight="bold"></text>
+<polyline points="82,66 82,138" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="74" y="82.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="97" y="108.0" font-size="16" text-anchor="start" fill="#111">R</text>
+<polyline points="68,66 96,66" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="82" cy="128" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="82,128 116,128" fill="none" stroke="#111" stroke-width="2"/>
+<text x="122" y="133" font-size="16" text-anchor="start" fill="#111">v<tspan dy="4" font-size="75%">o</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="36" y="160" font-size="16" text-anchor="middle" fill="#111">v<tspan dy="4" font-size="75%">id</tspan><tspan dy="-4">&#8203;</tspan>/2</text>
+<polyline points="68,214 96,214" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="73,220 91,220" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="78,226 86,226" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="82,202 82,214" fill="none" stroke="#111" stroke-width="2"/>
+<text x="82" y="250" font-size="15" text-anchor="middle" fill="#111">střídavá zem</text>
+<text x="290" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">souhlasný</text>
+<text x="290" y="42" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">signál</text>
+<polyline points="240,170 258,170" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="258,155 258,185" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="264,152 264,188" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="264,158 282,158 282,138" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="264,182 282,182 282,202" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="266,182 276,182" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="279.0,182.0 267.0,187.0 267.0,177.0" fill="#111"/>
+<text x="292" y="176" font-size="15" text-anchor="start" fill="#111" font-weight="bold"></text>
+<polyline points="282,66 282,138" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="274" y="82.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="297" y="108.0" font-size="16" text-anchor="start" fill="#111">R</text>
+<polyline points="268,66 296,66" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="282" cy="128" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="282,128 316,128" fill="none" stroke="#111" stroke-width="2"/>
+<text x="322" y="133" font-size="16" text-anchor="start" fill="#111">v<tspan dy="4" font-size="75%">o</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="236" y="160" font-size="16" text-anchor="middle" fill="#111">v<tspan dy="4" font-size="75%">cm</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="282,202 282,266" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="274" y="214.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="297" y="240.0" font-size="16" text-anchor="start" fill="#111">2R<tspan dy="4" font-size="75%">ss</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="268,266 296,266" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="273,272 291,272" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="278,278 286,278" fill="none" stroke="#111" stroke-width="2"/>
+<text x="90" y="318" font-size="16" text-anchor="middle" fill="#1f5fa8" font-weight="bold">zisk = R·g<tspan dy="4" font-size="75%">m</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="290" y="318" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="bold">zisk ≈ R / 2R<tspan dy="4" font-size="75%">ss</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="200,14 200,330" fill="none" stroke="#d9d9d9" stroke-width="2"/>
+</svg>

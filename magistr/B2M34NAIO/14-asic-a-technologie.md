@@ -86,12 +86,23 @@ Plně zákaznický návrh [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf
 *Vlastní obrázek podle [[2, s. 73]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)*
 
 $$
-N_{celk}(n)=N_{fix}+n\,c,\qquad n_{zvrat}=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}
+\begin{gathered}N_{celk}(n)=N_{fix}+n\,c\\[6pt] n_{zvrat}=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}\end{gathered}
 $$
 
 *Vlastní zápis grafu z [[2, s. 73]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)*
 
-$N_{fix}$ jsou jednorázové náklady (NRE: návrh, masky), $c$ cena kusu. Příklad (vlastní čísla): ASIC 400 000 + 8 Kč/ks, FPGA 5 000 + 200 Kč/ks → $n=\frac{395\,000}{192}\approx$ **2060 kusů** *[vlastní výpočet]*.
+$N_{fix}$ jsou jednorázové náklady (NRE: návrh, masky), $c$ cena kusu.
+
+**Příklad** s vlastními čísly *[vlastní výpočet]*: ASIC 400 000 Kč + 8 Kč/ks, FPGA 5 000 Kč + 200 Kč/ks.
+
+$$
+\begin{aligned}
+n&=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}\\[4pt]
+&=\frac{400\,000-5\,000}{200-8}\\[4pt]
+&=\frac{395\,000}{192}\\[4pt]
+&=\mathbf{2060}\ \text{kusů}
+\end{aligned}
+$$
 
 **Zdroje ke kapitole**
 

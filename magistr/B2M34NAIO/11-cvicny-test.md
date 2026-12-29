@@ -75,7 +75,69 @@ Specifikace → zapojení a simulace → layout (floorplan, umístění, propoje
 
 **📝 Vysvětlení**
 
-$W_2=\frac{2\cdot1\cdot50}{200\cdot0{,}04}$ = **12,5 µm**, $W_1$ = **2,5 µm** *[vlastní odvození podle* [[3, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=17)*]*. $r_{out}=\frac{1}{0{,}02\cdot50\,\mu}$ = **1 MΩ** *[vlastní odvození podle* [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)*]*, $V_{OUT(min)}$ = **0,2 V**, chyba $\lambda\Delta V_{DS}$ = **2 %** *[vlastní odvození podle* [[3, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7)*]*. Kaskoda: $g_m=\frac{2\cdot50\,\mu}{0{,}2}$ = 500 µS → $r_{out}\approx500\,\mu\cdot(1\,\text{M})^2$ = **500 MΩ**, $V_{OUT(min)}=0{,}5+0{,}4$ = **0,9 V** *[vlastní odvození podle* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=29)*]*.
+**1. Šířky** *[vlastní odvození podle* [[3, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=17)*]*
+
+$$
+\begin{aligned}
+W_2&=\frac{2\,L\,I_{OUT}}{K'\,V_{ON}^2}\\[4pt]
+&=\frac{2\cdot1\cdot50}{200\cdot0{,}2^2}\\[4pt]
+&=\mathbf{12{,}5}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+W_1&=\frac{W_2}{5}\\[4pt]
+&=\frac{12{,}5}{5}\\[4pt]
+&=\mathbf{2{,}5}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**2. Výstupní odpor** *[vlastní odvození podle* [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)*]*
+
+$$
+\begin{aligned}
+r_{out}&=\frac{1}{\lambda\,I_{OUT}}\\[4pt]
+&=\frac{1}{0{,}02\cdot50\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{1}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+**3. Minimum a chyba** *[vlastní odvození podle* [[3, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7)*]*: $V_{OUT(min)}=V_{ON}$ = 0,2 V.
+
+$$
+\begin{aligned}
+\frac{\Delta I}{I}&=\lambda\,\Delta V_{DS}\\[4pt]
+&=0{,}02\cdot1\\[4pt]
+&=\mathbf{2}\ \%
+\end{aligned}
+$$
+
+**4. Kaskoda** *[vlastní odvození podle* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=29)*]*
+
+$$
+\begin{aligned}
+g_m&=\frac{2I_{OUT}}{V_{ON}}\\[4pt]
+&=\frac{2\cdot50\ \mu \mathrm{A}}{0{,}2\ \mathrm{V}}\\[4pt]
+&=\mathbf{500}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+r_{out}&=g_m\,r_{ds}^2\\[4pt]
+&=500\ \mu \mathrm{S}\cdot(1\ \mathrm{M}\Omega )^2\\[4pt]
+&=\mathbf{500}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{OUT(min)}&=V_T+2V_{ON}\\[4pt]
+&=0{,}5+2\cdot0{,}2\\[4pt]
+&=\mathbf{0{,}9}\ \mathrm{V}
+\end{aligned}
+$$
 
 **Zdroje k otázce**
 
@@ -96,7 +158,75 @@ $W_2=\frac{2\cdot1\cdot50}{200\cdot0{,}04}$ = **12,5 µm**, $W_1$ = **2,5 µm** 
 
 **📝 Vysvětlení**
 
-Odvození v [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md): $G=Rg_m$ [[4, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6), $CMRR=1+2g_mR_{ss}$ *[vlastní odvození podle* [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*]*. Čísla: $g_{m1}=\sqrt{110\cdot10\cdot40}$ = **210 µS** *[vlastní odvození podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)*]*; $r_{out}=\frac{1}{20\,\mu\cdot0{,}09}$ = **556 kΩ** *[vlastní odvození podle* [[4, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15)*]*; $A_v$ = **117** (41,3 dB) *[vlastní odvození podle* [[4, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15)*]*; $GB=\frac{210\,\mu}{2\,\text{p}}$ = 105 Mrad/s = **16,7 MHz** *[vlastní odvození podle* [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)*]*; $SR=\frac{40\,\mu}{2\,\text{p}}$ = **20 V/µs** *[vlastní odvození podle* [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6)*]*; $R_{ss}=\frac{1}{0{,}04\cdot40\,\mu}$ = 625 kΩ → CMRR ≈ **262** (48 dB) *[vlastní odvození podle* [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*]*.
+Odvození $G=R\,g_m$ [[4, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6) a $CMRR=1+2g_mR_{ss}$ *[vlastní odvození podle* [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*]* je v [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md).
+
+**1. Transkonduktance** *[vlastní odvození podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)*]*
+
+$$
+\begin{aligned}
+g_{m1}&=\sqrt{K'\,S\,I_5}\\[4pt]
+&=\sqrt{110\cdot10\cdot40}\\[4pt]
+&=\mathbf{210}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+**2. Výstupní odpor:** každou větví teče polovina $I_5$, tedy 20 µA *[vlastní odvození podle* [[4, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15)*]*
+
+$$
+\begin{aligned}
+r_{out}&=\frac{1}{\frac{I_5}{2}(\lambda_2+\lambda_4)}\\[4pt]
+&=\frac{1}{20\ \mu \mathrm{A}\cdot0{,}09}\\[4pt]
+&=\mathbf{556}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**3. Zisk** *[vlastní odvození podle* [[4, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15)*]*
+
+$$
+\begin{aligned}
+A_v&=g_{m1}\,r_{out}\\[4pt]
+&=210\ \mu \mathrm{S}\cdot556\ \mathrm{k}\Omega \\[4pt]
+&=\mathbf{117}\ (41{,}3\ \mathrm{dB})
+\end{aligned}
+$$
+
+**4. Kmitočet jednotkového zisku** *[vlastní odvození podle* [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)*]*
+
+$$
+\begin{aligned}
+GB&=\frac{g_{m1}}{2\pi\,C_L}\\[4pt]
+&=\frac{210\ \mu \mathrm{S}}{2\pi\cdot2\ \mathrm{pF}}\\[4pt]
+&=\mathbf{16{,}7}\ \mathrm{MHz}
+\end{aligned}
+$$
+
+**5. Rychlost přeběhu** *[vlastní odvození podle* [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6)*]*
+
+$$
+\begin{aligned}
+SR&=\frac{I_5}{C_L}\\[4pt]
+&=\frac{40\ \mu \mathrm{A}}{2\ \mathrm{pF}}\\[4pt]
+&=\mathbf{20}\ \mathrm{V}/\mu \mathrm{s}
+\end{aligned}
+$$
+
+**6. CMRR** *[vlastní odvození podle* [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*]*
+
+$$
+\begin{aligned}
+R_{ss}&=\frac{1}{\lambda\,I_5}\\[4pt]
+&=\frac{1}{0{,}04\cdot40\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{625}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+CMRR&=2\,g_{m1}\,R_{ss}\\[4pt]
+&=2\cdot210\ \mu \mathrm{S}\cdot625\ \mathrm{k}\Omega \\[4pt]
+&=\mathbf{262}\ (48\ \mathrm{dB})
+\end{aligned}
+$$
 
 **Zdroje k otázce**
 
@@ -119,22 +249,149 @@ Odvození v [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md
 
 **📝 Vysvětlení**
 
-Kontrola $C_C$: $0{,}22\cdot5$ = 1,1 pF < 2 pF ✓ *[vlastní odvození podle* [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)*]*
+**1. Kontrola $C_C$** *[vlastní odvození podle* [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)*]*: zadané 2 pF stačí ✓
 
-| Veličina a zdroj vztahu | Výpočet (vlastní) | Volba |
-|---|---|---|
-| $I_5$ [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5) | $10^7\cdot2\cdot10^{-12}$ | **20 µA** |
-| $S_3=S_4$ [[6, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6) | $\frac{20}{50(2{,}5-1{,}8-0{,}85+0{,}55)^2}$ = 2,5 | **3** |
-| $g_{m1}$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) | $2\pi\cdot5\cdot10^6\cdot2\cdot10^{-12}$ | **62,8 µS** |
-| $S_1=S_2$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) | $\frac{62{,}8^2}{110\cdot20}$ = 1,8 | **2** |
-| $V_{DS5(sat)}$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) | $1{,}5-\sqrt{\frac{20}{110\cdot2}}-0{,}85$ | 0,35 V |
-| $S_5$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) | $\frac{40}{110\cdot0{,}348^2}$ | **3** |
-| $g_{m6}$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12) | $\max(628;\ 2{,}2\cdot62{,}8\cdot2{,}5=346)$ | **628 µS** |
-| $S_6$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) | $g_{m4}=\sqrt{50\cdot3\cdot20}$ = 54,8 µS; $3\cdot\frac{628}{54{,}8}$ | **34** |
-| $I_6$ [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7) | $\frac{628^2}{2\cdot50\cdot34}$ | **116 µA** |
-| $S_7$ [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8) | $3\cdot\frac{116}{20}$ = 17,4 | **17** |
+$$
+\begin{aligned}
+C_{C(min)}&=0{,}22\,C_L\\[4pt]
+&=0{,}22\cdot5\\[4pt]
+&=\mathbf{1{,}1}\ \mathrm{pF}
+\end{aligned}
+$$
 
-$A_v=\frac{2\cdot62{,}8\cdot628}{20\cdot0{,}09\cdot116\cdot0{,}09}$ ≈ **4200** (72,5 dB) ✓ *[vlastní odvození podle* [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)*]*; $P=5\cdot136\,\mu$ = **0,68 mW** ✓ *[vlastní odvození podle* [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)*]*; $\Phi_M=90-\arctan\frac{31{,}4}{125{,}7}-\arctan0{,}1$ = **70°** ✓ *[vlastní odvození podle* [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)*]*; offset: $\frac{34}{3}=11{,}3=\frac{2\cdot17}{3}$ ✓ *[vlastní odvození podle* [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)*]*.
+**2. Proud páru** *[vlastní odvození podle* [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5)*]*
+
+$$
+\begin{aligned}
+I_5&=SR\cdot C_C\\[4pt]
+&=10^7\cdot2\cdot10^{-12}\\[4pt]
+&=\mathbf{20}\ \mu \mathrm{A}
+\end{aligned}
+$$
+
+**3. Zátěž M3, M4** *[vlastní odvození podle* [[6, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6)*]*
+
+$$
+\begin{aligned}
+S_{3{,}4}&=\frac{I_5}{K_P'\,(V_{DD}-V_{in(max)}-\lvert V_{T3}\rvert+V_{T1})^2}\\[4pt]
+&=\frac{20}{50\,(2{,}5-1{,}8-0{,}85+0{,}55)^2}\\[4pt]
+&=\mathbf{2{,}5}\to\mathbf{3}
+\end{aligned}
+$$
+
+**4. Pár M1, M2** *[vlastní odvození podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)*]*
+
+$$
+\begin{aligned}
+g_{m1}&=2\pi\,GB\,C_C\\[4pt]
+&=2\pi\cdot5\cdot10^6\cdot2\cdot10^{-12}\\[4pt]
+&=\mathbf{62{,}8}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+S_{1{,}2}&=\frac{g_{m1}^2}{K_N'\,I_5}\\[4pt]
+&=\frac{62{,}8^2}{110\cdot20}\\[4pt]
+&=\mathbf{1{,}8}\to\mathbf{2}
+\end{aligned}
+$$
+
+**5. Zdroj M5** *[vlastní odvození podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)*]*
+
+$$
+\begin{aligned}
+V_{DS5}&=V_{in(min)}-V_{SS}-\sqrt{\frac{I_5}{K_N'S_1}}-V_{T1}\\[4pt]
+&=1{,}5-\sqrt{\frac{20}{110\cdot2}}-0{,}85\\[4pt]
+&=\mathbf{0{,}35}\ \mathrm{V}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+S_5&=\frac{2I_5}{K_N'\,V_{DS5}^2}\\[4pt]
+&=\frac{2\cdot20}{110\cdot0{,}348^2}\\[4pt]
+&=\mathbf{3}
+\end{aligned}
+$$
+
+**6. Druhý stupeň** *[vlastní odvození podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12)*]*: druhá podmínka $2{,}2\,g_{m1}C_L/C_C$ chce jen 346 µS.
+
+$$
+\begin{aligned}
+g_{m6}&=10\,g_{m1}\\[4pt]
+&=10\cdot62{,}8\\[4pt]
+&=\mathbf{628}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+g_{m4}&=\sqrt{K_P'\,S_4\,I_5}\\[4pt]
+&=\sqrt{50\cdot3\cdot20}\\[4pt]
+&=\mathbf{54{,}8}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+S_6&=S_4\,\frac{g_{m6}}{g_{m4}}\\[4pt]
+&=3\cdot\frac{628}{54{,}8}\\[4pt]
+&=\mathbf{34}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+I_6&=\frac{g_{m6}^2}{2K_P'\,S_6}\\[4pt]
+&=\frac{628^2}{2\cdot50\cdot34}\\[4pt]
+&=\mathbf{116}\ \mu \mathrm{A}
+\end{aligned}
+$$
+
+**7. Zdroj M7** *[vlastní odvození podle* [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)*]*
+
+$$
+\begin{aligned}
+S_7&=S_5\,\frac{I_6}{I_5}\\[4pt]
+&=3\cdot\frac{116}{20}\\[4pt]
+&=\mathbf{17{,}4}\to\mathbf{17}
+\end{aligned}
+$$
+
+**8. Kontrola zisku a příkonu** *[vlastní odvození podle* [[6, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)*]* ✓
+
+$$
+\begin{aligned}
+A_v&=\frac{2\,g_{m1}\,g_{m6}}{I_5(\lambda_N+\lambda_P)\,I_6(\lambda_N+\lambda_P)}\\[4pt]
+&=\frac{2\cdot62{,}8\cdot628}{20\cdot0{,}09\cdot116\cdot0{,}09}\\[4pt]
+&=\mathbf{4200}\ (72{,}5\ \mathrm{dB})
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P&=(V_{DD}-V_{SS})(I_5+I_6)\\[4pt]
+&=5\cdot136\ \mu \mathrm{W}\\[4pt]
+&=\mathbf{0{,}68}\ \mathrm{mW}
+\end{aligned}
+$$
+
+**9. Kontrola fázové jistoty** *[vlastní odvození podle* [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)*]* ✓
+
+$$
+\begin{aligned}
+\Phi_M&=90^\circ-\arctan\frac{GB}{p_2}-\arctan\frac{GB}{z_1}\\[4pt]
+&=90^\circ-\arctan\frac{31{,}4}{125{,}7}-\arctan0{,}1\\[4pt]
+&=\mathbf{70}^\circ
+\end{aligned}
+$$
+
+**10. Kontrola offsetu** *[vlastní odvození podle* [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)*]* ✓
+
+$$
+\frac{S_6}{S_4}=\frac{34}{3}=11{,}3\qquad\frac{2S_7}{S_5}=\frac{2\cdot17}{3}=11{,}3
+$$
 
 **Zdroje k otázce**
 
@@ -173,7 +430,15 @@ $p_1=-\frac{1}{g_{m6}R_IR_{II}C_C}$, $p_2=-\frac{g_{m6}}{C_L}$, $z_1=+\frac{g_{m
 
 **📝 Vysvětlení**
 
-Srovnání typů [[2, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35) je v [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md). $n=\frac{600\,000-10\,000}{250-10}$ = **2459 kusů** (zaokrouhleno nahoru) *[vlastní úvaha]*.
+Srovnání typů [[2, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35) je v [kap. 14](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F14-asic-a-technologie.md). Bod zvratu *[vlastní úvaha]*, zaokrouhleno nahoru:
+
+$$
+\begin{aligned}
+n&=\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}\\[4pt]
+&=\frac{600\,000-10\,000}{250-10}\\[4pt]
+&=\mathbf{2459}\ \text{kusů}
+\end{aligned}
+$$
 
 **Zdroje k otázce**
 
@@ -214,7 +479,25 @@ Assertion: vždy platné tvrzení uvnitř návrhu, nesyntetizuje se, hlásí chy
 
 **📝 Vysvětlení**
 
-$\sigma^2=\frac{A_{VT}^2}{WL}+S_{VT}^2D^2$ [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14). $WL=6{,}45^2$ = 41,6 µm² → W = **41,6 µm**; pro 0,5 mV **4×** větší plocha *[vlastní odvození podle* [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)*]*. Corners posunou oba tranzistory stejně, rozdíl ukáže až Monte Carlo [[2, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10), *[vlastní úvaha]*.
+**1. Vztah** [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14); druhý člen je vzdálenost, u sousedů ho zanedbám.
+
+$$
+\sigma^2=\frac{A_{VT}^2}{WL}+S_{VT}^2D^2
+$$
+
+**2. Plocha pro σ = 1 mV** *[vlastní odvození podle* [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)*]*
+
+$$
+\begin{aligned}
+WL&=\frac{A_{VT}^2}{\sigma^2}\\[4pt]
+&=\frac{6{,}45^2}{1^2}\\[4pt]
+&=\mathbf{41{,}6}\ \mu \mathrm{m}^{2}
+\end{aligned}
+$$
+
+S L = 1 µm je tedy W = 41,6 µm. Pro 0,5 mV vyjde plocha **4×** větší.
+
+**3. Corners** posunou oba tranzistory stejně, rozdíl ukáže až Monte Carlo [[2, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10), *[vlastní úvaha]*.
 
 **Zdroje k otázce**
 
@@ -235,7 +518,63 @@ $\sigma^2=\frac{A_{VT}^2}{WL}+S_{VT}^2D^2$ [[2, s. 14]](pdfviewer.html?file=magi
 
 **📝 Vysvětlení**
 
-$IC=\frac{2}{0{,}3883\cdot10}=0{,}515$ → střední inverze *[vlastní odvození podle* [[10, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16)*]*. $\frac{g_m}{I_D}=28{,}55\cdot\frac{2}{1+1{,}749}=20{,}8$ V⁻¹ → $g_m$ = **41,5 µS** *[mimo podklady předmětu]*. $V_{DSAT}=25{,}85(2\cdot0{,}875+3)$ = **123 mV** *[mimo podklady předmětu]*. $r_o=18/2\,\mu$ = **9 MΩ** *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*. $A_i=374$ = **51,5 dB** *[vlastní odvození podle* [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)*]*.
+**1. Inverzní koeficient** *[vlastní odvození podle* [[10, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16)*]*: vychází střední inverze.
+
+$$
+\begin{aligned}
+IC&=\frac{I_D}{I_\square\,W/L}\\[4pt]
+&=\frac{2}{0{,}3883\cdot10}\\[4pt]
+&=\mathbf{0{,}515}
+\end{aligned}
+$$
+
+**2. Transkonduktance** *[mimo podklady předmětu]*
+
+$$
+\begin{aligned}
+\frac{g_m}{I_D}&=\frac{1}{nU_T}\cdot\frac{2}{1+\sqrt{1+4IC}}\\[4pt]
+&=28{,}55\cdot\frac{2}{1+1{,}749}\\[4pt]
+&=\mathbf{20{,}8}\ \mathrm{V}^{-1}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+g_m&=\frac{g_m}{I_D}\,I_D\\[4pt]
+&=20{,}8\cdot2\ \mu \mathrm{A}\\[4pt]
+&=\mathbf{41{,}5}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+**3. Saturační napětí** *[mimo podklady předmětu]*
+
+$$
+\begin{aligned}
+V_{DSAT}&=U_T\left(2\sqrt{IC+0{,}25}+3\right)\\[4pt]
+&=25{,}85\,(2\cdot0{,}875+3)\\[4pt]
+&=\mathbf{123}\ \mathrm{mV}
+\end{aligned}
+$$
+
+**4. Výstupní odpor** *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*
+
+$$
+\begin{aligned}
+r_o&=\frac{V_A}{I_D}\\[4pt]
+&=\frac{18\ \mathrm{V}}{2\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{9}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+**5. Vlastní zisk** *[vlastní odvození podle* [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)*]*
+
+$$
+\begin{aligned}
+A_i&=g_m\,r_o\\[4pt]
+&=41{,}5\ \mu \mathrm{S}\cdot9\ \mathrm{M}\Omega \\[4pt]
+&=\mathbf{374}\ (51{,}5\ \mathrm{dB})
+\end{aligned}
+$$
 
 **Zdroje k otázce**
 
@@ -254,7 +593,53 @@ $IC=\frac{2}{0{,}3883\cdot10}=0{,}515$ → střední inverze *[vlastní odvozen�
 
 **📝 Vysvětlení**
 
-Odvození v [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md). $\Delta V_{BE}=25{,}85\cdot\ln10$ = 59,5 mV → $R_2$ = **14,9 kΩ** *[vlastní odvození podle* [[9, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=8), [[9, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=18)*]*. TC = 0,1985 mV/K → $M=2/0{,}1985=10{,}08$ → $R_1=M R_2/2$ = **75,0 kΩ** *[vlastní odvození podle* [[9, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16), [[9, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=18)*]*. $V_{BGR}=0{,}60+10{,}08\cdot0{,}0595$ = **1,200 V** *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*.
+Odvození je v [kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md).
+
+**1. Odpor $R_2$** *[vlastní odvození podle* [[9, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=8), [[9, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=18)*]*
+
+$$
+\begin{aligned}
+\Delta V_{BE}&=U_T\ln N\\[4pt]
+&=25{,}85\ \mathrm{mV}\cdot\ln10\\[4pt]
+&=\mathbf{59{,}5}\ \mathrm{mV}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+R_2&=\frac{\Delta V_{BE}}{I}\\[4pt]
+&=\frac{59{,}5\ \mathrm{mV}}{4\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{14{,}9}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**2. Odpor $R_1$** *[vlastní odvození podle* [[9, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16), [[9, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=18)*]*
+
+$$
+\begin{aligned}
+M&=\frac{\lvert TC_{V_{BE}}\rvert}{TC_{\Delta V_{BE}}}\\[4pt]
+&=\frac{2}{0{,}1985}\\[4pt]
+&=\mathbf{10{,}08}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+R_1&=\frac{M\,R_2}{2}\\[4pt]
+&=\frac{10{,}08\cdot14{,}9\ \mathrm{k}\Omega }{2}\\[4pt]
+&=\mathbf{75{,}0}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**3. Výstupní napětí** *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*
+
+$$
+\begin{aligned}
+V_{BGR}&=V_{BE1}+M\,\Delta V_{BE}\\[4pt]
+&=0{,}60+10{,}08\cdot0{,}0595\\[4pt]
+&=\mathbf{1{,}200}\ \mathrm{V}
+\end{aligned}
+$$
 
 **Zdroje k otázce**
 

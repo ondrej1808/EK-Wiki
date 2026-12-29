@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 575" width="400" height="575" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="26" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Zrcadlo: stejné V<tspan dy="4" font-size="75%">GS</tspan><tspan dy="-4">&#8203;</tspan>, liší se proud</text>
+<polyline points="150,240 150,56" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="150" y="260" font-size="15" text-anchor="middle" fill="#111">1</text>
+<polyline points="238,240 238,56" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="238" y="260" font-size="15" text-anchor="middle" fill="#111">2</text>
+<polyline points="326,240 326,56" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="326" y="260" font-size="15" text-anchor="middle" fill="#111">3</text>
+<polyline points="62,213 352.4,213" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<polyline points="62,186 352.4,186" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="54" y="191" font-size="15" text-anchor="end" fill="#111">2</text>
+<polyline points="62,159 352.4,159" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<polyline points="62,132 352.4,132" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="54" y="137" font-size="15" text-anchor="end" fill="#111">4</text>
+<polyline points="62,105 352.4,105" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<polyline points="62,78 352.4,78" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="54" y="83" font-size="15" text-anchor="end" fill="#111">6</text>
+<polyline points="62,240 365.6,240" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="368.6,240.0 356.6,245.0 356.6,235.0" fill="#111"/>
+<polyline points="62,240 62,52" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="62.0,49.0 67.0,61.0 57.0,61.0" fill="#111"/>
+<text x="72" y="58" font-size="15" text-anchor="start" fill="#111">ΔI/I [%]</text>
+<text x="365.6" y="280" font-size="15" text-anchor="end" fill="#111">ΔV [mV]</text>
+<polyline points="62,240 283.76,69.9" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<text x="155.76" y="78.9" font-size="15" text-anchor="start" fill="#1f5fa8" font-weight="bold">slabá: 25 V⁻¹</text>
+<polyline points="150,240 150,172.5" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="150,172.5 62,172.5" fill="none" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="164" y="181.95" font-size="16" text-anchor="start" fill="#1f5fa8" font-weight="bold">2,5 %</text>
+<circle cx="150" cy="172.5" r="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"/>
+<polyline points="62,240 343.6,170.88" fill="none" stroke="#c0392b" stroke-width="3"/>
+<text x="352.4" y="150.9" font-size="15" text-anchor="end" fill="#c0392b" font-weight="bold">silná: 8 V⁻¹</text>
+<polyline points="150,240 150,218.4" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="150,218.4 62,218.4" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="164" y="235" font-size="16" text-anchor="start" fill="#c0392b" font-weight="bold">0,8 %</text>
+<circle cx="150" cy="218.4" r="4" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="200" y="314" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Pár: stejný proud, liší se V<tspan dy="4" font-size="75%">GS</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="150,528 150,344" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="150" y="548" font-size="15" text-anchor="middle" fill="#111">1</text>
+<polyline points="238,528 238,344" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="238" y="548" font-size="15" text-anchor="middle" fill="#111">2</text>
+<polyline points="326,528 326,344" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="326" y="548" font-size="15" text-anchor="middle" fill="#111">3</text>
+<polyline points="62,501 352.4,501" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<polyline points="62,474 352.4,474" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="54" y="479" font-size="15" text-anchor="end" fill="#111">2</text>
+<polyline points="62,447 352.4,447" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<polyline points="62,420 352.4,420" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="54" y="425" font-size="15" text-anchor="end" fill="#111">4</text>
+<polyline points="62,393 352.4,393" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<polyline points="62,366 352.4,366" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<text x="54" y="371" font-size="15" text-anchor="end" fill="#111">6</text>
+<polyline points="62,528 365.6,528" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="368.6,528.0 356.6,533.0 356.6,523.0" fill="#111"/>
+<polyline points="62,528 62,340" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="62.0,337.0 67.0,349.0 57.0,349.0" fill="#111"/>
+<text x="72" y="346" font-size="15" text-anchor="start" fill="#111">ΔI/I [%]</text>
+<text x="365.6" y="568" font-size="15" text-anchor="end" fill="#111">ΔV [mV]</text>
+<polyline points="62,528 283.76,357.9" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<text x="155.76" y="366.9" font-size="15" text-anchor="start" fill="#1f5fa8" font-weight="bold">slabá: 25 V⁻¹</text>
+<polyline points="62,474 132.4,474" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="132.4,474 132.4,528" fill="none" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="67" y="466" font-size="16" text-anchor="start" fill="#1f5fa8" font-weight="bold">0,8 mV</text>
+<circle cx="132.4" cy="474" r="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"/>
+<polyline points="62,528 343.6,458.88" fill="none" stroke="#c0392b" stroke-width="3"/>
+<text x="352.4" y="438.9" font-size="15" text-anchor="end" fill="#c0392b" font-weight="bold">silná: 8 V⁻¹</text>
+<polyline points="62,474 282.0,474" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="282.0,474 282.0,528" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="288.0" y="520" font-size="16" text-anchor="start" fill="#c0392b" font-weight="bold">2,5 mV</text>
+<circle cx="282.0" cy="474" r="4" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+</svg>

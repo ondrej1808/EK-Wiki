@@ -225,14 +225,43 @@ $$
 První člen je náhodný (plocha), druhý systematický: $D$ je **vzdálenost** prvků, $S_P$ citlivost na gradient [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14). Proto shodné tranzistory dělám velké **a** blízko sebe. Pro sousední prvky zůstane [[6, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37), [[2, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10)
 
 $$
-\sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}},\qquad \sigma\!\left(\frac{\Delta\beta}{\beta}\right)=\frac{A_\beta}{\sqrt{WL}}
+\begin{gathered}\sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}}\\[6pt] \sigma\!\left(\frac{\Delta\beta}{\beta}\right)=\frac{A_\beta}{\sqrt{WL}}\end{gathered}
 $$
 
 > [!important] Rozdíl dvojice, nebo jeden tranzistor?
 >
 > $A_{VT}/\sqrt{WL}$ je rozptyl **rozdílu dvojice**. Jednomu tranzistoru přísluší $A_{VT}/\sqrt{2WL}$ [[2, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10).
 
-**Příklad z přednášky [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38):** PMOS 18,6/0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\beta$ = 1,19 %·µm. Plocha 11,9 µm² → $\sigma^2_{VT}$ = 3,49 mV², $\sigma$ = **1,87 mV**; $\sigma_\beta$ = **0,34 %**.
+**Příklad z přednášky** [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38): PMOS 18,6/0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\beta$ = 1,19 %·µm.
+
+**1. Plocha hradla**
+
+$$
+\begin{aligned}
+WL&=18{,}6\cdot0{,}64\\[4pt]
+&=\mathbf{11{,}9}\ \mu \mathrm{m}^{2}
+\end{aligned}
+$$
+
+**2. Rozptyl prahu**
+
+$$
+\begin{aligned}
+\sigma(\Delta V_{TH})&=\frac{A_{VT}}{\sqrt{WL}}\\[4pt]
+&=\frac{6{,}45}{\sqrt{11{,}9}}\\[4pt]
+&=\mathbf{1{,}87}\ \mathrm{mV}
+\end{aligned}
+$$
+
+**3. Rozptyl zesílení**
+
+$$
+\begin{aligned}
+\sigma\!\left(\frac{\Delta\beta}{\beta}\right)&=\frac{A_\beta}{\sqrt{WL}}\\[4pt]
+&=\frac{1{,}19}{\sqrt{11{,}9}}\\[4pt]
+&=\mathbf{0{,}34}\ \%
+\end{aligned}
+$$
 
 Pro 180nm uzel bývá $A_{VT}$ řádově 3–5 mV·µm (zhruba 1 mV·µm na 1 nm oxidu) *[mimo podklady předmětu]*; příklady níže počítají s 5 mV·µm a 1 %·µm jako s předpokladem.
 

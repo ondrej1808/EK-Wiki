@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 370" width="400" height="370" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="24" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Black box: vidím jen výstup</text>
+<rect x="80" y="42" width="240" height="84" fill="#666" stroke="#111" stroke-width="2"/>
+<polyline points="16,84 74,84" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="77.0,84.0 65.0,89.0 65.0,79.0" fill="#111"/>
+<polyline points="320,84 378,84" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="381.0,84.0 369.0,89.0 369.0,79.0" fill="#111"/>
+<text x="44" y="74" font-size="15" text-anchor="middle" fill="#111">vstup</text>
+<text x="352" y="74" font-size="15" text-anchor="middle" fill="#111">výstup</text>
+<rect x="100" y="64" width="54" height="40" fill="#888" stroke="#111" stroke-width="2"/>
+<rect x="172" y="64" width="54" height="40" fill="#888" stroke="#111" stroke-width="2"/>
+<rect x="244" y="64" width="54" height="40" fill="#888" stroke="#111" stroke-width="2"/>
+<polyline points="154,84 172,84" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="226,84 244,84" fill="none" stroke="#111" stroke-width="2"/>
+<text x="127" y="90" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">✗</text>
+<text x="200" y="150" font-size="15" text-anchor="middle" fill="#111">chyba se musí dostat až ven</text>
+<text x="200" y="209" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">White box: kontroly i uvnitř</text>
+<rect x="80" y="227" width="240" height="84" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="16,269 74,269" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="77.0,269.0 65.0,274.0 65.0,264.0" fill="#111"/>
+<polyline points="320,269 378,269" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="381.0,269.0 369.0,274.0 369.0,264.0" fill="#111"/>
+<text x="44" y="259" font-size="15" text-anchor="middle" fill="#111">vstup</text>
+<text x="352" y="259" font-size="15" text-anchor="middle" fill="#111">výstup</text>
+<rect x="100" y="249" width="54" height="40" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="172" y="249" width="54" height="40" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="244" y="249" width="54" height="40" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<polyline points="154,269 172,269" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="226,269 244,269" fill="none" stroke="#111" stroke-width="2"/>
+<text x="127" y="275" font-size="22" text-anchor="middle" fill="#c0392b" font-weight="bold">✗</text>
+<polyline points="127,331 127,293" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="127.0,290.0 132.0,302.0 122.0,302.0" fill="#c0392b"/>
+<text x="127" y="349" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">assertion hlásí chybu hned</text>
+</svg>

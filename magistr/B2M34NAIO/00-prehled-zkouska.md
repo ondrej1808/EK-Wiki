@@ -55,7 +55,7 @@ Podmínky zkoušky uvádí úvodní přednáška [[1, s. 3–6]](pdfviewer.html?
 **Značení:** $S=W/L$, $K'=\mu C_{ox}$ [A/V²], $\lambda$ [1/V], $I_5$ = proud zdroje páru, M1/M2 pár, M3/M4 zrcadlo, M6/M7 druhý stupeň [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9).
 
 $$
-S=\frac{g_m^2}{2K'I_D}=\frac{2I_D}{K'V_{DS(sat)}^2},\qquad g_m=\sqrt{2K'SI_D},\qquad r_{ds}=\frac1{\lambda I_D}
+\begin{gathered}S=\frac{g_m^2}{2K'I_D}=\frac{2I_D}{K'V_{DS(sat)}^2}\\[6pt] g_m=\sqrt{2K'SI_D}\\[6pt] r_{ds}=\frac1{\lambda I_D}\end{gathered}
 $$
 
 Poměr $S$ a saturační napětí [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27), transkonduktance [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), výstupní odpor [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8).
@@ -100,7 +100,7 @@ $$
 Inverzní koeficient a $I_\square$ [[10, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16), šířka [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19), slabá inverze [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), silná inverze [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17).
 
 $$
-r_o=\frac{V_A}{I_D}\ (V_A\propto L),\qquad f_T\approx\frac{g_m}{2\pi (C_{gs}+C_{gd})},\qquad A_i=g_m r_o=\frac{g_m}{I_D}V_A
+\begin{gathered}r_o=\frac{V_A}{I_D}\ (V_A\propto L)\\[6pt] f_T\approx\frac{g_m}{2\pi (C_{gs}+C_{gd})}\\[6pt] A_i=g_m r_o=\frac{g_m}{I_D}V_A\end{gathered}
 $$
 
 Výstupní odpor [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18), [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8). Vztahy pro $f_T$ a $A_i$ jsou *[vlastní odvození podle* [[16, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=16), [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.

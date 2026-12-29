@@ -54,7 +54,7 @@ CTAT [[9, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&
 ### Odvození $\Delta V_{BE}$
 
 $$
-V_{BE}=U_T\ln\frac{I_C}{J_SA_E}\ \Rightarrow\ \Delta V_{BE}=V_{BE1}-V_{BE2}=U_T\ln\left(\frac{I_1}{I_2}\cdot\frac{A_2}{A_1}\right)=U_T\ln N
+\begin{gathered}V_{BE}=U_T\ln\frac{I_C}{J_SA_E}\ \\[6pt] \Rightarrow\ \Delta V_{BE}=V_{BE1}-V_{BE2}\\[6pt] =U_T\ln\left(\frac{I_1}{I_2}\cdot\frac{A_2}{A_1}\right)\\[6pt] =U_T\ln N\end{gathered}
 $$
 
 při $I_1=I_2$ a $A_2=N A_1$. Vypadlo $J_S$, tedy veškerá závislost na procesu; zůstala jen $kT/q$ a poměr ploch [[9, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=8).
@@ -114,20 +114,62 @@ $$
 
 $I_1=I_2=10$ µA, N = 8, $T$ = 27 °C, $TC_{V_{BE}}=-2{,}2$ mV/°C [[9, s. 16–18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16):
 
-| Krok | Výpočet | Výsledek |
-|---|---|---|
-| $\Delta V_{BE}$ | $25{,}83\text{ mV}\cdot\ln8$ | 53,7 mV |
-| $TC_{\Delta V_{BE}}$ | $0{,}085\cdot2{,}079$ | +0,177 mV/°C |
-| $R_2$ | $53{,}7\text{ mV}/10\text{ µA}$ | 5,37 kΩ |
-| $M=2R_1/R_2$ | $2{,}2/0{,}177$ | 12,4 |
-| $R_1$ | $12{,}4\cdot5{,}37/2$ | 33,3 kΩ |
+**1. Rozdíl napětí báze–emitor**
+
+$$
+\begin{aligned}
+\Delta V_{BE}&=U_T\ln N\\[4pt]
+&=25{,}83\ \mathrm{mV}\cdot\ln8\\[4pt]
+&=\mathbf{53{,}7}\ \mathrm{mV}
+\end{aligned}
+$$
+
+**2. Jeho teplotní koeficient**
+
+$$
+\begin{aligned}
+TC_{\Delta V_{BE}}&=\frac{k}{q}\ln N\\[4pt]
+&=0{,}085\cdot2{,}079\\[4pt]
+&=\mathbf{+0{,}177}\ \mathrm{mV}/^\circ \mathrm{C}
+\end{aligned}
+$$
+
+**3. Odpor $R_2$:** leží na něm $\Delta V_{BE}$.
+
+$$
+\begin{aligned}
+R_2&=\frac{\Delta V_{BE}}{I}\\[4pt]
+&=\frac{53{,}7\ \mathrm{mV}}{10\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{5{,}37}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**4. Násobitel $M$:** růst PTAT musí vyrovnat pokles $V_{BE}$.
+
+$$
+\begin{aligned}
+M&=\frac{\lvert TC_{V_{BE}}\rvert}{TC_{\Delta V_{BE}}}\\[4pt]
+&=\frac{2{,}2}{0{,}177}\\[4pt]
+&=\mathbf{12{,}4}
+\end{aligned}
+$$
+
+**5. Odpor $R_1$** z podmínky $M=2R_1/R_2$
+
+$$
+\begin{aligned}
+R_1&=\frac{M\,R_2}{2}\\[4pt]
+&=\frac{12{,}4\cdot5{,}37\ \mathrm{k}\Omega }{2}\\[4pt]
+&=\mathbf{33{,}3}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
 
 Postup a výsledky [[9, s. 16–18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16), [[10, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=4).
 
 Po simulaci se v domácím úkolu $R_1$ doladilo na **28,2 kΩ** ($R_1/R_2=5{,}3$), což odpovídá skutečnému $TC_{V_{BE}}\approx-1{,}9$ mV/°C. Výsledek 1,184 V, vrchol paraboly u 38 °C, změna 2,5 mV přes −40 až 125 °C, tj. 12,6 ppm/°C *[vlastní výsledek, domácí úkol hw08]*.
 
 $$
-TC_{ppm}=\frac{V_{max}-V_{min}}{V_{nom}\,(T_{max}-T_{min})}\cdot10^6=\frac{2{,}46\text{ mV}}{1{,}183\text{ V}\cdot165}\cdot10^6=12{,}6\ \text{ppm/°C}
+\begin{gathered}TC_{ppm}=\frac{V_{max}-V_{min}}{V_{nom}\,(T_{max}-T_{min})}\cdot10^6\\[6pt] =\frac{2{,}46\text{ mV}}{1{,}183\text{ V}\cdot165}\cdot10^6\\[6pt] =12{,}6\ \text{ppm/°C}\end{gathered}
 $$
 
 *Vlastní výpočet z výsledku hw08; průběh ve cvičení je na [[14, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C08-bandgap.pdf&page=17)*
@@ -144,10 +186,71 @@ $$
 
 **Zadání:** N = 8, $I$ = 5 µA na větev, $V_{BE1}$ = 0,62 V při 27 °C, $TC=-1{,}9$ mV/°C. Najdi $R_1$, $R_2$, $V_{BGR}$ a největší $R_3$ pro VDD = 1,8 V *[vlastní zadání]*.
 
-1. $\Delta V_{BE}$ = 53,7 mV → $R_2=53{,}7/5=10{,}7$ kΩ *[vlastní odvození podle* [[9, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=18)*]*.
-2. $M=1{,}9/0{,}1768=10{,}75$ → $R_1=10{,}75\cdot10{,}74/2=57{,}7$ kΩ *[vlastní odvození podle* [[9, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16)*]*.
-3. $V_{BGR}=0{,}62+10{,}75\cdot0{,}0537=1{,}197$ V *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*.
-4. Aby Q1 a Q2 nešly do saturace, volím $V_C\ge V_B$: $V_{DD}-IR_3\ge1{,}2$ V → $R_3\le0{,}6/5\,\mu=120$ kΩ. Proud je PTAT, při 125 °C bude $5\cdot398/300=6{,}6$ µA, proto $R_3\le$ **90 kΩ** *[vlastní úvaha]*.
+**1. Odpor $R_2$** *[vlastní odvození podle* [[9, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=18)*]*: pro N = 8 je $\Delta V_{BE}$ = 53,7 mV.
+
+$$
+\begin{aligned}
+R_2&=\frac{\Delta V_{BE}}{I}\\[4pt]
+&=\frac{53{,}7\ \mathrm{mV}}{5\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{10{,}7}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**2. Odpor $R_1$** *[vlastní odvození podle* [[9, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16)*]*
+
+$$
+\begin{aligned}
+M&=\frac{\lvert TC\rvert}{TC_{\Delta V_{BE}}}\\[4pt]
+&=\frac{1{,}9}{0{,}1768}\\[4pt]
+&=\mathbf{10{,}75}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+R_1&=\frac{M\,R_2}{2}\\[4pt]
+&=\frac{10{,}75\cdot10{,}74\ \mathrm{k}\Omega }{2}\\[4pt]
+&=\mathbf{57{,}7}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**3. Výstupní napětí** *[vlastní odvození podle* [[9, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)*]*
+
+$$
+\begin{aligned}
+V_{BGR}&=V_{BE1}+M\,\Delta V_{BE}\\[4pt]
+&=0{,}62+10{,}75\cdot0{,}0537\\[4pt]
+&=\mathbf{1{,}197}\ \mathrm{V}
+\end{aligned}
+$$
+
+**4. Největší $R_3$** *[vlastní úvaha]*: aby Q1 a Q2 nešly do saturace, volím $V_C\ge V_B$ = 1,2 V.
+
+$$
+\begin{aligned}
+R_3&=\frac{V_{DD}-V_C}{I}\\[4pt]
+&=\frac{1{,}8-1{,}2}{5\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{120}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**5. Oprava na 125 °C** *[vlastní úvaha]*: proud je PTAT, roste s teplotou.
+
+$$
+\begin{aligned}
+I_{125}&=I\,\frac{T}{T_0}\\[4pt]
+&=5\cdot\frac{398}{300}\\[4pt]
+&=\mathbf{6{,}6}\ \mu \mathrm{A}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+R_3&=\frac{V_{DD}-V_C}{I_{125}}\\[4pt]
+&=\frac{0{,}6\ \mathrm{V}}{6{,}6\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{90}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
 
 > [!important] Napájecí rezerva: ukázka z PVT (hw08)
 >

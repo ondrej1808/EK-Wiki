@@ -72,7 +72,7 @@ $$
 3. **Souhlasný signál:** oba tranzistory jdou spolu, zdroj má odpor $R_{ss}$ a každá polovina „vidí“ $2R_{ss}$ [[4, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7), [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8):
 
 $$
-\frac{v_o}{v_{cm}}=\frac{R\,g_m}{1+2g_mR_{ss}}\approx\frac{R}{2R_{ss}},\qquad \boxed{CMRR\approx2g_mR_{ss}}
+\begin{gathered}\frac{v_o}{v_{cm}}=\frac{R\,g_m}{1+2g_mR_{ss}}\approx\frac{R}{2R_{ss}}\\[6pt] \boxed{CMRR\approx2g_mR_{ss}}\end{gathered}
 $$
 
 **Příklad [[4, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=10):** $g_m$ = 1 mS, R = 10 kΩ → G = 10. S aktivní zátěží místo odporů vyjde 100 i víc [[4, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=11), CMRR snadno 1000 (60 dB).
@@ -143,13 +143,13 @@ $$
 **Rozsah souhlasného vstupu (ICMR), NMOS pár.** Přednáška [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27) s krajními hodnotami prahu:
 
 $$
-V_{in(min)}=V_{SS}+\sqrt{\frac{I_5}{\beta_1}}+V_{T1max}+V_{DS5(sat)},\qquad V_{in(max)}=V_{DD}-\sqrt{\frac{I_5}{\beta_3}}-\lvert V_{T03}\rvert_{max}+V_{T1min}
+\begin{gathered}V_{in(min)}=V_{SS}+\sqrt{\frac{I_5}{\beta_1}}+V_{T1max}+V_{DS5(sat)}\\[6pt] V_{in(max)}=V_{DD}-\sqrt{\frac{I_5}{\beta_3}}-\lvert V_{T03}\rvert_{max}+V_{T1min}\end{gathered}
 $$
 
 $\beta=K'S$; $\sqrt{I_5/\beta_1}$ je $V_{DSAT}$ jednoho tranzistoru páru, protože jím teče $I_5/2$. Totéž obecně [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27):
 
 $$
-V_{ICM,min}=V_{SS}+V_{DSAT5}+V_{GS1},\qquad V_{ICM,max}=V_{DD}-\lvert V_{GS3}\rvert-V_{DSAT1}+V_{GS1}
+\begin{gathered}V_{ICM,min}=V_{SS}+V_{DSAT5}+V_{GS1}\\[6pt] V_{ICM,max}=V_{DD}-\lvert V_{GS3}\rvert-V_{DSAT1}+V_{GS1}\end{gathered}
 $$
 
 *Vlastní zobecnění vztahů z [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)*
@@ -159,7 +159,7 @@ Dole vypadne ze saturace zdroj M5, nahoře M1 *[vlastní odvození podle* [[5, s
 **CMRR páru se zrcadlovou zátěží** (*mimo podklady*, zpřesnění):
 
 $$
-\lvert A_{CM}\rvert\approx\frac{1}{2g_{m3}r_{o5}},\qquad CMRR=\frac{A_{DM}}{A_{CM}}\approx2g_{m1}(r_{o2}\parallel r_{o4})\,g_{m3}r_{o5}
+\begin{gathered}\lvert A_{CM}\rvert\approx\frac{1}{2g_{m3}r_{o5}}\\[6pt] CMRR=\frac{A_{DM}}{A_{CM}}\approx2g_{m1}(r_{o2}\parallel r_{o4})\,g_{m3}r_{o5}\end{gathered}
 $$
 
 *Mimo přednášky: vlastní odvození, základ $2g_mR_{ss}$ je na [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)*
@@ -169,7 +169,7 @@ Proti výsledku přednášky $2g_mR_{ss}$ je navíc činitel $g_{m3}(r_{o2}\para
 **Vstupní offset** (přednáška [[6, s. 40–41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=40) má tentýž princip pro kaskódový OTA, viz [kap. 5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md)):
 
 $$
-V_{OS}\approx\Delta V_{TH1,2}+\frac{g_{m3}}{g_{m1}}\Delta V_{TH3,4}+\frac{1}{(g_m/I_D)_1}\left[\left(\frac{\Delta\beta}{\beta}\right)_{1,2}+\left(\frac{\Delta\beta}{\beta}\right)_{3,4}\right]
+\begin{gathered}V_{OS}\approx\Delta V_{TH1,2}+\frac{g_{m3}}{g_{m1}}\Delta V_{TH3,4}\\[6pt] +\frac{1}{(g_m/I_D)_1}\left[\left(\frac{\Delta\beta}{\beta}\right)_{1,2}+\left(\frac{\Delta\beta}{\beta}\right)_{3,4}\right]\end{gathered}
 $$
 
 *Vlastní odvození, stejný princip jako [[6, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=41)*
@@ -234,14 +234,149 @@ L se zvětší 7×, $g_m/I_D$ klesne jen o 16 %, $r_{out}$ vzroste 5,8× *[vlast
 
 **Zadání:** VDD = 2,5 V, $I_{TAIL}$ = 2 µA, NMOS HV pár L = 2 µm, $g_m/I_D$ = 25 V⁻¹; pCM W/L = 9,4/10, $g_{m3}$ = 7 µS; zdroj M5 L = 10 µm. Odhady: $V_A$ ≈ 9 V/µm (NMOS), 14 V/µm (PMOS), $V_{TH}$ = 0,6 V pro oba typy, $C_L$ = 2 pF *[vlastní zadání]*.
 
-1. $I_D=1$ µA, $g_{m1}=25$ µS.
-2. $r_{o2}=18/1\,\mu=18$ MΩ, $r_{o4}=140$ MΩ → paralelně 15,9 MΩ *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.
-3. $A_{V1}=25\cdot15{,}9=399$ → **52 dB**. Zisk omezuje kratší z tranzistorů, tedy pár *[vlastní odvození podle* [[4, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14)*]*.
-4. W páru: IC pro 25 V⁻¹ vyjde 0,16 → $W=\frac{1\cdot2}{0{,}3883\cdot0{,}162}=31{,}8$ µm *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*.
-5. $r_{o5}=90/2\,\mu=45$ MΩ, $A_{CM}=\frac{1}{2\cdot7\,\mu\cdot45\,\text{M}}=1{,}6\cdot10^{-3}$ → **CMRR ≈ 108 dB** (ideálně shodný pár; mismatch ho zhorší) *[vlastní výpočet]*.
-6. $V_{ICM,min}=0{,}24+0{,}6=0{,}84$ V; $V_{ICM,max}=2{,}5-0{,}86-0{,}11+0{,}6=2{,}13$ V ($V_{GS1}\approx V_{TH}$ ve WI, $\lvert V_{GS3}\rvert\approx0{,}86$ V) *[vlastní odvození podle* [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)*]*.
-7. $GBW=\frac{25\,\mu}{2\pi\cdot2\,\text{p}}=2{,}0$ MHz, $SR=\frac{2\,\mu}{2\,\text{p}}=1$ V/µs *[vlastní odvození podle* [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)*]*.
-8. Offset pro $A_{VT}$ = 5 mV·µm (předpoklad): pár $5/\sqrt{31{,}8\cdot2}=0{,}63$ mV, zátěž $5/\sqrt{9{,}4\cdot10}=0{,}52$ mV, celkem $\sigma\approx\sqrt{0{,}63^2+(0{,}52\cdot\frac{7}{25})^2}=0{,}64$ mV. Rozhoduje vstupní pár, zátěž skoro nic *[vlastní odvození podle* [[6, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37)*]*.
+**1. Transkonduktance páru:** každým tranzistorem teče polovina $I_{TAIL}$, tedy 1 µA.
+
+$$
+\begin{aligned}
+g_{m1}&=\frac{g_m}{I_D}\,I_D\\[4pt]
+&=25\ \mathrm{V}^{-1}\cdot1\ \mu \mathrm{A}\\[4pt]
+&=\mathbf{25}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+**2. Výstupní odpor** *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*
+
+$$
+\begin{aligned}
+r_{o2}&=\frac{V_{A2}}{I_D}\\[4pt]
+&=\frac{9\cdot2\ \mathrm{V}}{1\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{18}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+r_{o4}&=\frac{V_{A4}}{I_D}\\[4pt]
+&=\frac{14\cdot10\ \mathrm{V}}{1\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{140}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+r_{out}&=r_{o2}\parallel r_{o4}\\[4pt]
+&=18\parallel140\\[4pt]
+&=\mathbf{15{,}9}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+**3. Zisk** *[vlastní odvození podle* [[4, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14)*]*: omezuje ho menší z odporů, tedy krátký kanál páru.
+
+$$
+\begin{aligned}
+A_{V1}&=g_{m1}\,r_{out}\\[4pt]
+&=25\ \mu \mathrm{S}\cdot15{,}9\ \mathrm{M}\Omega \\[4pt]
+&=\mathbf{399}\ (52\ \mathrm{dB})
+\end{aligned}
+$$
+
+**4. Šířka páru** *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*: pro 25 V⁻¹ vyjde IC = 0,162.
+
+$$
+\begin{aligned}
+W&=\frac{I_D\,L}{I_\square\,IC}\\[4pt]
+&=\frac{1\cdot2}{0{,}3883\cdot0{,}162}\\[4pt]
+&=\mathbf{31{,}8}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**5. Potlačení souhlasného signálu** *[vlastní výpočet]*: platí pro ideálně shodný pár, mismatch ho zhorší.
+
+$$
+\begin{aligned}
+r_{o5}&=\frac{V_{A5}}{I_{TAIL}}\\[4pt]
+&=\frac{9\cdot10\ \mathrm{V}}{2\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{45}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+A_{CM}&=\frac{1}{2\,g_{m3}\,r_{o5}}\\[4pt]
+&=\frac{1}{2\cdot7\ \mu \mathrm{S}\cdot45\ \mathrm{M}\Omega }\\[4pt]
+&=\mathbf{1}{,}6\cdot10^{-3}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+CMRR&=\frac{A_{V1}}{A_{CM}}\\[4pt]
+&=\frac{399}{1{,}6\cdot10^{-3}}\\[4pt]
+&=\mathbf{2}{,}5\cdot10^5\ (108\ \mathrm{dB})
+\end{aligned}
+$$
+
+**6. Rozsah souhlasného vstupu** *[vlastní odvození podle* [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27)*]*: ve slabé inverzi beru $V_{GS1}\approx V_{TH}$ = 0,6 V, dále $\lvert V_{GS3}\rvert$ ≈ 0,86 V.
+
+$$
+\begin{aligned}
+V_{min}&=V_{DSAT5}+V_{GS1}\\[4pt]
+&=0{,}24+0{,}6\\[4pt]
+&=\mathbf{0{,}84}\ \mathrm{V}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{max}&=V_{DD}-\lvert V_{GS3}\rvert-V_{DSAT1}+V_{GS1}\\[4pt]
+&=2{,}5-0{,}86-0{,}11+0{,}6\\[4pt]
+&=\mathbf{2{,}13}\ \mathrm{V}
+\end{aligned}
+$$
+
+**7. Rychlost** *[vlastní odvození podle* [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)*]*
+
+$$
+\begin{aligned}
+GBW&=\frac{g_{m1}}{2\pi\,C_L}\\[4pt]
+&=\frac{25\ \mu \mathrm{S}}{2\pi\cdot2\ \mathrm{pF}}\\[4pt]
+&=\mathbf{2{,}0}\ \mathrm{MHz}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+SR&=\frac{I_{TAIL}}{C_L}\\[4pt]
+&=\frac{2\ \mu \mathrm{A}}{2\ \mathrm{pF}}\\[4pt]
+&=\mathbf{1}\ \mathrm{V}/\mu \mathrm{s}
+\end{aligned}
+$$
+
+**8. Offset** pro předpoklad $A_{VT}$ = 5 mV·µm *[vlastní odvození podle* [[6, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37)*]*: rozhoduje pár, zátěž skoro nic.
+
+$$
+\begin{aligned}
+\sigma_{1{,}2}&=\frac{A_{VT}}{\sqrt{W_1L_1}}\\[4pt]
+&=\frac{5}{\sqrt{31{,}8\cdot2}}\\[4pt]
+&=\mathbf{0{,}63}\ \mathrm{mV}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\sigma_{3{,}4}&=\frac{A_{VT}}{\sqrt{W_3L_3}}\\[4pt]
+&=\frac{5}{\sqrt{9{,}4\cdot10}}\\[4pt]
+&=\mathbf{0{,}52}\ \mathrm{mV}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\sigma&=\sqrt{\sigma_{1{,}2}^2+\left(\frac{g_{m3}}{g_{m1}}\,\sigma_{3{,}4}\right)^2}\\[4pt]
+&=\sqrt{0{,}63^2+\left(\frac{7}{25}\cdot0{,}52\right)^2}\\[4pt]
+&=\mathbf{0{,}64}\ \mathrm{mV}
+\end{aligned}
+$$
 
 **Zdroje ke kapitole**
 

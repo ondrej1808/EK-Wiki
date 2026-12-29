@@ -104,7 +104,7 @@ V písemce používej číslování přednášky a schéma vždy nakresli s popi
 **Neinvertující vstup** celého OZ je hradlo **M5** (strana STAGE1): M5 otevřu → STAGE1 klesne → M11 se otevře víc → OUT stoupne *[vlastní odvození podle* [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)*]*.
 
 $$
-A_0=A_{V1}A_{V2}=g_{m4}(r_{o5}\parallel r_{o10})\cdot g_{m11}(r_{o11}\parallel r_{o15}\parallel R_L)
+\begin{gathered}A_0=A_{V1}A_{V2}\\[6pt] =g_{m4}(r_{o5}\parallel r_{o10})\\[6pt] \cdot g_{m11}(r_{o11}\parallel r_{o15}\parallel R_L)\end{gathered}
 $$
 
 Zisk stupňů [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), celkový zisk [[13, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=6). Číslování je ze cvičení.
@@ -116,7 +116,7 @@ V decibelech se zisky **sčítají**: 50 dB + 30 dB = 80 dB, tj. 316 · 31,6 = 1
 **Vzorce přednášky [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26):**
 
 $$
-A_{v1}=\frac{g_{m1}}{g_{ds2}+g_{ds4}}=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)},\qquad A_{v2}=\frac{g_{m6}}{g_{ds6}+g_{ds7}}=\frac{g_{m6}}{I_6(\lambda_6+\lambda_7)}
+\begin{gathered}A_{v1}=\frac{g_{m1}}{g_{ds2}+g_{ds4}}=\frac{2g_{m1}}{I_5(\lambda_2+\lambda_4)}\\[6pt] A_{v2}=\frac{g_{m6}}{g_{ds6}+g_{ds7}}=\frac{g_{m6}}{I_6(\lambda_6+\lambda_7)}\end{gathered}
 $$
 
 $$
@@ -205,7 +205,7 @@ Zatížení v bandgapu: vstup dvou bází, celkem řádu 100–900 nA, výstup n
 **Offset plně diferenční skládané kaskody [[6, s. 40–41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=40)**, M3/M4 a M9/M10 jsou proudové zdroje:
 
 $$
-v_{os}^2=\sigma_{VT1,2}^2+\left(\frac{I_0}{2g_{m1}}\right)^2\sigma_{\beta1,2}^2+\sum_{k=3,9}\left(\frac{g_{mk}}{g_{m1}}\right)^2\left[\sigma_{VTk}^2+\left(\frac{I_k}{g_{mk}}\right)^2\sigma_{\beta k}^2\right]
+\begin{gathered}v_{os}^2=\sigma_{VT1,2}^2+\left(\frac{I_0}{2g_{m1}}\right)^2\sigma_{\beta1,2}^2\\[6pt] +\sum_{k=3,9}\left(\frac{g_{mk}}{g_{m1}}\right)^2\\[6pt] \left[\sigma_{VTk}^2+\left(\frac{I_k}{g_{mk}}\right)^2\sigma_{\beta k}^2\right]\end{gathered}
 $$
 
 Čtení: vstupní pár jde do offsetu celý, zdroje jen v poměru $g_{mk}/g_{m1}$. Kaskódové tranzistory skoro nepřispívají. Postup: odhad vzorcem, potom Monte Carlo [[6, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36), [[6, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=41).
@@ -219,9 +219,43 @@ $$
 
 ## Příklad A: 60 dB s odporovou zátěží 100 kΩ (hw05)
 
-- První stupeň: $g_m/I_D$ = 25,42; $I_D$ = 1 µA; $r_{out}=16{,}89\parallel144=15{,}1$ MΩ → $A_{V1}=384$ (51,7 dB) *[vlastní výsledek, domácí úkol hw05]*.
-- Druhý stupeň: $g_m/I_D$ = 9,26; $I$ = 2,52 µA; $r_{out}\approx R_L$ = 99 kΩ → $A_{V2}=2{,}31$ (7,3 dB) *[vlastní výsledek, domácí úkol hw05]*.
-- Celkem 51,7 + 7,3 = **59 dB** *[vlastní výsledek, domácí úkol hw05]*.
+**1. První stupeň** *[vlastní výsledek, domácí úkol hw05]*: $g_m/I_D$ = 25,42 V⁻¹, $I_D$ = 1 µA. Na výstupu jsou dva odpory tranzistorů paralelně:
+
+$$
+\begin{aligned}
+r_{out1}&=r_{o2}\parallel r_{o4}\\[4pt]
+&=16{,}89\parallel144\\[4pt]
+&=\mathbf{15{,}1}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+A_{V1}&=\frac{g_m}{I_D}\,I_D\,r_{out1}\\[4pt]
+&=25{,}42\cdot1\ \mu \mathrm{A}\cdot15{,}1\ \mathrm{M}\Omega \\[4pt]
+&=\mathbf{384}\ (51{,}7\ \mathrm{dB})
+\end{aligned}
+$$
+
+**2. Druhý stupeň** *[vlastní výsledek, domácí úkol hw05]*: $g_m/I_D$ = 9,26 V⁻¹, $I_D$ = 2,52 µA. Zátěž 100 kΩ je mnohem menší než odpory tranzistorů, proto $r_{out2}\approx R_L$ = 99 kΩ:
+
+$$
+\begin{aligned}
+A_{V2}&=\frac{g_m}{I_D}\,I_D\,r_{out2}\\[4pt]
+&=9{,}26\cdot2{,}52\ \mu \mathrm{A}\cdot99\ \mathrm{k}\Omega \\[4pt]
+&=\mathbf{2{,}31}\ (7{,}3\ \mathrm{dB})
+\end{aligned}
+$$
+
+**3. Celkem** *[vlastní výsledek, domácí úkol hw05]*: zisky v dB se sčítají.
+
+$$
+\begin{aligned}
+A_0&=A_{V1}+A_{V2}\\[4pt]
+&=51{,}7+7{,}3\\[4pt]
+&=\mathbf{59}\ \mathrm{dB}
+\end{aligned}
+$$
 
 **Poučení:** malý $R_L$ zničí zisk 2. stupně. Prodloužení L u M11 nepomůže, rozhoduje $g_{m11}R_L$ *[vlastní odvození podle* [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*]*.
 
@@ -235,13 +269,105 @@ $$
 
 **Zadání:** VDD = 2,5 V, ICC ≤ 5 µA, $A_0$ ≥ 80 dB, $R_L$ = 10 MΩ. Použij hodnoty páru z tabulky v [kap. 4](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F04-diferencni-par.md) pro L = 1,6 µm *[vlastní zadání]*.
 
-1. **Proudy:** $I_{bias}$ = 0,35 µA, $I_{TAIL}$ = 2,8 µA (m = 8), $I_{out}$ = 0,35 µA (m = 1) → ICC = 3,5 µA. Pro $R_L$ = 10 MΩ stačí malý výstupní proud: rozkmit ±1 V potřebuje jen 0,1 µA *[vlastní výpočet]*.
-2. **1. stupeň:** $24{,}9\cdot1{,}4\,\mu\cdot9{,}1\,\text{M}=317$ → 50 dB [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9).
-3. **Potřebný 2. stupeň:** 30 dB = 31,6×.
-4. **M11, M15:** L = 17 µm, $V_A$ ≈ 14,4·17 = 245 V (P) a 9·17 = 153 V (N) → $r_{o11}$ = 700 MΩ, $r_{o15}$ = 437 MΩ. Tedy $R_{out}=700\parallel437\parallel10=9{,}64$ MΩ: rozhoduje $R_L$ *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.
-5. **$g_m/I_D$ = 10 V⁻¹** → $g_{m11}$ = 3,5 µS, $A_{V2}=3{,}5\cdot9{,}64=33{,}7$ → 30,6 dB *[vlastní odvození podle* [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*]*.
-6. **Celkem 80,6 dB.** Splněno s malou rezervou. Rezervu přidá M11 v MI ($g_m/I_D$ ≈ 20 dá +6 dB) nebo větší $I_{out}$ *[vlastní výpočet]*.
-7. **W:** nCM $\frac{0{,}35\cdot17}{0{,}3883\cdot10}=1{,}53$ µm (≥ 1,5 µm ✓); M11 podle IC = 10: $\frac{0{,}35\cdot17}{0{,}1058\cdot10}=5{,}6$ µm *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*.
+**1. Proudy** *[vlastní výpočet]*: $I_{bias}$ = 0,35 µA, $I_{TAIL}$ = 2,8 µA (m = 8), $I_{out}$ = 0,35 µA (m = 1).
+
+$$
+\begin{aligned}
+I_{CC}&=I_{bias}+I_{TAIL}+I_{out}\\[4pt]
+&=0{,}35+2{,}8+0{,}35\\[4pt]
+&=\mathbf{3{,}5}\ \mu \mathrm{A}
+\end{aligned}
+$$
+
+Malý výstupní proud stačí: rozkmit ±1 V na 10 MΩ potřebuje jen 0,1 µA.
+
+**2. První stupeň** [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9)
+
+$$
+\begin{aligned}
+A_{V1}&=\frac{g_m}{I_D}\,I_D\,r_{out1}\\[4pt]
+&=24{,}9\cdot1{,}4\ \mu \mathrm{A}\cdot9{,}1\ \mathrm{M}\Omega \\[4pt]
+&=\mathbf{317}\ (50\ \mathrm{dB})
+\end{aligned}
+$$
+
+**3. Co musí dát druhý stupeň:** 80 − 50 = 30 dB, tedy 31,6×.
+
+**4. Výstupní odpor**, L = 17 µm pro M11 i M15 *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*: rozhoduje $R_L$.
+
+$$
+\begin{aligned}
+r_{o11}&=\frac{V_{A11}}{I_{out}}\\[4pt]
+&=\frac{14{,}4\cdot17\ \mathrm{V}}{0{,}35\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{700}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+r_{o15}&=\frac{V_{A15}}{I_{out}}\\[4pt]
+&=\frac{9\cdot17\ \mathrm{V}}{0{,}35\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{437}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+R_{out}&=r_{o11}\parallel r_{o15}\parallel R_L\\[4pt]
+&=700\parallel437\parallel10\\[4pt]
+&=\mathbf{9{,}64}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+**5. Zisk druhého stupně** pro $g_m/I_D$ = 10 V⁻¹ *[vlastní odvození podle* [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*]*
+
+$$
+\begin{aligned}
+g_{m11}&=\frac{g_m}{I_D}\,I_{out}\\[4pt]
+&=10\ \mathrm{V}^{-1}\cdot0{,}35\ \mu \mathrm{A}\\[4pt]
+&=\mathbf{3{,}5}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+A_{V2}&=g_{m11}\,R_{out}\\[4pt]
+&=3{,}5\ \mu \mathrm{S}\cdot9{,}64\ \mathrm{M}\Omega \\[4pt]
+&=\mathbf{33{,}7}\ (30{,}6\ \mathrm{dB})
+\end{aligned}
+$$
+
+**6. Celkem** *[vlastní výpočet]*
+
+$$
+\begin{aligned}
+A_0&=A_{V1}+A_{V2}\\[4pt]
+&=50+30{,}6\\[4pt]
+&=\mathbf{80{,}6}\ \mathrm{dB}
+\end{aligned}
+$$
+
+Splněno s malou rezervou. Rezervu přidá M11 ve střední inverzi ($g_m/I_D$ ≈ 20 V⁻¹ dá +6 dB) nebo větší $I_{out}$.
+
+**7. Šířky** *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*, obojí pro IC = 10
+
+$$
+\begin{aligned}
+W_{nCM}&=\frac{I_D\,L}{I_\square\,IC}\\[4pt]
+&=\frac{0{,}35\cdot17}{0{,}3883\cdot10}\\[4pt]
+&=\mathbf{1{,}53}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+W_{11}&=\frac{I_D\,L}{I_\square\,IC}\\[4pt]
+&=\frac{0{,}35\cdot17}{0{,}1058\cdot10}\\[4pt]
+&=\mathbf{5{,}6}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+Nejmenší dovolená šířka 1,5 µm je splněná.
 
 Domácí úkol se stejnou koncepcí (W₁₁ = 5,38 µm, L = 17 µm) dal v simulaci asi 81 dB a ICC 3,15 µA *[vlastní výsledek, domácí úkol hw07]*.
 

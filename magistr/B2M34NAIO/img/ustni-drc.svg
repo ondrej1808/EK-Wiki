@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="186" y="48" font-size="18" text-anchor="start" fill="#111" font-weight="bold">width</text>
+<text x="186" y="70" font-size="16" text-anchor="start" fill="#111">nejmenší šířka</text>
+<rect x="20" y="34" width="130" height="34" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<polyline points="85.0,51.0 85,65" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="85.0,68.0 80.0,56.0 90.0,56.0" fill="#c0392b"/>
+<polyline points="85.0,51.0 85,37" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="85.0,34.0 90.0,46.0 80.0,46.0" fill="#c0392b"/>
+<text x="186" y="146" font-size="18" text-anchor="start" fill="#111" font-weight="bold">space</text>
+<text x="186" y="168" font-size="16" text-anchor="start" fill="#111">nejmenší mezera</text>
+<polyline points="14,102 386,102" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<rect x="20" y="118" width="130" height="22" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="20" y="164" width="130" height="22" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<polyline points="85.0,152.0 85,161" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="85.0,164.0 80.0,152.0 90.0,152.0" fill="#c0392b"/>
+<polyline points="85.0,152.0 85,143" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="85.0,140.0 90.0,152.0 80.0,152.0" fill="#c0392b"/>
+<text x="186" y="244" font-size="18" text-anchor="start" fill="#111" font-weight="bold">enclosure</text>
+<text x="186" y="266" font-size="16" text-anchor="start" fill="#111">kov kolem kontaktu</text>
+<polyline points="14,200 386,200" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<rect x="40" y="214" width="90" height="72" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="68" y="234" width="34" height="32" fill="#333" stroke="#111" stroke-width="2"/>
+<polyline points="116.0,250.0 127,250" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="130.0,250.0 118.0,255.0 118.0,245.0" fill="#c0392b"/>
+<polyline points="116.0,250.0 105,250" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="102.0,250.0 114.0,245.0 114.0,255.0" fill="#c0392b"/>
+<text x="186" y="342" font-size="18" text-anchor="start" fill="#111" font-weight="bold">overlap</text>
+<text x="186" y="364" font-size="16" text-anchor="start" fill="#111">překryv dvou vrstev</text>
+<polyline points="14,298 386,298" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<rect x="20" y="328" width="84" height="40" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="66" y="320" width="84" height="56" fill="#f3c5bf" fill-opacity="0.7" stroke="#111" stroke-width="2"/>
+<polyline points="85.0,348.0 101,348" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="104.0,348.0 92.0,353.0 92.0,343.0" fill="#c0392b"/>
+<polyline points="85.0,348.0 69,348" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="66.0,348.0 78.0,343.0 78.0,353.0" fill="#c0392b"/>
+<text x="186" y="440" font-size="18" text-anchor="start" fill="#111" font-weight="bold">extension</text>
+<text x="186" y="462" font-size="16" text-anchor="start" fill="#111">poly za difúzi</text>
+<polyline points="14,396 386,396" fill="none" stroke="#d9d9d9" stroke-width="1"/>
+<rect x="20" y="432" width="130" height="30" fill="#bfe3bf" stroke="#111" stroke-width="2"/>
+<rect x="70" y="408" width="28" height="78" fill="#f3c5bf" stroke="#111" stroke-width="2"/>
+<polyline points="84.0,474.0 84,483" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="84.0,486.0 79.0,474.0 89.0,474.0" fill="#c0392b"/>
+<polyline points="84.0,474.0 84,465" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="84.0,462.0 89.0,474.0 79.0,474.0" fill="#c0392b"/>
+</svg>

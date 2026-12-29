@@ -50,7 +50,7 @@ Poměr nezávisí na $V_{TH}$, $\mu$ ani teplotě, protože ty jsou u obou tranz
 Malosignálově [[3, s. 13–14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13): dioda M1 je odpor $1/g_{m1}$, na hradle M2 není signál ($v_{gs2}=0$), a proto [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=14)
 
 $$
-r_{out}=r_{ds2}=\frac{1}{\lambda I_{D2}}=\frac{V_A}{I_{D2}},\qquad V_{OUT(min)}=V_{GS2}-V_T=\sqrt{\frac{2I_{D2}}{K'S_2}}
+\begin{gathered}r_{out}=r_{ds2}=\frac{1}{\lambda I_{D2}}=\frac{V_A}{I_{D2}}\\[6pt] V_{OUT(min)}=V_{GS2}-V_T=\sqrt{\frac{2I_{D2}}{K'S_2}}\end{gathered}
 $$
 
 **Zdroje ke kapitole**
@@ -94,12 +94,22 @@ $V_{ON}=V_{DSAT}$. Přesný výstupní odpor kaskody [[3, s. 24]](pdfviewer.html
 Přiložím $v_x$ na drain M4 (hradla M2 a M4 jsou signálově na zemi), teče proud $i_x$. Na zdroji M4 je $v_s=i_xr_{o2}$, tedy $v_{gs4}=-i_xr_{o2}$ [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24):
 
 $$
-v_x=(i_x+g_{m4}i_xr_{o2})r_{o4}+i_xr_{o2}\ \Rightarrow\ R_{out}=r_{o4}+r_{o2}+g_{m4}r_{o4}r_{o2}\approx g_{m4}r_{o4}r_{o2}
+\begin{gathered}v_x=(i_x+g_{m4}i_xr_{o2})r_{o4}+i_xr_{o2}\ \\[6pt] \Rightarrow\ R_{out}=r_{o4}+r_{o2}+g_{m4}r_{o4}r_{o2}\\[6pt] \approx g_{m4}r_{o4}r_{o2}\end{gathered}
 $$
 
 Výsledek odpovídá přednášce [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24); na slidu jsou navíc $g_{s4}$ a $g_{ds4}$.
 
-**Příklad:** $g_m$ = 7 µS, obě $r_o$ = 140 MΩ → $R_{out}\approx7\cdot10^{-6}\cdot(140\cdot10^6)^2=137$ GΩ, tedy asi 980× víc než jednoduché zrcadlo *[vlastní odvození podle* [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24)*]* (v praxi to dřív omezí svody) *[vlastní úvaha]*.
+**Příklad:** $g_m$ = 7 µS, obě $r_o$ = 140 MΩ *[vlastní odvození podle* [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24)*]*:
+
+$$
+\begin{aligned}
+R_{out}&=g_{m4}\,r_{o4}\,r_{o2}\\[4pt]
+&=7\cdot10^{-6}\cdot(140\cdot10^6)^2\\[4pt]
+&=\mathbf{137}\ \mathrm{G}\Omega 
+\end{aligned}
+$$
+
+To je asi 980× víc než jednoduché zrcadlo. V praxi to dřív omezí svody *[vlastní úvaha]*.
 
 ### Zrcadlo s odpory ve zdrojích a Wilsonovo
 
@@ -157,7 +167,7 @@ $$
 Přednáška [[3, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7) sčítá tři relativní příspěvky:
 
 $$
-\frac{\Delta I}{I}\approx(\lambda_2V_{DS2}-\lambda_1V_{DS1})+\frac{KP_2-KP_1}{KP}-\frac{2(V_{T2}-V_{T1})}{V_{GS}-V_T}
+\begin{gathered}\frac{\Delta I}{I}\approx(\lambda_2V_{DS2}-\lambda_1V_{DS1})\\[6pt] +\frac{KP_2-KP_1}{KP}\\[6pt] -\frac{2(V_{T2}-V_{T1})}{V_{GS}-V_T}\end{gathered}
 $$
 
 (Slide uvádí jen rozdíly; koeficient u $V_T$ je z derivace kvadratického zákona, $g_m/I_D=2/(V_{GS}-V_T)$.) *[vlastní úvaha]* Graf na [[3, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=9): pro $\lambda$ = 0,01 / 0,015 / 0,02 V⁻¹ je chyba při 5 V asi 5 / 7 / 9,5 %.
@@ -229,13 +239,118 @@ Zlomek 2 : 3 udělám jako 2 jednotky v referenci a 3 ve výstupu [[18, s. 21]](
 **Technologie** GPDK 90 nm: $KP_n$ = 490 µA/V², $KP_p$ = 200 µA/V², $V_T$ = 0,6 V, $\lambda$ = 0,046 V⁻¹, VDD = 2,5 V [[3, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15).
 
 **A) Jednoduché zrcadlo 10 µA → 100 µA** [[3, s. 16–19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16)
-1. $L=5L_{min}=0{,}45$ µm (menší $\lambda$, lepší shoda) [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16).
-2. Volím $V_{ON}=0{,}1$ V → $V_{GS}=0{,}7$ V, $V_{OUT(min)}$ = 0,1 V [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16).
-3. $W_2=\dfrac{2LI_{OUT}}{KP\,V_{ON}^2}=\dfrac{2\cdot0{,}45\cdot100}{490\cdot0{,}01}=18{,}4$ (slide 18,3) → **20 µm**; $W_1=W_2/10$ = **2 µm** [[3, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=17).
-4. $r_{out}=\dfrac{1}{0{,}046\cdot100\,\mu}$ = **217 kΩ**, $g_{m1}=\frac{2\cdot10\,\mu}{0{,}1}$ = 200 µS [[3, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=19), *[vlastní výpočet]*.
-5. PMOS zdroj referenčního proudu, L = 90 nm: $W_3=\frac{2\cdot0{,}09\cdot10}{200\cdot0{,}01}$ = 0,9 µm [[3, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=18).
 
-**B) Totéž jako kaskoda** [[3, s. 25–29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=25), L = 90 nm: $W_2=\frac{2\cdot0{,}09\cdot100}{490\cdot0{,}01}$ = 3,67 → 3,7 µm, $W_1$ = 0,37 µm. $g_m=\frac{2\cdot100\,\mu}{0{,}1}$ = 2 mS, $r_{out}\approx g_mr_{ds}^2=2\,\text{m}\cdot(217\,\text{k})^2$ = **94 MΩ**. $V_{OUT(min)}=V_T+2V_{ON}$ = **0,8 V** *[vlastní odvození podle* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)*]*.
+**1. Délka kanálu** [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16): delší kanál má menší $\lambda$ a lepší shodu.
+
+$$
+\begin{aligned}
+L&=5L_{min}\\[4pt]
+&=5\cdot0{,}09\\[4pt]
+&=\mathbf{0{,}45}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**2. Napětí** [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16): volím $V_{ON}$ = 0,1 V, proto je $V_{OUT(min)}$ = 0,1 V.
+
+$$
+\begin{aligned}
+V_{GS}&=V_T+V_{ON}\\[4pt]
+&=0{,}6+0{,}1\\[4pt]
+&=\mathbf{0{,}7}\ \mathrm{V}
+\end{aligned}
+$$
+
+**3. Šířka výstupního tranzistoru** [[3, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=17): slide má 18,3, volím 20 µm.
+
+$$
+\begin{aligned}
+W_2&=\frac{2\,L\,I_{OUT}}{KP\,V_{ON}^2}\\[4pt]
+&=\frac{2\cdot0{,}45\cdot100}{490\cdot0{,}1^2}\\[4pt]
+&=\mathbf{18{,}4}\ \mu \mathrm{m}\to\mathbf{20}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**4. Šířka referenčního tranzistoru** [[3, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=17): poměr proudů je 1 : 10.
+
+$$
+\begin{aligned}
+W_1&=\frac{W_2}{10}\\[4pt]
+&=\frac{20}{10}\\[4pt]
+&=\mathbf{2}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**5. Výstupní odpor** [[3, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=19)
+
+$$
+\begin{aligned}
+r_{out}&=\frac{1}{\lambda\,I_{OUT}}\\[4pt]
+&=\frac{1}{0{,}046\cdot100\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{217}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
+
+**6. Transkonduktance vstupu** [[3, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=19), *[vlastní výpočet]*
+
+$$
+\begin{aligned}
+g_{m1}&=\frac{2I_{REF}}{V_{ON}}\\[4pt]
+&=\frac{2\cdot10\ \mu \mathrm{A}}{0{,}1\ \mathrm{V}}\\[4pt]
+&=\mathbf{200}\ \mu \mathrm{S}
+\end{aligned}
+$$
+
+**7. PMOS zdroj referenčního proudu**, L = 90 nm [[3, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=18)
+
+$$
+\begin{aligned}
+W_3&=\frac{2\,L\,I_{REF}}{KP_p\,V_{ON}^2}\\[4pt]
+&=\frac{2\cdot0{,}09\cdot10}{200\cdot0{,}1^2}\\[4pt]
+&=\mathbf{0{,}9}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**B) Totéž jako kaskoda**, L = 90 nm [[3, s. 25–29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=25)
+
+**1. Šířky:** výstup 3,7 µm, reference desetkrát méně, tedy 0,37 µm.
+
+$$
+\begin{aligned}
+W_2&=\frac{2\,L\,I_{OUT}}{KP\,V_{ON}^2}\\[4pt]
+&=\frac{2\cdot0{,}09\cdot100}{490\cdot0{,}1^2}\\[4pt]
+&=\mathbf{3{,}67}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**2. Transkonduktance**
+
+$$
+\begin{aligned}
+g_m&=\frac{2I_{OUT}}{V_{ON}}\\[4pt]
+&=\frac{2\cdot100\ \mu \mathrm{A}}{0{,}1\ \mathrm{V}}\\[4pt]
+&=\mathbf{2}\ \mathrm{mS}
+\end{aligned}
+$$
+
+**3. Výstupní odpor**
+
+$$
+\begin{aligned}
+r_{out}&=g_m\,r_{ds}^2\\[4pt]
+&=2\ \mathrm{mS}\cdot(217\ \mathrm{k}\Omega )^2\\[4pt]
+&=\mathbf{94}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+**4. Nejmenší výstupní napětí** *[vlastní odvození podle* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23)*]*
+
+$$
+\begin{aligned}
+V_{OUT(min)}&=V_T+2V_{ON}\\[4pt]
+&=0{,}6+2\cdot0{,}1\\[4pt]
+&=\mathbf{0{,}8}\ \mathrm{V}
+\end{aligned}
+$$
 
 > [!note] Dvě nepřesnosti na slidech
 >
@@ -251,12 +366,69 @@ Zlomek 2 : 3 udělám jako 2 jednotky v referenci a 3 ve výstupu [[18, s. 21]](
 
 **Zadání:** PMOS HV zrcadlo $I_{REF}$ = 1 µA, $I_{OUT}$ = 3 µA, $V_{DSAT}$ asi 250 mV, chyba od $V_{DS}$ do 0,5 % při rozdílu 0,5 V. $I_\square$ = 105,8 nA, $V_A$ ≈ 14 V/µm · L (*odhad z [[12, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=18): $r_o$ = 103 MΩ při 1,4 µA a L = 10 µm dává 14,4 V/µm*) *[vlastní zadání]*.
 
-1. **IC:** 10 (model EKV dá $V_{DSAT}$ ≈ 243 mV) *[mimo podklady předmětu]*.
-2. **L:** $V_A\ge0{,}5/0{,}005=100$ V → $L\ge7{,}1$ µm, volím **10 µm** ($V_A$ = 140 V, chyba $0{,}5/140=0{,}36$ %) *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.
-3. **W jednotky:** $W=\dfrac{1\cdot10}{0{,}1058\cdot10}=9{,}45$ µm *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*.
-4. **Poměr:** reference m = 1, výstup m = 3 *[vlastní odvození podle* [[11, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10)*]*.
-5. **Rout:** $140\text{ V}/3\text{ µA}=47$ MΩ *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.
-6. **Mismatch** jedné jednotky proti druhé ($A_{VT}$ = 5 mV·µm, $g_m/I_D$ ≈ 7): $\sigma(\Delta V_{TH})=5/\sqrt{94{,}5}=0{,}51$ mV → $\sigma(\Delta I/I)\approx0{,}36$ % (s příspěvkem β 0,37 %) *[vlastní odvození podle* [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)*]*.
+**1. Inverzní koeficient:** volím IC = 10, model EKV dá $V_{DSAT}$ ≈ 243 mV *[mimo podklady předmětu]*.
+
+**2. Délka kanálu** z dovolené chyby 0,5 % při rozdílu 0,5 V *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*
+
+$$
+\begin{aligned}
+V_A&=\frac{\Delta V_{DS}}{\text{chyba}}\\[4pt]
+&=\frac{0{,}5\ \mathrm{V}}{0{,}005}\\[4pt]
+&=\mathbf{100}\ \mathrm{V}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+L&=\frac{V_A}{14\ \mathrm{V}/\mu \mathrm{m}}\\[4pt]
+&=\frac{100}{14}\\[4pt]
+&=\mathbf{7{,}1}\ \mu \mathrm{m}\to\mathbf{10}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+S L = 10 µm je $V_A$ = 140 V a chyba 0,5/140 = 0,36 %.
+
+**3. Šířka jedné jednotky** *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*
+
+$$
+\begin{aligned}
+W&=\frac{I_D\,L}{I_\square\,IC}\\[4pt]
+&=\frac{1\cdot10}{0{,}1058\cdot10}\\[4pt]
+&=\mathbf{9{,}45}\ \mu \mathrm{m}
+\end{aligned}
+$$
+
+**4. Poměr:** reference m = 1, výstup m = 3 *[vlastní odvození podle* [[11, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10)*]*.
+
+**5. Výstupní odpor** *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*
+
+$$
+\begin{aligned}
+R_{out}&=\frac{V_A}{I_{OUT}}\\[4pt]
+&=\frac{140\ \mathrm{V}}{3\ \mu \mathrm{A}}\\[4pt]
+&=\mathbf{47}\ \mathrm{M}\Omega 
+\end{aligned}
+$$
+
+**6. Mismatch** jedné jednotky proti druhé, $A_{VT}$ = 5 mV·µm, $g_m/I_D$ ≈ 7 V⁻¹ *[vlastní odvození podle* [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)*]*
+
+$$
+\begin{aligned}
+\sigma(\Delta V_{TH})&=\frac{A_{VT}}{\sqrt{WL}}\\[4pt]
+&=\frac{5}{\sqrt{94{,}5}}\\[4pt]
+&=\mathbf{0{,}51}\ \mathrm{mV}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\sigma\!\left(\frac{\Delta I}{I}\right)&=\frac{g_m}{I_D}\,\sigma(\Delta V_{TH})\\[4pt]
+&=7\ \mathrm{V}^{-1}\cdot0{,}51\ \mathrm{mV}\\[4pt]
+&=\mathbf{0{,}36}\ \%
+\end{aligned}
+$$
+
+S příspěvkem β vyjde 0,37 %.
 
 **Výsledek ze cvičení [[12, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=5), [[11, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=31):** nCM $I_{bias}$ = 0,35 µA (W/L = 0,9/10), m = 8 dá $I_{TAIL}$ = 2,8 µA, m = 5 dá $I_{out}$ = 1,75 µA. Podmínka W ≥ 2,5 µm se splní současným prodloužením L (W/L a tedy IC zůstane) *[vlastní odvození podle* [[11, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)*]*.
 

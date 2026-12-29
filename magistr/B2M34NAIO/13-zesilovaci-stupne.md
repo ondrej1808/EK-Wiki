@@ -70,7 +70,7 @@ Protože $g_{m1}\propto\sqrt I$ a $r_{ds}\propto1/I$, zisk s proudem **klesá** 
 **Odvození:** $v_{gs}=v_{in}-v_{out}$ a zdroj substrátu dává $-g_{s1}v_{out}$. Rovnice výstupního uzlu [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40):
 
 $$
-g_{m1}(v_{in}-v_{out})-g_{s1}v_{out}-(g_{ds1}+g_{ds2})v_{out}=0\ \Rightarrow\ A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}
+\begin{gathered}g_{m1}(v_{in}-v_{out})-g_{s1}v_{out}-(g_{ds1}+g_{ds2})v_{out}=0\ \\[6pt] \Rightarrow\ A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}\end{gathered}
 $$
 
 - $g_{s1}$ je podle přednášky 5–10 % $g_{m1}$ a $g_{ds}$ asi desetina $g_{s1}$. **Hlavní důvod zisku pod 1 je tedy body effect.** [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
@@ -114,9 +114,35 @@ $$
 
 $g_{m1}$ = 1 mS, $g_{s1}$ = 0,1 mS, $r_{ds1}=r_{ds2}$ = 100 kΩ *[vlastní zadání]*.
 
-- **CS:** $A_V=-1\,\text{m}\cdot50\,\text{k}$ = **−50** (34 dB) *[vlastní odvození podle* [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)*]*.
-- **CD:** $A_V=\frac{1}{1+0{,}1+0{,}01+0{,}01}$ = **0,89**; bez body efektu by bylo 0,98 *[vlastní odvození podle* [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)*]*.
-- **CG:** $r_{in}\approx\frac{2}{1{,}1\,\text{m}}$ = **1,8 kΩ**. Pro 50 Ω bych potřeboval $g_m$ kolem 20 mS a malou zátěž *[vlastní odvození podle* [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*]*.
+**1. Společný source (CS)** *[vlastní odvození podle* [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)*]*
+
+$$
+\begin{aligned}
+A_V&=-g_{m1}\,(r_{ds1}\parallel r_{ds2})\\[4pt]
+&=-1\ \mathrm{mS}\cdot50\ \mathrm{k}\Omega \\[4pt]
+&=\mathbf{-50}\ (34\ \mathrm{dB})
+\end{aligned}
+$$
+
+**2. Společný drain (CD)** *[vlastní odvození podle* [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)*]*: bez body efektu by vyšlo 0,98.
+
+$$
+\begin{aligned}
+A_V&=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}\\[4pt]
+&=\frac{1}{1+0{,}1+0{,}01+0{,}01}\\[4pt]
+&=\mathbf{0{,}89}
+\end{aligned}
+$$
+
+**3. Společný gate (CG)** *[vlastní odvození podle* [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*]*: pro 50 Ω bych potřeboval $g_m$ kolem 20 mS a malou zátěž.
+
+$$
+\begin{aligned}
+r_{in}&=\frac{2}{g_{m1}+g_{s1}}\\[4pt]
+&=\frac{2}{1{,}1\ \mathrm{mS}}\\[4pt]
+&=\mathbf{1{,}8}\ \mathrm{k}\Omega 
+\end{aligned}
+$$
 
 **Zdroje ke kapitole**
 

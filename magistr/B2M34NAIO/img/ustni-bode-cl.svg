@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="24" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Jednostupňový: PM roste</text>
+<polyline points="40,216 385,216" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="388.0,216.0 376.0,221.0 376.0,211.0" fill="#111"/>
+<polyline points="40,216 40,46" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="40.0,43.0 45.0,55.0 35.0,55.0" fill="#111"/>
+<text x="385" y="254" font-size="15" text-anchor="end" fill="#111">kmitočet</text>
+<text x="50" y="54" font-size="15" text-anchor="start" fill="#111">zisk [dB]</text>
+<text x="32" y="221" font-size="14" text-anchor="end" fill="#111">0</text>
+<polyline points="40,111.0 124,111.0 250.0,216.0" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<circle cx="124" cy="111.0" r="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"/>
+<text x="124" y="101.0" font-size="15" text-anchor="middle" fill="#1f5fa8" font-weight="bold">p<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="40,111.0 82,111.0 208.0,216.0" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="82" cy="111.0" r="5" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="82" y="101.0" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">p<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="334" cy="216" r="5" fill="#111" stroke="#111" stroke-width="2"/>
+<text x="334" y="204" font-size="15" text-anchor="middle" fill="#111">další pól</text>
+<polyline points="246,230 212,230" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="209.0,230.0 221.0,225.0 221.0,235.0" fill="#111"/>
+<text x="229.0" y="250" font-size="15" text-anchor="middle" fill="#111">GB klesá</text>
+<text x="200" y="304" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Dvoustupňový: PM klesá</text>
+<polyline points="40,496 385,496" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="388.0,496.0 376.0,501.0 376.0,491.0" fill="#111"/>
+<polyline points="40,496 40,326" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="40.0,323.0 45.0,335.0 35.0,335.0" fill="#111"/>
+<text x="385" y="534" font-size="15" text-anchor="end" fill="#111">kmitočet</text>
+<text x="50" y="334" font-size="15" text-anchor="start" fill="#111">zisk [dB]</text>
+<text x="32" y="501" font-size="14" text-anchor="end" fill="#111">0</text>
+<polyline points="40,356.0 124,356.0 292.0,496.0" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<circle cx="334" cy="496.0" r="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"/>
+<text x="334" y="484" font-size="15" text-anchor="middle" fill="#1f5fa8" font-weight="bold">p<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="40,356.0 124,356.0 292,496.0" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="292" cy="496.0" r="5" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="292" y="484" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">p<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="328,466 304,466" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="301.0,466.0 313.0,461.0 313.0,471.0" fill="#111"/>
+<text x="317.2" y="456" font-size="15" text-anchor="middle" fill="#111">p<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan> jde k GB</text>
+<text x="275.2" y="518" font-size="15" text-anchor="middle" fill="#111">GB stejné</text>
+<text x="40" y="552" font-size="15" text-anchor="start" fill="#111">plná = C<tspan dy="4" font-size="75%">L</tspan><tspan dy="-4">&#8203;</tspan>, čárkovaná = 10× větší C<tspan dy="4" font-size="75%">L</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>

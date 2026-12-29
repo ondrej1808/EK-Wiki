@@ -92,7 +92,15 @@ Přednášky počítají **kvadratickým zákonem** (silná inverze) [[3, s. 4]]
 >
 > **Transkonduktanční parametr technologie**, $K'=\mu C_{ox}$ [A/V²]: jak dobře daný typ tranzistoru vede proud, ještě než zvolím rozměry [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4). $K'$ určuje výroba, já volím jen $S=W/L$ *[vlastní úvaha]*. NMOS ho má ve cvičení asi 4× větší než PMOS [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4), proto PMOS potřebuje pro stejný proud i stejné $V_{GS}-V_T$ asi 4× větší $W/L$ *[vlastní úvaha]*.
 >
-> **Příklad:** $K'$ = 200 µA/V², $S$ = 10, $V_{GS}-V_T$ = 0,2 V → $I_D=\frac{200}{2}\cdot10\cdot0{,}2^2$ = **40 µA** *[vlastní výpočet]*.
+> **Příklad:** $K'$ = 200 µA/V², $S$ = 10, $V_{GS}-V_T$ = 0,2 V *[vlastní výpočet]*:
+>
+> $$
+> \begin{aligned}
+> I_D&=\frac{K'}{2}\,S\,(V_{GS}-V_T)^2\\[4pt]
+> &=\frac{200}{2}\cdot10\cdot0{,}2^2\\[4pt]
+> &=\mathbf{40}\ \mu \mathrm{A}
+> \end{aligned}
+> $$
 
 > [!note] Co je $g_s$
 >
@@ -106,7 +114,7 @@ Přednášky počítají **kvadratickým zákonem** (silná inverze) [[3, s. 4]]
 **Tři vzorce, které stačí na celý ruční návrh OZ** [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7):
 
 $$
-S=\frac{g_m^2}{2K'I_D},\qquad V_{DS(sat)}=\sqrt{\frac{2I_D}{K'S}},\qquad g_m=\sqrt{2K'SI_D}
+\begin{gathered}S=\frac{g_m^2}{2K'I_D}\\[6pt] V_{DS(sat)}=\sqrt{\frac{2I_D}{K'S}}\\[6pt] g_m=\sqrt{2K'SI_D}\end{gathered}
 $$
 
 > [!note] Rozdíl v $g_{mb}$
@@ -178,7 +186,7 @@ První volí **IC**, druhý (řádu $V_A$) volí **L** [[10, s. 12]](pdfviewer.h
 **Inverzní koeficient** porovnává proud s technologickým proudem $I_{spec}=I_\square\frac{W}{L}$ [[10, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16):
 
 $$
-IC=\frac{I_D}{I_\square\,\frac{W}{L}},\qquad I_\square=2n\mu_0C_{ox}U_T^2
+\begin{gathered}IC=\frac{I_D}{I_\square\,\frac{W}{L}}\\[6pt] I_\square=2n\mu_0C_{ox}U_T^2\end{gathered}
 $$
 
 ![Závislost gm/ID a VDSAT na IC](magistr/B2M34NAIO/img/gmid-ic.svg)
@@ -199,7 +207,7 @@ Oblasti a vztahy pro slabou a střední inverzi [[10, s. 15]](pdfviewer.html?fil
 
 > [!warning] Mimo podklady: spojitý vztah pro ruční výpočet (EKV)
 >
-> $$\frac{g_m}{I_D}=\frac{1}{nU_T}\cdot\frac{2}{1+\sqrt{1+4\,IC}},\qquad V_{DSAT}\approx U_T\left(2\sqrt{IC+0{,}25}+3\right)$$
+> $$\begin{gathered}\frac{g_m}{I_D}=\frac{1}{nU_T}\cdot\frac{2}{1+\sqrt{1+4\,IC}}\\[6pt] V_{DSAT}\approx U_T\left(2\sqrt{IC+0{,}25}+3\right)\end{gathered}$$
 > Pro HV NMOS dává 26,2 V⁻¹ při IC = 0,1 a 7,7 V⁻¹ při IC = 10; na slidech je ze simulace 27,6 a zhruba 9–10 [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15). Jako odhad to stačí *[mimo podklady předmětu]*.
 >
 > Pomůcka $V_{DSAT}\approx2/(g_m/I_D)$ ve slabé inverzi podhodnocuje (dá 76 mV) *[vlastní odvození podle* [[10, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17)*]*, skutečné minimum je asi $4U_T\approx100$ mV [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16).

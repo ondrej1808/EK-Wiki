@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="20" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Rozsah vstupu páru NMOS</text>
+<rect x="110" y="35.0" width="190" height="36.0" fill="#f3c5bf" stroke="#111" stroke-width="2"/>
+<text x="205" y="59.0" font-size="15" text-anchor="middle" fill="#111">|V<tspan dy="4" font-size="75%">GS3</tspan><tspan dy="-4">&#8203;</tspan>| − V<tspan dy="4" font-size="75%">T1</tspan><tspan dy="-4">&#8203;</tspan> = 0,5 V</text>
+<rect x="110" y="71" width="190" height="216" fill="#cfe8cf" stroke="#111" stroke-width="2"/>
+<text x="205" y="185.0" font-size="16" text-anchor="middle" fill="#111">vstup smí být tady</text>
+<rect x="110" y="287" width="190" height="82.8" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<text x="205" y="334.4" font-size="16" text-anchor="middle" fill="#111">V<tspan dy="4" font-size="75%">GS1</tspan><tspan dy="-4">&#8203;</tspan> = 1,15 V</text>
+<rect x="110" y="369.79999999999995" width="190" height="25.200000000000006" fill="#f5c469" stroke="#111" stroke-width="2"/>
+<text x="205" y="388.4" font-size="15" text-anchor="middle" fill="#111">V<tspan dy="4" font-size="75%">DS5(sat)</tspan><tspan dy="-4">&#8203;</tspan> = 0,35 V</text>
+<polyline points="100,35.0 110,35.0" fill="none" stroke="#111" stroke-width="2"/>
+<text x="94" y="39.0" font-size="16" text-anchor="end" fill="#111" font-weight="bold">V<tspan dy="4" font-size="75%">DD</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="308" y="39.0" font-size="16" text-anchor="start" fill="#111">2,5 V</text>
+<polyline points="100,71 110,71" fill="none" stroke="#111" stroke-width="2"/>
+<text x="94" y="80" font-size="16" text-anchor="end" fill="#111" font-weight="bold">max</text>
+<text x="308" y="80" font-size="16" text-anchor="start" fill="#111">2 V</text>
+<polyline points="100,287 110,287" fill="none" stroke="#111" stroke-width="2"/>
+<text x="94" y="291" font-size="16" text-anchor="end" fill="#111" font-weight="bold">min</text>
+<text x="308" y="291" font-size="16" text-anchor="start" fill="#111">−1 V</text>
+<polyline points="100,395.0 110,395.0" fill="none" stroke="#111" stroke-width="2"/>
+<text x="94" y="399.0" font-size="16" text-anchor="end" fill="#111" font-weight="bold">V<tspan dy="4" font-size="75%">SS</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="308" y="399.0" font-size="16" text-anchor="start" fill="#111">−2,5 V</text>
+<text x="200" y="425" font-size="15" text-anchor="middle" fill="#111">páru NMOS zbyde rozsah posunutý k V<tspan dy="4" font-size="75%">DD</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>
