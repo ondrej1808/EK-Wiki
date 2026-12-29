@@ -190,9 +190,12 @@ Zatížení v bandgapu: vstup dvou bází, celkem řádu 100–900 nA, výstup n
 
 ![Kaskódovaný první stupeň](magistr/B2M34NAIO/img/oz-kaskoda.svg)
 
-*Překresleno podle: [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31) (na slidu se kaskodové tranzistory jmenují MC1 a MC2)*
+*Překresleno podle: [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31)*
 
-- **Kaskóda v 1. stupni:** $r_{o1}\approx(g_{mC4}r_{dsC4})r_{ds4}\parallel(g_{mC2}r_{dsC2})r_{ds2}$, zisk vzroste řádově o $g_{mC}r_{dsC}/2$ [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31). Potřebuje předpětí $V_{BN}$, $V_{BP}$ a posun úrovně pro M6 ($V_{O1}$ už neleží o $V_{SG}$ pod VDD) [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31), [[6, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=33).
+- **Kaskóda v 1. stupni:** MC1 „stíní“ M2 a MC2 „stíní“ M4, proto $r_{o1}\approx(g_{mC2}r_{dsC2})r_{ds4}\parallel(g_{mC1}r_{dsC1})r_{ds2}$ a zisk $A_{v1}\approx g_{m1}r_{o1}$ vzroste řádově o $g_{mC}r_{dsC}/2$ [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31). Potřebuje předpětí $V_{BN}$, $V_{BP}$ a posun úrovně pro M6 ($V_{O1}$ už neleží o $V_{SG}$ pod VDD) [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31), [[6, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=33).
+- **Proč je MC3 jen dole:** vlevo je dioda M3 s malým odporem $1/g_{m3}$, další kaskoda pod ní by zisk nezvýšila. MC3 zisk také nezvyšuje, drží na M1 podobné $V_{DS}$ jako MC1 na M2 *[mimo podklady předmětu]*.
+- **Drainy M1 a M2:** při změně souhlasného napětí na vstupu se mění $V_{DS}$ páru. Hlídá ho přidaný tranzistor M9 [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31), [[6, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=32).
+- **Znaménka:** pro výstup $V_{O1}$ je M1 vstup **+** a M2 vstup **−** [[6, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=31). Za druhým stupněm se vstupy prohodí, protože M6 signál otočí *[vlastní odvození]*.
 - Samotný kaskódový stupeň: $p_1\approx-\frac{1}{C_Lr_{o1}}$, $GB\approx\frac{g_{m1}}{C_L}$ [[6, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=32). Kompenzuje ho **zátěž**, ale má malý rozkmit výstupu, proto se přidává druhý stupeň.
 - **Kaskóda ve 2. stupni** (MC6, MC5): větší $A_{v2}$, menší rozkmit [[6, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=35).
 - **Skládaná kaskóda** (folded cascode): signálový proud se „přeloží“ do větve opačného typu, takže větev páru a výstupní větev nesdílejí stejné napětí. Větší ICMR, větší spotřeba *[mimo podklady předmětu]*.

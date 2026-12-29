@@ -827,7 +827,7 @@
      "id": "oz-kaskoda-schema",
      "typ": "nakresli",
      "otazka": "Nakresli OTA s kaskodovaným prvním stupněm. Co kaskoda zlepší a co zhorší?",
-     "jadro": "Nad pár přibudou MC1/MC2, pod zrcadlo MC3/MC4. Odpor i zisk stupně vzrostou řádově $g_mr_{ds}$krát.",
+     "jadro": "Nad pár přibudou MC3 (vlevo) a MC1 (vpravo), pod M4 přibude MC2. Vlevo pod diodou M3 kaskoda není. Odpor i zisk stupně vzrostou řádově $g_mr_{ds}$krát.",
      "body": [
       "zhorší se rozkmit",
       "potřebuje předpětí pro hradla kaskod",
