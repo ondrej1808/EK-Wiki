@@ -1092,7 +1092,8 @@
       clear();
       const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
       const q = fold(input.value.trim());
-      if (q.length < 2) { count.textContent = ''; return; }
+      if (q.length < 2) { count.textContent = ''; oznacZkratky(root); return; }
+      odznacZkratky(root);
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode: n => n.parentElement.closest('.katex, pre, script, style, svg')
           ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
@@ -1126,6 +1127,155 @@
     bar.addEventListener('click', e => { const d = e.target.dataset.d; if (d) go(+d); });
     return bar;
   }
+
+  /* ── Nápověda u zkratek (po najetí myší / klepnutí) ── */
+
+  const vyznamZkratky = new WeakMap();   // <abbr> → uzel s významem
+
+  /** Přečte zkratky z tabulky „Zkratka | Význam“ a z odstavců „Zkratky: **X** = …“.
+   *  @param {Element} el  část dokumentu
+   *  @returns {Map<string, HTMLElement>} zkratka → <span> s významem (i se vzorci) */
+  function nactiZkratky(el) {
+    const mapa = new Map();
+    /** Uloží význam ke všem zkratkám v názvu („SA, SB“); první definice platí.
+     *  @param {string} nazev  text zkratky  @param {Node[]} uzly  uzly významu  @returns {void} */
+    const uloz = (nazev, uzly) => {
+      for (const z of nazev.split(',').map(s => s.trim())) {
+        if (!/^[\p{L}\p{N}][\p{L}\p{N}\/-]+$/u.test(z) || mapa.has(z)) continue;
+        const span = document.createElement('span');
+        span.append(...uzly.map(u => u.cloneNode(true)));
+        if (span.textContent.trim()) mapa.set(z, span);
+      }
+    };
+    const vse = s => [...(el.matches(s) ? [el] : []), ...el.querySelectorAll(s)];
+    for (const tab of vse('table')) {
+      if (!jeTabulkaZkratek(tab)) continue;
+      for (const tr of tab.querySelectorAll('tbody tr')) {
+        if (tr.cells.length > 1) uloz(tr.cells[0].textContent, [...tr.cells[1].childNodes]);
+      }
+    }
+    for (const odst of vse('p')) {
+      if (!jeOdstavecZkratek(odst)) continue;
+      let nazev = '', uzly = [];
+      for (const u of [...odst.childNodes].slice(1)) {
+        if (u.nodeName === 'STRONG' && !nazev) { nazev = u.textContent; uzly = []; continue; }
+        if (u.nodeType !== Node.TEXT_NODE) { uzly.push(u); continue; }
+        const casti = u.nodeValue.split('·');
+        casti.forEach((c, i) => {
+          if (i) { if (nazev) uloz(nazev, uzly); nazev = ''; uzly = []; }
+          uzly.push(document.createTextNode(uzly.length ? c : c.replace(/^\s*=\s*/, '')));
+        });
+      }
+      if (nazev) uloz(nazev, uzly);
+    }
+    return mapa;
+  }
+
+  /** Pozná tabulku zkratek podle prvního záhlaví.
+   *  @param {HTMLTableElement} tab  tabulka  @returns {boolean} true, když jde o tabulku zkratek */
+  function jeTabulkaZkratek(tab) {
+    return !!tab.tHead && tab.tHead.textContent.trim().startsWith('Zkratka');
+  }
+
+  /** Pozná odstavec začínající tučným „Zkratky:“.
+   *  @param {HTMLParagraphElement} p  odstavec  @returns {boolean} true, když jde o výčet zkratek */
+  function jeOdstavecZkratek(p) {
+    const prvni = p.firstChild;
+    return !!prvni && prvni.nodeName === 'STRONG' && prvni.textContent.trim() === 'Zkratky:';
+  }
+
+  /** Obalí známé zkratky v textu do <abbr>, aby šla ukázat nápověda.
+   *  Význam z téhož oddílu má přednost před významem odjinud z dokumentu.
+   *  @param {HTMLElement} root  vykreslený markdown  @returns {void} mění DOM */
+  function oznacZkratky(root) {
+    if (root.querySelector('abbr.zkratka')) return;
+    const celek = nactiZkratky(root);
+    if (!celek.size) return;
+    const vzor = [...celek.keys()].sort((a, b) => b.length - a.length)
+      .map(z => z.replace(/[/-]/g, '\\$&')).join('|');
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${vzor})(?![\\p{L}\\p{N}_])`, 'gu');
+    const oddily = [[]];
+    for (const el of root.children) {
+      if (/^H[1-3]$/.test(el.tagName)) oddily.push([]);
+      oddily[oddily.length - 1].push(el);
+    }
+    for (const oddil of oddily) {
+      const mistni = new Map();
+      for (const el of oddil) for (const [z, v] of nactiZkratky(el)) if (!mistni.has(z)) mistni.set(z, v);
+      for (const el of oddil) {
+        const uzly = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) uzly.push(walker.currentNode);
+        for (const uzel of uzly) {
+          const rodic = uzel.parentElement;
+          if (rodic.closest('.katex, pre, code, script, style, svg, a, h1, h2, h3, h4, h5, h6')) continue;
+          const tab = rodic.closest('table'), odst = rodic.closest('p');
+          if ((tab && jeTabulkaZkratek(tab)) || (odst && jeOdstavecZkratek(odst))) continue;
+          const text = uzel.nodeValue, frag = document.createDocumentFragment();
+          let konec = 0;
+          for (const m of text.matchAll(re)) {
+            const ab = document.createElement('abbr');
+            ab.className = 'zkratka';
+            ab.textContent = m[0];
+            vyznamZkratky.set(ab, mistni.get(m[0]) || celek.get(m[0]));
+            frag.append(text.slice(konec, m.index), ab);
+            konec = m.index + m[0].length;
+          }
+          if (!konec) continue;
+          frag.append(text.slice(konec));
+          uzel.replaceWith(frag);
+        }
+      }
+    }
+  }
+
+  /** Vrátí označené zkratky zpět na prostý text (hledání pak najde i sousloví).
+   *  @param {HTMLElement} root  vykreslený markdown  @returns {void} mění DOM */
+  function odznacZkratky(root) {
+    root.querySelectorAll('abbr.zkratka').forEach(a => a.replaceWith(document.createTextNode(a.textContent)));
+    root.normalize();
+  }
+
+  /** Zapne bublinu s významem zkratky pro celou stránku (myš i dotyk).
+   *  @returns {void} přidá styl, jeden prvek bubliny a posluchače na document */
+  function zapniNapoveduZkratek() {
+    const styl = document.createElement('style');
+    styl.textContent =
+      'abbr.zkratka{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}' +
+      '.zkratka-tip{position:fixed;z-index:9999;max-width:min(340px,calc(100vw - 16px));padding:7px 10px;border-radius:8px;' +
+      'background:#1f2937;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.3);pointer-events:none}' +
+      '.zkratka-tip[hidden]{display:none}';
+    document.head.append(styl);
+    const tip = document.createElement('div');
+    tip.className = 'zkratka-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.append(tip);
+
+    /** Schová bublinu.  @returns {void} */
+    const schovej = () => { tip.hidden = true; };
+    /** Ukáže bublinu u zkratky; nahoře, a když se nevejde, pod ní.
+     *  @param {HTMLElement} ab  prvek <abbr>  @returns {void} */
+    const ukaz = ab => {
+      const vyznam = vyznamZkratky.get(ab);
+      if (!vyznam) return;
+      const b = document.createElement('b');
+      b.textContent = ab.textContent;
+      tip.replaceChildren(b, ' = ', vyznam.cloneNode(true));
+      tip.hidden = false;
+      const r = ab.getBoundingClientRect(), t = tip.getBoundingClientRect();
+      tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, window.innerWidth - t.width - 8)) + 'px';
+      tip.style.top = (r.top - t.height - 6 >= 8 ? r.top - t.height - 6 : r.bottom + 6) + 'px';
+    };
+    /** Najde zkratku pod ukazatelem.  @param {Event} e  @returns {?HTMLElement} <abbr>, nebo null */
+    const cil = e => e.target.closest ? e.target.closest('abbr.zkratka') : null;
+    document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const ab = cil(e); if (ab) ukaz(ab); } });
+    document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && cil(e)) schovej(); });
+    document.addEventListener('click', e => { const ab = cil(e); if (ab) ukaz(ab); else schovej(); });
+    document.addEventListener('scroll', schovej, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') schovej(); });
+  }
+  zapniNapoveduZkratek();
 
   async function renderResourceInto(targets, label, src, type) {
     targets.docBody.dataset.src = src;
@@ -1221,6 +1371,9 @@
           throwOnError: false,
         });
       }
+
+      // až po vzorcích, aby se nerozdělil text mezi $…$
+      oznacZkratky(rendered);
 
       // Resolve TikZ placeholders → pre-rendered SVGs (or source fallback)
       resolveTikzPlaceholders(tikzPlaceholders);
