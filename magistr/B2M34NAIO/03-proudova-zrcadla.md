@@ -124,6 +124,34 @@ $$
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
+## Charakteristiky zrcadel
+
+![Výstupní proud a odpor tří zrcadel](magistr/B2M34NAIO/img/zrcadla-charakteristiky.svg)
+
+*Vlastní výpočet kvadratickým modelem bez body efektu: všechny tranzistory stejné, $I_{REF}$ = 100 µA, $V_{ON}$ = 0,1 V [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16), $V_T$ = 0,6 V, $\lambda$ = 0,046 V⁻¹, VDD = 2,5 V [[3, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15); zdroj $I_{REF}$ má odpor $r_{ds}$ = 217 kΩ*
+
+| | Jednoduché | Kaskodové | Wilsonovo |
+|---|---|---|---|
+| Změna $I_{OUT}$ mezi 1 a 2 V | 4,5 µA (4,5 %) | 0,01 µA (0,01 %) | 0,02 µA (0,02 %) |
+| $r_{out}$ nad 0,8 V | 0,22 MΩ | 100 MΩ | 50 MΩ |
+| $I_{OUT}$ při 0,5 V | 99 µA | 99 µA | **0** |
+| Velký odpor od | 0,1 V | 0,8 V | 0,8 V |
+
+*Hodnoty odečtené z grafu, vlastní výpočet*
+
+**Co z grafu vyčíst** *[vlastní úvaha]*:
+
+- **Sklon křivky je $1/r_{out}$.** Jednoduché zrcadlo stoupá, kaskoda a Wilson jsou vodorovné.
+- **Kaskoda pod $V_T+2V_{ON}$ proud neztratí,** jen přijde o velký odpor: M4 přejde do triody a zbude odpor samotného M2. Proud spadne až kolem $V_{ON}$.
+- **Wilson pod asi 0,7 V proud ztratí,** protože ve výstupní větvi je dioda M2 a ta potřebuje celé $V_{GS}$. Pod $V_T$ neteče nic. Graf zároveň potvrzuje minimum $V_T+2V_{ON}$ = 0,8 V, ne $2V_{ON}$ = 0,2 V z tabulky [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31).
+- **Poloviční odpor Wilsona** [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30) dělá konečný odpor zdroje $I_{REF}$: ve smyčce je paralelně k $r_{ds1}$. S ideálním zdrojem by vyšel zhruba stejný jako u kaskody.
+
+**Zdroje ke kapitole**
+
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15), [[3, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16), [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
+
 ## Zdroje chyb
 
 Přednáška [[3, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7) sčítá tři relativní příspěvky:
