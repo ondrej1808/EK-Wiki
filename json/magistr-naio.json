@@ -42,7 +42,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$g_m=\\partial I_D/\\partial V_{GS}$ (zdroj proudu), $g_{ds}=1/r_o=I_D/V_A$ (výstupní vodivost), $g_{mb}=(n-1)g_m$ (vliv substrátu). K tomu kapacity $C_{gs}$, $C_{gd}$.\n\nZdroj: [03, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13); [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)",
+     "text": "Mezi drainem a sourcem jsou paralelně dva zdroje proudu ($g_mv_{gs}$, $g_{mb}v_{bs}$) a jeden odpor $r_o$. K tomu kapacity $C_{gs}$, $C_{gd}$.\n**Transkonduktance** (vliv hradla):$$g_m=\\frac{\\partial I_D}{\\partial V_{GS}}$$**Výstupní vodivost** (vliv drainu):$$g_{ds}=\\frac{\\partial I_D}{\\partial V_{DS}}=\\frac{1}{r_o}=\\frac{I_D}{V_A}$$**Vliv substrátu** (na slidech $g_s$):$$g_{mb}=\\frac{\\partial I_D}{\\partial V_{BS}}=(n-1)g_m$$Přednáška počítá $g_{mb}$ jen 5–10 % $g_m$. Když je source spojený se substrátem, je $v_{bs}=0$ a zdroj vypadne.\n\n**$V_A$ je Earlyho napětí** [V], $V_A=1/\\lambda$. U MOSFETu ho způsobuje zkracování kanálu s $V_{DS}$, u bipoláru zužování báze. Delší kanál → větší $V_A$ → větší $r_o$. Příklad: $V_A$ = 100 V, $I_D$ = 50 µA → $r_o$ = 2 MΩ.\n\nZdroj: [03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8); [03, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13); [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40); [cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)",
      "image": {
       "src": "magistr/B2M34NAIO/img/mosfet-maly-signal.svg"
      }
