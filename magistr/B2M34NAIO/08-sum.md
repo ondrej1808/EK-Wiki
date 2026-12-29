@@ -35,8 +35,8 @@
 
 | Zdroj | Hustota | Vlastnost |
 |---|---|---|
-| Rezistor (tepelný) | $\overline{v^2}/\Delta f=4kTR$ (V²/Hz) | bílý; 1 kΩ → 4,07 nV/√Hz při 300 K |
-| MOS kanál (tepelný) | $\overline{i^2}/\Delta f=4kT\gamma g_m$ (A²/Hz) | bílý; $\gamma\approx\frac23$ pro dlouhý kanál, víc u krátkého |
+| Rezistor (tepelný) | $\overline{v^2}/\Delta f=4kTR$ [V²/Hz] | bílý; 1 kΩ → 4,07 nV/√Hz při 300 K |
+| MOS kanál (tepelný) | $\overline{i^2}/\Delta f=4kT\gamma g_m$ [A²/Hz] | bílý; $\gamma\approx\frac23$ pro dlouhý kanál, víc u krátkého |
 | MOS blikavý (1/f) | $\overline{v^2}/\Delta f=\dfrac{K_f}{C_{ox}WL}\cdot\dfrac1f$ | pasti na rozhraní Si–SiO₂; PMOS obvykle nižší |
 | PN přechod, BJT (výstřelový) | $\overline{i^2}/\Delta f=2qI$ | bílý; ve slabé inverzi platí i pro MOS |
 

@@ -61,7 +61,7 @@
 
 Oblasti [[3, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6), saturace [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), lineární a podprahová oblast [[16, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=13), [[16, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=14) (tam s korekčními členy modelu BSIM, tady zjednodušeno).
 
-$V_{GS}-V_T$ je napětí hradla nad prahem (V), $\mu$ pohyblivost (m²/Vs), $C_{ox}=\varepsilon_{ox}/t_{ox}$ kapacita oxidu na plochu (F/m²), $\lambda$ modulace délky kanálu (1/V) [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12). U PMOS platí totéž s absolutními hodnotami *[vlastní úvaha]*.
+$V_{GS}-V_T$ je napětí hradla nad prahem [V], $\mu$ pohyblivost [m²/Vs], $C_{ox}=\varepsilon_{ox}/t_{ox}$ kapacita oxidu na plochu [F/m²], $\lambda$ modulace délky kanálu [1/V] [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4), [[16, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=12). U PMOS platí totéž s absolutními hodnotami *[vlastní úvaha]*.
 
 > [!important] Chyták
 >
@@ -90,7 +90,7 @@ Přednášky počítají **kvadratickým zákonem** (silná inverze) [[3, s. 4]]
 
 > [!note] Co je $K'$
 >
-> **Transkonduktanční parametr technologie**, $K'=\mu C_{ox}$ (A/V²): jak dobře daný typ tranzistoru vede proud, ještě než zvolím rozměry [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4). $K'$ určuje výroba, já volím jen $S=W/L$ *[vlastní úvaha]*. NMOS ho má ve cvičení asi 4× větší než PMOS [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4), proto PMOS potřebuje pro stejný proud i stejné $V_{GS}-V_T$ asi 4× větší $W/L$ *[vlastní úvaha]*.
+> **Transkonduktanční parametr technologie**, $K'=\mu C_{ox}$ [A/V²]: jak dobře daný typ tranzistoru vede proud, ještě než zvolím rozměry [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4). $K'$ určuje výroba, já volím jen $S=W/L$ *[vlastní úvaha]*. NMOS ho má ve cvičení asi 4× větší než PMOS [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4), proto PMOS potřebuje pro stejný proud i stejné $V_{GS}-V_T$ asi 4× větší $W/L$ *[vlastní úvaha]*.
 >
 > **Příklad:** $K'$ = 200 µA/V², $S$ = 10, $V_{GS}-V_T$ = 0,2 V → $I_D=\frac{200}{2}\cdot10\cdot0{,}2^2$ = **40 µA** *[vlastní výpočet]*.
 
@@ -132,13 +132,13 @@ $$
 
 | Parametr | Definice | Silná inverze | Slabá inverze |
 |---|---|---|---|
-| $g_m$ (S) | $\partial I_D/\partial V_{GS}$ | $\sqrt{2\mu C_{ox}\frac{W}{L}I_D}=\frac{2I_D}{V_{GS}-V_T}$ | $\frac{I_D}{nU_T}$ |
-| $g_{ds}=1/r_o$ (S) | $\partial I_D/\partial V_{DS}$ | $\lambda I_D=I_D/V_A$ | $I_D/V_A$ |
-| $g_{mb}$ (S) | $\partial I_D/\partial V_{BS}$ | $(n-1)g_m$ | $(n-1)g_m$ |
+| $g_m$ [S] | $\partial I_D/\partial V_{GS}$ | $\sqrt{2\mu C_{ox}\frac{W}{L}I_D}=\frac{2I_D}{V_{GS}-V_T}$ | $\frac{I_D}{nU_T}$ |
+| $g_{ds}=1/r_o$ [S] | $\partial I_D/\partial V_{DS}$ | $\lambda I_D=I_D/V_A$ | $I_D/V_A$ |
+| $g_{mb}$ [S] | $\partial I_D/\partial V_{BS}$ | $(n-1)g_m$ | $(n-1)g_m$ |
 
 Silná inverze [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=29), slabá inverze [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15). Vztah $g_{mb}=(n-1)g_m$ je *[mimo podklady předmětu]*.
 
-Earlyho napětí $V_A=1/\lambda$ (V) je přibližně **úměrné L**, proto $r_o=V_A/I_D$ roste s L a klesá s proudem [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18).
+Earlyho napětí $V_A=1/\lambda$ [V] je přibližně **úměrné L**, proto $r_o=V_A/I_D$ roste s L a klesá s proudem [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18).
 
 > [!warning] Mimo podklady: kapacity, $f_T$ a vlastní zisk
 >
@@ -167,7 +167,7 @@ Kompromis plyne z volby IC a L [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NA
 
 ## gm/ID a inverzní koeficient
 
-$g_m/I_D$ (1/V) říká, kolik transkonduktance dostanu za 1 A [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12). Zisk stupně se rozpadne na dva nezávislé činitele:
+$g_m/I_D$ [1/V] říká, kolik transkonduktance dostanu za 1 A [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12). Zisk stupně se rozpadne na dva nezávislé činitele:
 
 $$
 \lvert A_V\rvert=g_m r_{out}=\left(\frac{g_m}{I_D}\right)\cdot I_D\,r_{out}
@@ -221,9 +221,9 @@ Oblasti a vztahy pro slabou a střední inverzi [[10, s. 15]](pdfviewer.html?fil
 
 | [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4) | HV NMOS | HV PMOS | LV NMOS | LV PMOS |
 |---|---|---|---|---|
-| n (–) | 1,355 | 1,496 | 1,365 | 1,413 |
-| $I_\square$ (nA) | 388,3 | 105,8 | 574,2 | 116,3 |
-| $\beta$ (µA/V²) | 229,2 | 56,6 | 336,5 | 65,9 |
+| n [–] | 1,355 | 1,496 | 1,365 | 1,413 |
+| $I_\square$ [nA] | 388,3 | 105,8 | 574,2 | 116,3 |
+| $\beta$ [µA/V²] | 229,2 | 56,6 | 336,5 | 65,9 |
 
 Kontrola: $2\cdot1{,}355\cdot229{,}2\cdot10^{-6}\cdot(0{,}025)^2=388$ nA *[vlastní odvození podle* [[10, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=16)*]* (slidy počítají s $U_T$ = 25 mV). PMOS má asi 4× menší $I_\square$, protože díry mají menší pohyblivost *[mimo podklady předmětu]*. Pro stejné IC proto potřebuje asi 4× větší W/L *[vlastní výpočet]*.
 

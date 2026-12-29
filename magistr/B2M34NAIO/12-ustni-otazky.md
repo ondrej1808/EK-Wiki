@@ -161,7 +161,7 @@ Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, z
 >
 > Velký odpor při malém úbytku; 1 MΩ při 100 µA by jinak potřeboval 100 V [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33).
 
-**Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $\lambda$ = modulace délky kanálu (1/V) · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **CS** = stupeň se společným sourcem · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
+**Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $\lambda$ = modulace délky kanálu [1/V] · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **CS** = stupeň se společným sourcem · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
 
 **📝 Vysvětlení**
 
@@ -180,7 +180,7 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s
 > Hlavně kvůli body efektu [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40):
 > $$A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds}}<1$$
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $g_s$ = transkonduktance substrátu (body effect) · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_s$ = transkonduktance substrátu (body effect) · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
 
 **📝 Vysvětlení**
 
@@ -200,7 +200,7 @@ Tranzistor v saturaci má dynamický odpor $r_{ds}=\frac{1}{\lambda I_D}$ [[3, s
 >
 > Malý vstupní odpor $\approx1/g_m$: zakončení vedení, proudový vstup, kaskoda [[3, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41).
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $g_s$ = transkonduktance substrátu (body effect) · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_s$ = transkonduktance substrátu (body effect) · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
 
 **📝 Vysvětlení**
 
@@ -220,7 +220,7 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](p
 >
 > Kvadratický zákon platí jen v silné inverzi. $g_m/I_D$ je spojité přes všechny oblasti, bere se ze simulace a přímo vstupuje do zisku [[10, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=14), [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15).
 
-**Zkratky:** $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $I_\square$ = technologický proud pro W/L = 1 · $K'$ = technologická konstanta $\mu C_{ox}$ (A/V²)
+**Zkratky:** $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $I_\square$ = technologický proud pro W/L = 1 · $K'$ = technologická konstanta $\mu C_{ox}$ [A/V²]
 
 **📝 Vysvětlení**
 
@@ -242,7 +242,7 @@ Signál vstupuje do source, výstup je na drainu, zisk je kladný [[3, s. 43]](p
 >
 > $\frac{1}{nU_T}$, u HV NMOS asi 28 V⁻¹, dosažené ve slabé inverzi [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4). BJT má $\frac{1}{U_T}\approx38{,}7$ V⁻¹ *[mimo podklady předmětu]*.
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $n$ = sklonový součinitel ve slabé inverzi, asi 1,3–1,5 · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · **HV** = vysokonapěťový tranzistor (tlustší oxid) · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **BJT** = bipolární tranzistor · $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$)
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $n$ = sklonový součinitel ve slabé inverzi, asi 1,3–1,5 · $U_T$ = teplotní napětí $kT/q$, asi 25,9 mV při 300 K · **HV** = vysokonapěťový tranzistor (tlustší oxid) · **NMOS** = MOSFET s kanálem typu N, vede při kladném $V_{GS}$ · **BJT** = bipolární tranzistor · $V_{GS}-V_T$ = napětí hradla nad prahem (na slidech cvičení $V_{OV}$, v přednášce $V_{eff}$)
 
 **📝 Vysvětlení**
 
@@ -263,7 +263,7 @@ Ve slabé inverzi je proud exponenciální jako u BJT [[19, s. 14]](pdfviewer.ht
 >
 > Při stálém IC a L ne: $A_i=\frac{g_m}{I_D}V_A$. Při stálém W/L s proudem klesá, protože roste IC *[vlastní odvození podle* [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*]*.
 
-**Zkratky:** **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $V_A$ = Earlyho napětí, $1/\lambda$ · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
+**Zkratky:** **IC** = inverzní koeficient, míra inverze kanálu (Inversion Coefficient) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $V_A$ = Earlyho napětí, $1/\lambda$ · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
 
 **📝 Vysvětlení**
 
@@ -306,7 +306,7 @@ Jsou to dvě nezávislé věci. Tranzistor diferenčního páru pracuje ve **sla
 >
 > Chyba proudu zrcadla je $\frac{g_m}{I_D}\Delta V_{TH}$, chci $g_m/I_D$ **malé** [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [[19, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16). Vstupní offset páru z proudové chyby je $\frac{\Delta I/I}{g_m/I_D}$, chci $g_m/I_D$ **velké** [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $V_{TH}$, $V_T$ = prahové napětí · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $V_{TH}$, $V_T$ = prahové napětí · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci
 
 **📝 Vysvětlení**
 
@@ -347,7 +347,7 @@ Skutečný rozměr je $L-\Delta L$ [[16, s. 3]](pdfviewer.html?file=magistr/B2M3
 >
 > Kaskoda nebo výstupní tranzistor přejde do triody, $R_{out}$ se zhroutí a proud klesá [[3, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21).
 
-**Zkratky:** $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · $K'$ = technologická konstanta $\mu C_{ox}$ (A/V²) · $V_{TH}$, $V_T$ = prahové napětí · $V_{ON}$ = saturační napětí tranzistoru, totéž co $V_{DSAT}$
+**Zkratky:** $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · $K'$ = technologická konstanta $\mu C_{ox}$ [A/V²] · $V_{TH}$, $V_T$ = prahové napětí · $V_{ON}$ = saturační napětí tranzistoru, totéž co $V_{DSAT}$
 
 **📝 Vysvětlení**
 
@@ -369,7 +369,7 @@ Minimum jednoduchého zrcadla je $V_{DSAT}=\sqrt{\frac{2I_D}{K'S}}$ [[3, s. 8]](
 > | kaskódové | $g_mr_{ds}^2$ | $V_T+2V_{ON}$ [[3, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23), [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31) |
 > | Wilsonovo | řádově totéž, asi polovina [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30) | $V_T+2V_{ON}$ (tabulka přednášky píše $2V_{ON}$ [[3, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31)) |
 
-**Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $V_{ON}$ = saturační napětí tranzistoru, totéž co $V_{DSAT}$ · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $V_{TH}$, $V_T$ = prahové napětí · $\lambda$ = modulace délky kanálu (1/V)
+**Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $V_{ON}$ = saturační napětí tranzistoru, totéž co $V_{DSAT}$ · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $V_{TH}$, $V_T$ = prahové napětí · $\lambda$ = modulace délky kanálu [1/V]
 
 **📝 Vysvětlení**
 
@@ -427,7 +427,7 @@ Dolní tranzistor je v triodě, horní v saturaci a dohromady mají $W/(2L)$, te
 >
 > Zrcadlo převrátí proud druhé větve a přičte ho [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13); bez něj by byl zisk poloviční *[vlastní úvaha]*.
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $I_5$ = proud zdroje diferenčního páru (M5) · $\lambda$ = modulace délky kanálu (1/V)
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $I_5$ = proud zdroje diferenčního páru (M5) · $\lambda$ = modulace délky kanálu [1/V]
 
 **📝 Vysvětlení**
 
@@ -474,7 +474,7 @@ Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rver
 > Pro souhlasný signál má každá polovina ve zdroji $2R_{ss}$, zisk je $\frac{Rg_m}{1+2g_mR_{ss}}$ [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8). Diferenční zisk je $Rg_m$ [[4, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6) a poměr dá [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8)
 > $$CMRR\approx2g_mR_{ss}$$
 
-**Zkratky:** **CMRR** = potlačení souhlasného signálu (Common-Mode Rejection Ratio) · $R_{ss}$ = výstupní odpor zdroje proudu páru · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S)
+**Zkratky:** **CMRR** = potlačení souhlasného signálu (Common-Mode Rejection Ratio) · $R_{ss}$ = výstupní odpor zdroje proudu páru · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S]
 
 **📝 Vysvětlení**
 
@@ -494,7 +494,7 @@ Do meze dosazuji nejhorší prahy: dole $V_{T1max}$, nahoře $\lvert V_{T3}\rver
 >
 > Má jediný uzel s velkou impedancí; dominantní pól dělá $C_L$ [[4, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14), [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16).
 
-**Zkratky:** **OTA** = transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud · $C_L$ = zatěžovací kapacita na výstupu · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S)
+**Zkratky:** **OTA** = transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud · $C_L$ = zatěžovací kapacita na výstupu · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S]
 
 **📝 Vysvětlení**
 
@@ -533,7 +533,7 @@ Horní a dolní proudové zdroje se nikdy přesně neshodnou. Rozdíl teče do v
 >
 > $r_{out}\approx R_L$ *[vlastní odvození podle* [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)*]*. Pomůže větší $g_m$ (proud) nebo výstupní sledovač [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37).
 
-**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
+**Zkratky:** $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci
 
 **📝 Vysvětlení**
 
@@ -594,7 +594,7 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 > - PM a max. výstup → M6 [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9)
 > - min. výstup → M7 [[2, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9)
 
-**Zkratky:** **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate) · $I_5$ = proud zdroje diferenčního páru (M5) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · **ICMR** = rozsah souhlasného vstupního napětí (Input Common-Mode Range) · **PM** = fázová bezpečnost (Phase Margin) · $C_C$ = kompenzační (Millerova) kapacita · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $S$ = poměr rozměrů W/L daného tranzistoru · $K'$ = technologická konstanta $\mu C_{ox}$ (A/V²) · $C_L$ = zatěžovací kapacita na výstupu · $I_6$ = proud 2. stupně (M6)
+**Zkratky:** **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate) · $I_5$ = proud zdroje diferenčního páru (M5) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · **ICMR** = rozsah souhlasného vstupního napětí (Input Common-Mode Range) · **PM** = fázová bezpečnost (Phase Margin) · $C_C$ = kompenzační (Millerova) kapacita · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $S$ = poměr rozměrů W/L daného tranzistoru · $K'$ = technologická konstanta $\mu C_{ox}$ [A/V²] · $C_L$ = zatěžovací kapacita na výstupu · $I_6$ = proud 2. stupně (M6)
 
 **📝 Vysvětlení**
 
@@ -616,7 +616,7 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 >
 > Menší $I_5$ a $I_6$, větší $S_{1}$ a $S_6$, delší L, kaskody [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17), [[6, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30).
 
-**Zkratky:** $I_5$ = proud zdroje diferenčního páru (M5) · $I_6$ = proud 2. stupně (M6) · $S$ = poměr rozměrů W/L daného tranzistoru · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $\lambda$ = modulace délky kanálu (1/V) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate)
+**Zkratky:** $I_5$ = proud zdroje diferenčního páru (M5) · $I_6$ = proud 2. stupně (M6) · $S$ = poměr rozměrů W/L daného tranzistoru · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $\lambda$ = modulace délky kanálu [1/V] · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate)
 
 **📝 Vysvětlení**
 
@@ -642,7 +642,7 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$ [[6,
 > $C_C$ se Millerovým jevem zvětší v uzlu 1. stupně (pól dolů) a na vysokých kmitočtech propojí drain a hradlo M6, takže výstup vidí odpor $1/g_{m6}$ (pól nahoru) [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20):
 > $$p_1\approx-\frac{1}{g_{m6}R_IR_{II}C_C},\qquad p_2\approx-\frac{g_{m6}}{C_L}$$
 
-**Zkratky:** $C_C$ = kompenzační (Millerova) kapacita · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $R_I$, $R_{II}$ = odpor na výstupu 1. a 2. stupně · $C_L$ = zatěžovací kapacita na výstupu · **PM** = fázová bezpečnost (Phase Margin) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
+**Zkratky:** $C_C$ = kompenzační (Millerova) kapacita · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $R_I$, $R_{II}$ = odpor na výstupu 1. a 2. stupně · $C_L$ = zatěžovací kapacita na výstupu · **PM** = fázová bezpečnost (Phase Margin) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
 
 **📝 Vysvětlení**
 
@@ -662,7 +662,7 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$ [[6,
 >
 > Zvedá modul a ubírá fázi, tedy posune průchod nulou dál a zmenší PM *[vlastní úvaha]*. Leží na $z_1=+\frac{g_{m6}}{C_C}$ [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19).
 
-**Zkratky:** **PM** = fázová bezpečnost (Phase Margin) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $C_C$ = kompenzační (Millerova) kapacita · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
+**Zkratky:** **PM** = fázová bezpečnost (Phase Margin) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $C_C$ = kompenzační (Millerova) kapacita · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
 
 **📝 Vysvětlení**
 
@@ -682,7 +682,7 @@ Vzniká přímou cestou signálu přes $C_C$ dopředu, která jde proti invertuj
 > - **Jednostupňový:** na $C_L$ je dominantní pól; PM roste, GBW klesá [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16), *[vlastní úvaha]*.
 > - **Dvoustupňový:** klesne $p_2$; PM klesá [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), *[vlastní úvaha]*.
 
-**Zkratky:** $C_L$ = zatěžovací kapacita na výstupu · **OZ** = operační zesilovač · **PM** = fázová bezpečnost (Phase Margin) · **GBW** = totéž co GB, součin zisku a šířky pásma · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $C_C$ = kompenzační (Millerova) kapacita
+**Zkratky:** $C_L$ = zatěžovací kapacita na výstupu · **OZ** = operační zesilovač · **PM** = fázová bezpečnost (Phase Margin) · **GBW** = totéž co GB, součin zisku a šířky pásma · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $C_C$ = kompenzační (Millerova) kapacita
 
 **📝 Vysvětlení**
 
@@ -702,7 +702,7 @@ U jednostupňového je $GB=\frac{g_{m1}}{C_L}$ [[4, s. 16]](pdfviewer.html?file=
 >
 > Klesne GBW i SR a roste plocha [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17).
 
-**Zkratky:** $C_C$ = kompenzační (Millerova) kapacita · **GBW** = totéž co GB, součin zisku a šířky pásma · **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S) · $I_5$ = proud zdroje diferenčního páru (M5) · $C_L$ = zatěžovací kapacita na výstupu
+**Zkratky:** $C_C$ = kompenzační (Millerova) kapacita · **GBW** = totéž co GB, součin zisku a šířky pásma · **SR** = rychlost přeběhu výstupu, V/µs (Slew Rate) · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $I_5$ = proud zdroje diferenčního páru (M5) · $C_L$ = zatěžovací kapacita na výstupu
 
 **📝 Vysvětlení**
 
@@ -823,7 +823,7 @@ Vrchol leží tam, kde se sklony CTAT a PTAT právě rovnají [[9, s. 15]](pdfvi
 >
 > Větší WL, PMOS vstup, chopper [[16, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23), *[mimo podklady předmětu]*.
 
-**Zkratky:** **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · $K_f$ = konstanta blikavého šumu · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ (S)
+**Zkratky:** **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · $K_f$ = konstanta blikavého šumu · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S]
 
 **📝 Vysvětlení**
 
@@ -842,7 +842,7 @@ Hustota je $\frac{K_f}{C_{ox}WL}\cdot\frac1f$, takže rozhoduje **plocha**, ne p
 >
 > Náhodný mismatch a gradienty vyššího řádu [[15, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27), [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14).
 
-**Zkratky:** **ABBA** = prokládání se společným těžištěm obou tranzistorů · $V_{TH}$, $V_T$ = prahové napětí · $A_{VT}$ = Pelgromova konstanta technologie (mV·µm)
+**Zkratky:** **ABBA** = prokládání se společným těžištěm obou tranzistorů · $V_{TH}$, $V_T$ = prahové napětí · $A_{VT}$ = Pelgromova konstanta technologie [mV·µm]
 
 **📝 Vysvětlení**
 

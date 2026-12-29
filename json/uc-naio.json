@@ -325,7 +325,7 @@
      "id": "ota-gb-sr",
      "typ": "vzorec",
      "otazka": "Napiš šířku pásma GB a rychlost přeběhu SR jednostupňového OTA.",
-     "jadro": "$GB=\\frac{g_{m1}}{C_L}$ (rad/s), $SR=\\frac{I_5}{C_L}$",
+     "jadro": "$GB=\\frac{g_{m1}}{C_L}$ [rad/s], $SR=\\frac{I_5}{C_L}$",
      "proc": "GB je součin $g_{m1}r_{out}$ a pólu $\\frac{1}{r_{out}C_L}$. Při přeběhu nabíjí $C_L$ celý proud $I_5$.",
      "zdroj": "[04, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16); SR podle 05, s. 26"
     },
@@ -591,7 +591,7 @@
      "id": "komp-gb",
      "typ": "vzorec",
      "otazka": "Odvoď šířku pásma GB dvoustupňového OZ z jeho zisku a dominantního pólu.",
-     "jadro": "$GB=A_v\\lvert p_1\\rvert=g_{m1}R_Ig_{m6}R_{II}\\cdot\\frac{1}{g_{m6}R_IR_{II}C_C}=\\frac{g_{m1}}{C_C}$ (rad/s)",
+     "jadro": "$GB=A_v\\lvert p_1\\rvert=g_{m1}R_Ig_{m6}R_{II}\\cdot\\frac{1}{g_{m6}R_IR_{II}C_C}=\\frac{g_{m1}}{C_C}$ [rad/s]",
      "proc": "Odpory i $g_{m6}$ se vykrátí. GB proto určuje jen vstupní pár a kompenzační kapacita.",
      "zdroj": "[05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)"
     },

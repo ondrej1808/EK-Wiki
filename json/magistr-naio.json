@@ -1058,7 +1058,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$p_1\\approx-\\frac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$, $p_2\\approx-\\frac{g_{m6}}{C_L}$, $z_1=+\\frac{g_{m6}}{C_C}$, $GB=\\frac{g_{m1}}{C_C}$ (rad/s).\n\nZdroj: [05, s. 19–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)",
+     "text": "$p_1\\approx-\\frac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$, $p_2\\approx-\\frac{g_{m6}}{C_L}$, $z_1=+\\frac{g_{m6}}{C_C}$, $GB=\\frac{g_{m1}}{C_C}$ [rad/s].\n\nZdroj: [05, s. 19–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)",
      "image": {
       "src": "magistr/B2M34NAIO/img/oz-maly-signal.svg"
      }

@@ -52,7 +52,7 @@ Podmínky zkoušky uvádí úvodní přednáška [[1, s. 3–6]](pdfviewer.html?
 
 ## Nejdůležitější vzorce přednášek
 
-**Značení:** $S=W/L$, $K'=\mu C_{ox}$ (A/V²), $\lambda$ (1/V), $I_5$ = proud zdroje páru, M1/M2 pár, M3/M4 zrcadlo, M6/M7 druhý stupeň [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9).
+**Značení:** $S=W/L$, $K'=\mu C_{ox}$ [A/V²], $\lambda$ [1/V], $I_5$ = proud zdroje páru, M1/M2 pár, M3/M4 zrcadlo, M6/M7 druhý stupeň [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9).
 
 $$
 S=\frac{g_m^2}{2K'I_D}=\frac{2I_D}{K'V_{DS(sat)}^2},\qquad g_m=\sqrt{2K'SI_D},\qquad r_{ds}=\frac1{\lambda I_D}

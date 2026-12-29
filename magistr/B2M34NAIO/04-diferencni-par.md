@@ -215,7 +215,7 @@ Volby ve cvičení [[12, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-di
 
 **Vliv L při pevném W = 14 µm, $I_D$ = 1,4 µA** [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9):
 
-| $L$ (µm) | IC | $g_m/I_D$ (V⁻¹) | $r_{out}$ (MΩ) | $A_{V1}$ |
+| $L$ [µm] | IC | $g_m/I_D$ [V⁻¹] | $r_{out}$ [MΩ] | $A_{V1}$ |
 |---|---|---|---|---|
 | 0,4 | 0,1 | 27,6 | 2,6 | 40 dB (≈ 100×) |
 | 1,6 | 0,4 | 24,9 | 9,1 | 50 dB (≈ 317×) |
