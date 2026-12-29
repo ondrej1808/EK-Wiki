@@ -123,8 +123,22 @@ LED se budí **proudem**: malá změna napětí udělá velkou změnu proudu [[7
 
 1. **Proč APC?** Prahový proud závisí na teplotě, při stálém proudu by výkon kolísal [[13, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=5), [[13, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16).
 2. **K čemu je MD?** Měří světelný výkon pro zpětnou vazbu [[13, s. 3]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=3), [[13, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=19).
-3. **Proud SLD1121VS pro 3 mW?** 40 + 3/0,45 ≈ 46,7 mA *[vlastní výpočet podle* [[13, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=8)*]*.
+3. **Proud SLD1121VS pro 3 mW?** 46,7 mA *[vlastní výpočet podle* [[13, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=8)*]*.
+
+   Práh $I_{th}$ = 40 mA, strmost $\eta_d$ = 0,45 mW/mA [[13, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=8):
+
+   $$\begin{gathered}I=I_{th}+\frac{P_{opt}}{\eta_d}\\[6pt] I=40\ \text{mA}+\frac{3\ \text{mW}}{0{,}45\ \text{mW/mA}}=\mathbf{46{,}7\ mA}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 4. **R pro červenou LED 1,8 V, 20 mA, 5 V?** 160 Ω *[vlastní výpočet podle* [[7, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5)*]*.
+
+   Na odporu je rozdíl napájení a úbytku LED *[vlastní odvození podle* [[7, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5)*]*:
+
+   $$\begin{gathered}R=\frac{U-U_F}{I}\\[6pt] R=\frac{(5-1{,}8)\ \text{V}}{0{,}02\ \text{A}}=\mathbf{160\ \Omega}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 5. **Proč modrý laser potřebuje víc než 5 V?** Úbytek 5–7 V [[13, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=14), [[13, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16).
 6. **PWM × analogové stmívání?** PWM drží barvu, analogové nebliká *[mimo podklady předmětu]*.
 7. **Co musí mít budič laseru?** Měkký start, limit proudu, ESD ochranu, regulaci výkonu [[13, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=16), [[13, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=18), [[13, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P13-laser-led-budice.pdf&page=19).

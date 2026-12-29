@@ -34,7 +34,7 @@
      "id": "teplo-bez-chladice",
      "typ": "odhad",
      "otazka": "Součástka ztrácí 1,5 W, okolí 30 °C, bez chladiče. Jak horký bude čip v TO220 (50 K/W) a v SOT223 (100 K/W)?",
-     "jadro": "$\\vartheta_j=\\vartheta_a+P\\,R_{THja}$. TO220: 30 + 1,5·50 = **105 °C**, vyhoví. SOT223: 30 + 1,5·100 = **180 °C**, nevyhoví.",
+     "jadro": "TO220 **105 °C**, vyhoví. SOT223 **180 °C**, nevyhoví.\n$$\\vartheta_j=\\vartheta_a+P\\,R_{THja}$$\nTO220:\n$$30+1{,}5\\cdot50=105\\ \\text{°C}$$\nSOT223:\n$$30+1{,}5\\cdot100=180\\ \\text{°C}$$",
      "proc": "Dvojnásobný tepelný odpor znamená při stejném výkonu dvojnásobné oteplení.",
      "zdroj": "[Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)"
     },
@@ -42,20 +42,22 @@
      "id": "teplo-chladic",
      "typ": "odhad",
      "otazka": "Ztráta 10 W, okolí 50 °C, čip max. 125 °C, $R_{jc}$ = 1 a pasta 0,1 K/W. Jaký chladič potřebuješ?",
-     "jadro": "$$R_{sa}\\le\\frac{\\vartheta_{j,max}-\\vartheta_a}{P}-R_{jc}-R_{cs}$$ (125 − 50)/10 − 1 − 0,1 = **6,4 K/W** nebo méně.",
+     "jadro": "**6,4 K/W** nebo méně. Celkem smí být:\n$$R_{celk}=\\frac{\\vartheta_{j,max}-\\vartheta_a}{P}$$\n$$R_{celk}=\\frac{125-50}{10}=7{,}5\\ \\text{K/W}$$\nOdečtu pouzdro a pastu:\n$$R_{sa}\\le7{,}5-1-0{,}1=6{,}4\\ \\text{K/W}$$",
      "body": [
       "dovolené oteplení 75 K",
       "děleno výkonem: celkem 7,5 K/W",
       "odečti čip–pouzdro a pastu"
      ],
+     "obrazek": "magistr/B2M34ZETA/img/tepelny_model.png",
      "zdroj": "[Přednáška 11, s. 42](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42); slide: 5 místo 50"
     },
     {
      "id": "teplo-podlozka",
      "typ": "co-kdyz",
      "otazka": "Pastu (0,1 K/W) nahradíš teflonovou podložkou (1 K/W), ztráta je 10 W. O kolik se ohřeje čip?",
-     "jadro": "$\\Delta\\vartheta=P\\,\\Delta R_{cs}$ = 10·(1 − 0,1) = **o 9 K víc**. Chladič pak musí mít o 0,9 K/W méně.",
+     "jadro": "**O 9 K víc.** Změní se jen odpor pouzdro–chladič:\n$$\\Delta\\vartheta=P\\,\\Delta R_{cs}$$\n$$\\Delta\\vartheta=10\\cdot(1-0{,}1)=9\\ \\text{K}$$\nChladič pak musí mít o 0,9 K/W méně.",
      "proc": "Podložka elektricky izoluje, ale vede teplo hůř než tenká vrstva pasty.",
+     "obrazek": "magistr/B2M34ZETA/img/tepelny_model.png",
      "zdroj": "[Přednáška 11, s. 39](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=39); (AI)"
     }
    ]
@@ -67,7 +69,7 @@
      "id": "teplo-sireni",
      "typ": "vysvetli",
      "otazka": "Jmenuj tři způsoby šíření tepla a napiš jejich vztahy.",
-     "jadro": "**Vedení** $R_{TH}=\\frac{l}{\\lambda S}$, **proudění** $P=hA\\,\\Delta T$, **sálání** $P=\\varepsilon\\sigma A(T_s^4-T_a^4)$.",
+     "jadro": "**Vedení** ($l$ délka, $S$ průřez):\n$$R_{TH}=\\frac{l}{\\lambda S}$$\n**Proudění** ($A$ plocha):\n$$P=hA\\,\\Delta T$$\n**Sálání:**\n$$P=\\varepsilon\\sigma A(T_s^4-T_a^4)$$",
      "body": [
       "u sálání teploty v kelvinech"
      ],
@@ -102,14 +104,16 @@
       "další díl, např. chladič, **lze připojit**"
      ],
      "proc": "Teplo uložené ve vrstvě závisí na její teplotě proti okolí, proto kapacita vede k zemi.",
+     "obrazek": "magistr/B2M34ZETA/img/cauer_foster.png",
      "zdroj": "[Přednáška 11, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26)"
     },
     {
      "id": "teplo-foster",
      "typ": "vysvetli",
      "otazka": "Čím se Fosterův model liší od Cauerova?",
-     "jadro": "Je to **řada paralelních článků RC za sebou**, proložená změřenou křivkou: $Z_{TH}(t)=\\sum R_i(1-e^{-t/\\tau_i})$. Uzly nemají fyzikální význam a **chladič k němu připojit nelze**.",
+     "jadro": "Je to **řada paralelních článků RC za sebou**, proložená změřenou křivkou:\n$$Z_{TH}(t)=\\sum R_i(1-e^{-t/\\tau_i})$$\nUzly nemají fyzikální význam a **chladič k němu připojit nelze**.",
      "proc": "Prvky vznikly jen proložením křivky, vnitřní uzly neodpovídají teplotám vrstev.",
+     "obrazek": "magistr/B2M34ZETA/img/cauer_foster.png",
      "zdroj": "[Přednáška 11, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17)"
     }
    ]
@@ -136,22 +140,25 @@
      "otazka": "Která proudová smyčka bucku musí být na desce nejmenší?",
      "jadro": "**C1 – spínač – D1.** Vstupní kondenzátor patří těsně ke spínači a diodě.",
      "proc": "Proud cívkou je spojitý. Skokem se mění jen proud smyčkou bez cívky a na její indukčnosti vzniká špička napětí.",
+     "obrazek": "magistr/B2M34ZETA/img/menice.png",
      "zdroj": "Mimo podklady (slidy vypisují smyčky s cívkou), viz wiki kap. 10"
     },
     {
      "id": "buck-l",
      "typ": "odhad",
      "otazka": "Buck 12 V → 3,3 V, 500 kHz, zvlnění proudu 0,6 A. Jakou indukčnost zvolíš?",
-     "jadro": "$D$ = 3,3/12 = 0,275. $$L=\\frac{(U_1-U_2)\\,D}{f\\,\\Delta I}$$ 8,7·0,275/(500 k·0,6) = **8,0 µH**, zvolím 10 µH.",
+     "jadro": "Vyjde **8,0 µH**, zvolím 10 µH. Střída:\n$$D=\\frac{U_2}{U_1}=\\frac{3{,}3}{12}=0{,}275$$\nIndukčnost:\n$$L=\\frac{(U_1-U_2)\\,D}{f\\,\\Delta I}$$\n$$L=\\frac{8{,}7\\cdot0{,}275}{500\\cdot10^3\\cdot0{,}6}=8{,}0\\ \\mu\\text{H}$$",
      "proc": "Při sepnutém spínači je na cívce napětí U1 − U2 po dobu D/f, z toho plyne nárůst proudu.",
+     "obrazek": "magistr/B2M34ZETA/img/buck_priklad.png",
      "zdroj": "Mimo přednášky: Power seminář Würth 2015, s. 74; výpočet (AI)"
     },
     {
      "id": "buck-imax",
      "typ": "odhad",
      "otazka": "Buck má výstupní proud 2 A a zvlnění proudu cívky 0,48 A. Na jaký proud vybereš cívku?",
-     "jadro": "$I_{L,max}=I_2+\\frac{\\Delta I}{2}$ = 2 + 0,24 = **2,24 A**. Saturační proud musí být větší, zvolím **aspoň 3 A**.",
+     "jadro": "Špička je **2,24 A**, zvolím cívku se saturací **aspoň 3 A**.\n$$I_{L,max}=I_2+\\frac{\\Delta I}{2}$$\n$$I_{L,max}=2+\\frac{0{,}48}{2}=2{,}24\\ \\text{A}$$",
      "proc": "V saturaci klesne indukčnost, proud začne růst rychleji a může zničit spínač.",
+     "obrazek": "magistr/B2M34ZETA/img/buck_priklad.png",
      "zdroj": "Mimo přednášky: Power seminář Würth 2015, s. 80; výpočet (AI)"
     }
    ]
@@ -175,12 +182,13 @@
      "id": "boost-proud",
      "typ": "odhad",
      "otazka": "Boost 3,3 V → 12 V dává na výstupu 0,3 A. Jaký střední proud teče cívkou bez ztrát?",
-     "jadro": "$D$ = 1 − 3,3/12 = 0,725. $I_L=\\frac{I_2}{1-D}$ = 0,3/0,275 = **1,09 A**.",
+     "jadro": "**1,09 A.** Střída:\n$$D=1-\\frac{U_1}{U_2}=1-\\frac{3{,}3}{12}=0{,}725$$\nProud cívkou:\n$$I_L=\\frac{I_2}{1-D}$$\n$$I_L=\\frac{0{,}3}{0{,}275}=1{,}09\\ \\text{A}$$",
      "body": [
       "špička je ještě o polovinu zvlnění vyšší",
       "cívku a spínač nedimenzuj na 0,3 A"
      ],
      "proc": "Cívkou teče vstupní proud. Při stejném výkonu a nižším napětí je větší než výstupní.",
+     "obrazek": "magistr/B2M34ZETA/img/boost_priklad.png",
      "zdroj": "Mimo přednášky: Power seminář Würth 2015, s. 76; výpočet (AI)"
     },
     {
@@ -196,6 +204,7 @@
      "otazka": "Která proudová smyčka boostu musí být na desce nejmenší?",
      "jadro": "**Spínač – D1 – C2.** Výstupní kondenzátor patří těsně k diodě a spínači.",
      "proc": "Proud diodou se skokově zapíná a vypíná, vstupní proud cívkou je spojitý.",
+     "obrazek": "magistr/B2M34ZETA/img/menice.png",
      "zdroj": "Mimo podklady (slidy vypisují smyčky s cívkou), viz wiki kap. 10"
     },
     {
@@ -208,6 +217,7 @@
       "galvanické oddělení, víc výstupů, do asi 200 W",
       "nevýhody: větší trafo, zvlnění, rušení"
      ],
+     "obrazek": "magistr/B2M34ZETA/img/flyback.png",
      "zdroj": "[Přednáška 10, s. 31](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=31)"
     }
    ]
@@ -230,14 +240,14 @@
      "id": "ldo-teplota",
      "typ": "odhad",
      "otazka": "LDO v SOT223 (100 K/W) dělá z 5 V 3,3 V při 0,5 A, okolí 50 °C. Vyhoví pro čip max. 125 °C?",
-     "jadro": "$P$ = 1,7·0,5 = 0,85 W. Čip: 50 + 0,85·100 = **135 °C, nevyhoví**. Největší proud je 75/100/1,7 = **0,44 A**.",
+     "jadro": "Čip má **135 °C, nevyhoví**. Ztráta:\n$$P=(U_1-U_2)\\,I=1{,}7\\cdot0{,}5=0{,}85\\ \\text{W}$$\nTeplota čipu:\n$$\\vartheta_j=\\vartheta_a+P\\,R_{THja}$$\n$$\\vartheta_j=50+0{,}85\\cdot100=135\\ \\text{°C}$$\nNejvětší proud:\n$$I_{max}=\\frac{(125-50)/100}{1{,}7}=0{,}44\\ \\text{A}$$",
      "zdroj": "[Přednáška 11, s. 36](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36); výpočet (AI)"
     },
     {
      "id": "ldo-buck",
      "typ": "odhad",
      "otazka": "12 V → 3,3 V, 1 A. Porovnej ztráty LDO a bucku s účinností 89 %.",
-     "jadro": "LDO: 8,7·1 = **8,7 W**. Buck: $P_{out}\\left(\\frac1\\eta-1\\right)$ = 3,3·(1/0,89 − 1) = **0,41 W**.",
+     "jadro": "LDO **8,7 W**, buck **0,41 W**. LDO:\n$$P=(U_1-U_2)\\,I=8{,}7\\cdot1=8{,}7\\ \\text{W}$$\nBuck, $P_2$ = 3,3 W je výstupní výkon:\n$$P=P_2\\left(\\frac1\\eta-1\\right)$$\n$$P=3{,}3\\left(\\frac{1}{0{,}89}-1\\right)=0{,}41\\ \\text{W}$$",
      "body": [
       "LDO má účinnost jen 27,5 % a potřebuje chladič",
       "vstupní proud bucku je 0,31 A"
@@ -249,11 +259,12 @@
      "id": "delic-fb",
      "typ": "odhad",
      "otazka": "Napiš vztah pro výstupní napětí z děliče FB. Jaké $R_2$ dá 5 V při $U_{REF}$ = 0,8 V a $R_1$ = 16 kΩ?",
-     "jadro": "$$U_2=U_{REF}\\left(1+\\frac{R_1}{R_2}\\right)$$ $R_2$ = 16/(5/0,8 − 1) = **3,05 kΩ**.",
+     "jadro": "$R_2$ = **3,05 kΩ**\n$$U_2=U_{REF}\\left(1+\\frac{R_1}{R_2}\\right)$$\nVyjádřím $R_2$:\n$$R_2=\\frac{R_1}{U_2/U_{REF}-1}$$\n$$R_2=\\frac{16\\ \\text{k}\\Omega}{5/0{,}8-1}=3{,}05\\ \\text{k}\\Omega$$",
      "body": [
       "$R_1$ vede z výstupu do FB, $R_2$ z FB na GND"
      ],
      "proc": "Regulátor drží na vývodu FB napětí rovné referenci.",
+     "obrazek": "magistr/B2M34ZETA/img/delic_fb.png",
      "zdroj": "Odvozeno: [Přednáška 10, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=20)"
     }
    ]
@@ -265,7 +276,7 @@
      "id": "layout-1cm",
      "typ": "odhad",
      "otazka": "Jaká napěťová špička vznikne na 1 cm spoje při změně proudu 100 A/µs?",
-     "jadro": "Spoj má asi **10 nH/cm**. $U=L\\frac{di}{dt}$ = 10 nH · 100 A/µs = **1 V**.",
+     "jadro": "**1 V.** Spoj má indukčnost asi 10 nH/cm:\n$$U=L\\,\\frac{di}{dt}$$\n$$U=10\\ \\text{nH}\\cdot100\\ \\text{A/µs}=1\\ \\text{V}$$",
      "body": [
       "proto malé smyčky a krátká společná GND"
      ],
@@ -277,17 +288,19 @@
      "otazka": "Spoj zpětné vazby FB vede od cívky pod uzlem SW. Co je špatně a jak to opravit?",
      "jadro": "FB se odebírá **z výstupního kondenzátoru** a vede stranou od uzlu SW a cívky. Uzel SW má mít malou plochu.",
      "proc": "Uzel SW mění napětí asi 1000 V/µs a kapacitně ruší citlivý vstup FB.",
+     "obrazek": "magistr/B2M34ZETA/img/layout_fb.png",
      "zdroj": "[Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)"
     },
     {
      "id": "blokovani",
      "typ": "odhad",
      "otazka": "Odběr IO skočí o 0,5 A na 20 ns, napětí smí klesnout o 0,1 V. Jaký blokovací kondenzátor?",
-     "jadro": "$C=\\frac{I\\,\\Delta t}{\\Delta U}$ = 0,5·20 n/0,1 = **100 nF**, co nejblíž napájecímu pinu.",
+     "jadro": "**100 nF**, co nejblíž napájecímu pinu.\n$$C=\\frac{I\\,\\Delta t}{\\Delta U}$$\n$$C=\\frac{0{,}5\\ \\text{A}\\cdot20\\ \\text{ns}}{0{,}1\\ \\text{V}}=100\\ \\text{nF}$$",
      "body": [
       "krátké spoje, malé pouzdro"
      ],
      "proc": "Nad vlastní rezonancí určuje impedanci indukčnost přívodů, větší kapacita už nepomůže.",
+     "obrazek": "magistr/B2M34ZETA/img/blokovani.png",
      "zdroj": "Odvozeno: [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12); (AI)"
     },
     {
@@ -311,6 +324,7 @@
      "typ": "vysvetli",
      "otazka": "Rozliš rozdílové a souhlasné rušení. Čím se které tlumí?",
      "jadro": "**Rozdílové:** jedním vodičem tam, druhým zpět; tlumí ho kondenzátor X a LC filtr. **Souhlasné:** oběma vodiči stejným směrem, zpět zemí; tlumí ho proudově kompenzovaná tlumivka a kondenzátory Y.",
+     "obrazek": "magistr/B2M34ZETA/img/sitovy_filtr.png",
      "zdroj": "[Přednáška 10, s. 65](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=65); Power sem. s. 31"
     },
     {
@@ -370,7 +384,7 @@
      "id": "lmax-vypocet",
      "typ": "odhad",
      "otazka": "Hrana trvá 500 ps, spoj je microstrip (56 ps/cm) dlouhý 10 cm. Je nutné přizpůsobení?",
-     "jadro": "$L_{max}$ = 500/(2·56) = **4,5 cm**. Spoj 10 cm je delší, **přizpůsobení je nutné**.",
+     "jadro": "Mez je **4,5 cm**, spoj 10 cm je delší, **přizpůsobení je nutné**.\n$$L_{max}=\\frac{t_r}{2\\,t_{pd}}$$\n$$L_{max}=\\frac{500\\ \\text{ps}}{2\\cdot56\\ \\text{ps/cm}}=4{,}5\\ \\text{cm}$$",
      "proc": "Kapacita připojených vstupů zpoždění ještě zvětší, mezní délka se zkrátí.",
      "zdroj": "[Přednáška 6, s. 18](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18); výpočet (AI)"
     },
@@ -416,7 +430,7 @@
      "id": "term-seriova",
      "typ": "odhad",
      "otazka": "Budič má výstupní odpor 17 Ω, vedení 50 Ω. Navrhni sériovou terminaci.",
-     "jadro": "$R_S=Z_0-R_i$ = 50 − 17 = **33 Ω**, hned **u vysílače**.",
+     "jadro": "**33 Ω**, hned **u vysílače**.\n$$R_S=Z_0-R_i$$\n$$R_S=50-17=33\\ \\Omega$$",
      "body": [
       "nemá trvalou spotřebu",
       "hodí se jen pro spojení bod–bod"
@@ -429,7 +443,7 @@
      "id": "term-paralelni",
      "typ": "odhad",
      "otazka": "Vedení 50 Ω zakončíš paralelně na GND. Jaký odpor a jaký proud při úrovni 3,3 V?",
-     "jadro": "$R=Z_0$ = **50 Ω na konci** vedení. Trvalý proud 3,3/50 = **66 mA**.",
+     "jadro": "**50 Ω na konci** vedení, trvalý proud **66 mA**.\n$$R=Z_0$$\n$$I=\\frac{U}{R}=\\frac{3{,}3\\ \\text{V}}{50\\ \\Omega}=66\\ \\text{mA}$$",
      "body": [
       "plus: čistý signál po celé délce",
       "minus: velký trvalý proud"
@@ -472,6 +486,7 @@
      "otazka": "Řada prokovů přerušila GND pod rychlým spojem. Co se stane?",
      "jadro": "Návratový proud musí **obejít mezeru**, zvětší se smyčka, indukčnost a vyzařování. Prokovy rozestup tak, aby mezi nimi zůstala měď.",
      "proc": "Vysokofrekvenční proud se vrací cestou nejmenší indukčnosti, tedy přímo pod spojem.",
+     "obrazek": "magistr/B2M34ZETA/img/svycarsky_syr.png",
      "zdroj": "[Přednáška 6, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)"
     },
     {
@@ -482,6 +497,7 @@
      "body": [
       "jiná možnost: okraj olemovat GND s prokovy"
      ],
+     "obrazek": "magistr/B2M34ZETA/img/pravidlo_20h.png",
      "zdroj": "[Přednáška 6, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)"
     }
    ]
@@ -510,6 +526,7 @@
       "odpory 49,9 Ω u PHY"
      ],
      "proc": "Plocha pod trafem by kapacitně spojila obě strany a rušení by obešlo oddělení.",
+     "obrazek": "magistr/B2M34ZETA/img/ethernet.png",
      "zdroj": "[Přednáška 6, s. 48](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=48)"
     },
     {
@@ -521,6 +538,7 @@
       "řadič musí vyrovnat různé zpoždění k čipům (mimo podklady)"
      ],
      "proc": "Vedení nemá dlouhé odbočky, proto na něm vzniká méně odrazů.",
+     "obrazek": "magistr/B2M34ZETA/img/flyby.png",
      "zdroj": "[Přednáška 6, s. 56](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56)"
     },
     {
@@ -556,7 +574,7 @@
      "id": "i2c-rmax",
      "typ": "odhad",
      "otazka": "Napiš největší pull-up I²C. Spočítej ho pro náběh 300 ns a kapacitu 200 pF.",
-     "jadro": "$$R_{p,max}=\\frac{t_r}{0{,}8473\\,C_b}$$ 300 n/(0,8473·200 p) = **1,77 kΩ**.",
+     "jadro": "**1,77 kΩ**\n$$R_{p,max}=\\frac{t_r}{0{,}8473\\,C_b}$$\n$$R_{p,max}=\\frac{300\\ \\text{ns}}{0{,}8473\\cdot200\\ \\text{pF}}=1{,}77\\ \\text{k}\\Omega$$",
      "proc": "Odpor nabíjí kapacitu sběrnice. Koeficient odpovídá náběhu z 30 % na 70 % napájení.",
      "zdroj": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); výpočet (AI)"
     },
@@ -564,7 +582,7 @@
      "id": "i2c-rmin",
      "typ": "odhad",
      "otazka": "Napiš nejmenší pull-up I²C. Spočítej ho pro 3,3 V, $V_{OL}$ = 0,4 V a 3 mA.",
-     "jadro": "$$R_{p,min}=\\frac{V_{DD}-V_{OL}}{I_{OL}}$$ 2,9 V/3 mA = **967 Ω**.",
+     "jadro": "**967 Ω**\n$$R_{p,min}=\\frac{V_{DD}-V_{OL}}{I_{OL}}$$\n$$R_{p,min}=\\frac{(3{,}3-0{,}4)\\ \\text{V}}{3\\ \\text{mA}}=967\\ \\Omega$$",
      "proc": "Při menším odporu by výstup neudržel dost nízkou úroveň 0.",
      "zdroj": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); výpočet (AI)"
     },
@@ -572,7 +590,7 @@
      "id": "i2c-400pf",
      "typ": "co-kdyz",
      "otazka": "I²C na 3,3 V a 400 kb/s má kapacitu 400 pF. Proč nejde zvolit pull-up a co s tím?",
-     "jadro": "$R_{p,max}$ = 300 n/(0,8473·400 p) = **885 Ω** je pod minimem **967 Ω**. Pomůže nižší rychlost, repeater nebo silnější výstup.",
+     "jadro": "Největší odpor **885 Ω** je pod minimem **967 Ω**.\n$$R_{p,max}=\\frac{t_r}{0{,}8473\\,C_b}$$\n$$R_{p,max}=\\frac{300\\ \\text{ns}}{0{,}8473\\cdot400\\ \\text{pF}}=885\\ \\Omega$$\nPomůže nižší rychlost, repeater nebo silnější výstup.",
      "zdroj": "[Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); výpočet (AI)"
     }
    ]
@@ -648,6 +666,7 @@
       "hodiny 10–100 MHz, asi 20 cm bez přizpůsobení"
      ],
      "proc": "MISO je společný. Dva aktivní výstupy s opačnou úrovní by se zkratovaly.",
+     "obrazek": "magistr/B2M34ZETA/img/spi.png",
      "zdroj": "[Přednáška 5, s. 6](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=6)"
     },
     {
@@ -656,6 +675,7 @@
      "otazka": "Co je u sběrnic hlavní zdroj rušení a jak ho zmenšíš návrhem desky?",
      "jadro": "**Plocha smyčky** mezi signálem a návratovým proudem. Signál veď **těsně nad souvislou GND** a nekřiž mezery v ploše.",
      "proc": "Smyčka s proudem se chová jako anténa: s její plochou roste vyzařování i příjem rušení.",
+     "obrazek": "magistr/B2M34ZETA/img/smycka_gnd.png",
      "zdroj": "[Přednáška 5, s. 1](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1)"
     }
    ]
@@ -866,6 +886,7 @@
       "v ustáleném stavu je dioda polarizovaná závěrně"
      ],
      "proc": "Proud cívkou se nemůže změnit skokem, $u=L\\frac{di}{dt}$. Diodou proud po vypnutí doteče.",
+     "obrazek": "magistr/B2M34ZETA/img/rele.png",
      "zdroj": "Mimo přednášky: obecná teorie; slide 09/12 žádá jen přepěťovou ochranu"
     }
    ]
@@ -877,7 +898,7 @@
      "id": "led-odpor",
      "typ": "odhad",
      "otazka": "Červená LED 1,8 V, 20 mA, napájení 5 V. Jaký odpor? Proč modrou nenapájet z 3,3 V?",
-     "jadro": "$R=\\frac{U-U_F}{I}$ = 3,2/0,02 = **160 Ω**. Modrá má $U_F$ asi 3 V, na odporu by zbylo jen asi 0,3 V.",
+     "jadro": "**160 Ω**\n$$R=\\frac{U-U_F}{I}$$\n$$R=\\frac{(5-1{,}8)\\ \\text{V}}{0{,}02\\ \\text{A}}=160\\ \\Omega$$\nModrá má $U_F$ asi 3 V, z 3,3 V by na odporu zbylo jen asi 0,3 V.",
      "proc": "Při malém napětí na odporu změní malý rozptyl napětí LED proud velmi výrazně.",
      "zdroj": "[Přednáška 7, s. 5](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5); výpočet (AI)"
     },
@@ -889,6 +910,7 @@
      "body": [
       "staré LED potřebovaly aspoň 1 mA"
      ],
+     "obrazek": "magistr/B2M34ZETA/img/led_matice.png",
      "zdroj": "[Přednáška 7, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7)"
     },
     {
@@ -897,13 +919,14 @@
      "otazka": "V jakém pořadí se zapíná a vypíná TFT displej?",
      "jadro": "**Napájení logiky VDD → data → podsvícení** (aspoň 200 ms po datech). Vypíná se opačně.",
      "proc": "Podsvícený panel bez platných dat ukazuje náhodný obraz a může se poškodit.",
+     "obrazek": "magistr/B2M34ZETA/img/tft_sekvence.png",
      "zdroj": "[Přednáška 7, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=19)"
     },
     {
      "id": "laser-li",
      "typ": "odhad",
      "otazka": "Napiš výkon laserové diody nad prahem. Jaký proud dá 3 mW při prahu 40 mA a strmosti 0,45 mW/mA?",
-     "jadro": "$$P_{opt}=\\eta_d\\,(I-I_{th})$$ $I$ = 40 + 3/0,45 = **46,7 mA**.",
+     "jadro": "**46,7 mA**\n$$P_{opt}=\\eta_d\\,(I-I_{th})$$\nVyjádřím proud:\n$$I=I_{th}+\\frac{P_{opt}}{\\eta_d}$$\n$$I=40+\\frac{3}{0{,}45}=46{,}7\\ \\text{mA}$$",
      "body": [
       "pod prahem svítí jen slabě jako LED"
      ],

@@ -10,7 +10,7 @@
 > - **SPI:** SCK, MISO, MOSI + SS pro každý slave; CLK 10–100 MHz, ≈ 20 cm; při SS = 1 je výstup ve vysoké impedanci [[5, s. 6–8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=6).
 > - **I²C:** SCL, SDA, otevřený kolektor, 7bit adresa, max. **400 pF**, nutný pull-up [[5, s. 12–14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=12):
 >
-> $$R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\qquad R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}$$
+> $$\begin{gathered}R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\\[6pt] R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}\end{gathered}$$
 >
 > *Vztah podle* [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)
 >
@@ -45,6 +45,10 @@
 
 Smyčka signál–návratový proud je anténa. Největší smyčky mívá napájení a sběrnice [[5, s. 1]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1). Proto signál veď **těsně nad souvislou GND** a nekřiž mezery v ploše [[6, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9).
 
+![Velká a malá smyčka signálu a GND](magistr/B2M34ZETA/img/smycka_gnd.png)
+
+*Vlastní schéma podle* [[5, s. 1]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1)
+
 **Zdroje ke kapitole**
 
 - [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 1]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1)
@@ -71,13 +75,17 @@ Pozor, logika je **obrácená** [[5, s. 4]](pdfviewer.html?file=magistr/B2M34ZET
 
 ## SPI
 
+![Propojení SPI se dvěma slave](magistr/B2M34ZETA/img/spi.png)
+
+*Obrázek překreslen podle* [[5, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=6)
+
 - Každý slave má svůj **#SS**. Při #SS = 1 musí být jeho výstup ve **stavu vysoké impedance**, jinak se výstupy perou [[5, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=8).
 - Dlouhé nebo rušené vedení: RC filtr u slave 100 Ω + 100 pF [[5, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=10) ($f_c$ ≈ 16 MHz, takže se hodí jen pro pomalejší CLK) *[vlastní výpočet]*.
 - Různá napájení: převodník SN74LVC2T45 [[5, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=7).
 
 **Zdroje ke kapitole**
 
-- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=7), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=8), [[5, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=10)
+- [5] ZÁHLAVA, V. *Sběrnice a komunikační rozhraní*: [[5, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=6), [[5, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=7), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=8), [[5, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=10)
 
 ## I²C
 
@@ -87,7 +95,7 @@ Pozor, logika je **obrácená** [[5, s. 4]](pdfviewer.html?file=magistr/B2M34ZET
 
 Výstupy umí jen stáhnout k zemi, nahoru táhne $R_p$ [[5, s. 11]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=11), [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14). Nahoru se tedy nabíjí RC:
 
-$$R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\qquad R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}$$
+$$\begin{gathered}R_{p,max}=\frac{t_r}{0{,}8473\,C_b}\\[6pt] R_{p,min}=\frac{V_{DD}-V_{OL,max}}{I_{OL}}\end{gathered}$$
 
 *Vztah podle* [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14)
 

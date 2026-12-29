@@ -8,7 +8,7 @@
 
 Se součtem odporů [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37), chladič [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42):
 
-$$\vartheta_j=\vartheta_a+P(R_{jc}+R_{cs}+R_{sa})\qquad R_{sa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{jc}-R_{cs}$$
+$$\begin{gathered}\vartheta_j=\vartheta_a+P(R_{jc}+R_{cs}+R_{sa})\\[6pt] R_{sa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{jc}-R_{cs}\end{gathered}$$
 
 - **$R_{ja}$ [K/W]:** TO220 **50**, D2PAK 60, SO8 100, SOT223 100, TO92 200, SOT23 400 [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35). $R_{jc}$ TO220 = 1 [[11, s. 38]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=38). Pasta 0,1, podložka 0,4–1 [[11, s. 39]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=39).
 - Vedení $l/(\lambda S)$ [[11, s. 33]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=33), sálání $\varepsilon\sigma A(T_s^4-T_a^4)$ v **K**; černý povrch ε 0,85, leštěný 0,05 [[11, s. 32]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=32).
@@ -43,7 +43,7 @@ $$\vartheta_j=\vartheta_a+P(R_{jc}+R_{cs}+R_{sa})\qquad R_{sa}\le\frac{\vartheta
 
 ## 3. Rychlé spoje
 
-$$L_{max}=\frac{t_r}{2t_{pd}}\qquad\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}\qquad f\approx\frac1{\pi t_r}\qquad Z_0=\sqrt{L/C}$$
+$$\begin{gathered}L_{max}=\frac{t_r}{2t_{pd}}\qquad \Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}\\[6pt] f\approx\frac1{\pi t_r}\qquad  Z_0=\sqrt{L/C}\end{gathered}$$
 
 *Délka* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*, kmitočet hrany* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=7)*, impedance* [[6, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19)*, činitel odrazu Γ* *[mimo podklady předmětu]*
 

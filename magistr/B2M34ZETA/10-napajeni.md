@@ -51,9 +51,13 @@
 
 **Flyback** je izolovaný buck-boost: energie se v první fázi uloží do **magnetizační indukčnosti**, ve druhé se předá na výstup. Minus: větší trafo, zvlnění, EMI [[10, s. 27–31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=27).
 
+![Zapojení flybacku](magistr/B2M34ZETA/img/flyback.png)
+
+*Zapojení překresleno podle* [[10, s. 27]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=27)
+
 **Zdroje ke kapitole**
 
-- [10] ZÁHLAVA, V. *„Power Management“*: [[10, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7), [[10, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=9), [[10, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=10), [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13), [[10, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=15), [[10, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=16), [[10, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=17), [[10, s. 22–26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=22), [[10, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=24), [[10, s. 25]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=25), [[10, s. 26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=26), [[10, s. 27–31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=27), [[10, s. 31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=31), [[10, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=34), [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)
+- [10] ZÁHLAVA, V. *„Power Management“*: [[10, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7), [[10, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=9), [[10, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=10), [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13), [[10, s. 15]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=15), [[10, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=16), [[10, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=17), [[10, s. 22–26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=22), [[10, s. 24]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=24), [[10, s. 25]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=25), [[10, s. 26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=26), [[10, s. 27]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=27), [[10, s. 27–31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=27), [[10, s. 31]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=31), [[10, s. 34]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=34), [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)
 - [12] FÖLKEL, L. *Power Converter Seminar 2015*: [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 76]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
 - [16] HAUKE, B. *Basic Calculation of a Buck Converter's Power Stage*: [[16, s. 2]](https://www.ti.com/lit/pdf/slva477#page=2), [[16, s. 4]](https://www.ti.com/lit/pdf/slva477#page=4)
 - [17] HAUKE, B. *Basic Calculation of a Boost Converter's Power Stage*: [[17, s. 2]](https://www.ti.com/lit/pdf/slva372#page=2)
@@ -62,7 +66,7 @@
 
 Příklad z přednášky: z ≈ 24 V na 9 V, 100 mA: lineární ztratí **1,5 W**, spínaný ≈ **0,3 W** [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49). Lineární pak kvůli chlazení zabere větší plochu [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49).
 
-$$P_{LDO}=(U_1-U_2)I\qquad P_{SMPS}=P_{out}\left(\frac1\eta-1\right)$$
+$$\begin{gathered}P_{LDO}=(U_1-U_2)I\\[6pt] P_{SMPS}=P_{out}\left(\frac1\eta-1\right)\end{gathered}$$
 
 *Vlastní odvození z příkladu* [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)*, účinnost měřená* [[10, s. 25]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=25)
 
@@ -81,6 +85,10 @@ Správně navržený step-down ruší málo, problém dělá špatný layout [[1
 - Pod cívkou nic nevést, GND vrstva hned pod výkonovou, prokovy zdvojit [[12, s. 61–64]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md).
 - Měnič „kope zpátky“ do vstupu: **ferit + kondenzátor** na vstupu [[10, s. 38]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=38).
 
+![Vedení zpětné vazby FB](magistr/B2M34ZETA/img/layout_fb.png)
+
+*Vlastní schéma podle* [[10, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=14)
+
 > [!warning] Která smyčka je nejhorší
 >
 > Slidy vypisují smyčky s cívkou (C1-L1-C2 a D1-L1-C2) [[10, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=14). Proud cívkou je ale spojitý, skokově se mění proud ve smyčce **bez cívky**: u bucku **C1–spínač–D1**, u boostu **spínač–D1–C2**. Tu udělej nejmenší *[vlastní odvození podle* [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 76]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)*]*.
@@ -92,11 +100,11 @@ Správně navržený step-down ruší málo, problém dělá špatný layout [[1
 
 ## 4. Dimenzování
 
-$$\text{buck: } D=\frac{U_2}{U_1},\quad L=\frac{(U_1-U_2)D}{f\,\Delta I},\quad I_{L,max}=I_2+\frac{\Delta I}{2}$$
+$$\begin{gathered}\text{buck: }D=\frac{U_2}{U_1}\\[6pt] L=\frac{(U_1-U_2)D}{f\,\Delta I}\\[6pt] I_{L,max}=I_2+\frac{\Delta I}{2}\end{gathered}$$
 
 *Vztahy* [[16, s. 2]](https://www.ti.com/lit/pdf/slva477#page=2), [[16, s. 3]](https://www.ti.com/lit/pdf/slva477#page=3), [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 80]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)*, zapojení* [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)
 
-$$\text{boost: } D=1-\frac{U_1}{U_2},\quad I_L=\frac{I_2}{1-D},\quad L=\frac{U_1D}{f\,\Delta I}$$
+$$\begin{gathered}\text{boost: }D=1-\frac{U_1}{U_2}\\[6pt] I_L=\frac{I_2}{1-D}\\[6pt] L=\frac{U_1D}{f\,\Delta I}\end{gathered}$$
 
 *Vztahy* [[17, s. 2]](https://www.ti.com/lit/pdf/slva372#page=2), [[17, s. 3]](https://www.ti.com/lit/pdf/slva372#page=3), [[12, s. 76]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)*, zapojení* [[10, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7)
 
@@ -143,7 +151,7 @@ Náběhový proud: 12 V / (0,05 + 0,5) Ω ≈ **22 A** dokáže zničit ferit na
 
 Test: nasaď na kabel feritovou klapku. Pomohla → rušení je souhlasné [[12, s. 31]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md).
 
-$$A=20\log\frac{Z_A+Z_F+Z_B}{Z_A+Z_B}\ [\text{dB}]\qquad f_0=\frac{1}{2\pi\sqrt{LC}}\approx\frac{f_{sw}}{10}$$
+$$\begin{gathered}A=20\log\frac{Z_A+Z_F+Z_B}{Z_A+Z_B}\\[6pt] f_0=\frac{1}{2\pi\sqrt{LC}}\approx\frac{f_{sw}}{10}\end{gathered}$$
 
 *Útlum* [[12, s. 35]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)*, mezní kmitočet* [[12, s. 57]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md)
 
@@ -219,7 +227,14 @@ Y smí nahradit X, **opačně ne** *[mimo podklady předmětu]*.
 1. **Napiš $U_2$ bucku a boostu.** $DU_1$; $U_1/(1-D)$ [[16, s. 2]](https://www.ti.com/lit/pdf/slva477#page=2), [[17, s. 2]](https://www.ti.com/lit/pdf/slva372#page=2).
 2. **Proč boost potřebuje odpojovač?** Přes L a D je výstup trvale spojen se vstupem [[10, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=9).
 3. **Kde vzít FB?** Na výstupním kondenzátoru u zátěže, daleko od SW [[10, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=8), [[10, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=14).
-4. **Kolik voltů udělá 1 cm spoje při 100 A/µs?** 10 nH × 100 A/µs = 1 V [[10, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7), [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13).
+4. **Kolik voltů udělá 1 cm spoje při 100 A/µs?** 1 V *[vlastní výpočet podle* [[10, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7), [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)*]*.
+
+   Spoj má asi 10 nH na centimetr [[10, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=7), [[10, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13):
+
+   $$\begin{gathered}U=L\,\frac{\Delta I}{\Delta t}\\[6pt] U=10\ \text{nH}\cdot100\ \text{A/µs}=\mathbf{1\ V}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 5. **Proč nestačí RC v EN?** Neřídí vypnutí a u měkkého vstupu se pořadí rozhodí [[10, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=42), [[10, s. 43]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=43).
 6. **X × Y?** L–N, bezpečná porucha × k PE, porucha ohrozí člověka [[10, s. 67]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67).
 7. **Jak PoE pozná zařízení?** Naměří 25,5 kΩ při 2,8–10 V, pak klasifikuje [[10, s. 55]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=55), [[10, s. 57]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=57).

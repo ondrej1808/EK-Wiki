@@ -48,11 +48,11 @@ Priorita je odhad podle rozsahu slidů a početních příkladů v nich, **ne in
 
 ## Vzorce, bez kterých to nejde
 
-$$\vartheta_j=\vartheta_a+P\sum R_{TH}\qquad U_{buck}=DU_1\qquad U_{boost}=\frac{U_1}{1-D}\qquad L_{max}=\frac{t_r}{2t_{pd}}$$
+$$\begin{gathered}\vartheta_j=\vartheta_a+P\sum R_{TH}\\[6pt] U_{buck}=DU_1\\[6pt] U_{boost}=\frac{U_1}{1-D}\\[6pt] L_{max}=\frac{t_r}{2t_{pd}}\end{gathered}$$
 
 *Vztah podle* [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37) *(teplo),* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) *(délka),* [[12, s. 74]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md), [[12, s. 76]](#doc=B2M34ZETA%7Cmagistr%2FB2M34ZETA%2Fliteratura.md) *(měniče)*
 
-$$R_S=Z_0-R_i\qquad R_{p,max}=\frac{t_r}{0{,}8473C_b}\qquad R_{LED}=\frac{U-U_F}{I}\qquad P_{LDO}=(U_1-U_2)I$$
+$$\begin{gathered}R_S=Z_0-R_i\\[6pt] R_{p,max}=\frac{t_r}{0{,}8473C_b}\\[6pt] R_{LED}=\frac{U-U_F}{I}\\[6pt] P_{LDO}=(U_1-U_2)I\end{gathered}$$
 
 *Vztah podle* [[5, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14) *(pull-up)*; *[vlastní odvození podle* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*]* *($R_S$)*; *[vlastní odvození podle* [[7, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=5)*]* *(LED)*; *[vlastní odvození podle* [[10, s. 49]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49)*]* *(LDO)*
 

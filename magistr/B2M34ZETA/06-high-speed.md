@@ -6,7 +6,7 @@
 
 > **⚡ Rychlá odpověď**
 >
-> $$f_{hrany}\approx\frac1{\pi t_r}\qquad L_{max}=\frac{t_r}{2\,t_{pd}}\qquad Z_0=\sqrt{\frac LC}\qquad\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
+> $$\begin{gathered}f_{hrany}\approx\frac1{\pi t_r}\\[6pt] L_{max}=\frac{t_r}{2\,t_{pd}}\\[6pt] Z_0=\sqrt{\frac LC}\\[6pt] \Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}\end{gathered}$$
 >
 > *Vztah podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=7) *(hrana),* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) *(délka),* [[6, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19) *(impedance), činitel odrazu* *[mimo podklady předmětu]*
 >
@@ -24,7 +24,7 @@
 
 ## 1. Rozhoduje hrana, ne frekvence
 
-$$f_{hrany}\approx\frac{1}{\pi t_r}\qquad L_{max}=\frac{t_S}{2\,t'_{pd}}$$
+$$\begin{gathered}f_{hrany}\approx\frac{1}{\pi t_r}\\[6pt] L_{max}=\frac{t_S}{2\,t'_{pd}}\end{gathered}$$
 
 *Vztah podle* [[6, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=7) *(hrana),* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18) *(délka)*
 
@@ -45,31 +45,13 @@ Dopočet pro nezatížený spoj *[vlastní výpočet podle* [[6, s. 18]](pdfview
 
 ## 2. Parametry vedení
 
-$$Z_0=\sqrt{\frac{L}{C}}\qquad v=\frac{c}{\sqrt{\varepsilon_r}}\qquad t'_{pd}=t_{pd}\sqrt{1+\frac{C_d}{C}}$$
+$$\begin{gathered}Z_0=\sqrt{\frac{L}{C}}\\[6pt] v=\frac{c}{\sqrt{\varepsilon_r}}\\[6pt] t'_{pd}=t_{pd}\sqrt{1+\frac{C_d}{C}}\end{gathered}$$
 
 *Vztah podle* [[6, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=19)
 
 ![Geometrie microstrip a stripline](magistr/B2M34ZETA/img/geometrie.png)
 
 *Obrázek překreslen podle* [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)*, hodnoty* [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)
-
-**Microstrip:**
-
-$$Z_0=\frac{60}{\sqrt{0{,}475\,\varepsilon_r+0{,}67}}\ln\frac{4h}{0{,}67(0{,}8w+t)}\qquad Z_{diff}=2Z_0\left(1-0{,}48\,e^{-0{,}96\,s/h}\right)$$
-
-*Vztah podle* [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)*, koeficient 0,475* [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)
-
-**Stripline:**
-
-$$Z_0=\frac{60}{\sqrt{\varepsilon_r}}\ln\frac{4h}{0{,}67\pi(0{,}8w+t)}\qquad Z_{diff}=2Z_0\left(1-0{,}374\,e^{-2{,}9\,s/h}\right)$$
-
-*Vztah podle* [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)
-
-($h$ u stripline = vzdálenost obou ploch, na slidu značená $b$.) [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)
-
-> [!warning] Oprava koeficientu na slidu
->
-> U microstripu je na jednom slidu koeficient 0,457 [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20), na jiném u téhož výrazu **0,475** [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29). Správně je 0,475 (0,457 jsou přehozené číslice). Rozdíl v $Z_0$ je asi 1,5 % *[vlastní úvaha]*.
 
 | | Microstrip | Stripline |
 |---|---|---|
@@ -81,6 +63,24 @@ $$Z_0=\frac{60}{\sqrt{\varepsilon_r}}\ln\frac{4h}{0{,}67\pi(0{,}8w+t)}\qquad Z_{
 | Vyzařování | větší | malé |
 
 *Tabulka podle* [[6, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=10), [[6, s. 21]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=21), [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)
+
+**Microstrip:**
+
+$$\begin{gathered}K=\sqrt{0{,}475\,\varepsilon_r+0{,}67}\\[6pt] Z_0=\frac{60}{K}\,\ln\frac{4h}{0{,}67(0{,}8w+t)}\\[6pt] Z_{diff}=2Z_0\left(1-0{,}48\,e^{-0{,}96\,s/h}\right)\end{gathered}$$
+
+*Vztah podle* [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)*, koeficient 0,475* [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29)
+
+**Stripline:**
+
+$$\begin{gathered}Z_0=\frac{60}{\sqrt{\varepsilon_r}}\ln\frac{4h}{0{,}67\pi(0{,}8w+t)}\\[6pt] Z_{diff}=2Z_0\left(1-0{,}374\,e^{-2{,}9\,s/h}\right)\end{gathered}$$
+
+*Vztah podle* [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)
+
+($h$ u stripline = vzdálenost obou ploch, na slidu značená $b$.) [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)
+
+> [!warning] Oprava koeficientu na slidu
+>
+> U microstripu je na jednom slidu koeficient 0,457 [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20), na jiném u téhož výrazu **0,475** [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29). Správně je 0,475 (0,457 jsou přehozené číslice). Rozdíl v $Z_0$ je asi 1,5 % *[vlastní úvaha]*.
 
 Zpoždění se liší, proto **související spoje patří do stejné vrstvy** [[6, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29). Na dvouvrstvé desce (h ≈ 1,5 mm) by 50 Ω chtělo spoj ≈ 3 mm široký, prakticky tedy nejde [[6, s. 25]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=25).
 
@@ -134,6 +134,14 @@ $$\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
 - **Pravidlo 20H:** napájecí plocha končí o 20násobek vzdálenosti ploch dřív než GND, nebo se okraj olemuje GND s prokovy [[6, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16).
 - Při přechodu páru do jiné vrstvy dej vedle něj **GND prokovy** [[6, s. 27–28]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=27).
 
+![Švýcarský sýr: návratový proud a řada otvorů](magistr/B2M34ZETA/img/svycarsky_syr.png)
+
+*Obrázek překreslen podle* [[6, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)
+
+![Pravidlo 20H](magistr/B2M34ZETA/img/pravidlo_20h.png)
+
+*Obrázek překreslen podle* [[6, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)
+
 **Zdroje ke kapitole**
 
 - [6] ZÁHLAVA, V. *High Speed Digital Design*: [[6, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=8), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9), [[6, s. 10]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=10), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=14), [[6, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16), [[6, s. 27–28]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=27)
@@ -162,6 +170,10 @@ Páry od sebe víc než 2s, od TTL/CMOS signálů mnohem víc [[6, s. 24]](pdfvi
 
 Pořadí: MAC → **PHY** → **trafo** → RJ45 [[6, s. 48]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=48), [[6, s. 53]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=53).
 
+![Ethernet: oddělení digitální GND a kostry](magistr/B2M34ZETA/img/ethernet.png)
+
+*Obrázek překreslen podle* [[6, s. 48]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=48), [[6, s. 50]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=50), [[6, s. 51]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51), [[6, s. 53]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=53)
+
 - Digitální GND a **kostra** (chassis GND) jsou oddělené, spojené 1 nF/2 kV a 1 MΩ [[6, s. 48]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=48), [[6, s. 51]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51). Pod trafem žádná plocha [[6, s. 53]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=53).
 - 49,9 Ω rezistory patří **k PHY** [[6, s. 50]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=50), [[6, s. 51]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51), sériové 22 Ω k výstupům RXD u PHY [[6, s. 55]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=55).
 - **Bob Smith:** středy vinutí na straně kabelu přes 75 Ω a společný kondenzátor 1 nF/2 kV na kostru [[6, s. 50]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=50), [[6, s. 51]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51), [[6, s. 54]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=54).
@@ -179,6 +191,10 @@ Pořadí: MAC → **PHY** → **trafo** → RJ45 [[6, s. 48]](pdfviewer.html?fil
 | Důsledek | stejné délky ke všem | řadič vyrovnává čas (write leveling) *[mimo podklady předmětu]* |
 
 *Tabulka podle* [[6, s. 56]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56)
+
+![Vyvážený strom DDR2 a fly-by DDR3](magistr/B2M34ZETA/img/flyby.png)
+
+*Obrázek překreslen podle* [[6, s. 56]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56)
 
 - Napájení $V_{DDQ}$ **1,5 V**, $V_{REF}$ = $V_{TT}$ = **0,75 V** [[6, s. 68]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=68), [[6, s. 72]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=72), terminace dat uvnitř čipu (ODT) [[6, s. 57]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=57), [[6, s. 58]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=58).
 - Min. **4 vrstvy**, $Z_0$ 40–50 Ω, $Z_{diff}$ 80–100 Ω, ±10 % [[6, s. 61]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=61).
@@ -220,7 +236,14 @@ Pořadí: MAC → **PHY** → **trafo** → RJ45 [[6, s. 48]](pdfviewer.html?fil
 
 1. **Kdy je spoj vedením?** Když je delší než $t_r/(2t_{pd})$ [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18).
 2. **Jak zvýším $Z_0$ microstripu?** Užší spoj, větší h, menší $\varepsilon_r$ [[6, s. 20]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20).
-3. **Jak spočítat $R_S$ pro $R_i$ = 17 Ω a 50 Ω?** 33 Ω, k vysílači *[vlastní výpočet podle* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*]*.
+3. **Jak spočítat $R_S$ pro $R_i$ = 17 Ω a $Z_0$ = 50 Ω?** 33 Ω, k vysílači *[vlastní výpočet podle* [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18)*]*.
+
+   Budič s rezistorem má mít impedanci vedení [[6, s. 18]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=18):
+
+   $$\begin{gathered}R_S=Z_0-R_i\\[6pt] R_S=50\ \Omega-17\ \Omega=\mathbf{33\ \Omega}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 4. **Skladba 4 vrstev?** S1–GND–PWR–S2 [[6, s. 9]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=9).
 5. **Co je pravidlo 20H?** Napájecí plocha je proti GND zmenšená o 20 H [[6, s. 16]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16), omezí vyzařování z okraje *[vlastní úvaha]*.
 6. **Fly-by a proč?** Sériové vedení adres kolem čipů, nemá dlouhé odbočky, zakončí se na $V_{TT}$ [[6, s. 56]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56).

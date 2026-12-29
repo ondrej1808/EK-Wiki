@@ -36,7 +36,7 @@ Další: ADG725 = dvojitý 16kanálový multiplexor ovládaný přes SPI [[8, s.
 
 Dělič 90k / 5k / 4k / 1k (celkem 100 kΩ) ve zpětné vazbě neinvertujícího zesilovače:
 
-$$A=\frac{R_{celk}}{R_{odbočka\to GND}}\ \Rightarrow\ \frac{100}{100}=1,\quad\frac{100}{10}=10,\quad\frac{100}{5}=20,\quad\frac{100}{1}=100$$
+$$\begin{gathered}A=\frac{R_{celk}}{R_{odbočka\to GND}}\\[6pt] \frac{100}{100}=1,\quad\frac{100}{10}=10\\[6pt] \frac{100}{5}=20,\quad\frac{100}{1}=100\end{gathered}$$
 
 *Vztah podle* [[8, s. 3]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P08-adda.pdf&page=3)
 
@@ -73,7 +73,7 @@ Použití ze slidu: nastavení proudu laserového budiče [[8, s. 5]](pdfviewer.
 >
 > Celá tato část je doplněná z obecné znalosti, na slidech není *[mimo podklady předmětu]*.
 
-$$LSB=\frac{FS}{2^N}\qquad SNR_{max}=6{,}02N+1{,}76\ \text{dB}\qquad f_s>2f_{max}$$
+$$\begin{gathered}LSB=\frac{FS}{2^N}\\[6pt] SNR_{max}=6{,}02N+1{,}76\ \text{dB}\\[6pt] f_s>2f_{max}\end{gathered}$$
 
 *Obecná teorie A/D převodu* *[mimo podklady předmětu]*
 
@@ -115,6 +115,13 @@ $$LSB=\frac{FS}{2^N}\qquad SNR_{max}=6{,}02N+1{,}76\ \text{dB}\qquad f_s>2f_{max
 3. **Chyby sample & hold?** Doba nabití, pokles svodem, injekce náboje *[mimo podklady předmětu]*.
 4. **Kdy sigma-delta a kdy SAR?** Pomalé přesné měření × střední rychlost s malou latencí *[mimo podklady předmětu]*.
 5. **LSB 10bit ADC s referencí 2,5 V?** 2,44 mV *[vlastní výpočet]*.
+
+   Rozsah $FS$ rozdělím na $2^N$ kroků *[mimo podklady předmětu]*:
+
+   $$\begin{gathered}LSB=\frac{FS}{2^N}\\[6pt] LSB=\frac{2{,}5\ \text{V}}{1024}=\mathbf{2{,}44\ mV}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 6. **Čím se liší MAX5400 a MCP4018?** SPI a 256 kroků × I²C a 128 kroků [[8, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P08-adda.pdf&page=5), [[8, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P08-adda.pdf&page=6).
 
 **Zdroje ke kapitole**

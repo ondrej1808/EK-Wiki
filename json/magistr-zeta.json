@@ -298,7 +298,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "SCK, MISO, MOSI a SS pro každý slave. Při SS = 1 musí jeho výstup přejít do **vysoké impedance**."
+     "text": "SCK, MISO, MOSI a SS pro každý slave. Při SS = 1 musí jeho výstup přejít do **vysoké impedance**.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/spi.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 5, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=8); obrázek podle [Přednáška 5, s. 6](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=6)"
     }
    ]
   },
@@ -312,7 +319,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Výstupy jsou otevřený kolektor. Shora doba náběhu $R_{max}=t_r/(0{,}8473C_b)$, zdola proud výstupu $R_{min}=(V_{DD}-V_{OL})/I_{OL}$.",
+     "text": "Výstupy jsou otevřený kolektor, úroveň 1 vytvoří jen odpor. Shora ho omezuje doba náběhu $t_r$ a kapacita sběrnice $C_b$: $$R_{max}=\\frac{t_r}{0{,}8473\\,C_b}$$ Zdola proud $I_{OL}$, který výstup stáhne: $$R_{min}=\\frac{V_{DD}-V_{OL}}{I_{OL}}$$",
      "image": {
       "src": "magistr/B2M34ZETA/img/i2c.png"
      }
@@ -333,7 +340,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Min. 2,9 V/3 mA = **967 Ω**, max. 300 ns/(0,8473·200 pF) = **1,77 kΩ**. Volím 1,5 kΩ."
+     "text": "Od **967 Ω** do **1,77 kΩ**, volím 1,5 kΩ. Nejmenší odpor, výstup stáhne 3 mA při 0,4 V: $$R_{min}=\\frac{V_{DD}-V_{OL}}{I_{OL}}$$ $$R_{min}=\\frac{(3{,}3-0{,}4)\\ \\text{V}}{3\\ \\text{mA}}=967\\ \\Omega$$ Největší odpor, náběh do 300 ns: $$R_{max}=\\frac{t_r}{0{,}8473\\,C_b}$$ $$R_{max}=\\frac{300\\ \\text{ns}}{0{,}8473\\cdot200\\ \\text{pF}}=1{,}77\\ \\text{k}\\Omega$$",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/i2c.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Vztahy [Přednáška 5, s. 14](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=14); obrázek podle [Přednáška 5, s. 11](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=11); výpočet vlastní"
     }
    ]
   },
@@ -424,7 +438,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Smyčka signál–zpětný proud je anténa. Pomůže malá plocha: souvislá GND těsně pod signálem a žádné přecházení přes mezeru."
+     "text": "Smyčka signál–zpětný proud je anténa. Pomůže malá plocha: souvislá GND těsně pod signálem a žádné přecházení přes mezeru.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/smycka_gnd.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 5, s. 1](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P05-sbernice.pdf&page=1); obrázek vlastní"
     }
    ]
   },
@@ -452,7 +473,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Když je delší než $L_{max}=t_r/(2t_{pd})$. Pro 500 ps a microstrip 56 ps/cm je to ≈ 4,5 cm. Rozhoduje strmost hrany, ne kmitočet hodin."
+     "text": "Když je delší než $L_{max}$. Rozhoduje doba hrany $t_r$, ne kmitočet hodin. Mezní délka, $t_{pd}$ je zpoždění na centimetr: $$L_{max}=\\frac{t_r}{2\\,t_{pd}}$$ Hrana 500 ps, microstrip 56 ps/cm: $$L_{max}=\\frac{500\\ \\text{ps}}{2\\cdot56\\ \\text{ps/cm}}=\\mathbf{4{,}5\\ cm}$$"
     },
     {
      "title": "📖 Zdroj",
@@ -533,7 +554,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Vlna 3,3·50/67 = 2,46 V se na konci zdvojnásobí na **4,93 V**. Lék: sériových 33 Ω.",
+     "text": "Na konci je **4,93 V**, o 49 % víc než 3,3 V. Lék: sériových 33 Ω u budiče. Vlna vyslaná do vedení, dělič budiče a vedení: $$U_v=U\\,\\frac{Z_0}{R_i+Z_0}$$ $$U_v=3{,}3\\ \\text{V}\\cdot\\frac{50}{17+50}=2{,}46\\ \\text{V}$$ Na otevřeném konci se zdvojnásobí: $$U_k=2\\,U_v$$ $$U_k=2\\cdot2{,}46\\ \\text{V}=4{,}93\\ \\text{V}$$",
      "image": {
       "src": "magistr/B2M34ZETA/img/odrazy.png"
      }
@@ -575,7 +596,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Hustá řada prokovů rozřízne GND plochu. Návratový proud obchází díru, roste smyčka, indukčnost a rušení."
+     "text": "Hustá řada prokovů rozřízne GND plochu. Návratový proud obchází díru, roste smyčka, indukčnost a rušení.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/svycarsky_syr.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)"
     }
    ]
   },
@@ -589,7 +617,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Napájecí plocha je na okraji o 20násobek vzdálenosti ploch menší než GND. Omezí vyzařování z okraje desky."
+     "text": "Napájecí plocha je na okraji o 20násobek vzdálenosti ploch menší než GND. Omezí vyzařování z okraje desky.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/pravidlo_20h.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 16](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=16)"
     }
    ]
   },
@@ -617,7 +652,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Vnější a vnitřní vrstva mají jiné zpoždění (56 a 71 ps/cm). Na 5 cm je to rozdíl 75 ps i při stejné délce."
+     "text": "Vnější a vnitřní vrstva mají jiné zpoždění (56 a 71 ps/cm). Na 5 cm je to rozdíl 75 ps i při stejné délce.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/geometrie.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Zpoždění [Přednáška 6, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=29); obrázek podle [Přednáška 6, s. 20](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=20)"
     }
    ]
   },
@@ -645,11 +687,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Adresy a hodiny vedou postupně kolem všech čipů a končí odporem na $V_{TT}$ = 0,75 V. Nemá dlouhé odbočky jako strom u DDR2."
+     "text": "Adresy a hodiny vedou postupně kolem všech čipů a končí odporem na $V_{TT}$ = 0,75 V. Nemá dlouhé odbočky jako strom u DDR2.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/flyby.png"
+     }
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Přednáška 6, s. 56](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56); napětí [Přednáška 6, s. 68](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=68)"
+     "text": "[Přednáška 6, s. 56](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56); napětí [Přednáška 6, s. 68](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=68); obrázek podle [Přednáška 6, s. 56](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=56)"
     }
    ]
   },
@@ -677,7 +722,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Trafo. Digitální GND a kostra jsou oddělené, spojené 1 nF/2 kV a 1 MΩ, pod trafem žádná měď. Středy vinutí: Bob Smith 75 Ω + 1 nF/2 kV."
+     "text": "Trafo. Digitální GND a kostra jsou oddělené, spojené 1 nF/2 kV a 1 MΩ, pod trafem žádná měď. Středy vinutí: Bob Smith 75 Ω + 1 nF/2 kV.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/ethernet.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 6, s. 48](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=48); hodnoty [Přednáška 6, s. 51](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=51); plocha pod trafem [Přednáška 6, s. 53](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P06-high-speed.pdf&page=53)"
     }
    ]
   },
@@ -705,7 +757,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "VDD → obrazová data (LVDS) → po ≥ 200 ms podsvícení. Vypnutí opačně."
+     "text": "VDD → obrazová data (LVDS) → po ≥ 200 ms podsvícení. Vypnutí opačně.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/tft_sekvence.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 7, s. 19](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=19)"
     }
    ]
   },
@@ -719,7 +778,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Svítí už od ≈ 0,1 mA, takže je rozsvítí i svodové a závěrné proudy. Řešení: vlastní výstup pro každou LED (I²C expandér)."
+     "text": "Svítí už od ≈ 0,1 mA, takže je rozsvítí i svodové a závěrné proudy. Řešení: vlastní výstup pro každou LED (I²C expandér).",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/led_matice.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 7, s. 7](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7); expandér [Přednáška 7, s. 8](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=8); obrázek vlastní"
     }
    ]
   },
@@ -733,7 +799,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "ESD ochrana, sériový odpor, RC 10 kΩ + 100 nF, kovové stínění na GND, mechanická pevnost."
+     "text": "ESD ochrana, sériový odpor, RC 10 kΩ + 100 nF, kovové stínění na GND, mechanická pevnost.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/tlacitko.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 7, s. 23](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=23); obrázek doplněn o ochrannou diodu a sériový odpor"
     }
    ]
   },
@@ -747,7 +820,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Kosočtverce ≈ 5,5 mm, mezera 0,2 mm, pod nimi mřížkovaná GND, kolem zemní lem, ESD ochrana."
+     "text": "Kosočtverce ≈ 5,5 mm, mezera 0,2 mm, pod nimi mřížkovaná GND, kolem zemní lem, ESD ochrana.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/touchpad.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 7, s. 29](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=29)"
     }
    ]
   },
@@ -761,7 +841,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Přepínač je v sérii se vstupem OZ, kudy neteče proud. Zisk určují jen odpory děliče (1, 10, 20, 100)."
+     "text": "Přepínač je v sérii se vstupem OZ, kudy neteče proud. Zisk určují jen odpory děliče (1, 10, 20, 100).",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/pga.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "[Přednáška 8, s. 3](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P08-adda.pdf&page=3)"
     }
    ]
   },
@@ -789,7 +876,11 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "LSB = 3,3/4096 = **0,81 mV**, SNR = 6,02·12 + 1,76 = **74 dB**."
+     "text": "LSB = **0,81 mV**, SNR = **74 dB**. Jeden krok, rozsah $FS$ dělený počtem kroků: $$LSB=\\frac{FS}{2^N}$$ $$LSB=\\frac{3{,}3\\ \\text{V}}{4096}=0{,}81\\ \\text{mV}$$ Největší odstup signálu od šumu: $$SNR=6{,}02\\,N+1{,}76\\ \\text{dB}$$ $$SNR=6{,}02\\cdot12+1{,}76=74\\ \\text{dB}$$"
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Mimo podklady; výpočet vlastní"
     }
    ]
   },
@@ -922,7 +1013,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$U_2=U_1/(1-D)$, proud cívkou $I_2/(1-D)$. I vypnutý propouští vstup na výstup, proto odpojovač.",
+     "text": "Výstupní napětí, $D$ je střída spínače: $$U_2=\\frac{U_1}{1-D}$$ Proud cívkou je větší než výstupní: $$I_L=\\frac{I_2}{1-D}$$I vypnutý propouští vstup na výstup, proto odpojovač.",
      "image": {
       "src": "magistr/B2M34ZETA/img/menice.png"
      }
@@ -964,7 +1055,11 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "LDO: 8,7·1 = **8,7 W** (účinnost 27,5 %). Buck: 3,3·(1/0,89 − 1) = **0,41 W**."
+     "text": "LDO **8,7 W** (účinnost 27,5 %), buck **0,41 W**. LDO, úbytek napětí krát proud: $$P=(U_1-U_2)\\,I$$ $$P=(12-3{,}3)\\ \\text{V}\\cdot1\\ \\text{A}=8{,}7\\ \\text{W}$$ Buck, výstupní výkon je 3,3 V · 1 A = 3,3 W: $$P=P_2\\left(\\frac{1}{\\eta}-1\\right)$$ $$P=3{,}3\\ \\text{W}\\cdot\\left(\\frac{1}{0{,}89}-1\\right)=0{,}41\\ \\text{W}$$"
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Ztráty odvozeny z [Přednáška 10, s. 49](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=49); výpočet vlastní"
     }
    ]
   },
@@ -978,11 +1073,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "D = 0,275; $L=(12-3{,}3)\\cdot0{,}275/(500\\text{k}\\cdot0{,}6)$ = **8 µH** → 10 µH, saturace ≥ 3 A."
+     "text": "Vyjde **8 µH**, zvolím 10 µH se saturací aspoň 3 A. Obrázek už je s 10 µH, proto má zvlnění jen 0,48 A. Střída: $$D=\\frac{U_2}{U_1}$$ $$D=\\frac{3{,}3\\ \\text{V}}{12\\ \\text{V}}=0{,}275$$ Indukčnost, na cívce je při sepnutí $U_1-U_2$: $$L=\\frac{(U_1-U_2)\\,D}{f\\,\\Delta I}$$ $$L=\\frac{8{,}7\\ \\text{V}\\cdot0{,}275}{500\\ \\text{kHz}\\cdot0{,}6\\ \\text{A}}=8\\ \\mu\\text{H}$$",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/buck_priklad.png"
+     }
     },
     {
      "title": "📖 Zdroj",
-     "text": "Mimo přednášky: Power seminář Würth 2015, s. 74; výpočet (AI)"
+     "text": "Mimo přednášky: Power seminář Würth 2015, s. 74; výpočet (AI); zapojení [Přednáška 10, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=13)"
     }
    ]
   },
@@ -996,7 +1094,10 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Izolovaný buck-boost, energie se ukládá do magnetizační indukčnosti trafa. Do ≈ 200 W, síťové a víceúrovňové zdroje. $U_2=\\frac{D}{n(1-D)}U_1$."
+     "text": "Izolovaný buck-boost, energie se ukládá do magnetizační indukčnosti trafa. Do ≈ 200 W, síťové zdroje a zdroje s více výstupy. Výstupní napětí, $n$ je počet závitů primáru ku sekundáru: $$U_2=\\frac{D}{n(1-D)}\\,U_1$$",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/flyback.png"
+     }
     },
     {
      "title": "📖 Zdroj",
@@ -1070,7 +1171,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Feritová klapka přes celý kabel pomůže → souhlasné. Tlumí ho proudově kompenzovaná tlumivka a kondenzátory Y."
+     "text": "Feritová klapka přes celý kabel pomůže → souhlasné. Tlumí ho proudově kompenzovaná tlumivka a kondenzátory Y.",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/sitovy_filtr.png"
+     }
+    },
+    {
+     "title": "📖 Zdroj",
+     "text": "Klapka: Power seminář Würth 2015, s. 31; filtr [Přednáška 10, s. 65](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=65); kondenzátory [Přednáška 10, s. 67](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P10-napajeni.pdf&page=67)"
     }
    ]
   },
@@ -1084,11 +1192,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$C=I\\Delta t/\\Delta U$: 0,5 A, 20 ns, 0,1 V → **100 nF**. Nad rezonancí rozhoduje indukčnost přívodu, proto krátce k pinu."
+     "text": "**100 nF**, krátce k napájecímu pinu. Nad rezonancí rozhoduje indukčnost přívodu. Kondenzátor dodá náboj $I\\,\\Delta t$ a napětí smí klesnout o $\\Delta U$: $$C=\\frac{I\\,\\Delta t}{\\Delta U}$$ Skok 0,5 A na 20 ns, pokles 0,1 V: $$C=\\frac{0{,}5\\ \\text{A}\\cdot20\\ \\text{ns}}{0{,}1\\ \\text{V}}=100\\ \\text{nF}$$",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/blokovani.png"
+     }
     },
     {
      "title": "📖 Zdroj",
-     "text": "Vlastní odvození z definice kapacity [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12)"
+     "text": "Vlastní odvození z definice kapacity [Přednáška 11, s. 12](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=12); obrázek vlastní"
     }
    ]
   },
@@ -1123,7 +1234,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "75/10 = 7,5; 7,5 − 1 − 0,1 = **6,4 K/W** nebo méně.",
+     "text": "Chladič **6,4 K/W** nebo méně. Největší celkový tepelný odpor: $$R_{celk}=\\frac{\\vartheta_{j,max}-\\vartheta_a}{P}$$ $$R_{celk}=\\frac{(125-50)\\ \\text{K}}{10\\ \\text{W}}=7{,}5\\ \\text{K/W}$$ Odečtu pouzdro a pastu: $$R_{sa}\\le R_{celk}-R_{jc}-R_{cs}$$ $$R_{sa}\\le7{,}5-1-0{,}1=6{,}4\\ \\text{K/W}$$",
      "image": {
       "src": "magistr/B2M34ZETA/img/tepelny_model.png"
      }
@@ -1158,11 +1269,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Cauer: uzly odpovídají vrstvám, lze připojit chladič. Foster: proložení křivky $\\sum R_i(1-e^{-t/\\tau_i})$, uzly bez významu, spojovat nelze."
+     "text": "**Cauer:** uzly odpovídají vrstvám, lze připojit chladič.\n\n**Foster:** proložení změřené křivky, uzly nemají význam, spojovat nelze. Vztah pro Fosterův model: $$Z_{TH}(t)=\\sum R_i\\left(1-e^{-t/\\tau_i}\\right)$$",
+     "image": {
+      "src": "magistr/B2M34ZETA/img/cauer_foster.png"
+     }
     },
     {
      "title": "📖 Zdroj",
-     "text": "[Přednáška 11, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26); vztah [Přednáška 11, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17)"
+     "text": "[Přednáška 11, s. 26](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26); vztah [Přednáška 11, s. 17](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17); obrázek podle [Přednáška 11, s. 13](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=13) a s. 17"
     }
    ]
   },
@@ -1176,7 +1290,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Při krátkých impulzech, kdy se teplo nestačí rozšířit z čipu: $P_{DM}=\\Delta\\vartheta/Z_{THjc}$. Povolený výkon je pak mnohem větší."
+     "text": "Při krátkých impulzech, kdy se teplo nestačí rozšířit z čipu. Povolený výkon je pak mnohem větší. Dovolený výkon impulzu: $$P_{DM}=\\frac{\\Delta\\vartheta}{Z_{THjc}}$$"
     },
     {
      "title": "📖 Zdroj",
@@ -1243,7 +1357,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$I=I_{th}+P/\\eta$ = 40 + 6,7 = **46,7 mA**.",
+     "text": "Proud **46,7 mA**. K prahovému proudu přičtu proud nad prahem: $$I=I_{th}+\\frac{P_{opt}}{\\eta_d}$$ $$I=40+\\frac{3}{0{,}45}=46{,}7\\ \\text{mA}$$ Práh je v mA, výkon v mW, strmost v mW/mA.",
      "image": {
       "src": "magistr/B2M34ZETA/img/laser_apc.png"
      }
@@ -1264,7 +1378,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Předřadný odpor $(U-U_F)/R$, lineární zdroj proudu $(U_B-U_{BE})/R_E$, spínaný budič $U_{SENSE}/R_{SENSE}$.",
+     "text": "Předřadný odpor, $U_F$ je úbytek LED: $$R=\\frac{U-U_F}{I}$$ Lineární zdroj proudu s tranzistorem: $$I=\\frac{U_B-U_{BE}}{R_E}$$ Spínaný budič, proud hlídá snímací odpor: $$I=\\frac{U_{SENSE}}{R_{SENSE}}$$",
      "image": {
       "src": "magistr/B2M34ZETA/img/led_buzeni.png"
      }

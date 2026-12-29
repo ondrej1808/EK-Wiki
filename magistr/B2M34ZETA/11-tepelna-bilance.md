@@ -6,7 +6,7 @@
 
 > **⚡ Rychlá odpověď**
 >
-> $$\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})\qquad R_{THsa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{THjc}-R_{THcs}$$
+> $$\begin{gathered}\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})\\[6pt] R_{THsa}\le\frac{\vartheta_{j,max}-\vartheta_a}{P}-R_{THjc}-R_{THcs}\end{gathered}$$
 >
 > *Vztah podle* [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)*, výběr chladiče* [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)
 >
@@ -35,7 +35,7 @@
 
 *Obrázek překreslen podle* [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)
 
-$$\boxed{\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})}\qquad\text{bez chladiče: }\vartheta_j=\vartheta_a+P\,R_{THja}$$
+$$\begin{gathered}\boxed{\vartheta_j=\vartheta_a+P\,(R_{THjc}+R_{THcs}+R_{THsa})}\\[6pt] \text{bez chladiče: }\vartheta_j=\vartheta_a+P\,R_{THja}\end{gathered}$$
 
 *Vztah podle* [[11, s. 37]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=37)*, bez chladiče* [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)
 
@@ -88,19 +88,33 @@ $$C_{TH}=c\,\rho\,V$$
 
 ## Příklad 1: bez chladiče
 
-$P$ = 1,5 W, okolí 30 °C:
-- TO220: 30 + 1,5·50 = **105 °C**, vyhoví [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36).
-- SOT223: 30 + 1,5·100 = **180 °C**, nevyhoví [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36).
+$P$ = 1,5 W je ztrátový výkon, $\vartheta_a$ = 30 °C okolí, $R_{THja}$ tepelný odpor čip–okolí [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36). K okolí přičtu oteplení [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36):
+
+$$\vartheta_j=\vartheta_a+P\,R_{THja}$$
+
+**TO220** má 50 K/W, vyhoví [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36):
+
+$$\vartheta_j=30+1{,}5\cdot50=\mathbf{105\ °C}$$
+
+**SOT223** má 100 K/W, nevyhoví [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36):
+
+$$\vartheta_j=30+1{,}5\cdot100=\mathbf{180\ °C}$$
 
 **Zdroje ke kapitole**
 
-- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)
+- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)
 
 ## Příklad 2: výběr chladiče
 
-$P$ = 10 W, okolí 50 °C, čip max. 125 °C, TO220 ($R_{jc}$ = 1, pasta 0,1):
+$P$ = 10 W, okolí $\vartheta_a$ = 50 °C, čip max. 125 °C, TO220 ($R_{jc}$ = 1 K/W, pasta $R_{cs}$ = 0,1 K/W) [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42).
 
-$$R_{celk}=\frac{125-50}{10}=7{,}5\qquad R_{THsa}\le7{,}5-1-0{,}1=\mathbf{6{,}4\ K/W}$$
+Největší celkový tepelný odpor [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42):
+
+$$\begin{gathered}R_{celk}=\frac{\vartheta_{j,max}-\vartheta_a}{P}\\[6pt] R_{celk}=\frac{(125-50)\ \text{K}}{10\ \text{W}}=\mathbf{7{,}5\ K/W}\end{gathered}$$
+
+Na chladič zbude [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42):
+
+$$\begin{gathered}R_{sa}\le R_{celk}-R_{jc}-R_{cs}\\[6pt] R_{sa}\le(7{,}5-1-0{,}1)\ \text{K/W}=\mathbf{6{,}4\ K/W}\end{gathered}$$
 
 *Vztah podle* [[11, s. 42]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=42)
 
@@ -159,9 +173,13 @@ SPB80P06P, 100 µs, 30 mK/W, 70 K → **2333 W**; s $R_{DS}$ = 33 mΩ je $I=\sqr
 
 *Vztah podle* [[11, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17)*, srovnání* [[11, s. 26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26)
 
+![Tepelné modely Cauer a Foster](magistr/B2M34ZETA/img/cauer_foster.png)
+
+*Obrázek překreslen podle* [[11, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=13), [[11, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17)
+
 **Zdroje ke kapitole**
 
-- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17), [[11, s. 26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26)
+- [11] ZÁHLAVA, V. *Tepelná bilance*: [[11, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=13), [[11, s. 17]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=17), [[11, s. 26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26)
 
 ## DPS jako chladič
 
@@ -185,11 +203,25 @@ Měď na desce výrazně pomůže: D2PAK **63 → 34 K/W**, SO8 **100 → 45 K/W
 ## Cvičné otázky (AI)
 
 1. **Teplota čipu: 2 W, SO8 (100 K/W), 25 °C?** 225 °C, nevyhoví *[vlastní výpočet podle* [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36)*]*.
+
+   K okolí přičtu oteplení [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36):
+
+   $$\begin{gathered}\vartheta_j=\vartheta_a+P\,R_{THja}\\[6pt] \vartheta_j=25+2\cdot100=\mathbf{225\ °C}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 2. **Proč černý chladič?** Emisivita 0,85 místo 0,05, víc odvede sáláním [[11, s. 32]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=32).
 3. **Rozdíl Cauer a Foster?** Fyzikální, lze spojovat × matematický fit, spojovat nelze [[11, s. 26]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=26), [[11, s. 28]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=28).
 4. **Kdy $Z_{TH}$ místo $R_{TH}$?** Při impulzech kratších než ustálení [[11, s. 46]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=46).
 5. **Co sníží $R_{THcs}$?** Pasta [[11, s. 39]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=39), přítlak a rovná plocha *[vlastní úvaha]*.
-6. **Největší výkon SOT223 při 50 °C a 150 °C čipu?** 100/100 = 1 W *[vlastní výpočet podle* [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35)*]*.
+6. **Největší výkon SOT223 při 50 °C a 150 °C čipu?** 1 W *[vlastní výpočet podle* [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35)*]*.
+
+   Dovolené oteplení vydělím $R_{THja}$ [[11, s. 35]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=35), [[11, s. 36]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=36):
+
+   $$\begin{gathered}P_{max}=\frac{\vartheta_{j,max}-\vartheta_a}{R_{THja}}\\[6pt] P_{max}=\frac{(150-50)\ \text{K}}{100\ \text{K/W}}=\mathbf{1\ W}\end{gathered}$$
+
+   *[vlastní výpočet]*
+
 7. **Jak poloha ovlivní chladič?** Svisle lépe, vodorovně o ≈ 15–30 % horší [[11, s. 5]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=5), [[11, s. 43]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P11-tepelna-bilance.pdf&page=43).
 
 **Zdroje ke kapitole**

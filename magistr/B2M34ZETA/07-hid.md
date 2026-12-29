@@ -37,6 +37,10 @@
 | TFT | VDD → LVDS data → (≥ 200 ms) **podsvícení** | opačně; před novým zapnutím pauza ≥ 500 ms [[7, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=19) |
 | OLED | logika (IOVDD, VDD) → reset → (> 300 ms) zapnout displej a ELVDD/ELVSS | opačně, > 120 ms [[7, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=12), [[7, s. 13]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=13) |
 
+![Zapnutí a vypnutí TFT](magistr/B2M34ZETA/img/tft_sekvence.png)
+
+*Obrázek překreslen podle* [[7, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=19)
+
 Pravidlo: **nejdřív logika a data, světlo nakonec** [[7, s. 12]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=12), [[7, s. 19]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=19). Jinak je vidět šum, případně se panel poškodí *[vlastní úvaha]*.
 
 - Podsvícení je spínaný zdroj, který „kope zpátky“ do napájení [[7, s. 14]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=14), proto dostane **LC filtr** *[vlastní úvaha]*.
@@ -61,6 +65,10 @@ $$R=\frac{U_{CC}-U_F-U_{sw}}{I}$$
 
 **Matice:** svítí LED na křížení aktivního sloupce a řádku, sloupce se rychle střídají. $m+n$ pinů ovládá $m\cdot n$ LED [[7, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=6).
 
+![Svodový proud v matici LED](magistr/B2M34ZETA/img/led_matice.png)
+
+*Vlastní schéma podle* [[7, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=6), [[7, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7)
+
 > [!important] Proč matice zlobí s novými LED
 >
 > Modré, bílé a nové zelené LED svítí už od ≈ **0,1 mA** (staré potřebovaly ≥ 1 mA) [[7, s. 6]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=6), [[7, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7). Stačí **závěrný nebo svodový proud** a zhasnuté LED slabě svítí [[7, s. 7]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=7). Řešení z přednášky: každá LED má vlastní výstup expandéru [[7, s. 8]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=8).
@@ -74,6 +82,10 @@ $$R=\frac{U_{CC}-U_F-U_{sw}}{I}$$
 - ESD přijde přes prst: ochranná dioda, sériový odpor, **RC 10 kΩ + 100 nF** ($\tau$ = 1 ms, zároveň potlačí zákmity) [[7, s. 23]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=23).
 - Kovové stínění tlačítka spoj s GND [[7, s. 23]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=23).
 - Mechanická síla nesmí jít do pájených plošek [[7, s. 23]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=23).
+
+![Ošetření tlačítka](magistr/B2M34ZETA/img/tlacitko.png)
+
+*Obrázek překreslen podle* [[7, s. 23]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=23)*, ochranná dioda a sériový odpor jsou nakreslené* *[vlastní úvaha]*
 
 **Zdroje ke kapitole**
 
@@ -90,6 +102,10 @@ Prst zvýší kapacitu elektrody a obvod (AT42QT101 nebo ADC v PIC, metoda CVD) 
 | krček | 0,15 mm | 0,25 mm |
 
 *Tabulka podle* [[7, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=29)
+
+![Elektrody touchpadu na desce](magistr/B2M34ZETA/img/touchpad.png)
+
+*Obrázek překreslen podle* [[7, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=29)
 
 Pod elektrodami jen **mřížkovaná** GND (plná zvýší parazitní kapacitu), kolem zemní lem, ESD ochrana [[7, s. 29]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=29), [[7, s. 30]](pdfviewer.html?file=magistr/B2M34ZETA/pdf/P07-hid.pdf&page=30).
 
