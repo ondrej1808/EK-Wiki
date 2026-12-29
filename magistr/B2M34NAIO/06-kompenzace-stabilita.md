@@ -2,6 +2,10 @@
 
 Číslování tranzistorů je z přednášky [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24), [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15): M1 (−) a M2 (+) pár, M3/M4 PMOS zrcadlo, M5 zdroj páru, M6 PMOS 2. stupně, M7 jeho zátěž, M8 reference.
 
+![Dvoustupňový OZ: číslování a funkce tranzistorů](magistr/B2M34NAIO/img/oz-cislovani.svg)
+
+*Překresleno podle: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15), bez číselných hodnot*
+
 > **⚡ Rychlé shrnutí**
 >
 > - Bez kompenzace dva blízké póly a PM ≈ 0. $C_C$ je **rozštěpí**: $p_1\approx-\frac{1}{g_{m6}R_IR_{II}C_C}$, $p_2\approx-\frac{g_{m6}}{C_L}$ [[5, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=16), [[5, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20).
@@ -14,7 +18,7 @@
 | Zkratka | Význam |
 |---|---|
 | **OZ** | operační zesilovač |
-| **PM** | fázová bezpečnost (Phase Margin) |
+| **PM** | fázová jistota neboli fázová bezpečnost (Phase Margin) |
 | **GB** | součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) |
 | **SR** | rychlost přeběhu výstupu, V/µs (Slew Rate) |
 | **ICMR** | rozsah souhlasného vstupního napětí (Input Common-Mode Range) |
@@ -48,6 +52,30 @@ $$
 $$
 
 Fáze $-AF$ začíná na **180°** a póly ji snižují; $\Phi_M$ je to, co zbude při zisku 0 dB. Běžný zápis $PM=180^\circ+\angle AF$ říká totéž [[5, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13), *[vlastní úvaha]*.
+
+### Co je fázová jistota (Phase Margin)
+
+**Fázová jistota, fázová bezpečnost a Phase Margin (PM, $\Phi_M$) jsou tři názvy téže věci.** Přednáška píše „fázová jistota“ [[5, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13).
+
+> [!tip] Definice jednou větou
+>
+> Fázová jistota říká, **kolik stupňů fáze chybí do −180° na kmitočtu, kde zisk smyčky klesne na 0 dB** (tedy na 1).
+
+$$
+\Phi_M=180^\circ+\angle AF(j\omega_{0dB})
+$$
+
+**Proč zrovna −180° a 0 dB:** zpětná vazba má výstup odečítat od vstupu. Když se ale signál ve smyčce zpozdí o 180°, minus se změní na plus a vazba začne vstupu pomáhat. Je-li na tomto kmitočtu zisk smyčky ještě aspoň 1, signál se po každém oběhu neztratí a obvod sám kmitá *[vlastní úvaha]*.
+
+**Jak ji odečíst z Bodeho grafu** *[vlastní postup]***:**
+
+1. V grafu zisku najdi kmitočet, kde křivka protne 0 dB.
+2. Na stejném kmitočtu odečti fázi.
+3. Přičti 180°.
+
+**Příklad** (hodnoty z grafu v oddílu o Millerově kompenzaci): s $C_C$ je fáze při 0 dB asi −114°, takže $\Phi_M=180-114$ = **66°**. Bez $C_C$ je −178°, zbývají jen **2°** *[vlastní výpočet]*.
+
+**Představa:** je to vzdálenost od okraje útesu. 60° znamená klidné ustálení, 45° mírné zakmitání, několik stupňů dlouhé kmitání a 0° trvalé oscilace. Přednáška chce nejméně 45°, nejlépe 60° [[5, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=14).
 
 | PM | Chování |
 |---|---|
@@ -136,10 +164,40 @@ $$
 
 Platí jen tehdy, když jsou ostatní póly nad 10 GB [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4).
 
+### Přenos bez kompenzace a s kompenzací
+
+**Bez $C_C$** jsou v přenosu dva blízké póly [[5, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=16):
+
+$$
+A(s)=\frac{A_v}{\left(1+\frac{s}{\lvert p_1'\rvert}\right)\left(1+\frac{s}{\lvert p_2'\rvert}\right)},\qquad A_v=g_{m1}R_I\,g_{m6}R_{II}
+$$
+
+**S $C_C$** se póly rozejdou a přibude nula vpravo [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20):
+
+$$
+A(s)\approx\frac{A_v\left(1-\frac{s}{z_1}\right)}{\left(1+\frac{s}{\lvert p_1\rvert}\right)\left(1+\frac{s}{\lvert p_2\rvert}\right)}
+$$
+
+![Přenos OZ bez kompenzace a s ní](magistr/B2M34NAIO/img/oz-prenos-kompenzace.svg)
+
+*Vlastní výpočet pro příklad z přednášky; $C_I$ = 0,2 pF je můj odhad*
+
+| | bez $C_C$ | s $C_C$ = 3 pF |
+|---|---|---|
+| Póly | 136 kHz a 1,07 MHz (jen 8× od sebe) | **640 Hz** a **14 MHz** (22 000× od sebe) |
+| Nula vpravo | není | 50 MHz |
+| Zisk 0 dB | 33,5 MHz | **4,7 MHz** |
+| Fázová bezpečnost | **2°** | **66°** |
+| Sledovač | dlouho kmitá, překmit 94 % | ustálí se hned, překmit 3 % |
+
+Hodnoty $g_{m1}$, $g_{m6}$, proudy a $\lambda$ jsou z [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14), zbytek *[vlastní výpočet]*.
+
+**Jak graf číst:** každý pól ubere až 90° fáze. Bez $C_C$ oba póly uberou skoro celých 180° dřív, než zisk klesne na 0 dB, a na bezpečnost nic nezbude. S $C_C$ do 0 dB působí naplno jen první pól, druhý leží až za ním. **Cena je menší šířka pásma,** stejnosměrný zisk zůstane *[vlastní úvaha]*.
+
 **Zdroje ke kapitole**
 
-- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 20–22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
-- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10)
+- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=16), [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 20–22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
