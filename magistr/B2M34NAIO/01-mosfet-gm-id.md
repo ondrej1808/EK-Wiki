@@ -88,6 +88,21 @@ Přednášky počítají **kvadratickým zákonem** (silná inverze) [[3, s. 4]]
 | [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13), [[4, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=15) | $r_{ds}=1/g_{ds}=\frac{1}{\lambda I_D}$, $g_s$ místo $g_{mb}$ | $r_{ds}$ = zdejší $r_o$ |
 | [[4, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4) / [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5) | proud zdroje páru $2I_d$ / $I_5$ | zdejší $I_{TAIL}$ |
 
+> [!note] Co je $K'$
+>
+> **Transkonduktanční parametr technologie**, $K'=\mu C_{ox}$ (A/V²): jak dobře daný typ tranzistoru vede proud, ještě než zvolím rozměry [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4). $K'$ určuje výroba, já volím jen $S=W/L$ *[vlastní úvaha]*. NMOS ho má ve cvičení asi 4× větší než PMOS [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4), proto PMOS potřebuje pro stejný proud i stejné $V_{GS}-V_T$ asi 4× větší $W/L$ *[vlastní úvaha]*.
+>
+> **Příklad:** $K'$ = 200 µA/V², $S$ = 10, $V_{GS}-V_T$ = 0,2 V → $I_D=\frac{200}{2}\cdot10\cdot0{,}2^2$ = **40 µA** *[vlastní výpočet]*.
+
+> [!note] Co je $g_s$
+>
+> **Transkonduktance substrátu**, jinde $g_{mb}$: totéž co $g_m$, jen proud řídí bulk místo hradla, $g_s=\frac{\partial I_D}{\partial V_{BS}}$ [[3, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13). Když source stoupne nad bulk, vzroste $V_T$ a proud klesne (*body effect*) *[vlastní úvaha]*.
+>
+> - **Vypadne**, když jsou source i bulk na stálém napětí ($v_{bs}=0$): společný source, dolní tranzistor zrcadla *[vlastní úvaha]*.
+> - **Počítá se**, když se source hýbe a bulk je na zemi: sledovač [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40), společný gate, horní tranzistor kaskody *[vlastní úvaha]*.
+>
+> Neplést s $g_{ds}=1/r_{ds}=\lambda I_D$, to je vliv $V_{DS}$ na proud [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8).
+
 **Tři vzorce, které stačí na celý ruční návrh OZ** [[5, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7):
 
 $$
