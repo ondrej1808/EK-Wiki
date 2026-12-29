@@ -213,6 +213,51 @@ Oblasti a vztahy pro slabou a střední inverzi [[10, s. 15]](pdfviewer.html?fil
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
+## Kam který tranzistor: WI, MI, nebo SI
+
+**Co říká $g_m/I_D$:** kolik $g_m$ dostanu za 1 A [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12). Zároveň o kolik procent se změní proud při změně $V_{GS}$: při 25 V⁻¹ udělá 1 mV změnu o 2,5 % *[vlastní výpočet]*.
+
+**Co říká sklon křivky $g_m/I_D$ podle IC:** o kolik účinnosti přijdu, když tranzistorem stejných rozměrů poženu víc proudu *[vlastní úvaha]*.
+
+| Oblast | Sklon | Význam |
+|---|---|---|
+| WI | skoro 0 | strop $\frac{1}{nU_T}$, další rozšiřování W už nepomůže |
+| MI | postupně roste | přechod: každý posun něco stojí a něco dá |
+| SI | $g_m/I_D\propto\frac{1}{\sqrt{IC}}$ | 4× větší IC → poloviční účinnost |
+
+Průběh křivky [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), výklad v tabulce je *[vlastní]*. Pracovní bod nevybírám podle sklonu, ale podle **hodnoty** $g_m/I_D$ a její ceny: $V_{DSAT}$, plocha, rychlost *[vlastní úvaha]*.
+
+**Proč na hraně oblasti, a ne až na kraji:**
+
+- **Diferenční pár, IC ≈ 0,1** [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14): chci největší $g_m/I_D$ a mám 27,6 V⁻¹ [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9) z maxima asi 28,5 V⁻¹ [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4). IC = 0,01 přidá jen pár procent, ale tranzistor je 10× širší a má větší kapacity *[vlastní úvaha]*.
+- **Zrcadlo, IC ≈ 10** [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17): chci malé $g_m/I_D$, protože chyba proudu je $\frac{g_m}{I_D}\Delta V_T$ [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15). Ještě větší IC chybu zmenší, ale sebere moc napětí *[vlastní úvaha]*:
+
+| IC | $g_m/I_D$ [V⁻¹] | Chyba proudu při $\Delta V_T$ = 1 mV | $V_{DSAT}$ |
+|---|---|---|---|
+| 0,1 | 27,6 | 2,8 % | ≈ 100 mV |
+| 10 | ≈ 8 | 0,8 % | ≈ 240 mV |
+| 100 | ≈ 3 | 0,3 % | ≈ 600 mV |
+
+První řádek $g_m/I_D$ [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9), IC = 10 a 100 je odhad z modelu EKV *[mimo podklady předmětu]*, chyby jsou *[vlastní výpočet podle* [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)*]*.
+
+> [!important] Jak si to pamatovat: je na hradle užitečný signál?
+>
+> - **Ano, má zesilovat** → velké $g_m$ → **WI**: vstupní pár [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14).
+> - **Ne, jen drží nebo kopíruje proud** → $g_m$ by zesilovalo chyby a šum → **SI**: zrcadla [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17), zdroj páru, zátěž M3/M4 *[vlastní úvaha]*.
+> - **Zesiluje, ale musí být i rychlý** → kompromis → **MI**: typicky M6 ve 2. stupni *[mimo podklady předmětu]*.
+>
+> **Zesilovač do slabé, zdroj proudu do silné, rychlý zesilovač doprostřed** *[vlastní pomůcka]*.
+
+**Zdroje ke kapitole**
+
+- [10] BARRI, D. *Introduction into OpAmp & gm/ID Methodology*: [[10, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12), [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)
+- [11] BARRI, D. *Current Mirrors (CM) in ICs*: [[11, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4), [[11, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=17)
+- [12] BARRI, D. *Differential Pair (DP) in ICs*: [[12, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=14)
+- [13] BARRI, D. *Operation Amplifier (OpAmp) in ICs*: [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9)
+- [19] ŠUBRT, O. *Mikropříkonové obvody – obvodové řešení, vlastnosti*: [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)
+
+Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
+
 ## Jak se zjistí n a I□
 
 1. Tranzistor W/L = 1/1, rozmítám $I_D$ (cvičení: 100 aA až 1 mA) a vykreslím $g_m/I_D$ [[10, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15), [[10, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=18).
