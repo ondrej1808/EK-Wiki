@@ -103,15 +103,15 @@
      "id": "wilson-schema",
      "typ": "nakresli",
      "otazka": "Nakresli Wilsonovo zrcadlo z NMOS a popiš jeho zpětnou vazbu.",
-     "jadro": "Výstup teče přes M3 a pod ním přes diodu M2. M1 má hradlo na M2 a jeho drain řídí hradlo M3.",
+     "jadro": "Čtyři tranzistory: výstup teče přes M4 a pod ním přes diodu M2. Ve vstupní větvi je nahoře dioda M3 a dole M1. Hradla M1–M2 jsou spojená, hradla M3–M4 také.",
      "body": [
       "$I_{OUT}$ vzroste → $V_{GS2}$ vzroste",
-      "M1 vede víc a stáhne hradlo M3 dolů",
-      "M3 se přivře a výstupní proud klesne zpět"
+      "M1 vede víc a stáhne hradlo M4 dolů",
+      "M4 se přivře a výstupní proud klesne zpět"
      ],
-     "proc": "Záporná zpětná vazba zvětší výstupní odpor na řád kaskody.",
+     "proc": "Záporná zpětná vazba zvětší výstupní odpor na řád kaskody. Dioda M3 srovná $V_{DS1}$ s $V_{DS2}$.",
      "obrazek": "magistr/B2M34NAIO/img/zrcadla-dalsi.svg",
-     "zdroj": "[Current Mirrors (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23); 03, s. 30"
+     "zdroj": "[03, s. 30](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)"
     },
     {
      "id": "wilson-min",

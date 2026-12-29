@@ -105,11 +105,11 @@ Výsledek odpovídá přednášce [[3, s. 24]](pdfviewer.html?file=magistr/B2M34
 
 ![Zrcadlo s odpory a Wilsonovo zrcadlo](magistr/B2M34NAIO/img/zrcadla-dalsi.svg)
 
-*Překresleno podle: a) [[3, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20); b) [[18, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23). Přednáška na [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30) kreslí Wilsona se čtyřmi tranzistory (navíc dioda ve vstupní větvi)*
+*Překresleno podle: a) [[3, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20); b) [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)*
 
 **Odpor ve zdroji [[3, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20):** $r_{out}=r_{ds2}[1+R_S(g_{m2}+g_{s2}+g_{ds2})]$. Je to tentýž vztah jako u kaskody, jen místo $r_{ds2}$ dolního tranzistoru je $R_S$. Slabina: úbytek na $R_S$ ubírá napětí a tranzistor hůř zůstane v saturaci [[3, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20), *[vlastní úvaha]*.
 
-**Wilson [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30):** diodový M2 v sérii s výstupem snímá výstupní proud a řídí M1. Když $I_{OUT}$ vzroste, M1 stáhne hradlo M3 dolů [[18, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23), *[vlastní úvaha]*. Odpor je řádu $g_mr_{ds}^2$, asi **polovina kaskody** [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30). U bipolární verze navíc kompenzuje bázové proudy (konečné β) *[mimo podklady předmětu]*. Jednoduchá verze má $V_{DS1}\ne V_{DS2}$, a tedy systematickou chybu *[vlastní úvaha]*.
+**Wilson [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30):** dioda M2 v sérii s výstupem snímá výstupní proud a řídí M1. Když $I_{OUT}$ vzroste, M1 stáhne hradlo M4 dolů *[vlastní úvaha]*. Odpor je řádu $g_mr_{ds}^2$, asi **polovina kaskody** [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30). U bipolární verze navíc kompenzuje bázové proudy (konečné β) *[mimo podklady předmětu]*. Dioda M3 ve vstupní větvi srovná $V_{DS1}=V_{DS2}=V_{GS}$. Bez ní (třítranzistorový Wilson [[18, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23)) je $V_{DS1}=2V_{GS}$, a tedy malá chyba z $\lambda$ *[vlastní úvaha]*. **U zkoušky kresli čtyři tranzistory** jako v přednášce.
 
 **Bipolární jednoduché zrcadlo** [[18, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3), $M_{id}=A_2/A_1$:
 
