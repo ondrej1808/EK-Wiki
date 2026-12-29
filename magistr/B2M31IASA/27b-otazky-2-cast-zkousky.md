@@ -19,11 +19,26 @@ Znění otázek je přesně podle vyučujícího (`moodle/00_otazky_ke_2_casti_z
 > **⚡ Rychlá odpověď**
 >
 > - **Motivace:** malá spotřeba kvůli výdrži zařízení a klesající napájecí napětí nových technologií. Platí se rychlostí nebo dynamickým rozsahem [[2, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=2).
-> - **Limity technologické:** svodové proudy, prahové napětí $U_{T0}$ [[1, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=5). **Obvodové:** nejmenší příkon na jeden pól $P = 8kTf\cdot\frac{U_{DD}}{U_{pp}}\cdot\frac SN$, parazitní kapacity, přídavný šum [[2, s. 5]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=5).
-> - **Silná inverze** ($U_{GS}>U_{T0}$): kvadratická závislost $I_D$ na $U_{GS}$ [[1, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=8). **Slabá** ($U_{GS}<U_{T0}$): exponenciální závislost, $g_m = \frac{I_D}{nU_T}$ [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10).
-> - **Inverzní faktor:** $IC = \frac{I_D}{I_{lim}}$, $I_{lim} = 2nU_T^2\mu C_{ox}\frac WL$. Slabá < 0,1; střední 0,1–10; silná > 10 [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
-> - **Nastavení:** pro daný proud poměrem W/L. Slabá = velké W/L, silná = malé W/L [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
-
+> - **Technologické limity:** svodové proudy, prahové napětí $U_{T0}$ [[1, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=5).
+> - **Obvodové limity:** nejmenší příkon na jeden pól (vzorec je níže), parazitní kapacity, přídavný šum [[2, s. 5]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=5).
+>
+> **Silná inverze** ($U_{GS}>U_{T0}$): $I_D$ závisí na $U_{GS}$ kvadraticky [[1, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=8). **Slabá inverze** ($U_{GS}<U_{T0}$): závislost je exponenciální [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10) a strmost je
+>
+> $$g_m = \frac{I_D}{nU_T}$$
+>
+> ![Strmost vztažená na proud v závislosti na inverzním faktoru](magistr/B2M31IASA/img/slaba_inverze.png)
+>
+> *Vlastní graf podle* [[1, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=12) *a* [[3, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7)
+>
+> **Inverzní faktor** [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13):
+>
+> $$IC = \frac{I_D}{I_{lim}}$$
+>
+> $$I_{lim} = 2nU_T^2\,\mu C_{ox}\frac WL$$
+>
+> Slabá < 0,1; střední 0,1–10; silná > 10 [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
+>
+> **Nastavení:** pro daný proud poměrem W/L. Slabá = velké W/L, silná = malé W/L [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #21 (4:02 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/jzh3NwuLfV4" target="_blank" rel="noopener">YouTube ↗</a>
@@ -44,18 +59,29 @@ $$
 P = 8kTf\cdot\frac{U_{DD}}{U_{pp}}\cdot\frac SN
 $$
 
+$P$ je příkon na pól (W), $k$ Boltzmannova konstanta (J/K), $T$ teplota (K), $f$ kmitočet signálu (Hz), $U_{DD}$ napájecí napětí, $U_{pp}$ rozkmit signálu (V) a $S/N$ poměr výkonu signálu a šumu [[2, s. 5]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=5).
+
+
 Větší přesnost proto vždy stojí příkon a signál má co nejvíc využít napájecí rozsah [[2, s. 5]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=5). Další ztráty: proud do nastavení pracovních bodů, větší součástky kvůli přesnosti (větší kapacity), přídavný šum [[2, s. 6]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=6). Slabá inverze je navíc pomalá: $f_T\sim\mu\frac{U_T}{2\pi L^2}$ [[1, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=14).
 
 **Silná inverze** ($U_{GS}>U_{T0}$): kvadratická závislost. V saturaci s $n = 1+C_d/C_{ox}$, $\beta = \mu C_{ox}W/L$ [[1, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=8):
 
 $$
-I_D = \frac{\beta}{2n}(U_G-nU_S-U_{T0})^2,\qquad g_m = \sqrt{\frac{2\beta I_D}{n}}
+I_D = \frac{\beta}{2n}(U_G-nU_S-U_{T0})^2
+$$
+
+$$
+g_m = \sqrt{\frac{2\beta I_D}{n}}
 $$
 
 **Slabá inverze** ($U_{GS}<U_{T0}$): proud teče kanálem už pod prahovým napětím a závislost je exponenciální [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10), podobně jako u bipolárního tranzistoru [[1, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=14):
 
 $$
-I_D = I_{D0}\,e^{\frac{U_G}{nU_T}}\left(e^{-\frac{U_S}{U_T}}-e^{-\frac{U_D}{U_T}}\right),\qquad \boxed{g_m = \frac{I_D}{nU_T}}
+I_D = I_{D0}\,e^{\frac{U_G}{nU_T}}\left(e^{-\frac{U_S}{U_T}}-e^{-\frac{U_D}{U_T}}\right)
+$$
+
+$$
+\boxed{g_m = \frac{I_D}{nU_T}}
 $$
 
 Saturace nastane už při $U_{DS}\approx4U_T\approx100$ mV [[1, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=16). V silné inverzi je proud driftový, ve slabé difuzní *[mimo podklady předmětu]*.
@@ -63,25 +89,47 @@ Saturace nastane už při $U_{DS}\approx4U_T\approx100$ mV [[1, s. 16]](pdfviewe
 **Inverzní faktor (koeficient inverze):** slabá inverze je pro $IC$ < 0,1, střední pro 0,1–10, silná pro $IC$ > 10 [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
 
 $$
-\boxed{IC = \frac{I_D}{I_{lim}}},\qquad I_{lim} = 2nU_T^2\,\mu C_{ox}\frac WL
+\boxed{IC = \frac{I_D}{I_{lim}}}
 $$
 
-![](magistr/B2M31IASA/img/slaba_inverze.png)
+$$
+I_{lim} = 2nU_T^2\,\mu C_{ox}\frac WL
+$$
 
-*Vlastní graf podle* [[1, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=12) *a* [[3, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7)
+$n$ je činitel sklonu (–), $\mu$ pohyblivost nosičů (m²/Vs), $C_{ox}$ kapacita oxidu na plochu (F/m²), $W$ a $L$ šířka a délka kanálu (m) [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13).
 
 **Nastavení režimu:** pro daný proud rozhoduje **poměr W/L**. **Slabá:** velké W/L (např. 20/1 µm). **Silná:** malé W/L (dlouhý kanál, např. 1/20 µm) [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13). Stejný proud 50 nA dá slabou inverzi u NMOS s W = 10 L a silnou s L = 100 W [[2, s. 13]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=13).
 
 Předpětí se nastavuje **proudem** (zrcadlem), ne napětím: závislost na $U_{GS}$ je exponenciální [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10) a $U_{T0}$ má rozptyl [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15). *[závěr je vlastní úvaha]*
 
-**Příklad z návrhu OZ v předmětu NAIO** (první stupeň dvoustupňového OZ): diferenčním párem i zrcadlem nad ním teče **stejný proud** 1,4 µA, každý ale pracuje v jiném režimu [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4). Šířka se počítá ze zvoleného $IC$: $W = \frac{I_DL}{I_\square\,IC}$, kde $I_\square$ je $I_{lim}$ pro W/L = 1 [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8).
+### Číselný příklad z návrhu OZ v předmětu NAIO
+
+Jde o první stupeň dvoustupňového OZ. Diferenčním párem i zrcadlem nad ním teče **stejný proud** 1,4 µA, každý ale pracuje v jiném režimu [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4).
+
+**Co počítám:** šířku kanálu $W$ pro zvolené $IC$. $I_\square$ je $I_{lim}$ pro W/L = 1 [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8):
+
+$$
+W = \frac{I_DL}{I_\square\,IC}
+$$
+
+**Pár:** $L$ = 0,4 µm, $I_\square$ = 388 nA, $IC$ = 0,1 [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8):
+
+$$
+W = \frac{1400\ \text{nA}\cdot0{,}4\ \mu\text m}{388\ \text{nA}\cdot0{,}1}\approx14\ \mu\text m
+$$
+
+**Zrcadlo:** $L$ = 10 µm, $I_\square$ = 106 nA, $IC$ = 10 [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4):
+
+$$
+W = \frac{1400\ \text{nA}\cdot10\ \mu\text m}{106\ \text{nA}\cdot10}\approx13\ \mu\text m
+$$
 
 | | Diferenční pár (NMOS) | Zrcadlo jako zátěž (PMOS) |
 |---|---|---|
 | zvolený režim | $IC$ = 0,1, hranice **slabé** inverze [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8) | $IC$ = 10, hranice **silné** inverze [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4) |
 | $I_\square$ | 388 nA [[37, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4) | 106 nA [[37, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=4) |
 | zvolené $L$ | 0,4 µm [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8) | 10 µm [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4) |
-| vypočtené $W$ | $\frac{1400\cdot0{,}4}{388\cdot0{,}1}\approx$ **14 µm** [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8) | $\frac{1400\cdot10}{106\cdot10}\approx$ **13 µm** [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4) |
+| vypočtené $W$ | **14 µm** [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8) | **13 µm** [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4) |
 | poměr W/L | **35** (široký, krátký) *[vlastní výpočet]* | **1,3** (dlouhý kanál) *[vlastní výpočet]* |
 | výsledek | $g_m/I_D\approx27{,}6$ V⁻¹, téměř největší možné [[36, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=9) | $U_{DS,sat}\approx200$ mV [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4) |
 
@@ -111,10 +159,20 @@ Aby měl pár větší zisk, prodlouží se mu kanál na 1,6 µm. Tím $IC$ stou
 > | <span style="display:block;background:#d9f2df;color:#14361d;padding:4px 7px;border-radius:5px">**Pár, slabá inverze** ✅</span> | <span style="display:block;background:#d9f2df;color:#14361d;padding:4px 7px;border-radius:5px">**nejmenší offset**, malý napěťový šum, největší $g_m/I_D$ [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17)</span> | malý vstupní rozkmit, pevně daný $U_T$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18) |
 > | **Pár, silná inverze** | <span style="display:block;background:#d9f2df;color:#14361d;padding:4px 7px;border-radius:5px">rozkmit lze zvětšit s $\sqrt{IC}$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18)</span> | větší offset a šum [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17) |
 >
+> ![Zrcadlo má stejné napětí hradel a chybu proudu, diferenční pár stejné proudy a chybu napětí](magistr/B2M31IASA/img/par_zrcadlo_rezim.svg)
+>
+> *Vlastní schéma podle: [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17)*
+>
 > **Proč:** dva tranzistory nikdy nejsou stejné, prahové napětí se liší o $\sigma_T$ (jednotky mV) a $\beta$ o $\sigma_\beta$ (procenta) [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15). Rozhoduje $\frac{g_m}{I_D}$, které je největší ve slabé inverzi:
-> - **zrcadlo** (stejné $U_{GS}$) má chybu **proudu v %**: $\sigma\left(\frac{\Delta I}{I}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}$, chce **malé** $\frac{g_m}{I_D}$ [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15),
-> - **pár** (stejný proud) má chybu **napětí v mV** (offset): $\sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}$, chce **velké** $\frac{g_m}{I_D}$ [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17).
-
+>
+> **Zrcadlo** má stejné $U_{GS}$, chyba je v **proudu (v %)**. Chce **malé** $\frac{g_m}{I_D}$ [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15):
+>
+> $$\sigma\left(\frac{\Delta I}{I}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}$$
+>
+> **Pár** má stejný proud, chyba je v **napětí (v mV)**, tedy offset. Chce **velké** $\frac{g_m}{I_D}$ [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17):
+>
+> $$\sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}$$
+>
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #22 (3:29 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/03bjiPfwc5A" target="_blank" rel="noopener">YouTube ↗</a>
@@ -137,7 +195,41 @@ Oba bloky se skládají ze dvou „stejných“ tranzistorů. Po výrobě se li�
 
 *[vlastní výpočet ze vztahů* [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17)*, souhlasí s grafem* [[2, s. 17]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=17)*]*
 
-Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V⁻¹, a proto rozdíl prahů 5 mV změní proud o $5\text{ mV}\cdot25\text{ V}^{-1} = 12{,}5$ %. U páru zůstane 5 mV jako offset, rozptyl $\beta$ přidá jen $\frac{2\,\%}{25\text{ V}^{-1}} = 0{,}8$ mV. *[vlastní výpočet]*
+### Číselný příklad pro slabou inverzi
+
+**Zadání:** $\sigma_T$ = 5 mV, $\sigma_\beta$ = 2 %, $nU_T$ = 40 mV [[2, s. 17]](https://moodle.fel.cvut.cz/pluginfile.php/584335/mod_resource/content/2/Weak-inversion_in_analog_design.pdf#page=17).
+
+**1. Strmost vztažená na proud** *[vlastní výpočet]*:
+
+$$
+\frac{g_m}{I_D} = \frac{1}{nU_T} = \frac{1}{40\ \text{mV}} = 25\ \text V^{-1}
+$$
+
+**2. Zrcadlo: rozdíl prahů změní proud** *[vlastní výpočet]*:
+
+$$
+\frac{g_m}{I_D}\,\sigma_T = 25\ \text V^{-1}\cdot5\ \text{mV} = 12{,}5\ \%
+$$
+
+Rozptyl $\beta$ (2 %) už výsledek skoro nezmění *[vlastní výpočet]*:
+
+$$
+\sqrt{12{,}5^2+2^2}\ \% = 12{,}7\ \%
+$$
+
+**3. Pár: rozdíl prahů zůstane napětím** 5 mV. Rozptyl $\beta$ přidá jen *[vlastní výpočet]*:
+
+$$
+\frac{I_D}{g_m}\,\sigma_\beta = \frac{2\ \%}{25\ \text V^{-1}} = 0{,}8\ \text{mV}
+$$
+
+**4. Celkový offset páru** *[vlastní výpočet]*:
+
+$$
+\sqrt{5^2+0{,}8^2}\ \text{mV} = 5{,}1\ \text{mV}
+$$
+
+**Závěr:** ve slabé inverzi má zrcadlo chybu asi 12,5 % proudu, pár offset asi 5 mV *[vlastní výpočet]*.
 
 **Další rozdíly:**
 
@@ -146,8 +238,23 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 
 **Převodní charakteristika páru** [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18):
 
-- slabá: $I_{od} = I_0\tanh\dfrac{U_{id}}{2nU_T}$, rozkmit je pevně dán $U_T$; chyba 1 % už při $0{,}35\,nU_T$, 10 % při $1{,}17\,nU_T$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18),
-- silná: $I_{od} = I_0\dfrac{U_{id}}{U_{DSsat}}\sqrt{2-\left(\dfrac{U_{id}}{U_{DSsat}}\right)^2}$, rozkmit roste s $\sqrt{IC}$; chyba 1 % při $0{,}2\,U_{DSsat}$, 10 % při $0{,}62\,U_{DSsat}$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18).
+**Slabá inverze:** rozkmit je pevně dán $U_T$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18):
+
+$$
+I_{od} = I_0\tanh\frac{U_{id}}{2nU_T}
+$$
+
+Chyba linearity je 1 % už při $0{,}35\,nU_T$ a 10 % při $1{,}17\,nU_T$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18).
+
+**Silná inverze:** rozkmit roste s $\sqrt{IC}$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18):
+
+$$
+I_{od} = I_0\frac{U_{id}}{U_{DSsat}}\sqrt{2-\left(\frac{U_{id}}{U_{DSsat}}\right)^2}
+$$
+
+Chyba linearity je 1 % při $0{,}2\,U_{DSsat}$ a 10 % při $0{,}62\,U_{DSsat}$ [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18).
+
+$I_{od}$ je rozdíl výstupních proudů (A), $U_{id}$ rozdílové vstupní napětí (V) a $I_0$ společný proud páru (A) [[1, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=18).
 
 **Příklad z praxe:** v návrhu OZ z předmětu NAIO teče párem i zrcadlem 1,4 µA. Pár má $IC$ = 0,1 a W/L = 14/0,4 µm [[36, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=8), zrcadlo $IC$ = 10 a W/L = 13/10 µm [[36, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=4). Výpočet je u otázky 21.
 
@@ -171,11 +278,26 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 >
 > *Podle: [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19)*
 >
-> - **BW:** $GBW = \frac{g_{m1}}{2\pi C_c}$ (pár, $C_c$); druhý pól $\frac{g_{m5}}{2\pi C_L}$ musí být výš *[vlastní výpočet podle* [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), [[1, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=25)*]*.
-> - **$A_0$:** $\frac{g_{m1}}{g_{ds2}+g_{ds4}}\cdot\frac{g_{m5}}{g_{ds5}+g_{dsb2}}$ ($g_m$ a délky kanálů) [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), [[1, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=25).
-> - **SR:** $\frac{I_0}{C_c}$ *[vlastní výpočet podle* [[1, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=23)*]*. **Šum:** velké $g_{m1}$ [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), malé $g_{m3}$, velká plocha pro 1/f *[mimo podklady předmětu]*.
-> - **Spotřeba:** $U_{DD}(I_{bias}+I_0+I_{b2})$, poměry W/L v Mb, Mb1, Mb2 *[vlastní výpočet podle* [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26)*]*.
-
+> **Šířka pásma BW** závisí na páru a $C_c$ *[vlastní výpočet podle* [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), [[1, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=25)*]*:
+>
+> $$GBW = \frac{g_{m1}}{2\pi C_c}$$
+>
+> Druhý pól $\frac{g_{m5}}{2\pi C_L}$ musí být výš *[vlastní výpočet podle* [[1, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=25)*]*.
+>
+> **Zesílení $A_0$** závisí na $g_m$ a délkách kanálů [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), [[1, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=25):
+>
+> $$A_0 = \frac{g_{m1}}{g_{ds2}+g_{ds4}}\cdot\frac{g_{m5}}{g_{ds5}+g_{dsb2}}$$
+>
+> **Rychlost přeběhu SR** závisí na proudu páru a $C_c$ *[vlastní výpočet podle* [[1, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=23)*]*:
+>
+> $$SR = \frac{I_0}{C_c}$$
+>
+> **Šum:** velké $g_{m1}$ [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20), malé $g_{m3}$, velká plocha pro 1/f *[mimo podklady předmětu]*.
+>
+> **Spotřeba** závisí na poměrech W/L v Mb, Mb1, Mb2 *[vlastní výpočet podle* [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26)*]*:
+>
+> $$P = U_{DD}(I_{bias}+I_0+I_{b2})$$
+>
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #23 (4:00 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/uWqk1TclIJs" target="_blank" rel="noopener">YouTube ↗</a>
@@ -186,7 +308,16 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 
 **📝 Vysvětlení**
 
-**1. stupeň** = OTA (pár M1, M2 a zrcadlo M3, M4), **2. stupeň** = M5 se společným sourcem a aktivní zátěží Mb2 [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19). $C_c$ je **Millerova kompenzace** mezi výstupem a vstupem 2. stupně [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19). Zrcadlo Mb, Mb1, Mb2 nastavuje klidové proudy z $I_{bias}$ [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26). **Režimy:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum) [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20); M3, M4 a Mb silná inverze (přesné zrcadlo, malá parazitní kapacita) [[1, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=22), [[1, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=23). **Kompenzace:** $C_c$ sníží první pól, druhý posune výš („pole splitting“) a vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi [[1, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=24); odstraní ji odpor $1/g_{m5}$ v sérii s $C_c$ *[mimo podklady předmětu]*. Stabilita: $f_2\ge$ asi 2 až 3 $GBW$ *[mimo podklady předmětu]*.
+- **1. stupeň** je OTA: pár M1, M2 a zrcadlo M3, M4 [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19).
+- **2. stupeň** je M5 se společným sourcem a aktivní zátěží Mb2 [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19).
+- **Zrcadlo Mb, Mb1, Mb2** nastavuje klidové proudy z $I_{bias}$ [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26).
+- **Režimy:** M1, M2 slabá inverze (velké $g_m$, malý offset a šum) [[1, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=20); M3, M4 a Mb silná inverze (přesné zrcadlo, malá parazitní kapacita) [[1, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=22), [[1, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=23).
+
+**Millerova kompenzace** je kapacita $C_c$ mezi výstupem a vstupem 2. stupně [[1, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=19):
+
+- sníží první pól a druhý posune výš („pole splitting“) [[1, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=24),
+- vytvoří nulu $g_{m5}/C_c$ v pravé polorovině, která zhorší fázi [[1, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=24); odstraní ji odpor $1/g_{m5}$ v sérii s $C_c$ *[mimo podklady předmětu]*,
+- pro stabilitu má být druhý pól asi 2 až 3krát výš než $GBW$ *[mimo podklady předmětu]*.
 
 ### Parametry a rozhodující prvky
 
@@ -198,9 +329,38 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 | **šum** | $\overline{u_n^2}\approx\dfrac{8kT\gamma}{g_{m1}}\left(1+\dfrac{g_{m3}}{g_{m1}}\right)\Delta f$ | velké $g_{m1}$ (pár), malé $g_{m3}$ (zrcadlo); 1/f: velká plocha *[mimo podklady předmětu]* |
 | **spotřeba** | $P = U_{DD}(I_{bias}+I_0+I_{b2})$ | $I_{bias}$, poměry W/L v Mb, Mb1, Mb2 *[vlastní výpočet podle* [[1, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=26)*]* |
 
-**Postup návrhu:** 1. vstupní rozsah → typ páru (NMOS pro vysoké, PMOS pro nízké souhlasné napětí) [[1, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=21). 2. $SR$, šum → $C_c$, $I_0$. 3. $GBW$ → $g_{m1}$ → W/L. 4. $C_L$ a stabilita → $g_{m5}$, proud 2. stupně. 5. $A_0$ → délky kanálů. 6. kontrola spotřeby a simulace *[vlastní úvaha]*.
+**Postup návrhu** *[vlastní úvaha]*:
 
-**Příklad:** $I_0$ = 1 µA, slabá inverze ($n$ = 1,3): $g_{m1} = \frac{0{,}5\,\mu\text A}{1{,}3\cdot25{,}85\,\text{mV}}$ = 14,9 µS *[vlastní výpočet podle* [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10)*]*. S $C_c$ = 2 pF je $GBW$ = 1,18 MHz a $SR$ = 0,5 V/µs. Ve slabé inverzi tedy $SR$ i $GBW$ určuje tentýž proud *[vlastní výpočet]*.
+1. Vstupní rozsah určí typ páru: NMOS pro vysoké, PMOS pro nízké souhlasné napětí [[1, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=21).
+2. Ze $SR$ a šumu se zvolí $C_c$ a $I_0$ *[vlastní úvaha]*.
+3. Z $GBW$ vyjde $g_{m1}$ a z něj W/L páru *[vlastní úvaha]*.
+4. Z $C_L$ a stability vyjde $g_{m5}$ a proud 2. stupně *[vlastní úvaha]*.
+5. Z $A_0$ vyjdou délky kanálů *[vlastní úvaha]*.
+6. Nakonec kontrola spotřeby a simulace *[vlastní úvaha]*.
+
+### Číselný příklad
+
+**Zadání:** $I_0$ = 1 µA, slabá inverze ($n$ = 1,3), $C_c$ = 2 pF. Každým tranzistorem páru teče $I_0/2$ = 0,5 µA *[vlastní výpočet podle* [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10)*]*.
+
+**1. Strmost páru** [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10):
+
+$$
+g_{m1} = \frac{I_0/2}{nU_T} = \frac{0{,}5\ \mu\text A}{1{,}3\cdot25{,}85\ \text{mV}} = 14{,}9\ \mu\text S
+$$
+
+**2. Šířka pásma** *[vlastní výpočet]*:
+
+$$
+GBW = \frac{g_{m1}}{2\pi C_c} = \frac{14{,}9\ \mu\text S}{2\pi\cdot2\ \text{pF}} = 1{,}18\ \text{MHz}
+$$
+
+**3. Rychlost přeběhu** *[vlastní výpočet]*:
+
+$$
+SR = \frac{I_0}{C_c} = \frac{1\ \mu\text A}{2\ \text{pF}} = 0{,}5\ \text V/\mu\text s
+$$
+
+**Závěr:** ve slabé inverzi určuje $SR$ i $GBW$ tentýž proud *[vlastní výpočet]*.
 
 **Pozor:** snímek 25 uvádí u výstupního stupně „GBW ≈ $g_{m5}/C_L$“, [[1, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=25), to je ale poloha **druhého pólu** *[vlastní úvaha]*.
 
@@ -216,14 +376,27 @@ Rozepsáno pro slabou inverzi: $\frac{1}{nU_T} = \frac{1}{40\text{ mV}} = 25$ V�
 
 > **⚡ Rychlá odpověď**
 >
-> **Nakresli:** zdroj $U_{EB}$ a zdroj $\Delta U_{EB}$ násobený $K$ → součet → $U_{REF} = U_{EB}+K\,\Delta U_{EB}$ [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30).
+> **Nakresli:** zdroj $U_{EB}$ a zdroj $\Delta U_{EB}$ násobený $K$, obojí do součtu [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30):
+>
+> $$U_{REF} = U_{EB}+K\,\Delta U_{EB}$$
 >
 > ![](magistr/B2M31IASA/img/bandgap_blok.svg)
 >
-> - $U_{EB} = U_T\ln\frac{I_C}{I_S}\approx0{,}65$ V, s teplotou **klesá** asi −2 mV/K (CTAT) [[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28). Schéma podle [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30).
-> - $\Delta U_{EB} = \frac{kT}{q}\ln\frac{J_1}{J_2}$, s teplotou **roste** (PTAT) [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29); pro $J_1/J_2 = 10$ asi +0,2 mV/K *[vlastní výpočet podle* [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*]*.
-> - **Kompenzace:** $\frac{dU_{EB}}{dT}+K\frac kq\ln\frac{J_1}{J_2} = 0$ → $K\approx10$, $U_{REF}\approx1{,}25$ V *[vlastní výpočet podle* [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*]*, blízko napětí zakázaného pásu $U_{G0}$ = 1,205 V [[1, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27). Zbude mírné zakřivení [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30).
-
+> *Podle: [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*
+>
+> **1. složka klesá s teplotou** (CTAT), asi −2 mV/K [[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28):
+>
+> $$U_{EB} = U_T\ln\frac{I_C}{I_S}\approx0{,}65\ \text V$$
+>
+> **2. složka s teplotou roste** (PTAT) [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29), pro $J_1/J_2 = 10$ asi +0,2 mV/K *[vlastní výpočet podle* [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*]*:
+>
+> $$\Delta U_{EB} = \frac{kT}{q}\ln\frac{J_1}{J_2}$$
+>
+> **Kompenzace:** $K$ se zvolí tak, aby se obě změny vyrušily *[vlastní výpočet podle* [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*]*:
+>
+> $$\frac{dU_{EB}}{dT}+K\,\frac kq\ln\frac{J_1}{J_2} = 0$$
+>
+> Vyjde $K\approx10$ a $U_{REF}\approx1{,}25$ V *[vlastní výpočet podle* [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*]*, blízko napětí zakázaného pásu $U_{G0}$ = 1,205 V [[1, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27). Zbude mírné zakřivení [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30).
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #24 (3:34 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/0KxBnneJvz0" target="_blank" rel="noopener">YouTube ↗</a>
@@ -245,7 +418,11 @@ $$
 **1. Složka $U_{EB}$** (přechod emitor–báze při stálém proudu) ([[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28)):
 
 $$
-U_{EB} = U_T\ln\frac{I_C}{I_S(T)}\approx650\ \text{mV při 300 K},\qquad \frac{dU_{EB}}{dT}\approx-2\ \text{mV/K}
+U_{EB} = U_T\ln\frac{I_C}{I_S(T)}\approx650\ \text{mV}\quad(300\ \text K)
+$$
+
+$$
+\frac{dU_{EB}}{dT}\approx-2\ \text{mV/K}
 $$
 
 Klesá (CTAT) [[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28), protože $I_S$ s teplotou silně roste *[mimo podklady předmětu]*. Pro $T\to0$ K se blíží napětí zakázaného pásu $U_{G0}$ = 1,205 V [[1, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27), odtud název.
@@ -253,21 +430,35 @@ Klesá (CTAT) [[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_
 **2. Složka $\Delta U_{EB}$** (rozdíl dvou přechodů s různou proudovou hustotou) ([[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)):
 
 $$
-\Delta U_{EB} = U_{EB1}-U_{EB2} = \frac{kT}{q}\ln\frac{J_1}{J_2} = \frac{kT}{q}\ln\left(\frac{I_{C1}}{I_{C2}}\cdot\frac{A_2}{A_1}\right)
+\Delta U_{EB} = U_{EB1}-U_{EB2} = \frac{kT}{q}\ln\frac{J_1}{J_2}
 $$
 
-$I_S$ se vyruší, zůstane napětí **přímo úměrné absolutní teplotě** (PTAT). Pro $J_1/J_2 = 10$ je 60 mV při 300 K [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29) a drift $\frac kq\ln10$ = +0,198 mV/K; samotné $U_T$ má +0,086 mV/K *[vlastní výpočet podle* [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*]*.
-
-**3. Kompenzace:** derivace součtu se položí rovna nule:
+Poměr proudových hustot se nastaví proudy a plochami [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29):
 
 $$
-\frac{dU_{EB}}{dT}+K\frac kq\ln\frac{J_1}{J_2} = 0\ \Rightarrow\ K = \frac{2}{0{,}198}\approx10
+\frac{J_1}{J_2} = \frac{I_{C1}}{I_{C2}}\cdot\frac{A_2}{A_1}
 $$
 
-*[vlastní výpočet podle* [[1, s. 28–30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28)*]*
+$I_S$ se vyruší, zůstane napětí **přímo úměrné absolutní teplotě** (PTAT) [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29). Pro $J_1/J_2 = 10$ a 300 K vyjde asi 60 mV [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29). Růst s teplotou *[vlastní výpočet podle* [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*]*:
 
 $$
-U_{REF}\approx0{,}65+10{,}1\cdot0{,}0595 = 1{,}25\ \text V
+\frac kq\ln10 = 0{,}0862\ \text{mV/K}\cdot2{,}303 = 0{,}198\ \text{mV/K}
+$$
+
+**3. Kompenzace:** derivace součtu se položí rovna nule *[vlastní výpočet podle* [[1, s. 28–30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28)*]*:
+
+$$
+\frac{dU_{EB}}{dT}+K\,\frac kq\ln\frac{J_1}{J_2} = 0
+$$
+
+$$
+K = \frac{2\ \text{mV/K}}{0{,}198\ \text{mV/K}} = 10{,}1
+$$
+
+**4. Výstupní napětí** *[vlastní výpočet podle* [[1, s. 28–30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28)*]*:
+
+$$
+U_{REF} = 0{,}65\ \text V+10{,}1\cdot0{,}0595\ \text V = 1{,}25\ \text V
 $$
 
 Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompenzace správná (přesně závisí na skutečném $dU_{EB}/dT$). (vzorec: vlastní výpočet z: [[1, s. 28–30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28))
@@ -292,11 +483,17 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 >
 > *Podle: [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*
 >
-> $$
-> U_{REF} = U_{EB1}+\frac{R_3}{R_2}\Delta U_{EB}\approx1{,}25\ \text V,\qquad \Delta U_{EB} = U_T\ln\left(\frac{R_3}{R_1}\cdot\frac{A_2}{A_1}\right)
-> $$
+> **Výstupní napětí** [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
 >
-> **Skutečné vlastnosti:** nutný startovací obvod (stabilní stav s nulovým proudem), možná nestabilita, teplotní závislost odporů, neideální tranzistory, zakřivení $U_{REF}(T)$ [[1, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=33), offset OZ zesílený asi $(1+R_3/R_2)$krát, konečné PSRR, šum *[mimo podklady předmětu]*. (vzorec: [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32))
+> $$\boxed{U_{REF} = U_{EB1}+\frac{R_3}{R_2}\,\Delta U_{EB}}\approx 1{,}25\ \text V$$
+>
+> **Rozdíl napětí báze–emitor** [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
+>
+> $$\Delta U_{EB} = U_T\ln\left(\frac{R_3}{R_1}\cdot\frac{A_2}{A_1}\right)$$
+>
+> $U_{EB1}$ s teplotou klesá, $\Delta U_{EB}$ s teplotou roste. Správný poměr $R_3/R_2$ oba vlivy vyrovná *[vlastní výpočet podle* [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*]*.
+>
+> **Skutečné vlastnosti:** nutný startovací obvod (stabilní stav s nulovým proudem), možná nestabilita, teplotní závislost odporů, neideální tranzistory, zakřivení $U_{REF}(T)$ [[1, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=33), offset OZ zesílený asi $(1+R_3/R_2)$krát, konečné PSRR, šum *[mimo podklady předmětu]*.
 
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
@@ -308,13 +505,107 @@ Hodnota vyjde blízko $U_{G0}$ bez ohledu na proudy a plochy, jen pokud je kompe
 
 **📝 Vysvětlení**
 
-**Funkce:** OZ se zápornou zpětnou vazbou udržuje oba vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát) [[1, s. 31]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31), T2 má větší plochu. Vstupy OZ: $U_{EB1} = I_{C2}R_2+U_{EB2}$. Na $R_2$ je tedy $\Delta U_{EB} = U_{EB1}-U_{EB2}$ a proud $I_{C2} = \Delta U_{EB}/R_2$ (PTAT). Tentýž proud teče přes $R_3$, výstup je $U_{REF} = U_{EB1}+I_{C2}R_3$ ([[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)):
+**Funkce:** OZ se zápornou zpětnou vazbou udržuje oba vstupy na stejném napětí. T1 a T2 jsou parazitní vertikální PNP (kolektor = substrát) [[1, s. 31]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=31), T2 má větší plochu.
+
+### Odvození výstupního napětí
+
+**Co počítám:** výstupní napětí $U_{REF}$ ze schématu *[vlastní výpočet podle* [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*]*.
+
+**Krok 1. Vstupy OZ mají stejné napětí.** Vlevo je na vstupu jen T1, vpravo T2 a odpor $R_2$ [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
 
 $$
-\boxed{U_{REF} = U_{EB1}+\frac{R_3}{R_2}\,\Delta U_{EB}},\qquad \Delta U_{EB} = U_T\ln\left(\frac{I_{C1}}{I_{C2}}\cdot\frac{A_2}{A_1}\right),\qquad \frac{I_{C1}}{I_{C2}} = \frac{R_3}{R_1}
+U_{EB1} = U_{EB2}+R_2I_{C2}
 $$
 
-Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32). **Příklad:** $R_1 = R_3$, $A_2/A_1$ = 8 → $\Delta U_{EB}$ = 53,8 mV, $K$ = 11,2, $U_{REF}$ ≈ 1,25 V *[vlastní výpočet podle* [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*]*.
+**Krok 2. Na $R_2$ tedy zbude rozdíl obou napětí.** Určuje proud pravé větve [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
+
+$$
+I_{C2} = \frac{\Delta U_{EB}}{R_2},\qquad \Delta U_{EB} = U_{EB1}-U_{EB2}
+$$
+
+**Krok 3. Poměr proudů určí odpory.** Na $R_1$ a $R_3$ je stejné napětí, protože oba vedou z výstupu na vstupy OZ *[vlastní výpočet podle* [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*]*:
+
+$$
+R_1I_{C1} = R_3I_{C2}\quad\Rightarrow\quad\frac{I_{C1}}{I_{C2}} = \frac{R_3}{R_1}
+$$
+
+**Krok 4. Rozdíl napětí závisí na poměru proudů a ploch** [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
+
+$$
+\Delta U_{EB} = U_T\ln\left(\frac{I_{C1}}{I_{C2}}\cdot\frac{A_2}{A_1}\right)
+$$
+
+**Krok 5. Výstup je $U_{EB1}$ a úbytek na $R_3$,** kterým teče stejný proud $I_{C2}$ [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
+
+$$
+U_{REF} = U_{EB1}+R_3I_{C2}
+$$
+
+**Výsledek** po dosazení proudu z kroku 2 [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32):
+
+$$
+\boxed{U_{REF} = U_{EB1}+\frac{R_3}{R_2}\,\Delta U_{EB}}
+$$
+
+| Veličina | Význam | Jednotka |
+|---|---|---|
+| $U_{REF}$ | výstupní (referenční) napětí | V |
+| $U_{EB1}$, $U_{EB2}$ | napětí emitor–báze T1 a T2 | V |
+| $\Delta U_{EB}$ | jejich rozdíl, roste s teplotou | V |
+| $U_T = kT/q$ | teplotní napětí, 25,85 mV při 300 K | V |
+| $I_{C1}$, $I_{C2}$ | proudy levé a pravé větve | A |
+| $A_1$, $A_2$ | plochy emitorů T1 a T2 | m² |
+| $K = R_3/R_2$ | zesílení; je to jen **poměr odporů** [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32) | – |
+
+### Číselný příklad
+
+**Zadání:** $R_1 = R_3$, $A_2/A_1 = 8$, $U_{EB1}$ = 0,65 V, teplota 300 K *[vlastní výpočet podle* [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32)*]*.
+
+**1. Rozdíl napětí:**
+
+Vzorec [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32) a dosazení:
+
+$$
+\Delta U_{EB} = U_T\ln\left(\frac{R_3}{R_1}\cdot\frac{A_2}{A_1}\right)
+$$
+
+$$
+\Delta U_{EB} = 25{,}85\ \text{mV}\cdot\ln(1\cdot 8) = 53{,}8\ \text{mV}
+$$
+
+*[vlastní výpočet]*
+
+**2. Jak rychle $\Delta U_{EB}$ roste s teplotou** (je úměrné teplotě, proto stačí dělit 300 K):
+
+$$
+\frac{\Delta U_{EB}}{T} = \frac{53{,}8\ \text{mV}}{300\ \text K} = 0{,}179\ \text{mV/K}
+$$
+
+*[vlastní výpočet]*
+
+**3. Potřebné zesílení:** růst má vyrovnat pokles $U_{EB1}$, který je asi 2 mV/K:
+
+$$
+K = \frac{R_3}{R_2} = \frac{2\ \text{mV/K}}{0{,}179\ \text{mV/K}} = 11{,}2
+$$
+
+*[vlastní výpočet]*
+
+**4. Výstupní napětí:**
+
+$$
+U_{REF} = 0{,}65\ \text V+11{,}2\cdot 0{,}0538\ \text V
+$$
+
+*[vlastní výpočet]*
+
+$$
+\boxed{U_{REF}\approx 1{,}25\ \text V}
+$$
+
+**Kontrola:** vyšlo asi 1,25 V jako ve vzorci v rychlé odpovědi *[vlastní výpočet]*.
+
+### Výhody a skutečné vlastnosti
 
 **Výhody proti Zenerově diodě:** teplotní koeficient nastavitelný poměrem $R_3/R_2$, rozptyl technologie odstraní trimování, malá spotřeba 10–100 µA [[1, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=32).
 
@@ -342,11 +633,14 @@ Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=
 >
 > Signál je **diskrétní v čase, ale spojitý v amplitudě** (SC, SI obvody) [[22, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=4), [[25, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=10).
 >
+> ![Řetězec: antialiasingový filtr, vzorkovač, diskrétní obvod, vyhlazovací filtr](magistr/B2M31IASA/img/disk_retez.svg)
+>
+> *Podle: [[22, s. 1–2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1)*
+>
 > - **Vlastnosti:** spínače řízené vícefázovými nepřekrývajícími se hodinami, paměť na kapacitách, vzorkovací teorém $f_c>2f_{max}$, popis diferencemi a $H(z)$, periodický přenos [[22, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), [[22, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=6), [[25, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=10).
 > - **Rozdíl proti spojitým:** časové konstanty dané poměrem kapacit (nebo $W/L$) a hodinami → přesné (desetiny %) a laditelné [[25, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=6). Navíc hrozí aliasing [[22, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), průnik hodin, injekce náboje, šum $kT/C$ *[mimo podklady předmětu]*; nižší kmitočty [[22, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=2).
 > - **Potřebuji:** antialiasingový filtr → vzorkovač s pamětí → spínače, paměť a hodiny → vyhlazovací filtr *[vlastní úvaha]*.
 > - **Možnosti:** filtry, A/D a D/A, ΣΔ, třída D, spínané zdroje, nábojové pumpy [[22, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=2).
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #26 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/JcdCkfVwL3I" target="_blank" rel="noopener">YouTube ↗</a>
@@ -378,9 +672,12 @@ Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=
 
 **Co je potřeba k diskrétnímu zpracování:**
 
-![](magistr/B2M31IASA/img/disk_retez.svg)
+Obrázek je v rychlé odpovědi.
 
-**antialiasingový filtr** (spojitý, omezí pásmo pod $f_c/2$) → **vzorkovač s pamětí** → spínače, paměťové prvky a **vícefázové hodiny** → **vyhlazovací filtr** (odstraní schodovitý průběh *[vlastní úvaha]*, činitel $\frac{\sin\pi fT}{\pi fT}$ [[25, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=30)). Schéma podle [[22, s. 1–2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1).
+1. **Antialiasingový filtr** (spojitý) omezí pásmo pod $f_c/2$ [[22, s. 1–2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1).
+2. **Vzorkovač s pamětí** [[22, s. 1–2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1).
+3. **Spínače, paměťové prvky a vícefázové hodiny** [[22, s. 1–2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1).
+4. **Vyhlazovací filtr** odstraní schodovitý průběh *[vlastní úvaha]*, který násobí spektrum činitelem $\frac{\sin\pi fT}{\pi fT}$ [[25, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=30).
 
 **Možnosti použití:** přesné laditelné filtry, převodníky A/D a D/A, modulátory ΣΔ, zesilovače třídy D, spínané zdroje a nábojové pumpy, čtení senzorů [[22, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=2).
 
@@ -402,11 +699,24 @@ Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=
 >
 > ![](magistr/B2M31IASA/img/sc_odpor.svg)
 >
-> **Odvození:** za periodu se přenese $\Delta Q = C(U_1-U_2)$, $\bar I = \Delta Q/T_c$, proto $R_{ekv} = \dfrac{T_c}{C} = \dfrac{1}{f_cC}$ [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2) (1 pF, 100 kHz → 10 MΩ [[25, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=7)). Schéma podle [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2).
+> *Podle: [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2)*
+>
+> **Odvození.** Za jednu periodu se přenese náboj [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2):
+>
+> $$\Delta Q = C(U_1-U_2)$$
+>
+> Střední proud je náboj za periodu $T_c$ [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2):
+>
+> $$\bar I = \frac{\Delta Q}{T_c}$$
+>
+> **Ekvivalentní odpor** je napětí dělené proudem [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2):
+>
+> $$\boxed{R_{ekv} = \frac{T_c}{C} = \frac{1}{f_cC}}$$
+>
+> Příklad: 1 pF a 100 kHz dá 10 MΩ [[25, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=7).
 >
 > - **Podmínky:** nepřekrývající se hodiny, $f_c\gg f_{sig}$, úplné nabití (5–10 $R_{on}C$), malé svody [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2), [[25, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=9), *[vlastní úvaha]*.
 > - **Vlastnosti:** $\tau = \frac{C_2}{C_1}\cdot\frac{1}{f_c}$ závisí jen na poměru kapacit (0,2 %) a hodinách → přesné, laditelné, bez odporů v CMOS [[25, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [[25, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=6). Nevýhody: aliasing [[22, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), průnik hodin, injekce náboje, $kT/C$ *[mimo podklady předmětu]*.
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #27 (3:37 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/IS_g70VgYXU" target="_blank" rel="noopener">YouTube ↗</a>
@@ -421,15 +731,47 @@ Zesílení $K = R_3/R_2$ je **poměr odporů** [[1, s. 32]](pdfviewer.html?file=
 
 **Odvození:**
 
-1. φ₁: $C$ se nabije na $U_1$, náboj $Q_1 = CU_1$ [[34, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1).
-2. φ₂: $C$ se připojí k $U_2$, zůstane $Q_2 = CU_2$ [[34, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1).
-3. Za periodu $T_c$ se přenese $\Delta Q = C(U_1-U_2)$, střední proud $\bar I = \Delta Q/T_c$. ([[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2))
+**Co počítám:** jak velký odpor by přenášel stejný střední proud jako přepínaný kondenzátor [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2).
+
+**Krok 1. Fáze φ₁:** $C$ se nabije na $U_1$ [[34, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1):
+
+$$
+Q_1 = CU_1
+$$
+
+**Krok 2. Fáze φ₂:** $C$ se připojí k $U_2$ a zůstane na něm menší náboj [[34, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=1):
+
+$$
+Q_2 = CU_2
+$$
+
+**Krok 3. Za periodu se přenese rozdíl nábojů** [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2):
+
+$$
+\Delta Q = Q_1-Q_2 = C(U_1-U_2)
+$$
+
+**Krok 4. Střední proud** je přenesený náboj za periodu [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2):
+
+$$
+\bar I = \frac{\Delta Q}{T_c} = \frac{C(U_1-U_2)}{T_c}
+$$
+
+**Výsledek.** Odpor je napětí dělené proudem [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2):
 
 $$
 \boxed{R_{ekv} = \frac{U_1-U_2}{\bar I} = \frac{T_c}{C} = \frac{1}{f_cC}}
 $$
 
-**Příklad:** $C$ = 1 pF, $f_c$ = 100 kHz → 10 MΩ [[25, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=7). Zabere asi stokrát menší plochu než skutečný odpor [[34, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=2).
+$U_1$, $U_2$ jsou napětí obou uzlů (V), $C$ kapacita (F), $T_c$ perioda hodin (s) a $f_c = 1/T_c$ hodinový kmitočet (Hz) [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2).
+
+**Příklad:** $C$ = 1 pF, $f_c$ = 100 kHz [[25, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=7):
+
+$$
+R_{ekv} = \frac{1}{100\ \text{kHz}\cdot1\ \text{pF}} = 10\ \text{M}\Omega
+$$
+
+Kondenzátor zabere asi stokrát menší plochu než skutečný odpor [[34, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=2).
 
 **Podmínky správné činnosti:**
 
@@ -440,7 +782,7 @@ $$
 
 **Významné vlastnosti SC obvodů:**
 
-- časová konstanta $\tau = R_{ekv}C_2 = \dfrac{C_2}{C_1}\cdot\dfrac{1}{f_c}$ závisí na **poměru kapacit** (přesnost asi 0,2 %) a na hodinách [[25, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [[25, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=6),
+- časová konstanta $\tau = \frac{C_2}{C_1}\cdot\frac{1}{f_c}$ závisí na **poměru kapacit** (přesnost asi 0,2 %) a na hodinách [[25, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [[25, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=6),
 - **ladění změnou $f_c$**, celé v CMOS, malá plocha, malý příkon, žádné přesné odpory [[25, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=5), [[25, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=8),
 - nevýhody: aliasing (nutné vstupní a výstupní filtry), průnik hodin a injekce náboje, šum $kT/C$, vliv parazitních kapacit, nároky na ustálení OZ, omezený kmitočet [[22, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_disAn_1.pdf&page=1), *[mimo podklady předmětu]*.
 
@@ -466,9 +808,11 @@ $$
 >
 > **Proč více přenosů:** perioda má dvě fáze a vstup i výstup lze vzorkovat v kterékoli z nich → čtyři přenosy $K^{ee}$, $K^{eo}$, $K^{oe}$, $K^{oo}$ (e = φ₁, o = φ₂) ([[24, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5); [[25, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32)):
 >
-> $$
-> K^{ee} = -\frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}},\qquad K^{eo} = -\frac{C_1}{C_2}\frac{z^{-1/2}}{1-z^{-1}},\qquad K^{oe} = K^{oo} = 0
-> $$
+> $$K^{ee} = -\frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}}$$
+>
+> $$K^{eo} = -\frac{C_1}{C_2}\frac{z^{-1/2}}{1-z^{-1}}$$
+>
+> $$K^{oe} = K^{oo} = 0$$
 >
 > Liší se jen zpožděním. Další přenosy (neinvertující, bez zpoždění) dá jiné zapojení spínačů [[24, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=7), [[24, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=8).
 
@@ -572,12 +916,29 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$ [[26, s. 3]](pdfviewer.html?file
 
 > **⚡ Rychlá odpověď**
 >
-> | Buňka: M1, $C_{gs}$, spínače φ₁, φ₂ | Zdroje chyb |
-> |---|---|
-> | <span style="display:inline-block;width:min(400px,40vw)">Zapojení:</span> ![Základní paměťová buňka SI a její časový diagram](magistr/B2M31IASA/img/si_bunka_cas.svg) | **1.** konečný poměr vodivostí $\varepsilon\approx-g_{out}/g_{in}$ [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4); **2.** neúplné ustálení $\varepsilon = e^{-t/\tau}$, $\tau = C_{gs}/g_m$ [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4); **3.** injekce náboje a průnik hodin při vypnutí spínače: $\Delta u_{GS} = q/C_{gs}$, chyba $g_m\Delta u_{GS}$ [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4), [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6); **4.** časování hodin [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4), šum a svod *[mimo podklady předmětu]*. *(podle: [[25, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33); průběhy [[25, s. 39]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=39))* |
+> **Základní paměťová buňka SI** (M1, $C_{gs}$, spínače φ₁, φ₂) [[25, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33):
+>
+> ![Základní paměťová buňka SI a její časový diagram](magistr/B2M31IASA/img/si_bunka_cas.svg)
+>
+> *Podle: [[25, s. 33]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=33); průběhy [[25, s. 39]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=39)*
+>
+> **1. Konečný poměr vodivostí** výstupu a vstupu [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4):
+>
+> $$\varepsilon\approx-\frac{g_{out}}{g_{in}}$$
+>
+> **2. Neúplné ustálení** paměťové kapacity [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4):
+>
+> $$\varepsilon = e^{-t/\tau}$$
+>
+> $$\tau = \frac{C_{gs}}{g_m}$$
+>
+> **3. Injekce náboje a průnik hodin** při vypnutí spínače. Náboj $q$ změní napětí hradla a tím i proud [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4), [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6):
+>
+> $$\Delta i = g_m\Delta u_{GS} = g_m\frac{q}{C_{gs}}$$
+>
+> **4. Další:** časování hodin [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4), šum a svod *[mimo podklady předmětu]*.
 >
 > **Kompenzace:** kaskody a zesilovač GGA ve smyčce (vodivosti); dummy spínač a větší kapacita (injekce); chybová zpětná vazba; vícenásobné vzorkování S²I, S³I; diferenční zapojení; nepřekrývající se hodiny [[26, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=5), [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6), [[26, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7).
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #30 (3:14 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/13uHlrD1ELs" target="_blank" rel="noopener">YouTube ↗</a>
@@ -596,11 +957,32 @@ Vstupní vodivost je $g_m$, výstupní $g_{ds}$ [[26, s. 3]](pdfviewer.html?file
 | **časování** | překryv nebo mezera mezi φ₁ a φ₂ | proudové špičky [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4); hradlový spínač vypnout první *[mimo podklady předmětu]* |
 | **šum a svod** | tepelný šum M1 a $J$ se navzorkuje na $C_{gs}$; svod spínače | omezená dynamika a doba paměti *[mimo podklady předmětu]* |
 
-| Injekce náboje při vypnutí spínače | Principiální způsoby kompenzace |
-|---|---|
-| Zapojení: ![Náboj kanálu se při vypnutí spínače rozdělí na obě strany a část zůstane na C](magistr/B2M31IASA/img/injekce_naboje.svg) | **1. Vodivosti:** kaskoda a regulovaná kaskoda (zmenší $g_{out}$), zesilovač se společným hradlem **GGA** ve smyčce (zmenší $r_{in}$, drží stálé napětí drainu) [[26, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=5). **2. Spínač:** malý, poloviční **dummy** spínač s opačnými hodinami, větší paměťová kapacita, spínání při stálém napětí (chyba je pak konstantní) [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6), [[26, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7). **3. Chybová zpětná vazba** (error feedback): chyba se změří a odečte; přesné, ale pomalé (asi 50 µs) [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6), [[26, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=9), [[26, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15). *(vlastní schéma; jev popisuje: [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6))* |
+![Náboj kanálu se při vypnutí spínače rozdělí na obě strany a část zůstane na C](magistr/B2M31IASA/img/injekce_naboje.svg)
 
-**4. Vícenásobné vzorkování** S²I, S³I: jemná paměť uloží chybu hrubé [[26, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7). **5. Diferenční zapojení:** souhlasné chyby se odečtou *[mimo podklady předmětu]*. **6. Časování:** správné překryvy fází hodin [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4). **Kompromis:** větší $C_{gs}$ zmenší injekci i šum, ale zpomalí ustálení *[vlastní úvaha]*. Pokročilé buňky: chyba asi 50–200 ppm [[26, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15).
+*Vlastní schéma; jev popisuje: [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6)*
+
+**Kolik času potřebuje ustálení na chybu 0,1 %** *[vlastní výpočet podle* [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4)*]*:
+
+$$
+e^{-t/\tau} = 0{,}001
+$$
+
+$$
+t = \tau\ln1000 = 6{,}9\,\tau
+$$
+
+*[vlastní výpočet]*
+
+**Principiální způsoby kompenzace:**
+
+1. **Vodivosti:** kaskoda a regulovaná kaskoda zmenší $g_{out}$. Zesilovač se společným hradlem **GGA** ve smyčce zmenší $r_{in}$ a drží stálé napětí drainu [[26, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=5).
+2. **Spínač:** malý, poloviční **dummy** spínač s opačnými hodinami, větší paměťová kapacita, spínání při stálém napětí (chyba je pak konstantní) [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6), [[26, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7).
+3. **Chybová zpětná vazba** (error feedback): chyba se změří a odečte; přesné, ale pomalé (asi 50 µs) [[26, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=6), [[26, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=9), [[26, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15).
+4. **Vícenásobné vzorkování** S²I, S³I: jemná paměť uloží chybu hrubé [[26, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=7).
+5. **Diferenční zapojení:** souhlasné chyby se odečtou *[mimo podklady předmětu]*.
+6. **Časování:** správné překryvy fází hodin [[26, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=4).
+
+**Kompromis:** větší $C_{gs}$ zmenší injekci i šum, ale zpomalí ustálení *[vlastní úvaha]*. Pokročilé buňky mají chybu asi 50–200 ppm [[26, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=15).
 
 **Zdroje k otázce**
 
@@ -671,14 +1053,17 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 >
 > *Podle [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1); člen se zátěží je vlastní výpočet*
 >
-> $$
-> U_o = 2U_{in}-\frac{I_o}{fC_1},\qquad R_o = \frac{1}{fC_1}
-> $$
+> **Výstupní napětí** se zátěží $I_o$ *[vlastní výpočet podle* [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1)*]*:
+>
+> $$U_o = 2U_{in}-\frac{I_o}{fC_1}$$
+>
+> **Výstupní odpor** *[vlastní výpočet podle* [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1)*]*:
+>
+> $$R_o = \frac{1}{fC_1}$$
 >
 > **Zhodnocení:** + malé, integrovatelné, málo ruší; − jen malé proudy, zvlnění, napětí klesá se zátěží *[vlastní úvaha]*.
 > 
 > **Použití:** programování EPROM [[28, s. 6]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=6) a flash, buzení spínačů při nízkém $U_{DD}$ [[28, s. 6]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=6), záporné předpětí *[mimo podklady předmětu]*.
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #32 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Pfcf2u10amY" target="_blank" rel="noopener">YouTube ↗</a>
@@ -696,13 +1081,55 @@ Při rozpojení P vznikne také injekce, ale jemná paměť pracuje jen s malým
 1. φ₁: $C_1$ se nabije na $U_{in}$.
 2. φ₂: spodní elektroda se připojí na $U_{in}$, horní má $2U_{in}$ a nabíjí $C_L$ [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1).
 
-Naprázdno $U_o = 2U_{in}$. Při zátěži $C_1$ předá za periodu $\Delta Q = C_1(2U_{in}-U_o) = I_o/f$ *[vlastní výpočet podle* [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1)*]*:
+### Odvození výstupního napětí
+
+**Krok 1. Naprázdno** [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1):
 
 $$
-\boxed{U_o = 2U_{in}-\frac{I_o}{fC_1}},\qquad R_o = \frac{1}{fC_1},\qquad \Delta U_{zvl}\approx\frac{I_o}{fC_L}
+U_o = 2U_{in}
 $$
 
-**Příklad:** 3,3 V, 1 µF, 100 kHz, 1 mA → $R_o$ = 10 Ω, $U_o$ = 6,59 V *[vlastní výpočet]*.
+**Krok 2. Se zátěží** musí $C_1$ za každou periodu dodat náboj, který zátěž odebrala *[vlastní výpočet podle* [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1)*]*:
+
+$$
+\Delta Q = \frac{I_o}{f}
+$$
+
+**Krok 3. Kondenzátor tento náboj odevzdá,** když jeho napětí klesne z $2U_{in}$ na $U_o$ *[vlastní výpočet podle* [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1)*]*:
+
+$$
+\Delta Q = C_1(2U_{in}-U_o)
+$$
+
+**Výsledek.** Oba náboje se rovnají *[vlastní výpočet podle* [[28, s. 1]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=1)*]*:
+
+$$
+\boxed{U_o = 2U_{in}-\frac{I_o}{fC_1}}
+$$
+
+Výstupní odpor a zvlnění na výstupní kapacitě $C_L$ *[vlastní výpočet]*:
+
+$$
+R_o = \frac{1}{fC_1}
+$$
+
+$$
+\Delta U_{zvl}\approx\frac{I_o}{fC_L}
+$$
+
+$U_{in}$ je vstupní napětí (V), $I_o$ odebíraný proud (A), $f$ kmitočet hodin (Hz), $C_1$ přenášející kapacita (F) *[vlastní výpočet]*.
+
+**Příklad:** $U_{in}$ = 3,3 V, $C_1$ = 1 µF, $f$ = 100 kHz, $I_o$ = 1 mA *[vlastní výpočet]*:
+
+$$
+R_o = \frac{1}{100\ \text{kHz}\cdot1\ \mu\text F} = 10\ \Omega
+$$
+
+$$
+U_o = 2\cdot3{,}3\ \text V-1\ \text{mA}\cdot10\ \Omega = 6{,}59\ \text V
+$$
+
+*[vlastní výpočet]*
 
 Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2F27b-otazky-2-cast-zkousky.md)); obrácením zapojení vznikne záporné napětí [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), *[mimo podklady předmětu]*.
 
@@ -736,14 +1163,17 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 >
 > *Podle [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3)*
 >
-> $$
-> U_o = U_{in}-U_D+N(\Delta U-U_D),\qquad \Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)}
-> $$
+> **Výstupní napětí** pro $N$ stupňů [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3):
+>
+> $$U_o = U_{in}-U_D+N(\Delta U-U_D)$$
+>
+> **Přírůstek napětí v jednom uzlu** [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3):
+>
+> $$\Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)}$$
 >
 > *Podle [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3)*
 >
 > S tranzistory je místo $U_D$ prahové $U_{Tn}$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), které s napětím roste (substrátový jev), proto přírůstek dalších stupňů klesá *[mimo podklady předmětu]*. Podmínka funkce: $\Delta U-U_{Tn}>0$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4).
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #33 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Z2DwewvraPA" target="_blank" rel="noopener">YouTube ↗</a>
@@ -761,12 +1191,55 @@ Více stupňů = Dicksonova pumpa ([otázka 33](#doc=B2M31IASA%7Cmagistr%2FB2M31
 Přírůstek napětí v uzlu (parazitní kapacita $C_s$, odběr $I_o$) a výstupní napětí [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3):
 
 $$
-\Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)},\qquad \boxed{U_o = U_{in}-U_D+N(\Delta U-U_D)}
+\Delta U = U_\phi\frac{C}{C+C_s}-\frac{I_o}{f(C+C_s)}
 $$
 
-Pro tranzistory se místo $U_D$ píše **$U_{Tn}$**. Výstupní odpor $R_o = \dfrac{N}{f(C+C_s)}$, zvlnění $\dfrac{I_o}{fC_{out}}$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3).
+$$
+\boxed{U_o = U_{in}-U_D+N(\Delta U-U_D)}
+$$
 
-**Příklad:** $N$ = 4, $U_{in} = U_\phi$ = 3,3 V, $U_D$ = 0,7 V, $C$ = 10 nF, 1 MHz: naprázdno 13,0 V, při 1 mA 12,6 V *[vlastní výpočet podle* [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2)*]*.
+| Veličina | Význam | Jednotka |
+|---|---|---|
+| $U_{in}$, $U_o$ | vstupní a výstupní napětí | V |
+| $U_\phi$, $f$ | rozkmit a kmitočet hodin | V, Hz |
+| $C$, $C_s$ | kapacita stupně a parazitní kapacita uzlu | F |
+| $N$ | počet stupňů | – |
+| $U_D$ | úbytek diody; u tranzistorů se píše $U_{Tn}$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3) | V |
+| $I_o$ | odebíraný proud | A |
+
+**Výstupní odpor a zvlnění** [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3):
+
+$$
+R_o = \frac{N}{f(C+C_s)}
+$$
+
+$$
+\Delta U_{zvl} = \frac{I_o}{fC_{out}}
+$$
+
+### Číselný příklad
+
+**Zadání:** $N$ = 4, $U_{in} = U_\phi$ = 3,3 V, $U_D$ = 0,7 V, $C$ = 10 nF, $f$ = 1 MHz, $C_s$ = 0 *[vlastní výpočet podle* [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2)*]*.
+
+**1. Naprázdno** je $\Delta U = U_\phi$ = 3,3 V *[vlastní výpočet]*:
+
+$$
+U_o = 3{,}3-0{,}7+4\cdot(3{,}3-0{,}7) = 13{,}0\ \text V
+$$
+
+**2. Výstupní odpor** *[vlastní výpočet]*:
+
+$$
+R_o = \frac{4}{1\ \text{MHz}\cdot10\ \text{nF}} = 400\ \Omega
+$$
+
+**3. Při odběru 1 mA** *[vlastní výpočet]*:
+
+$$
+U_o = 13{,}0\ \text V-1\ \text{mA}\cdot400\ \Omega = 12{,}6\ \text V
+$$
+
+### Podmínka funkce a porovnání
 
 **Podmínka funkce:** přírůstek na stupeň $G_V = \Delta U-U_{Tn}>0$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4).
 
@@ -787,10 +1260,21 @@ Přírůstek dalších stupňů proto klesá a při nízkém napájení pumpa p�
 
 > **⚡ Rychlá odpověď**
 >
-> - **Dvoufázová (Dickson):** dioda nebo MOS jako dioda, dvoje protifázové hodiny. Jednoduchá, ale na každém stupni ztratí $U_D$ ($U_{Tn}$): naprázdno $(N+1)(U_{DD}-U_D)$ [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2). Nevhodná pro nízké napájení [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4).
-> - **Čtyřfázová:** hlavní NMOS $M_{big}$ plně otevře pomocný obvod $M_{small}$, $C_{small}$ (bootstrap) → bez ztráty prahu [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6), naprázdno ≈ $(N+1)U_{DD}$ *[vlastní výpočet podle* [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6)*]*. Větší účinnost, méně stupňů, vhodná pro nízké napájení. Cena: 4 hodiny s přesným pořadím hran [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6), větší složitost *[vlastní úvaha]*.
-> - **Příklad** 3,3 V, $N$ = 4: 13,0 V proti 16,5 V *[vlastní výpočet]*.
-
+> **Dvoufázová (Dickson):** dioda nebo MOS jako dioda, dvoje protifázové hodiny. Je jednoduchá, ale na každém stupni ztratí $U_D$ ($U_{Tn}$), proto je nevhodná pro nízké napájení [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4). Naprázdno [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2):
+>
+> $$U_o = (N+1)(U_{DD}-U_D)$$
+>
+> **Čtyřfázová:** hlavní NMOS $M_{big}$ plně otevře pomocný obvod $M_{small}$, $C_{small}$ (bootstrap), takže se práh neztratí [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6). Naprázdno *[vlastní výpočet podle* [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6)*]*:
+>
+> $$U_o\approx(N+1)U_{DD}$$
+>
+> ![Jeden stupeň čtyřfázové pumpy a její hodiny](magistr/B2M31IASA/img/np_4faze.svg)
+>
+> *Podle: [[27, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=3); fáze [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6)*
+>
+> Čtyřfázová má větší účinnost, méně stupňů a hodí se pro nízké napájení. Cena: 4 hodiny s přesným pořadím hran [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6) a větší složitost *[vlastní úvaha]*.
+>
+> **Příklad** pro 3,3 V a $N$ = 4: 13,0 V proti 16,5 V *[vlastní výpočet]*.
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #34 (3:26 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/tsZLBULJlrc" target="_blank" rel="noopener">YouTube ↗</a>
@@ -803,9 +1287,11 @@ Přírůstek dalších stupňů proto klesá a při nízkém napájení pumpa p�
 
 **Dvoufázová:** Dicksonova pumpa, dvoje protifázové hodiny, přenosový prvek je dioda (nebo tranzistor v diodovém zapojení). **Čtyřfázová:** přenosový prvek je **tranzistor NMOS plně otevřený** pomocným obvodem (bootstrap) [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6).
 
-![](magistr/B2M31IASA/img/np_4faze.svg)
+Značení odpovídá obrázku v rychlé odpovědi:
 
-$M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$), $M_{small}$ a $C_{small}$ pomocný spínač a kondenzátor hradla (hodiny $\Phi_{small}$). Diody chrání proti zpětnému toku na vstupu a zajistí počáteční nabití [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4). Schéma podle [[27, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=3); fáze [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5); [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6).
+- $M_{big}$ a $C_{big}$: hlavní spínač a kondenzátor (hodiny $\Phi_{big}$) [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4),
+- $M_{small}$ a $C_{small}$: pomocný spínač a kondenzátor hradla (hodiny $\Phi_{small}$) [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4),
+- diody chrání proti zpětnému toku na vstupu a zajistí počáteční nabití [[27, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=4).
 
 **Fáze 1, přednabití** ($\Phi^{lichá}$ = 0, $\Phi^{sudá}$ = 1): uzel B je vysoko, otevře $M_{small}$. Ten vyrovná napětí hradla a uzlu A (≈ $U_{DD}$), $M_{big}$ je zavřený [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5).
 
@@ -820,6 +1306,20 @@ $M_{big}$ a $C_{big}$ jsou hlavní spínač a kondenzátor (hodiny $\Phi_{big}$)
 | nízké napájení, účinnost | nevhodná ($\Delta U$ se blíží $U_{Tn}$), nižší, víc stupňů | vhodná, vyšší, méně stupňů [[28, s. 4]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=4), *[vlastní úvaha]* |
 | hodiny | 2 protifázové, jednoduché | 4 s přesným pořadím hran [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[27, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=5), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6) |
 | složitost, plocha | malá | na stupeň navíc $M_{small}$, $C_{small}$ a budiče *[vlastní úvaha]* |
+
+**Výpočet příkladu** pro $U_{DD}$ = 3,3 V, $U_D$ = 0,7 V, $N$ = 4 *[vlastní výpočet podle* [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[27, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=6)*]*.
+
+Dvoufázová *[vlastní výpočet]*:
+
+$$
+U_o = (4+1)\cdot(3{,}3-0{,}7)\ \text V = 13{,}0\ \text V
+$$
+
+Čtyřfázová *[vlastní výpočet]*:
+
+$$
+U_o\approx(4+1)\cdot3{,}3\ \text V = 16{,}5\ \text V
+$$
 
 **Návrhové kompromisy u obou:** kmitočet hodin × ztráty v parazitních kapacitách, výstupní napětí × proud, doba náběhu × plocha kondenzátorů [[27, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/CPpresent_short.pdf&page=7).
 
@@ -917,7 +1417,11 @@ Proto je kapacitní SAR dnes nejběžnější úsporný převodník pro 8–14 b
 Vidět z kteréhokoli uzlu dál je vždy odpor $2R$, paralelně s příčným $2R$, proud se tedy v každém uzlu **dělí na polovinu**. Přepínače vedou proud větve buď do virtuální země, nebo do země, proto se proudy při přepínání nemění (odvozeno z [[29, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=11)):
 
 $$
-I_k = \frac{U_{ref}}{R}\cdot\frac{2^k}{2^n},\qquad \boxed{I_o = \frac{U_{ref}}{R}\cdot\frac{D}{2^n},\quad U_o = -R_FI_o}
+I_k = \frac{U_{ref}}{R}\cdot\frac{2^k}{2^n}
+$$
+
+$$
+\boxed{I_o = \frac{U_{ref}}{R}\cdot\frac{D}{2^n},\quad U_o = -R_FI_o}
 $$
 
 ### Napěťový mód R–2R a žebřík W–2W
@@ -963,10 +1467,13 @@ Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výs
 >
 > *Podle: [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)*
 >
-> **Princip:** po resetu horní uzel plave a jeho náboj se zachová. Připojením spodních elektrod na $U_{ref}$ se náboj přerozdělí (kapacitní dělič): $U_o = U_{ref}\dfrac{D}{2^n}$ *[vlastní výpočet podle* [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)*]*.
+> **Princip:** po resetu horní uzel plave a jeho náboj se zachová. Připojením spodních elektrod na $U_{ref}$ se náboj přerozdělí (kapacitní dělič) *[vlastní výpočet podle* [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)*]*:
+>
+> $$U_o = U_{ref}\,\frac{D}{2^n}$$
+>
+> $D$ je číselný kód, $n$ počet bitů [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13).
 >
 > **Skutečné vlastnosti:** přesnost podle souběhu kapacit (asi 0,1 %, 10 bitů), plocha roste s $2^n$, parazitní kapacita horního uzlu = chyba zisku, injekce náboje = offset, šum $kT/C$, svod, nutný oddělovací stupeň. Výhoda: téměř nulový statický příkon, funguje i jako vzorkovač [[29, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=20), *[mimo podklady předmětu]*.
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #37 (3:48 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/6JMRwjl6oc0" target="_blank" rel="noopener">YouTube ↗</a>
@@ -982,15 +1489,43 @@ Napěťový mód W–2W vznikne stejně jako u R–2R (prohozením vstupu a výs
 **Princip:**
 
 1. **Reset (R):** horní elektrody i všechny spodní na zem, náboj je nula [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13).
-2. **Převod:** reset se rozpojí, horní uzel plave a jeho **náboj se zachová**. Spodní elektrody s $b_i = 1$ se připojí na $U_{ref}$. Náboj se přerozdělí (kapacitní dělič) (odvozeno z [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)):
+2. **Převod:** reset se rozpojí, horní uzel plave a jeho **náboj se zachová**. Spodní elektrody s $b_i = 1$ se připojí na $U_{ref}$ a náboj se přerozdělí [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13).
+
+**Krok 1. Součet nábojů na horním uzlu zůstane nula** (odvozeno z [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)):
 
 $$
-\sum_{b_i=1}C_i(U_o-U_{ref})+\sum_{\text{ostatní}}C_iU_o = 0\ \Rightarrow\ \boxed{U_o = U_{ref}\frac{\sum b_i2^iC_U}{2^nC_U} = U_{ref}\frac{D}{2^n}}
+\sum_{b_i=1}C_i(U_o-U_{ref})+\sum_{b_i=0}C_iU_o = 0
+$$
+
+**Krok 2. Vytkneme $U_o$.** Všechny kapacity dají dohromady $C_{tot} = 2^nC_U$ (odvozeno z [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)):
+
+$$
+U_o\cdot2^nC_U = U_{ref}\sum_{b_i=1}C_i
+$$
+
+**Krok 3. Dosadíme $C_i = 2^iC_U$.** Součet vah sepnutých bitů je kód $D$ (odvozeno z [[29, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=13)):
+
+$$
+\boxed{U_o = U_{ref}\,\frac{\sum b_i2^i}{2^n} = U_{ref}\,\frac{D}{2^n}}
 $$
 
 ### Použití v SAR a skutečné vlastnosti
 
-**Použití v SAR:** pole nejdřív navzorkuje $U_{in}$, pak se zkouší bity a komparátor sleduje jen znaménko zbytku na horním uzlu. Příklad ($U_{in} = 0{,}29\,U_{ref}$): zbytky 0,21; −0,04; 0,085; 0,0225; −0,009; 0,007; −0,001 → kód **0100101** (0,289) [[29, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=15), [[29, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=16), [[29, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=17), [[29, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=18), [[29, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=19).
+**Použití v SAR:** pole nejdřív navzorkuje $U_{in}$, pak se zkouší bity a komparátor sleduje jen znaménko zbytku na horním uzlu [[29, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=15), [[29, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=16).
+
+**Příklad:** 7 bitů, $U_{in} = 0{,}29\,U_{ref}$. V každém kroku se od $U_{in}$ odečte dosud přijatá hodnota a zkoušená váha. Kladný zbytek = bit 1, záporný = bit 0 a váha se vrátí [[29, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=15), [[29, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=16), [[29, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=17), [[29, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=18), [[29, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=19):
+
+| Bit | Váha ($U_{ref}$) | Zbytek ($U_{ref}$) | Hodnota bitu |
+|---|---|---|---|
+| 1. (MSB) | 0,5 | 0,29 − 0,5 = −0,21 | 0 |
+| 2. | 0,25 | 0,29 − 0,25 = 0,04 | 1 |
+| 3. | 0,125 | 0,04 − 0,125 = −0,085 | 0 |
+| 4. | 0,0625 | 0,04 − 0,0625 = −0,0225 | 0 |
+| 5. | 0,0313 | 0,04 − 0,0313 = 0,009 | 1 |
+| 6. | 0,0156 | 0,009 − 0,0156 = −0,007 | 0 |
+| 7. | 0,0078 | 0,009 − 0,0078 = 0,001 | 1 *[vlastní výpočet podle* [[29, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=19)*]* |
+
+Kód je **0100101**, tedy $37/128 = 0{,}289$ *[vlastní výpočet]*. Na snímcích mají zbytky opačné znaménko, protože se měří na horním uzlu [[29, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=19).
 
 **Skutečné vlastnosti:**
 
@@ -1016,9 +1551,21 @@ $$
 >
 > **Přehled:** flash (1 takt, 6–8 bitů), pipeline (rychlý, zpoždění), **SAR** ($n$ taktů, 8–18 bitů), **algoritmický** ($n$ taktů, 8–12 bitů), dvojí integrace (pomalý, přesný), sigma-delta (16–24 bitů) [[31, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=1), *[mimo podklady předmětu]*.
 >
-> - **SAR:** stálý vzorek se porovnává s postupně upravovaným napětím z DAC (binární vyhledávání od MSB). Přesnost určuje DAC, v CMOS nejčastěji kapacitní [[29, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10), [[29, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=14).
-> - **Algoritmický:** reference je stálá, mění se signál: $x_{i+1} = 2x_i-b_iU_{ref}$, $b_i = 1$ pro $2x_i\ge U_{ref}$. Jeden stupeň v kruhu = nejmenší plocha, přesnost určuje násobení ×2 [[29, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=28). **RSD** (1,5 bitu) dovolí chybu komparátoru do $\pm U_{ref}/4$ [[29, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=22), [[29, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=26).
-
+> **SAR:** stálý vzorek se porovnává s postupně upravovaným napětím z DAC (binární vyhledávání od MSB). Přesnost určuje DAC, v CMOS nejčastěji kapacitní [[29, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10), [[29, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=14).
+>
+> ![Převodník s postupnou aproximací: vzorkovač, komparátor, logika a DAC](magistr/B2M31IASA/img/adc_sar.svg)
+>
+> *Podle: [[29, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10)*
+>
+> **Algoritmický:** reference je stálá, mění se signál. Zbytek se v každém kroku zdvojnásobí [[29, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=28):
+>
+> ![Jeden stupeň algoritmického převodníku: vzorkovač, 1b ADC, 1b DAC, rozdíl, násobení](magistr/B2M31IASA/img/adc_pipeline.svg)
+>
+> *Podle: [[32, s. 36]](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=36); [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21)*
+>
+> $$x_{i+1} = 2x_i-b_iU_{ref}$$
+>
+> Bit $b_i$ je 1, když $2x_i\ge U_{ref}$ [[29, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=28). Jeden stupeň v kruhu = nejmenší plocha, přesnost určuje násobení ×2. **RSD** (1,5 bitu) dovolí chybu komparátoru do $\pm U_{ref}/4$ [[29, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=22), [[29, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=26).
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #38 (3:24 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/30gocEZMd3c" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1038,13 +1585,33 @@ $$
 | s dvojí integrací | až $2^{n+1}$ taktů | 12–20 | přesný, pomalý, potlačí 50 Hz [[31, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=1), *[mimo podklady předmětu]* |
 | sigma-delta | mnoho taktů | 16–24 | převzorkující; malé pásmo [[31, s. 1]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=1), [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2) |
 
-| Aproximační (SAR) | Činnost |
-|---|---|
-| Zapojení: ![Převodník s postupnou aproximací: vzorkovač, komparátor, logika a DAC](magistr/B2M31IASA/img/adc_sar.svg) | Porovnává **stálý vzorek** s postupně upravovaným napětím z DAC, tedy binární vyhledávání od MSB (½ rozsahu, další bit ¼…). Přesnost určuje **DAC**, v CMOS nejčastěji kapacitní. Příklad: 4 bity, $U_{ref}$ = 5 V, $U_{in}$ = 2,7 V → prahy 2,5 ✓; 3,75 ✗; 3,125 ✗; 2,81 ✗ → **1000** *[vlastní výpočet]*. *(podle: [[29, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10))* |
+### Aproximační převodník (SAR)
 
-| Algoritmický (cyklický), jeden stupeň | Činnost |
-|---|---|
-| Zapojení: ![Jeden stupeň algoritmického převodníku: vzorkovač, 1b ADC, 1b DAC, rozdíl, násobení](magistr/B2M31IASA/img/adc_pipeline.svg) | Reference zůstává **stálá** a mění se **signál**: zbytek se násobí dvěma a případně se odečte reference (bity od MSB): $x_{i+1} = 2x_i-b_i\,U_{ref}$, $\ b_i = 1$ pro $2x_i\ge U_{ref}$. Jeden stupeň v kruhu → malá plocha; tytéž stupně za sebou → pipeline. Omezení: chyba násobení ×2, offset komparátoru, nahromadění chyb. *(podle: [[32, s. 36]](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=36); [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21))* |
+Porovnává **stálý vzorek** s postupně upravovaným napětím z DAC, tedy binární vyhledávání od MSB (½ rozsahu, další bit ¼…). Přesnost určuje **DAC**, v CMOS nejčastěji kapacitní [[29, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=10), [[29, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=14).
+
+**Příklad:** 4 bity, $U_{ref}$ = 5 V, $U_{in}$ = 2,7 V *[vlastní výpočet]*:
+
+| Krok | Napětí z DAC | Platí $U_{in}\ge U_{DAC}$? | Bit |
+|---|---|---|---|
+| 1 | 2,5 V | ano | 1 |
+| 2 | 2,5 + 1,25 = 3,75 V | ne | 0 |
+| 3 | 2,5 + 0,625 = 3,125 V | ne | 0 |
+| 4 | 2,5 + 0,3125 = 2,81 V | ne | 0 *[vlastní výpočet]* |
+
+Kód je **1000** *[vlastní výpočet]*.
+
+### Algoritmický (cyklický) převodník
+
+Reference zůstává **stálá** a mění se **signál**: zbytek se násobí dvěma a případně se odečte reference (bity od MSB) [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21):
+
+$$
+x_{i+1} = 2x_i-b_i\,U_{ref}
+$$
+
+Bit $b_i = 1$ pro $2x_i\ge U_{ref}$, jinak 0 [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21).
+
+- Jeden stupeň v kruhu → malá plocha; tytéž stupně za sebou → pipeline [[32, s. 36]](https://moodle.fel.cvut.cz/pluginfile.php/619180/mod_resource/content/1/ADC_DAC_souhrnna2026_v01.pdf#page=36), [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21).
+- Omezení: chyba násobení ×2, offset komparátoru, nahromadění chyb [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21).
 
 - **RSD** (redundantní, 1,5 bitu): dva prahy $\pm U_{ref}/4$ a číslice −1, 0, +1. Zbytek $x_{i+1} = 2x_i-D_iU_{ref}$ zůstane v rozsahu i při chybě komparátoru do $\pm U_{ref}/4$, stačí tedy jednoduché komparátory. Realizace: SC (dva takty na bit, poměr kapacit 1:1) nebo SI (otázka 39) [[29, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=21), [[29, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=22), [[29, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=26), [[29, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=27), [[29, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=28).
 
@@ -1063,7 +1630,9 @@ $$
 
 > **⚡ Rychlá odpověď**
 >
-> **Algoritmus** (od MSB): vzorek zdvojnásob a porovnej s referencí. Je-li větší, bit = 1 a referenci odečti, jinak bit = 0. Zbytek jde do dalšího cyklu: $i_{k+1} = 2i_k-b_kI_{ref}$ [[26, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17).
+> **Algoritmus** (od MSB): vzorek zdvojnásob a porovnej s referencí. Je-li větší, bit = 1 a referenci odečti, jinak bit = 0. Zbytek jde do dalšího cyklu [[26, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=17):
+>
+> $$i_{k+1} = 2i_k-b_kI_{ref}$$
 >
 > **Realizace v SI. Nakresli:** společný uzel, na něm buňky N1, N2 (NMOS) a PN1 (PMOS), zdroj $I_{ref}$ se spínačem a komparátor [[26, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=19).
 > - **násobení 2:** fáze 1 a 2 uloží tentýž proud do N1 a N2, ve fázi 3 se sečtou do PN1 [[26, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=18), [[26, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=20), [[26, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=21), [[26, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=22),
@@ -1074,7 +1643,6 @@ $$
 > ![Schéma a časový diagram cyklického převodníku SI](magistr/B2M31IASA/img/si_adc.svg)
 >
 > *Zjednodušeno podle: [[26, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=19)*
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #39 (3:27 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/Fd1lJr_Q_pE" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1115,7 +1683,28 @@ $$
 3. PN1 zapíše $i_{N1}+i_{N2} = 2i$ [[26, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=22),
 4. do komparátoru teče $2i-I_{ref}$; klopný obvod uloží bit a řídí F8 pro další cyklus [[26, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=23), [[26, s. 24]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=24).
 
-**Příklad:** $I_{in}$ = 100 µA, $I_{ref}$ = 127,66 µA: 200 → 1, zbytek 72,3; 144,7 → 1, 17,0; 34,0 → 0; 68,1 → 0; 136,2 → 1, 8,5; 17 → 0; 34 → 0; 68 → 0. Kód **11001000** = 200 [[26, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=25), zpětně $\frac{200}{256}\cdot127{,}66$ = 99,7 µA *[vlastní výpočet]*.
+### Číselný příklad
+
+**Zadání:** $I_{in}$ = 100 µA, $I_{ref}$ = 127,66 µA, 8 bitů [[26, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=25). Proudy jsou v µA:
+
+| Bit | Dvojnásobek $2i$ | Je větší než 127,66? | Bit | Zbytek |
+|---|---|---|---|---|
+| 1. (MSB) | 200,0 | ano | 1 | 72,3 |
+| 2. | 144,7 | ano | 1 | 17,0 |
+| 3. | 34,0 | ne | 0 | 34,0 |
+| 4. | 68,1 | ne | 0 | 68,1 |
+| 5. | 136,2 | ano | 1 | 8,5 |
+| 6. | 17,0 | ne | 0 | 17,0 |
+| 7. | 34,0 | ne | 0 | 34,0 |
+| 8. (LSB) | 68,1 | ne | 0 | 68,1 *[vlastní výpočet podle* [[26, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=25)*]* |
+
+Kód je **11001000** = 200 [[26, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=25). Zpětný přepočet na proud *[vlastní výpočet]*:
+
+$$
+I = \frac{200}{256}\cdot127{,}66\ \mu\text A = 99{,}7\ \mu\text A
+$$
+
+Rozdíl 0,3 µA je menší než 1 LSB (0,5 µA) *[vlastní výpočet]*.
 
 **Vlastnosti:** + digitální CMOS, násobení **nezávisí na poměru kapacit** [[26, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=26) ani na souběhu tranzistorů (tytéž buňky zapisují i čtou), malá plocha *[vlastní úvaha]*. − chyby buněk (injekce, vodivosti) se násobí, proto buňky S³I-GGA-casc [[26, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=19); malý příkon by vyžadoval slabou inverzi, a ta má velký šum [[26, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-SIcells.pdf&page=26).
 
@@ -1131,12 +1720,24 @@ $$
 
 > **⚡ Rychlá odpověď**
 >
-> - **DNL:** odchylka **šířky kódu** od 1 LSB, $DNL(c) = \frac{U(c+1)-U(c)}{U_{LSB}}-1$. $DNL = -1$ = chybějící kód [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[29, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32), [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6).
-> - **INL:** odchylka **kódové hrany** od ideální přímky, $INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}} = \sum_{k<c}DNL(k)$ [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[29, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32), [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6).
+> ![Převodní charakteristika převodníku s vyznačenou chybou DNL a INL v LSB](magistr/B2M31IASA/img/adc_inl.svg)
+>
+> *Podle: [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4); [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6)*
+>
+> **DNL** je odchylka **šířky kódu** od 1 LSB [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[29, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32), [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6):
+>
+> $$DNL(c) = \frac{U(c+1)-U(c)}{U_{LSB}}-1$$
+>
+> $DNL = -1$ znamená chybějící kód [[29, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32).
+>
+> **INL** je odchylka **kódové hrany** od ideální přímky, tedy součet předchozích DNL [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[29, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=32), [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6):
+>
+> $$INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}} = \sum_{k<c}DNL(k)$$
+>
+> **Další parametry:**
 > - **Offset** (posun první hrany), **chyba zisku** (sklon přímky) *[mimo podklady předmětu]*, monotónnost [[29, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=5), kvantizační chyba $\pm\frac12$ LSB *[mimo podklady předmětu]*.
-> - **Dynamické:** SNR (ideálně $6{,}02n+1{,}76$ dB), SNDR, $ENOB = \frac{SNDR-1{,}76}{6{,}02}$, SFDR, jitter [[29, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=6) [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), THD *[mimo podklady předmětu]*.
+> - **Dynamické:** SNR (ideálně $6{,}02n+1{,}76$ dB), SNDR, ENOB, SFDR, jitter [[29, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=6), [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), THD *[mimo podklady předmětu]*.
 > - **Testování:** histogramová metoda (otevřená smyčka), servosmyčka (uzavřená smyčka), FFT [[30, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=7), *[mimo podklady předmětu]*.
-
 
 <div style="margin:1em 0;padding:0.75em 1em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;max-width:720px;">
 <strong>🎬 Videovysvětlení – IASA #40 (3:31 · kapitoly + CZ/EN titulky)</strong> · <a href="https://youtu.be/M5f4ge4QiQA" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1149,9 +1750,19 @@ $$
 
 **Kódová hrana** $U(c)$ je vstupní napětí, při kterém jsou kódy $c-1$ a $c$ stejně pravděpodobné [[30, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=5). $U_{LSB} = U_{FSR}/2^n$.
 
-| INL a DNL na převodní charakteristice | Statické parametry |
-|---|---|
-| Graf: ![Převodní charakteristika převodníku s vyznačenou chybou DNL a INL v LSB](magistr/B2M31IASA/img/adc_inl.svg) | **DNL** (diferenciální nelinearita) = odchylka šířky kódu od 1 LSB: $\boxed{DNL(c) = \dfrac{U(c+1)-U(c)-U_{LSB}}{U_{LSB}}}$ **INL** (integrální nelinearita) = odchylka kódové hrany od ideální přímky (koncovými body nebo nejmenšími čtverci): $\boxed{INL(c) = \dfrac{U(c)-U_{id}(c)}{U_{LSB}} = \displaystyle\sum_{k<c}DNL(k)}$ *(podle: [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4); [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6))* |
+**DNL** (diferenciální nelinearita) je odchylka šířky kódu od 1 LSB [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6):
+
+$$
+\boxed{DNL(c) = \frac{U(c+1)-U(c)-U_{LSB}}{U_{LSB}}}
+$$
+
+**INL** (integrální nelinearita) je odchylka kódové hrany od ideální přímky, vedené koncovými body nebo metodou nejmenších čtverců [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6):
+
+$$
+\boxed{INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}} = \sum_{k<c}DNL(k)}
+$$
+
+$U(c)$ je skutečná hrana kódu $c$ (V), $U_{id}(c)$ ideální hrana (V), $U_{LSB}$ šířka 1 LSB (V) [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6).
 
 **Další statické parametry:**
 
@@ -1223,7 +1834,11 @@ $$
 3. Porovná se s referenčním histogramem: **trojúhelník** má četnost stálou, **sinus** vanovou křivku $h_{ref}\propto\dfrac{1}{\sqrt{U_m^2-u^2}}$ (Mahoney). ([[30, s. 8]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=8); [[29, s. 35–36]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=35))
 
 $$
-\boxed{DNL(c) = \frac{h(c)}{h_{ref}(c)}-1,\qquad INL(c) = \sum_{k<c}DNL(k)}
+\boxed{DNL(c) = \frac{h(c)}{h_{ref}(c)}-1}
+$$
+
+$$
+\boxed{INL(c) = \sum_{k<c}DNL(k)}
 $$
 
 Širší kód zachytí víc vzorků. Chybějící kód má $h = 0$ *[vlastní úvaha]*.

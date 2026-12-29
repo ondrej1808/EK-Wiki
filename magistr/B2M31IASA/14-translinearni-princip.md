@@ -35,8 +35,14 @@ $$
 
 $$
 \boxed{\prod_{CW}\frac{I_i}{A_i} = \prod_{CCW}\frac{I_j}{A_j}}
-\qquad\text{nebo}\qquad
-\prod_{CW}I_i = \lambda\prod_{CCW}I_j,\quad \lambda = \frac{\prod_{CW} A_i}{\prod_{CCW} A_j}
+$$
+
+$$
+\text{nebo}\quad\prod_{CW}I_i = \lambda\prod_{CCW}I_j
+$$
+
+$$
+\lambda = \frac{\prod_{CW} A_i}{\prod_{CCW} A_j}
 $$
 
 *Zdroj: [[8, s. 5–7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=5)*
@@ -66,7 +72,16 @@ $$
 
 *Zdroj: [[8, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=16)*
 
-**Příklad:** $I_x = 200$ µA, $I_u = 100$ µA → $I_o = 400$ µA. Když do T1 a T2 tečou různé proudy, je to jednokvadrantová **násobička/dělička** $I_o = I_xI_y/I_u$. Prohozením vstupu a výstupu vznikne **odmocnina** $I_o = \sqrt{I_xI_y}$ *[vlastní výpočet]*, [[47, s. 47]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md).
+**Příklad:** $I_x = 200$ µA, $I_u = 100$ µA *[vlastní výpočet]*:
+
+$$
+I_o = \frac{200^2}{100} = 400\ \mu\text{A}
+$$
+
+Další funkce stejného zapojení *[vlastní výpočet]*, [[47, s. 47]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md):
+
+- různé proudy do T1 a T2: jednokvadrantová **násobička/dělička** $I_o = \frac{I_xI_y}{I_u}$,
+- prohozený vstup a výstup: **odmocnina** $I_o = \sqrt{I_xI_y}$.
 
 **🟡 Simulace s kuličkami.** Jak smyčka přechodů B–E umocní proud na druhou. Průběhy jsou spočítané v LTspice (mimo podklady přednášky).
 
@@ -90,8 +105,9 @@ Proudy: T1 $I_x(1+x)$, T2 $I_x(1-x)$, T4 $I_y(1+w)$, T3 $I_y(1-w)$; $x, w\in(-1,
 
 1. Smyčka $U_{BE1}-U_{BE4}+U_{BE3}-U_{BE2}=0$ → $I_1I_3 = I_4I_2$ [[8, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=10)
 2. $(1+x)(1-w) = (1+w)(1-x)$ [[47, s. 56]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md)
-3. $1-w+x-xw = 1-x+w-xw \Rightarrow 2x = 2w \Rightarrow \boxed{w = x}$ *[vlastní výpočet]*
-4. Výstup: $I_4-I_3 = 2xI_y$, vstup: $I_1-I_2 = 2xI_x$ [[8, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=11)
+3. Roznásobení: $1-w+x-xw = 1-x+w-xw$ *[vlastní výpočet]*
+4. Zbude $2x = 2w$, tedy $\boxed{w = x}$ *[vlastní výpočet]*
+5. Výstup: $I_4-I_3 = 2xI_y$, vstup: $I_1-I_2 = 2xI_x$ [[8, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=11)
 
 $$
 G_c = \frac{I_4-I_3}{I_1-I_2} = \frac{I_y}{I_x}

@@ -75,7 +75,9 @@ $$
 
 $$
 \frac{dK'}{dK} = \frac{1}{(1+\beta K)^2}
-\quad\Rightarrow\quad
+$$
+
+$$
 \boxed{\frac{\Delta K'}{K'} = \frac{1}{1+\beta K}\cdot\frac{\Delta K}{K}}
 $$
 
@@ -87,7 +89,10 @@ Vztah platí pro malé změny. Změna $K$ se potlačí $(1+\beta K)$krát, chyba
 
 $$
 K' = \frac{\frac{K_0}{1+s/\omega_h}}{1+\frac{\beta K_0}{1+s/\omega_h}} = \frac{K_0}{1+\beta K_0 + s/\omega_h}
-= \frac{K_0}{1+\beta K_0}\cdot\frac{1}{1+\frac{s}{\omega_h(1+\beta K_0)}}
+$$
+
+$$
+K' = \frac{K_0}{1+\beta K_0}\cdot\frac{1}{1+\frac{s}{\omega_h(1+\beta K_0)}}
 $$
 
 *Zdroj: [[13, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=26)*
@@ -105,8 +110,9 @@ $K = 100$, $\omega_0 = 10^4$ rad/s, $R_{in} = 100$ kΩ, $R_{out} = 100$ Ω, $R_1
 1. $\beta = R_1/(R_1+R_2) = 1/11 = 0{,}0909$ [[13, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=25)
 2. $1+\beta K = 1 + 9{,}09 = 10{,}09$ *[vlastní výpočet]*
 3. $K' = 100/10{,}09 = 9{,}91$ (ideál $1/\beta = 11$) [[13, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=25)
-4. $R_{in}' = 100\,\text{k}\cdot 10{,}09 = 1{,}009$ MΩ, $R_{out}' = 100/10{,}09 = 9{,}91$ Ω *[vlastní výpočet podle* [[13, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=25)*]*
-5. $\omega_0' = 10^4\cdot 10{,}09 = 1{,}009\cdot10^5$ rad/s *[vlastní výpočet podle* [[13, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=26)*]*
+4. $R_{in}' = 100\ \text{k}\Omega\cdot 10{,}09 = 1{,}009$ MΩ *[vlastní výpočet podle* [[13, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=25)*]*
+5. $R_{out}' = 100\ \Omega/10{,}09 = 9{,}91$ Ω *[vlastní výpočet podle* [[13, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=25)*]*
+6. $\omega_0' = 10^4\cdot 10{,}09 = 1{,}009\cdot10^5$ rad/s *[vlastní výpočet podle* [[13, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=26)*]*
 
 > [!warning] Překlep v podkladech
 >
@@ -123,7 +129,11 @@ $K = 100$, $\omega_0 = 10^4$ rad/s, $R_{in} = 100$ kΩ, $R_{out} = 100$ Ω, $R_1
 Charakteristická rovnice je $1+\beta K(s) = 0$. Soustava je stabilní, když **všechny její kořeny (póly $K'$) leží v levé polorovině**. Mez stability: pro některé $\omega$ platí [[13, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=14)
 
 $$
-\beta K(j\omega) = -1 \quad\Leftrightarrow\quad |\beta K| = 1 \ \text{a zároveň}\ \arg \beta K = -180°
+\beta K(j\omega) = -1
+$$
+
+$$
+|\beta K| = 1\ \text{ a zároveň }\ \arg \beta K = -180°
 $$
 
 *Zdroj: [[13, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=12)*
@@ -134,7 +144,23 @@ $$
 
 *Vlastní graf podle: [[13, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=13)*
 
-Obrázek platí pro tři stejné póly $\beta K = \beta K_0/(1+j\omega/\omega_1)^3$. Mez: každý pól přispěje −60°, tedy $\omega/\omega_1 = \tan 60° = \sqrt3$ a $|1+j\sqrt3|^3 = 8$. Proto je mezní $\beta K_0 = 8$ *[vlastní výpočet]*.
+Obrázek platí pro tři stejné póly *[vlastní výpočet]*:
+
+$$
+\beta K = \frac{\beta K_0}{(1+j\omega/\omega_1)^3}
+$$
+
+Na mezi stability přispěje každý pól −60°. Z toho plyne kmitočet a na něm útlum *[vlastní výpočet]*:
+
+$$
+\frac{\omega}{\omega_1} = \tan 60° = \sqrt3
+$$
+
+$$
+|1+j\sqrt3|^3 = 2^3 = 8
+$$
+
+Mezní hodnota je proto $\beta K_0 = 8$ *[vlastní výpočet]*.
 
 > [!warning] Mimo podklady
 >
@@ -144,7 +170,12 @@ Obrázek platí pro tři stejné póly $\beta K = \beta K_0/(1+j\omega/\omega_1)
 
 *Vlastní graf; charakteristika se zpětnou vazbou: [[13, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=26)*
 
-OZ s $A_0 = 10^5$, póly 10 Hz a 1 MHz: při $\beta = 1$ vyjde $PM = 52°$, při $\beta = 0{,}1$ je $PM = 84°$. **Nejhorší případ je sledovač** ($\beta = 1$), protože má největší smyčkový přenos. Proto se OZ kompenzují na $\beta = 1$ (dominantní pól) *[vlastní výpočet]*, *[mimo podklady předmětu]*.
+OZ s $A_0 = 10^5$ a póly 10 Hz a 1 MHz *[vlastní výpočet]*:
+
+- $\beta = 1$: $PM = 52°$,
+- $\beta = 0{,}1$: $PM = 84°$.
+
+**Nejhorší případ je sledovač** ($\beta = 1$), protože má největší smyčkový přenos. Proto se OZ kompenzují na $\beta = 1$ (dominantní pól) *[mimo podklady předmětu]*.
 
 > [!important] Chytáky
 >

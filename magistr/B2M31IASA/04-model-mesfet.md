@@ -101,7 +101,9 @@ Konečná definice kapacitorů a induktorů na popis zpoždění mikrovlnného p
 
 $$
 \frac{1}{3\omega_0^2}\frac{d^2V_G}{dt^2} + \frac{1}{\omega_0}\frac{dV_G}{dt} + V_G = V_G'
-\qquad\Longleftrightarrow\qquad
+$$
+
+$$
 \Phi(s) = \frac{3\omega_0^2}{s^2 + 3\omega_0 s + 3\omega_0^2}
 $$
 

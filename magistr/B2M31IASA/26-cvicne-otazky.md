@@ -22,7 +22,21 @@ $$
 
 ### A2. CFA má $R_x$ = 50 Ω, $C_T$ = 5 pF, $R_T$ = 4 MΩ. Zapojení $R_2$ = 1 kΩ, G = 10. Určete $f_c$, statickou chybu zisku a zisk, při kterém pásmo klesne na polovinu ideálního.
 
-**Řešení:** $R_e = 1000+10\cdot50 = 1500$ Ω. $f_c = \frac{1}{2\pi\cdot1500\cdot5\cdot10^{-12}} = 21{,}2$ MHz. $\varepsilon_0 = -1500/4\cdot10^6 = -0{,}0375$ %. Polovina pro $GR_x = R_2$ → G = 20 *[vlastní výpočet podle* [[14, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14), [[14, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=15)*]*.
+**Řešení** *[vlastní výpočet podle* [[14, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14), [[14, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=15)*]*:
+
+$$
+R_e = R_2+GR_x = 1000+10\cdot50 = 1500\ \Omega
+$$
+
+$$
+f_c = \frac{1}{2\pi\cdot1500\ \Omega\cdot5\ \text{pF}} = 21{,}2\ \text{MHz}
+$$
+
+$$
+\varepsilon_0 = -\frac{R_e}{R_T} = -\frac{1500}{4\cdot10^6} = -0{,}0375\ \%
+$$
+
+Polovina pásma nastane pro $GR_x = R_2$, tedy G = 20 *[vlastní výpočet]*.
 
 ### A3. Proč se u CFA nesmí spojit výstup přímo s −IN ani použít zpětnovazební kondenzátor?
 
@@ -46,7 +60,31 @@ $$
 
 ### B1. K = 100, β = 1/11, $R_{in}$ = 100 kΩ, $R_{out}$ = 100 Ω, sériová napěťová ZV. Určete $K'$, $R_{in}'$, $R_{out}'$ a změnu $K'$, když K klesne o 10 %.
 
-**Řešení:** $1+\beta K = 10{,}09$; $K' = 9{,}91$; $R_{in}' = 1{,}009$ MΩ; $R_{out}' = 9{,}91$ Ω. Změna: přibližně $-10/10{,}09 = -0{,}99$ %, přesně −1,09 % ($K'(90) = 9{,}802$) *[vlastní výpočet podle* [[13, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)*]*.
+**Řešení** *[vlastní výpočet podle* [[13, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4)*]*:
+
+$$
+1+\beta K = 1+\frac{100}{11} = 10{,}09
+$$
+
+$$
+K' = \frac{100}{10{,}09} = 9{,}91
+$$
+
+$$
+R_{in}' = 100\ \text{k}\Omega\cdot10{,}09 = 1{,}009\ \text{M}\Omega
+$$
+
+$$
+R_{out}' = \frac{100\ \Omega}{10{,}09} = 9{,}91\ \Omega
+$$
+
+Pokles K o 10 % *[vlastní výpočet]*:
+
+$$
+\frac{-10\ \%}{10{,}09} = -0{,}99\ \%
+$$
+
+Přesně vyjde $K'(90) = 9{,}802$, tedy −1,09 % *[vlastní výpočet]*.
 
 ### B2. Která ZV se hodí pro převodník U→I a jak změní impedance?
 
@@ -54,7 +92,15 @@ $$
 
 ### B3. OZ s $f_T$ = 1 MHz pracuje se ziskem −10. Jaký má mezní kmitočet a jakou má amplitudovou chybu na 5 kHz?
 
-**Řešení:** $1/\beta = 11$, $f_c = 90{,}9$ kHz. $\varepsilon_A = -\frac12(5/90{,}9)^2 = -0{,}15$ % *[vlastní výpočet]*.
+**Řešení** *[vlastní výpočet]*: $1/\beta = 11$.
+
+$$
+f_c = \frac{1\ \text{MHz}}{11} = 90{,}9\ \text{kHz}
+$$
+
+$$
+\varepsilon_A = -\frac12\left(\frac{5}{90{,}9}\right)^2 = -0{,}15\ \%
+$$
 
 ### B4. Odvoďte kompenzační odpor $R_3$ pro klidové proudy.
 
@@ -117,7 +163,15 @@ $$
 
 ### D4. MOS pár: $I_{SS}$ = 200 µA, K = 1 mA/V². Určete $g_m$ a amplitudu pro THD 1 %.
 
-**Řešení:** $g_m = \sqrt{2I_{SS}K} = 632$ µS; $U_m = 0{,}4\sqrt{0{,}2} = 0{,}179$ V *[vlastní výpočet podle* [[17, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3)*]*.
+**Řešení** *[vlastní výpočet podle* [[17, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3)*]*:
+
+$$
+g_m = \sqrt{2I_{SS}K} = 632\ \mu\text{S}
+$$
+
+$$
+U_m = 0{,}4\sqrt{\frac{I_{SS}}{K}} = 0{,}4\sqrt{0{,}2} = 0{,}179\ \text V
+$$
 
 ### D5. Nakreslete integrátor s CCII+ a uveďte přenos. Proč je výhodnější než integrátor s CFA?
 
@@ -175,7 +229,15 @@ $$
 
 ### F3. LTC1060, mód 3, $R_2$ = 10k, $R_3$ = 62k, $R_4$ = 15k, $f_{clk}$ = 50 kHz, M = 50. Určete $f_0$ a Q.
 
-**Řešení:** $f_0 = 1000\sqrt{10/15} = 816$ Hz, $Q = 62/\sqrt{150} = 5{,}06$ *[vlastní výpočet]*.
+**Řešení** *[vlastní výpočet]*:
+
+$$
+f_0 = \frac{f_{clk}}{M}\sqrt{\frac{R_2}{R_4}} = 1000\sqrt{\frac{10}{15}} = 816\ \text{Hz}
+$$
+
+$$
+Q = \frac{R_3}{\sqrt{R_2R_4}} = \frac{62}{\sqrt{150}} = 5{,}06
+$$
 
 ### F4. Odvoďte šum kT/C a spočtěte ho pro 1 pF.
 

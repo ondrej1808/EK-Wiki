@@ -21,7 +21,15 @@
 **Základní vztah pro zesílení** (otázka 16; Náhlík chce kmitočtovou závislost na $R_T$ a $C_T$):
 
 $$
-\boxed{\frac{V_{OUT}}{I_X} = Z_T(j\omega) = R_T\parallel\frac{1}{j\omega C_T} = \frac{R_T}{1+j\omega R_TC_T}},\qquad f_0 = \frac{1}{2\pi R_TC_T}
+\frac{V_{OUT}}{I_X} = Z_T(j\omega) = R_T\parallel\frac{1}{j\omega C_T}
+$$
+
+$$
+\boxed{Z_T(j\omega) = \frac{R_T}{1+j\omega R_TC_T}}
+$$
+
+$$
+f_0 = \frac{1}{2\pi R_TC_T}
 $$
 
 *Zdroj: [[14, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4); [[14, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=6); [[16, s. 3–4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Aktivni_prvky_v2.pdf&page=3)*
@@ -41,7 +49,9 @@ Zpětná vazba: R2 z OUT do X, R1 z X na zem, zesílení $G = 1 + \frac{R_2}{R_1
 
 $$
 \omega_c = \frac{1}{(R_2 + G\,R_x)\,C_T}
-\qquad\Rightarrow\qquad
+$$
+
+$$
 f_c = \frac{1}{2\pi\,(R_2 + G\,R_x)\,C_T}
 $$
 

@@ -67,7 +67,15 @@ $$
 **Čtyři přenosy téhož zapojení.** Vstup i výstup lze vzorkovat ve φ₁ (sudá fáze, e, ve skriptech S) nebo φ₂ (lichá, o, ve skriptech L) [[25, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=15), [[34, s. 7]](https://moodle.fel.cvut.cz/pluginfile.php/584375/mod_folder/content/0/SC-prehled.pdf#page=7):
 
 $$
-K^{ee} = -\frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}},\qquad K^{eo} = -\frac{C_1}{C_2}\frac{z^{-1/2}}{1-z^{-1}},\qquad K^{oe} = K^{oo} = 0
+K^{ee} = -\frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}}
+$$
+
+$$
+K^{eo} = -\frac{C_1}{C_2}\frac{z^{-1/2}}{1-z^{-1}}
+$$
+
+$$
+K^{oe} = K^{oo} = 0
 $$
 
 *Zdroj: [[24, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=5); [[25, s. 32]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=32)*
@@ -141,7 +149,11 @@ BD snižuje výsledné Q filtru, FD ho zvyšuje. Další možnosti převodu: **i
 Dosazením $z = e^{j\omega T}$ vyjde posun kmitočtové osy ($\omega_a$ analogový, $\omega$ skutečný) [[24, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=14), [[24, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=15):
 
 $$
-\text{bilineární: }\omega_a = \frac2T\tan\frac{\omega T}{2},\qquad \text{LDI: }\omega_a = \frac2T\sin\frac{\omega T}{2}
+\text{bilineární: }\omega_a = \frac2T\tan\frac{\omega T}{2}
+$$
+
+$$
+\text{LDI: }\omega_a = \frac2T\sin\frac{\omega T}{2}
 $$
 
 *Zdroj: [[24, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=14); [[24, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=15); [[23, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_Transf_p-z.pdf&page=6); tabulka [[24, s. 12–15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=12)*

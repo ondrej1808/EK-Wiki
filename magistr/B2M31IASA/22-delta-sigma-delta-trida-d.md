@@ -40,7 +40,8 @@ Kvantizátor nahradíme součtem s chybou $E(z)$, integrátor $H(z) = \dfrac{z^{
 
 1. $Y = H(X-Y)+E$ *[vlastní výpočet]*
 2. $Y(1+H) = HX+E$ *[vlastní výpočet]*
-3. $$Y = \underbrace{\frac{H}{1+H}}_{STF}X+\underbrace{\frac{1}{1+H}}_{NTF}E = \boxed{z^{-1}X+(1-z^{-1})E}$$
+3. $$Y = \underbrace{\frac{H}{1+H}}_{STF}X+\underbrace{\frac{1}{1+H}}_{NTF}E$$
+4. $$\boxed{Y = z^{-1}X+(1-z^{-1})E}$$
 
 *Vlastní odvození z: [[31, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=3)*
 
@@ -59,7 +60,7 @@ Celkový šum se zvětší, ale přesune se nad užitečné pásmo, kde ho odstr
 Pro řád $L$, $N$bitový kvantizátor a $OSR = \frac{f_s}{2f_B}$ [[59, s. 3]](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948#dolivka#page=3):
 
 $$
-SNR = 6{,}02N+1{,}76-10\log\frac{\pi^{2L}}{2L+1}+(2L+1)\,10\log OSR
+\begin{aligned}SNR =\;& 6{,}02N+1{,}76-10\log\frac{\pi^{2L}}{2L+1}\\&+(2L+1)\,10\log OSR\end{aligned}
 $$
 
 *Zdroj: [[59, s. 3]](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948#dolivka) pro jednobitový kvantizátor (tam bez členu $6{,}02N$), a [[58, s. 4–5]](https://moodle.fel.cvut.cz/mod/folder/view.php?id=404948); člen $6{,}02N+1{,}76$: [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2)*
@@ -116,7 +117,17 @@ Rukopis uvádí pro $M = f_s/f_N$ = OSR: 1. řád $9\log_2M-5{,}2$ dB, 2. řád 
 
 **Účinnost:** tranzistor je buď sepnutý (malé $U$), nebo rozepnutý (nulový $I$). Ideálně 100 %, prakticky 85–95 %. Ztráty: vedením $I^2R_{on}$, tedy $\eta\approx\frac{R_L}{R_L+R_{on}}$ (8 Ω a 0,4 Ω → 95 %), a spínací $\propto fC U^2$. Třída B má teoreticky nejvýš 78,5 %, třída A 50 % (s transformátorem) *[vlastní výpočet]*, *[mimo podklady předmětu]*.
 
-**Příklad filtru:** L = 22 µH, C = 0,47 µF → $f_{LC} = 49{,}5$ kHz; spínací 400 kHz je 8× výš, útlum 2. řádu asi 36 dB. Zvlnění proudu při $D = 0{,}5$, 24 V: $\Delta I = \frac{U_{DD}D(1-D)}{Lf} = 0{,}68$ A *[vlastní výpočet]*.
+**Příklad filtru:** L = 22 µH, C = 0,47 µF *[vlastní výpočet]*:
+
+$$
+f_{LC} = \frac{1}{2\pi\sqrt{LC}} = 49{,}5\ \text{kHz}
+$$
+
+Spínací kmitočet 400 kHz je 8× výš, útlum 2. řádu asi 36 dB. Zvlnění proudu při $D = 0{,}5$ a 24 V *[vlastní výpočet]*:
+
+$$
+\Delta I = \frac{U_{DD}D(1-D)}{Lf} = 0{,}68\ \text A
+$$
 
 - **Mrtvá doba** (dead time) brání současnému sepnutí obou tranzistorů, ale způsobuje zkreslení *[mimo podklady předmětu]*.
 - Zpětná vazba potlačí zkreslení i vliv napájení. Bez ní se rušení z napájení přenáší na výstup přímo *[mimo podklady předmětu]*.

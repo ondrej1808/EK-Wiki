@@ -18,7 +18,9 @@ $$
 >
 > **SNR ideálního převodníku** pro sinus přes celý rozsah: $U_{ef} = \dfrac{2^nq/2}{\sqrt2}$ [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2), *[vlastní výpočet]*,
 >
-> $$SNR = 20\log\frac{2^nq/(2\sqrt2)}{q/\sqrt{12}} = 20\log\left(2^n\sqrt{1{,}5}\right) = \boxed{6{,}02\,n+1{,}76\ \text{dB}}$$
+> $$\begin{aligned}SNR &= 20\log\frac{2^nq/(2\sqrt2)}{q/\sqrt{12}}\\&= 20\log\left(2^n\sqrt{1{,}5}\right)\end{aligned}$$
+>
+> $$\boxed{SNR = 6{,}02\,n+1{,}76\ \text{dB}}$$
 >
 > *Zdroj: [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2); odvození vlastní*
 >
@@ -75,7 +77,11 @@ Referenční přímka:
 - **best-fit** (nejmenší čtverce): s $K_1 = \sum i$, $K_2 = \sum S$, $K_3 = \sum i^2$, $K_4 = \sum iS$ [[57, s. 7]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945#page=7)
 
 $$
-gain = \frac{NK_4-K_1K_2}{NK_3-K_1^2},\qquad offset = \frac{K_2}{N}-gain\frac{K_1}{N}
+gain = \frac{NK_4-K_1K_2}{NK_3-K_1^2}
+$$
+
+$$
+offset = \frac{K_2}{N}-gain\frac{K_1}{N}
 $$
 
 *Zdroj: [[57, s. 7]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945#page=7)*
@@ -92,16 +98,36 @@ $$
 
 4bitový DAC, kódy −8 až 7 ($i = 0\ldots15$, $i = 8$ odpovídá 0 V), ideální zisk 100 mV/bit. Úrovně [mV]: −780, −705, −530, −455, −400, −325, −150, −75, 120, 195, 370, 445, 500, 575, 750, 825 [[57, s. 14]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945#page=14).
 
-**Koncové body:** $gain = \frac{825-(-780)}{15} = 107$ mV/bit. Chyba zisku $\frac{107}{100}-1 = +7$ %. Pro $i = 8$: $-780+8\cdot107 = 76$ mV → offset 76 mV *[vlastní výpočet]*.
+**Koncové body** *[vlastní výpočet]*. Zisk, chyba zisku a offset (úroveň pro $i = 8$):
+
+$$
+gain = \frac{825-(-780)}{15} = 107\ \text{mV/bit}
+$$
+
+$$
+\frac{107}{100}-1 = +7\ \%
+$$
+
+$$
+-780+8\cdot107 = 76\ \text{mV}
+$$
 
 **Best-fit:** $K_1 = 120$, $K_2 = 360$, $K_3 = 1240$, $K_4 = 39\,880$, $N = 16$ *[vlastní výpočet]*
 
 $$
-gain = \frac{16\cdot39880-120\cdot360}{16\cdot1240-120^2} = \frac{594\,880}{5440} = 109{,}35\ \text{mV/bit}
+gain = \frac{16\cdot39880-120\cdot360}{16\cdot1240-120^2} = \frac{594\,880}{5440}
 $$
 
 $$
-offset = 22{,}5-109{,}35\cdot7{,}5 = -797{,}65\ \text{mV},\quad \text{DAC offset} = 8\,gain+offset = 77{,}2\ \text{mV}
+gain = 109{,}35\ \text{mV/bit}
+$$
+
+$$
+\begin{aligned}offset &= 22{,}5-109{,}35\cdot7{,}5\\&= -797{,}65\ \text{mV}\end{aligned}
+$$
+
+$$
+\begin{aligned}\text{DAC offset} &= 8\,gain+offset\\&= 77{,}2\ \text{mV}\end{aligned}
 $$
 
 *[vlastní výpočet podle [[57, s. 7–8]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=404945#page=7)]*
@@ -122,7 +148,11 @@ Chyba zisku +9,35 %, chyba offsetu +77,2 mV *[vlastní výpočet]*.
 | DNL [LSB] | −0,30 | 0,64 | −0,30 | −0,49 | −0,30 | 0,64 | −0,30 | – |
 | INL [LSB] | 0,41 | 0,11 | **0,75** | 0,45 | −0,04 | −0,34 | 0,30 | 0 |
 
-Výsledek: $DNL_{max} = 0{,}82$ LSB, $INL_{max} = \pm0{,}75$ LSB, **monotónní** (všechny kroky kladné). S přímkou best-fit: $DNL_{max} = 0{,}78$, $INL_{max} = \pm0{,}68$ LSB *[vlastní výpočet]*.
+Výsledek *[vlastní výpočet]*:
+
+- koncové body: $DNL_{max} = 0{,}82$ LSB, $INL_{max} = \pm0{,}75$ LSB,
+- best-fit: $DNL_{max} = 0{,}78$ LSB, $INL_{max} = \pm0{,}68$ LSB,
+- převodník je **monotónní** (všechny kroky kladné).
 
 ![Charakteristika, DNL a INL příkladu](magistr/B2M31IASA/img/dac_inl_dnl.png)
 
@@ -146,7 +176,11 @@ U A/D se neměří úrovně, ale **kódové hrany** $U(c)$: napětí, při kter�
 *Překresleno podle: [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4); [[30, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCextraction_present_cz_rev2.pdf&page=6)*
 
 $$
-DNL(c) = \frac{U(c+1)-U(c)}{U_{LSB}}-1,\qquad INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}}
+DNL(c) = \frac{U(c+1)-U(c)}{U_{LSB}}-1
+$$
+
+$$
+INL(c) = \frac{U(c)-U_{id}(c)}{U_{LSB}}
 $$
 
 *Zdroj: [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4)*

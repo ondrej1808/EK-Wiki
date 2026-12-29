@@ -82,7 +82,17 @@ $$
 - **Pól** dělá odpor zdroje signálu $R_s$ s kapacitami hradla [[54, s. 187]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md).
 - **Nula** $g_m/C_{GD}$ leží v **pravé** polorovině: signál projde přes $C_{GD}$ přímo na výstup a fáze se dál zpožďuje [[54, s. 187]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md).
 
-**Příklad:** $R_s = 1$ kΩ, $C_{GS} = 100$ fF, $C_{GD} = 20$ fF, $g_m = 632$ µS → pól 1,3 GHz, nula 5 GHz. V praxi proto pásmo omezí spíš kapacita na výstupu *[vlastní výpočet]*.
+**Příklad:** $R_s = 1$ kΩ, $C_{GS} = 100$ fF, $C_{GD} = 20$ fF, $g_m = 632$ µS. Pól a nula *[vlastní výpočet]*:
+
+$$
+f_p = \frac{1}{2\pi R_s(C_{GS}+C_{GD})} = 1{,}3\ \text{GHz}
+$$
+
+$$
+f_z = \frac{g_m}{2\pi C_{GD}} = 5\ \text{GHz}
+$$
+
+V praxi proto pásmo omezí spíš kapacita na výstupu *[vlastní výpočet]*.
 
 **Zdroje ke kapitole**
 

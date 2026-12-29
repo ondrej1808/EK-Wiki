@@ -65,7 +65,10 @@ Modelujeme diodu pomocí přímého a zpětného proudu. Přímý proud $i_{1F}$
 Pro představu (složité vztahy se podle osnovy znát nemusí, [[60, s. 13–14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Diode6.pdf&page=13)):
 
 $$
-i_{1F} = k_i\, i_1' + k_g\, i_r, \qquad
+i_{1F} = k_i\, i_1' + k_g\, i_r
+$$
+
+$$
 i_{1R} = I_B\, e^{-\frac{v_{AC}+V_B}{n_B v_T}} + I_{Bl}\, e^{-\frac{v_{AC}+V_B}{n_{Bl} v_T}}
 $$
 

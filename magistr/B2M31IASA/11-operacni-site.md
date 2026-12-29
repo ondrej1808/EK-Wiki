@@ -66,7 +66,17 @@ $$
 
 *Zdroj: [[12, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=10)*
 
-**Příklad:** $R = 100$ kΩ, $R_1 = R_3 = 100$ kΩ, $R_2 = 2{,}04$ kΩ → $R_{ekv} \approx 5{,}1$ MΩ, $G \approx -51$. Cena: roste šumový zisk, tedy i offset a šum na výstupu *[vlastní výpočet]*.
+**Příklad:** $R = 100$ kΩ, $R_1 = R_3 = 100$ kΩ, $R_2 = 2{,}04$ kΩ *[vlastní výpočet]*:
+
+$$
+R_{ekv} = 100+100+\frac{100\cdot100}{2{,}04} \approx 5100\ \text{k}\Omega
+$$
+
+$$
+G = -\frac{R_{ekv}}{R} \approx -51
+$$
+
+Cena: roste šumový zisk, tedy i offset a šum na výstupu *[vlastní výpočet]*.
 
 **Zdroje ke kapitole**
 
@@ -110,20 +120,36 @@ $$
 
 *Zdroj: [[12, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=23)*
 
-Statická chyba: $\varepsilon_0 \approx -1/(\beta A_0)$. **Příklad:** $A_0 = 10^5$, $1/\beta = 10$ → $\varepsilon_0 = -0{,}01$ % *[vlastní výpočet podle* [[12, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=23)*]*.
+Statická chyba *[vlastní výpočet podle* [[12, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=23)*]*:
+
+$$
+\varepsilon_0 \approx -\frac{1}{\beta A_0}
+$$
+
+**Příklad:** $A_0 = 10^5$, $1/\beta = 10$ *[vlastní výpočet]*:
+
+$$
+\varepsilon_0 = -\frac{10}{10^5} = -0{,}01\ \%
+$$
 
 ### Mezní kmitočet
 
 Dosadíme $A = A_0\omega_0/(p+\omega_0)$ [[12, s. 26]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=26):
 
 $$
-G = G_I\frac{\beta A_0\omega_0}{p+\omega_0+\beta A_0\omega_0} \approx \frac{G_I}{1+p/\omega_c},\qquad
+G = G_I\frac{\beta A_0\omega_0}{p+\omega_0+\beta A_0\omega_0} \approx \frac{G_I}{1+p/\omega_c}
+$$
+
+$$
 \boxed{f_c = f_0(1+\beta A_0) \approx \beta f_T}
 $$
 
 *Vlastní odvození z: [[12, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=16); [[12, s. 26–27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=26)*
 
-**Příklad:** $f_T = 1$ MHz, zisk +10 → $f_c = 100$ kHz; zisk −10 ($1/\beta = 11$) → $f_c = 90{,}9$ kHz *[vlastní výpočet]*.
+**Příklad:** $f_T = 1$ MHz *[vlastní výpočet]*:
+
+- zisk +10: $1/\beta = 10$, tedy $f_c = 100$ kHz,
+- zisk −10: $1/\beta = 11$, tedy $f_c = 90{,}9$ kHz.
 
 Chyba **amplitudy** pro $f \ll f_c$: $|G|/|G_I| = 1/\sqrt{1+(f/f_c)^2} \approx 1 - \frac12\left(\frac{f}{f_c}\right)^2$, tedy *[vlastní výpočet]*
 
@@ -148,7 +174,7 @@ Pro $f = f_c/10$ je to už −0,5 %. Pokles o 3 dB na $f_c$ je pro přesné obvo
 *Vlastní schéma podle: [[12, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=19); [[12, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=22)*
 
 $$
-U_{o,os} = U_{os}\left(1+\frac{R_2}{R_1}\right) + I_B^- R_2 - I_B^+ R_3\left(1+\frac{R_2}{R_1}\right)
+\begin{aligned}U_{o,os} =\;& U_{os}\left(1+\frac{R_2}{R_1}\right) + I_B^- R_2\\&- I_B^+ R_3\left(1+\frac{R_2}{R_1}\right)\end{aligned}
 $$
 
 *Zdroj: [[12, s. 19]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=19)*
@@ -163,7 +189,13 @@ $$
 
 *Zdroj: [[12, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=20)*
 
-Zbude $I_{OS}R_2$. **Příklad:** $R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $U_{os} = 1$ mV, $I_B = 80$ nA, $I_{OS} = 20$ nA: příspěvek $U_{os}$ je 11 mV, $I_B$ bez kompenzace 8 mV, s $R_3 = 9{,}09$ kΩ jen 2 mV [[12, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=21), *[vlastní výpočet]*.
+Zbude $I_{OS}R_2$ [[12, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=21).
+
+**Příklad** *[vlastní výpočet podle* [[12, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=21)*]*: $R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $U_{os} = 1$ mV, $I_B = 80$ nA, $I_{OS} = 20$ nA. Příspěvky na výstupu:
+
+- $U_{os}$: $1\ \text{mV}\cdot11 = 11$ mV,
+- $I_B$ bez kompenzace: $80\ \text{nA}\cdot100\ \text{k}\Omega = 8$ mV,
+- s $R_3 = 9{,}09$ kΩ zbude $I_{OS}$: $20\ \text{nA}\cdot100\ \text{k}\Omega = 2$ mV.
 
 **Zdroje ke kapitole**
 
@@ -227,7 +259,7 @@ Podle [[33, s. 21]](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resourc
 
 **Příklad (MAA748, G = 10, skok 1 V, ε = 0,01 %, $f_c$ = 700 kHz, S = 6 V/µs):**
 
-1. $\tau_c = 1/(2\pi\cdot 700\,\text{k}) = 0{,}227$ µs; bez vlivu $S$ by bylo $t_s = 9{,}21\cdot0{,}227 = 2{,}09$ µs [[33, s. 22]](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=22), *[vlastní výpočet]*.
+1. Časová konstanta: $\tau_c = \frac{1}{2\pi\cdot 700\ \text{kHz}} = 0{,}227$ µs [[33, s. 22]](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=22), *[vlastní výpočet]*. Bez vlivu $S$ by ustálení trvalo $t_s = 9{,}21\,\tau_c = 2{,}09$ µs *[vlastní výpočet]*.
 2. Počáteční strmost $10/0{,}227 = 44$ V/µs > 6 V/µs, uplatní se přeběh [[33, s. 22]](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=22).
 3. $t_x = 10/6 - 0{,}227 = 1{,}44$ µs [[33, s. 22]](https://moodle.fel.cvut.cz/pluginfile.php/584304/mod_resource/content/2/Prednasky/2._tyden/IAS-operacni_site.pdf#page=22).
 4. $t_s = 1{,}44 + 0{,}227\ln\frac{6\cdot0{,}227}{10^{-4}\cdot10} = 1{,}44+0{,}227\cdot7{,}22 = 3{,}08$ µs *[vlastní výpočet]*.

@@ -30,7 +30,15 @@ Skupiny parametrů: **statické** ($A_0$, $R_d$, $R_{cm}$, $R_o$), **dynamické*
 *Překresleno podle: [[45, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=2)*
 
 $$
-A(p) = \frac{A_0}{1+p/\omega_0} = \frac{A_0\,\omega_0}{p+\omega_0},\qquad \omega_0 = \frac{1}{R_T C_T},\qquad \boxed{f_T = A_0 f_0}
+A(p) = \frac{A_0}{1+p/\omega_0} = \frac{A_0\,\omega_0}{p+\omega_0}
+$$
+
+$$
+\omega_0 = \frac{1}{R_T C_T}
+$$
+
+$$
+\boxed{f_T = A_0 f_0}
 $$
 
 *Zdroj: [[46, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Obvody_OZ_CZ_new.pdf&page=5); [[45, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=2)*
@@ -102,7 +110,11 @@ $$
 - Potlačení ve druhém stupni omezuje souběh čtyř odporů *[vlastní úvaha]*.
 - Zisk se nastavuje jediným odporem $R_G$, vstupy mají velkou impedanci [[45, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=6).
 
-**Příklad:** $R_1 = 25$ kΩ, $R_G = 505$ Ω, $R_3 = R_5$ → $A = 100$ *[vlastní výpočet]*.
+**Příklad:** $R_1 = 25$ kΩ, $R_G = 505$ Ω, $R_3 = R_5$ *[vlastní výpočet]*:
+
+$$
+A = 1+\frac{2\cdot25\,000}{505} = 100
+$$
 
 Integrované verze v proudovém módu (např. AD8237) převádějí vstupní i zpětnovazební rozdíl na proudy a porovnávají je. CMRR pak **nezávisí na souběhu odporů**, ale na výstupních impedancích proudových zdrojů ([[45, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P1-OA_1b.pdf&page=7), [[44, s. 588–592]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md)).
 

@@ -35,7 +35,7 @@
      "id": "bjt-60mv",
      "typ": "odhad",
      "otazka": "O kolik milivoltů vzroste $U_{BE}$, když kolektorový proud stoupne desetkrát? Teplota je 300 K.",
-     "jadro": "$\\Delta U_{BE} = U_T\\ln 10 = 25{,}85\\cdot 2{,}303 \\approx$ **60 mV**.",
+     "jadro": "$$\\Delta U_{BE} = U_T\\ln 10$$$$25{,}85\\ \\text{mV}\\cdot 2{,}303 = 59{,}5\\ \\text{mV}$$Tedy asi **60 mV**.",
      "body": [
       "$U_{BE}$ bývá 0,6–0,7 V",
       "při stálém proudu klesá s teplotou asi o 2 mV/K"
@@ -46,7 +46,7 @@
      "id": "bjt-gm",
      "typ": "vzorec",
      "otazka": "Napiš strmost $g_m$, vstupní odpor $r_\\pi$ a výstupní odpor $r_o$ bipolárního tranzistoru v aktivním režimu.",
-     "jadro": "$g_m = \\frac{I_C}{U_T} \\approx 40\\,I_C$, $\\quad r_\\pi = \\frac{\\beta}{g_m}$, $\\quad r_o = \\frac{U_A}{I_C}$ ($U_A$ je Earlyho napětí).",
+     "jadro": "Strmost:$$g_m = \\frac{I_C}{U_T} \\approx 40\\,I_C$$Vstupní odpor:$$r_\\pi = \\frac{\\beta}{g_m}$$Výstupní odpor ($U_A$ je Earlyho napětí):$$r_o = \\frac{U_A}{I_C}$$",
      "body": [
       "strmost = změna $I_C$ na změnu $U_{BE}$, jednotka siemens",
       "$r_\\pi$ je odpor mezi bází a emitorem, $r_o$ mezi kolektorem a emitorem"
@@ -58,7 +58,7 @@
      "id": "bjt-gm-cislo",
      "typ": "odhad",
      "otazka": "Tranzistor má $I_C = 1$ mA, $\\beta = 100$ a $U_A = 100$ V. Spočítej $g_m$, $r_\\pi$ a $r_o$ při 300 K.",
-     "jadro": "$g_m = \\frac{1\\,\\text{mA}}{25{,}85\\,\\text{mV}} \\approx$ **39 mS**, $r_\\pi = \\frac{100}{0{,}0387} \\approx$ **2,6 kΩ**, $r_o = \\frac{100\\,\\text{V}}{1\\,\\text{mA}} =$ **100 kΩ**.",
+     "jadro": "$$g_m = \\frac{1\\,\\text{mA}}{25{,}85\\,\\text{mV}} = 39\\ \\text{mS}$$$$r_\\pi = \\frac{100}{38{,}7\\ \\text{mS}} = 2{,}6\\ \\text{k}\\Omega$$$$r_o = \\frac{100\\,\\text{V}}{1\\,\\text{mA}} = 100\\ \\text{k}\\Omega$$",
      "zdroj": "Mimo podklady (dopočítaný příklad)"
     }
    ]
@@ -199,7 +199,7 @@
      "typ": "vysvetli",
      "obrazek": "magistr/B2M31IASA/img/prip_mos.svg",
      "otazka": "Co je $U_{DS,sat}$ a na čem závisí v silné a ve slabé inverzi?",
-     "jadro": "Nejmenší $U_{DS}$, při kterém je MOSFET v saturaci. **Silná inverze:** $U_{DS,sat} = U_{GS}-U_{T0} = \\sqrt{\\frac{2I_D}{K'W/L}}$. **Slabá:** asi $4U_T \\approx 0{,}1$ V.",
+     "jadro": "Nejmenší $U_{DS}$, při kterém je MOSFET v saturaci. **Silná inverze:**$$U_{DS,sat} = U_{GS}-U_{T0} = \\sqrt{\\frac{2I_D}{K'W/L}}$$**Slabá inverze:** asi $4U_T \\approx 0{,}1$ V.",
      "body": [
       "širší kanál nebo menší proud ho zmenší",
       "$U_{CE,sat}$ u BJT je naproti tomu skoro pevné, asi 0,2 V"
@@ -210,7 +210,7 @@
      "id": "mos-udssat-cislo",
      "typ": "odhad",
      "otazka": "Tranzistor v silné inverzi má $I_D = 100$ µA a $K'\\frac{W}{L} = 2$ mA/V². Jaké je $U_{DS,sat}$?",
-     "jadro": "$U_{DS,sat} = \\sqrt{\\frac{2\\cdot 100\\,\\mu\\text{A}}{2\\,\\text{mA/V}^2}} = \\sqrt{0{,}1} \\approx$ **0,32 V**.",
+     "jadro": "$$U_{DS,sat} = \\sqrt{\\frac{2I_D}{K'W/L}}$$$$\\sqrt{\\frac{2\\cdot 100\\,\\mu\\text{A}}{2\\,\\text{mA/V}^2}} = \\sqrt{0{,}1}\\ \\text V$$Vyjde asi **0,32 V**.",
      "zdroj": "Mimo podklady (dopočítaný příklad)"
     },
     {
@@ -338,7 +338,7 @@
      "typ": "odhad",
      "zkouska": "2",
      "otazka": "Kolik procent rozsahu a kolik dB dynamiky odpovídá 12 bitům? Kolik mV je 1 LSB při rozsahu 5 V?",
-     "jadro": "$1/2^{12} \\approx$ **0,024 %** (přednáška zaokrouhluje na 0,025 %), dynamika $20\\log 2^{12} \\approx$ **72 dB**, $5\\,\\text{V}/4096 \\approx$ **1,2 mV**.",
+     "jadro": "**Rozlišení** (přednáška zaokrouhluje na 0,025 %):$$\\frac{1}{2^{12}} = 0{,}024\\ \\%$$**Dynamika:**$$20\\log 2^{12} = 72\\ \\text{dB}$$**1 LSB:**$$\\frac{5\\,\\text{V}}{4096} = 1{,}2\\ \\text{mV}$$",
      "body": [
       "LSB = nejméně významný bit, nejmenší krok převodníku",
       "přibližně 6 dB na každý bit"
@@ -363,7 +363,7 @@
      "zkouska": "3",
      "obrazek": "magistr/B2M31IASA/img/cm_dvojbran.svg",
      "otazka": "Napiš proudový přenos $P_I = I_L/I_g$ soustavy v proudovém módu a jeho ideální případ.",
-     "jadro": "$P_I = \\beta_K\\cdot\\frac{1}{1+Y_gZ_{inK}}\\cdot\\frac{1}{1+Y_{outK}Z_L}$. Pro $Z_{inK} = 0$ a $Z_{outK} = \\infty$ je $P_I = \\beta_K$.",
+     "jadro": "$$P_I = \\beta_K\\cdot\\frac{1}{1+Y_gZ_{inK}}\\cdot\\frac{1}{1+Y_{outK}Z_L}$$Pro $Z_{inK} = 0$ a $Z_{outK} = \\infty$ je $P_I = \\beta_K$.",
      "body": [
       "$Y_g$: vodivost zdroje, $Z_L$: zátěž",
       "$Y_{outK} = 1/Z_{outK}$"
@@ -435,7 +435,7 @@
      "typ": "odhad",
      "zkouska": "4",
      "otazka": "Síť: 10 V přes 2 kΩ do uzlu, z něj 6 kΩ a 6 kΩ paralelně na zem. Jaký je $U_o/U_{in}$ a jaký $I_o/I_{in}$ přidružené sítě?",
-     "jadro": "$6 \\parallel 6 = 3$ kΩ, $\\frac{U_o}{U_{in}} = \\frac{3}{2+3} =$ **0,6** (6 V). V přidružené síti stejné odpory tvoří dělič proudu a $\\frac{I_o}{I_{in}}$ je také **0,6**.",
+     "jadro": "Paralelní odpory: $6 \\parallel 6 = 3$ kΩ. **Původní síť je dělič napětí:**$$\\frac{U_o}{U_{in}} = \\frac{3}{2+3} = 0{,}6$$Z 10 V je tedy **6 V**. **Přidružená síť** má stejné odpory a tvoří dělič proudu:$$\\frac{I_o}{I_{in}} = \\frac{3}{2+3} = 0{,}6$$",
      "body": [
       "10 V se nahradí zkratem, jeho proud je $I_o$",
       "$I_{in}$ se přivede do původního výstupu"
@@ -614,7 +614,7 @@
      "typ": "odhad",
      "zkouska": "8",
      "otazka": "Translineární kvadrátor má $I_x = 200$ µA a $I_u = 100$ µA. Jaký je výstupní proud? Co vznikne, když T1 a T2 povedou různé proudy?",
-     "jadro": "$I_o = \\frac{200^2}{100} =$ **400 µA**. S různými proudy vznikne násobička a dělička $I_o = \\frac{I_xI_y}{I_u}$.",
+     "jadro": "$$I_o = \\frac{I_x^2}{I_u} = \\frac{200^2}{100} = 400\\ \\mu\\text{A}$$S různými proudy vznikne násobička a dělička:$$I_o = \\frac{I_xI_y}{I_u}$$",
      "body": [
       "proudy musí být kladné, násobí tedy jen v jednom kvadrantu",
       "čtyři kvadranty zvládne Gilbertova buňka"
@@ -640,7 +640,7 @@
      "zkouska": "9",
      "obrazek": "magistr/B2M31IASA/img/cm_zakladni.svg",
      "otazka": "Jak velkou chybu od proudů báze má bipolární zrcadlo se stejnými tranzistory a $\\beta = 50$?",
-     "jadro": "$\\frac{I_2}{I_1} = \\frac{1}{1+2/\\beta} = \\frac{1}{1{,}04} = 0{,}9615$, chyba asi **−3,85 %**.",
+     "jadro": "$$\\frac{I_2}{I_1} = \\frac{1}{1+2/\\beta}$$$$\\frac{1}{1{,}04} = 0{,}9615$$Chyba je asi **−3,85 %**.",
      "proc": "Vstupní proud napájí kromě kolektoru T1 i obě báze, proto jsou v něm dva bázové proudy navíc. U MOS hradlem proud neteče.",
      "zdroj": "Current_Mirrors_EN.pdf, s. 3–10"
     }
@@ -871,7 +871,7 @@
      "typ": "odhad",
      "zkouska": "13",
      "otazka": "$R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $I_b = 80$ nA, $I_{os} = 20$ nA. Jak se vyvážením změní chyba výstupu od vstupních proudů a jaké bude $R_3$?",
-     "jadro": "Bez vyvážení $I_bR_2 =$ **8 mV**, s vyvážením $I_{os}R_2 =$ **2 mV**. $R_3 = 10 \\parallel 100 =$ **9,1 kΩ**.",
+     "jadro": "**Bez vyvážení:** $I_bR_2 =$ **8 mV**. **S vyvážením:** $I_{os}R_2 =$ **2 mV**. Vyvažovací odpor:$$R_3 = \\frac{10\\cdot 100}{10+100}\\ \\text{k}\\Omega = 9{,}1\\ \\text{k}\\Omega$$",
      "body": [
       "u unipolárních vstupů (pA) nemá vyvážení smysl"
      ],
@@ -895,7 +895,7 @@
      "zkouska": "14",
      "obrazek": "magistr/B2M31IASA/img/oz_asymptoty.svg",
      "otazka": "Jak souvisí zesílení neinvertujícího zapojení s OZ a jeho šířka pásma?",
-     "jadro": "$f_c \\approx \\beta f_T$, a protože $G = 1/\\beta$, je součin stálý: $G\\cdot f_c \\approx f_T$. Desetkrát větší zisk znamená desetkrát menší pásmo.",
+     "jadro": "Mezní kmitočet sítě je $f_c \\approx \\beta f_T$ a zisk $G = 1/\\beta$. Součin je proto stálý:$$G\\cdot f_c \\approx f_T$$Desetkrát větší zisk znamená desetkrát menší pásmo.",
      "body": [
       "graficky: průsečík $|A|$ s přímkou $1/\\beta$"
      ],
@@ -906,7 +906,7 @@
      "typ": "odhad",
      "zkouska": "14",
      "otazka": "OZ má $f_T = 1$ MHz. Jaké je pásmo při neinvertujícím zisku +10 a při invertujícím zisku −10?",
-     "jadro": "Zisk +10: $1/\\beta = 10$, $f_c =$ **100 kHz**. Zisk −10: $1/\\beta = 1+10 = 11$, $f_c \\approx$ **90,9 kHz**.",
+     "jadro": "**Zisk +10**, $1/\\beta = 10$:$$f_c = \\frac{1\\ \\text{MHz}}{10} = 100\\ \\text{kHz}$$**Zisk −10**, $1/\\beta = 1+10 = 11$:$$f_c = \\frac{1\\ \\text{MHz}}{11} = 90{,}9\\ \\text{kHz}$$",
      "proc": "O pásmu rozhoduje $1/\\beta$, ne samotný zisk. U invertujícího zapojení je $1/\\beta = 1+|G|$.",
      "zdroj": "IAS_operacni_site_prezentace_CZ.pdf, s. 24–28; příklad doplněný"
     }
@@ -921,7 +921,7 @@
      "zkouska": "15",
      "obrazek": "magistr/B2M31IASA/img/ccii.svg",
      "otazka": "Jaké svorky má proudový konvejor a jaké vztahy ho definují?",
-     "jadro": "Trojbran se svorkami **Y, X, Z**: $U_X = U_Y$, $I_Y = \\alpha I_X$, $I_Z = \\pm I_X$. Všechny proudy jsou kladné dovnitř.",
+     "jadro": "Trojbran se svorkami **Y, X, Z**:$$U_X = U_Y$$$$I_Y = \\alpha I_X$$$$I_Z = \\pm I_X$$Všechny proudy jsou kladné dovnitř.",
      "body": [
       "Y: řídicí napětí, X: vstup proudu, Z: výstup proudu",
       "znaménko $I_Z$ rozlišuje konvejor + a −"
@@ -933,7 +933,7 @@
      "typ": "vysvetli",
      "zkouska": "15",
      "otazka": "Čím se liší konvejory první, druhé a třetí generace (CCI, CCII, CCIII)?",
-     "jadro": "Proudem svorky Y. **CCI:** $I_Y = I_X$. **CCII:** $I_Y = 0$. **CCIII:** $I_Y = -I_X$.",
+     "jadro": "Proudem svorky Y:$$\\text{CCI:}\\quad I_Y = I_X$$$$\\text{CCII:}\\quad I_Y = 0$$$$\\text{CCIII:}\\quad I_Y = -I_X$$",
      "body": [
       "$Z_Y$: u CCII nekonečná, u CCI a CCIII malá",
       "$Z_X\\to 0$ a $Z_Z\\to\\infty$ u všech",
@@ -987,7 +987,7 @@
      "zkouska": "16",
      "obrazek": "magistr/B2M31IASA/img/cfa_struktura.svg",
      "otazka": "Napiš základní vztah pro zesílení transimpedančního zesilovače: kmitočtovou závislost na $R_T$ a $C_C$.",
-     "jadro": "$\\frac{U_o}{I_-} = Z_T(j\\omega) = \\frac{R_T}{1+j\\omega R_TC_C}$, pól $f_0 = \\frac{1}{2\\pi R_TC_C}$.",
+     "jadro": "$$\\frac{U_o}{I_-} = Z_T(j\\omega) = \\frac{R_T}{1+j\\omega R_TC_C}$$Pól:$$f_0 = \\frac{1}{2\\pi R_TC_C}$$",
      "body": [
       "pod $f_0$ je zisk $R_T$ (v ohmech), nad ním klesá o 20 dB/dek",
       "napěťové zesílení bez zpětné vazby: $A = Z_T/R_x$",
@@ -1026,7 +1026,7 @@
      "typ": "odhad",
      "zkouska": "17",
      "otazka": "CFOA má $C_C = 5$ pF, $R_x = 50$ Ω, $R_2 = 1$ kΩ. Jaké je pásmo pro zisk 2 a pro zisk 10?",
-     "jadro": "$f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$. Pro $G = 2$: **28,9 MHz**, pro $G = 10$: **21,2 MHz**.",
+     "jadro": "$$f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$$Pro $G = 2$ vyjde **28,9 MHz**, pro $G = 10$ **21,2 MHz**.",
      "body": [
       "běžný OZ by při stejné změně zisku klesl pětkrát"
      ],
@@ -1216,7 +1216,7 @@
      "typ": "odhad",
      "zkouska": "21",
      "otazka": "$n = 1{,}3$, $\\mu C_{ox} = 200$ µA/V², $W/L = 10$, $I_D = 100$ nA. Jaké je $I_{lim}$, $IC$ a režim?",
-     "jadro": "$I_{lim} = 2\\cdot 1{,}3\\cdot(25{,}85\\,\\text{mV})^2\\cdot 2\\,\\text{mA/V}^2 \\approx$ **3,5 µA**, $IC \\approx$ **0,03**, tedy slabá inverze.",
+     "jadro": "$$I_{lim} = 2nU_T^2\\,\\mu C_{ox}\\frac WL$$$$2\\cdot 1{,}3\\cdot(25{,}85\\,\\text{mV})^2\\cdot 2\\,\\tfrac{\\text{mA}}{\\text V^2} = 3{,}5\\ \\mu\\text{A}$$$$IC = \\frac{I_D}{I_{lim}} = \\frac{0{,}1}{3{,}5} = 0{,}03$$Je menší než 0,1, tedy **slabá inverze**.",
      "zdroj": "Mimo podklady (příklad k Micropower_circuits_lecture_1.2.pdf)"
     }
    ]
@@ -1240,8 +1240,9 @@
      "id": "q22-proc",
      "typ": "vzorec",
      "zkouska": "22",
+     "obrazek": "magistr/B2M31IASA/img/par_zrcadlo_rezim.svg",
      "otazka": "Napiš, jak se rozdíl prahových napětí $\\sigma_T$ projeví v chybě proudu zrcadla a v offsetu páru.",
-     "jadro": "Zrcadlo: $\\sigma\\left(\\frac{\\Delta I}{I}\\right) = \\sqrt{\\sigma_\\beta^2+\\left(\\frac{g_m}{I_D}\\sigma_T\\right)^2}$. Pár: $\\sigma(\\Delta U_G) = \\sqrt{\\sigma_T^2+\\left(\\frac{I_D}{g_m}\\sigma_\\beta\\right)^2}$.",
+     "jadro": "**Zrcadlo** (chyba proudu):$$\\sigma\\left(\\frac{\\Delta I}{I}\\right) = \\sqrt{\\sigma_\\beta^2+\\left(\\frac{g_m}{I_D}\\sigma_T\\right)^2}$$**Pár** (offset):$$\\sigma(\\Delta U_G) = \\sqrt{\\sigma_T^2+\\left(\\frac{I_D}{g_m}\\sigma_\\beta\\right)^2}$$",
      "body": [
       "$\\sigma_\\beta$: relativní rozdíl proudových činitelů $\\beta$"
      ],
@@ -1253,7 +1254,7 @@
      "typ": "odhad",
      "zkouska": "22",
      "otazka": "Dva tranzistory zrcadla mají prahová napětí rozdílná o 5 mV. O kolik procent se liší jejich proudy ve slabé inverzi ($nU_T$ = 40 mV)?",
-     "jadro": "$\\frac{\\Delta I}{I} \\approx \\frac{g_m}{I_D}\\,\\Delta U_{T0} = \\frac{5\\text{ mV}}{40\\text{ mV}} =$ **12,5 %**.",
+     "jadro": "$$\\frac{\\Delta I}{I} \\approx \\frac{g_m}{I_D}\\,\\Delta U_{T0}$$$$\\frac{5\\text{ mV}}{40\\text{ mV}} = 12{,}5\\ \\%$$",
      "body": [
       "v silné inverzi je $\\frac{g_m}{I_D}$ asi desetkrát menší, chyba proto klesne asi na 2 %",
       "výhodou slabé inverze je, že zrcadlu stačí $U_{DS} \\approx 100$ mV"
@@ -1306,7 +1307,7 @@
      "typ": "odhad",
      "zkouska": "23",
      "otazka": "Pár ve slabé inverzi ($n = 1{,}3$) má celkový proud $I_0 = 1$ µA, $C_c = 2$ pF. Jaké je $g_{m1}$, $GBW$ a $SR$?",
-     "jadro": "$g_{m1} = \\frac{0{,}5\\,\\mu\\text{A}}{1{,}3\\cdot 25{,}85\\,\\text{mV}} \\approx$ **14,9 µS**, $GBW \\approx$ **1,18 MHz**, $SR =$ **0,5 V/µs**.",
+     "jadro": "$$g_{m1} = \\frac{I_0/2}{nU_T}$$$$\\frac{0{,}5\\,\\mu\\text{A}}{1{,}3\\cdot 25{,}85\\,\\text{mV}} = 14{,}9\\ \\mu\\text{S}$$$$GBW = \\frac{g_{m1}}{2\\pi C_c} = 1{,}18\\ \\text{MHz}$$$$SR = \\frac{I_0}{C_c} = 0{,}5\\ \\text{V}/\\mu\\text{s}$$",
      "body": [
       "každým tranzistorem páru teče polovina $I_0$"
      ],
@@ -1347,7 +1348,7 @@
      "typ": "odhad",
      "zkouska": "24",
      "otazka": "$dU_{EB}/dT = -2$ mV/K a poměr proudových hustot je 10. Jaké musí být $K$?",
-     "jadro": "Drift $\\Delta U_{EB}$ je $\\frac{k}{q}\\ln 10 \\approx 0{,}198$ mV/K, proto $K = \\frac{2}{0{,}198} \\approx$ **10**.",
+     "jadro": "Růst $\\Delta U_{EB}$ s teplotou:$$\\frac{k}{q}\\ln 10 = 0{,}198\\ \\text{mV/K}$$Zesílení, které vyrovná pokles 2 mV/K:$$K = \\frac{2}{0{,}198} \\approx 10$$",
      "body": [
       "kontrola: $0{,}65+10{,}1\\cdot 0{,}0595 \\approx 1{,}25$ V"
      ],
@@ -1558,7 +1559,7 @@
      "typ": "odhad",
      "zkouska": "30",
      "otazka": "Kolik časových konstant musí trvat zápis do buňky SI, aby chyba ustálení klesla na 0,1 %?",
-     "jadro": "Z $e^{-t/\\tau} = 0{,}001$ plyne $t = \\tau\\ln 1000 \\approx$ **6,9 τ**.",
+     "jadro": "$$e^{-t/\\tau} = 0{,}001$$$$t = \\tau\\ln 1000 = 6{,}9\\,\\tau$$",
      "body": [
       "$\\tau = C_{gs}/g_m$"
      ],
@@ -1620,7 +1621,7 @@
      "typ": "odhad",
      "zkouska": "32",
      "otazka": "Zdvojovač má $U_{in} = 3{,}3$ V, $C_1 = 1$ µF, $f = 100$ kHz a odběr 1 mA. Jaký je výstupní odpor a napětí?",
-     "jadro": "$R_o = \\frac{1}{fC_1} =$ **10 Ω**, $U_o = 2U_{in}-\\frac{I_o}{fC_1} = 6{,}6-0{,}01 =$ **6,59 V**.",
+     "jadro": "$$R_o = \\frac{1}{fC_1} = 10\\ \\Omega$$$$U_o = 2U_{in}-R_oI_o$$$$6{,}6\\ \\text V-0{,}01\\ \\text V = 6{,}59\\ \\text V$$",
      "zdroj": "Charge_pumps.PDF, s. 1–2, 5–7; příklad doplněný"
     },
     {
@@ -1699,7 +1700,7 @@
      "typ": "odhad",
      "zkouska": "34",
      "otazka": "Kolik naprázdno dá dvoufázová a kolik čtyřfázová pumpa při $U_{DD} = 3{,}3$ V, čtyřech stupních a $U_D = 0{,}7$ V?",
-     "jadro": "Dvoufázová $(N+1)(U_{DD}-U_D) = 5\\cdot 2{,}6 =$ **13,0 V**. Čtyřfázová asi $(N+1)U_{DD} = 5\\cdot 3{,}3 =$ **16,5 V**.",
+     "jadro": "**Dvoufázová:**$$(N+1)(U_{DD}-U_D) = 5\\cdot 2{,}6 = 13{,}0\\ \\text V$$**Čtyřfázová** asi:$$(N+1)U_{DD} = 5\\cdot 3{,}3 = 16{,}5\\ \\text V$$",
      "zdroj": "Mimo podklady (přepočet pro ideální spínač)"
     }
    ]
@@ -2010,7 +2011,7 @@
      "typ": "vzorec",
      "obrazek": "magistr/B2M31IASA/img/barierova_kapacita.png",
      "otazka": "Napiš bariérovou kapacitu diody, její tři parametry a řekni, jak a proč se vzorec linearizuje.",
-     "jadro": "$c_b = \\frac{C_{J0}}{(1-v_{AC}/\\phi_0)^m}$, $dq_b = c_b\\,dv_{AC}$. Od napětí $F_C\\phi_0$ (typicky $F_C = 0{,}5$) se nahradí tečnou, jinak by pro $v_{AC}\\to\\phi_0$ rostla do nekonečna.",
+     "jadro": "$$c_b = \\frac{C_{J0}}{(1-v_{AC}/\\phi_0)^m}$$$$dq_b = c_b\\,dv_{AC}$$Od napětí $F_C\\phi_0$ (typicky $F_C = 0{,}5$) se nahradí tečnou, jinak by pro $v_{AC}\\to\\phi_0$ rostla do nekonečna.",
      "body": [
       "$C_{J0}$: kapacita při nulovém napětí",
       "$\\phi_0$: difuzní napětí přechodu",
@@ -2344,7 +2345,7 @@
      "id": "vedeni-sekce",
      "typ": "odhad",
      "otazka": "Kolik sekcí LRCG potřebuje vedení se zpožděním $T_D = 1$ ns pro kmitočty do 1 GHz?",
-     "jadro": "Praktický kompromis $n_{sect} = 8\\,T_Df_{max} = 8\\cdot 1\\,\\text{ns}\\cdot 1\\,\\text{GHz} =$ **8**.",
+     "jadro": "Praktický kompromis:$$n_{sect} = 8\\,T_Df_{max}$$$$8\\cdot 1\\,\\text{ns}\\cdot 1\\,\\text{GHz} = 8$$",
      "zdroj": "TransmissionLine6.pdf, s. 9–10 (v testu nebude)"
     }
    ]

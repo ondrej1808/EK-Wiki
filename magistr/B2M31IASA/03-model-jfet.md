@@ -56,7 +56,10 @@ $$
 *Teplotní závislosti modelu JFET* ([[61, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/JFET6.pdf&page=15))
 
 $$
-V_T' = V_T + \mathrm{vttc}\,(T' - T), \qquad
+V_T' = V_T + \mathrm{vttc}\,(T' - T)
+$$
+
+$$
 \beta' = \beta \cdot 1{,}01^{\,\mathrm{betatce}\,(T' - T)}
 $$
 

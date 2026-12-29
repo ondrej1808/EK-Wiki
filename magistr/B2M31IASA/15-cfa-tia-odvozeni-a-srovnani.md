@@ -128,7 +128,11 @@ $$
 **Krok 5.** Dosadíme $U_x$ z kroku 2 *[vlastní výpočet]*:
 
 $$
-R_2I_x+U_o = G U_{in} - G R_xI_x \;\Rightarrow\; U_o + (R_2+G R_x)I_x = G U_{in}
+R_2I_x+U_o = G U_{in} - G R_xI_x
+$$
+
+$$
+U_o + (R_2+G R_x)I_x = G U_{in}
 $$
 
 **Krok 6.** Dosadíme $I_x = U_o/Z_T$:
@@ -143,15 +147,20 @@ $$
 
 $$
 \frac{U_o}{U_{in}} = \frac{G}{1+\frac{R_e}{R_T}+j\omega R_eC_T}
-= \frac{G}{1+\frac{R_e}{R_T}}\cdot\frac{1}{1+j\omega\dfrac{R_eC_T}{1+R_e/R_T}}
+$$
+
+$$
+\frac{U_o}{U_{in}} = \frac{G}{1+\frac{R_e}{R_T}}\cdot\frac{1}{1+j\omega\frac{R_eC_T}{1+R_e/R_T}}
 $$
 
 **Krok 8.** Mezní kmitočet je tam, kde se imaginární část jmenovatele rovná reálné *[vlastní výpočet]*:
 
 $$
 \omega_c = \frac{1+R_e/R_T}{R_eC_T} = \frac{1}{R_eC_T}+\frac{1}{R_TC_T}
-\;\xrightarrow{\,R_T\gg R_e\,}\;
-\boxed{f_c = \frac{1}{2\pi\,(R_2+G R_x)\,C_T}}
+$$
+
+$$
+R_T\gg R_e:\quad\boxed{f_c = \frac{1}{2\pi\,(R_2+G R_x)\,C_T}}
 $$
 
 *Vlastní odvození z: [[14, s. 14–15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
@@ -168,12 +177,34 @@ $$
 Podle [[14, s. 14]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14), [[14, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=15) se zavede ekvivalentní napěťové zesílení $A = \dfrac{A_bZ_T}{R_x}$ ($A_b$ zisk výstupního sledovače) a
 
 $$
-\beta = \frac{R_1\parallel R_x}{R_2+R_1\parallel R_x},\qquad G = G_I\frac{\beta A}{1+\beta A},\quad G_I = 1+\frac{R_2}{R_1},\qquad \omega_c = \omega_0(1+\beta A_0)
+\beta = \frac{R_1\parallel R_x}{R_2+R_1\parallel R_x}
+$$
+
+$$
+G = G_I\frac{\beta A}{1+\beta A},\quad G_I = 1+\frac{R_2}{R_1}
+$$
+
+$$
+\omega_c = \omega_0(1+\beta A_0)
 $$
 
 *Zdroj: [[14, s. 14–15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)*
 
-Kontrola: $\dfrac{\beta}{R_x} = \dfrac{R_1}{R_1R_x+R_2(R_1+R_x)} = \dfrac{1}{R_2+R_x\left(1+\frac{R_2}{R_1}\right)} = \dfrac{1}{R_2+G R_x}$, takže $\beta A = \dfrac{Z_T}{R_2+G R_x}$. Obě cesty se shodují. ✓ *[vlastní výpočet]*
+Kontrola *[vlastní výpočet]*:
+
+$$
+\frac{\beta}{R_x} = \frac{R_1}{R_1R_x+R_2(R_1+R_x)}
+$$
+
+$$
+\frac{\beta}{R_x} = \frac{1}{R_2+R_x\left(1+\frac{R_2}{R_1}\right)} = \frac{1}{R_2+G R_x}
+$$
+
+$$
+\beta A = \frac{Z_T}{R_2+G R_x}
+$$
+
+Obě cesty se shodují. ✓ *[vlastní výpočet]*
 
 > [!warning] Překlep v podkladech
 >
@@ -208,7 +239,19 @@ Jmenovatel, a tedy i $f_c$, je **stejný** (v závorce zůstává $1+R_2/R_1$, n
 
 První řádek ručně: $\frac{1}{2\pi\cdot45\,\text{k}\cdot5\,\text{p}} = 707$ kHz, plus $\frac{1}{2\pi R_TC_T} = 8$ kHz *[vlastní výpočet]*.
 
-**Návrh:** chceme G = 10 a $f_c$ = 20 MHz s $C_T$ = 5 pF, $R_x$ = 50 Ω. $R_e = \frac{1}{2\pi\cdot20\,\text{M}\cdot5\,\text{p}} = 1592$ Ω → $R_2 = 1592-500 = 1092$ Ω, $R_1 = R_2/9 = 121$ Ω *[vlastní výpočet]*.
+**Návrh:** chceme G = 10 a $f_c$ = 20 MHz s $C_T$ = 5 pF, $R_x$ = 50 Ω *[vlastní výpočet]*.
+
+$$
+R_e = \frac{1}{2\pi\cdot20\ \text{MHz}\cdot5\ \text{pF}} = 1592\ \Omega
+$$
+
+$$
+R_2 = R_e-GR_x = 1592-500 = 1092\ \Omega
+$$
+
+$$
+R_1 = \frac{R_2}{G-1} = \frac{1092}{9} = 121\ \Omega
+$$
 
 ## Rychlost přeběhu
 
@@ -257,7 +300,7 @@ U VFA je $S = I_{max}/C_C$ pevné *[mimo podklady předmětu]*.
 ## Stejnosměrné chyby
 
 $$
-U_{OSO} = \pm U_{OS}\left(1+\frac{R_2}{R_1}\right)\pm I_{B+}R_B\left(1+\frac{R_2}{R_1}\right)\pm I_{B-}R_2
+\begin{aligned}U_{OSO} =\;& \pm U_{OS}\left(1+\frac{R_2}{R_1}\right)\\&\pm I_{B+}R_B\left(1+\frac{R_2}{R_1}\right)\\&\pm I_{B-}R_2\end{aligned}
 $$
 
 *Zdroj: [[14, s. 9]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=9)*

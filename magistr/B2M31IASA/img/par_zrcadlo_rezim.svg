@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 296" width="520" height="296" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="130" y="22" text-anchor="middle" fill="#1a1a1a" font-size="17" font-weight="bold"><tspan>Proudové zrcadlo</tspan></text>
+<text x="130" y="44" text-anchor="middle" fill="#2563c9" font-size="15" ><tspan>stejné napětí U</tspan><tspan dy="4" font-size="11.1">GS</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="94,133 94,167" fill="none" stroke="#1a1a1a" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="100,136 100,164" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="100,150 110,150" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="94,138 80,138 80,120" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="94,162 80,162 80,180" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="80,162 88,158 88,166" fill="#1a1a1a"/>
+<text x="72" y="155" text-anchor="end" fill="#1a1a1a" font-size="15" ><tspan>M</tspan><tspan dy="4" font-size="11.1">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="166,133 166,167" fill="none" stroke="#1a1a1a" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="160,136 160,164" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="160,150 150,150" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="166,138 180,138 180,120" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="166,162 180,162 180,180" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="180,162 172,158 172,166" fill="#1a1a1a"/>
+<text x="188" y="155" text-anchor="start" fill="#1a1a1a" font-size="15" ><tspan>M</tspan><tspan dy="4" font-size="11.1">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="110,150 150,150" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="130,150 130,105 80,105" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="130" cy="150" r="3.4" fill="#1a1a1a"/>
+<circle cx="80" cy="105" r="3.4" fill="#1a1a1a"/>
+<polyline points="80,70 80,120" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="180,70 180,120" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="80" cy="66" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="180" cy="66" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="62,74 62,92" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="62,98 58,89 66,89" fill="#2563c9"/>
+<text x="54" y="90" text-anchor="end" fill="#2563c9" font-size="15" ><tspan>I</tspan><tspan dy="4" font-size="11.1">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="198,74 198,92" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="198,98 194,89 202,89" fill="#2563c9"/>
+<text x="206" y="90" text-anchor="start" fill="#2563c9" font-size="15" ><tspan>I</tspan><tspan dy="4" font-size="11.1">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="80,180 80,195" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="180,180 180,195" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="69,195 91,195" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="73,200 87,200" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="77,205 83,205" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="169,195 191,195" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="173,200 187,200" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="177,205 183,205" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="130" y="238" text-anchor="middle" fill="#c62828" font-size="15" font-weight="bold"><tspan>chyba proudu (v %)</tspan></text>
+<text x="130" y="262" text-anchor="middle" fill="#1a1a1a" font-size="15" ><tspan>chce malé g</tspan><tspan dy="4" font-size="11.1">m</tspan><tspan dy="-4">&#8203;</tspan><tspan>/I</tspan><tspan dy="4" font-size="11.1">D</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="130" y="284" text-anchor="middle" fill="#1b7a34" font-size="15" font-weight="bold"><tspan>→ silná inverze</tspan></text>
+<text x="400" y="22" text-anchor="middle" fill="#1a1a1a" font-size="17" font-weight="bold"><tspan>Diferenční pár</tspan></text>
+<text x="400" y="44" text-anchor="middle" fill="#2563c9" font-size="15" ><tspan>stejný proud I</tspan><tspan dy="4" font-size="11.1">0</tspan><tspan dy="-4">&#8203;</tspan><tspan>/2</tspan></text>
+<polyline points="336,113 336,147" fill="none" stroke="#1a1a1a" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="330,116 330,144" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="330,130 320,130" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="336,118 350,118 350,100" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="336,142 350,142 350,160" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="350,142 342,138 342,146" fill="#1a1a1a"/>
+<text x="358" y="135" text-anchor="start" fill="#1a1a1a" font-size="15" ><tspan>M</tspan><tspan dy="4" font-size="11.1">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="464,113 464,147" fill="none" stroke="#1a1a1a" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="470,116 470,144" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="470,130 480,130" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="464,118 450,118 450,100" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="464,142 450,142 450,160" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="450,142 458,138 458,146" fill="#1a1a1a"/>
+<text x="442" y="135" text-anchor="end" fill="#1a1a1a" font-size="15" ><tspan>M</tspan><tspan dy="4" font-size="11.1">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="312" cy="130" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="316,130 320,130" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="488" cy="130" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="480,130 484,130" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="304" y="135" text-anchor="end" fill="#1a1a1a" font-size="17" ><tspan>+</tspan></text>
+<text x="496" y="135" text-anchor="start" fill="#1a1a1a" font-size="17" ><tspan>−</tspan></text>
+<polyline points="350,70 350,100" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="350" cy="66" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="450,70 450,100" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="450" cy="66" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<polyline points="368,72 368,90" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="368,96 364,87 372,87" fill="#2563c9"/>
+<text x="376" y="88" text-anchor="start" fill="#2563c9" font-size="15" ><tspan>I</tspan><tspan dy="4" font-size="11.1">0</tspan><tspan dy="-4">&#8203;</tspan><tspan>/2</tspan></text>
+<polyline points="432,72 432,90" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="432,96 428,87 436,87" fill="#2563c9"/>
+<polyline points="350,160 350,172 450,172 450,160" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="400" cy="172" r="3.4" fill="#1a1a1a"/>
+<polyline points="400,172 400,178" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="400" cy="191" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="400,183 400,193" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="400,200 396,191 404,191" fill="#1a1a1a"/>
+<text x="420" y="197" text-anchor="start" fill="#1a1a1a" font-size="15" ><tspan>I</tspan><tspan dy="4" font-size="11.1">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="400,204 400,208" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="389,208 411,208" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="393,213 407,213" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="397,218 403,218" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="400" y="238" text-anchor="middle" fill="#c62828" font-size="15" font-weight="bold"><tspan>chyba napětí (v mV) = offset</tspan></text>
+<text x="400" y="262" text-anchor="middle" fill="#1a1a1a" font-size="15" ><tspan>chce velké g</tspan><tspan dy="4" font-size="11.1">m</tspan><tspan dy="-4">&#8203;</tspan><tspan>/I</tspan><tspan dy="4" font-size="11.1">D</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="400" y="284" text-anchor="middle" fill="#1b7a34" font-size="15" font-weight="bold"><tspan>→ slabá inverze</tspan></text>
+<polyline points="258,10 258,290" fill="none" stroke="#ccc" stroke-width="1" stroke-linejoin="round"/></svg>

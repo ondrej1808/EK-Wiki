@@ -50,7 +50,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "1. $I_x+\\frac{U_o-U_x}{R_2} = \\frac{U_x}{R_1}$ 2. $U_x = U_{in}-R_xI_x$ 3. $I_x = U_o/Z_T$. Po dosazení $$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}},\\quad G = 1+\\frac{R_2}{R_1}$$",
+     "text": "1. Součet proudů v uzlu −IN:$$I_x+\\frac{U_o-U_x}{R_2} = \\frac{U_x}{R_1}$$2. Úbytek na $R_x$:$$U_x = U_{in}-R_xI_x$$3. Proud z výstupu:$$I_x = \\frac{U_o}{Z_T}$$Po dosazení:$$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}}$$$$G = 1+\\frac{R_2}{R_1}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
      }
@@ -131,7 +131,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$R_e = 1000+500 = 1500$ Ω, $f_c = \\frac{1}{2\\pi\\cdot1500\\cdot5\\cdot10^{-12}} = 21{,}2$ MHz."
+     "text": "$$R_e = 1000+500 = 1500\\ \\Omega$$$$f_c = \\frac{1}{2\\pi R_eC_T} = 21{,}2\\ \\text{MHz}$$"
     },
     {
      "title": "📖 Zdroj",
@@ -783,7 +783,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "BJT: $I_o = I_0\\tanh\\frac{U}{2U_T}$, $g_m = \\frac{I_0}{2U_T}$ (lineární v proudu). MOS ($I_D = K(U_{GS}-U_{T0})^2$): $g_m = \\sqrt{2I_{SS}K}$.",
+     "text": "**BJT** (strmost je lineární v proudu):$$I_o = I_0\\tanh\\frac{U}{2U_T}$$$$g_m = \\frac{I_0}{2U_T}$$**MOS** ($I_D = K(U_{GS}-U_{T0})^2$):$$g_m = \\sqrt{2I_{SS}K}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/ota_par.svg"
      }
@@ -1648,7 +1648,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "**Tellegen:** $\\sum u_ki_k = 0$; plyne jen z topologie (Kirchhoffovy zákony), platí i pro nelineární prvky. **Kvazivýkony:** $\\sum u_k^Ai_k^B = \\sum u_k^Bi_k^A = 0$ pro dvě sítě se stejnou topologií. Volbou $\\hat{\\mathbf R} = \\mathbf R^T$ se vnitřní součet vyruší → $\\frac{U_o}{U_{in}}\\big\\vert_N = \\frac{I_o}{I_{in}}\\big\\vert_{\\hat N}$.",
+     "text": "**Tellegen:**$$\\sum u_ki_k = 0$$Plyne jen z topologie (Kirchhoffovy zákony), platí i pro nelineární prvky. **Kvazivýkony** pro dvě sítě se stejnou topologií:$$\\sum u_k^Ai_k^B = \\sum u_k^Bi_k^A = 0$$Volbou $\\hat{\\mathbf R} = \\mathbf R^T$ se vnitřní součet vyruší:$$\\frac{U_o}{U_{in}}\\Big\\vert_N = \\frac{I_o}{I_{in}}\\Big\\vert_{\\hat N}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/tellegen.svg"
      }
@@ -1690,7 +1690,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Napěťově: $A_u = 1+\\frac{R_F}{R_G}$. Adjungovaně s proudovým OZ: $A_i = \\frac{I_o}{I_{in}} = 1+\\frac{R_F}{R_G}$ (vstup v místě původního výstupu). S konečným $A$ obě $\\frac{A}{1+\\beta A}$, $\\beta = \\frac{R_G}{R_G+R_F}$.",
+     "text": "**Napěťově:**$$A_u = 1+\\frac{R_F}{R_G}$$**Adjungovaně** s proudovým OZ (vstup v místě původního výstupu):$$A_i = \\frac{I_o}{I_{in}} = 1+\\frac{R_F}{R_G}$$S konečným $A$ platí pro obě:$$\\frac{A}{1+\\beta A},\\quad \\beta = \\frac{R_G}{R_G+R_F}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/adj_neinv.svg"
      }
@@ -1711,7 +1711,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$I_C = I_Se^{U_{BE}/U_T}$ → $g_m = I_C/U_T$ lineární v proudu. $\\sum_{CW}U_{BE} = \\sum_{CCW}U_{BE}$ → $$\\prod_{CW}\\frac IA = \\prod_{CCW}\\frac IA$$ Stejný počet přechodů v obou směrech, nezávisí na teplotě ani $I_S$. Platí pro BJT a CMOS ve **slabé** inverzi; v silné obdoba $\\sum\\sqrt{I/(W/L)}$.",
+     "text": "Strmost je lineární v proudu:$$g_m = \\frac{I_C}{U_T}$$Součet napětí ve smyčce:$$\\sum_{CW}U_{BE} = \\sum_{CCW}U_{BE}$$Po dosazení $U_{BE} = U_T\\ln\\frac{I}{I_S}$:$$\\prod_{CW}\\frac IA = \\prod_{CCW}\\frac IA$$Stejný počet přechodů v obou směrech, nezávisí na teplotě ani $I_S$. Platí pro BJT a CMOS ve **slabé** inverzi; v silné obdoba $\\sum\\sqrt{I/(W/L)}$.",
      "image": {
       "src": "magistr/B2M31IASA/img/tl_smycka.svg"
      }
@@ -1893,7 +1893,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$A(p) = \\frac{A_0}{1+p/\\omega_0}$: do $f_0$ konstantní, pak −20 dB/dek, $f_T = A_0f_0$. V síti $f_c = f_0(1+\\beta A_0)\\approx\\beta f_T$, neinvertující: $G\\cdot f_c\\approx f_T$ = konst.",
+     "text": "$$A(p) = \\frac{A_0}{1+p/\\omega_0}$$Do $f_0$ konstantní, pak −20 dB/dek, $f_T = A_0f_0$. V síti:$$f_c = f_0(1+\\beta A_0)\\approx\\beta f_T$$Neinvertující:$$G\\cdot f_c\\approx f_T = \\text{konst.}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/oz_asymptoty.svg"
      }
@@ -1935,14 +1935,14 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Sledovač mezi vstupy, chybový **proud** $I_-$ se zrcadly kopíruje do uzlu s $R_T\\parallel C_C$. **Základní vztah pro zesílení** (kmitočtová závislost): $$\\frac{U_o}{I_-} = Z_T(j\\omega) = \\frac{R_T}{1+j\\omega R_TC_C},\\quad f_0 = \\frac{1}{2\\pi R_TC_C}$$",
+     "text": "Sledovač mezi vstupy, chybový **proud** $I_-$ se zrcadly kopíruje do uzlu s $R_T\\parallel C_C$. **Základní vztah pro zesílení** (kmitočtová závislost): $$\\frac{U_o}{I_-} = Z_T(j\\omega) = \\frac{R_T}{1+j\\omega R_TC_C}$$$$f_0 = \\frac{1}{2\\pi R_TC_C}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_struktura.svg"
      }
     },
     {
      "title": "",
-     "text": "Se zpětnou vazbou: $$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}},\\quad G = 1+\\frac{R_2}{R_1},\\quad f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$$",
+     "text": "Se zpětnou vazbou: $$\\frac{U_o}{U_{in}} = \\frac{G}{1+\\frac{R_2+GR_x}{Z_T}}$$$$G = 1+\\frac{R_2}{R_1}$$$$f_c = \\frac{1}{2\\pi(R_2+GR_x)C_C}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_neinv.svg"
      }
@@ -1963,7 +1963,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "VFA: chyba je napětí, $\\beta A = A/G$, $f_c = f_T/G$. CFOA: chyba je proud, $\\beta A = \\frac{Z_T}{R_2+GR_x}$, $f_c\\approx\\frac{1}{2\\pi R_2C_C}$. Malé a střední zisky: pásmo CFOA **konstantní**. Velké ($GR_x\\gg R_2$): $Gf_c$ = konst. jako OZ. Malé $R_2$ nebo C ve zpětné vazbě → kmitání.",
+     "text": "**VFA:** chyba je napětí.$$\\beta A = \\frac AG,\\quad f_c = \\frac{f_T}{G}$$**CFOA:** chyba je proud.$$\\beta A = \\frac{Z_T}{R_2+GR_x}$$$$f_c\\approx\\frac{1}{2\\pi R_2C_C}$$Malé a střední zisky: pásmo CFOA **konstantní**. Velké ($GR_x\\gg R_2$): $Gf_c$ je konstantní jako u OZ. Malé $R_2$ nebo C ve zpětné vazbě → kmitání.",
      "image": {
       "src": "magistr/B2M31IASA/img/cfa_sirka.png"
      }
@@ -2124,7 +2124,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$U_{REF} = U_{EB}+K\\Delta U_{EB}$. $U_{EB} = U_T\\ln\\frac{I_C}{I_S}\\approx650$ mV, **−2 mV/K**. $\\Delta U_{EB} = \\frac{kT}{q}\\ln\\frac{J_1}{J_2}$, **roste** (poměr 10: 60 mV, +0,198 mV/K). $K\\approx10$ → 1,25 V ≈ napětí zakázaného pásu.",
+     "text": "$$U_{REF} = U_{EB}+K\\Delta U_{EB}$$**Klesá** o 2 mV/K:$$U_{EB} = U_T\\ln\\frac{I_C}{I_S}\\approx650\\ \\text{mV}$$**Roste** (poměr 10: 60 mV, +0,198 mV/K):$$\\Delta U_{EB} = \\frac{kT}{q}\\ln\\frac{J_1}{J_2}$$Pro $K\\approx10$ vyjde 1,25 V, blízko napětí zakázaného pásu.",
      "image": {
       "src": "magistr/B2M31IASA/img/bandgap_blok.svg"
      }
@@ -2208,7 +2208,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$K^{ee} = -\\frac{C_1}{C_2}\\frac{z^{-1}}{1-z^{-1}}$, $K^{eo} = -\\frac{C_1}{C_2}\\frac{z^{-1/2}}{1-z^{-1}}$, $K^{oe} = K^{oo} = 0$.",
+     "text": "$$K^{ee} = -\\frac{C_1}{C_2}\\frac{z^{-1}}{1-z^{-1}}$$$$K^{eo} = -\\frac{C_1}{C_2}\\frac{z^{-1/2}}{1-z^{-1}}$$$$K^{oe} = K^{oo} = 0$$",
      "image": {
       "src": "magistr/B2M31IASA/img/sc_int_citlivy.svg"
      }
@@ -2320,7 +2320,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$$U_o = U_{in}-U_D+N\\left(U_\\phi\\frac{C}{C+C_s}-U_D-\\frac{I_o}{f(C+C_s)}\\right)$$",
+     "text": "$$\\begin{aligned}&U_o = U_{in}-U_D+N\\,\\cdot\\\\&\\cdot\\left(U_\\phi\\tfrac{C}{C+C_s}-U_D-\\tfrac{I_o}{f(C+C_s)}\\right)\\end{aligned}$$",
      "image": {
       "src": "magistr/B2M31IASA/img/np_dickson.svg"
      }
@@ -2425,7 +2425,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Reset na nulu, pak spodní elektrody s $b_i = 1$ na $U_{ref}$, náboj horního uzlu se zachová: $$U_o = U_{ref}\\frac{\\sum b_i2^iC_U}{2^nC_U} = U_{ref}\\frac{D}{2^n}$$ Vlastnosti: souběh kapacit, plocha $2^nC_U$, parazitní $C_p$ = chyba zisku, injekce, $kT/C$, svod; téměř nulový statický příkon.",
+     "text": "Reset na nulu, pak spodní elektrody s $b_i = 1$ na $U_{ref}$, náboj horního uzlu se zachová:$$U_o = U_{ref}\\frac{\\sum b_i2^iC_U}{2^nC_U}$$$$U_o = U_{ref}\\frac{D}{2^n}$$Vlastnosti: souběh kapacit, plocha $2^nC_U$, parazitní $C_p$ = chyba zisku, injekce, $kT/C$, svod; téměř nulový statický příkon.",
      "image": {
       "src": "magistr/B2M31IASA/img/dac_sc.svg"
      }
@@ -2502,7 +2502,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$DNL(c) = \\frac{U(c+1)-U(c)}{U_{LSB}}-1$ (šířka kódu), $INL(c) = \\frac{U(c)-U_{id}(c)}{U_{LSB}}$ (odchylka hrany od přímky, součet DNL). $DNL = -1$ = chybějící kód. Offset, zisk, monotónnost; SNR, SNDR, $ENOB = \\frac{SNDR-1{,}76}{6{,}02}$, SFDR, jitter. Testy: histogram, servosmyčka, FFT.",
+     "text": "**DNL**, odchylka šířky kódu:$$DNL(c) = \\frac{U(c+1)-U(c)}{U_{LSB}}-1$$**INL**, odchylka hrany od přímky, součet DNL:$$INL(c) = \\frac{U(c)-U_{id}(c)}{U_{LSB}}$$$DNL = -1$ = chybějící kód. Offset, zisk, monotónnost; SNR, SNDR, SFDR, jitter.$$ENOB = \\frac{SNDR-1{,}76}{6{,}02}$$Testy: histogram, servosmyčka, FFT.",
      "image": {
       "src": "magistr/B2M31IASA/img/adc_inl.svg"
      }

@@ -46,11 +46,18 @@ OTA (transkonduktanční zesilovač) má velkou vstupní i **výstupní** impeda
 
 1. První OTA: $U_2 = \frac{g_{m1}U_1}{sC}$ *[vlastní výpočet]*
 2. Druhý OTA odebírá na vstupu $I_1 = g_{m2}U_2$ *[vlastní výpočet]*
-3. $$Z_{in} = \frac{U_1}{I_1} = \frac{1}{g_{m1}g_{m2}Z_L} = \frac{sC}{g_{m1}g_{m2}}\quad\Rightarrow\quad\boxed{L = \frac{C}{g_{m1}g_{m2}}}$$
+3. $$Z_{in} = \frac{U_1}{I_1} = \frac{1}{g_{m1}g_{m2}Z_L} = \frac{sC}{g_{m1}g_{m2}}$$
+4. $$\boxed{L = \frac{C}{g_{m1}g_{m2}}}$$
 
    *Zdroj: [[7, s. 8]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md)*
 
-**Příklad:** $C = 10$ pF, $g_{m1} = g_{m2} = 100$ µS → $L = 1$ mH *[vlastní výpočet]*. Na čipu by taková cívka nešla vyrobit *[mimo podklady předmětu]*.
+**Příklad:** $C = 10$ pF, $g_{m1} = g_{m2} = 100$ µS *[vlastní výpočet]*:
+
+$$
+L = \frac{10\ \text{pF}}{(100\ \mu\text{S})^2} = 1\ \text{mH}
+$$
+
+Na čipu by taková cívka nešla vyrobit *[mimo podklady předmětu]*.
 
 ### Bikvad
 
@@ -70,7 +77,17 @@ $$
 
 *[vlastní výpočet podle [[7, s. 10]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md)]*
 
-$Q$ se ladí odděleně pomocí $g_{m3}$. **Příklad:** $g_{m1} = g_{m2} = 100$ µS, $C = 10$ pF → $f_0 = 1{,}59$ MHz; pro $g_{m3} = 50$ µS je $Q = 2$ *[vlastní výpočet]*.
+$Q$ se ladí odděleně pomocí $g_{m3}$ *[vlastní výpočet]*.
+
+**Příklad:** $g_{m1} = g_{m2} = 100$ µS, $C_1 = C_2 = 10$ pF, $g_{m3} = 50$ µS *[vlastní výpočet]*:
+
+$$
+f_0 = \frac{100\ \mu\text{S}}{2\pi\cdot10\ \text{pF}} = 1{,}59\ \text{MHz}
+$$
+
+$$
+Q = \frac{100}{50} = 2
+$$
 
 **Zdroje ke kapitole**
 
@@ -108,7 +125,11 @@ Značení zdroje: $K = \frac{\mu C_{ox}}{2(1+\delta)}\frac WL$, $I_D = K(U_{GS}-
 3. $(I_1-I_2)^2 = I_{SS}^2-4I_1I_2 = I_{SS}^2-(I_{SS}-KU_{in}^2)^2 = 2I_{SS}KU_{in}^2-K^2U_{in}^4$ *[vlastní výpočet]*
 
 $$
-\boxed{I_o = \sqrt{2I_{SS}K}\;U_{in}\sqrt{1-\frac{KU_{in}^2}{2I_{SS}}}},\qquad |U_{in}|\le\sqrt{\frac{I_{SS}}{K}}
+\boxed{I_o = \sqrt{2I_{SS}K}\;U_{in}\sqrt{1-\frac{KU_{in}^2}{2I_{SS}}}}
+$$
+
+$$
+|U_{in}|\le\sqrt{\frac{I_{SS}}{K}}
 $$
 
 *Zdroj: [[17, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2)*

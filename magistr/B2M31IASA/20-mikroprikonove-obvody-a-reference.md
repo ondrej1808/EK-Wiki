@@ -23,7 +23,17 @@ $$
 
 *Zdroj: [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10)*
 
-Pro $n = 1{,}3$ je to 29,8 V⁻¹ (BJT má $1/U_T$ = 38,7 V⁻¹). V silné inverzi je $g_m/I_D = 2/(U_{GS}-U_{T0})$, např. 10 V⁻¹ při 0,2 V. Podprahová strmost $S = nU_T\ln10\approx77$ mV/dekádu (minimum při 300 K je 60) *[vlastní výpočet]*.
+Porovnání účinnosti $g_m/I_D$ *[vlastní výpočet]*:
+
+- slabá inverze, $n = 1{,}3$: 29,8 V⁻¹,
+- bipolární tranzistor, $1/U_T$: 38,7 V⁻¹,
+- silná inverze, $\frac{2}{U_{GS}-U_{T0}}$: např. 10 V⁻¹ při 0,2 V.
+
+Podprahová strmost (minimum při 300 K je 60 mV/dekádu) *[vlastní výpočet]*:
+
+$$
+S = nU_T\ln10\approx77\ \text{mV/dekádu}
+$$
 
 ![Přechod mezi slabou a silnou inverzí](magistr/B2M31IASA/img/slaba_inverze.png)
 
@@ -34,7 +44,11 @@ Pro $n = 1{,}3$ je to 29,8 V⁻¹ (BJT má $1/U_T$ = 38,7 V⁻¹). V silné inve
 **Inverzní koeficient:**
 
 $$
-\boxed{IC = \frac{I_D}{I_{lim}}},\qquad I_{lim} = 2n\beta U_T^2 = \underbrace{2nU_T^2\mu C_{ox}}_{I_{norm}}\cdot\frac WL
+\boxed{IC = \frac{I_D}{I_{lim}}}
+$$
+
+$$
+I_{lim} = 2n\beta U_T^2 = \underbrace{2nU_T^2\mu C_{ox}}_{I_{norm}}\cdot\frac WL
 $$
 
 *Zdroj: [[1, s. 13]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=13)*
@@ -47,7 +61,17 @@ $$
 
 Jeden vztah pro všechny oblasti (EKV): $\dfrac{I_F}{I_{lim}} = \left[\ln\left(1+e^{(U_P-U_S)/2U_T}\right)\right]^2$, $U_P = (U_G-U_{T0})/n$ [[3, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/EKVvsBSIMoverview26.pdf&page=7).
 
-**Příklad:** $n = 1{,}3$, $\mu C_{ox} = 200$ µA/V², W/L = 10 → $I_{lim} = 3{,}5$ µA. Při 100 nA je $IC = 0{,}03$, tedy slabá inverze *[vlastní výpočet]*.
+**Příklad:** $n = 1{,}3$, $\mu C_{ox} = 200$ µA/V², W/L = 10, $I_D = 100$ nA *[vlastní výpočet]*:
+
+$$
+I_{lim} = 2\cdot1{,}3\cdot(25{,}85\ \text{mV})^2\cdot2\ \text{mA/V}^2 = 3{,}5\ \mu\text{A}
+$$
+
+$$
+IC = \frac{0{,}1}{3{,}5} = 0{,}03
+$$
+
+Je menší než 0,1, tedy slabá inverze *[vlastní výpočet]*.
 
 **Slabá inverze, shrnutí:**
 
@@ -79,7 +103,11 @@ Nastavuje se vždy **proudem**, ne napětím. Pozor na „hump effect“: okrajo
 ## Zrcadlo a diferenční pár: který režim
 
 $$
-\sigma\left(\frac{\Delta I_D}{I_D}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}\ \text{(zrcadlo)},\qquad \sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}\ \text{(pár)}
+\text{zrcadlo:}\quad\sigma\left(\frac{\Delta I_D}{I_D}\right) = \sqrt{\sigma_\beta^2+\left(\frac{g_m}{I_D}\sigma_T\right)^2}
+$$
+
+$$
+\text{pár:}\quad\sigma(\Delta U_G) = \sqrt{\sigma_T^2+\left(\frac{I_D}{g_m}\sigma_\beta\right)^2}
 $$
 
 *Zdroj: [[1, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15); [[1, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17)*
@@ -139,7 +167,11 @@ Podrobný rozbor, příklad a postup návrhu: [otázka 23](#doc=B2M31IASA%7Cmagi
 *Překresleno podle: [[1, s. 30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=30)*
 
 $$
-\boxed{U_{REF} = U_{EB}+K\,\Delta U_{EB}},\qquad \Delta U_{EB} = \frac{kT}{q}\ln\left(\frac{A_2}{A_1}\cdot\frac{I_{C1}}{I_{C2}}\right)
+\boxed{U_{REF} = U_{EB}+K\,\Delta U_{EB}}
+$$
+
+$$
+\Delta U_{EB} = \frac{kT}{q}\ln\left(\frac{A_2}{A_1}\cdot\frac{I_{C1}}{I_{C2}}\right)
 $$
 
 *Zdroj: [[1, s. 29–30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29)*
@@ -147,7 +179,21 @@ $$
 - $U_{EB}\approx650$ mV při 300 K, **klesá** asi −2 mV/K [[1, s. 28]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28),
 - $\Delta U_{EB}$ **roste**: poměr hustot 10 → 60 mV a +0,198 mV/K; poměr 8 → 53,8 mV a +0,179 mV/K [[1, s. 29]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=29), *[vlastní výpočet]*.
 
-Podmínka nulového koeficientu pro poměr 8: $-2+K\cdot0{,}179 = 0 \Rightarrow K = 11{,}2$, $U_{REF}\approx0{,}65+11{,}2\cdot0{,}0538 = 1{,}25$ V. Hodnota je blízká napětí zakázaného pásu křemíku extrapolovanému na 0 K ($U_{G0}$ = 1,205 V), odtud název *[vlastní výpočet]*, [[1, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27).
+Podmínka nulového teplotního koeficientu pro poměr 8 *[vlastní výpočet]*:
+
+$$
+-2+K\cdot0{,}179 = 0
+$$
+
+$$
+K = \frac{2}{0{,}179} = 11{,}2
+$$
+
+$$
+U_{REF}\approx0{,}65+11{,}2\cdot0{,}0538 = 1{,}25\ \text V
+$$
+
+Hodnota je blízká napětí zakázaného pásu křemíku extrapolovanému na 0 K ($U_{G0}$ = 1,205 V), odtud název [[1, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=27).
 
 **CMOS realizace:**
 

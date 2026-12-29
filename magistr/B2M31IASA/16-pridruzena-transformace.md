@@ -5,7 +5,7 @@
 Převádí obvod pracující v **napěťovém módu** na obvod v **proudovém módu** se **stejnou přenosovou funkcí** [[6, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=2), [[6, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12):
 
 $$
-\boxed{A_u = \frac{U_o}{U_{in}}\ \text{původní sítě} \;=\; A_i = \frac{I_o}{I_{in}}\ \text{přidružené sítě}}
+\boxed{\begin{aligned}&A_u = \frac{U_o}{U_{in}}\ \text{původní sítě}\\&=\; A_i = \frac{I_o}{I_{in}}\ \text{přidružené sítě}\end{aligned}}
 $$
 
 *Zdroj: [[6, s. 12]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Pridruzena_Transformace.pdf&page=12)*

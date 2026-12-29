@@ -28,7 +28,17 @@ $$
 
 **Odkud vztah je:** na bezeztrátovém vedení běží vlna vpřed a vzad. Pro vlnu vzad (od brány 2) platí, že veličina $v - Z_0 i$ (proud kladný ve směru 1 → 2) se po cestě nemění. Na bráně 1 je to $v_1 - Z_0 i_1$ v čase $t$, na bráně 2 (kde $i_2$ teče opačně) $v_2 + Z_0 i_2$ v čase $t - T_D$. Rovnost obou dává první rovnici *[vlastní výpočet]*.
 
-**Příklad ze zdroje:** $Z_0 = 50\ \Omega$, $T_D = 1$ ns, $R_1 = 20\ \Omega$, $R_2 = 100\ \Omega$. Činitele odrazu jsou $\rho_1 = (20-50)/(20+50) = -0{,}429$ a $\rho_2 = (100-50)/(100+50) = 0{,}333$, vedení je tedy nepřizpůsobené na obou koncích a na výstupu jsou vidět odrazy [[63, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=2), [[63, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=5), *[vlastní výpočet]*.
+**Příklad ze zdroje** [[63, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=2), [[63, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=5): $Z_0 = 50\ \Omega$, $T_D = 1$ ns, $R_1 = 20\ \Omega$, $R_2 = 100\ \Omega$. Činitele odrazu na obou koncích *[vlastní výpočet]*:
+
+$$
+\rho_1 = \frac{20-50}{20+50} = -0{,}429
+$$
+
+$$
+\rho_2 = \frac{100-50}{100+50} = 0{,}333
+$$
+
+Vedení je nepřizpůsobené na obou koncích a na výstupu jsou vidět odrazy [[63, s. 5]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=5).
 
 **Zdroje ke kapitole**
 
@@ -59,8 +69,14 @@ $$
 
 $$
 t_d = \frac{T_D}{n_{sect}} = \sqrt{lc}
-\quad\Rightarrow\quad
-l = \frac{T_D}{n_{sect}}\,Z_0, \qquad c = \frac{T_D}{n_{sect}}\,\frac{1}{Z_0}
+$$
+
+$$
+l = \frac{T_D}{n_{sect}}\,Z_0
+$$
+
+$$
+c = \frac{T_D}{n_{sect}}\,\frac{1}{Z_0}
 $$
 
 *Zdroj: [[63, s. 6]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=6)*
@@ -83,7 +99,21 @@ $$
 
 *Zdroj: [[63, s. 9–10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=9)*
 
-Kontrola: pro čtvrtvlnné vedení je $T_D = 1/(4f_{max})$, takže $n_{sect} = 2$. **Příklad:** $T_D = 1$ ns, $f_{max} = 1$ GHz → 8 sekcí, pro 50 Ω je $l = 6{,}25$ nH a $c = 2{,}5$ pF [[63, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=10), *[vlastní výpočet]*.
+Kontrola: pro čtvrtvlnné vedení je $T_D = 1/(4f_{max})$, takže $n_{sect} = 2$ *[vlastní výpočet]*.
+
+**Příklad** [[63, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TransmissionLine6.pdf&page=10): $T_D = 1$ ns, $f_{max} = 1$ GHz, $Z_0 = 50\ \Omega$. Počet sekcí a prvky jedné sekce *[vlastní výpočet]*:
+
+$$
+n_{sect} = 8\cdot1\ \text{ns}\cdot1\ \text{GHz} = 8
+$$
+
+$$
+l = \frac{Z_0T_D}{n_{sect}} = \frac{50\ \Omega\cdot1\ \text{ns}}{8} = 6{,}25\ \text{nH}
+$$
+
+$$
+c = \frac{T_D}{Z_0n_{sect}} = \frac{1\ \text{ns}}{50\ \Omega\cdot8} = 2{,}5\ \text{pF}
+$$
 
 **Zdroje ke kapitole**
 

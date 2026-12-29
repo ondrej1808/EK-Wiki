@@ -113,7 +113,19 @@ Procvičení: [cvičné otázky s řešením](#doc=B2M31IASA%7Cmagistr%2FB2M31IA
 **CFA**
 
 $$
-f_c = \frac{1}{2\pi(R_2+GR_x)C_T},\quad G = 1+\frac{R_2}{R_1},\quad U_o = Z_TI_x,\quad \varepsilon_0\approx-\frac{R_2+GR_x}{R_T}
+f_c = \frac{1}{2\pi(R_2+GR_x)C_T}
+$$
+
+$$
+G = 1+\frac{R_2}{R_1}
+$$
+
+$$
+U_o = Z_TI_x
+$$
+
+$$
+\varepsilon_0\approx-\frac{R_2+GR_x}{R_T}
 $$
 
 [[14, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=4), [[14, s. 14–15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TIA_ADS_1.0_present_cz.pdf&page=14)
@@ -121,13 +133,33 @@ $$
 **Zpětná vazba a operační sítě**
 
 $$
-K' = \frac{K}{1+\beta K},\quad \frac{\Delta K'}{K'} = \frac{1}{1+\beta K}\frac{\Delta K}{K},\quad f_c\approx\beta f_T,\quad R_3 = R_1\parallel R_2,\quad f_P = \frac{S}{2\pi U_m}
+K' = \frac{K}{1+\beta K}
+$$
+
+$$
+\frac{\Delta K'}{K'} = \frac{1}{1+\beta K}\frac{\Delta K}{K}
+$$
+
+$$
+f_c\approx\beta f_T
+$$
+
+$$
+R_3 = R_1\parallel R_2
+$$
+
+$$
+f_P = \frac{S}{2\pi U_m}
 $$
 
 [[13, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=4), [[13, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Zpetna_vazba_intro_CZ_new.pdf&page=15), [[12, s. 20]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=20), [[12, s. 27]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS_operacni_site_prezentace_CZ.pdf&page=27)
 
 $$
-t_s = \tau_c\ln\frac1\varepsilon,\qquad t_s = \frac{U_\infty}{S}-\tau_c+\tau_c\ln\frac{S\tau_c}{\varepsilon U_\infty}\ (\text{s přeběhem})
+t_s = \tau_c\ln\frac1\varepsilon
+$$
+
+$$
+t_s = \frac{U_\infty}{S}-\tau_c+\tau_c\ln\frac{S\tau_c}{\varepsilon U_\infty}\ (\text{s přeběhem})
 $$
 
 *[vlastní výpočet]*
@@ -135,7 +167,19 @@ $$
 **Zrcadla, translineární obvody**
 
 $$
-M_{\text{zákl}} = \frac{1}{1+2/\beta},\quad M_{Wilson} = 1-\frac{2}{\beta^2+2\beta+2},\quad R_{out,Wilson} = \frac\beta2r_{CE},\quad \prod_{CW}\frac{I}{A} = \prod_{CCW}\frac{I}{A}
+M_{\text{zákl}} = \frac{1}{1+2/\beta}
+$$
+
+$$
+M_{Wilson} = 1-\frac{2}{\beta^2+2\beta+2}
+$$
+
+$$
+R_{out,Wilson} = \frac\beta2r_{CE}
+$$
+
+$$
+\prod_{CW}\frac{I}{A} = \prod_{CCW}\frac{I}{A}
 $$
 
 [[10, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3), [[10, s. 11]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=11), [[8, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/TranslinearCircuits_EN.pdf&page=7)
@@ -143,7 +187,19 @@ $$
 **OTA**
 
 $$
-I_o = I_0\tanh\frac{U_{in}}{2U_T},\quad g_{m,MOS} = \sqrt{2I_{SS}K},\quad L = \frac{C}{g_{m1}g_{m2}},\quad \omega_0 = \sqrt{\frac{g_{m1}g_{m2}}{C_1C_2}}
+I_o = I_0\tanh\frac{U_{in}}{2U_T}
+$$
+
+$$
+g_{m,MOS} = \sqrt{2I_{SS}K}
+$$
+
+$$
+L = \frac{C}{g_{m1}g_{m2}}
+$$
+
+$$
+\omega_0 = \sqrt{\frac{g_{m1}g_{m2}}{C_1C_2}}
 $$
 
 [[17, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=2), [[17, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-OTA.pdf&page=3), [[7, s. 8]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md), [[7, s. 10]](#doc=B2M31IASA%7Cmagistr%2FB2M31IASA%2Fliteratura.md)
@@ -151,7 +207,19 @@ $$
 **Převodníky**
 
 $$
-DNL = \frac{S(i+1)-S(i)}{U_{LSB}}-1,\quad INL = \frac{S(i)-S_{ref}(i)}{U_{LSB}},\quad e_{ef} = \frac{q}{\sqrt{12}},\quad SNR = 6{,}02n+1{,}76
+DNL = \frac{S(i+1)-S(i)}{U_{LSB}}-1
+$$
+
+$$
+INL = \frac{S(i)-S_{ref}(i)}{U_{LSB}}
+$$
+
+$$
+e_{ef} = \frac{q}{\sqrt{12}}
+$$
+
+$$
+SNR = 6{,}02n+1{,}76
 $$
 
 [[29, s. 4]](pdfviewer.html?file=magistr/B2M31IASA/pdf/ADCvPNGv5_school.pdf&page=4), [[31, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=2)
@@ -159,19 +227,47 @@ $$
 **SC, SI, reference, pumpy, ΣΔ**
 
 $$
-R_{ekv} = \frac{1}{f_sC},\quad H = \frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}},\quad f_0 = \frac{f_{clk}}{M}\sqrt{\frac{R_2}{R_4}},\quad Q = \frac{R_3}{\sqrt{R_2R_4}},\quad \overline{u_n^2} = \frac{kT}{C}
+R_{ekv} = \frac{1}{f_sC}
+$$
+
+$$
+H = \frac{C_1}{C_2}\frac{z^{-1}}{1-z^{-1}}
+$$
+
+$$
+f_0 = \frac{f_{clk}}{M}\sqrt{\frac{R_2}{R_4}}
+$$
+
+$$
+Q = \frac{R_3}{\sqrt{R_2R_4}}
+$$
+
+$$
+\overline{u_n^2} = \frac{kT}{C}
 $$
 
 [[25, s. 2]](pdfviewer.html?file=magistr/B2M31IASA/pdf/scsi.pdf&page=2), [[24, s. 7]](pdfviewer.html?file=magistr/B2M31IASA/pdf/s-z.pdf&page=7), *[mimo podklady předmětu]* (LTC1060 a šum $kT/C$)
 
 $$
-\left.\frac{g_m}{I_D}\right|_{\text{slabá}} = \frac{1}{nU_T},\quad I_{PTAT} = \frac{U_T\ln N}{R},\quad U_{REF} = U_{EB}+K\,\Delta U_{EB}
+\left.\frac{g_m}{I_D}\right|_{\text{slabá}} = \frac{1}{nU_T}
+$$
+
+$$
+I_{PTAT} = \frac{U_T\ln N}{R}
+$$
+
+$$
+U_{REF} = U_{EB}+K\,\Delta U_{EB}
 $$
 
 [[1, s. 10]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=10), [[1, s. 28–30]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=28)
 
 $$
-U_{o,Dickson} = (N+1)(U_{DD}-U_D)-\frac{NI_o}{fC},\quad NTF = 1-z^{-1}
+U_{o,Dickson} = (N+1)(U_{DD}-U_D)-\frac{NI_o}{fC}
+$$
+
+$$
+NTF = 1-z^{-1}
 $$
 
 [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), [[31, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/31OTE_-_Sigma_Delta_ADC3u2.pdf&page=3)

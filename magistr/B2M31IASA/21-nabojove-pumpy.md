@@ -42,12 +42,20 @@ $$
 3. Se zátěží předá každý kondenzátor náboj $I_o/f$ za periodu, napětí uzlu klesne o $\frac{I_o}{f(C+C_s)}$ [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2), *[vlastní výpočet]*.
 
 $$
-\boxed{U_o = U_{DD}-U_D+N\left(U_{clk}\frac{C}{C+C_s}-U_D-\frac{I_o}{f(C+C_s)}\right)}
+\boxed{\begin{aligned}U_o =\;& U_{DD}-U_D\\&+N\left(U_{clk}\frac{C}{C+C_s}-U_D-\frac{I_o}{f(C+C_s)}\right)\end{aligned}}
 $$
 
 *Zdroj: [[28, s. 2]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=2)*
 
-Pro $C_s = 0$ a $U_{clk} = U_{DD}$: $U_o = (N+1)(U_{DD}-U_D)-\dfrac{N I_o}{fC}$, výstupní odpor $R_o = \dfrac{N}{fC}$ [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), *[vlastní výpočet]*.
+Pro $C_s = 0$ a $U_{clk} = U_{DD}$ vyjde výstupní napětí a odpor [[28, s. 3]](https://moodle.fel.cvut.cz/pluginfile.php/584351/mod_resource/content/2/Prednasky/9_tyden/Charge_pumps.PDF#page=3), *[vlastní výpočet]*:
+
+$$
+U_o = (N+1)(U_{DD}-U_D)-\frac{N I_o}{fC}
+$$
+
+$$
+R_o = \frac{N}{fC}
+$$
 
 **Příklad:** $N = 4$, 3,3 V, $U_D$ = 0,7 V, $C$ = 10 nF, 1 MHz: naprázdno 13,0 V, $R_o$ = 400 Ω, při 1 mA 12,6 V *[vlastní výpočet]*.
 

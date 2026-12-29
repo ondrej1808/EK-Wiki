@@ -23,7 +23,11 @@ $$
 Obecně s poměrem ploch $M_{id} = A_2/A_1$ a Earlyho jevem:
 
 $$
-M = M_{id}\,\frac{1+U_{CB2}/U_{AF}}{1+(1+M_{id})/\beta},\qquad R_{out} = r_{CE2}\approx\frac{U_{AF}}{I_2}
+M = M_{id}\,\frac{1+U_{CB2}/U_{AF}}{1+(1+M_{id})/\beta}
+$$
+
+$$
+R_{out} = r_{CE2}\approx\frac{U_{AF}}{I_2}
 $$
 
 *Zdroj: [[10, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=3)*
@@ -64,7 +68,9 @@ Odvození pro stejná β (bázové proudy $I_C/\beta$):
 
 $$
 \frac{I_2}{I_1} = \frac{\beta(\beta+2)}{\beta(\beta+1)+\beta+2} = \frac{\beta^2+2\beta}{\beta^2+2\beta+2}
-\quad\Rightarrow\quad
+$$
+
+$$
 \boxed{M = 1-\frac{2}{\beta^2+2\beta+2}}
 $$
 
@@ -145,8 +151,13 @@ $$
 *Zdroj: [[10, s. 23]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=23)*
 
 - Hradlem neteče proud, **chyba od β odpadá**. Zůstává $\lambda$ a nesouběh [[10, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25), *[vlastní úvaha]*.
-- Vstupní odpor $R_{in} = 1/g_m$ je asi 10× větší než u bipolárního ($U_T/I$). Příklad: 100 µA, $\mu C_{ox} = 200$ µA/V², W/L = 10 → $g_m = 632$ µS, $R_{in} = 1{,}58$ kΩ; bipolární má 259 Ω [[10, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25), *[vlastní výpočet]*.
-- Vliv nesouběhu prahů: $\frac{\Delta I}{I} = \frac{g_m}{I}\Delta U_T = \frac{2\Delta U_T}{U_{GS}-U_T}$. Pro $\Delta U_T = 5$ mV a $U_{ov} = 0{,}316$ V je to 3,2 %. **Větší $U_{ov}$ zlepší přesnost, ale zhorší rozkmit.** *[vlastní výpočet]*
+- Vstupní odpor $R_{in} = 1/g_m$ je asi 10× větší než u bipolárního, který má $U_T/I$ [[10, s. 25]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=25). Příklad pro 100 µA, $\mu C_{ox} = 200$ µA/V², W/L = 10 *[vlastní výpočet]*:
+    - strmost: $g_m = \sqrt{2\cdot2\ \text{mA/V}^2\cdot0{,}1\ \text{mA}} = 632$ µS
+    - MOSFET: $R_{in} = 1/g_m = 1{,}58$ kΩ
+    - bipolární: $R_{in} = 25{,}85\ \text{mV}/100\ \text{µA} = 259$ Ω
+- Vliv nesouběhu prahů: $\frac{\Delta I}{I} = \frac{g_m}{I}\Delta U_T$, v silné inverzi $\frac{g_m}{I} = \frac{2}{U_{ov}}$, kde $U_{ov} = U_{GS}-U_T$ *[vlastní výpočet]*.
+    - Pro $\Delta U_T = 5$ mV a $U_{ov} = 0{,}316$ V vyjde $\frac{2\cdot5}{316} = 3{,}2$ % *[vlastní výpočet]*.
+    - **Větší $U_{ov}$ zlepší přesnost, ale zhorší rozkmit** *[vlastní úvaha]*.
 
 **Zdroje ke kapitole**
 
@@ -183,11 +194,19 @@ $$
 
 Rozdílový pár rozdělí proud $I$ podle řídicího napětí $U_r$ [[10, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=16), [[10, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=17):
 
-1. $U_r = U_{BE1}-U_{BE2} = U_T\ln\frac{I_{T1}}{I_{T2}}\ \Rightarrow\ \frac{I_{T1}}{I_{T2}} = e^{U_r/U_T}$ [[11, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=3)
+1. $U_r = U_{BE1}-U_{BE2} = U_T\ln\frac{I_{T1}}{I_{T2}}$, tedy $\frac{I_{T1}}{I_{T2}} = e^{U_r/U_T}$ [[11, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=3)
 2. $I_{T1}+I_{T2} = I$ [[11, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/IAS-P2_CM_FB-PZ1.pdf&page=3)
 
 $$
-I_{T1} = I\frac{e^{U_r/U_T}}{1+e^{U_r/U_T}},\qquad I_{T2} = \frac{I}{1+e^{U_r/U_T}},\qquad \boxed{\frac{I_2}{I_1} = e^{U_r/U_T}}
+I_{T1} = I\frac{e^{U_r/U_T}}{1+e^{U_r/U_T}}
+$$
+
+$$
+I_{T2} = \frac{I}{1+e^{U_r/U_T}}
+$$
+
+$$
+\boxed{\frac{I_2}{I_1} = e^{U_r/U_T}}
 $$
 
 *Zdroj: [[10, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=16)*
