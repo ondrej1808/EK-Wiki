@@ -85,15 +85,59 @@
   },
   {
    "type": "open",
-   "question": "Napiš recept, jak metodou gm/ID určit W.",
+   "question": "Napiš recept, jak metodou gm/ID určit W. Čím se liší od postupu z přednášek?",
    "subsetPath": [
     "NAIO",
     "MOSFET a gm/ID"
    ],
    "answer_parts": [
     {
+     "title": "Cvičení: metoda gm/ID",
+     "text": "1. **Zadání:** odběr, zisk, $V_{DD}$.\n2. **Grafy** $g_m/I_D$ a $V_{DSAT}$ proti IC.\n3. **$I_D$** z rozpočtu proudu.\n4. **IC podle funkce:** zrcadlo $V_{DSAT}$ asi 200–300 mV → IC = 10 až 25, diferenční pár IC asi 0,1.\n5. **L:** zrcadlo dlouhé kvůli $R_{out}$, pár podle zisku.\n6. **Dopočítat W** a ověřit v simulaci:$$W=\\frac{I_D\\,L}{I_\\square\\,IC}$$Zrcadlo: 350 nA, IC = 10, L = 10 µm, $I_\\square$ = 388 nA → **W = 0,9 µm**.\nPár: 1400 nA, IC = 0,1, L = 0,4 µm → **W = 14 µm**."
+    },
+    {
+     "title": "Přednášky: kvadratický zákon",
+     "text": "1. **Proud** z rychlosti přeběhu: $I_5=SR\\cdot C_C$.\n2. **Vstupní pár** z šířky pásma: $g_{m1}=GB\\cdot C_C$ ($GB$ v rad/s)$$\\left(\\frac{W}{L}\\right)_1=\\frac{g_{m1}^2}{K'I_5}$$3. **Zdroj proudu nebo zrcadlo** ze saturačního napětí:$$\\frac{W}{L}=\\frac{2I_D}{K'V_{DS(sat)}^2}$$4. **L** u zrcadla aspoň $5L_{min}$."
+    },
+    {
+     "title": "Porovnání",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>Cvičení</b>",
+       "c": "<b>Přednášky</b>"
+      },
+      {
+       "a": "Volím",
+       "b": "IC, L, $I_D$",
+       "c": "$I_D$, $g_m$ nebo $V_{DS(sat)}$"
+      },
+      {
+       "a": "Vyjde",
+       "b": "W",
+       "c": "W/L"
+      },
+      {
+       "a": "Z technologie",
+       "b": "$I_\\square$, $n$",
+       "c": "$K'$, $V_T$, $\\lambda$"
+      },
+      {
+       "a": "Platí",
+       "b": "ve slabé, střední i silné inverzi",
+       "c": "jen v silné inverzi"
+      },
+      {
+       "a": "Potřebuji",
+       "b": "grafy ze simulace",
+       "c": "papír a kalkulačku"
+      }
+     ]
+    },
+    {
      "title": "",
-     "text": "1. $I_D$ z rozpočtu, 2. IC podle funkce, 3. L podle zisku a rychlosti, 4. $W=\\dfrac{I_DL}{I_\\square\\,IC}$, 5. simulace.\n\nZdroj: [cvičení 004, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=22); [cvičení 004, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=19)"
+     "text": "Zdroj cvičení: [004, s. 14–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=14); [004, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=22); [005, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=8); [005, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C05-diferencni-par.pdf&page=15)\nZdroj přednášky: [03, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16); [06, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5); [06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)\nPorovnání je vlastní shrnutí."
     }
    ]
   },
