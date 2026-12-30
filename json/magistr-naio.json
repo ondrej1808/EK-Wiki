@@ -314,7 +314,10 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Efektivní délka se liší o konstantu a $V_{TH}$ závisí na L, takže poměr nesedí. Používá se počet stejných jednotek.\n\nZdroj: [Current Mirrors (IASA), s. 22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22)"
+     "text": "**Zkrácení kanálu je konstanta**, v poměru se nevykrátí. Na L závisí i $V_{TH}$ (mimo podklady předmětu).\n**Příklad:** chci 2 : 1, délky 2 µm a 1 µm, zkrácení 0,1 µm:$$\\begin{aligned}\\text{poměr}&=\\frac{L_2-\\Delta L}{L_1-\\Delta L}\\\\[4pt]&=\\frac{2-0{,}1}{1-0{,}1}\\\\[4pt]&=\\mathbf{2{,}11}\\end{aligned}$$**Správně:** skládám stejné jednotky. Chyba se vykrátí, pět ku jedné vyjde přesně 5.\n\nZdroj: [Current Mirrors (IASA), s. 22](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22) (nepoužívat různé L); [MOSFET (IASA), s. 3](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3) (efektivní délka); [cvičení 009, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28) (stejné jednotky)\nČísla v příkladu jsou vlastní.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/ustni-pomer-delek.svg"
+     }
     }
    ]
   },
