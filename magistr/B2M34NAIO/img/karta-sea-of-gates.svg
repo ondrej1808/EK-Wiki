@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" height="290" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="100" y="24" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Hradlové pole</text>
+<rect x="10" y="40" width="180" height="180" fill="#fff" stroke="#111" stroke-width="2"/>
+<rect x="12" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="42" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="72" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="102" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="132" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="162" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<polyline points="14,78 186,78" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="14,85 186,85" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="14,92 186,92" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<rect x="12" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="42" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="72" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="102" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="132" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="162" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<polyline points="14,138 186,138" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="14,145 186,145" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="14,152 186,152" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<rect x="12" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="42" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="72" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="102" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="132" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="162" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<polyline points="14,198 186,198" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="14,205 186,205" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<polyline points="14,212 186,212" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<text x="300" y="24" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Sea-of-gates</text>
+<rect x="210" y="40" width="180" height="180" fill="#fff" stroke="#111" stroke-width="2"/>
+<rect x="212" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="242" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="272" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="302" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="332" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="362" y="42" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="212" y="72" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="242" y="72" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="272" y="72" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="302" y="72" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="332" y="72" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="362" y="72" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="212" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="242" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="272" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="302" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="332" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="362" y="102" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="212" y="132" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="242" y="132" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="272" y="132" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="302" y="132" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="332" y="132" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="362" y="132" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="212" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="242" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="272" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="302" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="332" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="362" y="162" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="212" y="192" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="242" y="192" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="272" y="192" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="302" y="192" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="332" y="192" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<rect x="362" y="192" width="26" height="26" fill="#bcd6f0" stroke="#111" stroke-width="1.5"/>
+<polyline points="225,55 315,55 315,145 375,145" fill="none" stroke="#c0392b" stroke-width="3"/>
+<polyline points="255,205 255,115 285,115" fill="none" stroke="#c0392b" stroke-width="3"/>
+<text x="100" y="244" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="bold">spoje v kanálech</text>
+<text x="100" y="264" font-size="15" text-anchor="middle" fill="#111">mezi řadami buněk</text>
+<text x="300" y="244" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="bold">spoje nad tranzistory</text>
+<text x="300" y="264" font-size="15" text-anchor="middle" fill="#111">bez kanálů, větší hustota</text>
+</svg>

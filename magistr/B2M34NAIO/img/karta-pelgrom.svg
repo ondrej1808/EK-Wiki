@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" width="400" height="330" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Co je ve vztahu</text>
+<rect x="60" y="50" width="70" height="60" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<text x="95" y="86" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">W·L</text>
+<rect x="270" y="50" width="70" height="60" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<text x="305" y="86" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">W·L</text>
+<polyline points="95,112 95,142" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polyline points="305,112 305,142" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polyline points="200,134 100,134" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="97.0,134.0 109.0,129.0 109.0,139.0" fill="#c0392b"/>
+<polyline points="200,134 300,134" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="303.0,134.0 291.0,139.0 291.0,129.0" fill="#c0392b"/>
+<text x="200" y="126" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="bold">vzdálenost D</text>
+<polyline points="20,164 380,164" fill="none" stroke="#d9d9d9" stroke-width="2"/>
+<text x="200" y="190" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Čtyřnásobná plocha → poloviční σ</text>
+<rect x="75" y="236" width="40" height="40" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<rect x="240" y="206" width="80" height="80" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<polyline points="140,254 215,254" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="218.0,254.0 206.0,259.0 206.0,249.0" fill="#111"/>
+<text x="95" y="304" font-size="15" text-anchor="middle" fill="#111">plocha 1</text>
+<text x="95" y="323" font-size="17" text-anchor="middle" fill="#1f5fa8" font-weight="bold">σ</text>
+<text x="280" y="304" font-size="15" text-anchor="middle" fill="#111">plocha 4</text>
+<text x="280" y="323" font-size="17" text-anchor="middle" fill="#1f5fa8" font-weight="bold">σ/2</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 470" width="440" height="470" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="220" y="20" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">1. stupeň: M2 a M4</text>
+<circle cx="30" cy="58" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="30" y="48" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">G</text>
+<polyline points="30,67 30,165" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="30.0,168.0 25.0,156.0 35.0,156.0" fill="#2e7d32"/>
+<text x="38" y="86" font-size="17" text-anchor="start" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">id</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="30,170 412,170" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="150,58 412,58" fill="none" stroke="#111" stroke-width="2"/>
+<text x="150" y="48" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">D</text>
+<polyline points="150,58 150,170" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="150" cy="114.0" r="17" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="150,103.0 150,122.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="150.0,125.0 145.0,113.0 155.0,113.0" fill="#c0392b"/>
+<text x="126" y="120.0" font-size="16" text-anchor="end" fill="#c0392b" font-weight="bold">g<tspan dy="4" font-size="75%">m1</tspan><tspan dy="-4">&#8203;</tspan>v<tspan dy="4" font-size="75%">id</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="205.0,58 205.0,170" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="197.0" y="94.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="220.0" y="120.0" font-size="16" text-anchor="start" fill="#111">r<tspan dy="4" font-size="75%">o2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="205.0" cy="58" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="205.0" cy="170" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="315.0,58 315.0,170" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="307.0" y="94.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="330.0" y="120.0" font-size="16" text-anchor="start" fill="#111">r<tspan dy="4" font-size="75%">o4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="315.0" cy="58" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="315.0" cy="170" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="412" cy="58" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="412,67 412,165" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="412.0,168.0 407.0,156.0 417.0,156.0" fill="#2e7d32"/>
+<text x="404" y="158" font-size="17" text-anchor="end" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="136,170 164,170" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="141,176 159,176" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="146,182 154,182" fill="none" stroke="#111" stroke-width="2"/>
+<text x="172" y="188" font-size="15" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<text x="220" y="218" font-size="16" text-anchor="middle" fill="#111" font-weight="bold">v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> = −g<tspan dy="4" font-size="75%">m1</tspan><tspan dy="-4">&#8203;</tspan>(r<tspan dy="4" font-size="75%">o2</tspan><tspan dy="-4">&#8203;</tspan> ∥ r<tspan dy="4" font-size="75%">o4</tspan><tspan dy="-4">&#8203;</tspan>)·v<tspan dy="4" font-size="75%">id</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="10,236 430,236" fill="none" stroke="#d9d9d9" stroke-width="2"/>
+<text x="220" y="260" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">2. stupeň: M6, M7 a zátěž</text>
+<circle cx="30" cy="296" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="30" y="286" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">G</text>
+<polyline points="30,305 30,403" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="30.0,406.0 25.0,394.0 35.0,394.0" fill="#2e7d32"/>
+<text x="38" y="324" font-size="17" text-anchor="start" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="30,408 412,408" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="150,296 412,296" fill="none" stroke="#111" stroke-width="2"/>
+<text x="150" y="286" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">D</text>
+<polyline points="150,296 150,408" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="150" cy="352.0" r="17" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="150,341.0 150,360.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="150.0,363.0 145.0,351.0 155.0,351.0" fill="#c0392b"/>
+<text x="126" y="358.0" font-size="16" text-anchor="end" fill="#c0392b" font-weight="bold">g<tspan dy="4" font-size="75%">m6</tspan><tspan dy="-4">&#8203;</tspan>v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="205.0,296 205.0,408" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="197.0" y="332.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="220.0" y="358.0" font-size="16" text-anchor="start" fill="#111">r<tspan dy="4" font-size="75%">o6</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="205.0" cy="296" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="205.0" cy="408" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="278.3333333333333,296 278.3333333333333,408" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="270.3333333333333" y="332.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="293.3333333333333" y="358.0" font-size="16" text-anchor="start" fill="#111">r<tspan dy="4" font-size="75%">o7</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="278.3333333333333" cy="296" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="278.3333333333333" cy="408" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="351.66666666666663,296 351.66666666666663,408" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="343.66666666666663" y="332.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="366.66666666666663" y="358.0" font-size="16" text-anchor="start" fill="#111">R<tspan dy="4" font-size="75%">L</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="351.66666666666663" cy="296" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="351.66666666666663" cy="408" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="412" cy="296" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="412,305 412,403" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="412.0,406.0 407.0,394.0 417.0,394.0" fill="#2e7d32"/>
+<text x="404" y="396" font-size="17" text-anchor="end" fill="#2e7d32" font-weight="bold"></text>
+<polyline points="136,408 164,408" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="141,414 159,414" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="146,420 154,420" fill="none" stroke="#111" stroke-width="2"/>
+<text x="172" y="426" font-size="15" text-anchor="start" fill="#111" font-weight="bold">S</text>
+<text x="426" y="280" font-size="16" text-anchor="end" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">out</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="220" y="456" font-size="16" text-anchor="middle" fill="#111" font-weight="bold">v<tspan dy="4" font-size="75%">out</tspan><tspan dy="-4">&#8203;</tspan> = −g<tspan dy="4" font-size="75%">m6</tspan><tspan dy="-4">&#8203;</tspan>(r<tspan dy="4" font-size="75%">o6</tspan><tspan dy="-4">&#8203;</tspan> ∥ r<tspan dy="4" font-size="75%">o7</tspan><tspan dy="-4">&#8203;</tspan> ∥ R<tspan dy="4" font-size="75%">L</tspan><tspan dy="-4">&#8203;</tspan>)·v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>

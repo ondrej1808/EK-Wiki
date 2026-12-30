@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350" width="400" height="350" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="200" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Bez stínění</text>
+<rect x="110" y="50" width="190" height="14" fill="#f3c5bf" stroke="#111" stroke-width="2"/>
+<rect x="110" y="116" width="190" height="14" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<text x="100" y="63" font-size="16" text-anchor="end" fill="#c0392b" font-weight="bold">agresor</text>
+<text x="100" y="129" font-size="16" text-anchor="end" fill="#1f5fa8" font-weight="bold">oběť</text>
+<polyline points="205,64 205,86" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="188,86 222,86" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="188,94 222,94" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="205,94 205,116" fill="none" stroke="#111" stroke-width="2"/>
+<text x="232" y="96" font-size="15" text-anchor="start" fill="#111">C vazební</text>
+<polyline points="320,68 342,68 342,42 384,42" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M320,132 H342 L346,106 Q352,130 384,132" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="352" y="156" font-size="15" text-anchor="middle" fill="#111">rušivý impulz</text>
+<polyline points="20,176 380,176" fill="none" stroke="#d9d9d9" stroke-width="2"/>
+<text x="200" y="202" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Se stíněním</text>
+<rect x="110" y="226" width="190" height="14" fill="#f3c5bf" stroke="#111" stroke-width="2"/>
+<rect x="110" y="262" width="190" height="14" fill="#ddd" stroke="#111" stroke-width="2"/>
+<rect x="110" y="298" width="190" height="14" fill="#bcd6f0" stroke="#111" stroke-width="2"/>
+<text x="100" y="239" font-size="16" text-anchor="end" fill="#c0392b" font-weight="bold">agresor</text>
+<text x="100" y="275" font-size="16" text-anchor="end" fill="#111" font-weight="bold">stínění</text>
+<text x="100" y="311" font-size="16" text-anchor="end" fill="#1f5fa8" font-weight="bold">oběť</text>
+<polyline points="300,269 336,269 336,280" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="322,280 350,280" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="327,286 345,286" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="332,292 340,292" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="320,306 384,306" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<text x="200" y="338" font-size="15" text-anchor="middle" fill="#111">proud agresora odteče do země</text>
+</svg>

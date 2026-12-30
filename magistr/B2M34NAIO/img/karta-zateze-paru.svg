@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="400" height="470" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="100" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">odpory</text>
+<polyline points="40,42 160,42" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="60,42 60,128" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="52" y="65.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="75" y="91.0" font-size="16" text-anchor="start" fill="#111"></text>
+<polyline points="140,42 140,128" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="132" y="65.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="155" y="91.0" font-size="16" text-anchor="start" fill="#111"></text>
+<polyline points="60,128 60,174" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="140,128 140,174" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="60,158 34,158" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="30" cy="158" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="140,158 166,158" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="170" cy="158" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="100" y="194" font-size="14" text-anchor="middle" fill="#555">k páru M1, M2</text>
+<text x="100" y="215" font-size="15" text-anchor="middle" fill="#1f5fa8" font-weight="bold">malý zisk</text>
+<text x="300" y="22" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">PMOS diody</text>
+<polyline points="240,42 360,42" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="218,96 236,96" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="236,81 236,111" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="242,78 242,114" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="242,84 260,84 260,64" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="242,108 260,108 260,128" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="258,84 248,84" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="245.0,84.0 257.0,79.0 257.0,89.0" fill="#111"/>
+<text x="270" y="102" font-size="15" text-anchor="start" fill="#111" font-weight="bold"></text>
+<polyline points="218,96 218,140 260,140" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="260" cy="140" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="260,64 260,42" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="382,96 364,96" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="364,81 364,111" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="358,78 358,114" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="358,84 340,84 340,64" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="358,108 340,108 340,128" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="342,84 352,84" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="355.0,84.0 343.0,89.0 343.0,79.0" fill="#111"/>
+<text x="330" y="102" font-size="15" text-anchor="end" fill="#111" font-weight="bold"></text>
+<polyline points="382,96 382,140 340,140" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="340" cy="140" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="340,64 340,42" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="260,128 260,174" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="340,128 340,174" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="260,158 234,158" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="230" cy="158" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="340,158 366,158" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="370" cy="158" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="300" y="194" font-size="14" text-anchor="middle" fill="#555">k páru M1, M2</text>
+<text x="300" y="215" font-size="15" text-anchor="middle" fill="#1f5fa8" font-weight="bold">malý zisk, stabilní bod</text>
+<text x="100" y="257" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">PMOS zdroje</text>
+<polyline points="40,277 160,277" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="102,331 84,331" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="84,316 84,346" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="78,313 78,349" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="78,319 60,319 60,299" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="78,343 60,343 60,363" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="62,319 72,319" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="75.0,319.0 63.0,324.0 63.0,314.0" fill="#111"/>
+<text x="50" y="337" font-size="15" text-anchor="end" fill="#111" font-weight="bold"></text>
+<polyline points="60,299 60,277" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="98,331 116,331" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="116,316 116,346" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="122,313 122,349" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="122,319 140,319 140,299" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="122,343 140,343 140,363" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="138,319 128,319" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="125.0,319.0 137.0,314.0 137.0,324.0" fill="#111"/>
+<text x="150" y="337" font-size="15" text-anchor="start" fill="#111" font-weight="bold"></text>
+<polyline points="140,299 140,277" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="100,331 100,357" fill="none" stroke="#111" stroke-width="2"/>
+<text x="100" y="375" font-size="15" text-anchor="middle" fill="#111">V<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="60,363 60,409" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="140,363 140,409" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="60,393 34,393" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="30" cy="393" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="140,393 166,393" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="170" cy="393" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="100" y="429" font-size="14" text-anchor="middle" fill="#555">k páru M1, M2</text>
+<text x="100" y="450" font-size="15" text-anchor="middle" fill="#1f5fa8" font-weight="bold">velký zisk, nutná CMFB</text>
+<text x="300" y="257" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">PMOS zrcadlo</text>
+<polyline points="240,277 360,277" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="302,331 284,331" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="284,316 284,346" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="278,313 278,349" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="278,319 260,319 260,299" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="278,343 260,343 260,363" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="262,319 272,319" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="275.0,319.0 263.0,324.0 263.0,314.0" fill="#111"/>
+<text x="250" y="337" font-size="15" text-anchor="end" fill="#111" font-weight="bold"></text>
+<polyline points="260,299 260,277" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="298,331 316,331" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="316,316 316,346" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="322,313 322,349" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="322,319 340,319 340,299" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="322,343 340,343 340,363" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="338,319 328,319" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="325.0,319.0 337.0,314.0 337.0,324.0" fill="#111"/>
+<text x="350" y="337" font-size="15" text-anchor="start" fill="#111" font-weight="bold"></text>
+<polyline points="340,299 340,277" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="300,331 300,375 260,375" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="260" cy="375" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="260,363 260,409" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="340,363 340,409" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="340,393 366,393" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="370" cy="393" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="300" y="429" font-size="14" text-anchor="middle" fill="#555">k páru M1, M2</text>
+<text x="300" y="450" font-size="15" text-anchor="middle" fill="#1f5fa8" font-weight="bold">jednoduchý výstup</text>
+<polyline points="200,12 200,456" fill="none" stroke="#d9d9d9" stroke-width="2"/>
+<polyline points="10,232 390,232" fill="none" stroke="#d9d9d9" stroke-width="2"/>
+</svg>
