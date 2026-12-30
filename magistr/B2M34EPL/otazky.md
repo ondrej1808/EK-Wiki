@@ -2383,6 +2383,39 @@ $$E_g = 1{,}17 - 0{,}045$$
 
 $$E_g \approx 1{,}12\ \mathrm{eV}$$
 
+**✔ Souvislost: napětí na diodě s teplotou klesá**
+
+Napětí na křemíkové diodě klesá asi o 2 mV/K. Pokles $E_g$ sám dá jen asi osminu této hodnoty. Hlavní příčina je, že teplem rychle přibývá nosičů. *[mimo podklady předmětu]*
+
+**1. Proud diodou** *[mimo podklady předmětu]*
+
+$$I = I_S\,e^{eU/k_BT}$$
+
+**2. Saturační proud** je úměrný $n_i^2$, s teplotou prudce roste *[mimo podklady předmětu]*
+
+$$I_S \sim T^3\,e^{-E_g/k_BT}$$
+
+**3. Změna napětí při stálém proudu** *[vlastní výpočet]*
+
+$$\frac{dU}{dT} = \frac{U - E_g/e}{T} - \frac{3k_B}{e} + \frac1e\frac{dE_g}{dT}$$
+
+- $U$: napětí na diodě v propustném směru, V *[mimo podklady předmětu]*
+- $I_S$: saturační proud, A *[mimo podklady předmětu]*
+- $e$: elementární náboj, C *[mimo podklady předmětu]*
+- $k_B$: Boltzmannova konstanta, $k_B/e = 0{,}0862$ mV/K *[mimo podklady předmětu]*
+
+**4. Dosazení pro křemík:** $U = 0{,}65$ V, $E_g = 1{,}12$ eV, $T = 300$ K *[vlastní výpočet]*
+
+- první člen, víc nosičů překoná bariéru: $-1{,}57$ mV/K *[vlastní výpočet]*
+- druhý člen, víc dostupných stavů v pásech: $-0{,}26$ mV/K *[vlastní výpočet]*
+- třetí člen, sklon $E_g(T)$ z grafu nahoře: $-0{,}25$ mV/K *[vlastní výpočet]*
+
+**Výsledek** *[vlastní výpočet]*
+
+$$\frac{dU}{dT} \approx -2{,}1\ \mathrm{mV/K}$$
+
+Není to přesná konstanta: při větším proudu je $U$ větší a pokles menší. *[vlastní výpočet]*
+
 **Zdroje k otázce**
 
 - [5] *Kmity krystalové mříže*: [[5, s. 43]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=43), [[5, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P04-kmity-mrizky-fonony.pdf&page=44)
