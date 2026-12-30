@@ -59,7 +59,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$IC=\\dfrac{I_D}{I_\\square W/L}$, $I_\\square=2n\\mu C_{ox}U_T^2$. Slabá inverze < 0,1; střední 0,1 až 10; silná > 10.\n\nZdroj: [cvičení 003, s. 15–16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)",
+     "text": "$$\\begin{aligned}IC&=\\frac{I_D}{I_\\square\\,\\frac{W}{L}}\\end{aligned}$$$$\\begin{aligned}I_\\square&=2n\\mu C_{ox}U_T^2\\end{aligned}$$• slabá inverze: IC < 0,1\n• střední: 0,1 až 10\n• silná: IC > 10\n\nZdroj: [cvičení 003, s. 15–16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)",
      "image": {
       "src": "magistr/B2M34NAIO/img/gmid-ic.svg"
      }
@@ -76,7 +76,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Slabá: $\\frac{1}{nU_T}$ (asi 25–30 V⁻¹, maximum). Silná: $\\frac{2}{V_{GS}-V_T}=\\sqrt{\\frac{2\\mu C_{ox}W/L}{I_D}}$ (asi 6–10 V⁻¹).\n\nZdroj: [cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15); [cvičení 003, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17)",
+     "text": "**Slabá inverze:** asi 25–30 V⁻¹, maximum.$$\\begin{aligned}\\frac{g_m}{I_D}&=\\frac{1}{nU_T}\\end{aligned}$$**Silná inverze:** asi 6–10 V⁻¹.$$\\begin{aligned}\\frac{g_m}{I_D}&=\\frac{2}{V_{GS}-V_T}\\\\[4pt]&=\\sqrt{\\frac{2\\mu C_{ox}W/L}{I_D}}\\end{aligned}$$\nZdroj: [cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15); [cvičení 003, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=17)",
      "image": {
       "src": "magistr/B2M34NAIO/img/gmid-ic.svg"
      }
@@ -151,7 +151,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$A_i=g_mr_o=\\frac{g_m}{I_D}V_A$. Závisí na IC (první činitel) a na L ($V_A\\propto L$), při stálém IC ne na proudu.\n\nZdroj: [cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18); [cvičení 003, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)"
+     "text": "$$\\begin{aligned}A_i&=g_mr_o\\\\[4pt]&=\\frac{g_m}{I_D}\\,V_A\\end{aligned}$$• $g_m/I_D$ závisí na IC\n• $V_A$ roste s délkou L\n• při stálém IC zisk na proudu nezávisí\n\nZdroj: [cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18); [cvičení 003, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=12)"
     }
    ]
   },
@@ -210,7 +210,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Zrcadlo: $\\frac{\\Delta I}{I}=\\frac{g_m}{I_D}\\Delta V_{TH}$, chci malé $g_m/I_D$. Pár: $V_{OS}\\approx\\Delta V_{TH}+\\frac{\\Delta\\beta/\\beta}{g_m/I_D}$, chci velké $g_m/I_D$.\n\nZdroj: [06, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37); přepočet je vlastní odvození"
+     "text": "**Zrcadlo:** chci malé $g_m/I_D$.$$\\begin{aligned}\\frac{\\Delta I}{I}&=\\frac{g_m}{I_D}\\,\\Delta V_{TH}\\end{aligned}$$**Diferenční pár:** chci velké $g_m/I_D$.$$\\begin{aligned}V_{OS}&\\approx \\Delta V_{TH}+\\frac{\\Delta\\beta/\\beta}{g_m/I_D}\\end{aligned}$$\nZdroj: [06, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37); přepočet je vlastní odvození"
     }
    ]
   },
@@ -238,7 +238,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Reference je zapojená jako dioda, oba tranzistory mají stejné $V_{GS}$: $\\frac{I_{OUT}}{I_{REF}}=\\frac{(W/L)_2}{(W/L)_1}$. $R_{out}=r_o$, $V_{OUT,min}=V_{DSAT}$.\n\nZdroj: [03, s. 4–5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4)",
+     "text": "Reference je zapojená jako dioda, oba tranzistory mají stejné $V_{GS}$.\n**Poměr proudů:**$$\\begin{aligned}\\frac{I_{OUT}}{I_{REF}}&=\\frac{(W/L)_2}{(W/L)_1}\\end{aligned}$$**Výstupní odpor:** $R_{out}=r_o$\n**Nejmenší výstupní napětí:** $V_{OUT,min}=V_{DSAT}$\n\nZdroj: [03, s. 4–5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4)",
      "image": {
       "src": "magistr/B2M34NAIO/img/proudova-zrcadla.svg"
      }
@@ -283,7 +283,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\frac{\\Delta I}{I}\\approx\\frac{\\Delta V_{DS}}{V_A}$. Příklad: 0,5 V a $V_A$ = 140 V dá 0,36 %. Zmenší ji delší L nebo kaskóda.\n\nZdroj: [03, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7)"
+     "text": "$$\\begin{aligned}\\frac{\\Delta I}{I}&\\approx \\frac{\\Delta V_{DS}}{V_A}\\end{aligned}$$**Příklad:** $\\Delta V_{DS}$ = 0,5 V, $V_A$ = 140 V$$\\begin{aligned}\\frac{\\Delta I}{I}&\\approx \\frac{0{,}5}{140}\\\\[4pt]&=\\mathbf{0{,}36\\ \\%}\\end{aligned}$$Chybu zmenší delší L nebo kaskóda.\n\nZdroj: [03, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7)"
     }
    ]
   },
@@ -328,7 +328,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$A_V=g_{m1}(r_{o2}\\parallel r_{o4})$. M1/M2 pár, M3/M4 aktivní zátěž, M5 zdroj $I_{TAIL}$.\n\nZdroj: [04, s. 13–15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)",
+     "text": "• M1, M2: diferenční pár\n• M3, M4: aktivní zátěž\n• M5: zdroj proudu $I_{TAIL}$$$\\begin{aligned}A_V&=g_{m1}(r_{o2}\\parallel r_{o4})\\end{aligned}$$\nZdroj: [04, s. 13–15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)",
      "image": {
       "src": "magistr/B2M34NAIO/img/diferencni-par.svg"
      }
@@ -373,7 +373,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$A_0=g_{m1}(r_{o2}\\parallel r_{o4})\\cdot g_{m6}(r_{o6}\\parallel r_{o7}\\parallel R_L)$. V dB se zisky sčítají.\n\nZdroj: [05, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [cvičení 007, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=6)",
+     "text": "**První stupeň:**$$\\begin{aligned}A_1&=g_{m1}(r_{o2}\\parallel r_{o4})\\end{aligned}$$**Druhý stupeň:**$$\\begin{aligned}A_2&=g_{m6}(r_{o6}\\parallel r_{o7}\\parallel R_L)\\end{aligned}$$**Celkem:** $A_0=A_1A_2$, v dB se zisky sčítají.\n\nZdroj: [05, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [cvičení 007, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=6)",
      "image": {
       "src": "magistr/B2M34NAIO/img/oz-dvoustupnovy.svg"
      }
@@ -469,7 +469,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$z=\\frac{1}{C_C(1/g_{m6}-R_Z)}$. Pro $R_Z=1/g_{m6}$ nula zmizí, pro větší přejde vlevo a přidává fázi.\n\nMimo přednášky: vlastní odvození z modelu na [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)"
+     "text": "$$\\begin{aligned}z&=\\frac{1}{C_C\\left(\\frac{1}{g_{m6}}-R_Z\\right)}\\end{aligned}$$• $R_Z=1/g_{m6}$: nula zmizí\n• $R_Z>1/g_{m6}$: nula přejde vlevo a přidává fázi\n\nMimo přednášky: vlastní odvození z modelu na [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)"
     }
    ]
   },
@@ -483,7 +483,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "PM 60° a $g_{m6}=10g_{m1}$: nula ubere 5,7°, na $p_2$ zbývá 24,3°, tedy $p_2\\ge2{,}2\\omega_T$. Odtud $C_C\\ge\\frac{2{,}2}{10}C_L$.\n\nZdroj: [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)"
+     "text": "1. Volím $g_{m6}=10g_{m1}$, nula ubere 5,7°.\n2. Pro PM 60° zbývá na $p_2$ jen 24,3°:$$\\begin{aligned}p_2&\\ge 2{,}2\\,\\omega_T\\end{aligned}$$3. Dosadím $p_2=g_{m6}/C_L$ a $\\omega_T=g_{m1}/C_C$:$$\\begin{aligned}C_C&\\ge 2{,}2\\,\\frac{g_{m1}}{g_{m6}}\\,C_L\\\\[4pt]&=\\frac{2{,}2}{10}\\,C_L\\\\[4pt]&=\\mathbf{0{,}22}\\,C_L\\end{aligned}$$\nZdroj: [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4)"
     }
    ]
   },
@@ -497,7 +497,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$SR=\\frac{I_{TAIL}}{C_C}=\\frac{4\\pi\\,GBW}{(g_m/I_D)_1}$. Velké $g_m/I_D$ páru tedy zhorší SR při daném GBW.\n\nVlastní odvození z [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)"
+     "text": "**Rychlost přeběhu:**$$\\begin{aligned}SR&=\\frac{I_{TAIL}}{C_C}\\end{aligned}$$**Transkonduktance** každého tranzistoru páru, teče jím $I_{TAIL}/2$:$$\\begin{aligned}g_{m1}&=2\\pi\\,GBW\\,C_C\\\\[4pt]&=\\left(\\frac{g_m}{I_D}\\right)_1\\frac{I_{TAIL}}{2}\\end{aligned}$$**Dosazení za $I_{TAIL}$:**$$\\begin{aligned}SR&=\\frac{4\\pi\\,GBW}{(g_m/I_D)_1}\\end{aligned}$$Velké $g_m/I_D$ páru tedy zhorší SR při daném GBW.\n\nVlastní odvození z [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)"
     }
    ]
   },
@@ -542,7 +542,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$V_{BE}=U_T\\ln\\frac{I}{J_SA}$. Rozdíl při stejném proudu a $A_2=NA_1$ je $U_T\\ln N$, $J_S$ se vykrátí.\n\nZdroj: [cvičení 002, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=8); [cvičení 002, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=17)"
+     "text": "**Napětí jednoho tranzistoru:**$$\\begin{aligned}V_{BE}&=U_T\\ln\\frac{I}{J_SA}\\end{aligned}$$**Rozdíl** při stejném proudu a $A_2=NA_1$, $J_S$ se vykrátí:$$\\begin{aligned}\\Delta V_{BE}&=V_{BE1}-V_{BE2}\\\\[4pt]&=U_T\\ln\\frac{A_2}{A_1}\\\\[4pt]&=U_T\\ln N\\end{aligned}$$\nZdroj: [cvičení 002, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=8); [cvičení 002, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=17)"
     }
    ]
   },
@@ -556,7 +556,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "OZ vyrovná kolektory, $I_1=I_2=\\Delta V_{BE}/R_2$. Odporem $R_1$ teče součet: $V_{BGR}=V_{BE1}+2\\frac{R_1}{R_2}U_T\\ln N$.\n\nZdroj: [cvičení 002, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12); [cvičení 002, s. 14–16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)",
+     "text": "1. OZ vyrovná kolektory, proudy jsou stejné:$$\\begin{aligned}I_1=I_2&=\\frac{\\Delta V_{BE}}{R_2}\\end{aligned}$$2. Odporem $R_1$ teče součet obou proudů:$$\\begin{aligned}V_{R1}&=2\\,\\frac{R_1}{R_2}\\,\\Delta V_{BE}\\end{aligned}$$3. Výstup, kde $\\Delta V_{BE}=U_T\\ln N$:$$\\begin{aligned}V_{BGR}&=V_{BE1}+2\\,\\frac{R_1}{R_2}\\,U_T\\ln N\\end{aligned}$$\nZdroj: [cvičení 002, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=12); [cvičení 002, s. 14–16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=14)",
      "image": {
       "src": "magistr/B2M34NAIO/img/brokaw.svg"
      }
@@ -573,7 +573,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\Delta V_{BE}=53{,}7$ mV, $R_2=5{,}37$ kΩ. $2R_1/R_2=2{,}2/0{,}177=12{,}4$, $R_1=33{,}3$ kΩ.\n\nZdroj: [cvičení 003, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=4); [cvičení 002, s. 16–18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16)"
+     "text": "**1. Rozdíl napětí:**$$\\begin{aligned}\\Delta V_{BE}&=U_T\\ln N\\\\[4pt]&=25{,}85\\ \\mathrm{mV}\\cdot\\ln 8\\\\[4pt]&=\\mathbf{53{,}7}\\ \\mathrm{mV}\\end{aligned}$$**2. Odpor $R_2$:**$$\\begin{aligned}R_2&=\\frac{\\Delta V_{BE}}{I}\\\\[4pt]&=\\frac{53{,}7\\ \\mathrm{mV}}{10\\ \\mu\\mathrm{A}}\\\\[4pt]&=\\mathbf{5{,}37}\\ \\mathrm{k}\\Omega\\end{aligned}$$**3. Poměr** z teplotních koeficientů, $\\Delta V_{BE}$ roste o 0,177 mV/°C:$$\\begin{aligned}\\frac{2R_1}{R_2}&=\\frac{2{,}2}{0{,}177}\\\\[4pt]&=\\mathbf{12{,}4}\\end{aligned}$$**4. Odpor $R_1$:**$$\\begin{aligned}R_1&=\\frac{12{,}4\\cdot5{,}37\\ \\mathrm{k}\\Omega}{2}\\\\[4pt]&=\\mathbf{33{,}3}\\ \\mathrm{k}\\Omega\\end{aligned}$$\nZdroj: [cvičení 003, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=4); [cvičení 002, s. 16–18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=16)"
     }
    ]
   },
@@ -621,7 +621,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\overline{i^2}/\\Delta f=4kT\\gamma g_m$, $\\overline{v^2}/\\Delta f=4kT\\gamma/g_m$, $\\gamma\\approx2/3$ pro dlouhý kanál.\n\nZdroj: [Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23), mimo přednášky NAIO"
+     "text": "**V proudu:**$$\\begin{aligned}\\frac{\\overline{i^2}}{\\Delta f}&=4kT\\gamma g_m\\end{aligned}$$**Přepočtený na hradlo:**$$\\begin{aligned}\\frac{\\overline{v^2}}{\\Delta f}&=\\frac{4kT\\gamma}{g_m}\\end{aligned}$$Pro dlouhý kanál je $\\gamma\\approx2/3$.\n\nZdroj: [Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23), mimo přednášky NAIO"
     }
    ]
   },
@@ -635,7 +635,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\frac{K_f}{C_{ox}WLf}$, vzniká zachycováním nosičů v pastech na rozhraní. Pomůže větší plocha, PMOS vstup, chopper.\n\nZdroj: [Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23), mimo přednášky NAIO; [06, s. 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2)",
+     "text": "$$\\begin{aligned}\\frac{\\overline{v^2}}{\\Delta f}&=\\frac{K_f}{C_{ox}WLf}\\end{aligned}$$Vzniká zachycováním nosičů v pastech na rozhraní. Pomůže větší plocha, PMOS vstup, chopper.\n\nZdroj: [Kapitola 4 (IASA), s. 23](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=23), mimo přednášky NAIO; [06, s. 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2)",
      "image": {
       "src": "magistr/B2M34NAIO/img/sum-spektrum.svg"
      }
@@ -818,7 +818,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$S=\\frac{g_m^2}{2K'I_D}=\\frac{2I_D}{K'V_{DS(sat)}^2}$, $g_m=\\sqrt{2K'SI_D}$, kde $K'=\\mu C_{ox}$. V přednášce 04 je $k_0=K'/2$.\n\nZdroj: [05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27); [06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)"
+     "text": "**Poměr z transkonduktance:**$$\\begin{aligned}S&=\\frac{g_m^2}{2K'I_D}\\end{aligned}$$**Poměr ze saturačního napětí:**$$\\begin{aligned}S&=\\frac{2I_D}{K'V_{DS(sat)}^2}\\end{aligned}$$**Transkonduktance:**$$\\begin{aligned}g_m&=\\sqrt{2K'SI_D}\\end{aligned}$$$K'=\\mu C_{ox}$. V přednášce 04 je $k_0=K'/2$.\n\nZdroj: [05, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=27); [06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7)"
     }
    ]
   },
@@ -908,7 +908,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$W_2=\\frac{2LI}{KP\\,V_{ON}^2}=18{,}4\\to20$ µm, $W_1=2$ µm, $r_{out}=\\frac{1}{\\lambda I}=217$ kΩ.\n\nZdroj: [03, s. 15–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15)"
+     "text": "**1. Šířka výstupního tranzistoru:**$$\\begin{aligned}W_2&=\\frac{2L\\,I_{OUT}}{KP\\,V_{ON}^2}\\\\[4pt]&=\\frac{2\\cdot0{,}45\\cdot100}{490\\cdot0{,}1^2}\\\\[4pt]&=18{,}4\\ \\mu\\mathrm{m}\\to\\mathbf{20}\\ \\mu\\mathrm{m}\\end{aligned}$$**2. Šířka reference**, poměr proudů je 1 : 10:$$\\begin{aligned}W_1&=\\frac{W_2}{10}\\\\[4pt]&=\\mathbf{2}\\ \\mu\\mathrm{m}\\end{aligned}$$**3. Výstupní odpor:**$$\\begin{aligned}r_{out}&=\\frac{1}{\\lambda I_{OUT}}\\\\[4pt]&=\\frac{1}{0{,}046\\cdot100\\ \\mu\\mathrm{A}}\\\\[4pt]&=\\mathbf{217}\\ \\mathrm{k}\\Omega\\end{aligned}$$\nZdroj: [03, s. 15–19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=15)"
     }
    ]
   },
@@ -939,7 +939,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$r_{out}=r_{ds2}[1+R_S(g_{m2}+g_{s2}+g_{ds2})]$. Cena: úbytek na $R_S$ zmenší napěťovou rezervu.\n\nZdroj: [03, s. 20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20)",
+     "text": "$$\\begin{aligned}r_{out}&=r_{ds2}\\,[1+R_S\\,g_\\Sigma]\\end{aligned}$$$$\\begin{aligned}g_\\Sigma&=g_{m2}+g_{s2}+g_{ds2}\\end{aligned}$$Cena: úbytek na $R_S$ zmenší napěťovou rezervu.\n\nZdroj: [03, s. 20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20)",
      "image": {
       "src": "magistr/B2M34NAIO/img/zrcadla-dalsi.svg"
      }
@@ -956,7 +956,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$I=\\frac{V_{DD}-V_{GS}}{R}$, citlivost ≈ 1: změna VDD o 10 % změní proud asi o 10 %. Proto se používá napěťová reference.\n\nZdroj: [03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)"
+     "text": "$$\\begin{aligned}I&=\\frac{V_{DD}-V_{GS}}{R}\\end{aligned}$$Citlivost ≈ 1: změna VDD o 10 % změní proud asi o 10 %. Proto se používá napěťová reference.\n\nZdroj: [03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)"
     }
    ]
   },
@@ -984,7 +984,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Každá polovina má ve zdroji $2R_{ss}$: $\\frac{v_o}{v_{cm}}=\\frac{Rg_m}{1+2g_mR_{ss}}$. Podíl zisků: $CMRR\\approx2g_mR_{ss}$. Zlepší ho větší $r_{ds}$ zdroje a symetrie.\n\nZdroj: [04, s. 7–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7)"
+     "text": "1. Každá polovina má ve zdroji $2R_{ss}$. **Souhlasný zisk:**$$\\begin{aligned}\\frac{v_o}{v_{cm}}&=\\frac{R\\,g_m}{1+2g_mR_{ss}}\\end{aligned}$$2. **Rozdílový zisk:** $R\\,g_m$\n3. **Podíl zisků:**$$\\begin{aligned}CMRR&=1+2g_mR_{ss}\\\\[4pt]&\\approx 2g_mR_{ss}\\end{aligned}$$Zlepší ho větší $r_{ds}$ zdroje a symetrie.\n\nZdroj: [04, s. 7–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7)"
     }
    ]
   },
@@ -1040,7 +1040,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$\\frac{S_6}{S_4}=2\\frac{S_7}{S_5}$. Plyne z $V_{SG4}=V_{SG6}$ a $I_6=I_7$.\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)",
+     "text": "$$\\begin{aligned}\\frac{S_6}{S_4}&=2\\,\\frac{S_7}{S_5}\\end{aligned}$$Plyne z $V_{SG4}=V_{SG6}$ a $I_6=I_7$.\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)",
      "image": {
       "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
      }
@@ -1119,7 +1119,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "L; $C_C>0{,}22C_L$; $I_5=SR\\,C_C$; $S_3$ z max. ICMR; $g_{m1}=GB\\,C_C$ a $S_1$; $S_5$ z min. ICMR; $g_{m6}$ a $S_6=S_4g_{m6}/g_{m4}$; $I_6=\\frac{g_{m6}^2}{2K_6'S_6}$; $S_7=S_5I_6/I_5$; zisk, výkon.\n\nZdroj: [06, s. 4–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)",
+     "text": "1. Zvolím L.\n2. **Kapacita:** $C_C>0{,}22C_L$\n3. **Proud páru:** $I_5=SR\\,C_C$\n4. **Zátěž** $S_3$ z max. ICMR\n5. **Pár** $S_1$ z transkonduktance $g_{m1}=GB\\,C_C$\n6. **Zdroj** $S_5$ z min. ICMR\n7. **Druhý stupeň** z PM ($g_{m6}$) a z nulového offsetu:$$\\begin{aligned}S_6&=S_4\\,\\frac{g_{m6}}{g_{m4}}\\end{aligned}$$8. **Proud druhého stupně:**$$\\begin{aligned}I_6&=\\frac{g_{m6}^2}{2K_6'S_6}\\end{aligned}$$9. **Zdroj druhého stupně:**$$\\begin{aligned}S_7&=S_5\\,\\frac{I_6}{I_5}\\end{aligned}$$10. Kontrola zisku a výkonu.\n\nZdroj: [06, s. 4–8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)",
      "image": {
       "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
      }
@@ -1136,7 +1136,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$I_5=30$ µA, $g_{m1}=2\\pi\\cdot5\\cdot10^6\\cdot3\\cdot10^{-12}=94{,}25$ µS, $S_1=\\frac{g_{m1}^2}{K'I_5}=2{,}7\\to3$.\n\nZdroj: [06, s. 9–11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)"
+     "text": "**1. Proud páru:**$$\\begin{aligned}I_5&=SR\\cdot C_C\\\\[4pt]&=10^7\\cdot3\\cdot10^{-12}\\\\[4pt]&=\\mathbf{30}\\ \\mu\\mathrm{A}\\end{aligned}$$**2. Transkonduktance:**$$\\begin{aligned}g_{m1}&=2\\pi\\,GB\\,C_C\\\\[4pt]&=2\\pi\\cdot5\\cdot10^6\\cdot3\\cdot10^{-12}\\\\[4pt]&=\\mathbf{94{,}25}\\ \\mu\\mathrm{S}\\end{aligned}$$**3. Poměr W/L:**$$\\begin{aligned}S_1&=\\frac{g_{m1}^2}{K_N'I_5}\\\\[4pt]&=\\frac{94{,}25^2}{110\\cdot30}\\\\[4pt]&=2{,}7\\to\\mathbf{3}\\end{aligned}$$\nZdroj: [06, s. 9–11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)"
     }
    ]
   },
@@ -1150,7 +1150,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$g_{m6}\\ge2{,}2\\,g_{m1}\\frac{C_L}{C_C}$ a kvůli nule $g_{m6}\\ge10g_{m1}$. Platí větší z obou, pokud jsou další póly nad 10 GB.\n\nZdroj: [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12)"
+     "text": "**Kvůli pólu $p_2$:**$$\\begin{aligned}g_{m6}&\\ge 2{,}2\\,g_{m1}\\frac{C_L}{C_C}\\end{aligned}$$**Kvůli nule:**$$\\begin{aligned}g_{m6}&\\ge 10\\,g_{m1}\\end{aligned}$$Platí větší z obou, pokud jsou další póly nad 10 GB.\n\nZdroj: [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=12)"
     }
    ]
   },
@@ -1164,7 +1164,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$p_3=-\\frac{g_{m3}}{C_{gs3}+C_{gs4}}$, s nulou na dvojnásobku. Nevadí, je-li nad 10 GB; kontroluji po návrhu M3.\n\nZdroj: [05, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=22); [06, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11)"
+     "text": "$$\\begin{aligned}p_3&=-\\frac{g_{m3}}{C_{gs3}+C_{gs4}}\\end{aligned}$$Nula leží na dvojnásobku. Nevadí, je-li pól nad 10 GB; kontroluji po návrhu M3.\n\nZdroj: [05, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=22); [06, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=11)"
     }
    ]
   },
@@ -1268,7 +1268,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})=-\\frac{g_{m1}}{g_{ds1}+g_{ds2}}$.\n\nZdroj: [03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)"
+     "text": "$$\\begin{aligned}A_V&=-g_{m1}(r_{ds1}\\parallel r_{ds2})\\\\[4pt]&=-\\frac{g_{m1}}{g_{ds1}+g_{ds2}}\\end{aligned}$$\nZdroj: [03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)"
     }
    ]
   },
@@ -1282,7 +1282,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$A_V=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}$. Hlavní důvod je body effect ($g_{s1}$, podle přednášky 5–10 % $g_{m1}$).\n\nZdroj: [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)"
+     "text": "$$\\begin{aligned}A_V&=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}\\end{aligned}$$Hlavní důvod je body effect ($g_{s1}$, podle přednášky 5–10 % $g_{m1}$).\n\nZdroj: [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)"
     }
    ]
   },
@@ -1296,7 +1296,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "$r_{in}\\approx\\frac{1}{g_{m1}+g_{s1}}(1+\\frac{R_L}{r_{ds1}})$. Zakončení vedení 50 Ω, proudový vstup, kaskoda.\n\nZdroj: [03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)"
+     "text": "$$\\begin{aligned}r_{in}&\\approx \\frac{1}{g_{m1}+g_{s1}}\\left(1+\\frac{R_L}{r_{ds1}}\\right)\\end{aligned}$$Použití: zakončení vedení 50 Ω, proudový vstup, kaskoda.\n\nZdroj: [03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)"
     }
    ]
   },
@@ -1338,7 +1338,7 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Bod zvratu $n=\\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}$. ASIC má vysoké fixní náklady a levný kus, FPGA naopak.\n\nZdroj: [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)",
+     "text": "**Bod zvratu:**$$\\begin{aligned}n&=\\frac{N_{fix,ASIC}-N_{fix,FPGA}}{c_{FPGA}-c_{ASIC}}\\end{aligned}$$• **ASIC:** vysoké fixní náklady, levný kus\n• **FPGA:** nízké fixní náklady, dražší kus\n\nZdroj: [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)",
      "image": {
       "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
      }

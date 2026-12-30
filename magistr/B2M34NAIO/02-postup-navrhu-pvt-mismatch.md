@@ -268,8 +268,12 @@ Pro 180nm uzel bývá $A_{VT}$ řádově 3–5 mV·µm (zhruba 1 mV·µm na 1 nm
 Do proudu zrcadla a do vstupního napětí páru se to promítne takto:
 
 $$
-\sigma^2\!\left(\frac{\Delta I}{I}\right)=\left(\frac{g_m}{I_D}\right)^2\sigma^2(\Delta V_{TH})+\sigma^2\!\left(\frac{\Delta\beta}{\beta}\right),\qquad
-\sigma^2(V_{OS})=\sigma^2(\Delta V_{TH})+\frac{\sigma^2(\Delta\beta/\beta)}{(g_m/I_D)^2}
+\begin{aligned}
+\sigma^2\!\left(\frac{\Delta I}{I}\right)&=\left(\frac{g_m}{I_D}\right)^2\sigma^2(\Delta V_{TH})\\[4pt]
+&\quad+\sigma^2\!\left(\frac{\Delta\beta}{\beta}\right)\\[8pt]
+\sigma^2(V_{OS})&=\sigma^2(\Delta V_{TH})\\[4pt]
+&\quad+\frac{\sigma^2(\Delta\beta/\beta)}{(g_m/I_D)^2}
+\end{aligned}
 $$
 
 *Vlastní odvození z [[6, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37); obdobné vztahy uvádí [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15), [[19, s. 17]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=17)*
