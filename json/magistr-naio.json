@@ -28,10 +28,30 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Saturace se týká napětí: $V_{DS}>V_{DSAT}$. Silná inverze se týká proudové hustoty: IC > 10. Tranzistor může být ve slabé inverzi a zároveň v saturaci (typicky diferenční pár).\n\nZdroj: [03, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6); [cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)",
      "image": {
       "src": "magistr/B2M34NAIO/img/mosfet-vystupni.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>Saturace</b>",
+       "c": "<b>Silná inverze</b>"
+      },
+      {
+       "a": "<b>Týká se</b>",
+       "b": "napětí $V_{DS}$",
+       "c": "proudové hustoty"
+      },
+      {
+       "a": "<b>Podmínka</b>",
+       "b": "$V_{DS}>V_{DSAT}$",
+       "c": "IC > 10"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "**Nezávisí na sobě:** tranzistor může být ve slabé inverzi a zároveň v saturaci, typicky v diferenčním páru.\n\nZdroj: [03, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=6); [cvičení 003, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C03-oz-gm-id.pdf&page=15)"
     }
    ]
   },
@@ -959,10 +979,31 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "DRC: jde to vyrobit? LVS: je to stejný obvod jako schéma? PEX: jaké parazitní R a C přidaly spoje?\n\nZdroj: [02, s. 23–25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)",
      "image": {
       "src": "magistr/B2M34NAIO/img/postup-navrhu.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "<b>Kontrola</b>",
+       "b": "<b>Otázka</b>"
+      },
+      {
+       "a": "<b>DRC</b>",
+       "b": "Jde to vyrobit?"
+      },
+      {
+       "a": "<b>LVS</b>",
+       "b": "Je to stejný obvod jako schéma?"
+      },
+      {
+       "a": "<b>PEX</b>",
+       "b": "Jaké parazitní R a C přidaly spoje?"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "Zdroj: [02, s. 23–25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)"
     }
    ]
   },
@@ -1168,10 +1209,39 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Jednoduché: $r_{ds}$, $V_{ON}$. Kaskóda: $g_mr_{ds}^2$, $V_T+2V_{ON}$. Wilson: řádu $g_mr_{ds}^2$ (asi polovina), $V_T+2V_{ON}$; tabulka na slidu 03/31 uvádí $2V_{ON}$.\n\nZdroj: [03, s. 31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31); [03, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22)",
      "image": {
       "src": "magistr/B2M34NAIO/img/proudova-zrcadla.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "<b>Zrcadlo</b>",
+       "b": "<b>$r_{out}$</b>",
+       "c": "<b>$V_{OUT,min}$</b>",
+       "d": "<b>Chyba</b>"
+      },
+      {
+       "a": "<b>jednoduché</b>",
+       "b": "$r_{ds}$",
+       "c": "$V_{ON}$",
+       "d": "velká"
+      },
+      {
+       "a": "<b>kaskódové</b>",
+       "b": "$g_mr_{ds}^2$",
+       "c": "$V_T+2V_{ON}$",
+       "d": "malá"
+      },
+      {
+       "a": "<b>Wilsonovo</b>",
+       "b": "asi $\\frac{1}{2}g_mr_{ds}^2$",
+       "c": "$V_T+2V_{ON}$",
+       "d": "malá"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "• **Značení:** $V_{ON}=V_{GS}-V_T$, na obrázku $V_{DSAT}$. $V_T$ je na obrázku $V_{TH}$.\n• **Cena za velký odpor:** kaskóda i Wilson potřebují na výstupu o $V_T+V_{ON}$ víc.\n• **Pozor:** tabulka na slidu 03/31 uvádí u Wilsona $2V_{ON}$. Ze zapojení vychází $V_T+2V_{ON}$, protože M2 je dioda.\n\nZdroj: [03, s. 31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31); [03, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22)"
     }
    ]
   },
@@ -1277,10 +1347,40 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Odpory (malý zisk); PMOS diody (malý zisk, stabilní pracovní bod); PMOS zdroje (velký zisk, nutná CMFB); PMOS zrcadlo (jednoduchý výstup, plný zisk).\n\nZdroj: [04, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12)",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-zateze-paru.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "<b>Zátěž</b>",
+       "b": "<b>Zisk</b>",
+       "c": "<b>Vlastnost</b>"
+      },
+      {
+       "a": "<b>odpory</b>",
+       "b": "malý",
+       "c": "diferenční výstup"
+      },
+      {
+       "a": "<b>PMOS diody</b>",
+       "b": "malý",
+       "c": "stabilní pracovní bod"
+      },
+      {
+       "a": "<b>PMOS zdroje</b>",
+       "b": "velký",
+       "c": "nutná CMFB"
+      },
+      {
+       "a": "<b>PMOS zrcadlo</b>",
+       "b": "velký, plný",
+       "c": "jednoduchý výstup"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "Zdroj: [04, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12)"
     }
    ]
   },
@@ -1328,10 +1428,35 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "SR: velký signál, omezuje ho proud, $SR=I_5/C_C$. Doba ustálení: do dané tolerance, malý signál, závisí na GB a PM.\n\nZdroj: [05, s. 5–6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=5)",
      "image": {
       "src": "magistr/B2M34NAIO/img/nis-prebeh-ustaleni.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>SR</b>",
+       "c": "<b>Doba ustálení</b>"
+      },
+      {
+       "a": "<b>Co to je</b>",
+       "b": "největší strmost výstupu",
+       "c": "čas do dané tolerance"
+      },
+      {
+       "a": "<b>Signál</b>",
+       "b": "velký",
+       "c": "malý"
+      },
+      {
+       "a": "<b>Závisí na</b>",
+       "b": "$I_5/C_C$",
+       "c": "GB a PM"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "Zdroj: [05, s. 5–6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=5)"
     }
    ]
   },
@@ -1546,10 +1671,39 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "CS: velký záporný zisk, velký vstupní i výstupní odpor. CD: zisk < 1, malý výstupní odpor. CG: kladný zisk, malý vstupní odpor.\n\nZdroj: [03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); [03, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37); [03, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41)",
      "image": {
       "src": "magistr/B2M34NAIO/img/zesilovaci-stupne.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>CS</b>",
+       "c": "<b>CD</b>",
+       "d": "<b>CG</b>"
+      },
+      {
+       "a": "<b>Zisk</b>",
+       "b": "velký, záporný",
+       "c": "pod 1",
+       "d": "velký, kladný"
+      },
+      {
+       "a": "<b>Vstupní odpor</b>",
+       "b": "velký",
+       "c": "velký",
+       "d": "malý"
+      },
+      {
+       "a": "<b>Výstupní odpor</b>",
+       "b": "velký",
+       "c": "malý",
+       "d": "velký"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "Zdroj: [03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); [03, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37); [03, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41)"
     }
    ]
   },
@@ -1652,10 +1806,40 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "Plně zákaznický: všechny vrstvy, nejlepší plocha, velmi velké série a analog. Standardní buňky: knihovna, velké série. Hradlové pole: jen metalizace, střední série. FPGA: jen konfigurace, malé série.\n\nZdroj: [02, s. 35–73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35)",
      "image": {
       "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "<b>Typ</b>",
+       "b": "<b>Co je na míru</b>",
+       "c": "<b>Vhodné pro</b>"
+      },
+      {
+       "a": "<b>plně zákaznický</b>",
+       "b": "všechny vrstvy, nejlepší plocha",
+       "c": "velmi velké série, analog"
+      },
+      {
+       "a": "<b>standardní buňky</b>",
+       "b": "všechny vrstvy, buňky z knihovny",
+       "c": "velké série"
+      },
+      {
+       "a": "<b>hradlové pole</b>",
+       "b": "jen metalizace",
+       "c": "střední série"
+      },
+      {
+       "a": "<b>FPGA</b>",
+       "b": "nic, jen konfigurace",
+       "c": "malé série"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "Zdroj: [02, s. 35–73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35)"
     }
    ]
   },
@@ -1875,7 +2059,28 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "assert kontroluje vlastnost, cover měří, že situace nastala, assume omezuje vstupy pro formální verifikaci.\n\nZdroj: [Šťastný, s. 24–25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=24)"
+     "table_data": [
+      {
+       "a": "<b>Příkaz</b>",
+       "b": "<b>Co dělá</b>"
+      },
+      {
+       "a": "<b>assert</b>",
+       "b": "kontroluje vlastnost"
+      },
+      {
+       "a": "<b>cover</b>",
+       "b": "měří, že situace nastala"
+      },
+      {
+       "a": "<b>assume</b>",
+       "b": "omezuje vstupy pro formální verifikaci"
+      }
+     ]
+    },
+    {
+     "title": "",
+     "text": "Zdroj: [Šťastný, s. 24–25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=24)"
     }
    ]
   },
