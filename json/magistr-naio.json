@@ -1413,7 +1413,7 @@
      "title": "",
      "text": "$$\\begin{aligned}\\frac{S_6}{S_4}&=2\\,\\frac{S_7}{S_5}\\end{aligned}$$Plyne z $V_{SG4}=V_{SG6}$ a $I_6=I_7$.\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)",
      "image": {
-      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+      "src": "magistr/B2M34NAIO/img/karta-rovnovaha.svg"
      }
     }
    ]
@@ -3152,12 +3152,12 @@
      "title": "Krátká odpověď",
      "text": "Podmínka, aby byl v klidu **i M4 v saturaci**: $V_{SG4}=V_{SG6}$ a $I_6=I_7$. Pro rozměry $S=W/L$ z toho plyne $$\\frac{S_6}{S_4}=2\\,\\frac{S_7}{S_5}$$",
      "image": {
-      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+      "src": "magistr/B2M34NAIO/img/karta-rovnovaha.svg"
      }
     },
     {
      "title": "Vysvětlení",
-     "text": "• **Proč právě M4:** je to jediný tranzistor, kterému saturaci nezajistí samo zapojení.\n**Odvození**:\n1. Když $V_{SG4}=V_{SG6}$, zrcadlí M6 proud M4: $$I_6=\\frac{S_6}{S_4}I_4$$2. M7 zrcadlí M5 a tím teče $I_5=2I_4$: $$I_7=\\frac{S_7}{S_5}\\,2I_4$$3. Porovnáním $I_6=I_7$ vyjde podmínka nahoře.\n• **Když neplatí:** vznikne systematický offset, výstup se bez zpětné vazby přilepí k napájení.⁺\n• **Kontrola na příkladu:** $S_4$ = 15, $S_6$ = 94, $S_5$ = 4,5, $S_7$ = 14. Vyjde 6,27 a 6,22, takže platí.⁺\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)\n⁺ vlastní úvaha nebo výpočet"
+     "text": "• **Co je M4:** horní pravý PMOS, výstup zrcadla M3–M4. Jeho drain budí hradlo M6.\n• **Proč právě M4:** je to jediný tranzistor, kterému saturaci nezajistí samo zapojení.\n**Odvození**:\n1. Když $V_{SG4}=V_{SG6}$, zrcadlí M6 proud M4: $$I_6=\\frac{S_6}{S_4}I_4$$2. M7 zrcadlí M5 a tím teče $I_5=2I_4$: $$I_7=\\frac{S_7}{S_5}\\,2I_4$$3. Porovnáním $I_6=I_7$ vyjde podmínka nahoře.\n• **Když neplatí:** vznikne systematický offset, výstup se bez zpětné vazby přilepí k napájení.⁺\n• **Kontrola na příkladu:** $S_4$ = 15, $S_6$ = 94, $S_5$ = 4,5, $S_7$ = 14. Vyjde 6,27 a 6,22, takže platí.⁺\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)\n⁺ vlastní úvaha nebo výpočet"
     }
    ]
   },

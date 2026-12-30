@@ -762,9 +762,14 @@ Póly a nula [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustup
 >
 > Podmínka, aby byl v klidu **i M4 v saturaci**: $V_{SG4}=V_{SG6}$ a $I_6=I_7$ [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25). Pro rozměry $S=W/L$ z toho plyne
 > $$\frac{S_6}{S_4}=2\,\frac{S_7}{S_5}$$
+>
+> ![Rovnovážná podmínka: M4 a M6 mají stejné napětí](magistr/B2M34NAIO/img/karta-rovnovaha.svg)
+>
+> *Vlastní obrázek podle [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)*
 
 **📝 Vysvětlení**
 
+- **Co je M4:** horní pravý PMOS, výstupní tranzistor zrcadla M3–M4. Je zátěží prvního stupně a jeho drain budí hradlo M6 [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25).
 - **Proč právě M4:** je to jediný tranzistor, kterému saturaci nezajistí samo zapojení [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25).
 
 **Odvození** [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25):
@@ -786,6 +791,10 @@ Póly a nula [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustup
 > **⚡ Rychlá odpověď**
 >
 > **Zisk, šířka pásma, fázová jistota, ICMR, zátěžová kapacita, SR, rozsah výstupního napětí a spotřeba** [[5, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=28).
+>
+> ![OZ z příkladu v přednášce](magistr/B2M34NAIO/img/oz-prednaska.svg)
+>
+> *Vlastní obrázek podle [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)*
 
 **Zkratky:** **CMRR** = potlačení souhlasného signálu · **PSRR** = potlačení změn napájení · **ICMR** = rozsah souhlasného vstupního napětí · **GB** = součin zisku a šířky pásma · **SR** = rychlost přeběhu (Slew Rate)
 
@@ -810,13 +819,17 @@ Hodnoty [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&p
 **Zdroje k otázce**
 
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=10), [[5, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=11), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [[5, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=28)
-- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5), [[6, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5), [[6, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6), [[6, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)
 
 ### 30. Co určuje dobu přeběhu u dvoustupňového operačního zesilovače?
 
 > **⚡ Rychlá odpověď**
 >
 > **Proud prvního stupně $I_5$ a kompenzační kapacita:** $SR=\dfrac{I_5}{C_C}$, pokud $I_7\gg I_5$ [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26).
+>
+> ![Dvoustupňový OZ s proudy a kompenzací](magistr/B2M34NAIO/img/karta-oz2.svg)
+>
+> *Vlastní obrázek podle [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)*
 
 **📝 Vysvětlení**
 
@@ -827,7 +840,7 @@ Hodnoty [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&p
 
 **Zdroje k otázce**
 
-- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
+- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)
 - [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10), [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17)
 
 ### 31. Co ovlivňuje zesílení u dvoustupňového operačního zesilovače?
@@ -835,6 +848,10 @@ Hodnoty [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&p
 > **⚡ Rychlá odpověď**
 >
 > **Transkonduktance $g_{m1}$, $g_{m6}$, proudy $I_5$, $I_6$ a délky kanálů** (přes $\lambda$) [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26).
+>
+> ![Dvoustupňový OZ s proudy a kompenzací](magistr/B2M34NAIO/img/karta-oz2.svg)
+>
+> *Vlastní obrázek podle [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)*
 
 **📝 Vysvětlení**
 
@@ -858,7 +875,7 @@ První tři řádky [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-n
 
 **Zdroje k otázce**
 
-- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
+- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)
 - [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17), [[6, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30)
 
 ## 32–39 Variace, spínač, reference, plně diferenční OZ
@@ -1078,6 +1095,10 @@ $$
 > **⚡ Rychlá odpověď**
 >
 > **Systematický** offset odstraní správný poměr rozměrů [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25). **Náhodný** zmenší velká plocha [[6, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37) a dobrý layout [[15, s. 29]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29). Zbytek se odečítá obvodově: dostavení, auto-zero, chopper *[mimo podklady předmětu]*.
+>
+> ![Tranzistory, které určují offset](magistr/B2M34NAIO/img/karta-rovnovaha.svg)
+>
+> *Vlastní obrázek podle [[5, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25)*
 
 **Zkratky:** **ICMR** = rozsah souhlasného vstupního napětí
 

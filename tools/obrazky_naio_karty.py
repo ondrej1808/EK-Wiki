@@ -3,9 +3,12 @@
 Použití (z kořene repa): python tools/obrazky_naio_karty.py
 Výstup: magistr/B2M34NAIO/img/karta-*.svg
 """
+import os
+import re
+
 import numpy as np
 
-from obrazky_naio_nis import CERNA, CERVENA, MODRA, SEDA, ZLUTA, Svg
+from obrazky_naio_nis import CERNA, CERVENA, IMG, MODRA, SEDA, ZLUTA, Svg
 from obrazky_naio_ustni import SVCERV, SVMODRA, ZELENA, odpor
 
 # Příklad z přednášky 06 (kap. 6 poznámek): zisk, póly a nula v Hz bez C_C a s C_C = 3 pF
@@ -1194,6 +1197,27 @@ def oz_chyby():
     s.uloz("oz-chyby", "karta-")
 
 
+def rovnovaha():
+    """Rovnovážná podmínka OZ: schéma příkladu z přednášky s vyznačeným M4, V_SG4 = V_SG6 a I_6 = I_7. Uloží SVG, nic nevrací."""
+    with open(os.path.join(IMG, "oz-prednaska.svg"), encoding="utf-8") as h:
+        telo = h.read().split('fill="#fff"/>', 1)[1].rsplit("<text", 1)[0]
+    s = Svg(860, 540)
+    s.obd(436, 58, 72, 84, "#fff3b8", "#d9a300", 2)
+    s.o.append(telo)
+    for i, n in enumerate(("M4 =", "výstup", "zrcadla")):
+        s.text(516, 74 + 18 * i, n, 15, "start", "#8a6500", True)
+    napeti(s, 418, 54, 418, 98, "V_{SG4}", 410, 84, "end")
+    napeti(s, 606, 54, 606, 112, "V_{SG6}", 598, 140, "end")
+    s.sipka(486, 142, 486, 164)
+    s.text(496, 163, "I_{4} = I_{5}/2", 15, "start", CERVENA)
+    s.sipka(676, 302, 676, 326)
+    s.text(686, 322, "I_{7} = I_{6}", 15, "start", CERVENA)
+    s.text(430, 482, "V_{SG4} = V_{SG6}  a  I_{6} = I_{7}  →  M4 je v saturaci", 18, b=True)
+    s.text(430, 506, "modrá čísla: S = W/L", 14, c="#1c5aa0")
+    legenda(s, 528)
+    s.uloz("rovnovaha", "karta-")
+
+
 def main():
     """Nakreslí všechny obrázky ke kartičkám. Nic nevrací."""
     for d in ("cs", "cd", "cg"):
@@ -1213,6 +1237,7 @@ def main():
     zrcadlo4(False)
     zrcadlo4(True)
     oz_chyby()
+    rovnovaha()
     nula_schema(True)
 
 
