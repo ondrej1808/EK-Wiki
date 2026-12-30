@@ -79,6 +79,10 @@ Plně zákaznický návrh [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf
 >
 > [[2, s. 44–46]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=44): dokreslit metalizaci dvou NANDů a klopného obvodu D do pole tranzistorů. Pomůcka: u NAND jsou **NMOS v sérii** (výstup – A – B – VSS) a **PMOS paralelně** (společný výstup uprostřed, oba kraje na VDD). Zkus si to nakreslit *[vlastní úvaha]*.
 
+![Hradlové pole s kanály a sea-of-gates](magistr/B2M34NAIO/img/karta-sea-of-gates.svg)
+
+*Vlastní obrázek podle [[2, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=41)*
+
 ### Ekonomika
 
 ![Celkové náklady podle počtu kusů](magistr/B2M34NAIO/img/asic-naklady.svg)
@@ -106,7 +110,7 @@ $$
 
 **Zdroje ke kapitole**
 
-- [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36), [[2, s. 38–40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 38–41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=41), [[2, s. 44–46]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=44), [[2, s. 47]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 47–49]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 49]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=49), [[2, s. 51]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=51), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68), [[2, s. 73]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)
+- [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36), [[2, s. 38–40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 38–41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38), [[2, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=41), [[2, s. 44–46]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=44), [[2, s. 47]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 47–49]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47), [[2, s. 49]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=49), [[2, s. 51]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=51), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68), [[2, s. 73]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
@@ -120,6 +124,18 @@ Základ je matice AND následovaná maticí OR (součet součinů) [[2, s. 53]](
 | **PAL** | programovatelná | pevná |
 | **PLA** | programovatelná | programovatelná |
 
+![Struktura PROM pro dva vstupy](magistr/B2M34NAIO/img/nis-prom.svg)
+
+*Zjednodušeno podle: [[2, s. 65]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65)*
+
+![Struktura PAL pro dva vstupy](magistr/B2M34NAIO/img/nis-pal.svg)
+
+*Zjednodušeno podle: [[2, s. 67]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67)*
+
+![Struktura PLA pro dva vstupy](magistr/B2M34NAIO/img/nis-pla.svg)
+
+*Zjednodušeno podle: [[2, s. 62]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=62)*
+
 **Paměťový prvek = tranzistor s plovoucím hradlem.** Elektrony na izolovaném hradle zvednou $V_T$, takže se při běžném čtecím napětí neotevře [[2, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=55), [[2, s. 56]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56).
 
 | | Zápis | Mazání | Pozn. |
@@ -130,11 +146,23 @@ Základ je matice AND následovaná maticí OR (součet součinů) [[2, s. 53]](
 
 Zápis a mazání [[2, s. 56–59]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56). Mazání po bajtech a blocích a počty bitů SLC až QLC jsou *[mimo podklady předmětu]*.
 
+![Řez strukturou EPROM](magistr/B2M34NAIO/img/nis-eprom.svg)
+
+*Překresleno podle: [[2, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=55), [[2, s. 56]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56)*
+
+![Řez strukturou EEPROM](magistr/B2M34NAIO/img/nis-eeprom.svg)
+
+*Překresleno podle: [[2, s. 57]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=57)*
+
+![Buňka EEPROM se dvěma tranzistory](magistr/B2M34NAIO/img/ustni-eeprom-bunka.svg)
+
+*Vlastní obrázek podle: [[2, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=58)*
+
 **FPGA:** pole konfigurovatelných logických bloků (**CLB**: tabulky, klopné obvody), mezi nimi propojovací kanály s maticemi spínačů (**PSM**) a po obvodu I/O bloky [[2, s. 69]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=69), [[2, s. 71]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=71). Výhoda: návrh během dnů, změna v hotovém zařízení. Nevýhoda: programovatelné spoje mají R a C, takže nižší hodinový kmitočet, větší plocha a spotřeba než ASIC [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68), *[vlastní úvaha]*.
 
 **Zdroje ke kapitole**
 
-- [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 53]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53), [[2, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=55), [[2, s. 56]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56), [[2, s. 56–59]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68), [[2, s. 69]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=69), [[2, s. 71]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=71)
+- [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 53]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53), [[2, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=55), [[2, s. 56]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56), [[2, s. 56–59]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56), [[2, s. 57]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=57), [[2, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=58), [[2, s. 62]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=62), [[2, s. 65]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65), [[2, s. 67]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67), [[2, s. 68]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68), [[2, s. 69]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=69), [[2, s. 71]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=71)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
@@ -167,6 +195,14 @@ Systém → modul → hradlo → obvod → součástka. Na každé úrovni se po
 - **PSM** (Phase Shift Mask; na slidu omylem „Margin“): sousední otvory mají fázi 0° a 180°, světlo se mezi nimi vyruší. Od 90 nm [[1, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55).
 - **EUV:** vlnová délka **13,5 nm**, vše ve vakuu, protože záření se pohlcuje; místo čoček zrcadla z vrstev Mo/Si, reflexní maska [[1, s. 56]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=56).
 
+![Fotolitografický cyklus](magistr/B2M34NAIO/img/karta-litografie.svg)
+
+*Vlastní obrázek podle [[1, s. 54]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=54)*
+
+![Maska a výsledný tvar bez OPC a s ním](magistr/B2M34NAIO/img/ustni-opc.svg)
+
+*Vlastní obrázek podle: [[1, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55)*
+
 **Zdroje ke kapitole**
 
 - [1] JAKOVENKO, J. *Návrh analogových integrovaných obvodů B2M34NAIO*: [[1, s. 53]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=53), [[1, s. 54]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=54), [[1, s. 55]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=55), [[1, s. 56]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=56)
@@ -184,6 +220,10 @@ Systém → modul → hradlo → obvod → součástka. Na každé úrovni se po
 | **3D čipy, TSV** | průchody křemíkem mezi vrstvami čipů | krátké spoje, široká sběrnice, různé technologie v jednom pouzdře |
 
 SOI [[1, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58), víceúrovňové hradlo [[1, s. 31]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=31), [[1, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=33), napjatý křemík [[1, s. 59]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=59), [[1, s. 60]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=60), 3D čipy [[1, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=36), [[1, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=37). Vysvětlení u FinFET a GAA je *[mimo podklady předmětu]*.
+
+![Řez běžným čipem a SOI](magistr/B2M34NAIO/img/ustni-soi.svg)
+
+*Vlastní obrázek podle: [[1, s. 58]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=58)*
 
 **Zdroje ke kapitole**
 

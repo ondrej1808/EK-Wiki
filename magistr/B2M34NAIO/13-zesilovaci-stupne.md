@@ -14,9 +14,9 @@ Značení: $r_{ds}=1/g_{ds}$, $g_s$ = vliv substrátu ($g_{mb}$) [[3, s. 13]](pd
 | Zkratka | Význam |
 |---|---|
 | **CMOS** | technologie s NMOS i PMOS na jednom čipu (Complementary MOS) |
-| **CS** | stupeň se společným sourcem |
-| **CD** | stupeň se společným drainem (sledovač) |
-| **CG** | stupeň se společným gatem |
+| **CS** | stupeň se společným sourcem, česky společný zdroj (Common Source) |
+| **CD** | stupeň se společným drainem, jinak sledovač (Common Drain) |
+| **CG** | stupeň se společným gatem, česky společné hradlo (Common Gate) |
 | **OZ** | operační zesilovač |
 
 ![Tři zesilovací stupně](magistr/B2M34NAIO/img/zesilovaci-stupne.svg)

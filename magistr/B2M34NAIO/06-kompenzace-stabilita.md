@@ -694,6 +694,10 @@ Model počítá s $C_1$ = 0,1 pF *[vlastní výpočet]*:
 >
 > Větší $C_L$ (u dvoustupňového OZ $p_2$ klesne, **zatímco u jednostupňového OTA větší $C_L$ stabilitu zlepší**) [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16), menší $g_{m6}$, menší $C_C$, větší $\beta$. Corner: menší $C_C$ a velké $g_{m1}$ [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), *[vlastní úvaha]*.
 
+![Vliv větší zátěže na oba typy OZ](magistr/B2M34NAIO/img/ustni-bode-cl.svg)
+
+*Vlastní obrázek, tady platí horní graf [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)*
+
 **Zdroje ke kapitole**
 
 - [4] JAKOVENKO, J. *Diferenční zesilovač*: [[4, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=16)

@@ -126,6 +126,10 @@ Směry změn [[6, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz
 
 **Při škálování všech proudů** ($S$ pevné): $A_v\propto I^{-1}$, $GB\propto\sqrt I$, $SR\propto I$, $P\propto I$, $R_{out}\propto I^{-1}$, $\lvert p_1\rvert\propto I^{1{,}5}$, $\lvert z\rvert\propto\sqrt I$ [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17).
 
+![Vliv proudů na parametry OZ](magistr/B2M34NAIO/img/karta-proudy-oz.svg)
+
+*Vlastní obrázek podle [[6, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=16), [[6, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17)*
+
 **Zdroje ke kapitole**
 
 - [2] JAKOVENKO, J. *Postup návrhu integrovaných systémů, ASIC obvody – rozdělení*: [[2, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=2), [[2, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=3), [[2, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=5), [[2, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=6), [[2, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7), [[2, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=8), [[2, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=11), [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14), [[2, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=22), [[2, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=25), [[2, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=26), [[2, s. 27]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=27), [[2, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=28)
@@ -228,6 +232,10 @@ První člen je náhodný (plocha), druhý systematický: $D$ je **vzdálenost**
 $$
 \begin{gathered}\sigma(\Delta V_{TH})=\frac{A_{VT}}{\sqrt{WL}}\\[6pt] \sigma\!\left(\frac{\Delta\beta}{\beta}\right)=\frac{A_\beta}{\sqrt{WL}}\end{gathered}
 $$
+
+![Pelgromův vztah: plocha a vzdálenost](magistr/B2M34NAIO/img/karta-pelgrom.svg)
+
+*Vlastní obrázek podle [[2, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14)*
 
 > [!important] Rozdíl dvojice, nebo jeden tranzistor?
 >

@@ -54,13 +54,21 @@
 | CMRR, šum $e_n$, $i_n$ | **doba ustálení** $T_s$: do zadané tolerance, malý signál, určuje ji GB a PM |
 | | $PSRR=\frac{\Delta V_{DD}}{\Delta V_{OUT}}A_v$ |
 
+![Statické chyby operačního zesilovače](magistr/B2M34NAIO/img/karta-oz-chyby.svg)
+
+*Vlastní obrázek podle [[5, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=4)*
+
+![Přeběh a ustálení](magistr/B2M34NAIO/img/nis-prebeh-ustaleni.svg)
+
+*Vlastní výpočet, obdoba průběhu na [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6)*
+
 **MOS proti bipolárnímu OZ [[6, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2):** plus: nepatrný vstupní proud, velký vstupní odpor, malý proudový šum. Minus: větší rozptyl offsetu a jeho drift 5–50 µV/°C, větší šum 1/f [[6, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2).
 
 **Zapojení [[5, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=3):** invertující $A=-\frac{R_2}{R_1}$, neinvertující $A=1+\frac{R_2}{R_1}$.
 
 **Zdroje ke kapitole**
 
-- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=2), [[5, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=3), [[5, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=4), [[5, s. 5–7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=5), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=8)
+- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=2), [[5, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=3), [[5, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=4), [[5, s. 5–7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=5), [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6), [[5, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=8)
 - [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
@@ -223,6 +231,10 @@ $$
 $$
 
 Čtení: vstupní pár jde do offsetu celý, zdroje jen v poměru $g_{mk}/g_{m1}$. Kaskódové tranzistory skoro nepřispívají. Postup: odhad vzorcem, potom Monte Carlo [[6, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36), [[6, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=41).
+
+![Plně diferenční OTA se smyčkou CMFB](magistr/B2M34NAIO/img/nis-fd-ota.svg)
+
+*Překresleno podle: [[6, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=39)*
 
 **Zdroje ke kapitole**
 

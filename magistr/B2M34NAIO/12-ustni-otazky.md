@@ -15,8 +15,8 @@
 | **STAGE1** | název uzlu na výstupu prvního stupně |
 | **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
 | **CMOS** | technologie s NMOS i PMOS na jednom čipu (Complementary MOS) |
-| **CD** | stupeň se společným drainem (sledovač) |
-| **CG** | stupeň se společným gatem |
+| **CD** | stupeň se společným drainem, jinak sledovač (Common Drain) |
+| **CG** | stupeň se společným gatem, česky společné hradlo (Common Gate) |
 
 ## Postup návrhu a ASIC (přednášky 01, 02)
 
@@ -220,7 +220,7 @@ Tranzistor leží na izolantu. Zmizí velká kapacita přechodu do substrátu, z
 >
 > *Překresleno podle: [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35)*
 
-**Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $\lambda$ = modulace délky kanálu [1/V] · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **CS** = stupeň se společným sourcem · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
+**Zkratky:** $r_{ds}$, $r_o$ = výstupní odpor tranzistoru v saturaci · $\lambda$ = modulace délky kanálu [1/V] · $V_{DSAT}$ = nejmenší $V_{DS}$, při kterém je tranzistor ještě v saturaci · **CS** = stupeň se společným sourcem, česky společný zdroj (Common Source) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $g_{ds}$ = výstupní vodivost tranzistoru, $1/r_{ds}$
 
 **📝 Vysvětlení**
 

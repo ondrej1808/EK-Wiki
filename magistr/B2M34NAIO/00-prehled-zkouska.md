@@ -28,9 +28,9 @@ Podmínky zkoušky uvádí úvodní přednáška [[1, s. 3–6]](pdfviewer.html?
 | **SKILL** | skriptovací jazyk Cadence |
 | **DRC** | kontrola návrhových pravidel (Design Rule Check) |
 | **LVS** | porovnání layoutu se schématem (Layout vs. Schematic) |
-| **CS** | stupeň se společným sourcem |
-| **CD** | stupeň se společným drainem (sledovač) |
-| **CG** | stupeň se společným gatem |
+| **CS** | stupeň se společným sourcem, česky společný zdroj (Common Source) |
+| **CD** | stupeň se společným drainem, jinak sledovač (Common Drain) |
+| **CG** | stupeň se společným gatem, česky společné hradlo (Common Gate) |
 | **ASIC** | zákaznický integrovaný obvod (Application-Specific IC) |
 | **PLD** | programovatelný logický obvod (Programmable Logic Device) |
 | **FPGA** | programovatelné hradlové pole (Field-Programmable Gate Array) |

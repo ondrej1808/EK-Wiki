@@ -1670,10 +1670,14 @@
    ],
    "answer_parts": [
     {
-     "title": "",
+     "title": "Co znamenají názvy",
      "image": {
       "src": "magistr/B2M34NAIO/img/zesilovaci-stupne.svg"
      },
+     "text": "• **CS** = Common Source = společný source = **společný zdroj**\n• **CD** = Common Drain = společný drain = **sledovač**\n• **CG** = Common Gate = společný gate = **společné hradlo**\n\nČeský i anglický název je totéž zapojení. **Společná** je ta elektroda, na které není vstup ani výstup. Pro signál je na zemi."
+    },
+    {
+     "title": "Porovnání",
      "table_data": [
       {
        "a": "",
@@ -1682,9 +1686,27 @@
        "d": "<b>CG</b>"
       },
       {
+       "a": "<b>Vstup</b>",
+       "b": "gate",
+       "c": "gate",
+       "d": "source"
+      },
+      {
+       "a": "<b>Výstup</b>",
+       "b": "drain",
+       "c": "source",
+       "d": "drain"
+      },
+      {
+       "a": "<b>Společný</b>",
+       "b": "source",
+       "c": "drain",
+       "d": "gate"
+      },
+      {
        "a": "<b>Zisk</b>",
        "b": "velký, záporný",
-       "c": "pod 1",
+       "c": "pod 1, kladný",
        "d": "velký, kladný"
       },
       {
@@ -1698,12 +1720,18 @@
        "b": "velký",
        "c": "malý",
        "d": "velký"
+      },
+      {
+       "a": "<b>Použití</b>",
+       "b": "hlavní zisk",
+       "c": "buffer",
+       "d": "vstup 50 Ω, kaskoda"
       }
      ]
     },
     {
-     "title": "",
-     "text": "Zdroj: [03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); [03, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37); [03, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41)"
+     "title": "Proč to tak je",
+     "text": "**CS (společný zdroj):**$$A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})$$Vstup stoupne, M1 vede víc a stáhne výstup dolů. Proto je zisk záporný.\n\n**CD (sledovač):**$$A_V=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1$$Source jde za hradlem, výstup tedy kopíruje vstup. Zisk nemá, ale snadno budí zátěž.\n\n**CG (společné hradlo):**$$r_{in}\\approx\\frac{1+R_L/r_{ds1}}{g_{m1}+g_{s1}}$$Vstup stoupne, $V_{GS}$ se zmenší, M1 vede míň a výstup stoupne. Proto je zisk kladný. Vstup jde přímo do source, a proto má malý odpor.\n\nZdroj: [03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); [03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36); [03, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37); [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40); [03, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41); [03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)"
     }
    ]
   },
@@ -3665,11 +3693,11 @@
   "OPC": "předkreslení masky proti difrakci (Optical Proximity Correction)",
   "PSM": "maska s posuvem fáze (Phase Shift Mask)",
   "EUV": "extrémní ultrafialové záření, litografie 13,5 nm",
-  "CS": "stupeň se společným sourcem",
+  "CS": "stupeň se společným sourcem, česky společný zdroj (Common Source)",
   "FIFO": "fronta, první dovnitř, první ven (First In, First Out)",
   "FSM": "stavový automat (Finite State Machine)",
-  "CD": "stupeň se společným drainem (sledovač)",
-  "CG": "stupeň se společným gatem",
+  "CD": "stupeň se společným drainem, jinak sledovač (Common Drain)",
+  "CG": "stupeň se společným gatem, česky společné hradlo (Common Gate)",
   "GAA": "hradlo kolem celého kanálu (Gate-All-Around)",
   "RAM": "paměť pro čtení i zápis (Random Access Memory)",
   "ALU": "aritmeticko-logická jednotka",

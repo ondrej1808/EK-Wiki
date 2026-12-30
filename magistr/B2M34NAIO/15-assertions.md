@@ -66,6 +66,10 @@ Dynamický a statický přístup [[7, s. 6]](pdfviewer.html?file=magistr/B2M34NA
 
 **Co se změní v práci:** log řekne místo a čas chyby, odpadne propagace a trasování. Často ji opraví sám návrhář dřív, než se zapojí verifikátor, nebo ji objeví už při psaní [[7, s. 13–15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=13).
 
+![Black box a white box](magistr/B2M34NAIO/img/ustni-black-white-box.svg)
+
+*Vlastní obrázek podle: [[7, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10)*
+
 **Zdroje ke kapitole**
 
 - [7] ŠŤASTNÝ, J. *Assertions: Pokročilé techniky verifikace číslicových obvodů*: [[7, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=9), [[7, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=10), [[7, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=12), [[7, s. 13–15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=13)
@@ -120,6 +124,10 @@ Jazyky [[7, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-sta
 
 Části zápisu [[7, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23), [[7, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=24), omezení a vzorkování [[7, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=24), [[7, s. 25]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=25).
 
+![Kontrola zápisu do plné fronty](magistr/B2M34NAIO/img/karta-assert-fifo.svg)
+
+*Vlastní obrázek podle [[7, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=23)*
+
 **De Morgan:** `never (a and b)` = `always (not a or not b)` *[vlastní výpočet]*.
 
 **Kvíz [[7, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=26):** `assert always (write='1' -> next empty='0')`. Po zápisu nesmí být FIFO v dalším taktu prázdná.
@@ -148,6 +156,10 @@ Samotná sekvence nic nekontroluje, musí se použít v `assert` nebo `cover` [[
 > [!warning] Mimo podklady: totéž v SVA a vacuous pass
 >
 > `assert property (@(posedge clk) req |-> ##[1:3] ack);`: po `req` přijde `ack` do 1 až 3 taktů *[mimo podklady předmětu]*. Když `req` nikdy nenastane, implikace „projde“ naprázdno (*vacuous pass*). Proto se přidává `cover`; stejný smysl má poznámka na [[7, s. 45]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=45), že nespuštěná assertion může znamenat problém.
+
+![Tři druhy opakování v PSL](magistr/B2M34NAIO/img/karta-psl-opakovani.svg)
+
+*Vlastní obrázek podle [[7, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=28)*
 
 **Zdroje ke kapitole**
 
@@ -202,6 +214,10 @@ Deterministický test ověří jen to, co verifikátora napadlo („klapky na o�
 4. Nepokryté mezní stavy: víc běhů, úprava omezení, nakonec ruční test [[7, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=37).
 
 Výhoda: velký stavový prostor, nečekané okrajové případy. Nevýhoda: složitější prostředí, větší počáteční investice, nehodí se pro první ladění [[7, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=40). Opakovatelnost zajistí uložené **semínko (seed)** [[7, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=41).
+
+![Náhodná verifikace s omezením](magistr/B2M34NAIO/img/ustni-crv.svg)
+
+*Vlastní obrázek podle: [[7, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=38), [[7, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P07-assertions-stastny.pdf&page=39)*
 
 **Zdroje ke kapitole**
 

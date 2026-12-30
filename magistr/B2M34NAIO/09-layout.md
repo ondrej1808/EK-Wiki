@@ -128,6 +128,10 @@ Přehled opatření [[6, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-n
 - **IR drop:** statický z průměrného proudu, dynamický ze špiček. Pravidlo na slidu: maximální dynamický = 2× maximální statický [[1, s. 46]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=46).
 - **Elektromigrace:** velká proudová hustota posouvá atomy kovu *[mimo podklady předmětu]*; proto široké kovy a víc prokovů [[6, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=23).
 
+![Přeslech mezi vodiči a stínění](magistr/B2M34NAIO/img/karta-preslech.svg)
+
+*Vlastní obrázek podle [[2, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=18), [[2, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=19)*
+
 **Zdroje ke kapitole**
 
 - [1] JAKOVENKO, J. *Návrh analogových integrovaných obvodů B2M34NAIO*: [[1, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=41), [[1, s. 46]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=46)
@@ -144,12 +148,17 @@ Tranzistor W rozdělím na $n$ prstů šířky $W/n$:
 - **Menší kapacita drainu:** sousední prsty sdílejí difúzi. Při 2 prstech s drainem uprostřed je $C_{DB}$ zhruba **poloviční**. Sudý počet prstů: jedna elektroda na obou krajích, na kraj dávám source [[23, s. 11]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006), *[vlastní úvaha]*.
 - Lepší tvar buňky a možnost prokládat *[vlastní úvaha]*.
 
+![Rozdělení tranzistoru na prsty](magistr/B2M34NAIO/img/karta-prsty.svg)
+
+*Vlastní obrázek podle [[6, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=23)*
+
 **Kontakty:** mnoho malých místo jednoho velkého (rovnější kov, menší riziko mikrotrhlin a elektromigrace) *[vlastní úvaha]*. Cvičení [[23, s. 7]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006) (kontakt 0,5; mezera 0,4; okraj difúze 0,6 µm): $N=\left\lfloor\dfrac{W-2\cdot0{,}6+0{,}4}{0{,}9}\right\rfloor$ → W = 50: **54**, 52: **56**, 60: **65** kontaktů *[vlastní řešení]*.
 
 **Stack layout:** tranzistory dvoustupňového OTA rozdělím do pásů se stejnou šířkou prstu, sdílím difúze, kreslím „stick diagram“ a teprve potom layout. Nekritické rozměry se smí upravit, aby se vešly do pásu [[23, s. 25]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006), [[23, s. 29]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006).
 
 **Zdroje ke kapitole**
 
+- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=23)
 - [23] MALOBERTI, F. *Layout of Analog CMOS Integrated Circuit. Part 2: Transistors and Basic Cells Layout*: [[23, s. 7]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006), [[23, s. 10]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006), [[23, s. 11]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006), [[23, s. 25]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006), [[23, s. 29]](https://moodle.fel.cvut.cz/mod/resource/view.php?id=405006)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
@@ -168,9 +177,17 @@ WPE [[15, s. 32–33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.p
 
 Podle orientačních grafů [[15, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=33) a [[15, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=35): WPE ve vzdálenosti 0,2 µm až ~50 mV, nad 3 µm ≈ 0; LOD při 0,2 µm řádu ±15 %, nad 5 µm ≈ 0.
 
+![Odraz iontů a posun prahu u hrany jámy](magistr/B2M34NAIO/img/ustni-wpe.svg)
+
+*Vlastní obrázek, hodnoty podle [[15, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [[15, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=33), tvar křivky je jen přibližný*
+
+![Tlak oxidu STI na kanál a vzdálenosti SA, SB](magistr/B2M34NAIO/img/karta-lod.svg)
+
+*Vlastní obrázek podle [[15, s. 34]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34), [[15, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=35)*
+
 **Zdroje ke kapitole**
 
-- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13), [[15, s. 32–33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [[15, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=33), [[15, s. 34–35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34), [[15, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=35), [[15, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=36)
+- [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=13), [[15, s. 32–33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [[15, s. 32]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=32), [[15, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=33), [[15, s. 34–35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34), [[15, s. 34]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=34), [[15, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=35), [[15, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=36)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 

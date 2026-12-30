@@ -149,6 +149,10 @@ Silná inverze [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudov
 
 Earlyho napětí $V_A=1/\lambda$ [V] je přibližně **úměrné L**, proto $r_o=V_A/I_D$ roste s L a klesá s proudem [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18).
 
+![Vlastní zisk podle proudu](magistr/B2M34NAIO/img/ustni-zisk-proud.svg)
+
+*Vlastní výpočet, vstupní vztah [[11, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)*
+
 > [!warning] Mimo podklady: kapacity, $f_T$ a vlastní zisk
 >
 > **Kapacity v saturaci:** $C_{gs}\approx\frac23WLC_{ox}+WC_{ov}$, $C_{gd}\approx WC_{ov}$ (jen přesah hradla): [[16, s. 16]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=16), rov. 4.4.59, a [[16, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=15), rov. 4.4.55.
@@ -256,6 +260,10 @@ První řádek $g_m/I_D$ [[13, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/
 > - **Zesiluje, ale musí být i rychlý** → kompromis → **MI**: typicky M6 ve 2. stupni *[mimo podklady předmětu]*.
 >
 > **Zesilovač do slabé, zdroj proudu do silné, rychlý zesilovač doprostřed** *[vlastní pomůcka]*.
+
+![Zrcadlo a pár: stejná přímka čtená dvěma směry](magistr/B2M34NAIO/img/ustni-zrcadlo-par.svg)
+
+*Vlastní obrázek, sklon přímky je $g_m/I_D$ [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15)*
 
 **Zdroje ke kapitole**
 

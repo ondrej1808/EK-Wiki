@@ -69,6 +69,10 @@ DRC a LVS [[2, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navr
 
 **`PSUB_StampErrorMult`:** substrát je jeden uzel, ale dotýká se ho víc různých sítí, protože PTAP nejsou navzájem propojené. Oprava: všechny PTAP spojit kovem (u N-well totéž s NTAP) [[15, s. 46]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=46), *[vlastní úvaha]*.
 
+![Pět pravidel DRC](magistr/B2M34NAIO/img/ustni-drc.svg)
+
+*Vlastní obrázek podle: [[2, s. 23]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=23)*
+
 **LVS postup [[2, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24):** rozpoznání součástek z vrstev → určení spojů → netlist z layoutu → porovnání se schématem včetně W/L, odporů a počtu prstů [[2, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=24). VDD, VSS a vstupy/výstupy musí mít v layoutu popisky *[vlastní úvaha]*. **DRC clean neznamená LVS clean** a naopak *[vlastní úvaha]*. Dummy a anténní diody musí být i ve schématu, proto vzniká `schematic_be` (backend schéma) [[15, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=6).
 
 **Po PEX** se opakují simulace. Nejčastěji se zhorší fázová bezpečnost, GBW, offset (nesymetrické odpory) a přeslechy [[2, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=26), *[vlastní úvaha]*.

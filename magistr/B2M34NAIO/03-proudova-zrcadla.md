@@ -48,6 +48,10 @@ Poměr nezávisí na $V_{TH}$, $\mu$ ani teplotě, protože ty jsou u obou tranz
 
 *Překresleno podle: a) [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); b) [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); c) [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)*
 
+![Jednoduché zrcadlo s napětími a proudy](magistr/B2M34NAIO/img/karta-zrcadlo.svg)
+
+*Vlastní obrázek podle [[3, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4); zeleně napětí, červeně proudy*
+
 Malosignálově [[3, s. 13–14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=13): dioda M1 je odpor $1/g_{m1}$, na hradle M2 není signál ($v_{gs2}=0$), a proto [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8), [[3, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=14)
 
 $$
@@ -195,6 +199,10 @@ $$
 
 **Reference s odporem na VDD [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8):** $I_{REF}=\frac{V_{DD}-V_{GS}}{R}$. Citlivost $S^{I}_{VDD}\approx1$: o kolik procent se změní VDD, o tolik se změní i proud. Proto se používá referenční zdroj ([kap. 7](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F07-bandgap.md)) [[9, s. 3]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3).
 
+![Reference proudu s odporem na VDD](magistr/B2M34NAIO/img/karta-reference.svg)
+
+*Vlastní obrázek podle [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8)*
+
 1. **Různé $V_{DS}$** (konečné $r_o$): $\dfrac{\Delta I}{I}\approx\dfrac{V_{DS2}-V_{DS1}}{V_A}$ [[3, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7), [[3, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=9). Pomůže delší L nebo kaskóda [[3, s. 21]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21).
 2. **Výstup v triodové oblasti**, když $V_{DS2}<V_{DSAT}$: proud prudce klesne [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8).
 3. **Náhodný mismatch** $V_{TH}$ a β: pomůže plocha a silná inverze ([kap. 2](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F02-postup-navrhu-pvt-mismatch.md)) [[19, s. 15]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Micropower_circuits_lecture_1.2.pdf&page=15).
@@ -228,13 +236,17 @@ Orientační rozptyly podle [[18, s. 18]](pdfviewer.html?file=magistr/B2M31IASA/
 >
 > Poměr se dělá **počtem stejných jednotek** (stejné W i L), nikdy změnou L [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28). Skutečné rozměry se liší od nakreslených o konstantu ($W-\Delta W$, $L-\Delta L$), takže poměr různě velkých tranzistorů nesedí [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3), *[vlastní úvaha]*. Slidy z IASA [[18, s. 22]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=22) přímo varují před různým L.
 
+![Poměr délkou a poměr počtem jednotek](magistr/B2M34NAIO/img/ustni-pomer-delek.svg)
+
+*Vlastní obrázek podle: [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3), [[3, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11)*
+
 **Layout poměru 1 : 2 podle přednášky [[3, s. 10–12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=10):** jednotky B A B ve dvou řadách nad sebou, dummy kolem dokola, stejné kontakty, vyvážený přívod k source, bulk kontakty, krátké citlivé uzly. Na slidu je jednotka 6,25/1 µm.
 
 Zlomek 2 : 3 udělám jako 2 jednotky v referenci a 3 ve výstupu [[18, s. 21]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Current_Mirrors_EN.pdf&page=21).
 
 **Zdroje ke kapitole**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 10–12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=10)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 10–12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=10), [[3, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11)
 - [11] BARRI, D. *Current Mirrors (CM) in ICs*: [[11, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=10)
 - [15] BARRI, D. *OpAmp Layout (Floorplan + Matching + WPE + CM Routing)*: [[15, s. 28]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28)
 - [16] *Model tranzistoru MOSFET*: [[16, s. 3]](pdfviewer.html?file=magistr/B2M31IASA/pdf/Kapitola4.MOSFET.pdf&page=3)
