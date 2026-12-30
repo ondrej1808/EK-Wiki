@@ -1058,10 +1058,55 @@
    "answer_parts": [
     {
      "title": "",
-     "text": "SR: $I_5$. GB: M1, M2. Max. ICMR: M3, M4. Min. ICMR: M5. PM a max. výstup: M6. Min. výstup: M7.\n\nZdroj: [02, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7); [06, s. 3](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=3)",
      "image": {
       "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
-     }
+     },
+     "table_data": [
+      {
+       "a": "<b>Požadavek</b>",
+       "b": "<b>Určuje</b>",
+       "c": "<b>Vztah</b>"
+      },
+      {
+       "a": "SR",
+       "b": "proud $I_5$",
+       "c": "$SR=I_5/C_C$"
+      },
+      {
+       "a": "GB",
+       "b": "M1, M2",
+       "c": "$GB=g_{m1}/C_C$"
+      },
+      {
+       "a": "ICMR nahoře",
+       "b": "M3, M4",
+       "c": "$V_{SG3}$"
+      },
+      {
+       "a": "ICMR dole",
+       "b": "M5",
+       "c": "$V_{DS5(sat)}$"
+      },
+      {
+       "a": "PM",
+       "b": "M6",
+       "c": "$g_{m6}\\ge10g_{m1}$"
+      },
+      {
+       "a": "výstup nahoře",
+       "b": "M6",
+       "c": "$V_{SD6(sat)}$"
+      },
+      {
+       "a": "výstup dole",
+       "b": "M7",
+       "c": "$V_{DS7(sat)}$"
+      }
+     ]
+    },
+    {
+     "title": "Jak to číst",
+     "text": "• **ICMR:** čím menší napětí M3 nebo M5 potřebuje, tím větší je rozsah vstupu.\n• **M6:** rozměr určí PM (druhý pól aspoň 2,2 GB). Horní mez výstupu se pak jen ověří.\n• **M7:** rozměr určí poměr proudů $I_6/I_5$. Dolní mez výstupu se pak jen ověří.\n• **Zisk:** délka L všech tranzistorů a malé proudy $I_5$, $I_6$.\n\nZdroj: [02, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=7); [06, s. 3](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=3); [06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4); [06, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5); [06, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6); [06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7); [06, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=8)"
     }
    ]
   },
