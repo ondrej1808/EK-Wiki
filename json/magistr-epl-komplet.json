@@ -1410,7 +1410,7 @@
      "title": "⚡ Rychlá odpověď",
      "text": "Lineární kombinace orbitalů s a p jednoho atomu, vzniknou nové rovnocenné orbitaly.\n- **sp³:** tetraedr, 109,5° (diamant, Si, CH₄)\n- **sp²:** rovina, 120° (grafit, grafen)\n- **sp:** přímka, 180° (acetylen, CO₂)",
      "image": {
-       "src": "magistr/B2M34EPL/img/hybrid-vse.jpg"
+      "src": "magistr/B2M34EPL/img/hybrid-vse.jpg"
      }
     },
     {
@@ -1657,6 +1657,25 @@
     {
      "title": "📝 Vysvětlení",
      "text": "Tlak (mechanické napětí) změní **mřížkovou konstantu** o $\\Delta a$, a tím šířku zakázaného pásu: $\\Delta E_g \\sim \\Delta a$ [P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47). Příčinou je závislost pásů na vzdálenosti atomů [P07, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=35). U přímých polovodičů, např. GaAs, hydrostatický tlak $E_g$ **zvětšuje** [mimo podklady předmětu]. Zároveň se **rozštěpí pás lehkých a těžkých děr**: při tahu leží výš lehké díry, při stlačení těžké [P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47). Mění se i efektivní hmotnost $m^* = \\hbar^2 (d^2E/dk^2)^{-1}$ [P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47).  \n  \nPraktické využití: **pnutý křemík** na SiGe v CMOS. Díry v PMOS jsou 2× až 3× pomalejší než elektrony v NMOS [P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47). Tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS [mimo podklady předmětu]."
+    },
+    {
+     "title": "✔ Záleží na směru tlaku",
+     "text": "- **Tlak ze všech stran** (hydrostatický) jen změní $E_g$, lehké a těžké díry nerozštěpí. [mimo podklady předmětu]\n- **Tah nebo stlačení v jednom směru či v rovině** pás děr rozštěpí, to je na obrázku nahoře [P07, s. 47](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)."
+    },
+    {
+     "title": "✔ Přímý a nepřímý polovodič pod tlakem",
+     "text": "Vodivostní pás má několik minim a každé reaguje na tlak jinak. Přibližná změna $E_g$ na 1 GPa [mimo podklady předmětu]:\n\n- **GaAs**, minimum Γ uprostřed zóny (přímý): asi +0,1 eV [mimo podklady předmětu]\n- **Ge**, minimum L na kraji zóny (nepřímý): asi +0,05 eV [mimo podklady předmětu]\n- **Si**, minimum poblíž bodu X (nepřímý): asi −0,015 eV, pás se mírně zúží [mimo podklady předmětu]\n\nKřemík proto tlakem přímý nebude. GaAs se naopak asi při 4 GPa změní na nepřímý: minimum Γ vystoupá nad minimum X, elektrony spadnou do X a krystal skoro přestane svítit. [mimo podklady předmětu]"
+    },
+    {
+     "title": "",
+     "text": "Vlastní obrázek, přibližné hodnoty [mimo podklady předmětu]",
+     "image": {
+      "src": "magistr/B2M34EPL/img/tlak-gaas.svg"
+     }
+    },
+    {
+     "title": "✔ Příklad: červená LED pod tlakem",
+     "text": "**Co počítám:** vlnovou délku světla při tlaku 1 GPa. Bez tlaku má foton 1,97 eV (630 nm), $E_g$ vzroste asi o 0,09 eV. [mimo podklady předmětu]\n\n**1. Energie fotonu pod tlakem** [vlastní výpočet]$$E = 1{,}97 + 0{,}09 = 2{,}06\\ \\mathrm{eV}$$**2. Převod na vlnovou délku** ($\\lambda$ v nm, $E$ v eV) [mimo podklady předmětu]$$\\lambda = \\frac{1240}{E}$$**Výsledek** [vlastní výpočet]$$\\lambda = \\frac{1240}{2{,}06} \\approx 600\\ \\mathrm{nm}$$Červená se posune do oranžové. V obyčejném lisu ale LED praskne, tlak musí působit ze všech stran, např. v kapalině. Podobně se barva posune ochlazením, protože $E_g$ také vzroste (ot. 50). [mimo podklady předmětu]"
     },
     {
      "title": "📖 Slidy",

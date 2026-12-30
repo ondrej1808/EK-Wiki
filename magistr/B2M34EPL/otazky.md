@@ -2303,6 +2303,43 @@ Tlak (mechanické napětí) změní **mřížkovou konstantu** o $\Delta a$, a t
   
 Praktické využití: **pnutý křemík** na SiGe v CMOS. Díry v PMOS jsou 2× až 3× pomalejší než elektrony v NMOS [[10, s. 47]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47). Tlakové napětí zrychlí díry v PMOS, tahové elektrony v NMOS *[mimo podklady předmětu]*.
 
+**✔ Záleží na směru tlaku**
+
+- **Tlak ze všech stran** (hydrostatický) jen změní $E_g$, lehké a těžké díry nerozštěpí. *[mimo podklady předmětu]*
+- **Tah nebo stlačení v jednom směru či v rovině** pás děr rozštěpí, to je na obrázku nahoře [[10, s. 47]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47).
+
+**✔ Přímý a nepřímý polovodič pod tlakem**
+
+Vodivostní pás má několik minim a každé reaguje na tlak jinak. Přibližná změna $E_g$ na 1 GPa *[mimo podklady předmětu]*:
+
+- **GaAs**, minimum Γ uprostřed zóny (přímý): asi +0,1 eV *[mimo podklady předmětu]*
+- **Ge**, minimum L na kraji zóny (nepřímý): asi +0,05 eV *[mimo podklady předmětu]*
+- **Si**, minimum poblíž bodu X (nepřímý): asi −0,015 eV, pás se mírně zúží *[mimo podklady předmětu]*
+
+Křemík proto tlakem přímý nebude. GaAs se naopak asi při 4 GPa změní na nepřímý: minimum Γ vystoupá nad minimum X, elektrony spadnou do X a krystal skoro přestane svítit. *[mimo podklady předmětu]*
+
+![](magistr/B2M34EPL/img/tlak-gaas.svg)
+
+*Vlastní obrázek, přibližné hodnoty* *[mimo podklady předmětu]*
+
+**✔ Příklad: červená LED pod tlakem**
+
+**Co počítám:** vlnovou délku světla při tlaku 1 GPa. Bez tlaku má foton 1,97 eV (630 nm), $E_g$ vzroste asi o 0,09 eV. *[mimo podklady předmětu]*
+
+**1. Energie fotonu pod tlakem** *[vlastní výpočet]*
+
+$$E = 1{,}97 + 0{,}09 = 2{,}06\ \mathrm{eV}$$
+
+**2. Převod na vlnovou délku** ($\lambda$ v nm, $E$ v eV) *[mimo podklady předmětu]*
+
+$$\lambda = \frac{1240}{E}$$
+
+**Výsledek** *[vlastní výpočet]*
+
+$$\lambda = \frac{1240}{2{,}06} \approx 600\ \mathrm{nm}$$
+
+Červená se posune do oranžové. V obyčejném lisu ale LED praskne, tlak musí působit ze všech stran, např. v kapalině. Podobně se barva posune ochlazením, protože $E_g$ také vzroste (ot. 50). *[mimo podklady předmětu]*
+
 **Zdroje k otázce**
 
 - [10] *Pásový model polovodičů*: [[10, s. 35]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=35), [[10, s. 46]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46), [[10, s. 47]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=47)
