@@ -3,9 +3,13 @@
 Použití (z kořene repa): python tools/obrazky_naio_karty.py
 Výstup: magistr/B2M34NAIO/img/karta-*.svg
 """
+import numpy as np
+
 from obrazky_naio_nis import CERNA, CERVENA, MODRA, SEDA, ZLUTA, Svg
 from obrazky_naio_ustni import SVCERV, SVMODRA, ZELENA, odpor
 
+# Příklad z přednášky 06 (kap. 6 poznámek): zisk, póly a nula v Hz bez C_C a s C_C = 3 pF
+AV, BEZ_CC, S_CC, NULA = 7710, (136e3, 1.07e6), (640, 14e6), 50e6
 SVZEL, FIALOVA = "#cfe8cf", "#7b3fa0"
 
 
@@ -858,6 +862,273 @@ def psl_opakovani():
     s.uloz("psl-opakovani", "karta-")
 
 
+def prenos(f, poly, nula=0):
+    """Zisk v dB a fáze ve stupních OZ s danými póly.
+
+    f: kmitočty v Hz, poly: velikosti pólů v Hz, nula: kmitočet nuly (kladný = vpravo, záporný = vlevo, 0 = není).
+    Vrací dvojici polí (dB, stupně); fáze je součet arkustangent, takže neskáče o 360°.
+    """
+    f = np.asarray(f, float)
+    db, fi = np.full(f.shape, 20 * np.log10(AV)), np.zeros(f.shape)
+    for p in poly:
+        db = db - 10 * np.log10(1 + (f / p) ** 2)
+        fi = fi - np.degrees(np.arctan(f / p))
+    if nula:
+        db = db + 10 * np.log10(1 + (f / nula) ** 2)
+        fi = fi - np.degrees(np.arctan(f / nula))
+    return db, fi
+
+
+def tranzitni(poly, nula=0):
+    """Tranzitní kmitočet v Hz (zisk 0 dB) a fáze v něm; poly, nula jako v prenos(). Vrací dvojici čísel."""
+    f = np.logspace(5, 9, 40001)
+    db, fi = prenos(f, poly, nula)
+    i = int(np.argmax(db < 0))
+    return f[i], fi[i]
+
+
+def bode(krivky, dek, db, fi):
+    """Osy a křivky Bodeho grafu: nahoře zisk, dole fáze, s vyznačenou úrovní 0 dB a −180°.
+
+    krivky: seznam (póly, nula, barva), dek: první a poslední dekáda, db, fi: rozsahy (min, max, krok).
+    Vrací plátno a funkce X(f), Y(dB), P(stupně) pro přepočet na body.
+    """
+    s = Svg(440, 560)
+
+    def X(f):
+        """Kmitočet f v Hz na vodorovnou souřadnici."""
+        return round(58 + (np.log10(f) - dek[0]) / (dek[1] - dek[0]) * 366, 1)
+
+    def Y(v):
+        """Zisk v dB na svislou souřadnici."""
+        return round(36 + (db[1] - v) / (db[1] - db[0]) * 200, 1)
+
+    def P(v):
+        """Fáze ve stupních na svislou souřadnici."""
+        return round(282 + (fi[1] - v) / (fi[1] - fi[0]) * 200, 1)
+
+    for d in range(dek[0], dek[1] + 1):
+        x = X(10.0 ** d)
+        s.cara(x, 36, x, 236, c="#e4e4e4", s=1)
+        s.cara(x, 282, x, 482, c="#e4e4e4", s=1)
+        n = {1: "10", 2: "100", 3: "1k", 4: "10k", 5: "100k", 6: "1M", 7: "10M", 8: "100M", 9: "1G", 10: "10G"}[d]
+        s.text(x, 500, n, 13)
+    for g, (a, b, k) in ((Y, db), (P, fi)):
+        for v in range(a, b + 1, k):
+            s.cara(58, g(v), 424, g(v), c="#e4e4e4", s=1)
+            s.text(52, g(v) + 5, str(v).replace("-", "−"), 13, "end")
+    s.cara(58, Y(0), 424, Y(0), s=1.5)
+    s.cara(58, P(-180), 424, P(-180), c=CERVENA, s=2, d="7 4")
+    f = np.logspace(dek[0], dek[1], 400)
+    for poly, nula, c in krivky:
+        a, b = prenos(f, poly, nula)
+        for g, v, m in ((Y, a, db), (P, b, fi)):
+            q = (v >= m[0]) & (v <= m[1])
+            s.cara(*[w for t, u in zip(f[q], v[q]) for w in (X(t), g(u))], c=c, s=3)
+    s.text(58, 24, "zisk (dB)", 15, "start", b=True)
+    s.text(58, 272, "fáze (°)", 15, "start", b=True)
+    s.text(424, 518, "f (Hz)", 14, "end")
+    return s, X, Y, P
+
+
+def pm_bode():
+    """Odečet fázové bezpečnosti z Bodeho grafu ve třech krocích. Uloží SVG, nic nevrací."""
+    s, X, Y, P = bode([(S_CC, NULA, MODRA)], (1, 9), (-60, 90, 30), (-270, 0, 45))
+    ft, fi = tranzitni(S_CC, NULA)
+    x = X(ft)
+    s.cara(x, Y(0), x, P(fi), c=FIALOVA, s=2, d="5 4")
+    s.sipka(x, P(-180), x, P(fi) + 5, ZELENA, 5)
+    s.bod(x, Y(0), 5, FIALOVA, FIALOVA)
+    s.bod(x, P(fi), 5, MODRA, MODRA)
+    for i, (cx, cy) in enumerate(((x + 20, Y(0) - 16), (x + 22, P(fi) - 12), (x - 82, P(-150) + 6))):
+        s.bod(cx, cy, 11, CERVENA, CERVENA)
+        s.text(cx, cy + 5, i + 1, 15, c="#fff", b=True)
+    s.text(x - 8, Y(0) + 22, "f_{T}", 17, "end", FIALOVA, True)
+    s.text(x + 38, P(fi) - 6, "−114°", 16, "start", MODRA, True)
+    s.text(x - 10, P(-150) + 12, "PM 66°", 17, "end", ZELENA, True)
+    s.text(64, P(-180) + 18, "−180° = hranice kmitání", 14, "start", CERVENA, True)
+    s.text(220, 546, "① zisk 0 dB   ② fáze tam   ③ kolik chybí do −180°", 15, b=True)
+    s.uloz("pm-bode", "karta-")
+
+
+def pm_komplex():
+    """Fázová bezpečnost v komplexní rovině: úhel mezi −1 a průsečíkem s jednotkovou kružnicí. Uloží SVG, nic nevrací."""
+    s = Svg(440, 440)
+    x0, y0, r = 235, 190, 125
+    s.cara(20, y0, 425, y0, s=1.5)
+    s.cara(x0, 20, x0, 385, s=1.5)
+    ft, fi = tranzitni(S_CC, NULA)
+    u = np.radians(fi)
+    bx, by = x0 + r * np.cos(u), y0 - r * np.sin(u)
+    s.cesta(f"M{x0},{y0} L{x0 - r},{y0} A{r},{r} 0 0 0 {bx:.1f},{by:.1f} Z", SVZEL, "none", 0)
+    s.o.append(f'<circle cx="{x0}" cy="{y0}" r="{r}" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>')
+    f = np.logspace(6, 9.5, 500)
+    a, b = prenos(f, S_CC, NULA)
+    m, b = 10 ** (a / 20) * r, np.radians(b)
+    px, py = x0 + m * np.cos(b), y0 - m * np.sin(b)
+    q = py < 385
+    s.cara(*[round(w, 1) for t in zip(px[q], py[q]) for w in t], c=MODRA, s=3)
+    s.cara(x0, y0, round(bx, 1), round(by, 1), c=ZELENA, s=2.5)
+    s.bod(x0 - r, y0, 6, CERVENA, CERVENA)
+    s.bod(round(bx, 1), round(by, 1), 6, FIALOVA, FIALOVA)
+    s.text(x0 - r - 10, y0 - 12, "−1", 19, "end", CERVENA, True)
+    s.text(x0 - r - 10, y0 + 24, "kmitání", 14, "end", CERVENA)
+    s.text(x0 - 86, y0 + 26, "PM 66°", 17, c=ZELENA, b=True)
+    s.text(round(bx - 12), round(by + 24), "f_{T}: |A| = 1", 16, "end", FIALOVA, True)
+    s.text(x0 + 8, 372, "A(jω), kmitočet roste k nule", 14, "start", MODRA, True)
+    s.text(x0 + 94, y0 - 102, "kružnice |A| = 1", 14, "start", "#666")
+    s.text(422, y0 + 20, "Re", 15, "end")
+    s.text(x0 + 10, 32, "Im", 15, "start")
+    s.text(220, 412, "PM = úhel od bodu −1 k průsečíku s kružnicí", 16, b=True)
+    s.uloz("pm-komplex", "karta-")
+
+
+def poly_bode():
+    """Bodeho graf OZ bez C_C (červeně) a s C_C (zeleně) s vyznačenými póly a PM. Uloží SVG, nic nevrací."""
+    s, X, Y, P = bode([(BEZ_CC, 0, CERVENA), (S_CC, NULA, ZELENA)], (1, 9), (-60, 90, 30), (-270, 0, 45))
+    for poly, nula, c, z in ((BEZ_CC, 0, CERVENA, 1), (S_CC, NULA, ZELENA, -1)):
+        for i, p in enumerate(poly):
+            x, y = X(p), Y(prenos(p, poly, nula)[0])
+            for k in (-1, 1):
+                s.cara(x - 6, y - 6 * k, x + 6, y + 6 * k, c=c, s=3.5)
+            n = f"p_{{{i + 1}}}" + ("'" if z > 0 else "")
+            s.text(x + 12 * z, y + (-6 if z > 0 else 20), n, 17, "start" if z > 0 else "end", c, True)
+        ft, fi = tranzitni(poly, nula)
+        s.bod(X(ft), Y(0), 4, c, c)
+        s.cara(X(ft), Y(0), X(ft), P(fi), c=c, s=1.5, d="4 4")
+        s.bod(X(ft), P(fi), 4, c, c)
+    x, fi = X(tranzitni(S_CC, NULA)[0]), tranzitni(S_CC, NULA)[1]
+    s.sipka(x, P(-180), x, P(fi) + 5, ZELENA, 4)
+    s.text(x - 6, P(-180) + 20, "PM 66°", 16, "end", ZELENA, True)
+    s.text(X(tranzitni(BEZ_CC)[0]) + 8, P(-180) - 8, "PM 2°", 16, "start", CERVENA, True)
+    s.text(110, 544, "bez C_{C}", 17, c=CERVENA, b=True)
+    s.text(300, 544, "s C_{C} = 3 pF", 17, c=ZELENA, b=True)
+    s.uloz("poly-bode", "karta-")
+
+
+def poly_rovina():
+    """Rovina s: póly na záporné ose před kompenzací a po ní, nula vpravo. Osy nejsou v měřítku. Uloží SVG, nic nevrací."""
+    s = Svg(440, 470)
+    x0 = 300
+    s.obd(12, 34, x0 - 12, 380, "#eaf6ea", "none", 0)
+    s.obd(x0, 34, 128, 380, "#fbeaea", "none", 0)
+    s.text(150, 26, "levá polorovina: stabilní", 15, c=ZELENA, b=True)
+    s.text(364, 26, "pravá", 15, c=CERVENA, b=True)
+    s.cara(x0, 34, x0, 414, s=1.5)
+    s.text(x0 + 8, 52, "jω", 16, "start", b=True)
+    for y, n, c, body in ((130, "bez C_{C}", CERVENA, ((195, "p_{1}'", "136 kHz"), (125, "p_{2}'", "1,07 MHz"))),
+                          (310, "s C_{C}", ZELENA, ((272, "p_{1}", "640 Hz"), (48, "p_{2}", "14 MHz")))):
+        s.cara(12, y, 428, y, s=1.5)
+        s.text(422, y - 8, "σ", 16, "end", b=True)
+        s.text(24, y - 62, n, 18, "start", c, True)
+        for x, p, h in body:
+            for k in (-1, 1):
+                s.cara(x - 8, y - 8 * k, x + 8, y + 8 * k, c=c, s=4)
+            s.text(x, y - 18, p, 18, c=c, b=True)
+            s.text(x, y + 28, h, 14, c=c)
+    s.bod(364, 310, 8, "#fff", FIALOVA)
+    s.text(364, 292, "z_{1}", 18, c=FIALOVA, b=True)
+    s.text(364, 338, "50 MHz", 14, c=FIALOVA)
+    for a, b in ((195, 268), (125, 54)):
+        s.sipka(a, 172, b, 278, "#777", 2.5)
+    s.text(160, 232, "póly se rozejdou", 16, b=True)
+    s.text(150, 374, "p_{1} dolů k nule, p_{2} nahoru od nuly", 15, b=True)
+    s.text(220, 438, "× pól    ○ nula", 16, b=True)
+    s.text(220, 460, "vzdálenosti nejsou v měřítku, čísla jsou |p|/2π", 14)
+    s.uloz("poly-rovina", "karta-")
+
+
+def nula_bode(rz=False):
+    """Vliv nuly na 50 MHz: bez nuly, nula vpravo a vlevo. Uloží SVG, nic nevrací.
+
+    rz: True = popsat křivky velikostí R_Z (2/g_{m6} dá nulu vlevo na stejném kmitočtu).
+    """
+    s, X, Y, P = bode([(S_CC, 0, "#888"), (S_CC, NULA, CERVENA), (S_CC, -NULA, ZELENA)], (5, 10), (-90, 60, 30), (-270, 0, 45))
+    s.cara(X(NULA), 36, X(NULA), 482, c=FIALOVA, s=1.5, d="5 4")
+    s.text(X(NULA) - 6, 54, "nula 50 MHz", 15, "end", FIALOVA, True)
+    s.text(X(1.2e9), Y(-32), "s nulou", 15, "start", b=True)
+    s.text(X(4e8), Y(-80), "bez nuly", 15, "end", "#666", True)
+    n = ("R_{Z} = 0", "R_{Z} = 2/g_{m6}", "R_{Z} = 1/g_{m6}") if rz else ("nula vpravo", "nula vlevo", "bez nuly")
+    s.text(424, P(-228), n[0], 15, "end", CERVENA, True)
+    s.text(424, P(-76), n[1], 15, "end", ZELENA, True)
+    s.text(424, P(-160), n[2], 15, "end", "#666", True)
+    s.text(220, 546, "zisk zvednou obě nuly stejně, liší se fáze", 16, b=True)
+    s.uloz("rz-bode" if rz else "nula-bode", "karta-")
+
+
+def nula_schema(rz=False):
+    """Druhý stupeň OZ se dvěma cestami signálu z v_1 na výstup: přes M6 a přes C_C. Uloží SVG, nic nevrací.
+
+    rz: True = do cesty s C_C přidat odpor R_Z.
+    """
+    s = Svg(440, 430)
+    s.cara(200, 34, 330, 34, s=3)
+    s.text(265, 24, "V_{DD}", 16)
+    d = pmos(s, 200, 130, 1, "")
+    s.text(d + 10, 116, "M6", 16, "start", b=True)
+    s.cara(d, 98, d, 34)
+    s.cara(d, 162, d, 270)
+    svorka(s, 60, 130, 200)
+    s.bod(130, 130, 3)
+    s.cara(130, 130, 130, 220, 170, 220)
+    if rz:
+        s.obd(152, 212, 40, 16, "#f1e6f7", FIALOVA)
+        s.text(172, 204, "R_{Z}", 16, c=FIALOVA, b=True)
+        s.cara(192, 220, 206, 220)
+    else:
+        s.cara(170, 220, 206, 220)
+    s.cara(206, 206, 206, 234, c=FIALOVA, s=3)
+    s.cara(214, 206, 214, 234, c=FIALOVA, s=3)
+    s.text(212, 198, "C_{C}", 16, c=FIALOVA, b=True)
+    s.cara(214, 220, d, 220)
+    s.bod(d, 220, 3)
+    svorka(s, 400, 220, d)
+    s.nmos(200, 302, 1, "M7")
+    svorka(s, 180, 302, 200)
+    s.text(172, 308, "V_{B}", 15, "end")
+    s.cara(d, 334, d, 340)
+    s.zem(d, 340)
+    s.zem(400, 340)
+    s.zem(60, 340)
+    napeti(s, 60, 138, 60, 334, "v_{1}", 50, 240, "end")
+    napeti(s, 400, 228, 400, 334, "v_{out}", 392, 290, "end")
+    s.sipka(d, 206, d, 176, MODRA, 4)
+    s.text(d + 12, 184, "① přes M6: g_{m6}v_{1}", 16, "start", MODRA, True)
+    s.sipka(136, 246, 216, 246, CERVENA, 4)
+    s.text(74, 270, "② přímo přes C_{C}", 16, "start", CERVENA, True)
+    s.text(220, 384, "② proud na výstup přivádí, ① ho odvádí", 15, b=True)
+    s.text(220, 412, "R_{Z} omezí proud cesty ②" if rz else "nula: kmitočet, kde by se proudy ① a ② vyrušily", 15, c=FIALOVA, b=True)
+    s.uloz("rz-schema" if rz else "nula-schema", "karta-")
+
+
+def rz_rovina():
+    """Rovina s: poloha nuly pro tři velikosti R_Z při nezměněných pólech. Osy nejsou v měřítku. Uloží SVG, nic nevrací."""
+    s = Svg(440, 470)
+    x0 = 250
+    s.obd(12, 34, x0 - 12, 366, "#eaf6ea", "none", 0)
+    s.obd(x0, 34, 178, 366, "#fbeaea", "none", 0)
+    s.text(131, 26, "levá polorovina", 15, c=ZELENA, b=True)
+    s.text(339, 26, "pravá polorovina", 15, c=CERVENA, b=True)
+    s.cara(x0, 34, x0, 400, s=1.5)
+    for y, n, c, z, t in ((110, "R_{Z} = 0", CERVENA, 350, "ubírá fázi"), (230, "R_{Z} = 1/g_{m6}", "#666", None, "nula zmizí"),
+                          (350, "R_{Z} = 2/g_{m6}", ZELENA, 60, "přidává fázi")):
+        s.cara(12, y, 428, y, s=1.5)
+        s.text(20, y - 44, n, 17, "start", c, True)
+        for x, p in ((222, "p_{1}"), (150, "p_{2}")):
+            for k in (-1, 1):
+                s.cara(x - 7, y - 7 * k, x + 7, y + 7 * k, s=3.5)
+            s.text(x, y - 16, p, 17, b=True)
+        if z:
+            s.bod(z, y, 8, "#fff", FIALOVA)
+            s.text(z, y - 16, "z", 18, c=FIALOVA, b=True)
+        s.text(20 if z == 60 else z or 340, y + 30, t, 15, "start" if z == 60 else "middle", c, True)
+    s.sipka(366, 110, 420, 110, FIALOVA, 4)
+    s.sipka(14, 350, 46, 350, FIALOVA, 4)
+    s.text(220, 424, "s rostoucím R_{Z} nula utíká vpravo a vrátí se zleva", 15, c=FIALOVA, b=True)
+    s.text(220, 450, "× pól    ○ nula    vzdálenosti nejsou v měřítku", 14)
+    s.uloz("rz-rovina", "karta-")
+
+
 def main():
     """Nakreslí všechny obrázky ke kartičkám. Nic nevrací."""
     for d in ("cs", "cd", "cg"):
@@ -871,8 +1142,10 @@ def main():
     zrcadlo(False)
     zrcadlo(True)
     for f in (par_plny_zisk, ota5, kaskoda, oz2, cmrr_sipky, par_odpory, zateze, lod, prsty, pelgrom, proudy_oz, preslech, sea_of_gates, litografie,
-              assert_fifo, psl_opakovani):
+              assert_fifo, psl_opakovani, pm_bode, pm_komplex, poly_bode, poly_rovina, nula_bode, nula_schema, rz_rovina):
         f()
+    nula_bode(True)
+    nula_schema(True)
 
 
 if __name__ == "__main__":

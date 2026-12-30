@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 430" width="440" height="430" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<polyline points="200,34 330,34" fill="none" stroke="#111" stroke-width="3"/>
+<text x="265" y="24" font-size="16" text-anchor="middle" fill="#111">V<tspan dy="4" font-size="75%">DD</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="200,130 218,130" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="218,115 218,145" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="224,112 224,148" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="224,118 242,118 242,98" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="224,142 242,142 242,162" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="240,118 230,118" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="227.0,118.0 239.0,113.0 239.0,123.0" fill="#111"/>
+<text x="252" y="136" font-size="15" text-anchor="start" fill="#111" font-weight="bold"></text>
+<text x="252" y="116" font-size="16" text-anchor="start" fill="#111" font-weight="bold">M6</text>
+<polyline points="242,98 242,34" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="242,162 242,270" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="60,130 200,130" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="60" cy="130" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="130" cy="130" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="130,130 130,220 170,220" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="170,220 206,220" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="206,206 206,234" fill="none" stroke="#7b3fa0" stroke-width="3"/>
+<polyline points="214,206 214,234" fill="none" stroke="#7b3fa0" stroke-width="3"/>
+<text x="212" y="198" font-size="16" text-anchor="middle" fill="#7b3fa0" font-weight="bold">C<tspan dy="4" font-size="75%">C</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="214,220 242,220" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="242" cy="220" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="400,220 242,220" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="400" cy="220" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="200,302 218,302" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="218,287 218,317" fill="none" stroke="#111" stroke-width="2.5"/>
+<polyline points="224,284 224,320" fill="none" stroke="#111" stroke-width="3"/>
+<polyline points="224,290 242,290 242,270" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="224,314 242,314 242,334" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="226,314 236,314" fill="none" stroke="#111" stroke-width="2"/>
+<polygon points="239.0,314.0 227.0,319.0 227.0,309.0" fill="#111"/>
+<text x="252" y="308" font-size="15" text-anchor="start" fill="#111" font-weight="bold">M7</text>
+<polyline points="180,302 200,302" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="180" cy="302" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="172" y="308" font-size="15" text-anchor="end" fill="#111">V<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="242,334 242,340" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="228,340 256,340" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="233,346 251,346" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="238,352 246,352" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="386,340 414,340" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="391,346 409,346" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="396,352 404,352" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="46,340 74,340" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="51,346 69,346" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="56,352 64,352" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="60,138 60,334" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="60.0,337.0 55.0,325.0 65.0,325.0" fill="#2e7d32"/>
+<text x="50" y="240" font-size="17" text-anchor="end" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="400,228 400,334" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="400.0,337.0 395.0,325.0 405.0,325.0" fill="#2e7d32"/>
+<text x="392" y="290" font-size="17" text-anchor="end" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">out</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="242,206 242,176" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="242.0,173.0 247.0,185.0 237.0,185.0" fill="#1f5fa8"/>
+<text x="254" y="184" font-size="16" text-anchor="start" fill="#1f5fa8" font-weight="bold">① přes M6: g<tspan dy="4" font-size="75%">m6</tspan><tspan dy="-4">&#8203;</tspan>v<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="136,246 216,246" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="219.0,246.0 207.0,251.0 207.0,241.0" fill="#c0392b"/>
+<text x="74" y="270" font-size="16" text-anchor="start" fill="#c0392b" font-weight="bold">② přímo přes C<tspan dy="4" font-size="75%">C</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="220" y="384" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">② proud na výstup přivádí, ① ho odvádí</text>
+<text x="220" y="412" font-size="15" text-anchor="middle" fill="#7b3fa0" font-weight="bold">nula: kmitočet, kde by se proudy ① a ② vyrušily</text>
+</svg>

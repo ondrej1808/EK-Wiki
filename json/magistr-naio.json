@@ -514,11 +514,22 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "$PM=180^\\circ+$ fáze smyčkového zisku tam, kde je jeho modul 1. Obvykle aspoň 60°. PM 45° dá překmit asi 23 %, 60° asi 9 %.\n\nZdroj: [05, s. 13–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13); [05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21)",
+     "title": "Jak ji najdu v Bodeho grafu",
      "image": {
-      "src": "magistr/B2M34NAIO/img/oz-bode.svg"
-     }
+      "src": "magistr/B2M34NAIO/img/karta-pm-bode.svg"
+     },
+     "text": "**Fázová bezpečnost (PM) říká, kolik stupňů fáze chybí do −180° na tranzitním kmitočtu $f_T$, kde je zisk 1 (0 dB).**\n\n1. Najdu $f_T$: zisk protne 0 dB.\n2. Na stejném kmitočtu odečtu fázi: −114°.\n3. Spočítám vzdálenost od −180°:$$\\begin{aligned}PM&=180^\\circ+\\varphi(f_T)\\\\[4pt]&=180^\\circ-114^\\circ\\\\[4pt]&=\\mathbf{66^\\circ}\\end{aligned}$$Přesně jde o zisk celé smyčky $AF$. Graf platí pro sledovač, tam je $F=1$ a stačí zisk OZ."
+    },
+    {
+     "title": "Totéž v komplexní rovině",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-pm-komplex.svg"
+     },
+     "text": "V bodě −1 je zisk 1 a fáze −180°, tam obvod kmitá. PM je úhel, o který křivka bod −1 mine."
+    },
+    {
+     "title": "Jaká má být",
+     "text": "• **60°:** doporučený cíl, překmit asi 9 %\n• **45°:** minimum, překmit asi 23 %\n• **0°:** trvale kmitá\n\n**Pozor na osu fáze:** přednáška kreslí fázi $-AF$, která začíná na +180°. Tam je PM přímo fáze odečtená v $f_T$. Když fáze začíná na 0°, musím přičíst 180°.\n\nZdroj: [05, s. 13–14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13); [05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21); překmity jsou mimo podklady (ideální systém 2. řádu)\nČísla: vlastní výpočet pro příklad z přednášky 06, $C_I$ = 0,2 pF je odhad."
     }
    ]
   },
@@ -531,11 +542,25 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "$C_C$ se Millerovým jevem zvětší a posune první pól dolů; na vysokých kmitočtech propojí drain a hradlo M6, výstup vidí $1/g_{m6}$ a druhý pól se posune nahoru.\n\nZdroj: [05, s. 18–20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18)",
+     "title": "Komplexní rovina",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-poly-rovina.svg"
+     },
+     "text": "**Rozštěpení pólů: $C_C$ odsune dva blízké póly daleko od sebe.**\n\n• **$p_1$ dolů:** Millerův jev kapacitu $C_C$ v uzlu $v_1$ zvětší přibližně $(1+g_{m6}R_{II})$krát.\n• **$p_2$ nahoru:** na vysokých kmitočtech $C_C$ propojí drain a hradlo M6, výstup vidí $1/g_{m6}$.\n• **Navíc vznikne nula $z_1$ vpravo.** Ta neurčuje stabilitu sama, jen ubírá fázi."
+    },
+    {
+     "title": "Bodeho graf: zisk a fáze",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-poly-bode.svg"
+     },
+     "text": "• **Bez $C_C$:** oba póly uberou skoro 180° dřív, než zisk klesne na 0 dB. Zbude PM 2°.\n• **S $C_C$:** do 0 dB působí naplno jen $p_1$, zbude PM 66°.\n• **Cena:** $f_T$ klesne z 33,5 na 4,7 MHz. Stejnosměrný zisk zůstane."
+    },
+    {
+     "title": "Kde je C_C v obvodu",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-oz2-kompenzace.svg"
-     }
+     },
+     "text": "Zdroj: [05, s. 18–20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18)\nČísla: vlastní výpočet pro příklad z přednášky 06, $C_I$ = 0,2 pF je odhad. Grafy jsou bez $R_Z$."
     }
    ]
   },
@@ -548,11 +573,25 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "Zvedá modul, ale ubírá fázi. Vzniká přímým průchodem signálu přes $C_C$ dopředu, proti proudu M6.\n\nZdroj: [05, s. 19–20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); [06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10)",
+     "title": "Schéma: odkud se bere",
      "image": {
-      "src": "magistr/B2M34NAIO/img/karta-oz2-kompenzace.svg"
-     }
+      "src": "magistr/B2M34NAIO/img/karta-nula-schema.svg"
+     },
+     "text": "Signál jde z $v_1$ na výstup dvěma cestami:\n• **① přes M6:** $v_1$ stoupne, $v_{out}$ klesne (inverze).\n• **② přímo přes $C_C$:** $v_1$ stoupne, $v_{out}$ stoupne.\n\nPro signál tedy ② proud na výstup přivádí a ① ho odvádí. Pro $v_{out}=0$ se proudy musí rovnat:$$\\begin{aligned}sC_C\\,v_1&=g_{m6}\\,v_1\\end{aligned}$$Odtud nula, kladná, tedy vpravo:$$\\begin{aligned}z_1&=+\\frac{g_{m6}}{C_C}\\end{aligned}$$"
+    },
+    {
+     "title": "Přenos: zisk a fáze",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-nula-bode.svg"
+     },
+     "text": "$$\\begin{aligned}\\frac{A(s)}{A_0}&=\\frac{1-\\frac{s}{z_1}}{\\left(1+\\frac{s}{|p_1|}\\right)\\left(1+\\frac{s}{|p_2|}\\right)}\\end{aligned}$$**Proč vadí:** zvedá zisk, ale fázi **ubírá** jako další pól. Zisk tak protne 0 dB později a s menší fází, PM klesne.\nTady ubere v $f_T$ asi 5°, protože leží desetkrát výš. Čím blíž k $f_T$, tím hůř."
+    },
+    {
+     "title": "Komplexní rovina",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-poly-rovina.svg"
+     },
+     "text": "Nula vpravo sama obvod nerozkmitá, o stabilitě rozhodují póly uzavřené smyčky. Přes menší PM ho ale ke kmitání přiblíží.\n\nZdroj: [05, s. 19–20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); [06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10)\nČísla: vlastní výpočet pro příklad z přednášky 06, $C_I$ = 0,2 pF je odhad."
     }
    ]
   },
@@ -565,11 +604,25 @@
    ],
    "answer_parts": [
     {
-     "title": "",
-     "text": "$$\\begin{aligned}z&=\\frac{1}{C_C\\left(\\frac{1}{g_{m6}}-R_Z\\right)}\\end{aligned}$$• $R_Z=1/g_{m6}$: nula zmizí\n• $R_Z>1/g_{m6}$: nula přejde vlevo a přidává fázi\n\nMimo přednášky: vlastní odvození z modelu na [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)",
+     "title": "Schéma",
      "image": {
-      "src": "magistr/B2M34NAIO/img/karta-oz2-kompenzace.svg"
-     }
+      "src": "magistr/B2M34NAIO/img/karta-rz-schema.svg"
+     },
+     "text": "$R_Z$ přidá odpor do přímé cesty ② přes $C_C$ a tím posune nulu:$$\\begin{aligned}z&=\\frac{1}{C_C\\left(\\frac{1}{g_{m6}}-R_Z\\right)}\\end{aligned}$$"
+    },
+    {
+     "title": "Komplexní rovina",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-rz-rovina.svg"
+     },
+     "text": "• **$R_Z=0$:** nula vpravo, ubírá fázi\n• **$R_Z=1/g_{m6}$:** nula zmizí\n• **$R_Z>1/g_{m6}$:** nula přejde vlevo a přidává fázi"
+    },
+    {
+     "title": "Přenos: zisk a fáze",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-rz-bode.svg"
+     },
+     "text": "$$\\begin{aligned}\\frac{A(s)}{A_0}&\\approx\\frac{1-\\frac{s}{z}}{\\left(1+\\frac{s}{|p_1|}\\right)\\left(1+\\frac{s}{|p_2|}\\right)}\\end{aligned}$$V příkladu je $1/g_{m6}\\approx1{,}06$ kΩ a PM vyjde:\n• $R_Z=0$: **66°**\n• $R_Z=1/g_{m6}$: **72°**\n• $R_Z=2/g_{m6}$: **77°**\n\nGraf zanedbává další pól, který $R_Z$ přidá na vysokém kmitočtu.\n\nMimo přednášky: vlastní odvození z modelu na [05, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)\nČísla: vlastní výpočet pro příklad z přednášky 06, $C_I$ = 0,2 pF je odhad."
     }
    ]
   },
@@ -1283,7 +1336,7 @@
      "title": "",
      "text": "$$p_1\\approx-\\frac{(g_{ds2}+g_{ds4})(g_{ds6}+g_{ds7})}{g_{m6}C_C}$$$$p_2\\approx-\\frac{g_{m6}}{C_L},\\qquad z_1=+\\frac{g_{m6}}{C_C}$$$$GB=\\frac{g_{m1}}{C_C}\\ \\text{[rad/s]}$$\nZdroj: [05, s. 19–21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19)",
      "image": {
-      "src": "magistr/B2M34NAIO/img/karta-oz2-kompenzace.svg"
+      "src": "magistr/B2M34NAIO/img/karta-poly-rovina.svg"
      }
     }
    ]

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 470" width="440" height="470" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<rect x="12" y="34" width="238" height="366" fill="#eaf6ea" stroke="none" stroke-width="0"/>
+<rect x="250" y="34" width="178" height="366" fill="#fbeaea" stroke="none" stroke-width="0"/>
+<text x="131" y="26" font-size="15" text-anchor="middle" fill="#2e7d32" font-weight="bold">levá polorovina</text>
+<text x="339" y="26" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">pravá polorovina</text>
+<polyline points="250,34 250,400" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="12,110 428,110" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="20" y="66" font-size="17" text-anchor="start" fill="#c0392b" font-weight="bold">R<tspan dy="4" font-size="75%">Z</tspan><tspan dy="-4">&#8203;</tspan> = 0</text>
+<polyline points="215,117 229,103" fill="none" stroke="#111" stroke-width="3.5"/>
+<polyline points="215,103 229,117" fill="none" stroke="#111" stroke-width="3.5"/>
+<text x="222" y="94" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">p<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="143,117 157,103" fill="none" stroke="#111" stroke-width="3.5"/>
+<polyline points="143,103 157,117" fill="none" stroke="#111" stroke-width="3.5"/>
+<text x="150" y="94" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">p<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="350" cy="110" r="8" fill="#fff" stroke="#7b3fa0" stroke-width="2"/>
+<text x="350" y="94" font-size="18" text-anchor="middle" fill="#7b3fa0" font-weight="bold">z</text>
+<text x="350" y="140" font-size="15" text-anchor="middle" fill="#c0392b" font-weight="bold">ubírá fázi</text>
+<polyline points="12,230 428,230" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="20" y="186" font-size="17" text-anchor="start" fill="#666" font-weight="bold">R<tspan dy="4" font-size="75%">Z</tspan><tspan dy="-4">&#8203;</tspan> = 1/g<tspan dy="4" font-size="75%">m6</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="215,237 229,223" fill="none" stroke="#111" stroke-width="3.5"/>
+<polyline points="215,223 229,237" fill="none" stroke="#111" stroke-width="3.5"/>
+<text x="222" y="214" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">p<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="143,237 157,223" fill="none" stroke="#111" stroke-width="3.5"/>
+<polyline points="143,223 157,237" fill="none" stroke="#111" stroke-width="3.5"/>
+<text x="150" y="214" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">p<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="340" y="260" font-size="15" text-anchor="middle" fill="#666" font-weight="bold">nula zmizí</text>
+<polyline points="12,350 428,350" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="20" y="306" font-size="17" text-anchor="start" fill="#2e7d32" font-weight="bold">R<tspan dy="4" font-size="75%">Z</tspan><tspan dy="-4">&#8203;</tspan> = 2/g<tspan dy="4" font-size="75%">m6</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="215,357 229,343" fill="none" stroke="#111" stroke-width="3.5"/>
+<polyline points="215,343 229,357" fill="none" stroke="#111" stroke-width="3.5"/>
+<text x="222" y="334" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">p<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="143,357 157,343" fill="none" stroke="#111" stroke-width="3.5"/>
+<polyline points="143,343 157,357" fill="none" stroke="#111" stroke-width="3.5"/>
+<text x="150" y="334" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">p<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="60" cy="350" r="8" fill="#fff" stroke="#7b3fa0" stroke-width="2"/>
+<text x="60" y="334" font-size="18" text-anchor="middle" fill="#7b3fa0" font-weight="bold">z</text>
+<text x="20" y="380" font-size="15" text-anchor="start" fill="#2e7d32" font-weight="bold">přidává fázi</text>
+<polyline points="366,110 420,110" fill="none" stroke="#7b3fa0" stroke-width="4"/>
+<polygon points="423.0,110.0 411.0,115.0 411.0,105.0" fill="#7b3fa0"/>
+<polyline points="14,350 46,350" fill="none" stroke="#7b3fa0" stroke-width="4"/>
+<polygon points="49.0,350.0 37.0,355.0 37.0,345.0" fill="#7b3fa0"/>
+<text x="220" y="424" font-size="15" text-anchor="middle" fill="#7b3fa0" font-weight="bold">s rostoucím R<tspan dy="4" font-size="75%">Z</tspan><tspan dy="-4">&#8203;</tspan> nula utíká vpravo a vrátí se zleva</text>
+<text x="220" y="450" font-size="14" text-anchor="middle" fill="#111">× pól    ○ nula    vzdálenosti nejsou v měřítku</text>
+</svg>
