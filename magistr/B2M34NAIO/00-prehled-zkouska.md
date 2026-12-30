@@ -14,6 +14,37 @@ Podmínky zkoušky uvádí úvodní přednáška [[1, s. 3–6]](pdfviewer.html?
 >
 > Zpracováno je **všech 7 přednášek** z Moodle i prezentace ze cvičení. **Seznam zkouškových otázek v žádném slidu není.** Odhad důrazu vychází z rozsahu přednášek. Kde se slidy liší od cvičení, má přednost přednáška a rozdíl je v kapitole vysvětlený; u míst s chybou na slidu je poznámka. **Číslo v citaci je číslo zdroje ze [seznamu literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md) a pořadí strany v PDF**; číslo vytištěné na slidu se může lišit (cvičení, přednáška 06, Kapitola 4).
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **MOSFET** | tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor) |
+| **PVT** | proces, napětí, teplota (Process, Voltage, Temperature) |
+| **OTA** | transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud |
+| **OZ** | operační zesilovač |
+| **PM** | fázová bezpečnost (Phase Margin) |
+| **ABBA** | prokládání se společným těžištěm obou tranzistorů |
+| **BAAB** | prokládání se společným těžištěm, stejné jako ABBA |
+| **SKILL** | skriptovací jazyk Cadence |
+| **DRC** | kontrola návrhových pravidel (Design Rule Check) |
+| **LVS** | porovnání layoutu se schématem (Layout vs. Schematic) |
+| **CS** | stupeň se společným sourcem |
+| **CD** | stupeň se společným drainem (sledovač) |
+| **CG** | stupeň se společným gatem |
+| **ASIC** | zákaznický integrovaný obvod (Application-Specific IC) |
+| **PLD** | programovatelný logický obvod (Programmable Logic Device) |
+| **FPGA** | programovatelné hradlové pole (Field-Programmable Gate Array) |
+| **PSL** | jazyk pro zápis vlastností návrhu (Property Specification Language) |
+| **CRV** | náhodné testy s omezením (Constrained Random Verification) |
+| **GB** | součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth) |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **HV** | vysokonapěťový tranzistor (tlustší oxid) |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **LV** | nízkonapěťový tranzistor (tenčí oxid) |
+| **WPE** | vliv blízké hrany jámy na práh (Well Proximity Effect) |
+| **STI** | izolační příkop z oxidu (Shallow Trench Isolation) |
+| **CMRR** | potlačení souhlasného signálu (Common-Mode Rejection Ratio) |
+
 ## Obsah
 
 | Kapitola | Co umět u tabule | Zdroj |

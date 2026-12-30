@@ -6,6 +6,15 @@
 
 **Parametry procesu** (jako v přednášce 06, pokud není řečeno jinak): $K_N'$ = 110 µA/V², $K_P'$ = 50 µA/V², $V_T$ = 0,55 až 0,85 V, $\lambda_N$ = 0,04 V⁻¹, $\lambda_P$ = 0,05 V⁻¹, L = 1 µm [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14).
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **IO** | integrovaný obvod |
+| **FPGA** | programovatelné hradlové pole (Field-Programmable Gate Array) |
+| **FIFO** | fronta, první dovnitř, první ven (First In, First Out) |
+| **HV** | vysokonapěťový tranzistor (tlustší oxid) |
+
 ## Zadání
 
 **1 (6 b.)** Vyjmenujte kroky návrhu analogového IO od specifikace po test. Nakreslete a pojmenujte pět základních pravidel DRC. Co navíc ověří LVS?

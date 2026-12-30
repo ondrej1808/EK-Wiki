@@ -26,6 +26,7 @@
 | **nCM** | NMOS proudové zrcadlo (Current Mirror) |
 | **pCM** | PMOS proudové zrcadlo (Current Mirror) |
 | **nDP** | NMOS diferenční pár (Differential Pair) |
+| **BSIM** | standardní simulační model MOSFETu |
 
 **Zdroje ke kapitole**
 

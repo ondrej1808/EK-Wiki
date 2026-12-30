@@ -57,11 +57,19 @@ $$
 A_V=-g_{m1}(r_{ds1}\parallel r_{ds2})=-\frac{g_{m1}}{g_{ds1}+g_{ds2}}
 $$
 
+![Společný source s napětími a proudy](magistr/B2M34NAIO/img/karta-cs.svg)
+
+*Vlastní obrázek podle [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35); zeleně napětí, červeně proudy*
+
+![Náhradní obvod společného source](magistr/B2M34NAIO/img/karta-cs-nahradni.svg)
+
+*Vlastní obrázek podle [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36); zeleně napětí, červeně proudy*
+
 Protože $g_{m1}\propto\sqrt I$ a $r_{ds}\propto1/I$, zisk s proudem **klesá** jako $1/\sqrt I$ *[vlastní odvození podle* [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)*]*. Oba tranzistory musí být v saturaci: rozkmit od $V_{DSAT1}$ do $V_{DD}-V_{DSAT2}$ *[vlastní úvaha]*.
 
 **Zdroje ke kapitole**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33), [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33), [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35), [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
@@ -73,6 +81,14 @@ $$
 \begin{gathered}g_{m1}(v_{in}-v_{out})-g_{s1}v_{out}-(g_{ds1}+g_{ds2})v_{out}=0\ \\[6pt] \Rightarrow\ A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}\end{gathered}
 $$
 
+![Sledovač s napětími a proudy](magistr/B2M34NAIO/img/karta-cd.svg)
+
+*Vlastní obrázek podle [[3, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38); zeleně napětí, červeně proudy*
+
+![Náhradní obvod sledovače](magistr/B2M34NAIO/img/karta-cd-nahradni.svg)
+
+*Vlastní obrázek podle [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39); zeleně napětí, červeně proudy*
+
 - $g_{s1}$ je podle přednášky 5–10 % $g_{m1}$ a $g_{ds}$ asi desetina $g_{s1}$. **Hlavní důvod zisku pod 1 je tedy body effect.** [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
 - Výstup leží stejnosměrně o $V_{GS1}$ níž než vstup [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37), *[vlastní úvaha]*.
 - Proudové zesílení ≫ 1 [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37).
@@ -80,7 +96,7 @@ $$
 
 **Zdroje ke kapitole**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37), [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37), [[3, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38), [[3, s. 39]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=39), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
@@ -94,6 +110,14 @@ $$
 
 *Vlastní vyjádření ze jmenovatele zisku na [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)*
 
+![Společný gate s napětími a proudy](magistr/B2M34NAIO/img/karta-cg.svg)
+
+*Vlastní obrázek podle [[3, s. 42]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42); zeleně napětí, červeně proudy*
+
+![Náhradní obvod společného gate](magistr/B2M34NAIO/img/karta-cg-nahradni.svg)
+
+*Vlastní obrázek podle [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43); zeleně napětí, červeně proudy*
+
 Zisk od zdroje signálu s vodivostí $G_S$, $G_L=1/R_L$ [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43):
 
 $$
@@ -106,7 +130,7 @@ $$
 
 **Zdroje ke kapitole**
 
-- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)
+- [3] JAKOVENKO, J. *Proudová zrcadla a základní zesilovací stupně*: [[3, s. 42]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42), [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 

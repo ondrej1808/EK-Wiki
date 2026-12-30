@@ -24,6 +24,7 @@ Zesilovací stupně z téže přednášky jsou v [kap. 13](#doc=B2M34NAIO%7Cmagi
 | **HV** | vysokonapěťový tranzistor (tlustší oxid) |
 | **EKV** | model MOSFETu spojitý přes všechny inverze (Enz, Krummenacher, Vittoz) |
 | **nCM** | NMOS proudové zrcadlo (Current Mirror) |
+| **IASA** | předmět B2M31IASA |
 
 **Zdroje ke kapitole**
 
@@ -59,6 +60,18 @@ $$
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
 
+**Kaskodové zrcadlo s napětími a proudy:**
+
+![Kaskodové zrcadlo s vyznačenými napětími a proudy](magistr/B2M34NAIO/img/karta-kaskoda4.svg)
+
+*Vlastní obrázek podle [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); zeleně napětí, červeně proudy*
+
+**Wilsonovo zrcadlo, stejné značení:**
+
+![Wilsonovo zrcadlo s vyznačenými napětími a proudy](magistr/B2M34NAIO/img/karta-wilson.svg)
+
+*Vlastní obrázek podle [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30); zeleně napětí, červeně proudy*
+
 ## Porovnání zapojení
 
 | | Jednoduché | Kaskódové | Wilsonovo |
@@ -91,11 +104,19 @@ $V_{ON}=V_{DSAT}$. Přesný výstupní odpor kaskody [[3, s. 24]](pdfviewer.html
 
 ### Odvození $R_{out}$ kaskódy
 
+![Měření výstupního odporu kaskody](magistr/B2M34NAIO/img/karta-kaskoda.svg)
+
+*Vlastní obrázek podle [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24); zeleně napětí, červeně proudy*
+
 Přiložím $v_x$ na drain M4 (hradla M2 a M4 jsou signálově na zemi), teče proud $i_x$. Na zdroji M4 je $v_s=i_xr_{o2}$, tedy $v_{gs4}=-i_xr_{o2}$ [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24):
 
 $$
 \begin{gathered}v_x=(i_x+g_{m4}i_xr_{o2})r_{o4}+i_xr_{o2}\ \\[6pt] \Rightarrow\ R_{out}=r_{o4}+r_{o2}+g_{m4}r_{o4}r_{o2}\\[6pt] \approx g_{m4}r_{o4}r_{o2}\end{gathered}
 $$
+
+![Náhradní obvod kaskody (pí model)](magistr/B2M34NAIO/img/karta-kaskoda-nahradni.svg)
+
+*Vlastní obrázek podle [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24); zeleně napětí, červeně proudy*
 
 Výsledek odpovídá přednášce [[3, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24); na slidu jsou navíc $g_{s4}$ a $g_{ds4}$.
 

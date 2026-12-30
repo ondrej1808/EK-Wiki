@@ -1129,6 +1129,71 @@ def rz_rovina():
     s.uloz("rz-rovina", "karta-")
 
 
+def zrcadlo4(wilson):
+    """Celé kaskodové (wilson=False) nebo Wilsonovo (True) zrcadlo se šipkami napětí a proudů. Uloží SVG, nic nevrací."""
+    s = Svg(420, 400)
+    for g, z, a, b in ((180, -1, "M3", "M1"), (240, 1, "M4", "M2")):
+        s.nmos(g, 120, z, a)
+        s.nmos(g, 230, z, b)
+        x = g + 42 * z
+        s.cara(x, 152, x, 198)
+        s.cara(x, 88, x, 44)
+        s.cara(x, 262, x, 290)
+        svorka(s, x, 40)
+        s.sipka(x, 50, x, 68)
+        s.text(x - 10 * -z, 66, "I_{REF}" if z < 0 else "I_{OUT}", 16, "end" if z < 0 else "start", CERVENA, True)
+    s.cara(110, 290, 390, 290, s=3)
+    s.zem(210, 290)
+    for y in (120, 230):
+        s.cara(180, y, 240, y)
+        s.bod(210, y, 3)
+    s.cara(210, 120, 210, 80, 138, 80)
+    s.bod(138, 80, 3)
+    k = 282 if wilson else 138
+    s.cara(210, 230, 210, 176, k, 176)
+    s.bod(k, 176, 3)
+    napeti(s, 210, 238, 210, 282, "V_{GS}", 218, 268)
+    s.cara(286, 40, 370, 40)
+    svorka(s, 370, 40)
+    napeti(s, 370, 48, 370, 284, "V_{OUT}", 362, 180, "end")
+    s.text(210, 336, "dioda M2 měří výstupní proud, M1 ho opravuje" if wilson else "M4 drží stálé napětí na drainu M2", 16, b=True)
+    s.text(210, 360, "V_{OUT,min} = V_{T} + 2(V_{GS} − V_{T})", 16, c=ZELENA, b=True)
+    legenda(s, 386)
+    s.uloz("wilson" if wilson else "kaskoda4", "karta-")
+
+
+def oz_chyby():
+    """Statické neideálnosti OZ jako prvky u ideálního zesilovače. Uloží SVG, nic nevrací."""
+    s = Svg(440, 380)
+    s.cesta("M270,90 L270,250 L390,170 Z", "#eaf1f8", CERNA, 2.5)
+    s.text(284, 136, "+", 22, "start", b=True)
+    s.text(284, 220, "−", 22, "start", b=True)
+    s.text(326, 176, "A_{0}", 18, b=True)
+    s.cara(390, 170, 420, 170)
+    svorka(s, 420, 170)
+    s.zem(420, 290)
+    napeti(s, 420, 178, 420, 284, "V_{OUT}", 412, 262, "end")
+    for y, n in ((130, "I_{B1}"), (210, "I_{B2}")):
+        svorka(s, 30, y, 270)
+        s.sipka(158, y, 182, y)
+        s.text(170, y - 12 if y < 200 else y + 24, n, 16, c=CERVENA, b=True)
+    s.bod(90, 130, 18, "#fff")
+    s.text(90, 136, "+ −", 15)
+    napeti(s, 66, 98, 116, 98, "V_{OS}", 90, 88, "middle")
+    s.bod(222, 130, 3)
+    s.bod(222, 210, 3)
+    odpor(s, 222, 130, 210, "R_{id}", -1)
+    s.bod(130, 210, 3)
+    s.cara(130, 210, 130, 262)
+    s.obd(122, 240, 16, 34)
+    s.cara(130, 274, 130, 290)
+    s.zem(130, 290)
+    s.text(114, 264, "R_{icm}", 16, "end")
+    s.text(220, 336, "ideálně: A_{0}, R_{id}, R_{icm} → ∞,  V_{OS} = 0,  I_{B} = 0", 15, b=True)
+    legenda(s, 364)
+    s.uloz("oz-chyby", "karta-")
+
+
 def main():
     """Nakreslí všechny obrázky ke kartičkám. Nic nevrací."""
     for d in ("cs", "cd", "cg"):
@@ -1145,6 +1210,9 @@ def main():
               assert_fifo, psl_opakovani, pm_bode, pm_komplex, poly_bode, poly_rovina, nula_bode, nula_schema, rz_rovina):
         f()
     nula_bode(True)
+    zrcadlo4(False)
+    zrcadlo4(True)
+    oz_chyby()
     nula_schema(True)
 
 

@@ -8,6 +8,25 @@
 
 **Co v letošních přednáškách chybí:** otázka 33 (MOS spínač) celá a u otázky 39 auto-zero, chopper a dostavení. Odpovědi jsou označené *[mimo podklady předmětu]*.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **NIS** | předchozí předmět Návrh integrovaných systémů (B2M34NIS) |
+| **NAIO** | předmět Návrh analogových integrovaných obvodů (B2M34NAIO) |
+| **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
+| **NAND** | hradlo s negovaným součinem (NOT AND) |
+| **XOR** | výlučný součet, 1 při různých vstupech |
+| **NMOS** | MOSFET s kanálem typu N, vede při kladném $V_{GS}$ |
+| **PMOS** | MOSFET s kanálem typu P, vede při záporném $V_{GS}$ |
+| **TT** | oba typy tranzistorů typické |
+| **SS** | NMOS i PMOS pomalé (slow) |
+| **FF** | NMOS i PMOS rychlé (fast) |
+| **SF** | NMOS pomalý, PMOS rychlý |
+| **FS** | NMOS rychlý, PMOS pomalý |
+| **FDFC** | plně diferenční skládaná kaskoda (Fully Differential Folded Cascode) |
+| **IO** | integrovaný obvod |
+
 ## 1–6 Integrované obvody a ASIC
 
 ### 1. Proč se mám učit navrhovat integrované obvody?

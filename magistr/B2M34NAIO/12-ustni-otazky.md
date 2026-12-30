@@ -6,6 +6,18 @@
 
 **Jak číst odpovědi:** rychlá odpověď je to, co řekneš hned, vysvětlení je rozbor pro doplňující dotaz. Číslo v hranaté závorce, třeba [6, s. 4], je zdroj ze [seznamu literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md) a jeho strana. Klepnutím ji otevřeš.
 
+**Zkratky v kapitole**
+
+| Zkratka | Význam |
+|---|---|
+| **MOSFET** | tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor) |
+| **EKV** | model MOSFETu spojitý přes všechny inverze (Enz, Krummenacher, Vittoz) |
+| **STAGE1** | název uzlu na výstupu prvního stupně |
+| **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
+| **CMOS** | technologie s NMOS i PMOS na jednom čipu (Complementary MOS) |
+| **CD** | stupeň se společným drainem (sledovač) |
+| **CG** | stupeň se společným gatem |
+
 ## Postup návrhu a ASIC (přednášky 01, 02)
 
 ### Projdi kroky návrhu analogového IO.
@@ -931,9 +943,9 @@ Když podmínka neplatí, výstup bez zpětné vazby se přilepí k napájení. 
 >
 > Na straně páru, která vede přímo do STAGE1 (dvě inverze za sebou). V číslování přednášky je to **M2** [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24).
 >
-> ![Dvoustupňový OZ: číslování a funkce tranzistorů](magistr/B2M34NAIO/img/oz-cislovani.svg)
+> ![Neinvertující vstup krok za krokem](magistr/B2M34NAIO/img/karta-oz2-vstupy.svg)
 >
-> *Překresleno podle: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15), bez číselných hodnot*
+> *Vlastní obrázek podle [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24); zeleně napětí, červeně proudy*
 
 **Zkratky:** **OZ** = operační zesilovač · **PMOS** = MOSFET s kanálem typu P, vede při záporném $V_{GS}$ · **OTA** = transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud
 
@@ -944,7 +956,6 @@ Hradlo M2 nahoru → výstup 1. stupně klesne → PMOS M6 se otevře víc → v
 **Zdroje k otázce**
 
 - [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)
-- [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 15]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md). Kapitola na wiki: [5](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F05-dvoustupnovy-oz.md).
 
@@ -1035,7 +1046,9 @@ Při pevných rozměrech je $g_m\propto\sqrt I$, takže $A_v\propto I^{-1}$ [[6,
 > $C_C$ se Millerovým jevem zvětší v uzlu 1. stupně (pól dolů) a na vysokých kmitočtech propojí drain a hradlo M6, takže výstup vidí odpor $1/g_{m6}$ (pól nahoru) [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20):
 > $$\begin{gathered}p_1\approx-\frac{1}{g_{m6}R_IR_{II}C_C}\\[6pt] p_2\approx-\frac{g_{m6}}{C_L}\end{gathered}$$
 >
-> ![Přenos OZ bez kompenzace a s ní](magistr/B2M34NAIO/img/oz-prenos-kompenzace.svg)
+> ![Rozštěpení pólů v komplexní rovině](magistr/B2M34NAIO/img/karta-poly-rovina.svg)
+>
+> ![Póly a fázová jistota bez kompenzace a s ní](magistr/B2M34NAIO/img/karta-poly-bode.svg)
 >
 > *Vlastní výpočet pro příklad z přednášky; $C_I$ = 0,2 pF je můj odhad*
 
@@ -1074,9 +1087,13 @@ $$
 >
 > Zvedá modul a ubírá fázi, tedy posune průchod nulou dál a zmenší PM *[vlastní úvaha]*. Leží na $z_1=+\frac{g_{m6}}{C_C}$ [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19).
 >
-> ![Malosignálový model dvoustupňového OZ](magistr/B2M34NAIO/img/oz-maly-signal.svg)
+> ![Dvě cesty signálu ve druhém stupni](magistr/B2M34NAIO/img/karta-nula-schema.svg)
 >
-> *Překresleno podle: [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); $R_Z$ je navíc*
+> *Vlastní obrázek podle [[5, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18); zeleně napětí, červeně proudy*
+>
+> ![Vliv nuly vpravo a vlevo na zisk a fázi](magistr/B2M34NAIO/img/karta-nula-bode.svg)
+>
+> *Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
 
 **Zkratky:** **PM** = fázová bezpečnost (Phase Margin) · $g_m$ = transkonduktance: změna proudu na změnu $V_{GS}$ [S] · $C_C$ = kompenzační (Millerova) kapacita · **GB** = součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)
 

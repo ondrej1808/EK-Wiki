@@ -866,6 +866,7 @@ function loadQuestions(data) {
             selectedSubsetPath,
             hadProgressState: Boolean(localStorage.getItem('tsi_save_' + currentSubjectKey))
         });
+        zkratkyPredmetu = new Map(Object.entries(data.zkratky || {}));
         questions = data.questions.map((q, i) => ({
             ...q,
             originalIndex: i,
@@ -1159,6 +1160,7 @@ function createCard(q, index, total, stackIndex) {
     if (openAnswerContent) renderMath(openAnswerContent);
     const explanation = card.querySelector('.card-answer');
     if (explanation) renderMath(explanation);
+    oznacZkratkyKarty(card);
     return card;
 }
 
@@ -1178,6 +1180,86 @@ function buildAnswerContent(parts) {
         return content;
     }).join('');
 }
+
+// Zkratky načteného předmětu (nepovinný klíč "zkratky" v JSON): zkratka → význam
+let zkratkyPredmetu = new Map();
+
+/**
+ * Obalí známé zkratky v kartě do <abbr>, po najetí myší nebo klepnutí se ukáže význam (stejně jako ve wiki).
+ * @param {HTMLElement} root  karta nebo její část po vykreslení vzorců
+ * @returns {void} mění DOM; bez slovníku zkratek nedělá nic
+ */
+function oznacZkratkyKarty(root) {
+    if (!zkratkyPredmetu.size) return;
+    const vzor = [...zkratkyPredmetu.keys()].sort((a, b) => b.length - a.length)
+        .map(z => z.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&')).join('|');
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${vzor})(?![\\p{L}\\p{N}_])`, 'gu');
+    const uzly = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) uzly.push(walker.currentNode);
+    for (const uzel of uzly) {
+        if (uzel.parentElement.closest('.katex, pre, code, script, style, svg, a, button, abbr')) continue;
+        const text = uzel.nodeValue, frag = document.createDocumentFragment();
+        let konec = 0;
+        for (const m of text.matchAll(re)) {
+            const ab = document.createElement('abbr');
+            ab.className = 'zkratka';
+            ab.textContent = m[0];
+            frag.append(text.slice(konec, m.index), ab);
+            konec = m.index + m[0].length;
+        }
+        if (!konec) continue;
+        frag.append(text.slice(konec));
+        uzel.replaceWith(frag);
+    }
+}
+
+/**
+ * Zapne bublinu s významem zkratky pro celou stránku (myš i dotyk).
+ * @returns {void} přidá styl, jeden prvek bubliny a posluchače na document
+ */
+function zapniNapoveduZkratek() {
+    const styl = document.createElement('style');
+    styl.textContent =
+        'abbr.zkratka{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}' +
+        '.zkratka-tip{position:fixed;z-index:99999;max-width:min(340px,calc(100vw - 16px));padding:7px 10px;border-radius:8px;' +
+        'background:#1f2937;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.3);pointer-events:none}' +
+        '.zkratka-tip[hidden]{display:none}';
+    document.head.append(styl);
+    const tip = document.createElement('div');
+    tip.className = 'zkratka-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.append(tip);
+
+    /** Schová bublinu.  @returns {void} */
+    const schovej = () => { tip.hidden = true; };
+    /**
+     * Ukáže bublinu nad zkratkou, a když se nevejde, pod ní.
+     * @param {HTMLElement} ab  prvek <abbr>
+     * @returns {void}
+     */
+    const ukaz = ab => {
+        const vyznam = zkratkyPredmetu.get(ab.textContent);
+        if (!vyznam) return;
+        const b = document.createElement('b');
+        b.textContent = ab.textContent;
+        tip.replaceChildren(b, ' = ' + vyznam);
+        renderMath(tip);
+        tip.hidden = false;
+        const r = ab.getBoundingClientRect(), t = tip.getBoundingClientRect();
+        tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, window.innerWidth - t.width - 8)) + 'px';
+        tip.style.top = (r.top - t.height - 6 >= 8 ? r.top - t.height - 6 : r.bottom + 6) + 'px';
+    };
+    /** Najde zkratku pod ukazatelem.  @param {Event} e  @returns {?HTMLElement} <abbr>, nebo null */
+    const cil = e => e.target.closest ? e.target.closest('abbr.zkratka') : null;
+    document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const ab = cil(e); if (ab) ukaz(ab); } });
+    document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && cil(e)) schovej(); });
+    document.addEventListener('click', e => { const ab = cil(e); if (ab) ukaz(ab); else schovej(); });
+    document.addEventListener('scroll', schovej, true);
+    document.addEventListener('keydown', schovej);
+}
+if (document.body) zapniNapoveduZkratek(); else document.addEventListener('DOMContentLoaded', zapniNapoveduZkratek);
 
 /**
  * Připraví text odpovědi pro HTML: nové řádky → <br>, markdown **tučně** → <b>, odkazy na slidy a web → <a>.

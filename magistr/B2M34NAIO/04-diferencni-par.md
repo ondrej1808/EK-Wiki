@@ -30,6 +30,7 @@
 | **ICC** | celkový odběr proudu |
 | **HV** | vysokonapěťový tranzistor (tlustší oxid) |
 | **pCM** | PMOS proudové zrcadlo (Current Mirror) |
+| **NAIO** | předmět Návrh analogových integrovaných obvodů (B2M34NAIO) |
 
 **Zdroje ke kapitole**
 
@@ -50,6 +51,12 @@
 - **M3/M4** převrátí proud levé větve doprava, takže se na výstupu **sečtou obě poloviny** signálu a výstup je jednoduchý (single-ended) [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13).
 - Souhlasný signál jen posouvá společný zdroj, proud se nemění, proto se potlačí [[4, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7).
 
+**Schéma s napětími a proudy:**
+
+![Pětitranzistorový OTA s napětími a proudy](magistr/B2M34NAIO/img/karta-ota5.svg)
+
+*Vlastní obrázek podle [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13); zeleně napětí, červeně proudy*
+
 **Proč ne jednoduchý zesilovač [[4, s. 2]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=2), [[4, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=9):** jednoduchý stupeň zesílí i rušení na vstupu a z napájení. Diferenční pár má velký CMRR a PSRR, stejný zisk jako jednoduchý stupeň a stálý odběr. Nevýhoda: víc součástek a nutná shoda, nehodí se pro diskrétní stavbu [[4, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=9).
 
 **Zdroje ke kapitole**
@@ -69,11 +76,23 @@ $$
 $$
 
 2. Protože $g_m=2k_0\frac WL(V_{GS}-V_t)=2\sqrt{k_0\frac WLI_d}$, vyjde **$G=R\,g_m$** (diferenční výstup, [[4, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=6)).
+![Pár s odpory a diferenčním výstupem](magistr/B2M34NAIO/img/karta-par-odpory.svg)
+
+*Vlastní obrázek podle [[4, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=4); zeleně napětí, červeně proudy*
+
 3. **Souhlasný signál:** oba tranzistory jdou spolu, zdroj má odpor $R_{ss}$ a každá polovina „vidí“ $2R_{ss}$ [[4, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7), [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8):
 
 $$
 \begin{gathered}\frac{v_o}{v_{cm}}=\frac{R\,g_m}{1+2g_mR_{ss}}\approx\frac{R}{2R_{ss}}\\[6pt] \boxed{CMRR\approx2g_mR_{ss}}\end{gathered}
 $$
+
+![Polovina páru pro rozdílový a souhlasný signál](magistr/B2M34NAIO/img/karta-cmrr.svg)
+
+*Vlastní obrázek podle [[4, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7); zeleně napětí, červeně proudy*
+
+![Náhradní obvod pro souhlasný signál](magistr/B2M34NAIO/img/karta-cmrr-nahradni.svg)
+
+*Vlastní obrázek podle [[4, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8); zeleně napětí, červeně proudy*
 
 **Příklad [[4, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=10):** $g_m$ = 1 mS, R = 10 kΩ → G = 10. S aktivní zátěží místo odporů vyjde 100 i víc [[4, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=11), CMRR snadno 1000 (60 dB).
 
@@ -85,6 +104,10 @@ $$
 | PMOS diody | diferenční | zisk jen $g_{mn}/g_{mp}$, pracovní bod se nastaví sám |
 | PMOS proudové zdroje | diferenční | velký zisk, ale výstup nemá určenou úroveň → nutná **CMFB** |
 | PMOS zrcadlo | jednoduchý | velký zisk, plný $g_m$; pětitranzistorový OTA |
+
+![Druhy zátěže diferenčního páru](magistr/B2M34NAIO/img/karta-zateze-paru.svg)
+
+*Vlastní obrázek podle [[4, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12)*
 
 PMOS diody, zdroje a zrcadlo [[4, s. 12]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=12), odporová zátěž [[4, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=9). Poznámky k zisku diod a k pracovnímu bodu jsou *[vlastní]*.
 
@@ -124,6 +147,14 @@ A_{V1}=g_{m1}\,(r_{o2}\parallel r_{o4})=\left(\frac{g_m}{I_D}\right)_1I_D\,(r_{o
 $$
 
 **Odvození:** při vstupu $\pm v_{id}/2$ je společný zdroj střídavá zem. M2 dá do výstupu proud $g_{m2}\frac{v_{id}}{2}$ a M1 přes zrcadlo M3/M4 stejně velký proud ve stejném smyslu. Součet $g_mv_{id}$ teče do $r_{o2}\parallel r_{o4}$ [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13), [[4, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14).
+
+![Signálové proudy v páru: proč je zisk plný](magistr/B2M34NAIO/img/karta-par-zisk.svg)
+
+*Vlastní obrázek podle [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13); zeleně napětí, červeně proudy*
+
+![Náhradní obvod OTA (pí model)](magistr/B2M34NAIO/img/karta-ota5-nahradni.svg)
+
+*Vlastní obrázek podle [[4, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=14); zeleně napětí, červeně proudy*
 
 **Dvě cesty signálu** [[13, s. 10–11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=10): krátká přímo přes M2, dlouhá přes M1, diodu M3 a M4. Dlouhá cesta má zisk $g_{m1}\left(\frac{1}{g_{m3}}\parallel r_{o1}\right)\cdot g_{m4}(r_{o2}\parallel r_{o4})\approx g_{m1}(r_{o2}\parallel r_{o4})$, tedy stejný. Každá nese polovinu diferenčního vstupu, **zisky se nesčítají na dvojnásobek** [[13, s. 11]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=11), *[vlastní úvaha]*.
 

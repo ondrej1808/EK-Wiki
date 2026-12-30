@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" width="440" height="380" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<path d="M270,90 L270,250 L390,170 Z" fill="#eaf1f8" stroke="#111" stroke-width="2.5"/>
+<text x="284" y="136" font-size="22" text-anchor="start" fill="#111" font-weight="bold">+</text>
+<text x="284" y="220" font-size="22" text-anchor="start" fill="#111" font-weight="bold">−</text>
+<text x="326" y="176" font-size="18" text-anchor="middle" fill="#111" font-weight="bold">A<tspan dy="4" font-size="75%">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="390,170 420,170" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="420" cy="170" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="406,290 434,290" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="411,296 429,296" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="416,302 424,302" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="420,178 420,284" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="420.0,287.0 415.0,275.0 425.0,275.0" fill="#2e7d32"/>
+<text x="412" y="262" font-size="17" text-anchor="end" fill="#2e7d32" font-weight="bold">V<tspan dy="4" font-size="75%">OUT</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="30,130 270,130" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="30" cy="130" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="158,130 182,130" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="185.0,130.0 173.0,135.0 173.0,125.0" fill="#c0392b"/>
+<text x="170" y="118" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="bold">I<tspan dy="4" font-size="75%">B1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="30,210 270,210" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="30" cy="210" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="158,210 182,210" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="185.0,210.0 173.0,215.0 173.0,205.0" fill="#c0392b"/>
+<text x="170" y="234" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="bold">I<tspan dy="4" font-size="75%">B2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="90" cy="130" r="18" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="90" y="136" font-size="15" text-anchor="middle" fill="#111">+ −</text>
+<polyline points="66,98 116,98" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="119.0,98.0 107.0,103.0 107.0,93.0" fill="#2e7d32"/>
+<text x="90" y="88" font-size="17" text-anchor="middle" fill="#2e7d32" font-weight="bold">V<tspan dy="4" font-size="75%">OS</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="222" cy="130" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<circle cx="222" cy="210" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="222,130 222,210" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="214" y="150.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="207" y="176.0" font-size="16" text-anchor="end" fill="#111">R<tspan dy="4" font-size="75%">id</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="130" cy="210" r="3" fill="#111" stroke="#111" stroke-width="2"/>
+<polyline points="130,210 130,262" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="122" y="240" width="16" height="34" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="130,274 130,290" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="116,290 144,290" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="121,296 139,296" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="126,302 134,302" fill="none" stroke="#111" stroke-width="2"/>
+<text x="114" y="264" font-size="16" text-anchor="end" fill="#111">R<tspan dy="4" font-size="75%">icm</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="220" y="336" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">ideálně: A<tspan dy="4" font-size="75%">0</tspan><tspan dy="-4">&#8203;</tspan>, R<tspan dy="4" font-size="75%">id</tspan><tspan dy="-4">&#8203;</tspan>, R<tspan dy="4" font-size="75%">icm</tspan><tspan dy="-4">&#8203;</tspan> → ∞,  V<tspan dy="4" font-size="75%">OS</tspan><tspan dy="-4">&#8203;</tspan> = 0,  I<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan> = 0</text>
+<text x="212.0" y="364" font-size="14" text-anchor="end" fill="#2e7d32">zeleně napětí</text>
+<text x="228.0" y="364" font-size="14" text-anchor="start" fill="#c0392b">červeně proudy</text>
+</svg>

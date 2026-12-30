@@ -39,6 +39,9 @@
 | **ESD** | elektrostatický výboj |
 | **PTAP** | kontakt P-substrátu na VSS |
 | **NTAP** | kontakt N-jámy na VDD |
+| **AABB** | stejné prsty vedle sebe, těžiště se liší |
+| **BAAB** | prokládání se společným těžištěm, stejné jako ABBA |
+| **GND** | zem |
 
 **Zdroje ke kapitole**
 

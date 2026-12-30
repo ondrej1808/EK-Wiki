@@ -43,6 +43,7 @@
 | **WPE** | vliv blízké hrany jámy na práh (Well Proximity Effect) |
 | **STI** | izolační příkop z oxidu (Shallow Trench Isolation) |
 | **pCM** | PMOS proudové zrcadlo (Current Mirror) |
+| **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
 
 **Zdroje ke kapitole**
 

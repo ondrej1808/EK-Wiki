@@ -25,6 +25,7 @@
 | **PNP** | bipolární tranzistor PNP |
 | **DC** | stejnosměrný (Direct Current) |
 | **BJT** | bipolární tranzistor |
+| **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
 
 **Zdroje ke kapitole**
 

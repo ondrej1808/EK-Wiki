@@ -1881,6 +1881,1580 @@
      }
     }
    ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 1: Proč se mám učit navrhovat integrované obvody?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Čipy jsou základ dnešní elektroniky a hnací síla ostatních oborů, profese je dlouhodobě žádaná a dobře placená. Integrace dává vyšší rychlost, menší spotřebu, menší náklady na funkci a nižší hmotnost."
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Nahradit se nedají:** svět se bez čipů neobejde. Najdeš je v počítačích, komunikaci, autech, průmyslu i spotřební elektronice.\n• **Analog zůstává potřeba:** skutečný svět je spojitý, takže senzory, převodníky a napájení se číslicově nahradit nedají.⁺\n• **Pro inženýra:** kdo rozumí návrhu, pozná i meze hotových obvodů a umí je správně vybrat.⁺\n• **Nevýhody integrace** (přednáška nechává otazníky): drahý vývoj, dlouhá výroba a oprava znamená nové masky.⁺\n\nZdroj: [01, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=8); [01, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=12); [01, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P01-uvod-opakovani.pdf&page=13)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 2: Co jsou obvody ASIC, jaké druhy známe?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**ASIC** je integrovaný obvod navržený pro konkrétní použití. Druhy: **plně zákaznické obvody, hradlová pole, standardní buňky a programovatelné obvody**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Druh</b>",
+       "b": "<b>Co se dělá na míru</b>",
+       "c": "<b>Vyplatí se</b>"
+      },
+      {
+       "a": "plně zákaznický",
+       "b": "celá topologie, všechny vrstvy",
+       "c": "velké série"
+      },
+      {
+       "a": "standardní buňky",
+       "b": "umístění a propojení knihovních buněk, vyrábí se všechny vrstvy",
+       "c": "velké série"
+      },
+      {
+       "a": "hradlové pole",
+       "b": "jen propojení (metalizace)",
+       "c": "střední série"
+      },
+      {
+       "a": "programovatelný (FPGA)",
+       "b": "nic, jen se naprogramuje",
+       "c": "malé série"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Kritéria volby:** počet kusů, cena za kus, počet zákazníků, dále rychlost návrhu i obvodu a složitost.\n• **Pomůcka:** ptej se, kolik masek se vyrábí jen pro mě. Všechny, jen kovy, nebo žádná.⁺\n\nZdroj: [02, s. 35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=35); [02, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36); [02, s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38); [02, s. 47](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47); [02, s. 68](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68); [02, s. 73](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=73)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 3: Charakterizujte plně zákaznické obvody z hlediska pracnosti návrhu, doby návrhu, integrace systému a ceny.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Největší pracnost, nejdelší návrh i výroba, **nejlepší využití plochy a výkon**, levné jen ve velkých sériích.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Hledisko</b>",
+       "b": "<b>Plně zákaznický obvod</b>"
+      },
+      {
+       "a": "Pracnost",
+       "b": "největší: ruční návrh všech vrstev"
+      },
+      {
+       "a": "Doba",
+       "b": "dlouhý návrh i technologická realizace"
+      },
+      {
+       "a": "Integrace",
+       "b": "nejlepší: účinné využití plochy, analog a číslicová část na jednom čipu"
+      },
+      {
+       "a": "Cena",
+       "b": "levné pouze ve velkých sériích"
+      },
+      {
+       "a": "Příklady",
+       "b": "analogové obvody, mikroprocesory, paměti, převodníky"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Volnost:** omezují mě jen návrhová pravidla.\n• **Proč ne hotové bloky:** byly by pomalejší a měly by větší spotřebu.\n\nZdroj: [02, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=36)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 4: Charakterizujte hradlová pole z hlediska pracnosti návrhu, doby návrhu a ceny. Jak probíhá technologická realizace?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Hotové čipy s polem tranzistorů, na míru se dělá **jen metalizace**. Malá pracnost, rychlá výroba, levné ve středních sériích. Realizace má dvě fáze: 1. základní struktura na sklad, 2. zákaznická metalizace a pouzdření.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-sea-of-gates.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Hledisko</b>",
+       "b": "<b>Hradlové pole</b>"
+      },
+      {
+       "a": "Pracnost",
+       "b": "menší: řeším jen rozmístění a propojení"
+      },
+      {
+       "a": "Doba",
+       "b": "krátká, čipy jsou předem vyrobené"
+      },
+      {
+       "a": "Cena",
+       "b": "levné ve středních sériích"
+      },
+      {
+       "a": "Velikost",
+       "b": "100 až 1 M hradel, nehodí se pro RAM, PLA, ALU"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "**Technologická realizace**:\n1. Výrobce navrhne základní strukturu, vyrobí masky a čipy až do stádia metalizace a uloží je na sklad.\n2. Zákazník udělá logický návrh, simulaci, rozmístění a propojení.\n3. Výrobce udělá masky propojení, metalizaci, pouzdření a testování.\n• **Stavba pole:** uprostřed vnitřní buňky a propojovací kanály, po obvodu I/O buňky.\n• **Sea-of-gates:** varianta bez kanálů, 1 M až 1 G hradel, zvládne i RAM a ALU.\n\nZdroj: [02, s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=38); [02, s. 39](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=39); [02, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=40); [02, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=41)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 5: Charakterizujte standardní buňky z hlediska pracnosti návrhu, doby návrhu, integrace systému a ceny.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Skládám **hotové buňky z knihovny**: návrh je rychlejší než plně zákaznický, ale vyrábějí se všechny vrstvy. Dlouhá výroba, dobrá integrace, levné ve velkých sériích.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Hledisko</b>",
+       "b": "<b>Standardní buňky</b>"
+      },
+      {
+       "a": "Pracnost",
+       "b": "střední: umístění a propojení hotových buněk"
+      },
+      {
+       "a": "Doba",
+       "b": "návrh kratší, výroba dlouhá (celý proces)"
+      },
+      {
+       "a": "Integrace",
+       "b": "na menší ploše než hradlové pole (1 : 4), i RAM a ALU bloky"
+      },
+      {
+       "a": "Cena",
+       "b": "levné ve velkých sériích"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Stejná výška buněk:** proto jdou snadno skládat do řad.\n• **Knihovna:** ke každé buňce je datasheet s funkcí, plochou, zpožděním a zátěží. Je to obdoba návrhu na plošném spoji.\n• Buňky mohou být číslicové i analogové, třeba NAND, OZ nebo převodník.\n\nZdroj: [02, s. 47](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=47); [02, s. 48](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=48); [02, s. 49](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=49)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 6: Charakterizujte programovatelné obvody z hlediska pracnosti návrhu, doby návrhu, integrace systému a ceny. Jaké druhy programovatelných obvodů znáte?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Nejmenší pracnost a nejkratší doba, protože **odpadá výroba**. Levné pro malé série, ale pomalejší než ASIC. Druhy: **PROM, PAL, PLA, FPGA**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/asic-naklady.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Hledisko</b>",
+       "b": "<b>Programovatelný obvod</b>"
+      },
+      {
+       "a": "Pracnost",
+       "b": "nejmenší: jen logický návrh a naprogramování"
+      },
+      {
+       "a": "Doba",
+       "b": "krátký návrh i realizace"
+      },
+      {
+       "a": "Integrace",
+       "b": "velká (velké čipy), ale horší využití plochy a nižší hodinový kmitočet"
+      },
+      {
+       "a": "Cena",
+       "b": "levné pro malé série, drahý kus"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **PROM, PAL, PLA:** matice AND a za ní matice OR, funkce se tvoří propojkami.\n• **FPGA:** logické bloky CLB, mezi nimi kanály a programovatelné propojovací matice.\n• **Čím se programují:** bipolární technologie, nebo unipolární s EPROM, EEPROM či Flash buňkami.\n\nZdroj: [02, s. 53](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=53); [02, s. 54](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=54); [02, s. 68](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=68); [02, s. 69](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=69)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 7: Nakreslete řez strukturou EPROM. Jak se programuje a jak maže?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Tranzistor se **dvěma hradly**, spodní je plovoucí a izolované oxidem. **Programuje se lavinovou injekcí elektronů** při asi 20 V, **maže ultrafialovým zářením**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-eprom.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Programování:** na řídicím hradle a drainu je 20 V, elektrony získají energii a přeskočí přes oxid na plovoucí hradlo.\n• **Uchování:** po odpojení napětí náboj zůstane, protože hradlo je celé v izolantu.\n• **Čtení:** záporný náboj zvýší prahové napětí, takže se tranzistor při běžném napětí neotevře.\n• **Mazání:** UV záření dodá elektronům energii k úniku. Maže se celý čip najednou, přes okénko v pouzdře (mimo podklady).\n\nZdroj: [02, s. 55](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=55); [02, s. 56](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56)"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 8: Nakreslete řez strukturou EEPROM. Jak se programuje a jak maže?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Také plovoucí hradlo, ale nad drainem má **velmi tenký oxid**. Elektrony jím **tunelují oběma směry**, takže se programuje i maže **elektricky**. Na bit jsou dva tranzistory.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-eeprom.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>EPROM</b>",
+       "c": "<b>EEPROM</b>"
+      },
+      {
+       "a": "Zápis",
+       "b": "lavinová injekce",
+       "c": "tunelování"
+      },
+      {
+       "a": "Mazání",
+       "b": "UV zářením",
+       "c": "elektricky"
+      },
+      {
+       "a": "Tranzistorů na bit",
+       "b": "1",
+       "c": "2"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Zápis a mazání:** rozhoduje směr napětí mezi hradlem a drainem. Proud začne téct až od určitého napětí v obou polaritách, proto je charakteristika na slidu souměrná.\n• **Proč dva tranzistory:** prahové napětí se nedá přesně nastavit, a proto řádek vybírá druhý, adresovací tranzistor.\n• **Flash:** programuje se od drainu a maže přes tenký oxid do source.\n• **Tloušťky:** slide uvádí 2 až 3 nm a 1 nm. Běžně bývá tunelový oxid kolem 10 nm, takže jde nejspíš o chybu řádu (mimo podklady).\n\nZdroj: [02, s. 56](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=56); [02, s. 57](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=57); [02, s. 58](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=58); [02, s. 59](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=59)",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/ustni-eeprom-bunka.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 9: Co je struktura PROM? Nakreslete, charakterizujte.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Pevná matice AND, programovatelná matice OR.** Výhodná jen tehdy, když se využijí všechny kombinace vstupů, třeba převodníky kódů.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-prom.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Matice AND je úplný dekodér:** pro $n$ vstupů má $2^n$ řádků, každý pro jednu kombinaci.⁺\n• **Matice OR:** propojkami vyberu, pro které kombinace má být výstup 1. Je to vlastně zapsaná pravdivostní tabulka.⁺\n• **Nevýhoda:** s každým dalším vstupem se matice zdvojnásobí.⁺\n• **Příklad XOR:** v obrázku nechám u $F_1$ propojky na druhém a třetím řádku, $F_1=\\bar AB+A\\bar B$.⁺\n\nZdroj: [02, s. 65](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 10: Co je struktura PAL? Nakreslete, charakterizujte.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Programovatelná matice AND, pevná matice OR.** Matice AND je mnohem menší než u PROM.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-pal.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Proč menší:** nevytvářím všech $2^n$ kombinací, jen součiny, které funkce potřebuje.⁺\n• **Omezení:** každý výstup má pevně daný počet součinů, tady dva. Funkce s více součiny se nevejde.⁺\n• **Proti PLA:** pevná matice OR je jednodušší a rychlejší, ale součiny nejde sdílet mezi výstupy (mimo podklady).\n\nZdroj: [02, s. 67](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 11: Co je struktura PLA? Nakreslete, charakterizujte.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Programovatelné obě matice, AND i OR.** Největší volnost, ale pro většinu použití nepraktická. Hodí se na složité stavové automaty.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-pla.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>Matice AND</b>",
+       "c": "<b>Matice OR</b>"
+      },
+      {
+       "a": "PROM",
+       "b": "pevná",
+       "c": "programovatelná"
+      },
+      {
+       "a": "PAL",
+       "b": "programovatelná",
+       "c": "pevná"
+      },
+      {
+       "a": "PLA",
+       "b": "programovatelná",
+       "c": "programovatelná"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Výhoda:** jeden součin může použít víc výstupů.⁺\n• **Nevýhoda:** dvě programovatelné matice jsou větší a pomalejší (mimo podklady).\n• **Provedení:** třeba v technologii pseudo-NMOS, kde matice tvoří tranzistory a zátěž je PMOS.\n\nZdroj: [02, s. 62](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=62); [02, s. 63](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=63); [02, s. 65](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=65); [02, s. 67](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=67)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 12: Nakreslete a vysvětlete princip jednoduchého proudového zrcadla. Čím jsou způsobeny chyby zrcadlení?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Tranzistor M1 zapojený jako dioda převede vstupní proud na $V_{GS}$. Stejné $V_{GS}$ má M2, a proto jím teče proud v poměru rozměrů. **Chyby:** různé $V_{DS}$, rozdíl $K'$ a rozdíl $V_T$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-zrcadlo.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Chyba</b>",
+       "b": "<b>Příčina</b>",
+       "c": "<b>Co pomůže</b>"
+      },
+      {
+       "a": "různé $V_{DS}$",
+       "b": "modulace délky kanálu ($\\lambda$)",
+       "c": "delší L, kaskoda"
+      },
+      {
+       "a": "rozdíl $V_T$",
+       "b": "rozptyl výroby",
+       "c": "větší plocha, větší $V_{GS}-V_T$"
+      },
+      {
+       "a": "rozdíl $K'$, rozměrů",
+       "b": "rozptyl výroby, layout",
+       "c": "větší plocha, stejné jednotky"
+      },
+      {
+       "a": "M2 mimo saturaci",
+       "b": "příliš malé $V_{OUT}$",
+       "c": "$V_{OUT}>V_{GS}-V_T$"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\frac{I_{OUT}}{I_{REF}}=\\frac{(W/L)_2}{(W/L)_1}\\cdot\\frac{1+\\lambda V_{DS2}}{1+\\lambda V_{DS1}}$$\n\nZdroj: [03, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=4); [03, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); [03, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=7); [03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8); [03, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=10)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 13: Nakreslete správný layout proudového zrcadla 1:3 tak, aby se minimalizovaly chyby vzniklé výrobní technologií.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Poměr udělám **počtem stejných jednotek**, prokládaně se **společným těžištěm**, se stejnou orientací a s **dummy** tranzistory kolem.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-layout-1-3.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Proč 2 : 6 místo 1 : 3:** se dvěma jednotkami A padne těžiště A i B přesně do středu. Lineární gradient se tak vyruší v obou směrech.⁺\n• **Stejné jednotky:** poměr se nedělá jedním třikrát širším tranzistorem, protože by měl jiné okraje.⁺\n• **Dummy:** krajní tranzistory by se jinak leptaly jinak než vnitřní.\n• **Propojení:** stejně dlouhé a široké přívody k source, stejné kontakty, dost kontaktů substrátu, krátké citlivé uzly.\n• **Kdyby stačilo jednodušší řešení:** jedna řada dum B A B B dum. Je menší, ale těžiště se liší.⁺\n\nZdroj: [03, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=11); [03, s. 12](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=12); [cvičení 009, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 14: Čím je dán výstupní odpor jednoduchého proudového zrcadla, jak jej můžeme ovládat?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Je to odpor $r_{ds}$ výstupního tranzistoru. Zvětší ho **delší kanál** (menší $\\lambda$) nebo **menší proud**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/zrcadla-charakteristiky.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\begin{aligned}r_{out}&=r_{ds2}=\\frac{1}{g_{ds2}}\\\\[4pt]&=\\frac{V_A}{I_{D2}}=\\frac{1}{\\lambda I_{D2}}\\end{aligned}$$• **Délka L:** $V_A$ roste přibližně úměrně s L. Přednáška doporučuje aspoň $5L_{min}$.\n• **Proud:** bývá zadaný, takže se dá měnit jen málokdy.⁺\n• **Zapojení:** odpory ve zdrojích, nebo kaskoda s odporem asi $g_mr_{ds}^2$.\n• **Příklad:** 100 µA a $\\lambda$ = 0,046 V⁻¹ dá 217 kΩ.\n\nZdroj: [03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8); [03, s. 16](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=16); [03, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=19); [03, s. 20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=20); [03, s. 23](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=23); [cvičení 004, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C04-proudova-zrcadla.pdf&page=18)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 15: Nakreslete kaskodové zapojení proudového zrcadla. Jaký je výstupní odpor?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Dvě zrcadla nad sebou. $r_{out}\\approx g_{m4}r_{ds4}r_{ds2}$, zaplatím za to větším minimálním výstupním napětím $V_T+2(V_{GS}-V_T)$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-kaskoda4.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\begin{gathered} r_{out}=\\\\[4pt] r_{ds4}\\left[1+r_{ds2}(g_{m4}+g_{s4}+g_{ds4})\\right]\\\\[6pt] \\approx g_{m4}\\,r_{ds4}\\,r_{ds2} \\end{gathered}$$• **Proč to funguje:** M4 drží na drainu M2 skoro stálé napětí, takže změna výstupu se na proud M2 nepřenese.⁺\n• **O kolik je lepší:** 10 až 100krát větší odpor než jednoduché zrcadlo.\n• **Nevýhoda:** větší minimální výstupní napětí, takže menší rozkmit.⁺\n\nZdroj: [03, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=21); [03, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); [03, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=24)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-kaskoda-nahradni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 16: Nakreslete Wilsonovo zapojení proudového zrcadla.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Čtyři tranzistory. Dioda M2 je ve **výstupní** větvi, měří výstupní proud a přes M1 ho opravuje. Vzniká tak **záporná zpětná vazba** a velký výstupní odpor.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-wilson.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Zpětná vazba:** $I_{OUT}$ stoupne, stoupne $V_{GS2}$, M1 se víc otevře, hradlo M4 klesne a proud se vrátí.⁺\n• **Výstupní odpor:** řádu $g_mr_{ds}^2$, asi polovina kaskody.\n• **Proti kaskodě:** u kaskody je dolní dioda ve vstupní větvi (M1), u Wilsona ve výstupní (M2).\n• **Minimální výstupní napětí:** tabulka na slidu píše $2V_{ON}$. Ze zapojení ale vychází $V_T+2V_{ON}$, protože M2 je dioda.⁺\n\nZdroj: [03, s. 22](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); [03, s. 30](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30); [03, s. 31](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=31)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 17: Nakreslete zesilovač se společným sourcem s aktivní zátěží. Jaký je napěťový zisk?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Vstup na hradle, výstup na drainu, zátěž je tranzistor v saturaci. $A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})$, **invertuje**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-cs.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Odkud zisk plyne:** M1 převede vstup na proud $g_{m1}v_{in}$ a ten teče do paralelních odporů obou tranzistorů.\n• **Proč aktivní zátěž:** obyčejný odpor 1 MΩ by při 100 µA potřeboval úbytek 100 V.\n• **Jak zisk zvětšit:** delší L, nebo menší proud. Zisk je úměrný $1/\\sqrt{I_D}$.⁺\n• **Příklad:** $g_{m1}$ = 1 mS a oba odpory 100 kΩ dají zisk −50.⁺\n\nZdroj: [03, s. 33](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33); [03, s. 35](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35); [03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-cs-nahradni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 18: Nakreslete zesilovač se společným drainem s aktivní zátěží. Jaký je proudový a napěťový zisk?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Vstup na hradle, výstup na source (**sledovač**). Napěťový zisk je **těsně pod 1**, proudový zisk **mnohem větší než 1**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-cd.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$A_V=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1$$• **Proč pod 1:** hlavně kvůli vlivu substrátu $g_{s1}$, který je 5 až 10 % $g_{m1}$.\n• **Proudový zisk:** do hradla stejnosměrný proud neteče, výstup ale proud dodá. Proto je velmi velký.⁺\n• **Výstupní odpor:** malý, asi $1/(g_{m1}+g_{s1})$. Používá se jako buffer.⁺\n\nZdroj: [03, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37); [03, s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38); [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-cd-nahradni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 19: Nakreslete zesilovač se společným gatem s aktivní zátěží. Kde se toto zapojení používá?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Hradlo je na stálém napětí, vstup do source, výstup na drainu. Má **malý vstupní odpor**, hodí se pro **zakončení vedení 50 Ω a proudové vstupy**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-cg.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>CS</b>",
+       "c": "<b>CD</b>",
+       "d": "<b>CG</b>"
+      },
+      {
+       "a": "Napěťový zisk",
+       "b": "velký, záporný",
+       "c": "pod 1",
+       "d": "velký, kladný"
+      },
+      {
+       "a": "Vstupní odpor",
+       "b": "velký",
+       "c": "velký",
+       "d": "malý"
+      },
+      {
+       "a": "Výstupní odpor",
+       "b": "velký",
+       "c": "malý",
+       "d": "velký"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Zisk:** kladný (neinvertuje), velikostí podobný společnému source.⁺\n• **Vstupní odpor:** asi $1/(g_{m1}+g_{s1})$. S aktivní zátěží vyjde zhruba dvojnásobný.⁺\n• **Použití:** přizpůsobení k vedení, zesilovač proudového signálu a horní tranzistor kaskody.⁺\n• **Výhoda na vysokých kmitočtech:** hradlo je uzemněné, takže nevzniká Millerova kapacita mezi vstupem a výstupem (mimo podklady).\n\nZdroj: [03, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36); [03, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40); [03, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41); [03, s. 42](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42); [03, s. 43](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-cg-nahradni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 20: Nakreslete zapojení diferenčního páru s aktivní zátěží. Jaké jsou hlavní výhody diferenčního zapojení?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Pár M1, M2 napájený zdrojem M5, zátěž je zrcadlo M3, M4. Výhody: **potlačení souhlasného signálu, potlačení změn napájení, stejný zisk** jako u jednoduchého stupně a **stálý odběr**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-ota5.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\begin{gathered} A_V=g_{m1}(r_{ds2}\\parallel r_{ds4})\\\\[6pt] CMRR\\approx2g_mR_{ss} \\end{gathered}$$• **Jak funguje:** M5 dává stálý proud, vstupní rozdíl ho přelévá mezi větvemi.\n• **Co dělá zrcadlo:** převede proud levé větve doprava, takže se na výstupu sečtou obě poloviny signálu.\n• **Souhlasný signál:** oba vstupy se pohnou stejně, proud se skoro nezmění.\n• **Nevýhody:** složitější zapojení i layout, nehodí se pro diskrétní součástky.\n\nZdroj: [04, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=7); [04, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=8); [04, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=9); [04, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-ota5-nahradni.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 21: Nakreslete blokové schéma dvoustupňového operačního zesilovače.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Diferenční stupeň → zesilovací stupeň → výstupní buffer**, k tomu kompenzační obvody a proudové reference.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-bloky-oz.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Blok</b>",
+       "b": "<b>Úkol</b>",
+       "c": "<b>Tranzistory</b>"
+      },
+      {
+       "a": "diferenční stupeň",
+       "b": "odečte vstupy, první zisk",
+       "c": "M1 až M5"
+      },
+      {
+       "a": "zesilovací stupeň",
+       "b": "druhý zisk, velký rozkmit",
+       "c": "M6, M7"
+      },
+      {
+       "a": "výstupní buffer",
+       "b": "malý výstupní odpor, jen pro těžkou zátěž",
+       "c": "v základním zapojení není"
+      },
+      {
+       "a": "kompenzace",
+       "b": "stabilita ve zpětné vazbě",
+       "c": "$C_C$"
+      },
+      {
+       "a": "proudové reference",
+       "b": "pracovní proudy",
+       "c": "M8"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "Zdroj: [05, s. 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=2); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-oz2.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 22: Popište statické neideálnosti operačního zesilovače.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Konečný **zisk**, **vstupní odpor a kapacita**, **napěťová nesymetrie** (offset) $V_{OS}$, **vstupní proudy** a jejich rozdíl $I_{OS}$, konečné **CMRR** a **šum**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-oz-chyby.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Neideálnost</b>",
+       "b": "<b>Ideálně</b>",
+       "c": "<b>Co způsobí</b>"
+      },
+      {
+       "a": "zisk $A_0$",
+       "b": "$\\infty$",
+       "c": "chybu zesílení ve zpětné vazbě"
+      },
+      {
+       "a": "$R_{id}$, $R_{icm}$, $C_{id}$",
+       "b": "$\\infty$, $\\infty$, 0",
+       "c": "zatížení zdroje signálu"
+      },
+      {
+       "a": "$V_{OS}$",
+       "b": "0",
+       "c": "stejnosměrnou chybu na výstupu"
+      },
+      {
+       "a": "$I_{B1}$, $I_{B2}$, $I_{OS}=I_{B1}-I_{B2}$",
+       "b": "0",
+       "c": "úbytky na vnějších odporech"
+      },
+      {
+       "a": "CMRR",
+       "b": "$\\infty$",
+       "c": "souhlasný signál se objeví na výstupu"
+      },
+      {
+       "a": "šum $e_n$, $i_n$",
+       "b": "0",
+       "c": "nejmenší měřitelný signál"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **MOS OZ:** má nepatrné vstupní proudy a velký vstupní odpor, zato větší rozptyl offsetu a větší šum 1/f.\n\nZdroj: [05, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=4); [05, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=11); [06, s. 2](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=2)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 23: Popište dynamické neideálnosti operačního zesilovače.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Zisk klesá s kmitočtem** (konečná šířka pásma GB, další póly), **omezená rychlost přeběhu SR** a **doba ustálení** $T_s$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-pm-bode.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Kmitočtová odezva:** za prvním pólem klesá zisk o 20 dB na dekádu, za druhým o 40 dB.\n• **Šířka pásma:** $GB=g_{m1}/C_C$.\n• **SR:** největší strmost výstupu při velkém signálu, omezuje ji proud prvního stupně.\n• **Doba ustálení:** čas, než výstup zůstane v tolerančním pásmu. Souvisí s fázovou jistotou.\n• **PSRR:** potlačení změn napájení, ideálně nekonečné. S kmitočtem se zhoršuje.⁺\n\nZdroj: [05, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=5); [05, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6); [05, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=7); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [05, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=28)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 24: Jaký je rozdíl mezi dobou přeběhu a dobou ustálení?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Přeběh** je velkosignálový jev: výstup roste největší možnou strmostí, kterou dává proud nabíjející kapacitu. **Ustálení** je malosignálový jev: doba, než výstup dosáhne konečné hodnoty v dané toleranci.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-prebeh-ustaleni.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>Přeběh (SR)</b>",
+       "c": "<b>Ustálení ($T_s$)</b>"
+      },
+      {
+       "a": "Signál",
+       "b": "velký skok",
+       "c": "malý, konec přechodu"
+      },
+      {
+       "a": "Jednotka",
+       "b": "V/µs",
+       "c": "µs"
+      },
+      {
+       "a": "Určuje",
+       "b": "$I_5/C_C$",
+       "c": "GB a fázová jistota"
+      },
+      {
+       "a": "Zlepším",
+       "b": "větším $I_5$",
+       "c": "větší GB, PM kolem 60°"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Pozor na název:** přednáška překládá Slew Rate jako „doba přeběhu“, je to ale **rychlost** ve V/µs.⁺\n\nZdroj: [05, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [05, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=28)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 25: Co je fázová jistota? Definujte graficky.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Kolik stupňů fáze zbývá do −180° na kmitočtu, kde má **zisk smyčky 0 dB**. Má být aspoň 45°, nejlépe 60°.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-pm-bode.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\begin{gathered} \\Phi_M=\\arg[-A(j\\omega_{0dB})F(j\\omega_{0dB})]\\\\[6pt] =180^\\circ+\\angle AF(j\\omega_{0dB}) \\end{gathered}$$• **Postup kreslení:** najdu průchod zisku 0 dB, spustím svislici do fáze a změřím vzdálenost k −180°.⁺\n• **Slide kreslí jinak:** fáze $-AF$ začíná na 180° a jistota se měří od nuly. Výsledek je stejný.\n• **Malá jistota:** velký překmit a dlouhé kmitání, při 0° obvod osciluje.⁺\n\nZdroj: [05, s. 13](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13); [05, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=14)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-pm-komplex.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 26: Nakreslete schéma zapojení jednoduchého dvoustupňového operačního zesilovače s kmitočtovou kompenzací.",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Pár M1, M2, zrcadlo M3, M4, zdroj M5. Druhý stupeň M6 se zátěží M7, předpětí M8. **$C_C$ je mezi hradlem a drainem M6**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Pořadí kreslení:** M5 dole, na něm M1 a M2, nahoře M3 (dioda) a M4. Z výstupu M4 na hradlo M6, pod ním M7. Nakonec $C_C$.⁺\n• **Vstupy:** hradlo M1 je invertující, hradlo M2 neinvertující.\n• **Zisk:** $$A_v=\\frac{g_{m1}}{g_{ds2}+g_{ds4}}\\cdot\\frac{g_{m6}}{g_{ds6}+g_{ds7}}$$\n\nZdroj: [05, s. 24](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-oz2.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 27: Co je kmitočtová kompenzace operačního zesilovače? Jak ji realizujeme?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Úprava kmitočtové odezvy tak, aby byl OZ ve zpětné vazbě **stabilní**. Dělá se **Millerovou kapacitou $C_C$** mezi výstupem a vstupem druhého stupně. Póly se od sebe rozejdou.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-poly-bode.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Veličina</b>",
+       "b": "<b>Vztah</b>"
+      },
+      {
+       "a": "dominantní pól",
+       "b": "$p_1\\approx-\\dfrac{1}{g_{m6}R_IR_{II}C_C}$"
+      },
+      {
+       "a": "druhý pól",
+       "b": "$p_2\\approx-\\dfrac{g_{m6}}{C_L}$"
+      },
+      {
+       "a": "nula vpravo",
+       "b": "$z_1=\\dfrac{g_{m6}}{C_C}$"
+      },
+      {
+       "a": "šířka pásma",
+       "b": "$GB=\\dfrac{g_{m1}}{C_C}$"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$R_I$ a $R_{II}$ jsou výstupní odpory prvního a druhého stupně.\n• **Proč je nutná:** bez ní jsou dva póly blízko sebe a fázová jistota je hluboko pod 45°. Nejhorší je sledovač.\n• **Volba:** pro 60° stačí $C_C>0{,}22\\,C_L$, když je nula aspoň desetkrát nad GB.\n• **Cena:** menší šířka pásma a menší SR.⁺\n• **Nulu vpravo** potlačí odpor $R_Z=1/g_{m6}$ v sérii s $C_C$ (mimo podklady).\n\nZdroj: [05, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17); [05, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18); [05, s. 20](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20); [05, s. 21](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=21); [06, s. 4](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4); [06, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14)\n⁺ vlastní úvaha nebo výpočet",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-poly-rovina.svg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 28: Co je stejnosměrná rovnovážná podmínka u dvoustupňového operačního zesilovače?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Podmínka, aby byl v klidu **i M4 v saturaci**: $V_{SG4}=V_{SG6}$ a $I_6=I_7$. Pro rozměry $S=W/L$ z toho plyne $$\\frac{S_6}{S_4}=2\\,\\frac{S_7}{S_5}$$",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Proč právě M4:** je to jediný tranzistor, kterému saturaci nezajistí samo zapojení.\n**Odvození**:\n1. Když $V_{SG4}=V_{SG6}$, zrcadlí M6 proud M4: $$I_6=\\frac{S_6}{S_4}I_4$$2. M7 zrcadlí M5 a tím teče $I_5=2I_4$: $$I_7=\\frac{S_7}{S_5}\\,2I_4$$3. Porovnáním $I_6=I_7$ vyjde podmínka nahoře.\n• **Když neplatí:** vznikne systematický offset, výstup se bez zpětné vazby přilepí k napájení.⁺\n• **Kontrola na příkladu:** $S_4$ = 15, $S_6$ = 94, $S_5$ = 4,5, $S_7$ = 14. Vyjde 6,27 a 6,22, takže platí.⁺\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25); [06, s. 15](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=15)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 29: Jaké jsou typické specifikace pro návrh OpAmp?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Zisk, šířka pásma, fázová jistota, ICMR, zátěžová kapacita, SR, rozsah výstupního napětí a spotřeba**.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/oz-prednaska.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Specifikace</b>",
+       "b": "<b>Příklad z přednášky</b>",
+       "c": "<b>Co hlavně určuje</b>"
+      },
+      {
+       "a": "zisk $A_v$",
+       "b": "> 3000",
+       "c": "délky L, proudy"
+      },
+      {
+       "a": "šířka pásma GB",
+       "b": "5 MHz",
+       "c": "$g_{m1}$, M1 a M2"
+      },
+      {
+       "a": "fázová jistota",
+       "b": "60°",
+       "c": "$C_C$, $g_{m6}$"
+      },
+      {
+       "a": "SR",
+       "b": "> 10 V/µs",
+       "c": "$I_5$"
+      },
+      {
+       "a": "$C_L$",
+       "b": "10 pF",
+       "c": "$C_C$"
+      },
+      {
+       "a": "ICMR",
+       "b": "−1 až 2 V",
+       "c": "M3, M4 nahoře, M5 dole"
+      },
+      {
+       "a": "rozsah výstupu",
+       "b": "±2 V",
+       "c": "M6, M7"
+      },
+      {
+       "a": "spotřeba",
+       "b": "≤ 2 mW",
+       "c": "$I_5+I_6$"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Okrajové podmínky:** technologie ($V_T$, $K'$, $C_{ox}$), napájení, zátěž a rozsah teplot.\n• **Další požadavky:** doba ustálení, CMRR, PSRR, výstupní odpor, offset, šum, plocha.\n\nZdroj: [05, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=10); [05, s. 11](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=11); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [05, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=28); [06, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=5); [06, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=6); [06, s. 7](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=7); [06, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9)"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 30: Co určuje dobu přeběhu u dvoustupňového operačního zesilovače?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Proud prvního stupně $I_5$ a kompenzační kapacita:** $$SR=\\frac{I_5}{C_C}$$pokud $I_7\\gg I_5$.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-oz2.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Proč $I_5$:** při velkém rozdílu vstupů teče celý proud M5 jednou větví a nabíjí $C_C$.⁺\n• **Výstupní stupeň nerozhoduje,** pokud má dost proudu. Jinak platí i mez $(I_7-I_5)/C_L$.⁺\n• **Příklad:** 30 µA a 3 pF dají 10 V/µs.\n• **Zvětšení:** větší $I_5$ nebo menší $C_C$. Menší $C_C$ ale zhorší stabilitu.⁺\n\nZdroj: [05, s. 6](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=6); [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10); [06, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 31: Co ovlivňuje zesílení u dvoustupňového operačního zesilovače?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Transkonduktance $g_{m1}$, $g_{m6}$, proudy $I_5$, $I_6$ a délky kanálů** (přes $\\lambda$).",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-oz2-nahradni.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Změna</b>",
+       "b": "<b>Zisk</b>"
+      },
+      {
+       "a": "menší $I_5$, $I_6$",
+       "b": "roste"
+      },
+      {
+       "a": "větší $W/L$ u M1, M2, M6",
+       "b": "roste"
+      },
+      {
+       "a": "delší L (menší $\\lambda$)",
+       "b": "roste"
+      },
+      {
+       "a": "malý zatěžovací odpor",
+       "b": "klesá"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$A_v=\\frac{2g_{m1}}{I_5(\\lambda_2+\\lambda_4)}\\cdot\\frac{g_{m6}}{I_6(\\lambda_6+\\lambda_7)}$$• **Pozor na proud:** $g_m$ roste jen s odmocninou proudu, ale $r_{ds}$ klesá přímo úměrně. Každý stupeň proto s proudem ztrácí.⁺\n• **Větší zásah:** kaskoda v prvním nebo druhém stupni.\n\nZdroj: [05, s. 26](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); [06, s. 17](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=17); [06, s. 30](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=30)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 32: Co je analýza v rozích? Jaké jsou typické parametry?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Simulace v **krajních kombinacích podmínek**. Ověří, že návrh bude stabilní a splní parametry vždy. Mění se **teplota, napájení, zátěž a výrobní tolerance** tranzistorů, rezistorů a kondenzátorů.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/corners.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Parametr</b>",
+       "b": "<b>Rozsah v přednášce</b>"
+      },
+      {
+       "a": "teplota",
+       "b": "−30 až 125 °C"
+      },
+      {
+       "a": "napájení",
+       "b": "2,4 až 4,8 V"
+      },
+      {
+       "a": "zatěžovací proud",
+       "b": "1 až 25 µA"
+      },
+      {
+       "a": "tranzistory",
+       "b": "rohy TT, SS, FF, SF, FS"
+      },
+      {
+       "a": "rezistory, kondenzátory",
+       "b": "podle výrobní tolerance"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Označení rohu:** první písmeno NMOS, druhé PMOS. S = pomalý, F = rychlý, T = typický (mimo podklady).\n• **Příklad:** typický zisk 101,5 dB, ale v nejhorším rohu jen 52,7 dB.\n• **Co neukáže:** offset, protože v rohu se oba tranzistory páru změní stejně. Na to je Monte Carlo.⁺\n\nZdroj: [02, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9); [02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10); [06, s. 18](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=18); [06, s. 19](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=19)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 34: Nakreslete jednoduchou proudovou referenci. Jaké má výhody a jaké nevýhody?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Odpor z $V_{DD}$ do diodově zapojeného M1**, proud se zrcadlí do M2. Výhoda: jednoduchost. Nevýhoda: proud **závisí na napájení**, citlivost je asi 1.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-reference.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Výhody</b>",
+       "b": "<b>Nevýhody</b>"
+      },
+      {
+       "a": "tři součástky",
+       "b": "změna $V_{DD}$ o 10 % změní proud asi o 10 %"
+      },
+      {
+       "a": "rozběhne se vždy",
+       "b": "závisí na teplotě ($V_T$, R)"
+      },
+      {
+       "a": "malá plocha pro velké proudy",
+       "b": "rozptyl odporu na čipu ±10 až ±25 %"
+      },
+      {
+       "a": "snadný výpočet",
+       "b": "malý proud potřebuje velký odpor, tedy plochu"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\begin{gathered} I_{REF}=\\frac{V_{DD}-V_{GS1}}{R}\\\\[6pt] S^{I_{OUT}}_{V_{DD}}=\\frac{V_{DD}}{I_{OUT}}\\frac{\\partial I_{OUT}}{\\partial V_{DD}}\\approx1 \\end{gathered}$$• **Lepší řešení:** proud odvozený z bandgap reference, která na napájení a teplotě skoro nezávisí.⁺\n\nZdroj: [02, s. 5](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=5); [03, s. 8](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8); [cvičení 002, s. 3](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C02-bandgap-uvod.pdf&page=3)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 35: Jak se vypočítá rozptyl prahového napětí a zesílení PMOS tranzistorů?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Pelgromovým vztahem:** rozptyl je nepřímo úměrný ploše hradla.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-pelgrom.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\begin{aligned}\\sigma^2_{V_T}&=\\frac{A_{VT}^2}{WL}\\\\[4pt]\\sigma^2_{\\beta}&=\\frac{A_\\beta^2}{WL}\\end{aligned}$$**Příklad:** W = 18,6 µm, L = 0,64 µm, $A_{VT}$ = 6,45 mV·µm, $A_\\beta$ = 1,19 %·µm.\n1. Plocha: $18{,}6\\cdot0{,}64=11{,}9$ µm².\n2. Prahové napětí: $$\\sigma^2=\\frac{6{,}45^2}{11{,}9}=3{,}49\\ \\mathrm{mV}^2$$tedy $\\sigma$ = **1,87 mV**.⁺\n3. Zesílení: $$\\sigma^2=\\frac{0{,}0119^2}{11{,}9}=1{,}19\\cdot10^{-5}$$tedy $\\sigma$ = **0,34 %**.⁺\n• **Poznámka:** slide má u zesílení po zaokrouhlení 1,18·10⁻⁵.\n• **Rozdíl dvojice, nebo jeden tranzistor:** $A_{VT}/\\sqrt{WL}$ platí pro rozdíl dvou sousedních tranzistorů. Pro jeden se dělí ještě $\\sqrt2$.\n• **Důsledek:** poloviční odchylka potřebuje čtyřikrát větší plochu.⁺\n\nZdroj: [02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10); [06, s. 38](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 36: Co je Fully Differential (FDFC OTA), jaké má výhody a jaké nevýhody?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Zesilovač se **dvěma výstupy**, signál je jejich rozdíl. **Výhody:** větší dynamický rozsah, odolnost proti rušení. **Nevýhoda:** nutný obvod **CMFB**, který drží souhlasnou úroveň výstupů.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/nis-fd-ota.svg"
+     }
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **FDFC** = Fully Differential Folded Cascode, plně diferenční skládaná kaskoda.\n• **Větší rozsah:** rozdíl dvou výstupů má dvojnásobný rozkmit než jeden výstup.⁺\n• **Odolnost:** rušení z napájení a substrátu působí na oba výstupy stejně, v rozdílu se odečte.⁺\n• **Proč CMFB:** průměr výstupů není ničím určený. Smyčka ho změří, porovná s referencí a dorovná proudy.⁺\n• **Další nevýhody:** větší plocha a spotřeba, smyčka CMFB musí být sama stabilní.⁺\n\nZdroj: [06, s. 39](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=39); [06, s. 40](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=40)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 37: Co je Monte Carlo simulace a k čemu je dobrá?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Mnoho opakovaných simulací, v každé mají součástky **náhodně změněné parametry** podle výrobního rozptylu. Výsledkem je **histogram**: střední hodnota a směrodatná odchylka, třeba offsetu.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/corners.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>Analýza v rozích</b>",
+       "c": "<b>Monte Carlo</b>"
+      },
+      {
+       "a": "Co se mění",
+       "b": "všechny součástky stejně, do krajů",
+       "c": "každá součástka zvlášť, náhodně"
+      },
+      {
+       "a": "Výsledek",
+       "b": "nejhorší případ",
+       "c": "rozdělení hodnot"
+      },
+      {
+       "a": "Hodí se na",
+       "b": "rychlost, spotřebu, stabilitu",
+       "c": "offset, přesnost zrcadel"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **K čemu:** ověří ruční odhad rozptylu podle Pelgroma, ukáže offset a výtěžnost výroby.⁺\n• **Výtěžnost:** do ±3σ se vejde 99,7 % kusů (mimo podklady).\n• **Nevýhoda:** trvá dlouho a neřekne, který tranzistor chybu způsobil. Analytický výpočet dává do obvodu větší vhled.⁺\n\nZdroj: [02, s. 9](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=9); [02, s. 10](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=10); [06, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 38: Co jsou náhodné variace procesu, které vznikají při výrobě IO, a jak je lze odhadnout?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "Náhodné rozdíly mezi jinak **stejnými** součástkami na čipu. Odhadnou se **Pelgromovými koeficienty** a ověří simulací Monte Carlo.",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/karta-pelgrom.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "",
+       "b": "<b>Náhodné</b>",
+       "c": "<b>Systematické</b>"
+      },
+      {
+       "a": "Příčina",
+       "b": "počet dopantů, hrany, oxid",
+       "c": "gradienty na waferu, okolí součástky"
+      },
+      {
+       "a": "Člen ve vztahu",
+       "b": "$A_P^2/(WL)$",
+       "c": "$S_P^2D^2$"
+      },
+      {
+       "a": "Pomůže",
+       "b": "větší plocha",
+       "c": "společné těžiště, blízko sebe, dummy"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "$$\\sigma^2(\\Delta P)=\\frac{A_P^2}{WL}+S_P^2D^2$$• **Co ovlivní:** hlavně offset a přesnost zrcadel.⁺\n• **Značení:** $D$ je vzdálenost součástek, $A_P$ a $S_P$ jsou konstanty technologie.\n\nZdroj: [02, s. 14](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P02-postup-navrhu.pdf&page=14); [06, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=36); [cvičení 009, s. 27](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=27); [cvičení 009, s. 28](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=28); [cvičení 009, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=36)\n⁺ vlastní úvaha nebo výpočet"
+    }
+   ]
+  },
+  {
+   "type": "open",
+   "question": "NIS 39: Jakými způsoby můžeme eliminovat offset operačních zesilovačů?",
+   "subsetPath": [
+    "NAIO",
+    "Rámcové otázky NIS"
+   ],
+   "answer_parts": [
+    {
+     "title": "Krátká odpověď",
+     "text": "**Systematický** offset odstraní správný poměr rozměrů. **Náhodný** zmenší velká plocha a dobrý layout. Zbytek se odečítá obvodově: dostavení, auto-zero, chopper (mimo podklady).",
+     "image": {
+      "src": "magistr/B2M34NAIO/img/matching.svg"
+     }
+    },
+    {
+     "title": "Přehled",
+     "text": "",
+     "table_data": [
+      {
+       "a": "<b>Způsob</b>",
+       "b": "<b>Co odstraní</b>",
+       "c": "<b>Cena</b>"
+      },
+      {
+       "a": "podmínka $S_6/S_4=2S_7/S_5$",
+       "b": "systematický offset",
+       "c": "žádná"
+      },
+      {
+       "a": "větší plocha M1 a M2",
+       "b": "náhodný, $\\sigma\\propto1/\\sqrt{WL}$",
+       "c": "plocha, kapacity"
+      },
+      {
+       "a": "malé $g_{m3}/g_{m1}$",
+       "b": "příspěvek zátěže M3, M4",
+       "c": "rozsah ICMR"
+      },
+      {
+       "a": "společné těžiště, dummy, stejné přívody",
+       "b": "gradienty a vliv okolí",
+       "c": "složitější layout"
+      },
+      {
+       "a": "dostavení (trimming)",
+       "b": "změřený offset každého kusu",
+       "c": "měření, neodstraní drift"
+      },
+      {
+       "a": "auto-zero",
+       "b": "offset a šum 1/f",
+       "c": "hodiny, injekce náboje"
+      },
+      {
+       "a": "chopper",
+       "b": "offset a šum 1/f",
+       "c": "zvlnění, filtr"
+      }
+     ]
+    },
+    {
+     "title": "Vysvětlení",
+     "text": "• **Auto-zero:** v první fázi se vstupy zkratují a offset se uloží na kondenzátor, ve druhé se odečte (mimo podklady).\n• **Chopper:** signál se před zesilovačem přepíná na vyšší kmitočet a za ním zpět. Offset se přepne jen jednou a odfiltruje se (mimo podklady).\n• **Pořadí v praxi:** nejdřív podmínka a layout, potom plocha, a teprve pak obvodové metody.⁺\n\nZdroj: [05, s. 25](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=25); [06, s. 37](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=37); [06, s. 41](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=41); [cvičení 009, s. 29](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=29); [cvičení 009, s. 36](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C09-layout-oz.pdf&page=36)\n⁺ vlastní úvaha nebo výpočet; část přehledu je také vlastní úvaha"
+    }
+   ]
   }
- ]
+ ],
+ "zkratky": {
+  "MOSFET": "tranzistor řízený polem s izolovaným hradlem (Metal-Oxide-Semiconductor Field-Effect Transistor)",
+  "IC": "inverzní koeficient, míra inverze kanálu (Inversion Coefficient)",
+  "NMOS": "MOSFET s kanálem typu N, vede při kladném $V_{GS}$",
+  "WI": "slabá inverze (Weak Inversion)",
+  "SI": "silná inverze (Strong Inversion)",
+  "PMOS": "MOSFET s kanálem typu P, vede při záporném $V_{GS}$",
+  "OZ": "operační zesilovač",
+  "EKV": "model MOSFETu spojitý přes všechny inverze (Enz, Krummenacher, Vittoz)",
+  "MI": "střední inverze (Moderate Inversion)",
+  "HV": "vysokonapěťový tranzistor (tlustší oxid)",
+  "LV": "nízkonapěťový tranzistor (tenčí oxid)",
+  "nCM": "NMOS proudové zrcadlo (Current Mirror)",
+  "pCM": "PMOS proudové zrcadlo (Current Mirror)",
+  "nDP": "NMOS diferenční pár (Differential Pair)",
+  "PVT": "proces, napětí, teplota (Process, Voltage, Temperature)",
+  "DRC": "kontrola návrhových pravidel (Design Rule Check)",
+  "LVS": "porovnání layoutu se schématem (Layout vs. Schematic)",
+  "GDSII": "formát dat layoutu pro výrobu masek",
+  "GB": "součin zisku a šířky pásma = kmitočet jednotkového zisku (Gain-Bandwidth)",
+  "PM": "fázová bezpečnost (Phase Margin)",
+  "SR": "rychlost přeběhu výstupu, V/µs (Slew Rate)",
+  "ICMR": "rozsah souhlasného vstupního napětí (Input Common-Mode Range)",
+  "PDK": "balík dat výrobce: modely, pravidla, buňky (Process Design Kit)",
+  "BSIM": "standardní simulační model MOSFETu",
+  "DC": "stejnosměrný (Direct Current)",
+  "AC": "střídavý, malosignálový (Alternating Current)",
+  "HDL": "jazyk pro popis hardwaru (Hardware Description Language)",
+  "RF": "vysokofrekvenční obvody (Radio Frequency)",
+  "GBW": "totéž co GB, součin zisku a šířky pásma",
+  "BJT": "bipolární tranzistor",
+  "VDD": "kladné napájení",
+  "TT": "oba typy tranzistorů typické",
+  "SS": "NMOS i PMOS pomalé (slow)",
+  "FF": "NMOS i PMOS rychlé (fast)",
+  "FS": "NMOS rychlý, PMOS pomalý",
+  "SF": "NMOS pomalý, PMOS rychlý",
+  "GM": "amplitudová bezpečnost (Gain Margin)",
+  "WPE": "vliv blízké hrany jámy na práh (Well Proximity Effect)",
+  "STI": "izolační příkop z oxidu (Shallow Trench Isolation)",
+  "GPDK": "cvičný PDK firmy Cadence (Generic PDK)",
+  "CMRR": "potlačení souhlasného signálu (Common-Mode Rejection Ratio)",
+  "OTA": "transkonduktanční zesilovač (Operational Transconductance Amplifier), výstupem je proud",
+  "PSRR": "potlačení vlivu napájení (Power Supply Rejection Ratio)",
+  "CMFB": "zpětná vazba držící souhlasnou úroveň výstupů (Common-Mode Feedback)",
+  "ICC": "celkový odběr proudu",
+  "VSS": "záporné napájení nebo zem",
+  "CTAT": "s teplotou klesá (Complementary To Absolute Temperature)",
+  "PTAT": "roste úměrně absolutní teplotě (Proportional To Absolute Temperature)",
+  "TC": "teplotní koeficient",
+  "RC": "odpor a kapacita, časová konstanta $RC$",
+  "CMOS": "technologie s NMOS i PMOS na jednom čipu (Complementary MOS)",
+  "PNP": "bipolární tranzistor PNP",
+  "CDS": "dvojité korelované vzorkování (Correlated Double Sampling)",
+  "ABBA": "prokládání se společným těžištěm obou tranzistorů",
+  "ABAB": "střídavé prokládání, těžiště se liší",
+  "VSSA": "zem analogové části",
+  "VDDA": "kladné napájení analogové části",
+  "DP": "diferenční pár (Differential Pair)",
+  "DUM": "dummy, nefunkční tranzistor na kraji",
+  "IR": "úbytek napětí na odporu vodiče ($I\\cdot R$)",
+  "LOD": "vliv délky difúze (Length of Diffusion)",
+  "SA": "vzdálenost hradla od hrany STI na jedné straně",
+  "SB": "vzdálenost hradla od hrany STI na druhé straně",
+  "CM": "proudové zrcadlo (Current Mirror)",
+  "SOI": "křemík na izolantu (Silicon on Insulator)",
+  "NPN": "bipolární tranzistor NPN",
+  "ESD": "elektrostatický výboj",
+  "PTAP": "kontakt P-substrátu na VSS",
+  "NTAP": "kontakt N-jámy na VDD",
+  "SKILL": "skriptovací jazyk Cadence",
+  "PEX": "extrakce parazitních R a C (Parasitic Extraction)",
+  "CIW": "příkazové okno Cadence (Command Interpreter Window)",
+  "LPE": "totéž co PEX, extrakce z layoutu (Layout Parasitic Extraction)",
+  "ERC": "kontrola elektrických pravidel (Electrical Rule Check)",
+  "MODGEN": "generátor polí součástek v Cadence (Module Generator)",
+  "ASIC": "zákaznický integrovaný obvod (Application-Specific IC)",
+  "PSL": "jazyk pro zápis vlastností návrhu (Property Specification Language)",
+  "IO": "integrovaný obvod",
+  "FPGA": "programovatelné hradlové pole (Field-Programmable Gate Array)",
+  "PLA": "programovatelné obě matice (Programmable Logic Array)",
+  "PAL": "programovatelná jen matice AND (Programmable Array Logic)",
+  "PROM": "programovatelná paměť, volí se matice OR (Programmable Read-Only Memory)",
+  "EEPROM": "elektricky mazatelná paměť (Electrically Erasable PROM)",
+  "EPROM": "paměť mazaná UV zářením (Erasable PROM)",
+  "UV": "ultrafialové záření",
+  "PNPN": "čtyřvrstvá struktura, parazitní tyristor",
+  "OPC": "předkreslení masky proti difrakci (Optical Proximity Correction)",
+  "PSM": "maska s posuvem fáze (Phase Shift Mask)",
+  "EUV": "extrémní ultrafialové záření, litografie 13,5 nm",
+  "CS": "stupeň se společným sourcem",
+  "FIFO": "fronta, první dovnitř, první ven (First In, First Out)",
+  "FSM": "stavový automat (Finite State Machine)",
+  "CD": "stupeň se společným drainem (sledovač)",
+  "CG": "stupeň se společným gatem",
+  "GAA": "hradlo kolem celého kanálu (Gate-All-Around)",
+  "RAM": "paměť pro čtení i zápis (Random Access Memory)",
+  "ALU": "aritmeticko-logická jednotka",
+  "NAND": "hradlo s negovaným součinem (NOT AND)",
+  "NRE": "jednorázové náklady na vývoj (Non-Recurring Engineering)",
+  "SLC": "1 bit na buňku (Single-Level Cell)",
+  "MLC": "2 bity na buňku (Multi-Level Cell)",
+  "TLC": "3 bity na buňku (Triple-Level Cell)",
+  "QLC": "4 bity na buňku (Quad-Level Cell)",
+  "CLB": "konfigurovatelný logický blok FPGA",
+  "RTL": "popis na úrovni registrů (Register Transfer Level)",
+  "ADC": "analogově-číslicový převodník",
+  "PVD": "fyzikální nanášení vrstev z par (Physical Vapor Deposition)",
+  "CVD": "chemické nanášení vrstev z par (Chemical Vapor Deposition)",
+  "TSV": "svislý průchod křemíkem (Through-Silicon Via)",
+  "DUT": "testovaný obvod (Device Under Test)",
+  "VHDL": "jazyk pro popis číslicových obvodů",
+  "OVL": "knihovna hotových kontrol (Open Verification Library)",
+  "IEEE": "organizace vydávající technické normy",
+  "SVA": "assertions v SystemVerilogu (SystemVerilog Assertions)",
+  "SRC": "převodník vzorkovací frekvence (Sample Rate Converter)",
+  "IP": "hotový převzatý blok návrhu (Intellectual Property)",
+  "CRV": "náhodné testy s omezením (Constrained Random Verification)",
+  "I/O": "vstupní a výstupní",
+  "MOS": "struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor)",
+  "BAAB": "prokládání se společným těžištěm, stejné jako ABBA",
+  "AABB": "stejné prsty vedle sebe, těžiště se liší",
+  "STAGE1": "název uzlu na výstupu prvního stupně",
+  "NIS": "předchozí předmět Návrh integrovaných systémů (B2M34NIS)",
+  "NAIO": "předmět Návrh analogových integrovaných obvodů (B2M34NAIO)",
+  "IASA": "předmět B2M31IASA",
+  "FDFC": "plně diferenční skládaná kaskoda (Fully Differential Folded Cascode)",
+  "XOR": "výlučný součet, 1 při různých vstupech",
+  "GND": "zem",
+  "PLD": "programovatelný logický obvod (Programmable Logic Device)",
+  "AI": "otázka vytvořená umělou inteligencí, není z podkladů"
+ }
 }

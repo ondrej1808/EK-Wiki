@@ -33,6 +33,8 @@
 | **MI** | střední inverze (Moderate Inversion) |
 | **DC** | stejnosměrný (Direct Current) |
 | **WI** | slabá inverze (Weak Inversion) |
+| **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
+| **STAGE1** | název uzlu na výstupu prvního stupně |
 
 **Zdroje ke kapitole**
 
@@ -101,6 +103,12 @@ V písemce používej číslování přednášky a schéma vždy nakresli s popi
 | 2. stupeň | M11 (společný zdroj), M15 | zisk a rozkmit výstupu |
 | Kompenzace | $C_C$, $R_Z$ | stabilita, viz [kap. 6](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2F06-kompenzace-stabilita.md) |
 
+**Proč je neinvertující hradlo M2** (číslování přednášky, ve cvičení je to M5):
+
+![Neinvertující vstup krok za krokem](magistr/B2M34NAIO/img/karta-oz2-vstupy.svg)
+
+*Vlastní obrázek podle [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24); zeleně napětí, červeně proudy*
+
 **Neinvertující vstup** celého OZ je hradlo **M5** (strana STAGE1): M5 otevřu → STAGE1 klesne → M11 se otevře víc → OUT stoupne *[vlastní odvození podle* [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)*]*.
 
 $$
@@ -108,6 +116,12 @@ $$
 $$
 
 Zisk stupňů [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), celkový zisk [[13, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=6). Číslování je ze cvičení.
+
+**Náhradní obvod** (číslování přednášky, $r_{o7}$ je výstupní odpor M7, ve cvičení M15):
+
+![Náhradní obvod dvoustupňového OZ](magistr/B2M34NAIO/img/karta-oz2-nahradni.svg)
+
+*Vlastní obrázek podle [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26); zeleně napětí, červeně proudy*
 
 V decibelech se zisky **sčítají**: 50 dB + 30 dB = 80 dB, tj. 316 · 31,6 = 10⁴ *[vlastní odvození podle* [[13, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/C07-oz-80db.pdf&page=6)*]*.
 

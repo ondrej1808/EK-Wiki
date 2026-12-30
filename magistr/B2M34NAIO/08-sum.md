@@ -22,6 +22,9 @@
 | **WI** | slabá inverze (Weak Inversion) |
 | **SI** | silná inverze (Strong Inversion) |
 | **CDS** | dvojité korelované vzorkování (Correlated Double Sampling) |
+| **NAIO** | předmět Návrh analogových integrovaných obvodů (B2M34NAIO) |
+| **MOS** | struktura kov, oxid, polovodič; zkráceně i tranzistor MOSFET (Metal-Oxide-Semiconductor) |
+| **IASA** | předmět B2M31IASA |
 
 **Zdroje ke kapitole**
 

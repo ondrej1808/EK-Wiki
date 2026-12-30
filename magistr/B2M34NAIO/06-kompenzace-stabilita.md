@@ -75,6 +75,10 @@ $$
 
 **Příklad** (hodnoty z grafu v oddílu o Millerově kompenzaci): s $C_C$ je fáze při 0 dB asi −114°, takže $\Phi_M=180-114$ = **66°**. Bez $C_C$ je −178°, zbývají jen **2°** *[vlastní výpočet]*.
 
+![Odečet fázové jistoty z Bodeho grafu](magistr/B2M34NAIO/img/karta-pm-bode.svg)
+
+*Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
+
 **Představa:** je to vzdálenost od okraje útesu. 60° znamená klidné ustálení, 45° mírné zakmitání, několik stupňů dlouhé kmitání a 0° trvalé oscilace. Přednáška chce nejméně 45°, nejlépe 60° [[5, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=14).
 
 | PM | Chování |
@@ -85,6 +89,12 @@ $$
 | ≥ 76° | prakticky bez překmitu |
 
 Překmity platí pro ideální systém 2. řádu *[mimo podklady předmětu]*. Nejhorší případ je **sledovač**, F = 1 [[5, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17).
+
+**Totéž v komplexní rovině:** jistota je úhel, o který křivka mine bod −1, kde obvod kmitá.
+
+![Fázová jistota v komplexní rovině](magistr/B2M34NAIO/img/karta-pm-komplex.svg)
+
+*Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
 
 **Zdroje ke kapitole**
 
@@ -116,6 +126,10 @@ Dva uzly mají velkou impedanci, póly jsou blízko sebe a PM ≈ 0 [[5, s. 15]]
 
 Na obrázku $R_1,C_1$ = $R_I,C_I$ a $R_2,C_L$ = $R_{II},C_{II}$ z přednášky [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19).
 
+![Kde je kompenzace v náhradním obvodu](magistr/B2M34NAIO/img/karta-oz2-kompenzace.svg)
+
+*Vlastní obrázek podle [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); $R_Z$ je navíc*
+
 $C_C$ se Millerovým jevem tváří v uzlu I jako $C_C(1+g_{m6}R_{II})$ *[vlastní odvození podle* [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20)*]*. První pól klesne, druhý stoupne: **rozštěpení pólů** [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20). Z uzlových rovnic [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19):
 
 $$
@@ -144,9 +158,23 @@ Pro vzdálené póly $p_1\approx-1/a$, $p_2\approx-a/b$; platí-li $C_{II}>C_C>C
 | Šířka pásma | $GB=A_v\lvert p_1\rvert=\dfrac{g_{m1}}{C_C}$ | v rad/s, Hz po dělení $2\pi$ |
 | Zrcadlový pól a nula | $p_3=-\dfrac{g_{m3}}{C_3}$, $z_3=-\dfrac{2g_{m3}}{C_3}$, $C_3\approx C_{gs3}+C_{gs4}$ | obvykle ≫ GB, malý vliv |
 
+![Rozštěpení pólů v komplexní rovině](magistr/B2M34NAIO/img/karta-poly-rovina.svg)
+
+*Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
+
 > [!important] Proč je nula vpravo špatná
 >
 > Nula v pravé polorovině **zvedá zisk, ale fázi ubírá**, jako by to byl pól [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26), *[vlastní úvaha]*. Vzniká přímou cestou signálu přes $C_C$ dopředu, která na vysokých kmitočtech převáží invertující M6 *[vlastní úvaha]*.
+
+**Odkud se nula bere:** proud přes $C_C$ (v obrázku číslo 2) jde proti proudu tranzistoru M6 (číslo 1). Na kmitočtu nuly jsou stejně velké, proto $sC_Cv_1=g_{m6}v_1$ *[vlastní úvaha]*.
+
+![Dvě cesty signálu ve druhém stupni](magistr/B2M34NAIO/img/karta-nula-schema.svg)
+
+*Vlastní obrázek podle [[5, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18); zeleně napětí, červeně proudy*
+
+![Vliv nuly vpravo a vlevo na zisk a fázi](magistr/B2M34NAIO/img/karta-nula-bode.svg)
+
+*Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
 
 ### Fázová bezpečnost a volba $C_C$
 
@@ -192,11 +220,15 @@ $$
 
 Hodnoty $g_{m1}$, $g_{m6}$, proudy a $\lambda$ jsou z [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14), zbytek *[vlastní výpočet]*.
 
+![Póly a fázová jistota bez kompenzace a s ní](magistr/B2M34NAIO/img/karta-poly-bode.svg)
+
+*Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
+
 **Jak graf číst:** každý pól ubere až 90° fáze. Bez $C_C$ oba póly uberou skoro celých 180° dřív, než zisk klesne na 0 dB, a na bezpečnost nic nezbude. S $C_C$ do 0 dB působí naplno jen první pól, druhý leží až za ním. **Cena je menší šířka pásma,** stejnosměrný zisk zůstane *[vlastní úvaha]*.
 
 **Zdroje ke kapitole**
 
-- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=16), [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 20–22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
+- [5] JAKOVENKO, J. *Dvoustupňový operační zesilovač*: [[5, s. 16]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=16), [[5, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18), [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19), [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 20–22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20), [[5, s. 26]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=26)
 - [6] JAKOVENKO, J. *Návrh operačního zesilovače s unipolárními tranzistory*: [[6, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=4), [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), [[6, s. 10]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=10), [[6, s. 14]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=14)
 
 Úplné záznamy: [Seznam literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md).
@@ -421,6 +453,20 @@ $$
 - $R_Z=1/g_{m6}$ → nula v nekonečnu (zmizí) *[vlastní výpočet]*.
 - $R_Z>1/g_{m6}$ → nula vlevo, **přidává fázi** *[vlastní výpočet]*.
 - $R_Z=\dfrac{C_L+C_C}{g_{m6}C_C}$ → nula vykrátí $p_2$ (citlivé na rozptyl) *[vlastní výpočet]*.
+
+![Nulovací odpor v sérii s kompenzačním kondenzátorem](magistr/B2M34NAIO/img/karta-rz-schema.svg)
+
+*Vlastní obrázek podle [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); $R_Z$ je navíc; zeleně napětí, červeně proudy*
+
+![Poloha nuly podle velikosti nulovacího odporu](magistr/B2M34NAIO/img/karta-rz-rovina.svg)
+
+*Vlastní obrázek podle [[5, s. 19]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=19); $R_Z$ je navíc*
+
+![Zisk a fáze pro tři velikosti nulovacího odporu](magistr/B2M34NAIO/img/karta-rz-bode.svg)
+
+*Vlastní výpočet pro příklad z přednášky 06; $C_I$ = 0,2 pF je můj odhad*
+
+V tomto příkladu je $1/g_{m6}$ asi 1,06 kΩ a $\Phi_M$ vyjde 66° bez $R_Z$, 72° pro $R_Z=1/g_{m6}$ a 77° pro $R_Z=2/g_{m6}$. Další pól, který $R_Z$ přidá na vysokém kmitočtu, graf zanedbává *[vlastní výpočet]*.
 
 $R_Z$ se dělá MOSFETem v triodové oblasti, který sleduje $g_{m6}$ přes PVT. Alternativy: kaskódová (Ahujova) kompenzace nebo sledovač v cestě $C_C$ *[mimo podklady předmětu]*.
 
