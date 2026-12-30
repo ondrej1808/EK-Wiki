@@ -74,18 +74,29 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Bodové operace:** identita, rotace o $360°/n$ ($n = 1, 2, 3, 4, 6$), reflexe (zrcadlení v rovině), inverze (symetrie přes bod), rotační inverze.\n- **S posunem:** translace, šroubová osa (rotace + posun), skluzová rovina (zrcadlení + posun)."
+     "text": "- **Symetrie podle bodu = inverze:** všem souřadnicím se změní znaménko, $(x,y,z) \\to (-x,-y,-z)$. Každý atom přejde do protějšího bodu [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [P01, s. 24](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=24). **Příklad:** NaCl, křemík (střed leží uprostřed vazby Si–Si). Nemá ji GaAs [mimo podklady předmětu].\n- **Symetrie podle přímky = rotace:** po otočení krystalu kolem osy o $360°/n$ vypadá krystal stejně, $n = 1, 2, 3, 4, 6$ [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20). Chybí $n = 5$: z pravidelných pětiúhelníků nejde beze zbytku složit mřížka [mimo podklady předmětu]. **Příklad:** NaCl a Cu podél [100] $n = 4$, Si podél [111] $n = 3$, vrstva grafenu $n = 6$ [mimo podklady předmětu].\n- **Symetrie podle roviny = reflexe:** zrcadlení, změní se znaménko souřadnice kolmé na rovinu, $(x,y,z) \\to (x,y,-z)$ [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [P01, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=23). **Příklad:** NaCl podle roviny (100), GaAs podle roviny (110). Nemá ji křemen [mimo podklady předmětu].\n- **Další bodové operace:** identita ($n = 1$, krystal se nezmění) [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), rotační inverze (rotace + inverze) [zdroj 19, s. 29](pdfviewer.html?file=magistr/B2M34EPL/pdf/X-bodove-grupy-en.pdf&page=29).\n- **S posunem:** translace, šroubová osa (rotace + posun), skluzová rovina (zrcadlení + posun) [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [P01, s. 25](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=25), [P01, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=28).\n\nVlastní vizualizace podle [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)",
+     "image": {
+      "src": "magistr/B2M34EPL/img/operace-symetrie.svg"
+     }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "inverze: symetrie přes bod\nreflexe: symetrie přes rovinu\nrotace: symetrie přes rotační osu\n\n*Zdroj: [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)*",
+     "text": "Původní obrázek z přednášky ke všem třem bodovým operacím [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)"
+    },
+    {
+     "title": "",
+     "text": "Převzato z [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-4729d78f76c8867efe4b1bd6607a0a7c22e9f2a4.jpg"
      }
     },
     {
-     "title": "✔ Dle přednášky (P01, s. 20–28)",
-     "text": "Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **reflexe** (zrcadlová rovina), **inverze** (střed symetrie), **rotační inverze** (rotace + inverze). V krystalu navíc **translace** a jejich kombinace: **šroubová osa** (rotace + posun) a **skluzová rovina** (zrcadlení + posun).\n\n**Proč jen $n = 1, 2, 3, 4, 6$:** otočení musí převést mřížku samu na sebe → $2\\cos\\varphi$ musí být celé číslo → $\\varphi = 0, 60, 90, 120, 180°$. Pětičetná osa nejde sloučit s translační periodicitou (jen kvazikrystaly).\n\n**Počty:** 7 krystalových soustav, 14 Bravaisových mřížek, 32 bodových grup, 230 prostorových grup. Krystal **se středem symetrie nemůže být piezoelektrický**.\n\n*Zdroj: [P01, s. 20–28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20)*"
+     "title": "✔ Příklady ke každé symetrii",
+     "text": "- **Inverze:** NaCl (střed v každém iontu), Si (uprostřed vazby Si–Si). Chybí: GaAs: na jednom konci vazby je Ga, na druhém As. [mimo podklady předmětu]\n- **Rotace** $n = 2$: rombická síra (3 kolmé osy). Chybí: triklinické krystaly. [mimo podklady předmětu]\n- **Rotace** $n = 3$: Si, GaAs a NaCl podél [111], křemen podél osy $c$. Chybí: rombická síra. [mimo podklady předmětu]\n- **Rotace** $n = 4$: NaCl, Cu, W podél [100]. Chybí: GaAs: podél [100] je jen rotační inverze. [mimo podklady předmětu]\n- **Rotace** $n = 6$: vrstva grafenu, osa středem šestiúhelníku. Chybí: všechny kubické krystaly. [mimo podklady předmětu]\n- **Rotace** $n = 5$: žádný krystal s mřížkou, jen kvazikrystaly (Al–Mn). [mimo podklady předmětu]\n- **Reflexe:** NaCl podle (100), Si a GaAs podle (110). Chybí: křemen, proto má levou a pravou formu. [mimo podklady předmětu]\n- **Rotační inverze:** GaAs podél [100]: otočení o 90° + inverze prohodí 4 vazby atomu. [mimo podklady předmětu]\n- **Translace:** každý ideální krystal, posun o mřížkový vektor. Chybí: sklo (amorfní látka). [mimo podklady předmětu]\n- **Šroubová osa:** křemen podél $c$: otočení o 120° + posun o $c/3$. [mimo podklady předmětu]\n- **Skluzová rovina:** Si: rovnoběžně s (100), zrcadlení + posun. [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Dle přednášky",
+     "text": "Bodové operace: **identita**, **rotace** o $360°/n$ ($n = 1, 2, 3, 4, 6$), **reflexe** (zrcadlová rovina), **inverze** (střed symetrie) [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20), [P01, s. 30](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=30), **rotační inverze** (rotace + inverze) [zdroj 19, s. 29](pdfviewer.html?file=magistr/B2M34EPL/pdf/X-bodove-grupy-en.pdf&page=29). V krystalu navíc **translace** a jejich kombinace: **šroubová osa** (rotace + posun) a **skluzová rovina** (zrcadlení + posun) [P01, s. 25](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=25), [P01, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=28).\n\n**Proč jen $n = 1, 2, 3, 4, 6$:** otočení musí převést mřížku samu na sebe → $2\\cos\\varphi$ musí být celé číslo → $\\varphi = 0, 60, 90, 120, 180°$. Pětičetná osa nejde sloučit s translační periodicitou (jen kvazikrystaly) [mimo podklady předmětu].\n\n**Počty:** 7 krystalových soustav [P01, s. 33](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=33), 14 Bravaisových mřížek [P01, s. 39](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=39), 32 bodových grup, 230 prostorových grup [P01, s. 30](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=30). Krystal **se středem symetrie nemůže být piezoelektrický** [mimo podklady předmětu]."
     },
     {
      "title": "📖 Slidy",
@@ -102,25 +113,51 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "**Kubická soustava:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Má nejvyšší symetrii (4 trojčetné osy podél tělesových úhlopříček) a tři Bravaisovy mřížky: prostou (P), prostorově centrovanou (BCC) a plošně centrovanou (FCC).\n\n*Překresleno podle: [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)*",
+     "text": "**Kubická soustava:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Má nejvyšší symetrii (4 trojčetné osy podél tělesových úhlopříček) [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37) a tři Bravaisovy mřížky: prostou (P), prostorově centrovanou (BCC) a plošně centrovanou (FCC) [P01, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34).\n\nPřekresleno podle [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-kubicka.svg"
      }
     },
     {
-     "title": "📝 Vysvětlení",
-     "text": "Nejjednodušší volba je **kubická** soustava (krychle). Úhel $\\alpha$ svírají hrany $b$ a $c$, úhel $\\beta$ hrany $a$ a $c$, úhel $\\gamma$ hrany $a$ a $b$.\n\nPřehled všech soustav:"
+     "title": "",
+     "text": "**4 trojčetné osy:** krychli otočíme kolem tělesové úhlopříčky o 120° a kryje se s původní polohou. Za otáčku se to stane 3× (**trojčetná**) a úhlopříčky jsou **4** [vlastní úvaha]."
     },
     {
      "title": "",
-     "text": "- **Triklinická:** $a \\neq b \\neq c$, $\\alpha \\neq \\beta \\neq \\gamma \\neq 90°$; bez symetrie\n- **Monoklinická:** $a \\neq b \\neq c$, $\\alpha = \\gamma = 90°$, $\\beta \\neq 90°$; jedna 2-četná osa\n- **Ortorombická:** $a \\neq b \\neq c$, $\\alpha = \\beta = \\gamma = 90°$; 3 kolmé 2-četné osy\n- **Tetragonální:** $a = b \\neq c$, $\\alpha = \\beta = \\gamma = 90°$; 4-četná osa\n- **Trigonální:** $a = b = c$, $\\alpha = \\beta = \\gamma \\neq 90°$; 3-četná osa\n- **Hexagonální:** $a = b \\neq c$, $\\alpha = \\beta = 90°$, $\\gamma = 120°$; 6-četná osa\n- **Kubická:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$; 4 trojčetné osy\n\n*Překresleno podle: [P01, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36); [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37); [P01, s. 38](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)*",
+     "text": "Vlastní vizualizace podle [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)",
+     "image": {
+      "src": "magistr/B2M34EPL/img/osy-kubicka.svg"
+     }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": "Nejjednodušší volba je **kubická** soustava (krychle). Úhel $\\alpha$ svírají hrany $b$ a $c$, úhel $\\beta$ hrany $a$ a $c$, úhel $\\gamma$ hrany $a$ a $b$ [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37).\n\nPřehled všech soustav:"
+    },
+    {
+     "title": "",
+     "text": "Překresleno podle [P01, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36); [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37); [P01, s. 38](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-soustavy.svg"
      }
     },
     {
-     "title": "✔ Dle přednášky (P01, s. 37)",
-     "text": "Kubická soustava: $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$. Bravaisovy mřížky: prostá (P), prostorově centrovaná (BCC/I), plošně centrovaná (FCC/F). Nejvyšší symetrie (4 trojčetné osy podél tělesových úhlopříček).\n\n*Zdroj: [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)*"
+     "title": "",
+     "text": "- **Triklinická:** $a \\neq b \\neq c$, $\\alpha \\neq \\beta \\neq \\gamma \\neq 90°$; bez symetrie [P01, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36)\n- **Monoklinická:** $a \\neq b \\neq c$, $\\alpha = \\gamma = 90°$, $\\beta \\neq 90°$; jedna 2-četná osa [P01, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34), [P01, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36)\n- **Ortorombická:** $a \\neq b \\neq c$, $\\alpha = \\beta = \\gamma = 90°$; 3 kolmé 2-četné osy [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)\n- **Tetragonální:** $a = b \\neq c$, $\\alpha = \\beta = \\gamma = 90°$; 4-četná osa [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)\n- **Trigonální:** $a = b = c$, $\\alpha = \\beta = \\gamma \\neq 90°$; 3-četná osa [P01, s. 38](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)\n- **Hexagonální:** $a = b \\neq c$, $\\alpha = \\beta = 90°$, $\\gamma = 120°$; 6-četná osa [P01, s. 38](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)\n- **Kubická:** $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$; 4 trojčetné osy [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)"
+    },
+    {
+     "title": "✔ Osy symetrie ostatních soustav",
+     "text": "$n$-četná osa: po otočení o $360°/n$ se mřížka kryje s původní polohou [P01, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=20). Tělesová úhlopříčka je osou symetrie jen u kubické a trigonální soustavy, u ostatních vede osa podél hrany buňky [vlastní úvaha]."
+    },
+    {
+     "title": "",
+     "text": "Vlastní vizualizace podle [P01, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=36); [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37); [P01, s. 38](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=38)",
+     "image": {
+      "src": "magistr/B2M34EPL/img/osy-ostatni.svg"
+     }
+    },
+    {
+     "title": "✔ Dle přednášky",
+     "text": "Kubická soustava: $a = b = c$, $\\alpha = \\beta = \\gamma = 90°$ [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37). Bravaisovy mřížky: prostá (P), prostorově centrovaná (BCC/I), plošně centrovaná (FCC/F). Nejvyšší symetrie (4 trojčetné osy podél tělesových úhlopříček) [P01, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=34), [P01, s. 37](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=37)."
     },
     {
      "title": "📖 Slidy",
@@ -137,14 +174,25 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "- **Hexagonální těsné uspořádání (hcp):** vrstvy ABABAB\n- **Kubické těsné uspořádání (fcc):** vrstvy ABCABC\n\nObě mají zaplnění 74 % a 12 nejbližších sousedů.\n\n*Překresleno podle: [P01, s. 62 – vrstvy](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62); [P01, s. 63 – buňka hcp](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=63); [P01, s. 54 – buňka fcc](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54)*",
+     "text": "- **Hexagonální těsné uspořádání (hcp):** vrstvy ABABAB [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62)\n- **Kubické těsné uspořádání (fcc):** vrstvy ABCABC [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62)\n\nObě mají zaplnění 74 % a 12 nejbližších sousedů [P01, s. 52](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=52).\n\nPřekresleno podle [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62); [P01, s. 63](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=63); [P01, s. 54](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54)",
      "image": {
       "src": "magistr/B2M34EPL/img/tikz-nejtesnejsi.svg"
      }
     },
     {
+     "title": "",
+     "text": "Vlastní vizualizace podle [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62); [P01, s. 63](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=63); [P01, s. 54](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=54)",
+     "image": {
+      "src": "magistr/B2M34EPL/img/nejtesnejsi-3d.svg"
+     }
+    },
+    {
      "title": "📝 Vysvětlení",
-     "text": "Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů):\n- **hexagonální těsné uspořádání (hcp)** – vrstvy **ABABAB**\n- **kubické těsné uspořádání (fcc)** – vrstvy **ABCABC**\n\nPro srovnání: čtvercové vrstvy nejsou nejtěsnější, řazení AAAA dá prostou kubickou mřížku a ABAB mřížku BCC."
+     "text": "Dvě možnosti (koule zaplní 74 % objemu, 12 nejbližších sousedů) [P01, s. 52](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=52):  \n- **hexagonální těsné uspořádání (hcp)** – vrstvy **ABABAB** [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62)  \n- **kubické těsné uspořádání (fcc)** – vrstvy **ABCABC** [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62)\n\nPro srovnání: čtvercové vrstvy nejsou nejtěsnější, řazení AAAA dá prostou kubickou mřížku a ABAB mřížku BCC [P01, s. 62](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=62)."
+    },
+    {
+     "title": "✔ Příklad z praxe: lopatky leteckého motoru",
+     "text": "- **Turbína (horká část): fcc.** Niklová superslitina, fcc základ γ s vytvrzujícími částicemi γ′ (Ni₃Al, uspořádaná struktura odvozená z fcc). [mimo podklady předmětu]\n- **Monokrystal:** lopatka bývá odlitá jako jeden krystal, podélnou osou ve směru [001]. Nemá hranice zrn, a proto se za vysoké teploty méně deformuje tečením (creep). Směr [001] má navíc nízký modul pružnosti, takže je menší tepelné pnutí. [mimo podklady předmětu]\n- **Ventilátor a kompresor (chladnější část): hlavně hcp.** Titanová slitina Ti-6Al-4V: převažuje fáze α (hcp), zbytek je fáze β (bcc). Novější lopatky ventilátoru bývají i z uhlíkového kompozitu. [mimo podklady předmětu]"
     },
     {
      "title": "📖 Slidy",
@@ -910,18 +958,45 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Matice $M$ vyjadřuje mřížkové vektory **rekonstruovaného povrchu** $\\vec b_1, \\vec b_2$ pomocí vektorů **ideálního povrchu** $\\vec a_1, \\vec a_2$:\n$$\\begin{pmatrix}\\vec b_1\\\\ \\vec b_2\\end{pmatrix} = \\begin{pmatrix}m_{11}&m_{12}\\\\ m_{21}&m_{22}\\end{pmatrix}\\begin{pmatrix}\\vec a_1\\\\ \\vec a_2\\end{pmatrix}$$\nNapř. rekonstrukce $(2\\times2)$: $M = \\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$."
+     "text": "Matice $M$ vyjadřuje mřížkové vektory **rekonstruovaného povrchu** $\\vec b_1, \\vec b_2$ pomocí vektorů **ideálního povrchu** $\\vec a_1, \\vec a_2$ [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35):$$\\begin{pmatrix}\\vec b_1\\\\ \\vec b_2\\end{pmatrix} = \\begin{pmatrix}m_{11}&m_{12}\\\\ m_{21}&m_{22}\\end{pmatrix}\\begin{pmatrix}\\vec a_1\\\\ \\vec a_2\\end{pmatrix}$$Např. rekonstrukce $(2\\times2)$: $M = \\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$ [P06a, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36)."
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "*Zdroj: [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35)*",
+     "text": ""
+    },
+    {
+     "title": "✔ K čemu to je",
+     "text": "Je to stručný zápis, **jak jsou uspořádané atomy na povrchu krystalu**. Povrch vypadá jinak než vnitřek: povrchovým atomům chybí sousedé, proto se přeskupí [P06a, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34). Když se tím změní i krok, po kterém se vzor opakuje, jde o **rekonstrukci** [P06a, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34). Když se změní jen délky vazeb a krok zůstane, jde o **relaxaci** [P06a, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34)."
+    },
+    {
+     "title": "✔ Příklad: povrch Si(100)",
+     "text": "Vlastní obrázek podle [P06a, s. 34](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=34), hodnoty pro Si [mimo podklady předmětu]",
+     "image": {
+      "src": "magistr/B2M34EPL/img/rekonstrukce-si100.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "- **Před:** každý povrchový atom má 2 volné (nenasycené) vazby, což je energeticky nevýhodné. [mimo podklady předmětu]\n- **Po:** sousední atomy se spojí do dvojic (dimerů) a každému zbude 1 volná vazba. [mimo podklady předmětu]\n- **Zápis:** v jednom směru se vzor opakuje až po dvou atomech, proto (2×1) a $M = \\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$. [vlastní úvaha]"
+    },
+    {
+     "title": "✔ Jak číst matici",
+     "text": "- $\\vec a_1, \\vec a_2$ = krok opakování na **ideálním** (nezměněném) povrchu [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).\n- $\\vec b_1, \\vec b_2$ = **skutečný** krok opakování na rekonstruovaném povrchu [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).\n- Řádek matice říká, kolik kroků $\\vec a_1$ a $\\vec a_2$ je v jednom kroku $\\vec b$ [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).\n- Nezměněný povrch (1×1) má $M = \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35)."
+    },
+    {
+     "title": "",
+     "text": "Převzato z [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35)",
      "image": {
       "src": "magistr/B2M34EPL/img/paste-63a2c5c8521ed804a804d9da09ab8b746219a9e0.jpg"
      }
     },
     {
      "title": "",
-     "text": "Matice $M$ vyjadřuje mřížkové vektory **rekonstruovaného povrchu** $\\vec b_1, \\vec b_2$ pomocí vektorů **ideálního povrchu** $\\vec a_1, \\vec a_2$ ([P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35)):\n$\\vec b_1 = m_{11}\\vec a_1 + m_{12}\\vec a_2$, $\\vec b_2 = m_{21}\\vec a_1 + m_{22}\\vec a_2$.\nNapř. rekonstrukce $(2\\times2)$: $M = \\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$. Alternativa: Woodova notace $p/c(\\tfrac{b_1}{a_1}\\times\\tfrac{b_2}{a_2})R\\theta$-X ([P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35), příklady [P06a, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36))."
+     "text": "Po složkách: $\\vec b_1 = m_{11}\\vec a_1 + m_{12}\\vec a_2$, $\\vec b_2 = m_{21}\\vec a_1 + m_{22}\\vec a_2$ [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35). Plocha rekonstruované buňky vůči původní je $|\\det M|$ [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35).\n\nDalší příklad: $(\\sqrt2\\times\\sqrt2)R45°$ má $M = \\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}$ [P06a, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36). První řádek znamená $\\vec b_1 = \\vec a_1 + \\vec a_2$ [P06a, s. 36](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=36). To je úhlopříčka čtverce, proto délka $\\sqrt2$ a natočení o 45°. [vlastní úvaha]\n\nAlternativou je Woodova notace $p/c(\\tfrac{b_1}{a_1}\\times\\tfrac{b_2}{a_2})R\\theta$-X [P06a, s. 35](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06a-poruchy.pdf&page=35), příklady [P06b, s. 1](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=1), [P06b, s. 2](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=2), [P06b, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P06b-poruchy-povrchy.pdf&page=3).\n\nWoodova notace jde použít, jen když jsou oba vektory natočené o stejný úhel, matice je obecnější. [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Kde se to používá",
+     "text": "- **Epitaxe:** nové atomy sedají na povrch, proto záleží na jeho uspořádání. Při růstu MBE se podle rekonstrukce pozná čistota a teplota povrchu. [mimo podklady předmětu]\n- **Měření:** difrakce elektronů (LEED, RHEED) ukáže body navíc a z nich se určí matice. [mimo podklady předmětu]\n- **Rozhraní a kontakty:** volné vazby tvoří na povrchu elektronové stavy, které zhoršují součástky. [mimo podklady předmětu]"
     },
     {
      "title": "📖 Slidy",
@@ -1126,15 +1201,34 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Určuje **intenzitu** difrakčních maxim: $I \\sim |F_{hkl}|^2$, $F_{hkl} = \\sum_j f_j\\,e^{-i\\vec G_{hkl}\\cdot\\vec r_j}$. Je-li $F = 0$, reflexe **vymizí**, i když splňuje Braggovu podmínku. Např. u BCC chybí reflexe s lichým $h + k + l$."
+     "text": "Určuje **intenzitu** difrakčních maxim: $I \\sim |F_{hkl}|^2$ [P03, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22), $F_{hkl} = \\sum_j f_j\\,e^{-i\\vec G_{hkl}\\cdot\\vec r_j}$ [P03, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20). Je-li $F = 0$, reflexe **vymizí**, i když splňuje Braggovu podmínku. Např. u BCC chybí reflexe s lichým $h + k + l$ [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).\n\nVlastní obrázek podle [P03, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20), [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23), [P03, s. 24](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24)",
+     "image": {
+      "src": "magistr/B2M34EPL/img/strukturni-faktor.svg"
+     }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Strukturní faktor udává intenzitu krystalem rozptýleného záření. Jedná se o součet amplitud vln rozptýlenými jednotlivými atomy v mřížce."
+     "text": ""
     },
     {
-     "title": "✔ Dle přednášky (P03, s. 20; P03, s. 23; P03, s. 24)",
-     "text": "$F_{hkl} = \\sum_j f_j\\, e^{-i\\vec G_{hkl}\\cdot\\vec r_j}$ (součet přes atomy báze, $f_j$ = atomový rozptylový faktor). Intenzita reflexe $I \\sim |F_{hkl}|^2$. **Projev:** některé reflexe dovolené Braggovou rovnicí **vymizí** ($F = 0$, systematická vyhasnutí), např. BCC: chybí reflexe s $h+k+l$ lichým; FCC: přítomny jen $h,k,l$ všechny sudé nebo všechny liché. Z vyhasnutí se určuje typ mřížky.\n\n*Zdroj: [P03, s. 20 – strukturní faktor](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20); [P03, s. 23 – BCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23); [P03, s. 24 – FCC](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24)*"
+     "title": "✔ Co je na obrázku",
+     "text": "- **Rozdělení rolí:** Braggova rovnice určuje, **kde** čára může být. Strukturní faktor určuje, **jak je silná** a jestli tam vůbec je [P03, s. 17](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=17), [P03, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22).\n- **Nahoře vlevo, BCC (100):** mezi rovinami rohových atomů leží přesně v polovině rovina středových atomů. Jejich vlna je posunutá o půl vlnové délky, obě vlny se odečtou a čára chybí [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).\n- **Nahoře vpravo, BCC (200):** posun je celá vlnová délka, vlny se sečtou. Amplituda je $2f$, intenzita $4f^2$ [P03, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22), [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).\n- **Dole:** tři mřížky se stejnou mřížkovou konstantou. Polohy možných čar jsou stejné, ale u BCC zbudou jen se sudým $h+k+l$ a u FCC jen se samými sudými nebo samými lichými indexy [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23), [P03, s. 24](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24).\n- **Použití:** podle toho, které čáry chybí, se pozná typ mřížky [P03, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=21). Železo (BCC) má čáry (110), (200), (211), ale ne (100) [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23). Měď (FCC) má první čáru (111). [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Výpočet pro BCC",
+     "text": "Buňka má 2 atomy: v rohu $(0,0,0)$ a ve středu $(\\tfrac12,\\tfrac12,\\tfrac12)$ [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).$$F_{hkl} = f\\left[1 + e^{-i\\pi(h+k+l)}\\right]$$[P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23)\n\n- (100): $1 + e^{-i\\pi} = 1 - 1 = 0$, čára chybí [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23).\n- (200): $1 + e^{-2i\\pi} = 1 + 1 = 2$, čára je silná [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23)."
+    },
+    {
+     "title": "✔ Co znamenají značky",
+     "text": "- $f_j$: atomový rozptylový faktor, jak silně rozptyluje atom $j$ [P03, s. 19](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=19). Roste s počtem elektronů atomu. [mimo podklady předmětu]\n- $\\vec r_j$: poloha atomu $j$ v buňce [P03, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20).\n- $\\vec G_{hkl}\\cdot\\vec r_j$: fázový posun vlny od atomu $j$. [vlastní úvaha]\n- $I$: intenzita, tedy jas bodu nebo výška čáry [P03, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22)."
+    },
+    {
+     "title": "✔ Definice",
+     "text": "Strukturní faktor zahrnuje vliv počtu, druhu a rozmístění atomů v buňce na intenzitu difraktovaného záření [P03, s. 17](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=17). Je to součet amplitud vln rozptýlených jednotlivými atomy buňky [P03, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20)."
+    },
+    {
+     "title": "✔ Dle přednášky",
+     "text": "$F_{hkl} = \\sum_j f_j\\, e^{-i\\vec G_{hkl}\\cdot\\vec r_j}$ (součet přes atomy báze, $f_j$ = atomový rozptylový faktor) [P03, s. 19](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=19), [P03, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20). Intenzita reflexe $I \\sim |F_{hkl}|^2$ [P03, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=22). **Projev:** některé reflexe dovolené Braggovou rovnicí **vymizí** ($F = 0$, systematická vyhasnutí), např. BCC: chybí reflexe s $h+k+l$ lichým [P03, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=23); FCC: přítomny jen $h,k,l$ všechny sudé nebo všechny liché [P03, s. 24](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=24). Z vyhasnutí se určuje typ mřížky [P03, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=21).\n\nV přednášce se strukturní faktor značí $S_{hkl}$ a znaménko v exponentu se mezi vzorci na jednom slidu liší [P03, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=20). Na intenzitu to nemá vliv. [vlastní úvaha]"
     },
     {
      "title": "📖 Slidy",
@@ -1370,35 +1464,93 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Lineární kombinace orbitalů s a p jednoho atomu, vzniknou nové rovnocenné orbitaly.\n- **sp³:** tetraedr, 109,5° (diamant, Si, CH₄)\n- **sp²:** rovina, 120° (grafit, grafen)\n- **sp:** přímka, 180° (acetylen, CO₂)",
+     "text": "Lineární kombinace orbitalů s a p jednoho atomu, vzniknou nové rovnocenné orbitaly [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21).\n- **sp³:** tetraedr, 109,5° (diamant, Si, CH₄) [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)\n- **sp²:** rovina, 120° (grafit, grafen) [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)\n- **sp:** přímka, 180° (acetylen, CO₂) [mimo podklady předmětu]\n\nVlastní výpočet a obrázek podle [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23), sp [mimo podklady předmětu]",
      "image": {
       "src": "magistr/B2M34EPL/img/hybrid-vse.jpg"
      }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Dojde k mixování orbitalů na jedné energetické úrovni vznikají tak sp orbitaly. Hybridní orbitaly vznikají když se elektrony z různých orbitalů dostanou na stejnou úroveň.\n\nTypy hybridizace:\nsp3: (a.k.a 3D struktura)\n\n*Vlastní výpočet, mimo přednášky: tvar orbitalů; hybridizace sp³: [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)*",
+     "text": ""
+    },
+    {
+     "title": "✔ Co je na obrázku",
+     "text": "- **Barevně:** hybridní orbitaly. Všechny u jednoho atomu jsou stejné a míří co nejdál od sebe, proto vycházejí úhly 109,5°, 120° a 180°. Tvoří vazby σ. [mimo podklady předmětu]\n- **Šedě:** orbitaly p, které se nesmíchaly. Tvoří vazby π [P02b, s. 20](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=20). U grafitu jsou jejich elektrony delokalizované a vedou proud ve vrstvě [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)."
+    },
+    {
+     "title": "✔ Proč u sp² a sp něco zbyde",
+     "text": "Uhlík má ve druhé vrstvě 1 orbital s a 3 orbitaly p, dohromady 4 [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21). Kolik se jich smíchá, tolik vznikne hybridních. [mimo podklady předmětu]\n\n- **sp³:** smíchá se s a 3× p, vzniknou 4 orbitaly, nezbyde nic [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21).\n- **sp²:** smíchá se s a 2× p, vzniknou 3 orbitaly, zbyde 1× p [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23).\n- **sp:** smíchá se s a 1× p, vzniknou 2 orbitaly, zbydou 2× p. [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Proč to atom dělá",
+     "text": "Uhlík má v základním stavu jen 2 nespárované elektrony, je tedy dvojvazný. Jeden elektron přejde z 2s do 2p a po hybridizaci má uhlík 4 stejné orbitaly, tedy 4 vazby [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21). Energie uvolněná dvěma vazbami navíc je větší než energie potřebná k přesunu elektronu. [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Zjednodušení v obrázku",
+     "text": "- **Velikost:** plocha spojuje místa, kde má vlnová funkce stejnou velikost. Je zvolená blízko maxima, aby šly laloky rozeznat. Skutečné orbitaly sahají dál a navzájem se prolínají. [mimo podklady předmětu]\n- **Malý lalok:** každý hybridní orbital má i malý lalok na opačné straně jádra. Ve 3D obrázcích chybí, vidět je v řezu níže. [mimo podklady předmětu]\n- **Úhly:** dívám se šikmo, proto úhly na papíře nevypadají přesně. [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Jak se to spočítalo ze Schrödingerovy rovnice",
+     "text": "Obrázky jsou vykreslené ze skutečných vlnových funkcí uhlíku. [mimo podklady předmětu]\n\n**1. Co se řeší:** elektron v poli jádra a ostatních elektronů. [mimo podklady předmětu]$$-\\frac{\\hbar^2}{2m}\\nabla^2\\psi+V(r)\\,\\psi=E\\,\\psi$$- $\\psi$: vlnová funkce, $|\\psi|^2$ je hustota pravděpodobnosti výskytu elektronu\n- $V(r)$ [J]: potenciální energie. Jádro přitahuje, ostatní elektrony odpuzují. Jejich vliv se bere jako průměrné pole (metoda LDA). [mimo podklady předmětu]\n- $E$ [J]: energie stavu\n\n**2. Rozdělení:** pole závisí jen na vzdálenosti $r$, takže vlnová funkce je součin části závislé na vzdálenosti a části závislé na směru. [mimo podklady předmětu]$$\\psi=R(r)\\cdot Y(\\vartheta,\\varphi)$$**3. Výpočet:** průměrné pole závisí na výsledných vlnových funkcích, proto se výpočet opakuje, dokud se pole nepřestane měnit. Tady stačilo 33 kroků. [vlastní výpočet, mimo podklady předmětu]\n\n- $E_{2s}=-13{,}7\\ \\mathrm{eV}$\n- $E_{2p}=-5{,}4\\ \\mathrm{eV}$\n\n**4. Smíchání:** z 2s a 2p se složí nový orbital. Čísla před nimi jsou odmocniny z podílů, pro sp³ je to ¼ s a ¾ p. [mimo podklady předmětu]$$\\psi_{sp^3}=\\tfrac{1}{2}\\,\\psi_{2s}+\\tfrac{\\sqrt{3}}{2}\\,\\psi_{2p}$$Na jedné straně jádra mají 2s a 2p stejné znaménko a sečtou se, vznikne velký lalok. Na druhé se odečítají a zbyde malý. [mimo podklady předmětu]\n\n**5. Úhel:** hybridní orbitaly jednoho atomu musí být nezávislé, jejich překryv je nulový. Z toho vyjde úhel $\\theta$ mezi nimi, kde $s$ je podíl orbitalu s. [mimo podklady předmětu]$$s+(1-s)\\cos\\theta=0$$$$\\cos\\theta=\\frac{-s}{1-s}$$- **sp³:** $s=\\tfrac14$, $\\cos\\theta=-\\tfrac13$, $\\theta=109{,}5^\\circ$\n- **sp²:** $s=\\tfrac13$, $\\cos\\theta=-\\tfrac12$, $\\theta=120^\\circ$\n- **sp:** $s=\\tfrac12$, $\\cos\\theta=-1$, $\\theta=180^\\circ$"
+    },
+    {
+     "title": "",
+     "text": "Vlastní výpočet a obrázek [mimo podklady předmětu]",
+     "image": {
+      "src": "magistr/B2M34EPL/img/hybrid-vypocet.jpg"
+     }
+    },
+    {
+     "title": "✔ Shrnutí",
+     "text": "Orbitaly s a p jednoho atomu mají různou energii. Hybridizací se energeticky sjednotí a vzniknou rovnocenné hybridní orbitaly: uhlík v základním stavu je dvojvazný, po excitaci a hybridizaci má 4 rovnocenné orbitaly sp³ [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21).\n  \nTypy hybridizace:  \n**sp³** (prostorové uspořádání):"
+    },
+    {
+     "title": "",
+     "text": "Tvar orbitalů: vlastní výpočet [mimo podklady předmětu], hybridizace sp³ [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)",
      "image": {
       "src": "magistr/B2M34EPL/img/hybrid-sp3.jpg"
      }
     },
     {
      "title": "",
-     "text": "sp2: (a.k.a 2d struktura)\n\n*Vlastní výpočet, mimo přednášky: tvar orbitalů; hybridizace sp²: [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*",
+     "text": "**sp²** (rovinné uspořádání):"
+    },
+    {
+     "title": "",
+     "text": "Tvar orbitalů: vlastní výpočet [mimo podklady předmětu], hybridizace sp² [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)",
      "image": {
       "src": "magistr/B2M34EPL/img/hybrid-sp2.jpg"
      }
     },
     {
      "title": "",
-     "text": "sp: (a.k.a 1d struktura)\n\n*Mimo přednášky: hybridizace sp na slidech není; princip: [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21)*",
+     "text": "**sp** (lineární uspořádání):"
+    },
+    {
+     "title": "",
+     "text": "Vlastní výpočet, hybridizace sp na slidech není [mimo podklady předmětu], princip [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21)",
      "image": {
       "src": "magistr/B2M34EPL/img/hybrid-sp.jpg"
      }
     },
     {
-     "title": "✔ Dle přednášky (P02b, s. 21; P02b, s. 22; P02b, s. 23; sp doplněno)",
-     "text": "Hybridizace = lineární kombinace s a p orbitalů jednoho atomu → nové rovnocenné orbitaly. **sp³** – 4 orbitaly, tetraedr 109,5° (diamant, Si, CH₄); **sp²** – 3 orbitaly v rovině 120° + 1 p (grafit, grafen, π vazby); **sp** – 2 orbitaly 180° (acetylen, CO₂).\n\n*Zdroj: [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21); [P02b, s. 22 – sp³](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22); [P02b, s. 23 – sp²](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*"
+     "title": "✔ Dle přednášky",
+     "text": "- **sp³:** 4 orbitaly, úhel 109° 28′: diamant, CH₄ [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22). Stejně i Si [P02b, s. 17](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=17), [P01, s. 56](pdfviewer.html?file=magistr/B2M34EPL/pdf/P01-krystaly.pdf&page=56).\n- **sp²:** 3 orbitaly v rovině po 120° a jeden zbylý 2p, jehož delokalizované elektrony vedou proud ve vrstvě: grafit [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23).\n- **sp:** 2 orbitaly, 180°: acetylen, CO₂ [mimo podklady předmětu]."
+    },
+    {
+     "title": "✔ DLC (bonus): grafen, grafit a benzen",
+     "text": "Ke zkoušce to není nutné, ale ukazuje to, co hybridizace dělá s materiálem. [vlastní úvaha]"
+    },
+    {
+     "title": "",
+     "text": "Vlastní obrázek podle [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23), hodnota 0,335 nm [mimo podklady předmětu]",
+     "image": {
+      "src": "magistr/B2M34EPL/img/grafen-grafit.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "- **Grafen je rovný**, protože uhlík je sp² a všechny tři vazby leží v rovině po 120° [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23). Je to jedna vrstva atomů. Orbitaly p z ní ale trčí nahoru a dolů a skutečný list je jemně zvlněný. [mimo podklady předmětu]\n- **Ze sp³ vyjde cikcak:** úhel 109° 28′ [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22) se do roviny nevejde, atomy jdou střídavě nahoru a dolů. Je to jedna vrstva diamantu. [mimo podklady předmětu]\n- **Grafit jsou vrstvy grafenu na sobě.** Uvnitř vrstvy drží silné vazby σ a π, mezi vrstvami jen slabé van der Waalsovy síly. Šedé orbitaly p vrstvy k sobě nevážou, na vzdálenost 0,335 nm se skoro nepřekrývají. [mimo podklady předmětu]\n- **Důsledky:** vrstvy grafitu po sobě kloužou (tužka) a jdou odlupovat lepicí páskou (tak byl získán grafen). Podél vrstev vede grafit mnohem lépe než kolmo na ně. [mimo podklady předmětu]\n- **Benzen:** 6 uhlíků sp² v kruhu, každý má jeden orbital p. Těch 6 elektronů patří celému kruhu, tvoří oblak nad ním a pod ním [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23). Neběhají mezi polohami ortho a para, to jsou jen názvy pro polohu dvou skupin na kruhu. [mimo podklady předmětu]\n- **Důkaz u benzenu:** všechny vazby v kruhu mají stejnou délku 139 pm [mimo podklady předmětu], tedy mezi jednoduchou (154 pm) a dvojnou (133 pm) [P02b, s. 24](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=24)."
     },
     {
      "title": "📖 Slidy",
