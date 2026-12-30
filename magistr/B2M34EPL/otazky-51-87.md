@@ -118,11 +118,22 @@ $$U_H \approx 0{,}62\ \mathrm{mV}$$
 >
 > Si je **nepřímý** polovodič, $E_g \approx 1{,}12$ eV [[10, s. 46]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46). Maximum valenčního pásu (lehké a těžké díry) je v bodě $\Gamma$ ($k = 0$), minimum vodivostního pásu mimo $\Gamma$ ve směru [100] blízko bodu $X$ [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [[4, s. 8]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8).
 >
-> ![](magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png)
+> ![](magistr/B2M34EPL/img/ek-si-popis.svg)
 >
-> *Převzato z* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)
+> *Vlastní výpočet pro křemík, stejné čáry jako* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)
 
 **📝 Vysvětlení**
+
+**✔ Co znamená která čára (Si)**
+
+- **Modrá:** nejnižší vodivostní pás. Volné elektrony sedí na jeho dně, kousek před bodem X [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).
+- **Šedé:** vyšší vodivostní pásy. Za běžných podmínek jsou prázdné, ke zkoušce je kreslit nemusíš. *[vlastní úvaha]*
+- **Oranžová:** těžké díry. Je plochá, proto velká efektivní hmotnost [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28).
+- **Zelená:** lehké díry. Je strmá, proto malá efektivní hmotnost [[10, s. 28]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28).
+- **Chybí odštěpený pás:** leží jen 0,044 eV pod vrcholem, v tomto měřítku by splynul se zelenou. *[mimo podklady předmětu]*
+- **Šedá plocha:** zakázaný pás, žádné dovolené stavy. *[mimo podklady předmětu]*
+
+Levá a pravá půlka jsou **tytéž pásy ve dvou směrech** krystalu: vlevo [111], vpravo [100] [[10, s. 19]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19).
 
 **✔ Jak číst graf E(k)**
 
@@ -168,11 +179,24 @@ Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\Gamma$ 
 >
 > GaAs je **přímý** polovodič, $E_g \approx 1{,}43$ eV [[10, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=3). Minimum vodivostního i maximum valenčního pásu (lehké a těžké díry) jsou v bodě $\Gamma$ ($k = 0$) [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Výš leží boční doliny $L$ a $X$ [[11, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3).
 >
-> ![](magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png)
+> ![](magistr/B2M34EPL/img/ek-gaas-popis.svg)
 >
-> *Převzato z* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)
+> *Vlastní výpočet pro GaAs, stejné čáry jako* [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)
 
 **📝 Vysvětlení**
+
+**✔ Co znamená která čára (GaAs)**
+
+- **Modrá:** nejnižší vodivostní pás. Má tři doliny: hlavní v Γ, vedlejší v L a poblíž X [[11, s. 3]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3).
+- **Šedé:** vyšší vodivostní pásy. Za běžných podmínek jsou prázdné, ke zkoušce je kreslit nemusíš. *[vlastní úvaha]*
+- **Oranžová:** těžké díry [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).
+- **Zelená:** lehké díry. S oranžovou se dotýká v Γ a hned vedle klesá rychleji. Dál od Γ běží těsně pod ní [[10, s. 44]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).
+- **Fialová:** odštěpený pás. Jeho vrchol leží asi 0,34 eV pod ostatními, díry v něm skoro nejsou. *[mimo podklady předmětu]*
+- **Šedá plocha:** zakázaný pás, žádné dovolené stavy. *[mimo podklady předmětu]*
+
+**Proč se fialová odtrhla:** spin elektronu je magneticky svázaný s jeho pohybem kolem jádra (spin-orbitální vazba). U těžších atomů je vazba silnější, proto je odštěpení v GaAs asi 8krát větší než v Si. *[mimo podklady předmětu]*
+
+**Lehké a těžké díry rozlišuj podle zakřivení přímo u Γ**, tam díry opravdu jsou. *[vlastní úvaha]*
 
 **✔ Srovnání s křemíkem**
 

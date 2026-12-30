@@ -1806,18 +1806,41 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Si je **nepřímý** polovodič, $E_g \\approx 1{,}12$ eV. Maximum valenčního pásu (lehké a těžké díry) je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu mimo $\\Gamma$ ve směru [100] blízko bodu $X$.\n\n*Zdroj: [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)*",
+     "text": "Si je **nepřímý** polovodič, $E_g \\approx 1{,}12$ eV [P07, s. 46](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46). Maximum valenčního pásu (lehké a těžké díry) je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu mimo $\\Gamma$ ve směru [100] blízko bodu $X$ [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [P03, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8).\n\nVlastní výpočet pro křemík, stejné čáry jako [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)",
      "image": {
-      "src": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png"
+      "src": "magistr/B2M34EPL/img/ek-si-popis.svg"
      }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu leží mimo $\\Gamma$ ve směru [100] blízko bodu $X$ (~85 % cesty, 6 ekvivalentních minim – „doliny“). $E_g \\approx 1{,}12$ eV (300 K). Ve valenčním pásu v $\\Gamma$ degenerují pásy **lehkých a těžkých děr** (+ odštěpený pás). Optický přechod vyžaduje účast fononu."
+     "text": ""
     },
     {
-     "title": "Zdroj",
-     "text": "[P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44); [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3)"
+     "title": "✔ Co znamená která čára (Si)",
+     "text": "- **Modrá:** nejnižší vodivostní pás. Volné elektrony sedí na jeho dně, kousek před bodem X [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).\n- **Šedé:** vyšší vodivostní pásy. Za běžných podmínek jsou prázdné, ke zkoušce je kreslit nemusíš. [vlastní úvaha]\n- **Oranžová:** těžké díry. Je plochá, proto velká efektivní hmotnost [P07, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28).\n- **Zelená:** lehké díry. Je strmá, proto malá efektivní hmotnost [P07, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28).\n- **Chybí odštěpený pás:** leží jen 0,044 eV pod vrcholem, v tomto měřítku by splynul se zelenou. [mimo podklady předmětu]\n- **Šedá plocha:** zakázaný pás, žádné dovolené stavy. [mimo podklady předmětu]\n\nLevá a pravá půlka jsou **tytéž pásy ve dvou směrech** krystalu: vlevo [111], vpravo [100] [P07, s. 19](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19)."
+    },
+    {
+     "title": "✔ Jak číst graf E(k)",
+     "text": "Vlastní obrázek podle [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [P03, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8), tvar křivek je zjednodušený",
+     "image": {
+      "src": "magistr/B2M34EPL/img/ek-prime-neprime.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "- **Svisle** je energie elektronu, **vodorovně** vlnový vektor $k$ [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Není to poloha v krystalu. [vlastní úvaha]\n- **Γ** je $k = 0$. Doprava roste $k$ ve směru [100] k bodu X, doleva ve směru [111] k bodu L [P07, s. 19](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=19). Jsou to dva různé směry, proto graf není souměrný. [vlastní úvaha]\n- **Křivky** jsou dovolené stavy, **šedě** je zakázaný pás. Elektrony se drží na dně modré křivky, díry na vrcholu červených. [mimo podklady předmětu]\n- **Zakřivení určuje efektivní hmotnost:** úzká křivka = lehká částice, plochá = těžká [P07, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28)."
+    },
+    {
+     "title": "✔ Přímý a nepřímý polovodič",
+     "text": "- **Přímý (GaAs):** dno vodivostního pásu je přímo nad vrcholem valenčního, obojí v Γ [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). K přechodu stačí foton. [mimo podklady předmětu]\n- **Nepřímý (Si):** dno je posunuté směrem k X [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). K přechodu je potřeba foton i fonon. [mimo podklady předmětu]\n- **Proč fonon:** musí se zachovat energie i $k$. Foton má skoro nulové $k$, elektron proto posune jen svisle. Posun do strany dodá kmit mřížky. Takový přechod je málo pravděpodobný, a proto se křemík nehodí na LED. [mimo podklady předmětu]"
+    },
+    {
+     "title": "✔ Postup kreslení",
+     "text": "1. Osy $E$ a $k$, na vodorovné body L, Γ, X [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).\n2. Dva kopce valenčního pásu s vrcholem v Γ, užší jsou lehké díry [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).\n3. Vodivostní pás: u Si dno kousek před X, u GaAs v Γ [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).\n4. Vyznačit $E_g$ a přechod: u GaAs svisle, u Si svisle a do strany. [vlastní úvaha]"
+    },
+    {
+     "title": "✔ Hodnoty pro Si",
+     "text": "Si je **nepřímý** polovodič: maximum valenčního pásu je v bodě $\\Gamma$ ($k = 0$), minimum vodivostního pásu leží mimo $\\Gamma$ ve směru [100] blízko bodu $X$ [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3), [P03, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8) (~85 % cesty, 6 ekvivalentních minim – „doliny“) [mimo podklady předmětu]. $E_g \\approx 1{,}12$ eV (300 K) [P07, s. 46](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=46). Ve valenčním pásu v $\\Gamma$ degenerují pásy **lehkých a těžkých děr** (+ odštěpený pás) [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Optický přechod vyžaduje účast fononu [mimo podklady předmětu].\n\nPřevzato z [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44); [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3)"
     },
     {
      "title": "📖 Slidy",
@@ -1835,18 +1858,33 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}43$ eV. Minimum vodivostního i maximum valenčního pásu (lehké a těžké díry) jsou v bodě $\\Gamma$ ($k = 0$). Výš leží boční doliny $L$ a $X$.\n\n*Zdroj: [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)*",
+     "text": "GaAs je **přímý** polovodič, $E_g \\approx 1{,}43$ eV [P07, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=3). Minimum vodivostního i maximum valenčního pásu (lehké a těžké díry) jsou v bodě $\\Gamma$ ($k = 0$) [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Výš leží boční doliny $L$ a $X$ [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3).\n\nVlastní výpočet pro GaAs, stejné čáry jako [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44)",
      "image": {
-      "src": "magistr/B2M34EPL/img/slide-Ek-Si-GaAs.png"
+      "src": "magistr/B2M34EPL/img/ek-gaas-popis.svg"
      }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\\Gamma$ ($k = 0$), $E_g \\approx 1{,}43$ eV (300 K). Dolina $\\Gamma$ je úzká (malá $m^* \\approx 0{,}067\\,m_0$), výš leží boční doliny $L$ (~0,3 eV nad Γ) a $X$ s velkou efektivní hmotností. Valenční pás: lehké a těžké díry degenerované v $\\Gamma$. Přímý přechod → účinná emise světla (LED, lasery)."
+     "text": ""
     },
     {
-     "title": "Zdroj",
-     "text": "[P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44); [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3)"
+     "title": "✔ Co znamená která čára (GaAs)",
+     "text": "- **Modrá:** nejnižší vodivostní pás. Má tři doliny: hlavní v Γ, vedlejší v L a poblíž X [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3).\n- **Šedé:** vyšší vodivostní pásy. Za běžných podmínek jsou prázdné, ke zkoušce je kreslit nemusíš. [vlastní úvaha]\n- **Oranžová:** těžké díry [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).\n- **Zelená:** lehké díry. S oranžovou se dotýká v Γ a hned vedle klesá rychleji. Dál od Γ běží těsně pod ní [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44).\n- **Fialová:** odštěpený pás. Jeho vrchol leží asi 0,34 eV pod ostatními, díry v něm skoro nejsou. [mimo podklady předmětu]\n- **Šedá plocha:** zakázaný pás, žádné dovolené stavy. [mimo podklady předmětu]\n\n**Proč se fialová odtrhla:** spin elektronu je magneticky svázaný s jeho pohybem kolem jádra (spin-orbitální vazba). U těžších atomů je vazba silnější, proto je odštěpení v GaAs asi 8krát větší než v Si. [mimo podklady předmětu]\n\n**Lehké a těžké díry rozlišuj podle zakřivení přímo u Γ**, tam díry opravdu jsou. [vlastní úvaha]"
+    },
+    {
+     "title": "✔ Srovnání s křemíkem",
+     "text": "Vlastní obrázek podle [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), [P03, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8), tvar křivek je zjednodušený",
+     "image": {
+      "src": "magistr/B2M34EPL/img/ek-prime-neprime.svg"
+     }
+    },
+    {
+     "title": "",
+     "text": "Jak graf číst a jak ho nakreslit, je popsáno v otázce 53. [vlastní úvaha]"
+    },
+    {
+     "title": "✔ Hodnoty pro GaAs",
+     "text": "GaAs je **přímý** polovodič: minimum vodivostního pásu i maximum valenčního pásu jsou v bodě $\\Gamma$ ($k = 0$) [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44), $E_g \\approx 1{,}43$ eV [P07, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=3). Dolina $\\Gamma$ je úzká, má velké zakřivení, a proto malou efektivní hmotnost [P07, s. 28](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=28) ($m^* \\approx 0{,}067\\,m_0$ [mimo podklady předmětu]). Boční dolina leží 0,31 eV nad $\\Gamma$ [P03, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P03-reciproka-mrizka-difrakce.pdf&page=8). Lehké a těžké díry mají v $\\Gamma$ stejnou energii [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44). Přímý přechod dává účinnou emisi světla (LED, lasery) [mimo podklady předmětu].\n\nPřevzato z [P07, s. 44](pdfviewer.html?file=magistr/B2M34EPL/pdf/P07-pasovy-model.pdf&page=44); [P08, s. 3](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=3)"
     },
     {
      "title": "📖 Slidy",
@@ -1889,18 +1927,41 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála, pro $E = E_F$ má hodnotu 1; při 300 K je $k_BT \\approx 26$ meV. Použitelná je pro $E - E_F > 4k_BT$ jako aproximace Fermiho-Diracovy funkce.\n\n*Zdroj: [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)*",
+     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$Klesající exponenciála, pro $E = E_F$ má hodnotu 1 [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6); při 300 K je $k_BT \\approx 26$ meV. Použitelná je pro $E - E_F > 4k_BT \\approx 0{,}1$ eV jako aproximace Fermiho-Diracovy funkce [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), [P09, s. 5](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5).\n\nVlastní obrázek podle [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), [P09, s. 5](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5)",
+     "image": {
+      "src": "magistr/B2M34EPL/img/maxwell-boltzmann.svg"
+     }
+    },
+    {
+     "title": "📝 Vysvětlení",
+     "text": ""
+    },
+    {
+     "title": "✔ Jak ji nakreslit",
+     "text": "1. Vodorovně $E - E_F$, svisle $f(E)$. V bodě $E = E_F$ je hodnota 1 [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6).\n2. O každých $k_BT \\approx 26$ meV doprava klesne na 37 %: 1 → 0,37 → 0,14 → 0,05 → 0,02. [vlastní výpočet podle vzorce výše]\n3. Vlevo od $E_F$ roste nad 1 bez omezení [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6)."
+    },
+    {
+     "title": "✔ Co znamená",
+     "text": "Udává střední počet částic v jednom stavu s energií $E$. [mimo podklady předmětu] V jednom stavu může být nejvýš jeden elektron [P08, s. 5](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=5), hodnota nad 1 proto pro elektrony nemá smysl. Správná je Fermiho-Diracova funkce, ta má v $E_F$ hodnotu 0,5 a nad 1 se nedostane [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6)."
+    },
+    {
+     "title": "✔ Proč se přesto používá",
+     "text": "Od $4k_BT \\approx 0{,}1$ eV nad $E_F$ se obě funkce liší o méně než 2 %. [vlastní výpočet podle vzorce výše] Exponenciála se snadno integruje a vychází z ní $n_0 = N_c e^{-(E_c - E_F)/k_BT}$ [P08, s. 11](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=11)."
+    },
+    {
+     "title": "✔ Shrnutí",
+     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$Klesající exponenciála [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), v semilogaritmickém měřítku přímka se sklonem $-1/k_BT$ [vlastní úvaha]. Pro $E = E_F$ dává 1, pro $E < E_F$ by vycházela > 1 [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6). Je to tedy jen aproximace Fermiho-Diracovy funkce pro $E - E_F > 4k_BT$ [P09, s. 5](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5) (nedegenerovaný polovodič [P08, s. 10](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=10)). Platí pro rozlišitelné klasické částice [P08, s. 5](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=5)."
+    },
+    {
+     "title": "✔ Jak číst slide 8",
+     "text": "Převzato z [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)",
      "image": {
       "src": "magistr/B2M34EPL/img/slide-FD-MB.png"
      }
     },
     {
-     "title": "📝 Vysvětlení",
-     "text": "$$f_{MB}(E) = \\exp\\left(-\\frac{E - E_F}{k_BT}\\right)$$\nKlesající exponenciála (v lineárním měřítku), v semilog. měřítku přímka se sklonem $-1/k_BT$; při 300 K je $k_BT \\approx 26$ meV. Pro $E = E_F$ dává 1, pro $E < E_F$ by vycházela > 1 → je to jen aproximace Fermiho-Diracovy funkce pro $E - E_F > 3$–$4\\,k_BT$ (nedegenerovaný polovodič). Platí pro rozlišitelné klasické částice."
-    },
-    {
-     "title": "Zdroj vzorce",
-     "text": "[P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6); [P08, s. 8 – kdy platí](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8)"
+     "title": "",
+     "text": "- **Osy jsou prohozené:** energie jde nahoru a obsazení doprava, aby graf seděl vedle pásového diagramu. Křivka je Fermiho-Diracova, Maxwellova-Boltzmannova je tam jen jako vzorec [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8).\n- **Opačné znaménko v podmínce:** na slidu je $E_F - E > 4k_BT$ [P08, s. 8](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=8), správně je $E - E_F > 4k_BT$ [P09, s. 5](pdfviewer.html?file=magistr/B2M34EPL/pdf/P09-transport.pdf&page=5).\n- **Slide 6:** Boseho-Einsteinova funkce je tam zapsaná s $1 - \\exp(\\ldots)$ ve jmenovateli [P08, s. 6](pdfviewer.html?file=magistr/B2M34EPL/pdf/P08-elektrony-a-diry.pdf&page=6), správně je $\\exp(\\ldots) - 1$. [mimo podklady předmětu]"
     },
     {
      "title": "📖 Slidy",
