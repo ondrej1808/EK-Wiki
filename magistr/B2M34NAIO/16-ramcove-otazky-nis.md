@@ -474,7 +474,19 @@ $$
 
 > **⚡ Rychlá odpověď**
 >
-> Vstup na hradle, výstup na source (**sledovač**). Napěťový zisk je **těsně pod 1**, proudový zisk **mnohem větší než 1** [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37).
+> Vstup na hradle, výstup na source (**sledovač**).
+>
+> **Napěťový zisk** je těsně pod 1 [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40):
+>
+> $$
+> A_V=\frac{v_{out}}{v_{in}}=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1
+> $$
+>
+> **Proudový zisk** je mnohem větší než 1 [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37). Do hradla teče jen proud přes jeho kapacitu, proto *[vlastní odvození]*:
+>
+> $$
+> \lvert A_I\rvert=\left\lvert\frac{i_{out}}{i_{in}}\right\rvert\approx\frac{g_{m1}}{2\pi f\,C_{gs1}}\gg1
+> $$
 > 
 > ![Zesilovač se společným drainem](magistr/B2M34NAIO/img/nis-cd.svg)
 > 
@@ -482,14 +494,8 @@ $$
 
 **📝 Vysvětlení**
 
-$$
-A_V=\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1
-$$
-
-*Odvozeno na* [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40)
-
 - **Proč pod 1:** hlavně kvůli vlivu substrátu $g_{s1}$, který je 5 až 10 % $g_{m1}$ [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40).
-- **Proudový zisk:** do hradla stejnosměrný proud neteče, výstup ale proud dodá. Proto je velmi velký *[vlastní úvaha]*.
+- **Proudový zisk:** $i_{in}=2\pi f\,C_{gs1}v_{gs}$ a $i_{out}\approx g_{m1}v_{gs}$ (výstup nakrátko, $C_{gd1}$ zanedbána). Pro stejnosměrný signál je $i_{in}=0$, zisk tedy roste nade všechny meze. S kmitočtem klesá *[vlastní odvození]*.
 - **Výstupní odpor:** malý, asi $1/(g_{m1}+g_{s1})$. Používá se jako buffer *[vlastní výpočet]*.
 
 **Zdroje k otázce**
@@ -959,6 +965,10 @@ Závislost na napájení [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P
 > **⚡ Rychlá odpověď**
 >
 > **Pelgromovým vztahem:** rozptyl je nepřímo úměrný ploše hradla [[6, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=38).
+>
+> $$
+> \sigma_{V_T}=\frac{A_{VT}}{\sqrt{WL}},\qquad \sigma_{\beta}=\frac{A_\beta}{\sqrt{WL}}
+> $$
 
 **📝 Vysvětlení**
 
