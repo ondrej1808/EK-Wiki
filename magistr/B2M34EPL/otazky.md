@@ -1939,9 +1939,9 @@ Pořadí podle energie vazby: kovalentní 4–6·10⁵ J/mol, kovová a iontová
 >
 > <iframe src="sim/epl_hybridizace.html" title="Hybridní orbitaly ve 3D" style="width:100%;height:640px;border:0"></iframe>
 >
-> ![](magistr/B2M34EPL/img/hybridizace.svg)
+> ![](magistr/B2M34EPL/img/hybrid-vse.jpg)
 >
-> *Vlastní obrázek podle* [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*, sp* *[mimo podklady předmětu]*
+> *Vlastní výpočet a obrázek podle* [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21), [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22), [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*, sp* *[mimo podklady předmětu]*
 
 **📝 Vysvětlení**
 
@@ -1964,7 +1964,50 @@ Uhlík má v základním stavu jen 2 nespárované elektrony, je tedy dvojvazný
 
 **✔ Zjednodušení v obrázku**
 
-Rovina sp² je nakreslená šikmo, proto úhly na papíře nevypadají jako přesných 120°. Každý hybridní orbital má i malý lalok na opačné straně jádra, ten se pro přehlednost vynechává. *[mimo podklady předmětu]*
+- **Velikost:** plocha spojuje místa, kde má vlnová funkce stejnou velikost. Je zvolená blízko maxima, aby šly laloky rozeznat. Skutečné orbitaly sahají dál a navzájem se prolínají. *[mimo podklady předmětu]*
+- **Malý lalok:** každý hybridní orbital má i malý lalok na opačné straně jádra. Ve 3D obrázcích chybí, vidět je v řezu níže. *[mimo podklady předmětu]*
+- **Úhly:** dívám se šikmo, proto úhly na papíře nevypadají přesně. *[mimo podklady předmětu]*
+
+**✔ Jak se to spočítalo ze Schrödingerovy rovnice**
+
+Obrázky jsou vykreslené ze skutečných vlnových funkcí uhlíku. *[mimo podklady předmětu]*
+
+**1. Co se řeší:** elektron v poli jádra a ostatních elektronů. *[mimo podklady předmětu]*
+
+$$-\frac{\hbar^2}{2m}\nabla^2\psi+V(r)\,\psi=E\,\psi$$
+
+- $\psi$: vlnová funkce, $|\psi|^2$ je hustota pravděpodobnosti výskytu elektronu
+- $V(r)$ [J]: potenciální energie. Jádro přitahuje, ostatní elektrony odpuzují. Jejich vliv se bere jako průměrné pole (metoda LDA). *[mimo podklady předmětu]*
+- $E$ [J]: energie stavu
+
+**2. Rozdělení:** pole závisí jen na vzdálenosti $r$, takže vlnová funkce je součin části závislé na vzdálenosti a části závislé na směru. *[mimo podklady předmětu]*
+
+$$\psi=R(r)\cdot Y(\vartheta,\varphi)$$
+
+**3. Výpočet:** průměrné pole závisí na výsledných vlnových funkcích, proto se výpočet opakuje, dokud se pole nepřestane měnit. Tady stačilo 33 kroků. *[vlastní výpočet, mimo podklady předmětu]*
+
+- $E_{2s}=-13{,}7\ \mathrm{eV}$
+- $E_{2p}=-5{,}4\ \mathrm{eV}$
+
+**4. Smíchání:** z 2s a 2p se složí nový orbital. Čísla před nimi jsou odmocniny z podílů, pro sp³ je to ¼ s a ¾ p. *[mimo podklady předmětu]*
+
+$$\psi_{sp^3}=\tfrac{1}{2}\,\psi_{2s}+\tfrac{\sqrt{3}}{2}\,\psi_{2p}$$
+
+Na jedné straně jádra mají 2s a 2p stejné znaménko a sečtou se, vznikne velký lalok. Na druhé se odečítají a zbyde malý. *[mimo podklady předmětu]*
+
+**5. Úhel:** hybridní orbitaly jednoho atomu musí být nezávislé, jejich překryv je nulový. Z toho vyjde úhel $\theta$ mezi nimi, kde $s$ je podíl orbitalu s. *[mimo podklady předmětu]*
+
+$$s+(1-s)\cos\theta=0$$
+
+$$\cos\theta=\frac{-s}{1-s}$$
+
+- **sp³:** $s=\tfrac14$, $\cos\theta=-\tfrac13$, $\theta=109{,}5^\circ$
+- **sp²:** $s=\tfrac13$, $\cos\theta=-\tfrac12$, $\theta=120^\circ$
+- **sp:** $s=\tfrac12$, $\cos\theta=-1$, $\theta=180^\circ$
+
+![](magistr/B2M34EPL/img/hybrid-vypocet.jpg)
+
+*Vlastní výpočet a obrázek* *[mimo podklady předmětu]*
 
 **✔ Shrnutí**
 
@@ -1973,21 +2016,21 @@ Orbitaly s a p jednoho atomu mají různou energii. Hybridizací se energeticky 
 Typy hybridizace:  
 **sp³** (prostorové uspořádání):
 
-![](magistr/B2M34EPL/img/paste-cf9365a83f66c37a3b93c19e698909a84f0e3b54.jpg)
+![](magistr/B2M34EPL/img/hybrid-sp3.jpg)
 
-*Tvar orbitalů* *[mimo podklady předmětu]*, *hybridizace sp³* [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)
+*Tvar orbitalů: vlastní výpočet* *[mimo podklady předmětu]*, *hybridizace sp³* [[3, s. 22]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)
 
 **sp²** (rovinné uspořádání):
 
-![](magistr/B2M34EPL/img/paste-cc235ec1bc49869d37dff61887b2a762f5794d2a.jpg)
+![](magistr/B2M34EPL/img/hybrid-sp2.jpg)
 
-*Tvar orbitalů* *[mimo podklady předmětu]*, *hybridizace sp²* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)
+*Tvar orbitalů: vlastní výpočet* *[mimo podklady předmětu]*, *hybridizace sp²* [[3, s. 23]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)
 
 **sp** (lineární uspořádání):
 
-![](magistr/B2M34EPL/img/paste-da85349811b5efd035f4423d390552f5a42efccd.jpg)
+![](magistr/B2M34EPL/img/hybrid-sp.jpg)
 
-*Hybridizace sp na slidech není* *[mimo podklady předmětu]*, *princip* [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21)
+*Vlastní výpočet, hybridizace sp na slidech není* *[mimo podklady předmětu]*, *princip* [[3, s. 21]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21)
 
 **✔ Dle přednášky**
 

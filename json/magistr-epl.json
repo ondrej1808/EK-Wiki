@@ -1370,27 +1370,30 @@
    "answer_parts": [
     {
      "title": "⚡ Rychlá odpověď",
-     "text": "Lineární kombinace orbitalů s a p jednoho atomu, vzniknou nové rovnocenné orbitaly.\n- **sp³:** tetraedr, 109,5° (diamant, Si, CH₄)\n- **sp²:** rovina, 120° (grafit, grafen)\n- **sp:** přímka, 180° (acetylen, CO₂)"
+     "text": "Lineární kombinace orbitalů s a p jednoho atomu, vzniknou nové rovnocenné orbitaly.\n- **sp³:** tetraedr, 109,5° (diamant, Si, CH₄)\n- **sp²:** rovina, 120° (grafit, grafen)\n- **sp:** přímka, 180° (acetylen, CO₂)",
+     "image": {
+       "src": "magistr/B2M34EPL/img/hybrid-vse.jpg"
+     }
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Dojde k mixování orbitalů na jedné energetické úrovni vznikají tak sp orbitaly. Hybridní orbitaly vznikají když se elektrony z různých orbitalů dostanou na stejnou úroveň.\n\nTypy hybridizace:\nsp3: (a.k.a 3D struktura)\n\n*Mimo přednášky: tvar orbitalů; hybridizace sp³: [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)*",
+     "text": "Dojde k mixování orbitalů na jedné energetické úrovni vznikají tak sp orbitaly. Hybridní orbitaly vznikají když se elektrony z různých orbitalů dostanou na stejnou úroveň.\n\nTypy hybridizace:\nsp3: (a.k.a 3D struktura)\n\n*Vlastní výpočet, mimo přednášky: tvar orbitalů; hybridizace sp³: [P02b, s. 22](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=22)*",
      "image": {
-      "src": "magistr/B2M34EPL/img/paste-cf9365a83f66c37a3b93c19e698909a84f0e3b54.jpg"
+      "src": "magistr/B2M34EPL/img/hybrid-sp3.jpg"
      }
     },
     {
      "title": "",
-     "text": "sp2: (a.k.a 2d struktura)\n\n*Mimo přednášky: tvar orbitalů; hybridizace sp²: [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*",
+     "text": "sp2: (a.k.a 2d struktura)\n\n*Vlastní výpočet, mimo přednášky: tvar orbitalů; hybridizace sp²: [P02b, s. 23](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=23)*",
      "image": {
-      "src": "magistr/B2M34EPL/img/paste-cc235ec1bc49869d37dff61887b2a762f5794d2a.jpg"
+      "src": "magistr/B2M34EPL/img/hybrid-sp2.jpg"
      }
     },
     {
      "title": "",
      "text": "sp: (a.k.a 1d struktura)\n\n*Mimo přednášky: hybridizace sp na slidech není; princip: [P02b, s. 21](pdfviewer.html?file=magistr/B2M34EPL/pdf/P02b-vazby.pdf&page=21)*",
      "image": {
-      "src": "magistr/B2M34EPL/img/paste-da85349811b5efd035f4423d390552f5a42efccd.jpg"
+      "src": "magistr/B2M34EPL/img/hybrid-sp.jpg"
      }
     },
     {
