@@ -37,6 +37,9 @@
 <polyline points="186,326 214,326" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="191,332 209,332" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="196,338 204,338" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="200,188 200,208" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="200.0,211.0 195.0,199.0 205.0,199.0" fill="#c0392b"/>
+<text x="190" y="206" font-size="16" text-anchor="end" fill="#c0392b" font-weight="bold">I<tspan dy="4" font-size="75%">D</tspan><tspan dy="-4">&#8203;</tspan></text>
 <circle cx="200" cy="180" r="3" fill="#111" stroke="#111" stroke-width="2"/>
 <polyline points="340,180 200,180" fill="none" stroke="#111" stroke-width="2"/>
 <circle cx="340" cy="180" r="4" fill="#fff" stroke="#111" stroke-width="2"/>

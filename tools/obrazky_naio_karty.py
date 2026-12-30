@@ -35,6 +35,15 @@ def zdroj_proudu(s, x, y, n):
     s.text(x + 26, y + 38, n, 16, "start")
 
 
+def proud_vetve(s, x, y, n, strana=1):
+    """Šipka proudu dolů na svislém vodiči x od výšky y (délka 22); n: popis, strana: 1 = vpravo, -1 = vlevo.
+
+    s: plátno. Nic nevrací.
+    """
+    s.sipka(x, y, x, y + 20)
+    s.text(x + 10 * strana, y + 18, n, 16, "start" if strana > 0 else "end", CERVENA, True)
+
+
 def napeti(s, x1, y1, x2, y2, n, tx, ty, a="start"):
     """Šipka napětí od kladného ke zápornému bodu; n: popis na tx, ty se zarovnáním a. s: plátno. Nic nevrací."""
     s.sipka(x1, y1, x2, y2, ZELENA, 2)
@@ -191,6 +200,7 @@ def stupen(druh):
         s.text(x - 72, 274, "V_{B}", 16, "middle")
         s.cara(x, 282, x, dno)
         s.zem(x, dno)
+        proud_vetve(s, x, 188, "I_{D}", -1)
         y = 180
         t = "v_{out} = v_{in} − v_{gs}, proto je zisk pod 1"
     else:
@@ -351,7 +361,7 @@ def oz2(vstupy=False):
     vstupy: True = místo v_{id} a zisků ukáže krok za krokem, proč je hradlo M2 neinvertující.
     Uloží SVG, nic nevrací.
     """
-    s = Svg(640, 500)
+    s = Svg(640, 506)
     s.cara(90, 40, 510, 40, s=3)
     s.text(300, 28, "V_{DD}", 16)
     x = 180
@@ -388,6 +398,11 @@ def oz2(vstupy=False):
     s.cara(d, 354, d, 366)
     s.zem(d, 366)
     s.bod(d, 236, 3)
+    proud_vetve(s, x - 62, 176, "I_{1} = I_{3}", -1)
+    proud_vetve(s, x + 62, 124, "I_{4}")
+    proud_vetve(s, x + 62, 180, "I_{2}")
+    proud_vetve(s, d, 258, "I_{7}")
+    proud_vetve(s, 552, 246, "I_{L}")
     kompenzace(s, 385, 160, 236, d, 346, 172, 112, 84)
     s.bod(385, 160, 3)
     s.bod(330, 160, 3)
@@ -398,18 +413,18 @@ def oz2(vstupy=False):
     odpor(s, 552, 236, 366, "R_{L}", -1)
     s.zem(552, 366)
     if vstupy:
-        for q, (cx, cy) in enumerate(((x + 108, 276), (x + 40, 190), (312, 190), (d + 48, 113), (590, 262))):
+        for q, (cx, cy) in enumerate(((x + 108, 276), (x + 40, 192), (312, 190), (d + 48, 113), (594, 296))):
             s.bod(cx, cy, 12, CERVENA, CERVENA)
             s.text(cx, cy + 6, q + 1, 16, c="#fff", b=True)
-        s.sipka(x + 78, 186, x + 78, 208)
-        for q, r in enumerate(("① hradlo M2 stoupne", "② M2 vede víc proudu", "③ v_{1} klesne")):
+        for q, r in enumerate(("① hradlo M2 stoupne", "② proud I_{2} vzroste", "③ v_{1} klesne")):
             s.text(30, 416 + 24 * q, r, 17, "start", b=True)
-        for q, r in enumerate(("④ PMOS M6 se otevře víc", "⑤ v_{out} stoupne")):
+        for q, r in enumerate(("④ proud I_{6} (M6) vzroste", "⑤ v_{out} stoupne")):
             s.text(320, 416 + 24 * q, r, 17, "start", b=True)
         s.text(320, 464, "vstup + je hradlo M2", 17, "start", ZELENA, True)
     else:
-        s.text(320, 452, "1. stupeň: v_{1} / v_{id}     2. stupeň: v_{out} / v_{1}", 16, b=True)
-    legenda(s, 488)
+        s.text(320, 452, "1. stupeň: v_{1} / v_{id},   2. stupeň: v_{out} / v_{1}", 16, b=True)
+        s.text(320, 476, "I_{1} + I_{2} = I_{5},   I_{6} = I_{7} + I_{L}", 16, c=CERVENA, b=True)
+    legenda(s, 496)
     s.uloz("oz2-vstupy" if vstupy else "oz2", "karta-")
 
 
@@ -558,9 +573,11 @@ def cmrr_sipky():
         napeti(s, d + 58, 123, d + 58, dno - 5, "v_{o}", d + 50, 180, "end")
         if je:
             odpor(s, d, 192, dno, "")
+            proud_vetve(s, d, 195, "i_{d}")
             s.text(d + 12, 262, "2R_{ss}", 15, "start")
         else:
             s.cara(d, 192, d, dno)
+            proud_vetve(s, d, 215, "i_{d}")
         s.zem(d, dno)
     s.text(100, 330, "v_{o}/(v_{id}/2) = R·g_{m}", 15, b=True)
     s.text(300, 330, "v_{o}/v_{cm} ≈ R/(2R_{ss})", 15, b=True)

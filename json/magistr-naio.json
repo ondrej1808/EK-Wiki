@@ -445,7 +445,7 @@
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-oz2.svg"
      },
-     "text": "• M1, M2: vstupní pár, M5 jeho zdroj proudu\n• M3, M4: zrcadlo jako zátěž\n• M6: zesilovač 2. stupně\n• M7: zdroj proudu, dává $r_{o7}$\n• $R_L$: zátěž\n• $R_Z$, $C_C$: kompenzace\n\n**Ve cvičení se čísluje jinak:** M1, M2 = M4, M5; M3, M4 = M9, M10; M5 = M1; M6 = M11; M7 = M15."
+     "text": "• M1, M2: vstupní pár, M5 jeho zdroj proudu\n• M3, M4: zrcadlo jako zátěž\n• M6: zesilovač 2. stupně\n• M7: zdroj proudu, dává $r_{o7}$\n• $R_L$: zátěž\n• $R_Z$, $C_C$: kompenzace\n\n**Proudy:**\n• $I_5=I_1+I_2$, v klidu $I_1=I_2=I_5/2$\n• zrcadlo: $I_3=I_1$, $I_4=I_3$\n• výstup: $I_6=I_7+I_L$\n\n**Ve cvičení se čísluje jinak:** M1, M2 = M4, M5; M3, M4 = M9, M10; M5 = M1; M6 = M11; M7 = M15."
     },
     {
      "title": "Náhradní obvod (nízké kmitočty)",
@@ -476,7 +476,7 @@
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-oz2-vstupy.svg"
      },
-     "text": "**Neinvertující (+) je hradlo M2:** jeho drain vede přímo do 2. stupně.\n**Invertující (−) je hradlo M1:** je na straně diody M3.\n\n**Důkaz:** hradlo M2 stoupne → M2 táhne víc proudu → $v_1$ klesne → PMOS M6 se otevře víc → $v_{out}$ stoupne."
+     "text": "**Neinvertující (+) je hradlo M2:** jeho drain vede přímo do 2. stupně.\n**Invertující (−) je hradlo M1:** je na straně diody M3.\n\n**Důkaz:**\n1. Hradlo M2 stoupne.\n2. $I_2$ vzroste, $I_1$ klesne (součet drží $I_5$).\n3. Zrcadlo dodá menší $I_4=I_1$, proto $v_1$ klesne.\n4. PMOS M6 se otevře víc, $I_6$ vzroste.\n5. $I_7$ se nemění, přebytek teče jako $I_L$ do zátěže a $v_{out}$ stoupne."
     },
     {
      "title": "Jen první stupeň (5T OTA): je to naopak",

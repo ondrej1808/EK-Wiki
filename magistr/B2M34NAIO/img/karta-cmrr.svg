@@ -30,6 +30,9 @@
 <polygon points="144.0,288.0 139.0,276.0 149.0,276.0" fill="#2e7d32"/>
 <text x="136" y="180" font-size="17" text-anchor="end" fill="#2e7d32" font-weight="bold">v<tspan dy="4" font-size="75%">o</tspan><tspan dy="-4">&#8203;</tspan></text>
 <polyline points="86,192 86,290" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="86,215 86,235" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="86.0,238.0 81.0,226.0 91.0,226.0" fill="#c0392b"/>
+<text x="96" y="233" font-size="16" text-anchor="start" fill="#c0392b" font-weight="bold">i<tspan dy="4" font-size="75%">d</tspan><tspan dy="-4">&#8203;</tspan></text>
 <polyline points="72,290 100,290" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="77,296 95,296" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="82,302 90,302" fill="none" stroke="#111" stroke-width="2"/>
@@ -66,6 +69,9 @@
 <polyline points="286,192 286,290" fill="none" stroke="#111" stroke-width="2"/>
 <rect x="278" y="221.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="301" y="247.0" font-size="16" text-anchor="start" fill="#111"></text>
+<polyline points="286,195 286,215" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<polygon points="286.0,218.0 281.0,206.0 291.0,206.0" fill="#c0392b"/>
+<text x="296" y="213" font-size="16" text-anchor="start" fill="#c0392b" font-weight="bold">i<tspan dy="4" font-size="75%">d</tspan><tspan dy="-4">&#8203;</tspan></text>
 <text x="298" y="262" font-size="15" text-anchor="start" fill="#111">2R<tspan dy="4" font-size="75%">ss</tspan><tspan dy="-4">&#8203;</tspan></text>
 <polyline points="272,290 300,290" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="277,296 295,296" fill="none" stroke="#111" stroke-width="2"/>
