@@ -2183,6 +2183,8 @@ Na elektron v ideálním krystalu působí stálá síla, a přesto se nepohybuj
 4. **Vrací se.** Vlevo je sklon záporný, elektron jede proti síle. V horní části pásu má zápornou efektivní hmotnost. *[mimo podklady předmětu]*
 5. **Zpátky na začátku**, $k = 0$, a znovu od kroku 1. *[mimo podklady předmětu]*
 
+<iframe src="sim/epl_bloch_vlna.html" title="Blochova oscilace jako vlna ve 3D" style="width:100%;height:700px;border:0"></iframe>
+
 **✔ Odvození krok za krokem**
 
 **Co počítám:** za jak dlouho elektron projde celou Brillouinovu zónu. *[vlastní úvaha]*

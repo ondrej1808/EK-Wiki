@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blochova oscilace jako vlna ve 3D</title>
+<style>
+:root{--text-primary:#1e293b;--text-secondary:#475569;--bg-neutral:#e2e8f0;--pl:#fff}
+.tma{--text-primary:#e8eefb;--text-secondary:#9fb0cb;--bg-neutral:#2b3a57;--pl:#131c2e}
+body{margin:0;padding:10px;font:15px/1.45 "Segoe UI",sans-serif;color:var(--text-primary);background:var(--pl)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:inherit;padding:6px 14px;border:1px solid #94a3b8;border-radius:8px;background:transparent;color:inherit;cursor:pointer;min-width:92px}
+input{min-width:0;accent-color:#378ADD}
+.pop{margin:8px 0 0;font-size:13px;color:var(--text-secondary)}
+</style></head><body>
+<h2 class="sr">Trojrozměrná vlna elektronu v řadě atomů, která se při stálé síle zkracuje, odrazí se a vrací se zpět.</h2>
+<canvas id="c" role="img" aria-label="3D vlna elektronu mezi atomy" style="width:100%;height:340px;display:block;cursor:grab;touch-action:pan-y"></canvas>
+<div style="display:flex;align-items:center;gap:12px;margin:8px 0 12px">
+<button id="pl">Pauza</button>
+<label for="s" style="font-size:14px;color:var(--text-secondary)">Průběh</label>
+<input id="s" type="range" min="0" max="100" step="1" value="0" style="flex:1">
+</div>
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:6px 12px;align-items:center;font-size:14px">
+<span>Vlna dopředu</span><div style="background:var(--bg-neutral);height:12px"><div id="b1" style="height:12px;background:#378ADD"></div></div><span id="n1"></span>
+<span>Odražená vlna</span><div style="background:var(--bg-neutral);height:12px"><div id="b2" style="height:12px;background:#D85A30"></div></div><span id="n2"></span>
+</div>
+<p id="st" style="font-size:16px;font-weight:500;margin:12px 0 0;min-height:28px"></p>
+<p class="pop">Otáčej tažením. Šroubovice je vlna elektronu (reálná a imaginární složka), hustota závitů je k, kuličky jsou atomy. Tloušťka obalu ukazuje, kde elektron nejspíš je. Na 50 % se vlna zploští: je to stojatá vlna na hranici zóny, k = π/a.</p>
+<p class="pop">Vlastní zjednodušený model: jedna řada atomů, bez srážek, bez rychlého otáčení vlny v čase, šířka balíku je zvolená.</p>
+<script>
+try{const b=parent.document;if([b.body,b.documentElement].some(x=>x.classList.contains('dark-mode')))document.documentElement.classList.add('tma');}catch(e){/* otevřeno samostatně */}
+const cv=document.getElementById('c'),g=cv.getContext('2d'),sl=document.getElementById('s'),pl=document.getElementById('pl'),E=i=>document.getElementById(i);
+const P2=2*Math.PI,V=2.5,N=400,tab=[];
+/** Podíl vlny dopředu (dvouvlnový model). @param {number} k vlnové číslo, a = 1 @returns {number} 0 až 1 */
+function w(k){const d=Math.PI*(k-Math.PI);return .5*(1-d/Math.hypot(d,V));}
+/** Rychlost elektronu. @param {number} k vlnové číslo @returns {number} rychlost v relativních jednotkách */
+function vel(k){const a=w(k);return a*k+(1-a)*(k-P2);}
+let sum=0;for(let i=0;i<=N;i++){tab.push(sum);sum+=vel(P2*i/N);}
+const mx=Math.max(...tab);
+let f=0,yaw=-.45,pit=.38,drag=null,last=0;
+let run=!(document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(!run){f=.3;pl.textContent='Přehrát';}
+/** Překreslí scénu, pruhy a popis podle průběhu f, natočení yaw a sklonu pit. @returns {void} */
+function draw(){
+const r=devicePixelRatio||1,W=cv.clientWidth,H=340;if(cv.width!==Math.round(W*r)){cv.width=Math.round(W*r);cv.height=H*r;}
+g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+const cs=getComputedStyle(document.documentElement),tx=cs.getPropertyValue('--text-primary').trim()||'#888',sc=Math.max(W/23,20);
+/** Promítne bod do roviny. @param {number} x @param {number} y @param {number} z @returns {number[]} [x, y na plátně, hloubka] */
+const p=(x,y,z)=>{const X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=-x*Math.sin(yaw)+z*Math.cos(yaw),Y=y*Math.cos(pit)-Z*Math.sin(pit),D=y*Math.sin(pit)+Z*Math.cos(pit),q=30/(30-D);return[W/2+X*sc*q,H/2-Y*sc*q,D];};
+const k=P2*f,a=w(k),c1=Math.sqrt(a),c2=Math.sqrt(1-a),x0=-5+10*tab[Math.min(N,Math.round(f*N))]/mx;
+/** Úsečka. @param {number[]} A @param {number[]} B @param {string} c barva @param {number} l tloušťka @returns {void} */
+const line=(A,B,c,l)=>{g.strokeStyle=c;g.lineWidth=l;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();};
+line(p(-10,0,0),p(10,0,0),'#878787',1);
+const L=[];
+for(let n=-10;n<=10;n++){const q=p(n,0,0);L.push([q[2],()=>{g.fillStyle='#878787';g.beginPath();g.arc(q[0],q[1],6,0,7);g.fill();}]);}
+let pr=null;
+for(let x=-10;x<=10.001;x+=.05){const e=2.5*Math.exp(-((x-x0)**2)/14),u=x,re=e*(c1*Math.cos(k*u)+c2*Math.cos((k-P2)*u)),im=e*(c1*Math.sin(k*u)+c2*Math.sin((k-P2)*u)),q=p(x,re,im);
+if(pr){const A=pr;L.push([(A[2]+q[2])/2,()=>line(A,q,f<.5?'#378ADD':'#D85A30',e>.25?3:1)]);}
+if(Math.abs(x*4-Math.round(x*4))<.01){const o=p(x,0,0);L.push([o[2]-.01,()=>{g.globalAlpha=.25;line(o,q,f<.5?'#378ADD':'#D85A30',1);g.globalAlpha=1;}]);}
+pr=q;}
+L.sort((m,n)=>m[0]-n[0]).forEach(m=>m[1]());
+const s0=p(-6.5,-3.6,0),s1=p(-2.5,-3.6,0);
+/** Šipka. @param {number[]} A začátek @param {number[]} B konec @param {string} c barva @returns {void} */
+const arr=(A,B,c)=>{line(A,B,c,3);const t=Math.atan2(B[1]-A[1],B[0]-A[0]);g.fillStyle=c;g.beginPath();g.moveTo(B[0]+8*Math.cos(t),B[1]+8*Math.sin(t));g.lineTo(B[0]+6*Math.cos(t+2),B[1]+6*Math.sin(t+2));g.lineTo(B[0]+6*Math.cos(t-2),B[1]+6*Math.sin(t-2));g.fill();};
+arr(s0,s1,'#878787');g.fillStyle=tx;g.font='14px sans-serif';g.textAlign='left';g.fillText('stálá síla',s0[0],s0[1]+20);
+const v=vel(k)/3,m=p(x0,3.3,0);if(Math.abs(v)>.12)arr(m,p(x0+v*2.4,3.3,0),f<.5?'#378ADD':'#D85A30');
+g.textAlign='center';g.fillText('rychlost'+(Math.abs(v)>.12?'':' 0'),m[0],m[1]-10);
+const pa=Math.round(a*100);E('b1').style.width=pa+'%';E('b2').style.width=(100-pa)+'%';E('n1').textContent=pa+' %';E('n2').textContent=(100-pa)+' %';
+E('st').textContent=f<.06||f>.94?'Dlouhá vlna, elektron skoro stojí':f<.4?'Vlna se zkracuje, elektron jede ve směru síly':f<.47?'Odraz sílí, elektron brzdí':f<.53?'λ = 2a: obě vlny jsou stejné, elektron stojí':'Převládá odražená vlna, elektron jede zpět';
+if(document.activeElement!==sl||run)sl.value=Math.round(f*100);
+cv.setAttribute('aria-label','3D vlna elektronu, dopředu '+pa+' %, odražená '+(100-pa)+' %');}
+/** Krok animace. @param {number} t čas v ms @returns {void} */
+function tick(t){if(run){f=(f+Math.min(50,t-last)/14000)%1;draw();}last=t;requestAnimationFrame(tick);}
+pl.onclick=()=>{run=!run;pl.textContent=run?'Pauza':'Přehrát';};
+sl.oninput=()=>{run=false;pl.textContent='Přehrát';f=Math.min(.999,sl.value/100);draw();};
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pit=Math.max(-1.4,Math.min(1.4,pit+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw();};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+addEventListener('resize',draw);draw();requestAnimationFrame(tick);
+</script>
+</body></html>
