@@ -429,6 +429,7 @@
             { type: 'note', label: '⭐ Přehled ke zkoušce, tahák, plán', src: MG_NAIO + '00-prehled-zkouska.md' },
             { type: 'pdf',  label: '⭐ Všechny poznámky 0–15', src: MG_NAIO + 'pdf/NAIO-priprava-ke-zkousce.pdf' },
             { type: 'pdf',  label: '⭐ Rámcové otázky NIS 2020 s odpověďmi', src: MG_NAIO + 'pdf/NAIO-ramcove-otazky-NIS.pdf' },
+            { type: 'pdf',  label: 'Kodiak Materiál', src: MG_NAIO + 'pdf/NAIO-kodiak-material.pdf', dir: '⭐ Ke zkoušce' },
             { type: 'cards', label: 'Kartičky (100)', src: 'set=json/magistr-naio.json&subject=NAIO' },
             { type: 'note', label: '1 – MOSFET a gm/ID', src: MG_NAIO + '01-mosfet-gm-id.md' },
             { type: 'note', label: '2 – Postup návrhu, PVT, mismatch', src: MG_NAIO + '02-postup-navrhu-pvt-mismatch.md' },
