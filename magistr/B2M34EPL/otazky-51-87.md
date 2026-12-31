@@ -987,7 +987,7 @@ Nad UV zůstává $\varepsilon_r \to 1$. Prostorová polarizace, pokud se uplatn
 **📝 Vysvětlení**
 
 Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty [[14, s. 25]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=25), [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30):
-- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30); přesně se odečítá extrapolací nasyceného úseku na $E = 0$ = spontánní polarizace) *[mimo podklady předmětu]*,
+- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30)). Je to největší možná polarizace, proto se tam smyčka srovná vodorovně s osou $E$,
 - **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci) [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30),
 - **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$) [[14, s. 30]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=30).
 Při prvním zapnutí pole vychází z počátku **panenská křivka** *[mimo podklady předmětu]*. Plocha smyčky = ztráty na cyklus *[mimo podklady předmětu]*. Nad $T_C$ zaniká (paraelektrikum) [[14, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=26), [[14, s. 29]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=29). Příklady: BaTiO₃, PZT [[14, s. 26]](pdfviewer.html?file=magistr/B2M34EPL/pdf/P11-dielektrika.pdf&page=26).

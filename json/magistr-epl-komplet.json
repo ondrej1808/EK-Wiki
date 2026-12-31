@@ -2685,7 +2685,7 @@
     },
     {
      "title": "📝 Vysvětlení",
-     "text": "Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty:\n- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem; přesně se odečítá extrapolací nasyceného úseku na $E = 0$ = spontánní polarizace),\n- **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci),\n- **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).\nPři prvním zapnutí pole vychází z počátku **panenská křivka**. Plocha smyčky = ztráty na cyklus. Nad $T_C$ zaniká (paraelektrikum). Příklady: BaTiO₃, PZT."
+     "text": "Závislost polarizace $P$ na intenzitě pole $E$ je **hysterezní smyčka** (pod Curieovou teplotou). Významné hodnoty:\n- **$P_s$ – saturační polarizace** (všechny dipóly orientovány stejným směrem). Je to největší možná polarizace, proto se tam smyčka srovná vodorovně s osou $E$,\n- **$P_r$ – remanentní polarizace** (při $E = 0$ po předchozí polarizaci),\n- **$E_c$ – koercitivní pole** (pole potřebné ke zrušení polarizace, $P = 0$).\nPři prvním zapnutí pole vychází z počátku **panenská křivka**. Plocha smyčky = ztráty na cyklus. Nad $T_C$ zaniká (paraelektrikum). Příklady: BaTiO₃, PZT."
     },
     {
      "title": "Zdroj",
