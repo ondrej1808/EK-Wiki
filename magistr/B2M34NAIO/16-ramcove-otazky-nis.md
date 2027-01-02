@@ -6,6 +6,8 @@
 
 **Jak se učit:** odpověz nahlas a s tužkou, potom porovnej. U otázek „Nakreslete“ kresli zpaměti. Číslo v hranaté závorce je zdroj ze [seznamu literatury](#doc=B2M34NAIO%7Cmagistr%2FB2M34NAIO%2Fliteratura.md) a strana, klepnutím ji otevřeš.
 
+**Animace:** u 13 otázek je schéma vedle průběhů z LTspice. Kuličky ve schématu jsou tekoucí proud, kuličky na stupnicích a křivkách ukazují napětí ve stejném okamžiku. Tranzistory mají $K_N'$ = 110 µA/V² a $K_P'$ = 50 µA/V² z příkladu [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&page=9), prahové napětí ±0,7 V, $\lambda$ (0,04 a 0,05 V⁻¹) a parazitní kapacity jsem zvolil *[vlastní odhad]*. V PDF animace nejsou.
+
 **Co v letošních přednáškách chybí:** otázka 33 (MOS spínač) celá a u otázky 39 auto-zero, chopper a dostavení. Odpovědi jsou označené *[mimo podklady předmětu]*.
 
 **Zkratky v kapitole**
@@ -376,6 +378,14 @@ Příčiny [[3, s. 7]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zr
 >
 > Je to odpor $r_{ds}$ výstupního tranzistoru. Zvětší ho **delší kanál** (menší $\lambda$) nebo **menší proud** [[3, s. 8]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=8).
 
+**🎬 Animace ze SPICE**
+
+Obě zrcadla mají stejný poměr W/L. Zvedám $V_{OUT}$: u L = 1 µm proud stoupá, u L = 4 µm skoro ne. Při 4 V je to 55,8 µA proti 51,5 µA, chtěl jsem 50 µA.
+
+![Zrcadlo s krátkým a dlouhým kanálem](magistr/B2M34NAIO/img/spice-zrcadlo-delka.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [zrcadlo-delka.cir](magistr/B2M34NAIO/spice/zrcadlo-delka.cir)*
+
 **📝 Vysvětlení**
 
 $$
@@ -403,6 +413,14 @@ $$
 > ![Kaskodové proudové zrcadlo](magistr/B2M34NAIO/img/nis-kaskoda.svg)
 > 
 > *Překresleno podle: [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22)*
+
+**🎬 Animace ze SPICE**
+
+Jednoduchému zrcadlu proud s napětím roste (při 4 V 55,8 µA místo 50 µA), kaskoda drží 50,0 µA. Pod čárkovanou čarou už kaskoda nemá dost napětí.
+
+![Jednoduché zrcadlo a kaskoda](magistr/B2M34NAIO/img/spice-kaskoda.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [kaskoda.cir](magistr/B2M34NAIO/spice/kaskoda.cir)*
 
 **📝 Vysvětlení**
 
@@ -433,6 +451,14 @@ $$
 > 
 > *Překresleno podle: [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)*
 
+**🎬 Animace ze SPICE**
+
+Wilson drží 50,0 µA stejně jako kaskoda. Při malém $V_{OUT}$ ale nevede skoro nic, protože dole je dioda M2.
+
+![Jednoduché zrcadlo a Wilson](magistr/B2M34NAIO/img/spice-wilson.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [wilson.cir](magistr/B2M34NAIO/spice/wilson.cir)*
+
 **📝 Vysvětlení**
 
 - **Zpětná vazba:** $I_{OUT}$ stoupne, stoupne $V_{GS2}$, M1 se víc otevře, hradlo M4 klesne a proud se vrátí *[vlastní úvaha]*.
@@ -458,6 +484,14 @@ $$
 > ![Zesilovač se společným sourcem](magistr/B2M34NAIO/img/nis-cs.svg)
 > 
 > *Překresleno podle: [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35)*
+
+**🎬 Animace ze SPICE**
+
+Sleduj zelenou a modrou kuličku: jdou vždy proti sobě. Zisk vyšel −107.
+
+![Společný source ve SPICE](magistr/B2M34NAIO/img/spice-cs.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [cs.cir](magistr/B2M34NAIO/spice/cs.cir)*
 
 **📝 Vysvětlení**
 
@@ -492,6 +526,14 @@ $$
 > 
 > *Překresleno podle: [[3, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38)*
 
+**🎬 Animace ze SPICE**
+
+Obě kuličky jdou spolu, výstup je níž o $V_{GS}$. Zisk vyšel 0,88, pod 1 ho drží hlavně body effect.
+
+![Sledovač ve SPICE](magistr/B2M34NAIO/img/spice-cd.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [cd.cir](magistr/B2M34NAIO/spice/cd.cir)*
+
 **📝 Vysvětlení**
 
 - **Proč pod 1:** hlavně kvůli vlivu substrátu $g_{s1}$, který je 5 až 10 % $g_{m1}$ [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40).
@@ -517,6 +559,14 @@ $$
 > ![Zesilovač se společným gatem](magistr/B2M34NAIO/img/nis-cg.svg)
 > 
 > *Překresleno podle: [[3, s. 42]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=42)*
+
+**🎬 Animace ze SPICE**
+
+Vstup jde do source přes $R_S$ = 1 kΩ. Kuličky jdou stejným směrem, zisk vyšel +103.
+
+![Společný gate ve SPICE](magistr/B2M34NAIO/img/spice-cg.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [cg.cir](magistr/B2M34NAIO/spice/cg.cir)*
 
 **📝 Vysvětlení**
 
@@ -548,6 +598,14 @@ Shrnutí podle [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudo
 > *Překresleno podle: [[4, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P04-diferencni-par.pdf&page=13)*
 
 **Zkratky:** **CMRR** = potlačení souhlasného signálu
+
+**🎬 Animace ze SPICE**
+
+Když $I_1$ vzroste, $I_2$ o stejný kus klesne a součet zůstává 30 µA. Zisk vyšel asi 83.
+
+![Diferenční pár ve SPICE](magistr/B2M34NAIO/img/spice-par.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [par.cir](magistr/B2M34NAIO/spice/par.cir)*
 
 **📝 Vysvětlení**
 
@@ -656,6 +714,14 @@ Seznam veličin [[5, s. 4]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoust
 
 **Zkratky:** **GB** = součin zisku a šířky pásma · **SR** = rychlost přeběhu (Slew Rate) · **PM** = fázová jistota (Phase Margin)
 
+**🎬 Animace ze SPICE**
+
+Nejdřív výstup jede stálou rychlostí (**přeběh**), potom dojíždí k cíli (**ustálení**). S $C_C$ = 3 pF trvá 90 % skoku asi 145 ns a ustálení na 1 % asi 178 ns.
+
+![Přeběh a ustálení ve SPICE](magistr/B2M34NAIO/img/spice-prebeh.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [prebeh-a.cir](magistr/B2M34NAIO/spice/prebeh-a.cir), [prebeh-b.cir](magistr/B2M34NAIO/spice/prebeh-b.cir)*
+
 **📝 Vysvětlení**
 
 ![Přeběh a ustálení](magistr/B2M34NAIO/img/nis-prebeh-ustaleni.svg)
@@ -686,6 +752,14 @@ Podle [[5, s. 6]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.
 > ![Fázová jistota v Bodeho grafu](magistr/B2M34NAIO/img/nis-fazova-jistota.svg)
 > 
 > *Vlastní výpočet, obdoba grafu na [[5, s. 13]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=13)*
+
+**🎬 Animace ze SPICE**
+
+Kulička projíždí kmitočty. Na čárkované čáře je zisk 1, červený úsek ve fázi je **fázová jistota**: 2° bez kompenzace a 65° s $C_C$ = 3 pF.
+
+![Fázová jistota ve SPICE](magistr/B2M34NAIO/img/spice-bode.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [bode-a.cir](magistr/B2M34NAIO/spice/bode-a.cir), [bode-b.cir](magistr/B2M34NAIO/spice/bode-b.cir)*
 
 **📝 Vysvětlení**
 
@@ -736,6 +810,14 @@ $$
 > Úprava kmitočtové odezvy tak, aby byl OZ ve zpětné vazbě **stabilní** [[5, s. 17]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=17). Dělá se **Millerovou kapacitou $C_C$** mezi výstupem a vstupem druhého stupně [[5, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=18). Póly se od sebe rozejdou [[5, s. 20]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=20).
 
 **Zkratky:** **OZ** = operační zesilovač · **GB** = součin zisku a šířky pásma · **SR** = rychlost přeběhu (Slew Rate)
+
+**🎬 Animace ze SPICE**
+
+Stejný zesilovač jako sledovač, skok 50 mV. Bez $C_C$ zvoní s překmitem 97 %, s $C_C$ = 3 pF má překmit asi 3 % a hned se ustálí.
+
+![Skok bez kompenzace a s ní](magistr/B2M34NAIO/img/spice-kompenzace.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [kompenzace-a.cir](magistr/B2M34NAIO/spice/kompenzace-a.cir), [kompenzace-b.cir](magistr/B2M34NAIO/spice/kompenzace-b.cir)*
 
 **📝 Vysvětlení**
 
@@ -837,6 +919,14 @@ Hodnoty [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&p
 >
 > *Vlastní obrázek podle [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)*
 
+**🎬 Animace ze SPICE**
+
+Fialové kuličky jsou proud, který nabíjí $C_C$. Strmost vyšla 10,3 V/µs pro 3 pF a 5,1 V/µs pro 6 pF, tedy $I_5/C_C$ s $I_5$ = 30 µA.
+
+![Přeběh pro dvě hodnoty C_C](magistr/B2M34NAIO/img/spice-prebeh.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [prebeh-a.cir](magistr/B2M34NAIO/spice/prebeh-a.cir), [prebeh-b.cir](magistr/B2M34NAIO/spice/prebeh-b.cir)*
+
 **📝 Vysvětlení**
 
 - **Proč $I_5$:** při velkém rozdílu vstupů teče celý proud M5 jednou větví a nabíjí $C_C$ *[vlastní úvaha]*.
@@ -858,6 +948,14 @@ Hodnoty [[6, s. 9]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&p
 > ![Dvoustupňový OZ s proudy a kompenzací](magistr/B2M34NAIO/img/karta-oz2.svg)
 >
 > *Vlastní obrázek podle [[5, s. 24]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P05-dvoustupnovy-oz.pdf&page=24)*
+
+**🎬 Animace ze SPICE**
+
+V první půlce budím hradlo M2, v druhé hradlo M1. Uzel $v_1$ jde proti M2 a výstup s ním, proto je M2 **+**. U M1 je to naopak.
+
+![Který vstup OZ je plus](magistr/B2M34NAIO/img/spice-oz-znamenka.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [oz-znamenka.cir](magistr/B2M34NAIO/spice/oz-znamenka.cir)*
 
 **📝 Vysvětlení**
 
@@ -926,6 +1024,14 @@ Rozsahy [[6, s. 18]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P06-navrh-oz.pdf&
 > ![MOS spínač a průnik hodin](magistr/B2M34NAIO/img/nis-spinac.svg)
 > 
 > Vlastní obrázek, *[mimo podklady předmětu]*
+
+**🎬 Animace ze SPICE**
+
+Když hodiny spadnou, výstup poskočí dolů asi o 75 mV. To je **průnik hodinového signálu** přes $C_{gd}$ a náboj kanálu.
+
+![MOS spínač ve SPICE](magistr/B2M34NAIO/img/spice-spinac.svg)
+
+*Vlastní simulace v LTspice, zdrojový obvod: [spinac.cir](magistr/B2M34NAIO/spice/spinac.cir)*
 
 **📝 Vysvětlení**
 

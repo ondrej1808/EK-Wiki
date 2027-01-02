@@ -1,0 +1,18 @@
+* cg: NAIO, modely podle prednasky 06 (KN = 110 uA/V2, KP = 50 uA/V2)
+Vdd vdd 0 5
+Ebias e 0 out mid 20
+Vmid mid 0 2.5
+Lb e bias 1Meg
+Cb bias 0 1
+Vin in 0 SIN(1 12m 1k)
+Rs in g 1k
+M1 out bias g 0 N W=10u L=1u
+Ib g 0 30u
+Iref d 0 30u
+M2 out d vdd vdd P W=22u L=1u
+M3 d d vdd vdd P W=22u L=1u
+.tran 0 2m 0 2u
+.model N NMOS(LEVEL=1 KP=110u VTO=0.7 GAMMA=0.4 PHI=0.7 LAMBDA=0.04)
+.model P PMOS(LEVEL=1 KP=50u VTO=-0.7 GAMMA=0.57 PHI=0.8 LAMBDA=0.05)
+.options plotwinsize=0 numdgt=16 reltol=1e-5
+.end

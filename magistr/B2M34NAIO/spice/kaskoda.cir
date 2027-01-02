@@ -1,0 +1,18 @@
+* kaskoda: NAIO, modely podle prednasky 06 (KN = 110 uA/V2, KP = 50 uA/V2)
+Ia 0 ra 50u
+Va oa 0 1
+M1a ra ra 0 0 N W=10u L=1u
+M2a oa ra 0 0 N W=10u L=1u
+Ib 0 rb 50u
+Eb obx 0 oa 0 1
+Vb obx ob 0
+M1b db db 0 0 N W=10u L=1u
+M2b qb db 0 0 N W=10u L=1u
+M3b rb rb db 0 N W=10u L=1u
+M4b ob rb qb 0 N W=10u L=1u
+.model ND NMOS(LEVEL=1 KP=110u VTO=0.7 GAMMA=0.4 PHI=0.7 LAMBDA=0.01)
+.dc Va 0 5 0.01
+.model N NMOS(LEVEL=1 KP=110u VTO=0.7 GAMMA=0.4 PHI=0.7 LAMBDA=0.04)
+.model P PMOS(LEVEL=1 KP=50u VTO=-0.7 GAMMA=0.57 PHI=0.8 LAMBDA=0.05)
+.options plotwinsize=0 numdgt=16 reltol=1e-5
+.end

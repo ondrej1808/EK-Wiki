@@ -1,0 +1,11 @@
+* spinac: NAIO, modely podle prednasky 06 (KN = 110 uA/V2, KP = 50 uA/V2)
+Vin in 0 SIN(1.5 0.8 100k)
+Vclk g 0 PULSE(0 5 0 5n 5n 1.24u 2.5u)
+M1 in g out 0 NS W=10u L=1u
+Ch out 0 0.3p
+.model NS NMOS(LEVEL=1 KP=110u VTO=0.7 GAMMA=0.4 PHI=0.7 LAMBDA=0.04 CGSO=0.4n CGDO=0.4n CGBO=0.1n TOX=14n)
+.tran 0 20u 10u 2n
+.model N NMOS(LEVEL=1 KP=110u VTO=0.7 GAMMA=0.4 PHI=0.7 LAMBDA=0.04)
+.model P PMOS(LEVEL=1 KP=50u VTO=-0.7 GAMMA=0.57 PHI=0.8 LAMBDA=0.05)
+.options plotwinsize=0 numdgt=16 reltol=1e-5
+.end
