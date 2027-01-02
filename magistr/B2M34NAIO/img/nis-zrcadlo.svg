@@ -33,7 +33,7 @@
 <polygon points="190.0,140.0 186.0,132.0 194.0,132.0" fill="#c0392b"/>
 <text x="200" y="125" font-size="15" text-anchor="start" fill="#c0392b"><tspan dy="0">I</tspan><tspan dy="4" font-size="10.8">OUT</tspan></text>
 <circle cx="190" cy="96" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
-<text x="120" y="305" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">OUT,min</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="10.1">DSAT</tspan></text>
+<text x="120" y="305" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">OUT,min</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="10.1">GS</tspan><tspan dy="-4"> − V</tspan><tspan dy="4" font-size="10.1">T</tspan></text>
 <text x="400" y="24" font-size="16" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">b) kaskódové</tspan></text>
 <polyline points="382,230 364,230" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="364,215 364,245" fill="none" stroke="#111" stroke-width="2.5"/>
@@ -89,7 +89,7 @@
 <polyline points="340,262 340,280" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="470,262 470,280" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="320,280 490,280" fill="none" stroke="#111" stroke-width="3"/>
-<text x="405" y="305" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">OUT,min</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="10.1">TH</tspan><tspan dy="-4"> + 2V</tspan><tspan dy="4" font-size="10.1">DSAT</tspan></text>
+<text x="405" y="305" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">OUT,min</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="10.1">T</tspan><tspan dy="-4"> + 2(V</tspan><tspan dy="4" font-size="10.1">GS</tspan><tspan dy="-4"> − V</tspan><tspan dy="4" font-size="10.1">T</tspan><tspan dy="-4">)</tspan></text>
 <text x="740" y="24" font-size="16" text-anchor="middle" fill="#111" font-weight="bold"><tspan dy="0">c) Wilsonovo</tspan></text>
 <polyline points="722,230 704,230" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="704,215 704,245" fill="none" stroke="#111" stroke-width="2.5"/>
@@ -145,4 +145,4 @@
 <polyline points="680,262 680,280" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="810,262 810,280" fill="none" stroke="#111" stroke-width="2"/>
 <polyline points="660,280 830,280" fill="none" stroke="#111" stroke-width="3"/>
-<text x="745" y="305" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">OUT,min</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="10.1">TH</tspan><tspan dy="-4"> + 2V</tspan><tspan dy="4" font-size="10.1">DSAT</tspan></text></svg>
+<text x="745" y="305" font-size="14" text-anchor="middle" fill="#1f5fa8"><tspan dy="0">V</tspan><tspan dy="4" font-size="10.1">OUT,min</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="10.1">T</tspan><tspan dy="-4"> + 2(V</tspan><tspan dy="4" font-size="10.1">GS</tspan><tspan dy="-4"> − V</tspan><tspan dy="4" font-size="10.1">T</tspan><tspan dy="-4">)</tspan></text></svg>

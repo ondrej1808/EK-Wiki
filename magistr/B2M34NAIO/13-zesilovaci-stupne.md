@@ -51,7 +51,9 @@ CS [[3, s. 33–36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrca
 
 Motivace [[3, s. 33]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=33): odpor 1 MΩ s proudem 100 µA by potřeboval úbytek $10^6\cdot10^{-4}$ = **100 V**. Tranzistor v saturaci dá velký dynamický odpor $r_{ds2}$ při úbytku jen $V_{DSAT}$ *[vlastní úvaha]*.
 
-**Odvození:** zdroj M1 i M2 je signálově na zemi, hradlo M2 má stálé napětí. Proud $g_{m1}v_{in}$ teče do $r_{ds1}\parallel r_{ds2}$ [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36):
+**Aktivní zátěž je M2.** Tvoří zrcadlo s M3, který je zapojený jako dioda a teče jím $I_{ref}$. Ten určí klidový proud stupně [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35).
+
+**Odvození:** zdroj M1 i M2 je signálově na zemi, hradlo M2 má stálé napětí (drží ho M3). Proud $g_{m1}v_{in}$ teče do $r_{ds1}\parallel r_{ds2}$ [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36):
 
 $$
 A_V=-g_{m1}(r_{ds1}\parallel r_{ds2})=-\frac{g_{m1}}{g_{ds1}+g_{ds2}}
@@ -102,7 +104,7 @@ $$
 
 ## Společný gate
 
-Vstupní odpor při zátěži $R_L$ (= $r_{ds2}$):
+**$R_L$ je zátěž na drainu M1.** Je to výstupní odpor aktivní zátěže M2, tedy $R_L=r_{ds2}$ [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43). Vstupní odpor pak je:
 
 $$
 r_{in}=\frac{1+R_L/r_{ds1}}{g_{m1}+g_{s1}+g_{ds1}}\approx\frac{1}{g_{m1}+g_{s1}}\left(1+\frac{R_L}{r_{ds1}}\right)

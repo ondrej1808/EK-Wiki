@@ -312,6 +312,8 @@ $$
 r_{in}\approx\frac{1}{g_m+g_s}\left(1+\frac{R_L}{r_{ds}}\right)
 $$
 
+$R_L$ je zátěž na drainu, u aktivní zátěže $R_L=r_{ds2}$ [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43).
+
 - malá zátěž, $R_L\ll r_{ds}$: $r_{in}\approx1/g_m$
 - aktivní zátěž, $R_L\approx r_{ds}$: závorka je 2, tedy $r_{in}\approx2/g_m$
 

@@ -398,7 +398,7 @@ $$
 
 > **⚡ Rychlá odpověď**
 >
-> Dvě zrcadla nad sebou. $r_{out}\approx g_{m4}r_{ds4}r_{ds2}$, zaplatím za to větším minimálním výstupním napětím $V_T+2(V_{GS}-V_T)$ [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22).
+> Dvě zrcadla nad sebou. $r_{out}\approx g_{m4}r_{ds4}r_{ds2}$, zaplatím za to větším minimálním výstupním napětím $V_T+2(V_{GS}-V_T)$ [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22). Platí v silné inverzi, kde $V_{DSAT}\approx V_{GS}-V_T$ *[vlastní úvaha]*.
 > 
 > ![Kaskodové proudové zrcadlo](magistr/B2M34NAIO/img/nis-kaskoda.svg)
 > 
@@ -453,7 +453,7 @@ $$
 
 > **⚡ Rychlá odpověď**
 >
-> Vstup na hradle, výstup na drainu, zátěž je tranzistor v saturaci. $A_V=-g_{m1}(r_{ds1}\parallel r_{ds2})$, **invertuje** [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36).
+> Vstup na hradle, výstup na drainu. Aktivní zátěž je M2, který zrcadlí proud $I_{ref}$ z M3 [[3, s. 35]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=35). $A_V=-g_{m1}(r_{ds1}\parallel r_{ds2})$, **invertuje** [[3, s. 36]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=36).
 > 
 > ![Zesilovač se společným sourcem](magistr/B2M34NAIO/img/nis-cs.svg)
 > 
@@ -474,7 +474,7 @@ $$
 
 > **⚡ Rychlá odpověď**
 >
-> Vstup na hradle, výstup na source (**sledovač**).
+> Vstup na hradle, výstup na source (**sledovač**). Aktivní zátěž je M2, který zrcadlí proud $I_{ref}$ z M3 [[3, s. 38]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=38).
 >
 > **Napěťový zisk** je těsně pod 1 [[3, s. 37]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=37), [[3, s. 40]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=40):
 >
@@ -507,6 +507,12 @@ $$
 > **⚡ Rychlá odpověď**
 >
 > Hradlo je na stálém napětí, vstup do source, výstup na drainu. Má **malý vstupní odpor**, hodí se pro **zakončení vedení 50 Ω a proudové vstupy** [[3, s. 41]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=41).
+>
+> $$
+> r_{in}\approx\frac{1+R_L/r_{ds1}}{g_{m1}+g_{s1}}
+> $$
+>
+> $R_L$ je odpor aktivní zátěže na drainu M1, tedy $R_L=r_{ds2}$ [[3, s. 43]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=43).
 > 
 > ![Zesilovač se společným gatem](magistr/B2M34NAIO/img/nis-cg.svg)
 > 

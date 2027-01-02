@@ -382,9 +382,6 @@ def main():
         matice(d)
     for f in (layout13, bloky, spinac, reference, fdota, graf_prebeh, graf_pm):
         f()
-    vyrez("zesilovaci-stupne", "cs", 0, 0, 290, 400)
-    vyrez("zesilovaci-stupne", "cd", 300, 0, 300, 400)
-    vyrez("zesilovaci-stupne", "cg", 610, 0, 310, 400)
     vyrez("proudova-zrcadla", "zrcadlo", 0, 0, 260, 330)
     vyrez("proudova-zrcadla", "kaskoda", 270, 0, 280, 330)
     vyrez("proudova-zrcadla", "wilson", 580, 0, 300, 330)

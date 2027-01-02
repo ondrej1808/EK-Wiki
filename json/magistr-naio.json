@@ -1745,7 +1745,7 @@
    "answer_parts": [
     {
      "title": "Schéma",
-     "text": "",
+     "text": "Aktivní zátěž je **M2**: zrcadlí proud $I_{ref}$ z M3.",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-cs.svg"
      }
@@ -1769,7 +1769,7 @@
    "answer_parts": [
     {
      "title": "Schéma",
-     "text": "",
+     "text": "Aktivní zátěž je **M2**: zrcadlí proud $I_{ref}$ z M3.",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-cd.svg"
      }
@@ -1793,7 +1793,7 @@
    "answer_parts": [
     {
      "title": "Schéma",
-     "text": "",
+     "text": "Aktivní zátěž je **M2**: zrcadlí proud $I_{ref}$ z M3.\n\n$R_L$ je její odpor na drainu M1: $R_L=r_{ds2}$.",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-cg.svg"
      }
@@ -2731,7 +2731,7 @@
    "answer_parts": [
     {
      "title": "Krátká odpověď",
-     "text": "Vstup na hradle, výstup na drainu, zátěž je tranzistor v saturaci. $A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})$, **invertuje**.",
+     "text": "Vstup na hradle, výstup na drainu, aktivní zátěž je M2, který zrcadlí proud $I_{ref}$ z M3. $A_V=-g_{m1}(r_{ds1}\\parallel r_{ds2})$, **invertuje**.",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-cs.svg"
      }
@@ -2755,7 +2755,7 @@
    "answer_parts": [
     {
      "title": "Krátká odpověď",
-     "text": "Vstup na hradle, výstup na source (**sledovač**).\n\n**Napěťový zisk** je těsně pod 1:$$\\begin{aligned}A_V&=\\frac{v_{out}}{v_{in}}\\\\[4pt]&=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1\\end{aligned}$$**Proudový zisk** je mnohem větší než 1:$$\\lvert A_I\\rvert=\\left\\lvert\\frac{i_{out}}{i_{in}}\\right\\rvert\\approx\\frac{g_{m1}}{2\\pi f\\,C_{gs1}}\\gg1$$Do hradla teče jen proud přes jeho kapacitu.⁺",
+     "text": "Vstup na hradle, výstup na source (**sledovač**). Aktivní zátěž je **M2**: zrcadlí proud $I_{ref}$ z M3.\n\n**Napěťový zisk** je těsně pod 1:$$\\begin{aligned}A_V&=\\frac{v_{out}}{v_{in}}\\\\[4pt]&=\\frac{g_{m1}}{g_{m1}+g_{s1}+g_{ds1}+g_{ds2}}<1\\end{aligned}$$**Proudový zisk** je mnohem větší než 1:$$\\lvert A_I\\rvert=\\left\\lvert\\frac{i_{out}}{i_{in}}\\right\\rvert\\approx\\frac{g_{m1}}{2\\pi f\\,C_{gs1}}\\gg1$$Do hradla teče jen proud přes jeho kapacitu.⁺",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-cd.svg"
      }
@@ -2779,7 +2779,7 @@
    "answer_parts": [
     {
      "title": "Krátká odpověď",
-     "text": "Hradlo je na stálém napětí, vstup do source, výstup na drainu. Má **malý vstupní odpor**, hodí se pro **zakončení vedení 50 Ω a proudové vstupy**.",
+     "text": "Hradlo je na stálém napětí, vstup do source, výstup na drainu. Má **malý vstupní odpor**, hodí se pro **zakončení vedení 50 Ω a proudové vstupy**.$$r_{in}\\approx\\frac{1+R_L/r_{ds1}}{g_{m1}+g_{s1}}$$$R_L$ je odpor aktivní zátěže M2 na drainu M1: $R_L=r_{ds2}$.",
      "image": {
       "src": "magistr/B2M34NAIO/img/karta-cg.svg"
      }

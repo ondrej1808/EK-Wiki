@@ -46,6 +46,8 @@ Poměr nezávisí na $V_{TH}$, $\mu$ ani teplotě, protože ty jsou u obou tranz
 
 ![Tři proudová zrcadla](magistr/B2M34NAIO/img/proudova-zrcadla.svg)
 
+V obrázku a v tabulce je minimální napětí psané přes $V_{GS}-V_T$. To se rovná $V_{DSAT}$ jen v silné inverzi, ve slabé je $V_{DSAT}$ asi 100 mV *[vlastní úvaha]*.
+
 *Překresleno podle: a) [[3, s. 5]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=5); b) [[3, s. 22]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=22); c) [[3, s. 30]](pdfviewer.html?file=magistr/B2M34NAIO/pdf/P03-proudova-zrcadla.pdf&page=30)*
 
 ![Jednoduché zrcadlo s napětími a proudy](magistr/B2M34NAIO/img/karta-zrcadlo.svg)
@@ -81,7 +83,7 @@ $$
 | | Jednoduché | Kaskódové | Wilsonovo |
 |---|---|---|---|
 | $R_{out}$ | $r_o$ | $\approx g_{m4}r_{o4}r_{o2}$ | asi polovina kaskody |
-| $V_{OUT,min}$ | $V_{DSAT}$ | $V_{TH}+2V_{DSAT}$ | $V_{TH}+2V_{DSAT}$ (viz rámeček níže) |
+| $V_{OUT,min}$ | $V_{GS}-V_T$ | $V_T+2(V_{GS}-V_T)$ | $V_T+2(V_{GS}-V_T)$ (viz rámeček níže) |
 | $V_{IN}$ | $V_{GS}$ | $2V_{GS}$ | $2V_{GS}$ |
 | Chyba z $V_{DS}$ | velká | velmi malá | velmi malá |
 | Navíc | – | 2 tranzistory | 2 tranzistory |

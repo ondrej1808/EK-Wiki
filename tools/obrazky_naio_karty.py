@@ -8,7 +8,7 @@ import re
 
 import numpy as np
 
-from obrazky_naio_nis import CERNA, CERVENA, IMG, MODRA, SEDA, ZLUTA, Svg
+from obrazky_naio_nis import CERNA, CERVENA, IMG, MODRA, SEDA, ZLUTA, Svg, vyrez
 from obrazky_naio_ustni import SVCERV, SVMODRA, ZELENA, odpor
 
 # Příklad z přednášky 06 (kap. 6 poznámek): zisk, póly a nula v Hz bez C_C a s C_C = 3 pF
@@ -172,66 +172,123 @@ def par_odpory():
     s.uloz("par-odpory", "karta-")
 
 
+def zatez_zrcadlem(s, x, druh):
+    """Zesilovací stupeň s aktivní zátěží nakreslenou jako celé zrcadlo M3-M2 s proudem I_ref.
+
+    s: plátno, x: svislice tranzistorů M1 a M2, druh: cs, cd nebo cg. Vrací výšky (výstup, hradlo M1, vstup, zem).
+    """
+    m, dno = x - 114, 346
+    if druh == "cd":
+        yz, y1, y, dno = 250, 110, 180, 326
+        s.cara(x - 60, 40, x + 40, 40, s=3)
+        s.text(x - 10, 28, "V_{DD}", 16)
+        s.nmos(x - 42, y1, 1, "M1")
+        s.cara(x, 78, x, 40)
+        s.cara(x, 142, x, 218)
+        s.nmos(x - 42, yz, 1, "M2")
+        s.nmos(x - 72, yz, -1, "M3")
+        for a in (x, m):
+            s.cara(a, 282, a, dno)
+            s.zem(a, dno)
+        s.cara(m - 22, 138, m + 22, 138, s=3)
+        s.text(m + 28, 142, "V_{DD}", 14, "start")
+        s.cara(m, 138, m, 218)
+        s.bod(m, 168, 16, "#fff")
+        s.sipka(m, 157, m, 177, c=CERNA)
+        s.text(m - 22, 174, "I_{ref}", 16, "end", CERVENA, True)
+        uzel = 206
+    else:
+        yz, y1, y = 100, 236 if druh == "cs" else 210, 168 if druh == "cs" else 156
+        s.cara(m - 20, 40, x + 40, 40, s=3)
+        s.text((m + x) / 2, 28, "V_{DD}", 16)
+        pmos(s, x - 42, yz, 1, "M2")
+        pmos(s, x - 72, yz, -1, "M3")
+        for a in (x, m):
+            s.cara(a, 68, a, 40)
+        s.cara(x, 132, x, y1 - 32)
+        s.nmos(x - 42, y1, 1, "M1")
+        zdroj_proudu(s, m, 132, "")
+        s.text(m - 24, 170, "I_{ref}", 16, "end", CERVENA, True)
+        uzel = 144
+    s.cara(x - 72, yz, x - 42, yz)
+    s.cara(x - 57, yz, x - 57, uzel, m, uzel)
+    s.bod(x - 57, yz, 3)
+    s.bod(m, uzel, 3)
+    s.bod(x, y, 3)
+    vst = y1
+    if druh == "cs":
+        s.cara(x, y1 + 32, x, dno)
+        s.zem(x, dno)
+    if druh == "cg":
+        svorka(s, x - 60, y1, x - 42)
+        s.text(x - 68, y1 + 6, "V_{B}", 16, "end")
+        vst = 262
+        s.cara(x, y1 + 32, x, 280)
+        s.bod(x, vst, 3)
+        zdroj_proudu(s, x, 280, "I_{B}")
+        dno = 342
+    return y, y1, vst, dno
+
+
 def stupen(druh):
     """Zesilovací stupeň se šipkami napětí a proudu; druh: cs, cd nebo cg. Uloží SVG, nic nevrací."""
-    s = Svg(400, 390)
-    x, dno = 200, 326
-    s.cara(120, 40, 280, 40, s=3)
-    s.text(x, 28, "V_{DD}", 16)
+    s = Svg(460, 426)
+    x = 250
+    y, y1, vst, dno = zatez_zrcadlem(s, x, druh)
     if druh == "cs":
-        pmos(s, x - 42, 100, 1, "M2")
-        s.cara(x, 68, x, 40)
-        s.cara(x, 132, x, 208)
-        svorka(s, x - 76, 100, x - 42)
-        s.text(x - 86, 106, "V_{B}", 16, "end")
-        s.nmos(x - 42, 240, 1, "M1")
-        svorka(s, 90, 240, x - 42)
-        s.zem(90, dno)
-        napeti(s, 90, 249, 90, dno - 5, "v_{in} = v_{gs}", 82, 226, "middle")
-        s.cara(x, 272, x, dno)
-        s.zem(x, dno)
-        s.sipka(x, 184, x, 204)
-        s.text(x - 10, 202, "g_{m1}v_{in}", 16, "end", CERVENA, True)
-        y = 170
+        svorka(s, 70, y1, x - 42)
+        s.zem(70, dno)
+        napeti(s, 70, y1 + 9, 70, dno - 5, "v_{in} = v_{gs}", 80, 300)
+        s.sipka(x, 178, x, 196)
+        s.text(x - 10, 196, "g_{m1}v_{in}", 16, "end", CERVENA, True)
         t = "v_{in} kladné → v_{out} záporné (obrací fázi)"
     elif druh == "cd":
-        s.nmos(x - 42, 110, 1, "M1")
-        s.cara(x, 78, x, 40)
-        svorka(s, 70, 110, x - 42)
-        s.zem(70, dno)
-        napeti(s, 70, 119, 70, dno - 5, "v_{in}", 80, 230)
-        napeti(s, x - 36, 128, x - 8, 160, "v_{gs}", x - 34, 158, "end")
-        s.cara(x, 142, x, 218)
-        s.nmos(x - 42, 250, 1, "M2")
-        svorka(s, x - 66, 250, x - 42)
-        s.text(x - 72, 274, "V_{B}", 16, "middle")
-        s.cara(x, 282, x, dno)
-        s.zem(x, dno)
-        proud_vetve(s, x, 188, "I_{D}", -1)
-        y = 180
+        svorka(s, 60, y1, x - 42)
+        s.zem(60, dno)
+        napeti(s, 60, y1 + 9, 60, dno - 5, "v_{in}", 50, 230, "end")
+        napeti(s, x - 36, 128, x - 8, 160, "v_{gs}", x - 34, 162, "end")
+        proud_vetve(s, x, 184, "I_{D}", 1)
         t = "v_{out} = v_{in} − v_{gs}, proto je zisk pod 1"
     else:
-        odpor(s, x, 40, 108, "R_{L}")
-        s.cara(x, 108, x, 138)
-        s.nmos(x - 42, 170, 1, "M1")
-        svorka(s, x - 66, 170, x - 42)
-        s.text(x - 74, 176, "V_{B}", 16, "end")
-        s.cara(x, 202, x, 236)
-        s.bod(x, 236, 3)
-        zdroj_proudu(s, x, 250, "I")
-        s.cara(x, 236, x, 250)
-        svorka(s, 70, 236, x)
+        svorka(s, 70, vst, x)
         s.zem(70, dno)
-        napeti(s, 70, 245, 70, dno - 5, "v_{in}", 80, 292)
-        s.sipka(96, 226, 128, 226)
-        s.text(112, 216, "i_{in}", 16, "middle", CERVENA, True)
-        y = 124
+        napeti(s, 70, vst + 9, 70, dno - 5, "v_{in}", 80, 312)
+        s.sipka(96, vst - 10, 128, vst - 10)
+        s.text(112, vst - 20, "i_{in}", 16, "middle", CERVENA, True)
         t = "r_{in} = v_{in} / i_{in}, výstup je ve fázi se vstupem"
-    s.bod(x, y, 3)
-    vystup(s, 340, y, x, dno)
-    s.text(200, 358, t, 15, b=True)
-    legenda(s, 382)
+    vystup(s, 400, y, x, dno)
+    s.text(230, 384, "aktivní zátěž: M2 (zrcadlí proud z M3)" + (",  R_{L} = r_{ds2}" if druh == "cg" else ""), 15, c=MODRA, b=True)
+    s.text(230, 403, t, 15, b=True)
+    legenda(s, 421)
     s.uloz(druh, "karta-")
+
+
+def stupne_prehled():
+    """Tři zesilovací stupně vedle sebe s celým zrcadlem v zátěži a jejich výřezy nis-cs, nis-cd, nis-cg. Nic nevrací."""
+    s = Svg(990, 440)
+    for i, (d, n, v) in enumerate((("cs", "a) společný zdroj (CS)", "A_{V} = −g_{m1}(r_{ds1} ∥ r_{ds2})"),
+                                   ("cd", "b) společný drain, sledovač (CD)", "A_{V} = g_{m1}/(g_{m1}+g_{s1}+g_{ds1}+g_{ds2}) &lt; 1"),
+                                   ("cg", "c) společné hradlo (CG)", "r_{in} ≈ (1 + R_{L}/r_{ds1})/(g_{m1}+g_{s1})"))):
+        p = Svg(330, 400)
+        x = 190
+        y, y1, vst, _ = zatez_zrcadlem(p, x, d)
+        svorka(p, x + 62, y, x)
+        p.text(x + 72, y + 6, "v_{OUT}", 16, "start")
+        if d == "cg":
+            svorka(p, 62, vst, x)
+            p.obd(92, vst - 7, 36, 14)
+            p.text(110, vst - 13, "R_{S}", 15)
+            p.text(52, vst + 6, "v_{IN}", 16, "end")
+        else:
+            svorka(p, x - 64, y1, x - 42)
+            p.text(x - 73, y1 + 6, "v_{IN}", 16, "end")
+        s.o.append(f'<g transform="translate({330 * i} 28)">' + "\n".join(p.o) + "</g>")
+        s.text(330 * i + 165, 20, n, 16, b=True)
+        s.text(330 * i + 165, 412, "aktivní zátěž M2 zrcadlí proud z M3" + (",  R_{L} = r_{ds2}" if d == "cg" else ""), 14, c=CERNA)
+        s.text(330 * i + 165, 433, v, 15, c="#1f5fa8")
+    s.uloz("zesilovaci-stupne", "")
+    for i, d in enumerate(("cs", "cd", "cg")):
+        vyrez("zesilovaci-stupne", d, 330 * i, 0, 330, 440)
 
 
 def zrcadlo(ref):
@@ -368,10 +425,10 @@ def oz2(vstupy=False):
     vstupy: True = místo v_{id} a zisků ukáže krok za krokem, proč je hradlo M2 neinvertující.
     Uloží SVG, nic nevrací.
     """
-    s = Svg(640, 506)
-    s.cara(90, 40, 510, 40, s=3)
+    s = Svg(730, 550)
+    s.cara(30, 40, 600, 40, s=3)
     s.text(300, 28, "V_{DD}", 16)
-    x = 180
+    x = 270
     for g, z, n in ((x - 20, -1, "M3"), (x + 20, 1, "M4")):
         d = pmos(s, g, 90, z, n)
         s.cara(d, 58, d, 40)
@@ -384,54 +441,62 @@ def oz2(vstupy=False):
     s.nmos(x + 104, 250, -1, "M2")
     s.cara(x - 62, 282, x - 62, 298, x + 62, 298, x + 62, 282)
     s.bod(x, 298, 3)
-    zdroj_proudu(s, x, 298, "")
-    s.text(x + 24, 340, "I_{5} (M5)", 16, "start", CERVENA, True)
+    for g, z, n, a in ((92, -1, "", 50), (x - 42, 1, "M5", x), (530, 1, "M7", 572)):
+        s.nmos(g, 366, z, n)
+        s.zem(a, 398)
+    s.text(40, 372, "M8", 15, "end", b=True)
+    s.cara(x, 298, x, 334)
+    proud_vetve(s, x, 302, "I_{5}")
+    s.cara(50, 40, 50, 334)
+    s.bod(50, 180, 18, "#fff")
+    s.sipka(50, 168, 50, 190, c=CERNA)
+    s.text(74, 186, "I_{ref}", 16, "start", CERVENA, True)
+    s.cara(92, 366, x - 42, 366)
+    s.cara(50, 324, 110, 324, 110, 366)
+    s.cara(210, 366, 210, 420, 505, 420, 505, 366, 530, 366)
+    for a, c in ((50, 324), (110, 366), (210, 366)):
+        s.bod(a, c, 3)
     for z, n in ((-1, "−"), (1, "+")):
         svorka(s, x + 130 * z, 250, x + 104 * z)
         s.text(x + 126 * z, 238, n, 20, b=True)
         if not vstupy:
-            s.cara(x + 130 * z, 258, x + 130 * z, 402, c=ZELENA, s=1.2, d="4 4")
+            s.cara(x + 130 * z, 258, x + 130 * z, 448, c=ZELENA, s=1.2, d="4 4")
     if not vstupy:
-        napeti(s, x + 126, 396, x - 124, 396, "v_{id} (od hradla M2 k hradlu M1)", x, 418, "middle")
-    d = pmos(s, 440, 160, 1, "M6")
+        napeti(s, x + 126, 442, x - 124, 442, "v_{id} (od hradla M2 k hradlu M1)", x, 464, "middle")
+    d = pmos(s, 530, 160, 1, "M6")
     s.cara(d, 128, d, 40)
-    s.cara(x + 62, 160, 440, 160)
-    s.cara(d, 192, d, 290)
+    s.cara(x + 62, 160, 530, 160)
+    s.cara(d, 192, d, 334)
     s.sipka(d, 100, d, 122)
     s.text(d + 10, 118, "I_{6}", 16, "start", CERVENA, True)
-    s.nmos(440, 322, 1, "M7")
-    svorka(s, 420, 322, 440)
-    s.text(412, 344, "V_{B}", 15)
-    s.cara(d, 354, d, 366)
-    s.zem(d, 366)
     s.bod(d, 236, 3)
     proud_vetve(s, x - 62, 176, "I_{1} = I_{3}", -1)
     proud_vetve(s, x + 62, 124, "I_{4}")
     proud_vetve(s, x + 62, 180, "I_{2}")
     proud_vetve(s, d, 258, "I_{7}")
-    proud_vetve(s, 552, 246, "I_{L}")
-    kompenzace(s, 385, 160, 236, d, 346, 172, 112, 84)
-    s.bod(385, 160, 3)
-    s.bod(330, 160, 3)
-    s.zem(330, 330)
-    napeti(s, 330, 168, 330, 324, "v_{1}", 338, 300)
-    vystup(s, 614, 236, d, 366)
-    s.bod(552, 236, 3)
-    odpor(s, 552, 236, 366, "R_{L}", -1)
-    s.zem(552, 366)
+    proud_vetve(s, 642, 246, "I_{L}")
+    kompenzace(s, 475, 160, 236, d, 436, 172, 112, 84)
+    s.bod(475, 160, 3)
+    s.bod(420, 160, 3)
+    s.zem(420, 330)
+    napeti(s, 420, 168, 420, 324, "v_{1}", 428, 300)
+    vystup(s, 704, 236, d, 398)
+    s.bod(642, 236, 3)
+    odpor(s, 642, 236, 398, "R_{L}", -1)
+    s.zem(642, 398)
     if vstupy:
-        for q, (cx, cy) in enumerate(((x + 108, 276), (x + 40, 192), (312, 190), (d + 48, 113), (594, 296))):
+        for q, (cx, cy) in enumerate(((x + 108, 276), (x + 40, 192), (402, 190), (d + 48, 113), (684, 296))):
             s.bod(cx, cy, 12, CERVENA, CERVENA)
             s.text(cx, cy + 6, q + 1, 16, c="#fff", b=True)
         for q, r in enumerate(("① hradlo M2 stoupne", "② proud I_{2} vzroste", "③ v_{1} klesne")):
-            s.text(30, 416 + 24 * q, r, 17, "start", b=True)
+            s.text(75, 456 + 24 * q, r, 17, "start", b=True)
         for q, r in enumerate(("④ proud I_{6} (M6) vzroste", "⑤ v_{out} stoupne")):
-            s.text(320, 416 + 24 * q, r, 17, "start", b=True)
-        s.text(320, 464, "vstup + je hradlo M2", 17, "start", ZELENA, True)
+            s.text(400, 456 + 24 * q, r, 17, "start", b=True)
+        s.text(400, 504, "vstup + je hradlo M2", 17, "start", ZELENA, True)
     else:
-        s.text(320, 452, "1. stupeň: v_{1} / v_{id},   2. stupeň: v_{out} / v_{1}", 16, b=True)
-        s.text(320, 476, "I_{1} + I_{2} = I_{5},   I_{6} = I_{7} + I_{L}", 16, c=CERVENA, b=True)
-    legenda(s, 496)
+        s.text(365, 496, "1. stupeň: v_{1} / v_{id},   2. stupeň: v_{out} / v_{1}", 16, b=True)
+        s.text(365, 520, "I_{1} + I_{2} = I_{5},   I_{6} = I_{7} + I_{L}", 16, c=CERVENA, b=True)
+    legenda(s, 541)
     s.uloz("oz2-vstupy" if vstupy else "oz2", "karta-")
 
 
@@ -596,14 +661,14 @@ def cmrr_sipky():
 
 def zateze():
     """Čtyři zátěže diferenčního páru. Uloží SVG, nic nevrací."""
-    s = Svg(400, 470)
+    s = Svg(480, 470)
     data = (("odpory", "malý zisk"), ("PMOS diody", "malý zisk, stabilní bod"),
             ("PMOS zdroje", "velký zisk, nutná CMFB"), ("PMOS zrcadlo", "jednoduchý výstup"))
     for i, (n, p) in enumerate(data):
-        x0, y0 = 200 * (i % 2), 235 * (i // 2)
-        s.text(x0 + 100, y0 + 22, n, 17, b=True)
-        s.cara(x0 + 40, y0 + 42, x0 + 160, y0 + 42, s=3)
-        l, r, y = x0 + 60, x0 + 140, y0 + 96
+        x0, y0 = 240 * (i % 2), 235 * (i // 2)
+        s.text(x0 + 130, y0 + 22, n, 17, b=True)
+        s.cara(x0 + (16 if i == 2 else 70), y0 + 42, x0 + 190, y0 + 42, s=3)
+        l, r, y = x0 + 90, x0 + 170, y0 + 96
         if i == 0:
             odpor(s, l, y0 + 42, y + 32, "")
             odpor(s, r, y0 + 42, y + 32, "")
@@ -615,13 +680,23 @@ def zateze():
                     s.cara(g, y, g, y + 44, x, y + 44)
                     s.bod(x, y + 44, 3)
                 else:
-                    pmos(s, x0 + 100 - 2 * z, y, z)
+                    pmos(s, x0 + 130 - 2 * z, y, z)
                 s.cara(x, y - 32, x, y0 + 42)
             if i == 2:
-                s.cara(x0 + 100, y, x0 + 100, y + 26)
-                s.text(x0 + 100, y + 44, "V_{B}", 15)
+                m = x0 + 24
+                pmos(s, m + 42, y, -1)
+                s.cara(m, y - 32, m, y0 + 42)
+                s.cara(x0 + 130, y, x0 + 130, y + 44, m, y + 44)
+                s.cara(m + 42, y, m + 42, y + 44)
+                s.cara(m, y + 32, m, y + 74)
+                s.sipka(m, y + 50, m, y + 70)
+                s.bod(m, y + 44, 3)
+                s.bod(m + 42, y + 44, 3)
+                svorka(s, m, y + 78)
+                s.bod(x0 + 130, y, 3)
+                s.text(m + 8, y + 66, "I_{ref}", 14, "start", CERVENA, True)
             if i == 3:
-                s.cara(x0 + 100, y, x0 + 100, y + 44, l, y + 44)
+                s.cara(x0 + 130, y, x0 + 130, y + 44, l, y + 44)
                 s.bod(l, y + 44, 3)
         for x in (l, r):
             s.cara(x, y + 32, x, y + 78)
@@ -630,10 +705,10 @@ def zateze():
             z = 1 if x == r else -1
             s.cara(x, y + 62, x + 26 * z, y + 62)
             s.bod(x + 30 * z, y + 62, 4, "#fff")
-        s.text(x0 + 100, y + 98, "k páru M1, M2", 14, c="#555")
-        s.text(x0 + 100, y + 119, p, 15, c=MODRA, b=True)
-    s.cara(200, 12, 200, 456, c=SEDA)
-    s.cara(10, 232, 390, 232, c=SEDA)
+        s.text(x0 + 130, y + 98, "k páru M1, M2", 14, c="#555")
+        s.text(x0 + 130, y + 119, p, 15, c=MODRA, b=True)
+    s.cara(240, 12, 240, 456, c=SEDA)
+    s.cara(10, 232, 470, 232, c=SEDA)
     s.uloz("zateze-paru", "karta-")
 
 
@@ -1064,13 +1139,13 @@ def nula_schema(rz=False):
 
     rz: True = do cesty s C_C přidat odpor R_Z.
     """
-    s = Svg(440, 430)
+    s = Svg(440, 500)
     s.cara(200, 34, 330, 34, s=3)
     s.text(265, 24, "V_{DD}", 16)
     d = pmos(s, 200, 130, 1, "")
     s.text(d + 10, 116, "M6", 16, "start", b=True)
     s.cara(d, 98, d, 34)
-    s.cara(d, 162, d, 270)
+    s.cara(d, 162, d, 338)
     svorka(s, 60, 130, 200)
     s.bod(130, 130, 3)
     s.cara(130, 130, 130, 220, 170, 220)
@@ -1086,21 +1161,26 @@ def nula_schema(rz=False):
     s.cara(214, 220, d, 220)
     s.bod(d, 220, 3)
     svorka(s, 400, 220, d)
-    s.nmos(200, 302, 1, "M7")
-    svorka(s, 180, 302, 200)
-    s.text(172, 308, "V_{B}", 15, "end")
-    s.cara(d, 334, d, 340)
-    s.zem(d, 340)
-    s.zem(400, 340)
-    s.zem(60, 340)
-    napeti(s, 60, 138, 60, 334, "v_{1}", 50, 240, "end")
-    napeti(s, 400, 228, 400, 334, "v_{out}", 392, 290, "end")
+    s.nmos(200, 370, 1, "M7")
+    s.nmos(170, 370, -1, "M8")
+    s.cara(170, 370, 200, 370)
+    s.cara(185, 370, 185, 326, 128, 326)
+    s.cara(128, 338, 128, 290)
+    svorka(s, 128, 286)
+    s.sipka(128, 294, 128, 314)
+    s.text(138, 312, "I_{ref}", 16, "start", CERVENA, True)
+    s.bod(185, 370, 3)
+    s.bod(128, 326, 3)
+    for a in (d, 128, 400, 60):
+        s.zem(a, 402)
+    napeti(s, 60, 138, 60, 396, "v_{1}", 50, 240, "end")
+    napeti(s, 400, 228, 400, 396, "v_{out}", 392, 290, "end")
     s.sipka(d, 206, d, 176, MODRA, 4)
     s.text(d + 12, 184, "① přes M6: g_{m6}v_{1}", 16, "start", MODRA, True)
     s.sipka(136, 246, 216, 246, CERVENA, 4)
     s.text(74, 270, "② přímo přes C_{C}", 16, "start", CERVENA, True)
-    s.text(220, 384, "② proud na výstup přivádí, ① ho odvádí", 15, b=True)
-    s.text(220, 412, "R_{Z} omezí proud cesty ②" if rz else "nula: kmitočet, kde by se proudy ① a ② vyrušily", 15, c=FIALOVA, b=True)
+    s.text(220, 448, "② proud na výstup přivádí, ① ho odvádí", 15, b=True)
+    s.text(220, 478, "R_{Z} omezí proud cesty ②" if rz else "nula: kmitočet, kde by se proudy ① a ② vyrušily", 15, c=FIALOVA, b=True)
     s.uloz("rz-schema" if rz else "nula-schema", "karta-")
 
 
@@ -1222,6 +1302,7 @@ def main():
     """Nakreslí všechny obrázky ke kartičkám. Nic nevrací."""
     for d in ("cs", "cd", "cg"):
         stupen(d)
+    stupne_prehled()
     for d in ("cg", "kaskoda", "cmrr"):
         plovouci_nahradni(d)
     oz2(True)
